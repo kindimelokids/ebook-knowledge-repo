@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f1-render-in-worker
 title: Fix surviving finding — render-in-worker
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f03-17c-render-in-worker.md, projects/ebook-generator/board/in-progress/p6-f03-17a-worker-entry-and-dev.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md]
 depends_on: []
 repo: knowledge-repo
@@ -159,3 +159,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. round 2 split into 1 fix card(s)
