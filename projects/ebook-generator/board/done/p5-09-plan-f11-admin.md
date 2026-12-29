@@ -4,7 +4,7 @@ title: "Plan feature 11 (admin), core part only, for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-11-admin.md, projects/ebook-generator/plans/feature-11-admin.md]
 depends_on: [p5-01-plan-f02-order, p5-05-plan-f09-payments]
 repo: knowledge-repo
@@ -165,3 +165,4 @@ Closure: Passed. Findings 1-7 to `specs/features/known-issues-f11.md`.
   `p5-04`'s K per type against 03 (Risk 6); SPEC §Left to Phase 4 C6.4, N4/f10 AC32, SIGN-OFF, f02 plan Risk 6, `p6-f02-12`
   and `p6-f09-10` pointers (Risk 10); seed the later feature-11 cards (Risk 11). Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). planned: plans/feature-11-admin.md, 10 cards p6-f11-01..10 (chain after p6-f09-10; 02 test-first before 05); spec edits f11 f1.m2, m5; coordinator: map edits Risk 7 before p6-f11-01, order vs p5-03/04/06/08 Risk 6, Risks 10-11. Next: reviewer-plan, Opus 5.5 high
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
