@@ -645,14 +645,19 @@ kr_own_commit() {
   local c; c="$(kr_git log -g --format=%H --grep="^$1\$" HEAD 2>/dev/null | tail -n 1)"
   [ -n "$c" ] && printf '%s' "$c"
 }
-# kr_hold_write <commit> <landed> <base>: the commit takes back what landed before it
-# (<landed> is its parent, <base> what it was built on). Nothing may push it: write down, in a
-# file of this checkout, each path that landed changed and the blob that <base> had of it, which is
-# what the commit leaves in HEAD. kr_hold_check lets the next script go on once HEAD has none of
-# those states, whichever way the user got there (restored the file, rebased, dropped the commit).
-KR_HOLD_FILE=""
+# kr_refuse_taken <commit> <landed> <base> <token>: the commit takes back what landed before it
+# (<landed> is its parent, <base> what it was built on). Two things, in this order:
+#  1. Repair. If every path that landed is, in the index and on disk, exactly as it landed (the user's
+#     file, staged and not edited since), put them back with one commit of its own on top of HEAD
+#     (the tree of HEAD with those paths as they landed), so nothing user's is left only staged.
+#     KR_REPAIRED is that commit.
+#  2. Otherwise hold. Write down, in a file of this checkout, each path that landed changed and the blob
+#     that <base> had of it, which is what the commit leaves in HEAD; KR_HOLD_WHY says what stopped the
+#     repair. kr_hold_check lets the next script go on once HEAD has none of those states, whichever
+#     way the user got there (restored the file, rebased, dropped the commit).
+KR_HOLD_FILE=""; KR_REPAIRED=""; KR_HOLD_WHY=""
 kr_hold_file() { printf '%s/factory-no-push' "$(kr_git rev-parse --absolute-git-dir)"; }
-kr_hold_write() {
+kr_refuse_taken() {
   local moved="" p lines
   for p in "${MOVE_PATHS[@]}"; do moved="$moved${p#"$KR_ROOT"/}
 "; done
@@ -661,10 +666,47 @@ kr_hold_write() {
     | while IFS="$(printf '\t')" read -r blob path; do
         printf '%s' "$moved" | grep -qxF -- "$path" || printf '%s\t%s\n' "$blob" "$path"; done)"
   [ -n "$lines" ] || return 0
+  kr_repair "$1" "$2" "$4" "$lines" && return 0
   { printf '# Nothing may push this checkout until the files below are back in HEAD.\n'
     printf '# Commit %s was built without %s and takes back what that changed.\n' "$1" "$2"
     printf '# Delete this file to push anyway.\n%s\n' "$lines"; } > "$(kr_hold_file)"
   KR_HOLD_FILE="$(kr_hold_file)"
+}
+# kr_repair <commit> <landed> <token> <lines>: see kr_refuse_taken. Fails, changing nothing, if any
+# path differs from what landed in the index or on disk, or HEAD moved meanwhile.
+kr_repair() {
+  local head tmp blob path want have bad="" tree new=""
+  head="$(kr_git rev-parse HEAD)"
+  tmp="$(kr_git rev-parse --absolute-git-dir)/factory-repair.$$"
+  rm -f "$tmp"; GIT_INDEX_FILE="$tmp" kr_git read-tree "$head" || { rm -f "$tmp"; return 1; }
+  while IFS="$(printf '\t')" read -r blob path; do
+    want="$(kr_git ls-tree "$2" -- "$path" | sed -n 's/^\([0-7]*\) [a-z]* \([0-9a-f]*\)	.*/\1 \2/p')"
+    have="$(kr_git ls-files -s -- "$path" | awk '{ print $1, $2, $3 }')"
+    if [ -n "$want" ]; then
+      [ "$have" = "$want 0" ] || { bad="$bad
+    $path: what is staged is not what landed"; continue; }
+      [ -f "$KR_ROOT/$path" ] && [ "$(kr_git hash-object -- "$path")" = "${want#* }" ] \
+        || { bad="$bad
+    $path: the file on disk is not what landed (edited since?)"; continue; }
+      GIT_INDEX_FILE="$tmp" kr_git update-index --add --cacheinfo "${want% *},${want#* },$path" || bad="$bad
+    $path: could not be put back"
+    else
+      { [ -z "$have" ] && [ ! -e "$KR_ROOT/$path" ]; } || { bad="$bad
+    $path: it landed deleted, and it is back here"; continue; }
+      GIT_INDEX_FILE="$tmp" kr_git update-index --force-remove -- "$path" || bad="$bad
+    $path: could not be put back"
+    fi
+  done <<< "$4"
+  if [ -z "$bad" ]; then
+    tree="$(GIT_INDEX_FILE="$tmp" kr_git write-tree 2>/dev/null)" \
+      && new="$(kr_git commit-tree "$tree" -p "$head" -m "restore what landed before $1" -m "$3")" \
+      && kr_git update-ref -m "restore what landed before $1" HEAD "$new" "$head" 2>/dev/null \
+      || bad="
+    HEAD changed while it was being put back"
+  fi
+  rm -f "$tmp"
+  [ -z "$bad" ] || { KR_HOLD_WHY="$bad"; return 1; }
+  KR_REPAIRED="$new"
 }
 # kr_hold_check: die while a refused commit still takes a landed file back in HEAD; else clear it.
 kr_hold_check() {
@@ -681,6 +723,14 @@ kr_hold_check() {
   from commits that landed before it, so nothing is pushed:$still
   See $f. Put the files back and commit (git -C $(shquote "$KR_ROOT") log -5 shows the commits), then run this again.
   To push anyway, delete $f."
+}
+# What kr_refuse_taken did, for the message of the refusal.
+kr_taken_note() {
+  if [ -n "$KR_REPAIRED" ]; then
+    printf '\n  The files that landed are restored in HEAD by commit %s, so nothing of yours is left only staged.\n  This run pushes nothing; the next claim, release or split of this checkout pushes it all.' "$KR_REPAIRED"
+  elif [ -n "$KR_HOLD_FILE" ]; then
+    printf '\n  Do NOT push. It was not repaired, because:%s\n  No script of this checkout pushes until the files are back in HEAD: see %s.' "$KR_HOLD_WHY" "$KR_HOLD_FILE"
+  fi
 }
 kr_commit_paths() {
   local msg="$1" idx err base token head ours tries=0; shift
@@ -701,18 +751,17 @@ $err"; }
       # first, it takes them back: hold the checkout.
       head="$(kr_git rev-list -n 30 --grep="^$token\$" HEAD 2>/dev/null | tail -n 1)"
       [ -z "$head" ] || [ "$(kr_git rev-parse --verify --quiet "$head^" || true)" = "$base" ] \
-        || kr_hold_write "$head" "$head^" "$base"
-      die "the move is committed in this checkout, but it is not clear which commit it is. Nothing is pushed, and nothing was dropped.${KR_HOLD_FILE:+
-  It takes back what landed before it: see $KR_HOLD_FILE.}
+        || kr_refuse_taken "$head" "$head^" "$base" "$token"
+      die "the move is committed in this checkout, but it is not clear which commit it is. Nothing is pushed, and nothing was dropped.$(kr_taken_note)
   Look: git -C $(shquote "$KR_ROOT") log -5"; }
     # Ours was built on $base. If another commit landed before it, it takes that commit back:
     # drop it, if it is still the newest, and build it again. If not, it must not be pushed.
     [ "$(kr_git rev-parse --verify --quiet "$ours^")" != "$base" ] || break
     if [ "$ours" != "$(kr_git rev-parse HEAD)" ]; then
-      kr_hold_write "$ours" "$(kr_git rev-parse "$ours^")" "$base"
+      kr_refuse_taken "$ours" "$(kr_git rev-parse "$ours^")" "$base" "$token"
       KR_NO_PUSH="commit $ours holds the move but was built without commits that landed before it, and would take their
-  changes back. Do NOT push. Nothing was dropped.${KR_HOLD_FILE:+ No script of this checkout pushes it until the files are back in HEAD: see $KR_HOLD_FILE.}
-  Look: git -C $(shquote "$KR_ROOT") log -5"
+  changes back.$(kr_taken_note)
+  Nothing was dropped. Look: git -C $(shquote "$KR_ROOT") log -5"
       die "the move was committed in this checkout after another commit landed, and then changed or covered.
   $KR_NO_PUSH"
     fi

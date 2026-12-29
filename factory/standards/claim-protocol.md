@@ -211,12 +211,16 @@ prove is its own and still the newest; when that is not so (yours amended or cov
 the commit, and drops nothing. Leave the line in if you amend that commit.
 
 A refused commit that was built without a commit that landed before it takes that commit's files back, and
-`git push` would publish the deletion. So the refusal writes `.git/factory-no-push` (the git dir of
-this checkout): the paths that landed, and the state the refused commit leaves them in. Every later
-`claim.sh`, `release.sh` and `split.sh` in that checkout stops at its first step while HEAD still has
-one of those states, naming the files, and nothing is pushed. It lets go by itself once HEAD has none of them,
-whichever way you got there (put the files back and commit; rebase; drop the commit). To publish anyway,
-delete the file. A plain `git push` by hand is not stopped.
+`git push` would publish the deletion. The script first repairs it: if every file that landed is, staged and on
+disk, exactly as it landed (yours, not edited since), it puts them back in HEAD with one commit of its own
+on top ("restore what landed before ..."), so nothing of yours is left only staged. This run still pushes
+nothing; the next `claim.sh`, `release.sh` or `split.sh` of the checkout pushes it all. If any file differs
+(you edited it since), nothing is touched, and the refusal says which file and why. Then it writes
+`.git/factory-no-push` (the git dir of this checkout): the paths that landed, and the state the refused commit
+leaves them in. Every later `claim.sh`, `release.sh` and `split.sh` in that checkout stops at its first step while
+HEAD still has one of those states, naming the files, and nothing is pushed. It lets go by itself once HEAD has
+none of them, whichever way you got there (put the files back and commit; rebase; drop the commit). To publish
+anyway, delete the file. A plain `git push` by hand is not stopped.
 
 When a push is refused because origin moved, the way to keep the commit is `git pull --rebase --autostash`
 and then `git push`; a bare `git push` is refused again.
