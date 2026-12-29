@@ -4,13 +4,13 @@ title: "See a refused topic refused on the form, with the reason and the public 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T17:55:11+0530
+branch: card/p6-f02-05-topic-refusal-on-form
 created: 2026-12-29
 ---
 
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (note from `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, AC6): the pay suite builds `orders` with `createOrders({now, catalog, accounts, billing, contentPolicy})`, `contentPolicy` being a `createContentPolicy({ai, now})` over `ai-text`'s fake adapter, and relies on `orders.draft` running `checkTopic` and keeping its outcome. The map names no such argument (its `...`). Take the name `contentPolicy`, or amend `tests/f02-pay/support.ts` `makeOrders` and say so. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): settled in the map's `orders` row (choices A26): the name is `contentPolicy` (optional, as `billing` is), and `draft` itself runs `checkTopic` and keeps the outcome. Do not amend `tests/f02-pay/support.ts`; the note above's second option is withdrawn. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
