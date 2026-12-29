@@ -75,8 +75,8 @@ it every suite AC5 names, is upstream and can be re-run here.
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC15, AC22, AC22a, AC24) | the behaviour |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `BookContent`, `Profile`, `Language` | `profile.language.script` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `validator`), §Allowed calls (row `validator`) | interfaces |
-| `projects/ebook-generator/board/todo/p6-f12-01-language-check-tests.md` §Acceptance criteria | G1 |
-| `projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md` §Acceptance criteria | the e2e suite AC5 keeps passing |
+| `projects/ebook-generator/board/done/p6-f12-01-language-check-tests.md` §Acceptance criteria | G1 |
+| `projects/ebook-generator/board/done/p6-f04-13-validator-e2e.md` §Acceptance criteria | the e2e suite AC5 keeps passing |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m11 is AC2; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 3, 9 (`validator`): 9 is the Goal's corrected claim; its §p5-08-plan-f12-languages round 2, findings 1-7 (tagged `validator`) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); §8 finding 2 is AC3, §6 finding 2 is AC5 |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
@@ -103,3 +103,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the four abo
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: coordinator-delegated loading edit after `p5-08-plan-f12-languages` round 2 (PASS): Files to load now names known-issues-f12 §p5-08-plan-f12-languages round 2, findings 1-7 in its whole-list row.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f04-13`, `p6-f12-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

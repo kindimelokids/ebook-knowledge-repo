@@ -4,8 +4,8 @@ title: The router check reads every file Claude Code loads, and tolerates CRLF
 phase: 0
 agent: implementer
 status: todo
-modules: []
-depends_on: []
+modules: [factory/scripts/tests/any-tool.sh, AGENTS.md]
+depends_on: [p0f-48-any-tool-check-holes]
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-47 round 2, 2026-12-22 (finding 1, Medium; finding 2, Low)
@@ -67,3 +67,4 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 2. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/tests/any-tool.sh`, `AGENTS.md`, because AC1-AC2 change any-tool.sh, AC3 edits AGENTS.md §Never; `depends_on` gains `p0f-48-any-tool-check-holes` (they share a module). No criterion changed.

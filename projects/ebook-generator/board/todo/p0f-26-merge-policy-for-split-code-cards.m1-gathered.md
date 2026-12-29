@@ -4,7 +4,7 @@ title: "Split code cards: ticking rule, empty modules, reviewer-code item, upstr
 phase: 0
 agent: spec-writer
 status: todo
-modules: []
+modules: [factory/standards/split-code-cards.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md, factory/standards/claim-protocol.md, factory/INDEX.md, AGENTS.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards]
 repo: knowledge-repo
 severity: Medium
@@ -131,3 +131,4 @@ f3 round 2 findings 1-3, verbatim (review of p0f-26-merge-policy-for-split-code-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 Mediums 4-6 appended (AC5-AC7).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f3 round 1 Mediums 2-3 and Lows 4-5 appended (AC8-AC11). **For the coordinator: AC9 (f3 Medium 3)** — nobody owns removing the hand skip rule from `claim-protocol.md` and AGENTS.md when `p0f-61` lands; p0f-61's Out of scope forbids editing `claim-protocol.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f3 round 2 findings 1-3 appended (AC12-AC14).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/definition-of-done.md`, `factory/agents/reviewer-code.md`, `factory/standards/claim-protocol.md`, `factory/INDEX.md`, `AGENTS.md`, because its ACs edit split-code-cards.md (AC1, AC2, AC4-AC8), definition-of-done.md (AC1), reviewer-code.md (AC3), claim-protocol.md and AGENTS.md (AC9, AC11), factory/INDEX.md (AC10). No criterion changed.

@@ -73,8 +73,8 @@ one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its clo
 | `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `strings:export`), §Risks (rows 9, 12, 14) | the export, the launch step |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC5, AC6, AC9, AC26a, AC27) | the behaviour |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (row `content-policy.disclaimer`) | the wording call |
-| `projects/ebook-generator/board/todo/p6-f04-01-dated-disclaimer-wording.md` §Acceptance criteria (AC1) | the six seeded wordings |
-| `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | notices, the local log |
+| `projects/ebook-generator/board/done/p6-f04-01-dated-disclaimer-wording.md` §Acceptance criteria (AC1) | the six seeded wordings |
+| `projects/ebook-generator/board/done/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | notices, the local log |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (1, 2) | email parts, every word from `languages` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `languages`, `notifications`, `messaging`, `content-policy`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m9 (native speaker) is the sheet's reader; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 8, 13 (`languages`, `app`): 8 is AC1 |
@@ -106,3 +106,4 @@ Known-issues lists by the rule for `languages`, `app`, `tests/f12-catalogue`, `p
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-09`, `p6-f04-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -51,7 +51,7 @@ The admin's overdue list (B18, `p6-f11-07`) gains a section listing `library.una
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-08-library.md` §Library interface (row 8), §Risks rows 1, 5 | the list and why here |
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC23) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f11-07-overdue-orders.md` §Acceptance criteria | the list extended |
+| `projects/ebook-generator/board/done/p6-f11-07-overdue-orders.md` §Acceptance criteria | the list extended |
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (rows `admin.guard`, Admin routes) | the guard |
 | `projects/ebook-generator/design/app/direction-2/b18-admin-overdue-list.html` (`#s-progress`, `#s-empty`, `#s-phone`) | B18 |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `admin`, `app`, `languages` (re-run 2026-12-2
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14); known-issues-f04 §6, §7, §8. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f11-07`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

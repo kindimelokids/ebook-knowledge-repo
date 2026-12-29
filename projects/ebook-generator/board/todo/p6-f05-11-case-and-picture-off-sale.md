@@ -61,8 +61,8 @@ any case or picture template exists.
 - [ ] AC4 — Given `tests/f05-on-sale`, written and failing before the code, then every test sets each type's state
   through `setTypeForSale` in its own fixture, except one test that checks AC1's seed, so turning a type on later
   changes only that test. The suite covers AC1-AC3 and runs in the full suite.
-- [ ] AC5 — Given every earlier group (`p6-f02-03`, `-04`, `-13`, `p6-f03-08`, `-16`, `p6-f09-01`, `-02`, `-11`,
-  `p6-f11-02`, `-10`, `p6-f04-03`, `-13`), when this card ends, then each passes unchanged. None orders a case or picture
+- [ ] AC5 — Given every earlier group in this card's `depends_on` closure (`p6-f02-03`, `-04`, `-13`, `p6-f03-08`, `-16`,
+  `p6-f09-01`, `-02`, `p6-f11-02`, `p6-f04-03`), when this card ends, then each passes unchanged. None orders a case or picture
   book, because `p6-f03-10` writes Course only (plan Risk 12). If one fails only because it pays for an off-sale type,
   it is named in the handoff log and left unedited, and the coordinator is told.
 
@@ -82,7 +82,6 @@ any case or picture template exists.
 | `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria | the form, its types and fields |
 | `projects/ebook-generator/board/done/p6-f02-09-price-shown-and-held.md` §Acceptance criteria | the summary and its quote |
 | `projects/ebook-generator/board/done/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | where payment starts and is accepted |
-| `projects/ebook-generator/board/todo/p6-f09-11-pay-and-refund-e2e.md` §Acceptance criteria (AC5) | every captured payment ends delivered, refunded or refund-owed |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `catalog`) |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `orders`, `languages`) |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-8; round 2, findings 11-15 | by the rule (tagged `catalog`, `orders`, `languages`) |
@@ -112,3 +111,4 @@ f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one foll
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` round 1 fix (High 1: D10 enforced by a card). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth`: regraded to payment code (reviewer Opus 5.5 `xhigh`, author Sonnet 5.5 `high`); AC3 gains the rule that the `PaymentConfirmed` path never reads `typeForSale`, with its test. Still 5 criteria.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth` round 1 (PASS): Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 1). Owner-delegated 2026-12-29: recommended option. AC5 walks only the groups of cards in this card's `depends_on` closure: `p6-f04-13`, `p6-f09-11` and `p6-f11-10` are dropped from its list (none is upstream; each may be claimed before, with or after this card, so their groups may not exist when it ends). The Files to load row for `board/todo/p6-f09-11-pay-and-refund-e2e.md` is dropped (a card in another chain). AC3's rule is unchanged. Owner bulk review item 22 (`plans/phase-5-gate.md` §1).

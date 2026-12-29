@@ -77,8 +77,8 @@ open card on `ebook-app/package.json`, where `better-auth` is added. `accounts` 
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision, §Spec fit (rows AC2-AC4, AC9-AC10, AC16), §Consequences (Database boundary, Constraints this imposes) | the library, its boundary, its settings |
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Consequences (the list of SQL a pooled connection may not use) | what the adapter may send to `db` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `db`, `jobs`, `accounts`), §Allowed calls (row `accounts`), §Rules every module keeps | interfaces |
-| `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the stand-in this card leaves as it is |
-| `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria and its handoff log | the suite and its command |
+| `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the stand-in this card leaves as it is |
+| `projects/ebook-generator/board/done/p6-f01-01-sign-in-tests.md` §Acceptance criteria and its handoff log | the suite and its command |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 (and its round 2 finding 1) | by the rule (tagged `accounts`); round 2 finding 1 is AC5 |
 
@@ -104,3 +104,4 @@ Known-issues lists by the rule for `accounts` and `package.json` (re-run 2026-12
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-01`, `p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

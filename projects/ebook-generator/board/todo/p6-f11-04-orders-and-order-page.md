@@ -67,10 +67,10 @@ and `p6-f03-02` (`library.version`).
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (rows `orders.list`, `orders.order`, Called, not changed), §Risks row 11 | the shapes; downloads later |
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria (AC14, AC15), §States and edge cases | the behaviour |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC29) | the record |
-| `projects/ebook-generator/board/todo/p6-f02-12-order-record.md` §Acceptance criteria | the owner's view this extends |
+| `projects/ebook-generator/board/done/p6-f02-12-order-record.md` §Acceptance criteria | the owner's view this extends |
 | `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface (row `billing.payment`) | the payment and refund fields |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (row `generation.status`) | `versionId`, attempt |
-| `projects/ebook-generator/board/todo/p6-f03-02-first-version-in-library.md` §Acceptance criteria (AC4) | `library.version` |
+| `projects/ebook-generator/board/done/p6-f03-02-first-version-in-library.md` §Acceptance criteria (AC4) | `library.version` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `admin`), §Allowed calls (rows `orders`, `admin`), §Rules every module keeps (2) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b14-admin-users-and-books.html` (the books part), `b15-admin-book.html` | the screens |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole; `known-issues-f02.md` whole | by the rule (`admin`, `languages`, `orders`); accounted in the plan |
@@ -95,3 +95,4 @@ and `p6-f03-02` (`library.version`).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f02-12`, `p6-f03-02`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -53,9 +53,9 @@ Tests before code for feature-08 AC22 and AC23 at the interfaces of plan §Libra
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC14, AC22, AC23), §Open questions (D4) | the behaviour |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (3, 4), §Queues, capacity and the scheduler (row `library.remake`) | the queue settings; steps safe to repeat |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `images`, `notifications`, `blob-store`), §Rules every module keeps (9) | interfaces; no blob write in a transaction |
-| `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `notify` as it stands |
-| `projects/ebook-generator/board/todo/p6-f02-07-per-book-payment.md` §Acceptance criteria | `jobs` and its fakes |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria (AC3) | how a suite builds a module with fakes |
+| `projects/ebook-generator/board/done/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `notify` as it stands |
+| `projects/ebook-generator/board/done/p6-f02-07-per-book-payment.md` §Acceptance criteria | `jobs` and its fakes |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria (AC3) | how a suite builds a module with fakes |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; §p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4 | by the rule (tagged `library`, `blob-store`, `images`); §5 finding 5 is AC5, §5 finding 3 is tested by AC3; the rest are accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7; §Medium | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -85,3 +85,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 3 upstream cards in `board/done/`, not `board/todo/` (`p6-f02-07`, `p6-f03-08`, `p6-f03-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

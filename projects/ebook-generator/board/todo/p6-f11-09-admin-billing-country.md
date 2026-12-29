@@ -62,7 +62,7 @@ users list (later), the admin reaches a user through their order.
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (rows `admin.act`, Called, not changed), §Risks row 1 | the calls; why this card is here |
 | `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface (row `billing.currencyFor`, `setBillingCountry`) | the shapes |
-| `projects/ebook-generator/board/todo/p6-f09-08-billing-country.md` §Acceptance criteria | what the call does; B02's list |
+| `projects/ebook-generator/board/done/p6-f09-08-billing-country.md` §Acceptance criteria | what the call does; B02's list |
 | `projects/ebook-generator/specs/features/feature-09-payments.md` §Acceptance criteria (AC2-AC4) | the behaviour |
 | `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (2, 3) | ₹ in India, $ elsewhere |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `billing`, `admin`) | boundaries |
@@ -90,3 +90,4 @@ users list (later), the admin reaches a user through their order.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f09-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

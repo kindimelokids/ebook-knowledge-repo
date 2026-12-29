@@ -84,7 +84,7 @@ Only `p6-f12-02-book-text-in-its-language` must pass G1, and G1 needs only 02's 
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `characters`) | the call, `ctx`, `results` |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC15, AC22, AC22a) | the behaviour |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `BookContent`, `Cover`, `BackCover`, `Language` | the content the fixtures build |
-| `projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md` §Acceptance criteria (AC1) | the fake's Hindi running text |
+| `projects/ebook-generator/board/done/p6-f03-01-write-course-book.md` §Acceptance criteria (AC1) | the fake's Hindi running text |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m11 is AC1; its §p5-08-plan-f12-languages round 2, findings 1-7 (tagged `tests`, `validator`) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2, findings 1-5 | finding 2 is why this check exists (plan Risk 1) |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3 | by the rule (tagged `tests`); accounted in the plan |
@@ -110,3 +110,4 @@ Known-issues lists by the rule for `tests/f12-language` (re-run 2026-12-29): the
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: coordinator-delegated loading edit after `p5-08-plan-f12-languages` round 2 (PASS): Files to load now names known-issues-f12 §p5-08-plan-f12-languages round 2, findings 1-7 in its whole-list row.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

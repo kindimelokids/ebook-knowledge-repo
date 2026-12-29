@@ -83,9 +83,9 @@ card switches that user off in local development (plan Risk 3).
 | `projects/ebook-generator/design/app/direction-2/a02-sign-up.html` (`#s-empty`, `#s-lang`, `#s-code`, `#s-phone`) | sign-up, phone view included |
 | `projects/ebook-generator/design/app/direction-2/a03-sign-in.html` (`#s-empty`, `#s-lang`, `#s-phone`) | sign-in |
 | `projects/ebook-generator/design/app/direction-2/a01-public-home.html` (`#s-recov`) | the prompt that sends a visitor here |
-| `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the redirect and the page language |
-| `projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md` §Goal | My Library's route |
-| `projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md` §Goal | the last run that relies on the stand-in |
+| `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the redirect and the page language |
+| `projects/ebook-generator/board/done/p6-f03-15-library-being-made.md` §Goal | My Library's route |
+| `projects/ebook-generator/board/done/p6-f03-16-every-order-ends-e2e.md` §Goal | the last run that relies on the stand-in |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan; §7 (`.f2-link-reason-after-24h` round 1) findings 1 and 4: defining and registering `accounts.links`, its settings |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names feature 02, `orders`; §4 tagged `accounts`, `ui-kit`, `languages`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9, and §… round 2, findings 3-7 | by the rule (tagged `app`; `orders`); round 1 finding 4 is AC4, the rest accounted in the plan |
@@ -113,3 +113,4 @@ Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: Files to load row for `known-issues-f01.md` names §7 (`.f2-link-reason-after-24h` round 1, findings 1-6), a loading edit delegated by the coordinator.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 3 upstream cards in `board/done/`, not `board/todo/` (`p6-f02-01`, `p6-f03-15`, `p6-f03-16`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

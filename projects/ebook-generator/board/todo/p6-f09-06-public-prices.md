@@ -63,7 +63,7 @@ follows `p6-f01-07` and `p6-f03-15` (`languages`) and `p6-f02-06` (`catalog`, th
 | `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Feature criteria covered | where this card sits |
 | `projects/ebook-generator/specs/features/feature-09-payments.md` §Acceptance criteria (AC1) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC9) | digits on screens |
-| `projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md` §Acceptance criteria | catalog's data and setters |
+| `projects/ebook-generator/board/done/p6-f02-06-catalog-quote.md` §Acceptance criteria | catalog's data and setters |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `catalog`), §Rules every module keeps (2, 5) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b01-prices.html` (`#s-success`, `#s-phone`) | the screen |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1, findings 2-11, and round 2, findings 2-6 | loaded by the rule (`catalog`); accounted in the plan |
@@ -91,3 +91,4 @@ follows `p6-f01-07` and `p6-f03-15` (`languages`) and `p6-f02-06` (`catalog`, th
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

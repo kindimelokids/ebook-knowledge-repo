@@ -4,8 +4,8 @@ title: Merge a chain only when chain.sh says no chain card is open
 phase: 0
 agent: spec-writer
 status: todo
-modules: []
-depends_on: [p0f-61-claim-respects-open-chains]
+modules: [factory/standards/split-code-cards.md, factory/standards/review-loop.md, factory/agents/reviewer-code.md]
+depends_on: [p0f-61-claim-respects-open-chains, p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes]
 repo: knowledge-repo
 severity: High
 parent: p0f-26-merge-policy-for-split-code-cards
@@ -95,3 +95,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p0f-26-merge-policy-for-split-code-cards round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/review-loop.md`, `factory/agents/reviewer-code.md`, because AC1-AC4 edit split-code-cards.md §Closing a chain card and §The held scope, and AC2 names the checker in reviewer-code.md or review-loop.md; `depends_on` gains `p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes` (they share a module). No criterion changed.

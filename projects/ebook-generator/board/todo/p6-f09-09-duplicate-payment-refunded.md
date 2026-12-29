@@ -63,7 +63,7 @@ refund as `p6-f09-03` does (deletion-payments.md §The handoff to orders).
 | `projects/ebook-generator/specs/features/feature-09-payments.md` §Acceptance criteria (AC21, AC22), §Assumptions (A9, A11) | the behaviour |
 | `projects/ebook-generator/architecture/deletion-payments.md` §The handoff to orders | claim or refundUnclaimed; the first commit decides |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `billing`, `orders`), §Allowed calls (`orders` row) | boundaries |
-| `projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | the handler this card extends |
+| `projects/ebook-generator/board/done/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | the handler this card extends |
 | `projects/ebook-generator/design/app/direction-2/a18-notices.html` (`#s-catalogue`) | the notice |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §risk-001…m1 round 2, findings 2-5; §risk-001…f1-close-note-intent round 1; §risk-001…m1 round 1, findings 2-5 | loaded by the rule (`billing`); the refund's own, built in 03-05 |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 2, findings 3-7 | loaded by the rule (tagged `orders`); accounted in the plan |
@@ -89,3 +89,4 @@ refund as `p6-f09-03` does (deletion-payments.md §The handoff to orders).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-11`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -55,7 +55,7 @@ A download request for a version whose stored screen file is missing starts one 
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Decision (2, 3) | new keys; cached reads of `images/` |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 5) | pictures as bytes; pages from the PDF |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `blob-store`, `images`, `notifications`, `jobs`), §Rules every module keeps (2, 6, 8, 9) | interfaces and rules |
-| `projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md` §Acceptance criteria | the suite to pass |
+| `projects/ebook-generator/board/done/p6-f08-02-remake-tests.md` §Acceptance criteria | the suite to pass |
 | `projects/ebook-generator/design/app/direction-2/a12-book-page.html` (`#s-progress`) | being made again, or not available yet |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-02`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

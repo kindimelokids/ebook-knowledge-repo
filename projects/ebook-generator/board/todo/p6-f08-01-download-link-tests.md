@@ -53,8 +53,8 @@ Tests, written before the code, for the download link of plan §Library interfac
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC7-AC12), §Open questions (D6) | the behaviour |
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Decision (3, 5) | link checked in the database, then a 60 s fresh address |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `blob-store`) | the interfaces |
-| `projects/ebook-generator/board/todo/p6-f03-02-first-version-in-library.md` §Acceptance criteria | how a version is kept for the fixtures |
-| `projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md` §Acceptance criteria (AC1) | how a visitor is made in tests |
+| `projects/ebook-generator/board/done/p6-f03-02-first-version-in-library.md` §Acceptance criteria | how a version is kept for the fixtures |
+| `projects/ebook-generator/board/done/p6-f11-01-admin-gate.md` §Acceptance criteria (AC1) | how a visitor is made in tests |
 | `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (row `session`), §Risks row 3 | the stand-in user in the test runner |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); l1 is AC3, every other entry is accounted in the plan; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-02`, `p6-f11-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -50,7 +50,7 @@ created: 2026-12-29
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 1-3 | the contract the f02 cards also read |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC11-AC13, AC15, AC17), §Open questions (D6) | the behaviour |
 | `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N4) | nothing left hanging |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `jobs`), §Allowed calls (row `generation`), §Choices this map makes (A4) | policy is the caller's |
@@ -85,3 +85,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3: late, end, `stop` and the last failure act under the job's lock only while it runs; `stop` answers `succeeded` (plan Risk 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC3 ends seal the job's saves; `stop` answers `succeeded`, `stopped` or `ended` (plan Risk 3 (g)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) and Medium 2 (post-lock fresh read) must be settled by this card's author and reviewer.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

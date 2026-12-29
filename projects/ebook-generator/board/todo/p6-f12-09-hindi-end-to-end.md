@@ -72,11 +72,11 @@ they, `p6-f12-02`'s `p6-f04-13` and `p6-f12-08`'s `p6-f03-16` and `p6-f11-10` ma
 | `projects/ebook-generator/plans/feature-12-languages.md` §Phase table, §Feature criteria covered, §Risks (rows 14, 19, 20) | what each card built, the native reader's step |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria | the behaviours walked |
 | `projects/ebook-generator/specs/SPEC.md` §F12, §Non-functional requirements (N3) | the flow and the page count |
-| `projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md` §Acceptance criteria | visitor language, switcher |
-| `projects/ebook-generator/board/todo/p6-f12-06-change-app-language.md` §Acceptance criteria | the switch |
-| `projects/ebook-generator/board/todo/p6-f12-02-book-text-in-its-language.md` §Acceptance criteria (AC4) | the regeneration path |
-| `projects/ebook-generator/board/todo/p6-f08-11-library-e2e.md` §Acceptance criteria | how an earlier e2e runs local development and real Typst |
-| `projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md` §Acceptance criteria (AC5) | the stand-in off in local development |
+| `projects/ebook-generator/board/done/p6-f12-05-public-pages-in-my-language.md` §Acceptance criteria | visitor language, switcher |
+| `projects/ebook-generator/board/done/p6-f12-06-change-app-language.md` §Acceptance criteria | the switch |
+| `projects/ebook-generator/board/done/p6-f12-02-book-text-in-its-language.md` §Acceptance criteria (AC4) | the regeneration path |
+| `projects/ebook-generator/board/done/p6-f08-11-library-e2e.md` §Acceptance criteria | how an earlier e2e runs local development and real Typst |
+| `projects/ebook-generator/board/done/p6-f01-06-sign-in-screens.md` §Acceptance criteria (AC5) | the stand-in off in local development |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3 | by the rule (tagged `tests`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` §p5-06-plan-f08-library round 1, findings 1-14 | by the rule (tagged `tests`); finding 14 is AC5's left-out run |
@@ -100,3 +100,4 @@ Known-issues lists by the rule for `tests/f12-e2e` (re-run 2026-12-29): the thre
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 5 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-06`, `p6-f08-11`, `p6-f12-02`, `p6-f12-05`, `p6-f12-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

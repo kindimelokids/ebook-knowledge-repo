@@ -51,7 +51,7 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`dropUnmade`), §Risks rows 3, 9 | the call and why |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC3, AC16) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the handler this card extends |
+| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the handler this card extends |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule | no provider call in the transaction |
 | `projects/ebook-generator/design/app/direction-2/a11-my-library.html` | A11: being made, success |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
@@ -81,3 +81,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3: `has-version` alerts the owner and never rolls the refund back (plan Risk 3).
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC3 "the book is gone from My Library" → "My Library holds no book, version or file from it", the order may still be listed as refunded, feature-08 AC4 (known-issues-f08 §4 finding 4; `p5-06` handoff log, coordinator item; f08 plan Risk 6). No other criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

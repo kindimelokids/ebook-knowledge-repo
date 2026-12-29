@@ -69,10 +69,10 @@ their books and their books' languages do not change (feature-12 AC4, AC6). The 
 | `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (rows `POST /api/lang`, `accounts.setAppLanguage`), §Risks (rows 6, 19) | the shapes |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC4, AC6) | the behaviour |
 | `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (rows `session`, `profile`) | where the language is read |
-| `projects/ebook-generator/board/todo/p6-f01-02-google-sign-in.md` §Acceptance criteria (AC5) | the language column |
-| `projects/ebook-generator/board/todo/p6-f01-07-refusals-and-sign-out.md` §Acceptance criteria (AC4, AC5) | the A05 page |
-| `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria (AC1, AC2, AC4) | notices in the language at sending |
-| `projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md` §Acceptance criteria | the route and switcher this card extends |
+| `projects/ebook-generator/board/done/p6-f01-02-google-sign-in.md` §Acceptance criteria (AC5) | the language column |
+| `projects/ebook-generator/board/done/p6-f01-07-refusals-and-sign-out.md` §Acceptance criteria (AC4, AC5) | the A05 page |
+| `projects/ebook-generator/board/done/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria (AC1, AC2, AC4) | notices in the language at sending |
+| `projects/ebook-generator/board/done/p6-f12-05-public-pages-in-my-language.md` §Acceptance criteria | the route and switcher this card extends |
 | `projects/ebook-generator/design/app/direction-2/a05-account-settings.html` (`#s-success`, `#s-phone`) | the screen |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `accounts`, `notifications`, `languages`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 7, 13 (`accounts`, `app`): 7 open, for the deletion slice |
@@ -104,3 +104,4 @@ Known-issues lists by the rule for `app`, `accounts`, `languages`, `ui-kit` (re-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 4 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-02`, `p6-f01-07`, `p6-f03-09`, `p6-f12-05`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -53,7 +53,7 @@ created: 2026-12-29
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `notifications`, `messaging`, `accounts`), §Allowed calls | interfaces |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision | the messaging port |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (row `messaging.send`), §The core-first slice, traced (step 6) | the queue and keyed sends |
-| `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria | the stand-in user and its language |
+| `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria | the stand-in user and its language |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6 | by the rule (`messaging`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); accounted in the plan |
@@ -78,3 +78,4 @@ Known-issues lists by the rule for `notifications`, `messaging`, `accounts`, `ap
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -51,7 +51,7 @@ created: 2026-12-29
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Phase table, §Validator interface (rows `freeChecks`, disclaimer rule) | the exact call and rule |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §B. Free checks (AC12), §E. Disclaimer page, §Open questions (D2, D7) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f03-06-free-checks-decide.md` §Acceptance criteria | the call this card extends |
+| `projects/ebook-generator/board/done/p6-f03-06-free-checks-decide.md` §Acceptance criteria | the call this card extends |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `Profile`, `DisclaimerPage`, `DisclaimerMatchesOrder` (read with a line limit) | the fields read |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `content-policy`), §Allowed calls (row `validator`) | interfaces, allowed calls |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
@@ -77,3 +77,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the three ab
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

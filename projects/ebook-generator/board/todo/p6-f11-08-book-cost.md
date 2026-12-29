@@ -61,7 +61,7 @@ part; A7; N1, C8). It adds to `metering` `itemsFor(bookId)` and `totalFor(bookId
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (rows `metering.itemsFor`, `metering.totalFor`, `orders.order`) | the shapes |
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria (AC16), §Assumptions (A7) | the behaviour |
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N1), §Constraints and decisions (C8) | why the cost is shown |
-| `projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md` §Acceptance criteria (AC5) | what is metered, with `costRef` |
+| `projects/ebook-generator/board/done/p6-f03-10-attempt-makes-book.md` §Acceptance criteria (AC5) | what is metered, with `costRef` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `metering`, `admin`), §Rules every module keeps (2) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b17-admin-costs.html` | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole | by the rule (`admin`, `languages`); accounted in the plan |
@@ -88,3 +88,4 @@ part; A7; N1, C8). It adds to `metering` `itemsFor(bookId)` and `totalFor(bookId
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-10`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

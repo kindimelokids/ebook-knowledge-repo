@@ -51,8 +51,8 @@ On the progress page of a delivered order the user sees "Passed our quality chec
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `ValidationRecord`, notice), §Risks (row 6) | what is read and sent; what A12 shows later |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §E. Disclaimer page (AC24, AC25), §F. Success and record (AC28) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f03-14-ready-notice.md` §Acceptance criteria | the handler and notice this card sits beside |
-| `projects/ebook-generator/board/todo/p6-f03-13-progress-page.md` §Acceptance criteria | the page this card extends |
+| `projects/ebook-generator/board/done/p6-f03-14-ready-notice.md` §Acceptance criteria | the handler and notice this card sits beside |
+| `projects/ebook-generator/board/done/p6-f03-13-progress-page.md` §Acceptance criteria | the page this card extends |
 | `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` | A10 `#s-success` |
 | `projects/ebook-generator/design/app/direction-2/a18-notices.html` | A18: the disclaimer notice (F3.12) |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
@@ -88,3 +88,4 @@ Known-issues lists by the rule for `app`, `orders`, `notifications`, `languages`
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains the plan's round 1 known-issues section (`p5-03` round 1 fix); id kept (`p6-f05-04` depends on it). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains known-issues-f04 §p5-03-plan-f04-validator.f1-suite-walk-upstream-only round 1 (tagged `languages`): a loading edit the coordinator delegated; no criterion changed. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-13`, `p6-f03-14`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

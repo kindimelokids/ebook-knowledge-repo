@@ -71,7 +71,7 @@ the admin" the map names.
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (rows `catalog.tierTerms`, `catalog.setTier`, `admin.act`), §Risks rows 6, 9 | the shapes; `p5-04`'s K; the release bar |
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria (AC5-AC7), §Data in / data out | the behaviour |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC15-AC17) | the price the form shows and holds |
-| `projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md` §Acceptance criteria | the dated rows, the seed, Standard not for sale |
+| `projects/ebook-generator/board/done/p6-f02-06-catalog-quote.md` §Acceptance criteria | the dated rows, the seed, Standard not for sale |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Risks row 18 | T as a floor, max(T, 1 + chapters); K per tier |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `catalog`, `admin`), §Rules every module keeps (2, 5) | boundaries; money in whole minor units |
 | `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set | G5's planning prices, the seed |
@@ -104,3 +104,4 @@ the admin" the map names.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC5's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

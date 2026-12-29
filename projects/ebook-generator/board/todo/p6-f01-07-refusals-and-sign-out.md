@@ -65,7 +65,7 @@ method offered; a limit or a failed bot check says when to try again. A signed-i
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC13, AC16), §States and edge cases | the behaviour |
 | `projects/ebook-generator/design/app/direction-2/a03-sign-in.html` (`#s-recov`, `#s-phone`) | the recovery state |
 | `projects/ebook-generator/design/app/direction-2/a05-account-settings.html` (`#s-success`) | sign out |
-| `projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md` §Acceptance criteria | the screens this card extends |
+| `projects/ebook-generator/board/done/p6-f01-06-sign-in-screens.md` §Acceptance criteria | the screens this card extends |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 (and its round 2 finding 1) | by the rule (tagged `accounts`, `ui-kit`, `languages`, `app`); accounted in the plan |
@@ -91,3 +91,4 @@ Known-issues lists by the rule for `app`, `accounts`, `languages`, `ui-kit` (re-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f01-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

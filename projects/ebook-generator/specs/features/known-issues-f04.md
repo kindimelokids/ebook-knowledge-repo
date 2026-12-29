@@ -14,6 +14,7 @@
 6. [p5-03-plan-f04-validator.f1-suite-walk-upstream-only round 1, findings 1-2](#p5-03-plan-f04-validatorf1-suite-walk-upstream-only-round-1-findings-1-2) — `validator`, `languages`: the suite-walk closure script misses f10+ ids, continuation lists and unworded walks; 11 does not run f03-06's tests
 7. [p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 1, findings 4-5](#p5-03-plan-f04-validatorf2-never-shown-not-pictographic-round-1-findings-4-5) — `validator`, `languages`: default-ignorables unjudged, a fail half with no named font; both fixed by that card's round 1 fix
 8. [p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2, findings 1-5](#p5-03-plan-f04-validatorf2-never-shown-not-pictographic-round-2-findings-1-5) — `validator`, `languages`: bidi controls pass as default-ignorable, other-script letters pass where fonts draw them (for `p5-08`), the real render needs Typst in `validator`'s tests, an f11 list unaccounted; Low: Hangul fillers, private use
+9. [p5-11-planning-gate round 1, finding 5](#p5-11-planning-gate-round-1-finding-5) — `validator`: `क्षत्रिय` counted as 4 grapheme clusters in `p6-f04-08` AC3; no segmentation gives 4
 
 ## How to use this list
 
@@ -237,3 +238,14 @@ finding 2 also `p6-f04-13` AC4).
 | 3 | Medium | board/todo/p6-f04-11-characters-show.md:43 (AC5); architecture/module-map.md:82 (`validator` may not call `render`) | AC5's real render can be done: `p6-f03-05` is upstream through 09, and `--format png` is a Typst CLI option. But `render` returns only a PDF and is not one of `validator`'s allowed calls. So 11's test has to spawn Typst itself, write Typst markup, and find the pinned binary. That is engine knowledge in `validator`'s tests (ADR 0003 D2: "No Typst string … crosses `render/index.ts`"), or a reach into `render`'s internals for the binary path. Also, a difference found "goes to the handoff log and plan Risk 4": the card can still close with rule (a) unproven. | If Typst draws a `.notdef` box for an unmapped U+FE0F, "♥️" prints as "♥□". 11 still closes with AC5 marked met and `characters` passing the box, which breaks f04 AC15. |
 | 4 | Medium | plans/feature-04-validator.md:130 (f11 "skipped … no tag"); board/todo/p6-f04-11-characters-show.md:65 ("the six above") | known-issues-f11.md §p5-09-plan-f11-admin round 1 is tagged `languages`. It was added at db9ccc8 (2026-12-29 08:00), before both rounds of this card. It is neither loaded nor listed as skipped with a tag reason. The fix did not cause this. Its finding 4 (a state label `refunded-by-admin` in `languages`) has no bearing on `characters`. | No failure scenario identified for card 11. A later checker cannot tell a deliberate skip from a missed list. |
 | 5 | Low | plans/feature-04-validator.md:58; card 11:31 | "The shaper hides it" is not true of every default-ignorable code point. HarfBuzz deliberately leaves the Hangul fillers U+115F, U+1160, U+3164 and U+FFA0 visible, and rustybuzz copies HarfBuzz. U+00AD shows as a hyphen at a line break, which is correct. The private-use refusal is also gone, so a theme font that maps private-use code points (Apple fonts map U+F8FF) passes a stray one and draws an unrelated glyph. | Unmapped U+3164 prints as a box and passes. There is no realistic source in English or Hindi text. |
+
+## p5-11-planning-gate round 1, finding 5
+
+Source: review of p5-11-planning-gate round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 `xhigh`, FAIL), verbatim on
+`board/*/p5-11-planning-gate.md` §Review. Copied word for word (`review-loop.md` §Follow-up cards); not fixed by that card,
+which fixed Highs 1-4 only (the coordinator's word).
+Modules: `validator` (`module-map.md`; the finding is `p6-f04-08` AC3's worked example of the readability check).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Medium | board/todo/p6-f04-08-readability-check.md:41 | AC3's worked example is wrong: "`क्षत्रिय` is 4 letters", counted "as grapheme clusters". It is 3 clusters under current Unicode (Node `Intl.Segmenter`, ICU 78 / Unicode 17: क्ष, त्रि, य) and 5 under the rules before Unicode 15.1. No segmentation gives 4. The packet's vagueness check reads a criterion's form, not its content. | The implementer counts with `Intl.Segmenter`, as the criterion says, gets 3, and the test the criterion dictates fails. The card then either hard-codes the count to reach 4 or departs from its AC, and its reviewer FAILs it. |

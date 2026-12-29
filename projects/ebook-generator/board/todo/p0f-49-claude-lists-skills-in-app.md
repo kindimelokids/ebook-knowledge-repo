@@ -4,7 +4,7 @@ title: See a Claude Code session in ebook-app list the six skills, and correct p
 phase: 0
 agent: e2e-tester
 status: todo
-modules: []
+modules: [projects/ebook-generator/board/any-tool-dry-run-report.md, projects/ebook-generator/board/done/p0f-47-any-agent-setup.md]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
@@ -63,3 +63,4 @@ created: 2026-12-22
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `projects/ebook-generator/board/any-tool-dry-run-report.md`, `projects/ebook-generator/board/done/p0f-47-any-agent-setup.md`, because AC1-AC4 write the dry-run report and correct p0f-47's AC6 tick. No criterion changed.

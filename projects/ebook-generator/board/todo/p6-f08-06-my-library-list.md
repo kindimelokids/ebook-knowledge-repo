@@ -52,7 +52,7 @@ created: 2026-12-29
 | `projects/ebook-generator/plans/feature-08-library.md` §Library interface (rows 4, 6, 7), §Risks rows 6, 8, 9, 19 | the calls; the AC4 reading; terms; balance later |
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC1-AC4, AC6, AC11, AC12, AC21), §Assumptions (A7), §Open questions (D5, D7) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC16) | no book from a failed order |
-| `projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md` §Acceptance criteria | the screen this card extends |
+| `projects/ebook-generator/board/done/p6-f03-15-library-being-made.md` §Acceptance criteria | the screen this card extends |
 | `projects/ebook-generator/specs/SPEC.md` §Core flows (F8, the R21 sentence) | what the terms say |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `orders`) | interfaces |
 | `projects/ebook-generator/design/app/direction-2/a11-my-library.html` (`#s-empty`, `#s-progress`, `#s-success`, `#s-phone`) | A11 |
@@ -87,3 +87,4 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8; known-issues-f05 §6. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

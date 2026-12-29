@@ -51,7 +51,7 @@ When an order's book is delivered, the user gets one ready notice, by email (the
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`JobSucceeded`) | what the handler receives |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC8, AC13, AC17), §Open questions (D5) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md` §Acceptance criteria | the handler this card extends |
+| `projects/ebook-generator/board/done/p6-f02-14-deadlines-and-delay-notice.md` §Acceptance criteria | the handler this card extends |
 | `projects/ebook-generator/design/app/direction-2/a18-notices.html` | A18: the notices and their list |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `notifications`) | interfaces |
@@ -77,3 +77,4 @@ Known-issues lists by the rule for `orders`, `notifications`, `languages`, `ui-k
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-14`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

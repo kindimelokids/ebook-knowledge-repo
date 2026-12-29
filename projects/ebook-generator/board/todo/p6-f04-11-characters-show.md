@@ -52,8 +52,8 @@ The `characters` free check fails the part holding a character the book cannot s
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `languages.badChars`, `characters`), §Risks (row 4) | the one rule, the options weighed, the split with `p5-08` |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §B. Free checks (AC15) | the behaviour |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3) | `RenderInput` names the font files; fonts only from the theme, no emoji font |
-| `projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md` §Acceptance criteria (AC2) | the Typst binary and font flags AC5's render uses |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite AC3 keeps passing |
+| `projects/ebook-generator/board/done/p6-f03-05-render-screen-pdf.md` §Acceptance criteria (AC2) | the Typst binary and font flags AC5's render uses |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite AC3 keeps passing |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `languages`, `layout`), §Allowed calls (row `validator`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
@@ -86,3 +86,4 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `p5-03-plan-f04-validator.f2-never-shown-not-pictographic`: `badChars` refuses only emoji that never render as text (`Emoji_Presentation` unless U+FE0E follows, U+FE0F sequences, ZWJ outside letters), no `Extended_Pictographic`; AC2 tests © ® ™ ↔ ✔ ▶ ♥ ☎ in English and Hindi. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `.f2-never-shown-not-pictographic` round 1 fix: one rule for every code point (default-ignorables never fail; any other fails only when no theme font maps it, named by its code point); no class refuses; AC5 checks with one real Typst render that the shaper hides U+FE0F and the joiners. Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC1's other-script cases (Tamil in a Hindi book, Devanagari in an English book) moved out to `p6-f12-02`'s `language` check, and AC5 narrowed to what this card's code proves (rule (a)'s list as a unit test; the real render is `p6-f12-04` AC2-AC3's), as `plans/feature-12-languages.md` Risk 17 and Risk 5 ask (known-issues-f12 round 1 finding 11). No other criterion changed; the f04 plan's lines :58, :59, :166 and Risk 4 point the same way.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-05`, `p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -53,7 +53,7 @@ When a Course book's content holds a `disclaimerPage`, `layout.compose(content, 
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §A. Parts and page order, every type (AC8) | where the page goes |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §E. Disclaimer page (AC26) | one wording per kind, or all three |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 5) | `RenderInput`, overflow |
-| `projects/ebook-generator/board/todo/p6-f03-04-compose-course-book.md` §Acceptance criteria | the compose this card extends |
+| `projects/ebook-generator/board/done/p6-f03-04-compose-course-book.md` §Acceptance criteria | the compose this card extends |
 | `projects/ebook-generator/architecture/book-schema.md` §Parts of a book: stored or composed | the page is stored, not composed |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `layout`) | interface |
 | `projects/ebook-generator/adr/known-issues-adr.md` §6 | by the rule (tagged `layout`); accounted in the plan |
@@ -81,3 +81,4 @@ Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two section
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-04`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

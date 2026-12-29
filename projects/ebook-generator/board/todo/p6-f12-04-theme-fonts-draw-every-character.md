@@ -75,8 +75,8 @@ font samples. The test runs on every font change, so the production fonts (plan 
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC18, AC19) | the behaviour |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3, 6), §Consequences | `RenderInput`, fonts only from the theme, the book language |
 | `projects/ebook-generator/design/book-themes/indian-languages/tokens.md` | the Hindi faces |
-| `projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md` §Acceptance criteria (AC2, AC5) | the render, the pinned binary |
-| `projects/ebook-generator/board/todo/p6-f04-11-characters-show.md` §Acceptance criteria | the check whose rule AC3 proves |
+| `projects/ebook-generator/board/done/p6-f03-05-render-screen-pdf.md` §Acceptance criteria (AC2, AC5) | the render, the pinned binary |
+| `projects/ebook-generator/board/done/p6-f04-11-characters-show.md` §Acceptance criteria | the check whose rule AC3 proves |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `layout`, `render`, `languages`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m6 is AC2; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, finding 6 (`layout`): open, for the Urdu launch |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 2, findings 3-6; §…f2-never-shown-not-pictographic round 2, findings 1-5 | by the rule (tagged `layout`; `languages`, read for findings 1, 3 and 5); §8 findings 1 and 3 are AC4 and AC2-AC3 |
@@ -105,3 +105,4 @@ Known-issues lists by the rule for `layout`, `tests/f12-fonts`, `package.json` (
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-05`, `p6-f04-11`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

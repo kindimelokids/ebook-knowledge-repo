@@ -71,8 +71,8 @@ switcher on every public page lists English and हिन्दी, and the one 
 | `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (rows `pickLang`, cookie, `POST /api/lang`, switcher), §Risks (rows 6, 11, 12, 19) | the shapes and the options weighed |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC1-AC3) | the behaviour |
 | `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (rows `session`, `profile`), §Risks (row 3) | the session's language; the stand-in user |
-| `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria (AC1, AC3, AC4, AC5) | offered languages, the visitor case, the browser rule, phone views |
-| `projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md` §Acceptance criteria (AC1-AC3, AC5) | the sign-in screens, their picker, the stand-in |
+| `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria (AC1, AC3, AC4, AC5) | offered languages, the visitor case, the browser rule, phone views |
+| `projects/ebook-generator/board/done/p6-f01-06-sign-in-screens.md` §Acceptance criteria (AC1-AC3, AC5) | the sign-in screens, their picker, the stand-in |
 | `projects/ebook-generator/design/app/direction-2/a01-public-home.html` (`#s-success`, `#s-loading`, `#s-phone`) | the home page and the switcher |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `languages`, `ui-kit`, `accounts`, `app`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m7 is AC1; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 7, 13 (`accounts`, `app`, `ui-kit`): 13 is AC2 |
@@ -107,3 +107,4 @@ eleven above.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-06`, `p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

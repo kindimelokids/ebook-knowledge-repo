@@ -5,7 +5,7 @@ phase: 5
 agent: orchestrator
 reviewer: reviewer-plan
 status: in-progress
-modules: [projects/ebook-generator/plans/phase-5-gate.md]
+modules: [projects/ebook-generator/plans/phase-5-gate.md, projects/ebook-generator/board/todo]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
@@ -38,7 +38,7 @@ The gate itself needs no owner sign-off by KICKOFF, but the bulk-review answers 
 ## Acceptance criteria
 
 - [x] AC1 — The packet lists each Phase 5 card with its closing verdict and the commit that holds it. That covers `p5-01`…`p5-10` and every fix card. It also gives each plan's file, line count and cards cut, and the total number of `p6-` cards.
-- [ ] AC2 — "No overlapping tasks" is shown by a re-run, at the packet's HEAD, of two checks, with the command and output summary committed in the packet:
+- [x] AC2 — "No overlapping tasks" is shown by a re-run, at the packet's HEAD, of two checks, with the command and output summary committed in the packet:
   - the exclusivity script over all open cards, with parent and child paths shared: no unordered pair involving a `p6-` card, no cycle, no missing dependency;
   - the suite-walk closure check, which handles ranges, continuation lists and f10+ ids: 0 violations.
 
@@ -89,22 +89,31 @@ The gate itself needs no owner sign-off by KICKOFF, but the bulk-review answers 
 ## Pre-flight
 
 - [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29 (a gate packet: no plan is changed, so
-  the per-plan items are walked over the 103 `p6-` cards instead: collision check first (`excl.py`), every card's fields,
-  ≤5 criteria, modules from the map, Files to load are files, dependencies exist; the known-issues rule by
-  `known-issues-rule.sh`), 4 items fixed: `p6-f05-08` AC1-AC4 put in Given/when/then form (handoff log); the walk
-  reader taught bare range ends (`f11-09..11`); the review-depth rule narrowed to money-moving code (6 excused, listed);
-  Files to load checked as files, not directories.
+  the per-plan items are walked over the 103 `p6-` cards and every open card instead: collision check first (`excl.py`),
+  every card's fields, ≤5 criteria, modules from the map, Files to load are files, dependencies exist; the known-issues
+  rule by `known-issues-rule.sh`). First pass: 4 items fixed (`p6-f05-08` criteria form; bare range ends in the walk
+  reader; review depth narrowed to money-moving code; directories refused). Round 1 fix: Highs 1-4 fixed as below;
+  Mediums 5-8 and Lows 9-11 filed word for word (finding 5 in `specs/features/known-issues-f04.md`, 6-11 in
+  `plans/known-issues-plans.md`), not fixed (the coordinator's word).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
 | AC1 | `plans/phase-5-gate.md` §6: 17 cards (10 + 7 fix cards) with closing rounds and release commits; 9 plans with lines and cards; 103 `p6-` cards | yes |
-| AC2 | §3: `excl.py` 129 open cards, 0 pairs with a `p6-` card, 0 cycles, 0 missing; 7 factory pairs each explained. `walk.py` 67 walks, **3 hits, all `p6-f05-11` AC5** (pre-existing, `p5-10` round 1 finding 5); `walk_selftest.py` 9 cases pass | **partly**: exclusivity yes; walk has 3 hits, not 0. Both fixes change a criterion or the f05 plan's order, outside this card (Out of scope); carried as owner item 22 with the fix taken, and a §5 follow-up |
-| AC3 | §4: `fields.py` over 103 cards, 512 criteria, 1,224 paths: 0 failing; `p6-f05-08` fixed and logged in its handoff log | yes |
-| AC4 | §1: 22 items in four groups (money 1-9, quality 10-16, legal and wording 17-20, process 21-22), each with source and Taken; SIGN-OFF §6 rows in items 1-2, 4, 12-17, 19-20; cost-model §10 rows 1-4, 6, 8, 10-12; HANDOFF items 8-11, 17-18; ends with the question | yes |
-| AC5 | §5: `p6-f02-01` first and only claimable; `p0f-61` before any split; `p0f-26`, `p0f-57`; follow-ups to seed; packet 293 lines with INDEX | yes |
+| AC2 | §3: `excl.py` 130 open cards, 0 pairs with a `p6-` card, 0 cycles, 0 missing, 0 `modules: []`; 35 factory pairs, each sharing an exact module string so `claim.sh` holds it (table). `walk.py` 65 walks, **0 violations** after `p6-f05-11` AC5 was narrowed to its closure (High 1); `walk_selftest.py` 8 strings pass. High 4: 8 factory cards given modules, 3 pairs ordered | yes |
+| AC3 | §4: `fields.py` over 103 cards, 512 criteria, 1,435 rows, 1,463 paths judged at claim time: 0 failing. High 2: 79 upstream `board/todo/` paths in 52 cards rewritten to `board/done/`, each logged; the reader takes every path of a row | yes |
+| AC4 | §1: 33 items (money 1-10, quality 11-20, legal and wording 21-26, process 27-33), each with source and Taken. SIGN-OFF §6 in items 1-2, 4, 13-14, 18-21, 23-24; cost-model §10 rows 1-4, 6, 8, 10-12; HANDOFF items 8-9, 11-12, 21-22; High 3: the three chain rules (29-31, with the "however long that takes" cost) and the 24 plan rows `delegated.py` finds outside SIGN-OFF §6 (8, 10, 15-17, 25-26, 32-33); item 28 restated (High 1); ends with the question | yes |
+| AC5 | §5: `p6-f02-01` first and only claimable; `p0f-61` before any split; follow-ups to seed; packet 295 lines with INDEX | yes |
 
-Figures re-run: every count in §2-§6 from the scripts or `wc -l`/`find`; every money figure in §1 copied from the line
-named. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` exit 0 (run before release).
+Round 1 fixes:
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| High 1 | yes: `walk.py` 3 hits in `p6-f05-11` AC5 | AC5 lists only the 9 groups in its closure; its `p6-f09-11` load row dropped; owner-delegated, logged; item 28 rewritten without the false premise | `walk.py`: 0 violations |
+| High 2 | yes: the claim-time reader failed 79 paths in 52 cards | 79 paths `board/todo/` → `board/done/`, logged per card; reader takes every backticked path, trailing text allowed, and judges by closure | `fields.py`: 0 failing; 90 done/ paths in 58 cards |
+| High 3 | yes: `delegated.py` 24 of 59 delegated rows outside SIGN-OFF §6; the 3 chain rows absent | items 8, 10, 15-17, 25-26, 29-33 | `delegated.py` rows each mapped to an item (§2) |
+| High 4 | yes: `excl.py` listed 8 open cards with `modules: []` | modules given; `.f2`→`.f1`, `p0f-51`→`p0f-48`, `p0f-46`→`p0f-61`; logged per card | `excl.py`: 0 empty, 0 parent/child-only pairs, 0 with `p6-` |
+
+Figures re-run after the fixes. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` exit 0.
 
 ## Review
 
@@ -140,3 +149,5 @@ Notes: Scope: packet, card, frontmatter of all 129 open cards; scripted check of
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: packet written (`plans/phase-5-gate.md`, 293 lines; `plans/INDEX.md` row 10). AC3 fix: `p6-f05-08` criteria framed as Given/when/then (logged on that card). AC2 walk: 3 hits in `p6-f05-11` AC5 left open as owner item 22. Scripts in `/private/tmp/claude-501/s/911132847170/scratchpad/p511/`. Next: review by `reviewer-plan`, Opus 5.5 `xhigh`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). Phase 5 gate packet: 0 p6 overlaps, 3 walk hits in p6-f05-11 AC5 (owner item 22), 0 vague cards after p6-f05-08 fix, 22 bulk-review items
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix Highs 1-4
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL (Highs 1-4). `modules` widened to add `projects/ebook-generator/board/todo`, on the coordinator's authority, for the round-1 edits to open cards (each marked "coordinator edit 2026-12-29 (p5-11 round 1)" in its handoff log).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs 1-4 fixed (Pre-flight table); Mediums and Lows filed. Next: round 2 by a fresh `reviewer-plan`, Opus 5.5 `xhigh`.

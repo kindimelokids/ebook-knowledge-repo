@@ -4,7 +4,7 @@ title: Three small gaps in the any-tool documents
 phase: 0
 agent: janitor
 status: todo
-modules: []
+modules: [factory/agents/researcher.md, factory/INDEX.md, factory/standards/review-loop.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 repo: knowledge-repo
 severity: Low
@@ -62,3 +62,4 @@ Three Low findings from `p0f-47`'s round 1, each in a document a tool other than
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/agents/researcher.md`, `factory/INDEX.md`, `factory/standards/review-loop.md`, `projects/ebook-generator/board/HANDOFF.md`, because AC1 edits researcher.md or factory/INDEX.md, AC2 review-loop.md, AC3 HANDOFF.md §How to start a session. No criterion changed.

@@ -52,8 +52,8 @@ Inside an order's attempt, `generation` builds the book's `disclaimerPage` from 
 | `projects/ebook-generator/plans/feature-04-validator.md` §Phase table, §Validator interface | the rule, `ctx`, check names |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts, §E. Disclaimer page, §Open questions (D7, D10) | the behaviour |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | `freeChecks`, `judge`, `render`, `jobSpec.profile` |
-| `projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md` §Acceptance criteria | the fit this card reuses |
-| `projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria | the check loop this card extends |
+| `projects/ebook-generator/board/done/p6-f03-10-attempt-makes-book.md` §Acceptance criteria | the fit this card reuses |
+| `projects/ebook-generator/board/done/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria | the check loop this card extends |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `content-policy`), §Allowed calls (row `generation`), §Rules every module keeps (6, 9) | interfaces, no render in a `db.tx` |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §6 | AC3 |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` INDEX only | the feature's list; every entry is accounted in the plan |
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the six abo
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 2): AC5's `page:<n>` clause moved to `p6-f04-07` AC3; Files to load gains the plan's round 1 known-issues section. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-10`, `p6-f03-11`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

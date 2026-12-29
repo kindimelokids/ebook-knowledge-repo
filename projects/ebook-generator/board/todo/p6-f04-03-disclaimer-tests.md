@@ -54,7 +54,7 @@ A suite in `ebook-app/tests/f04-disclaimer` that fails today and states the disc
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §E. Disclaimer page, §Open questions (D2, D7) | the behaviour |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `Profile`, `DisclaimerPage`, `DisclaimerMatchesOrder` (read with a line limit) | what valid content holds |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | `start`, `status`, `JobSucceeded`, `freeChecks`, `judge` |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the fakes and how a suite drives a job |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the fakes and how a suite drives a job |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`, `generation`); accounted in the plan |
@@ -78,3 +78,4 @@ Known-issues lists by the rule for the suite's subjects, `validator` and `genera
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

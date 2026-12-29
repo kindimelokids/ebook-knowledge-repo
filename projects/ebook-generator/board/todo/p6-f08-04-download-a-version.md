@@ -53,7 +53,7 @@ The owner of a version gets from `POST /api/library/download` a link that serves
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC7-AC13), §Open questions (D2, D6) | the behaviour |
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Decision (2, 3, 5) | never-overwritten keys; the link and the 60 s address; the boundary |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `blob-store`, `app`), §Rules every module keeps (1-4, 9) | interfaces and rules |
-| `projects/ebook-generator/board/todo/p6-f08-01-download-link-tests.md` §Acceptance criteria | the suite to pass |
+| `projects/ebook-generator/board/done/p6-f08-01-download-link-tests.md` §Acceptance criteria | the suite to pass |
 | `projects/ebook-generator/design/app/direction-2/a13-link-or-access-refused.html` (`#s-recov`, `#s-fatal`, `#s-phone`) | A13 |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); l1 is AC3; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
@@ -86,3 +86,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app`, `languages`, 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

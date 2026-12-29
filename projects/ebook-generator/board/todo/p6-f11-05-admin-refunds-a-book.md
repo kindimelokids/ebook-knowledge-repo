@@ -72,7 +72,7 @@ the failing tests this card makes pass.
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria (AC23-AC25, AC33, AC34) | the behaviour |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule, §Refunds: the billing.refunds queue (Issuing steps 1-3), §The stop and the failure bound (the 6-month limit) | the call outside the transaction; the age mark |
 | `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface (rows `billing.refund`, `billing.payment`, User notices) | the calls this card makes |
-| `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | F3's refund and its notice's bank-time words |
+| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | F3's refund and its notice's bank-time words |
 | `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (4) | normal refunds, from the balance |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`, `admin`), §Allowed calls (rows `orders`, `admin`), §Rules every module keeps (2, 9) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b15-admin-book.html` (the refund outcomes) | the screen |
@@ -99,3 +99,4 @@ the failing tests this card makes pass.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

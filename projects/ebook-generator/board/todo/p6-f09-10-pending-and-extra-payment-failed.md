@@ -63,7 +63,7 @@ the card before this one on `billing`, `orders` and `languages`; through it this
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks row 3 | the notice keys; D1 |
 | `projects/ebook-generator/specs/features/feature-09-payments.md` §Acceptance criteria (AC20, AC21), §Assumptions (A7, A10), §States and edge cases, §Open questions (Q12, Q14, D1) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | the pay screen and handlers this card extends |
+| `projects/ebook-generator/board/done/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | the pay screen and handlers this card extends |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `billing`, `orders`), §Allowed calls (`orders` row) | boundaries |
 | `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (2) | one provider order per attempt |
 | `projects/ebook-generator/design/app/direction-2/b05-pay.html` (`#s-progress`, `#s-recov`, `#s-phone`) | the screen |
@@ -94,3 +94,4 @@ the card before this one on `billing`, `orders` and `languages`; through it this
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Out of scope pointer: `billing.recheck` goes to account deletion's plan (f11 plan Risks 10-11). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-11`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

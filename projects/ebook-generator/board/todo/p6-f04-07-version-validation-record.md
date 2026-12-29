@@ -51,8 +51,8 @@ The check record `generation` passes to `library.addVersion` becomes the plan's 
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `ValidationRecord`, failed attempt) | the exact record |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts (AC18, AC19, AC22), §F. Success and record (AC28) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria (AC3) | the save this card extends |
-| `projects/ebook-generator/board/todo/p6-f04-09-template-check.md` §Acceptance criteria (AC2, AC4) | what makes `template` fail or answer `not-checked` |
+| `projects/ebook-generator/board/done/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria (AC3) | the save this card extends |
+| `projects/ebook-generator/board/done/p6-f04-09-template-check.md` §Acceptance criteria (AC2, AC4) | what makes `template` fail or answer `not-checked` |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §Open questions (D10) | a template difference fails the attempt |
 | `projects/ebook-generator/adr/0005-image-ai.md` §Decision (7) | stand-in pictures |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `library`), §Rules every module keeps (6) | the version's check record |
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the six abo
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 2): now depends on `p6-f04-09` so AC4 tests real `readability` and `template` rows; AC3 takes the `page:<n>` failure from `p6-f04-05`; id kept (`p6-f05-09` depends on it). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-11`, `p6-f04-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

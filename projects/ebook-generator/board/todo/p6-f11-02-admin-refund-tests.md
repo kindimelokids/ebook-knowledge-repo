@@ -71,7 +71,7 @@ refund itself, none inside the deciding transaction), so they are written first,
 | `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface | `refund`, `payment`, the fake provider's answers |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule, §The stop and the failure bound (the 6-month limit) | no call in the transaction; the age mark |
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria (AC23-AC25, AC33, AC34) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | F3's refund the suite races |
+| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | F3's refund the suite races |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole | the feature's list; every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10 | finding 5 (imports before their module exists) is AC1's rule |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §risk-001…m1 round 2, findings 2-5; §risk-001…m1 round 1, findings 2-5 | `billing`'s refund rows the fixtures drive; accounted in the plan |
@@ -93,3 +93,4 @@ refund itself, none inside the deciding transaction), so they are written first,
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

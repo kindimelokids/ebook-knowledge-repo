@@ -64,8 +64,8 @@ language; `messaging` was last changed by `p6-f01-04`, in its closure, and the s
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC7) | the behaviour |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` §Fonts | `--font-ui`, `--font-display`, `--font-hindi`, `--lh-hindi` |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (1, 2) | email parts, charset, `lang` and `dir` |
-| `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | the local log, the notice |
-| `projects/ebook-generator/board/todo/p6-f12-06-change-app-language.md` §Acceptance criteria (AC1) | switching a test user's language |
+| `projects/ebook-generator/board/done/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | the local log, the notice |
+| `projects/ebook-generator/board/done/p6-f12-06-change-app-language.md` §Acceptance criteria (AC1) | switching a test user's language |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `ui-kit`, `messaging`, `languages`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 8, 13 (`messaging`, `app`, `ui-kit`): accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §5 | by the rule (tagged `messaging`); accounted in the plan |
@@ -95,3 +95,4 @@ Known-issues lists by the rule for `app`, `ui-kit`, `messaging` (re-run 2026-12-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-09`, `p6-f12-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

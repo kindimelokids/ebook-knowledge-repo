@@ -62,7 +62,7 @@ It is the evidence that the core part of feature 11 works as one, written as a s
 | `projects/ebook-generator/plans/feature-11-admin.md` §Phase table, §Feature criteria covered, §Risks row 15 | what the walk covers; signing in as the admin |
 | `projects/ebook-generator/specs/features/feature-11-admin.md` §Acceptance criteria | the behaviour |
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N4) | every order ends delivered or refunded |
-| `projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md` §Acceptance criteria | how a late order is made |
+| `projects/ebook-generator/board/done/p6-f03-16-every-order-ends-e2e.md` §Acceptance criteria | how a late order is made |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole | the feature's list; accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10 | finding 3 is AC4 |
 
@@ -83,3 +83,4 @@ It is the evidence that the core part of feature 11 works as one, written as a s
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-16`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

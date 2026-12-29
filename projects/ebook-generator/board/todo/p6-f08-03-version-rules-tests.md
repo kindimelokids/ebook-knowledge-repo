@@ -54,7 +54,7 @@ Tests before code for module-map rule 6 as `library.addVersion` keeps it over ev
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, disclaimer rule, `ValidationRecord`) | `ctx`, the rule, the record |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (rows `addVersion`, `seal`), §Risks row 3 | the save and the seal it must keep |
 | `projects/ebook-generator/architecture/book-schema.md` §Versioning, §What the schema does not check | what a version holds; the page put in by the caller |
-| `projects/ebook-generator/board/todo/p6-f04-09-template-check.md` §Acceptance criteria (AC4) | `template` with a render fake |
+| `projects/ebook-generator/board/done/p6-f04-09-template-check.md` §Acceptance criteria (AC4) | `template` with a render fake |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule (tagged `library`); §9 finding 2 (read after the lock) bears on AC3, AC4 |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -79,3 +79,4 @@ Known-issues lists by the rule for `library` (re-run 2026-12-29): the 4 above; n
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f04-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

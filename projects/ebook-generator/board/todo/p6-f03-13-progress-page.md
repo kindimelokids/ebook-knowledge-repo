@@ -51,7 +51,7 @@ The order's page (A10: the record from `p6-f02-12`, the ended state from `p6-f02
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`status`), §Risks row 18 | what the page reads; m |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC1-AC4, AC11, AC12, AC16, AC17), §Open questions (D1-D4) | the behaviour |
-| `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the ended state already on the page |
+| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the ended state already on the page |
 | `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` | A10: progress, attempt, recov, fatal, success |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`), §Allowed calls (row `orders`) | interfaces |
@@ -79,3 +79,4 @@ Known-issues lists by the rule for `orders`, `languages`, `ui-kit`, `app` (re-ru
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 1: AC1 names where m comes from.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC1's m is status's images.total, max(T, 1 + chapters) (plan Risk 18 (c)).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

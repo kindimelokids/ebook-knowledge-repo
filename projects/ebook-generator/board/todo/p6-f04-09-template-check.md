@@ -53,9 +53,9 @@ The `template` free check compares every page of the screen PDF (`ctx.files.scre
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §B. Free checks (AC14), §Open questions (D10) | the behaviour |
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N5) | zero pages differ |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2) | what `RenderInput` holds |
-| `projects/ebook-generator/board/todo/p6-f03-04-compose-course-book.md` §Acceptance criteria | the resolved tokens and fonts |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite and fakes AC5 keeps passing |
-| `projects/ebook-generator/board/todo/p6-f04-03-disclaimer-tests.md` §Acceptance criteria | G1 and G2, which AC5 keeps passing |
+| `projects/ebook-generator/board/done/p6-f03-04-compose-course-book.md` §Acceptance criteria | the resolved tokens and fonts |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite and fakes AC5 keeps passing |
+| `projects/ebook-generator/board/done/p6-f04-03-disclaimer-tests.md` §Acceptance criteria | G1 and G2, which AC5 keeps passing |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `layout`), §Allowed calls (row `validator`) | the call |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
@@ -83,3 +83,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the three ab
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 1): AC4 says what `template` does with a render fake's bytes (`not-checked`), AC5 walks every earlier suite forward; old AC3 and AC5 merged. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `p5-03-plan-f04-validator.f1-suite-walk-upstream-only`: depends on `p6-f04-05` too, and AC5 names only upstream cards' tests (no `p6-f04-07`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 3 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-04`, `p6-f03-08`, `p6-f04-03`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

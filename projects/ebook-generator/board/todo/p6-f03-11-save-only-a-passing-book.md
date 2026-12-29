@@ -50,7 +50,7 @@ After the render, the attempt runs the free checks and the AI judge; a failing p
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks row 3 | checks, save, status; the one decider |
-| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
+| `projects/ebook-generator/board/done/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC7, AC11, AC16) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts | regeneration and the attempt's failure |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `validator`, `library`), §Rules every module keeps (6, 9) | interfaces, no save in a tx |
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC3 saves in `library`'s own transaction, then records success under the job's lock; AC4 `sealed` (plan Risk 3 (g)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read) and Medium 1 (the `endAt` timer's queue and bound against AC15/Q9) must be settled by this card's author and reviewer.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-04-validator.md` §Validator interface (f04 plan Risk 8). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.

@@ -4,7 +4,7 @@ title: Close the holes in any-tool.sh's Claude-name check
 phase: 0
 agent: implementer
 status: todo
-modules: []
+modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
@@ -62,3 +62,4 @@ created: 2026-12-22
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/tests/any-tool.sh`, because AC1-AC3 change any-tool.sh. No criterion changed.
