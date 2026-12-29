@@ -274,3 +274,16 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
   to `review/` for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). adapted to map-sync and ADR 0010; app 2ab29a2; 68 of 68 fail naming the missing module
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: coordinator note (tests/PENDING decision, 2026-12-29): at closure this card's branch merges normally, after `p6-f02-pending-test-suites` lands; its PENDING line (`tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`) is already planned there. This supersedes any "not merged at closure" note on this card.
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| refunds-out-and-alert-key | `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
