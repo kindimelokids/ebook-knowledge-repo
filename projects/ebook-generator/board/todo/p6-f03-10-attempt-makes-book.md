@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf]
+depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -86,3 +86,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 1: AC1 cites the catalog's per-tier image count.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: Goal, AC1 and AC4 make m = max(imageCount, 1 + chapters), required pictures first (plan Risk 18 (c)); loads feature-05 §G.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC1's outline holds at most `chapterCap` chapters (plan Risk 18 (e)).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 Medium 2, at the coordinator's request): now depends on `p6-f03-book-model-version-time`, which builds `book-model.versionTime(ms)`; this card stamps each version's `createdAt` with it from its injected `now()` and sets `copyrightPage.year` from the same value (map row `book-model`; choices A24). No criterion changed.

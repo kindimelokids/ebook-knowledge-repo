@@ -76,7 +76,7 @@ refuses a stand-in (f01 plan Risks 2, 3, 7). The setting's exact name is the car
 | `BLOB_LOCAL_SIGNING_KEY` | `blob-store`'s local adapter | a random key per process, never a refusal | f08 plan Risk 4 |
 | the stand-in user's local switch | `accounts.session` | on in the test runner, off in local development from `p6-f01-06` | f01 plan Risk 3 |
 | the Google fake, the bot-check stand-in | `accounts`' adapters | refused outside local mode | f01 plan Risks 2, 7 |
-| the disclaimer wordings in force (not a setting: data) | the start-up of the web process (`src/instrumentation.ts`) and of the worker (its entry), after `db.connect` and `content-policy`'s `setup()`: `draftsInForce(<now, ISO 8601>)` | each kind and language still on a `draft` wording is named; a warning locally, and start-up refuses outside local mode until the owner's approved wordings are in force. Card: none yet, [known-issues-architecture-part2.md](known-issues-architecture-part2.md) | map A25; `p6-f04-01-dated-disclaimer-wording.m1-gathered` AC1 |
+| the disclaimer wordings in force (not a setting: data) | the start-up of the web process (`src/instrumentation.ts`) and of the worker (its entry), after `db.connect` and `content-policy`'s `setup()`: `draftsInForce(<now, ISO 8601>)` | each kind and language still on a `draft` wording is named; a warning locally, and start-up refuses outside local mode until the owner's approved wordings are in force. Cards: the web process, `p6-f04-01-dated-disclaimer-wording.m2-gathered` AC1; the worker entry, none yet ([known-issues-architecture-part2.md](known-issues-architecture-part2.md) open item 1) | map A25; `p6-f04-01-dated-disclaimer-wording.m1-gathered` AC1 |
 
 ## Commands
 

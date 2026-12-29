@@ -7,7 +7,7 @@
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
 2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, or editing a root config file
-3. [A23-A26: the second map sync](#a23-a26-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, or `orders.draft`
+3. [A23-A27: the second map sync](#a23-a27-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, `orders.draft`, or `catalog`'s page span
 4. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
 ## A16-A21: f02 as built, and what its test cards assumed
@@ -64,7 +64,7 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   module owns is held apart from a parallel card only when each card names it; one name for the folder is simpler.
   Would change: a piece of glue that decides something (a rule, a price, a refusal) moves into its module.
 
-## A23-A26: the second map sync
+## A23-A27: the second map sync
 
 Author `p6-f02-map-sync-2`, 2026-12-29, from ebook-app master `ebe800b` (`tests/f02-pay`, `tests/f02-quote`, `db`,
 `content-policy`), `p6-f04-01-dated-disclaimer-wording.m1-gathered` (merged at `721b23a`) and the branch
@@ -91,9 +91,17 @@ does: [known-issues-architecture-part2.md](known-issues-architecture-part2.md).
   `validate(content, createdAt)`: the copyright year is the calendar year at the offset written in `createdAt`, not UTC,
   so a version made at 00:30 on 1 January in India says the new year (*coordinator decision 2026-12-29, owner-delegated:
   recommended option*). The maker of a version (`generation`'s attempt; `edits`) reads its clock once, has
-  `book-model.versionTime(ms)` write `createdAt` at India's offset `+05:30` (one place for the offset), sets `copyrightPage.year` from it and passes the same value to
+  `book-model.versionTime(ms)` write `createdAt` at India's offset `+05:30` (one place for the offset; built by
+  `p6-f03-book-model-version-time`), sets `copyrightPage.year` from it and passes the same value to
   `validator.freeChecks` (`ctx.createdAt`) and to `library.addVersion` (`{originRef, createdAt}`), which stores it and
-  reads no clock: one time for the check and the record. Beat: (a) `ai-text` keeps the check and `book-model` imports it
+  reads no clock: one time for the check and the record. **`ctx.createdAt` is required, fail-closed**: a missing or
+  malformed value makes the `schema` check fail, never `not-checked`, since under f04 plan Risk 12 a `not-checked`
+  result never sets `passed` false, and an omitted field would skip `validate` for the whole book (round 1 High 1;
+  *coordinator decision 2026-12-29, owner-delegated: recommended option*). Beat for that: (e) optional, `not-checked`
+  without it (the whole content gate silently skipped); (f) run the schema and table rules and leave only the year
+  rule `not-checked` (a wrong copyright year delivered, and a caller's omission still unreported); (g) answer
+  `unavailable` (closed too, but it names a caller's bug as an outage, so every attempt is spent on a fault no retry
+  fixes, and no failure names the `schema` check). Beat: (a) `ai-text` keeps the check and `book-model` imports it
   (upward, rank 0 → 2, against the rule); (b) a third module for the check alone (a module with no data and one user
   apart from its owner); (c) `library` stamps `createdAt` at its lock: the checked year and the stored one can differ
   across midnight on 31 December, and `p6-f03-02` AC3 says `library` reads no clock; (d) UTC: an Indian user's book
@@ -111,6 +119,14 @@ does: [known-issues-architecture-part2.md](known-issues-architecture-part2.md).
   the result to `draft`: a route could skip or forge it, `draft` would store no check, and the pay suite's 14 orders
   tests fail (`p6-f02-04…f1` round 1 finding 1); (b) the name `policy`: a change to `tests/f02-pay/support.ts:178`, held
   by no implementer, for no gain; (c) `contentPolicy` required: `tests/f02-quote` would need a test card's change.
+- **A27** A book's lowest page count is one product-wide constant, 24, in `catalog`'s code (the surface's 24-300 range),
+  not a tier's and never read from the seed or a table; `setTier` keeps its five fields and has no `minPages`; every
+  tier's span is 24 to its `maxPages` (`p6-f02-06` round 1 High 1; *coordinator decision 2026-12-29, owner-delegated:
+  recommended option*). The suites agree: `tests/f02-quote` refuses 23 for Basic and accepts 24 for both tiers. Beat:
+  (a) a per-tier `min_pages` column, seeded from `seed.json` as `p6-f02-06` built it: production never runs `seedLocal()`
+  (map row `catalog`), so on an unseeded database the first `setTier` has no lowest count to carry forward, and the five
+  fields cannot give one; (b) a sixth `setTier` field: a change to f11's admin interface and `p6-f11-03` for a number the
+  owner has never asked to vary by tier. Would change: the owner wants a tier whose books start above 24 pages.
 
 ## A1-A15: Phase 4 and the Phase 5 plans
 

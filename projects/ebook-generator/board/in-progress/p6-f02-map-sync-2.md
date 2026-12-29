@@ -70,6 +70,11 @@ ADRs are never edited.
   `schema` check gets `createdAt`; the copyright year is the calendar year at the offset written in `createdAt`, not
   UTC (coordinator decision 2026-12-29, owner-delegated: recommended option), recorded beside the row or in
   `module-map-choices.md`.
+- [x] AC8 — *(coordinator, 2026-12-29, from `p6-f02-06-catalog-quote` round 1 High 1)* The map does not say where a tier's
+  lowest page count lives, and the five-field `setTier` cannot set it. Coordinator decision 2026-12-29, owner-delegated,
+  recommended option: one product-wide constant, 24 (`module-map-surface.md`'s 24-300 range), held in `catalog`, not per
+  tier and never from the seed. Record it in the `catalog` row with a rejected alternative (a per-tier column, which
+  fails on an unseeded production database), and note that `setTier` has no `minPages` field.
 - [x] AC6 — Each change is recorded in `known-issues-architecture.md` under this card, and `p6-f02-07` and `p6-f02-11` name
   this card in `depends_on` (done when this card is filed).
 
@@ -96,6 +101,19 @@ ADRs are never edited.
   maker, `generation` and `edits`), so `book-model.versionTime(ms)` now writes it, and a boundary row names `book-model`.
   Responsibility sentences unchanged; `db.raw` returns `db`'s own type, no vendor type; no accepted ADR edited or
   contradicted (A23 follows ADR 0002 Decision 3 and ADR 0006 Decision 1). `known-issues-rule.sh` and `gate-records.sh` pass.
+  Round 1 fixes walked against the same checklist again on 2026-12-29, 0 more items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | module-map.md:61 (`orders`: `contentPolicy?`, `draft` runs `checkTopic`, `accept` fail-closed); choices :115 (A26); part2 :24; suites read: ebook-app `tests/f02-pay/support.ts:178`, `tests/f02-quote/support.ts:109` | yes |
+| AC2 | module-map.md:55 (`billing`: `claim` 07, `refundUnclaimed` 09-09), :110 (`orders` Subscribes to); part2 :25; `orders-pay.test.ts:215` | yes |
+| AC3 | module-map.md:61 (`listFor` built by `p6-f02-11`); plans/feature-08-library.md:55, :219; part2 :26 | yes |
+| AC4 | module-map.md:52 (`content-policy`: `{ai, now}`, refusals, `draftsInForce`, triggers 002/003); module-map-surface.md:79 (start-up: web `…m2-gathered` AC1, worker open); choices :109 (A25); part2 :27, :43 | yes |
+| AC5 | module-map.md:39 (`db.raw`), :40 (`jobs`), :81 (same-rank edge), :93 (`jobs` (0) row); choices :74 (A23); part2 :28, :44; builder `p6-f02-07` (`modules:` gains `db`) | yes |
+| AC6 | `grep '^depends_on' board/todo/p6-f02-07-per-book-payment.md board/todo/p6-f02-11-pay-accepts-order.md` both name this card; part2 records every change | yes |
+| AC7 | module-map.md:42 (`book-model`: schema check, `validate(content, createdAt)`, `versionTime`), :49, :98 (`ai-text`), :57 (`validator`: `ctx.createdAt` required, fail-closed), :59 (`library`: `{originRef, createdAt}`), :228, :230 (boundary rows); choices :89 (A24); part2 :29, :45; seeded `board/todo/p6-f03-book-model-version-time.md`, in `p6-f03-10`'s `depends_on` | yes |
+| AC8 | module-map.md:46 (`catalog`: lowest page count 24, one constant; `setTier` no `minPages`); choices :122 (A27); part2 :30; `tests/f02-quote/catalog-quote.test.ts:36-46` | yes |
+| all | `bash factory/scripts/tests/known-issues-rule.sh`, `bash factory/scripts/tests/gate-records.sh` exit 0; `wc -l` of every edited document ≤ 300, counts in architecture/INDEX.md | yes |
 
 ## Review
 
@@ -129,7 +147,7 @@ Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged un
   `card/p6-f04-01-dated-disclaimer-wording.m1-gathered` `17329f5` (merged at `721b23a` meanwhile) and `card/p6-f03-01-write-course-book` `7de23cc`.
   Map rows `db`, `jobs`, `book-model`, `ai-text`, `content-policy`, `validator`, `billing`, `library`, `orders`, the
   Allowed calls rule and rows, a boundary row; choices A23-A26 (each with what it beat); surface §Settings (the start-up
-  draft check). `known-issues-architecture.md` is at 300 lines, so this card's record opens
+  draft check). `known-issues-architecture.md` had 292 lines and this card's record would take it past 300, so the record opens
   `known-issues-architecture-part2.md`: per AC the decision, the rejected alternative, the builder; no suite change.
   Open items routed there: no card for the start-up `draftsInForce` call; pool size UNVERIFIED (07); `p6-f03-02`,
   `-06`, `-10`, `-11` card texts for `createdAt`. Outside `modules:`: `p6-f02-07` `modules:` gains `ebook-app/src/modules/db`
@@ -138,3 +156,12 @@ Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged un
   `book-model` → `ai-text` (rank 0 → 2) is removed by A24; nothing here adds an upward edge.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC7 ruled in the map (A23-A26); record in known-issues-architecture-part2; no suite change
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL: fix High 1, Mediums 2-6, Low 7
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, Opus 5.5 high): round 1 FAIL fixed, per the coordinator's
+  message. High 1: `ctx.createdAt` required, a missing or malformed one fails `schema` (coordinator decision,
+  owner-delegated: fail closed); A24 and the `validator` row rewritten with the three rejected options; dated notes on all
+  17 `board/todo` cards whose `freeChecks`/`addVersion` text lacks `createdAt` (part2 open item 3). Medium 2: seeded
+  `p6-f03-book-model-version-time` (not `…m-version-time`: `lib.sh` `chain_followup` reads a follow-up only as
+  `.m<n>-<slug>`), added to `p6-f03-10`'s `depends_on`, named in the map and part 2. Medium 3: web half is
+  `p6-f04-01…m2-gathered` AC1, worker half open (surface :79, part2 item 1). Medium 4: boundary row for strict mode →
+  `book-model`. Medium 5: accepted, in part 2. Medium 6: AC-to-evidence table. Low 7: counts. AC8 added and ruled
+  (catalog's lowest page count 24, one constant; A27).
