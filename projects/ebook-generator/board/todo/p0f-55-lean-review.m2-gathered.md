@@ -1,0 +1,86 @@
+---
+id: p0f-55-lean-review.m2-gathered
+title: "Lean review m2: factory document cards in orchestrator and split.sh, --folded refuses factory cards, prototype scope, plans-list outcome, HANDOFF records"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/agents/orchestrator.md, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
+depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes]
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-55-lean-review.m1-gathered round 1, 2026-12-29
+created: 2026-12-29
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-55-lean-review.m2-gathered — Lean review m2: the Mediums and Lows of m1-gathered round 1
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered: findings 1-6 (4 Medium, 2 Low) of `p0f-55-lean-review.m1-gathered` round 1 (PASS), verbatim on that
+card's §Review and as the criteria below. A factory card's follow-up, so a card (`review-loop.md` §Follow-up cards,
+third bullet). Line numbers refer to 283c7cf; re-find each one first. It changes two scripts (`split.sh`,
+`release.sh`) and factory documents: the script part names the reviewer (`definition-of-done.md` §Which gate
+applies), and its pre-flight and review walk both `reviewer-code`'s and `reviewer-spec`'s checklists. Depends on
+`p0f-62` and `p0f-48`, which share `factory/INDEX.md`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 1 (Medium), verbatim: `factory/agents/orchestrator.md:45-47; factory/scripts/split.sh:62-63` — Two texts tell a session where Mediums go at the moment it decides, and both still say "the known-issues list on a document". A factory document card is a document, so both send its Mediums to a list. That contradicts review-loop.md:259-263 and DoD:25-26 (factory document card → cards), and breaks the factory gate item "every file that cites the changed text agrees". The card's named search (`grep -rn -i 'on a document\|document card'`) cannot find orchestrator.md, because "on a" ends line :46 and "document" begins :47. The reason given for leaving split.sh is "p0f-62 holds the chain scripts", but p0f-62's `modules:` are lib.sh, claim.sh, chain.sh, tests/chain.sh and INDEX.md; split.sh is not among them. No card was filed; the handoff log says only "if wanted". p0f-55's AC1 (done/p0f-55-lean-review.md:50) required split.sh's printed steps to agree with the rule. *Concrete failure:* A fresh coordinator triages a factory card's round-1 Mediums, for example `p0f-26…m2-gathered`'s, by orchestrator step 4. It writes them into a known-issues list beside the standard and files no `.mN-gathered` card. §Finding every list's `find projects/<project> …` never returns a list under `factory/`, so no planner ever reads those findings. A factory card that splits gets the same instruction from split.sh's printed step. The board's current practice (factory Mediums → `.mN-gathered` cards) then rests on the coordinator ignoring its own agent file.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC2 — Finding 2 (Medium), verbatim: `projects/ebook-generator/board/HANDOFF.md:134-136 vs :254 and the board at 283c7cf` — AC4(d) is not met at the commit under review. The snapshot shows `p0f-48` and `p0f-62` in in-progress, but both are in `review/`. It shows `p6-f02-01-order-form` in review, but that card is in `done/` (split), its `.f1-no-word-outside-t` is in `in-progress/`, and `.m1-gathered` is in `todo/`. The `ls` was run on the tree before the rebase: the split (c9d645c) and p0f-48's release (4872e0d) reached origin before the work commit. The pre-flight item "re-run every number the output states" was not repeated after the rebase. *Concrete failure:* A session starting from HANDOFF (router row 1) reads that `p6-f02-01-order-form` waits in review, and may send a reviewer to it. Known gaps :254 then says the same card has split and its chain is open. Two answers in one file, which is the problem p0f-55's finding 9 was filed to remove.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC3 — Finding 3 (Medium), verbatim: `factory/scripts/release.sh:22, :70; factory/INDEX.md:82 vs definition-of-done.md:64, claim-protocol.md:98` — After this card, the standards say only a *product* document card's follow-up may be folded. The script refuses only code cards (release.sh:70), and its header and the INDEX row still say "document cards". The pre-flight says INDEX.md:82 is the "no app branch" use, but review-loop.md:263 exempts only split-code-cards.md and chain.sh. Nothing enforces the new restriction, and no text says who checks it (factory gate: "enforced by a script, or the text says who checks it"). *Concrete failure:* A session that has put a factory card's findings in a list (see #1) runs `release.sh --folded <list> … p0f-56-fold-release.m1-gathered`. The script accepts it: the card is unclaimed, has no app repo, and the list holds its id. A factory follow-up leaves the board with a FOLDED marker, and the standards say that should never happen.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC4 — Finding 4 (Medium), verbatim: `factory/standards/review-loop.md:247-248 with definition-of-done.md:92` — The new definition is by gate, and the Prototype gate includes "an investigation card for a bug nobody could reproduce" in any phase. Before this card, review-loop's list (research, spec, design, ADR, architecture, plan) did not include prototypes. D9 (p4-04 folded into its prototype list) is the authority given for adding Prototype, but it covers Phase 4 prototypes only. The rationale at :265-266, "costs little to carry until its code is planned", does not hold once the code exists. *Concrete failure:* Phase 8: an investigation card for an intermittent blank PDF finds a Medium, a second defect in the shipped render path. Under :247-252 it goes into `prototypes/<slug>/known-issues-<slug>.md` and no card is filed. Lists are read only by Phase 5 planning and Phase 6 build planners, who are finished by then. bug-card.md:107 (Medium → `todo/`) is bypassed, and the defect is never scheduled.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC5 — Finding 5 (Low), verbatim: `projects/ebook-generator/plans/known-issues-plans.md:14-15 vs review-loop.md:255-258, reviewer-plan.md:60-62` — The plans list adds a fourth outcome, "an edit to the gate packet". The card narrowed review-loop's "say the same" to the spec and feature lists, but review-loop's sentence still states three outcomes as the whole rule, and reviewer-plan accepts only those three. The conflict is older than this card. *Concrete failure:* A Phase 6 planner records a plans-list entry as "gate packet edit", as that list says to. reviewer-plan:62 has no such outcome, so one reviewer flags it and another passes it.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC6 — Finding 6 (Low), verbatim: `projects/ebook-generator/board/HANDOFF.md:199; specs/SIGN-OFF.md:123 vs review-loop.md:16, :244-245` — The "Lean review" row in §Decisions still says "document card (research, spec, design, ADR, architecture, plan)". It does not include prototypes and has no pointer to the term now defined. SIGN-OFF dates the decision 2026-12-28 (the row's date); review-loop dates it 2026-12-27 (the owner's words). *Concrete failure:* A session using router row "What was decided already" reads that prototype Mediums become cards, while review-loop:247-250 puts them in a list.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
+- [ ] AC7 — A script behaviour changed (finding 3's refusal of a factory card by `release.sh --folded`) has a check in
+  `factory/scripts/tests/` that fails without the fix; `board-scripts.sh`, `any-tool.sh` and `known-issues-rule.sh`
+  pass; every changed document ≤300 lines with an exact INDEX.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `board/done/p0f-55-lean-review.m1-gathered.md` | §Review round 1: the findings and their notes |
+| `factory/standards/review-loop.md` | §Follow-up cards (the product/factory document card rule) |
+| `factory/standards/definition-of-done.md` | §Which gate applies; §The three closures (folded) |
+| the files each finding names, at the lines it names | the change |
+
+## Out of scope
+
+- Anything in `p0f-55-lean-review.m1-gathered`'s ACs that round 1 found met.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s and `factory/agents/reviewer-spec.md`'s checklists on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code` (Opus 5.5, high)
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: filed from `p0f-55-lean-review.m1-gathered` round 1 findings 1-6 (coordinator
+  brief: agent implementer, reviewer-code at Opus 5.5 high, depends on `p0f-62` and `p0f-48`).
