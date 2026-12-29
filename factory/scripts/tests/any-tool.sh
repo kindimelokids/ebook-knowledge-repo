@@ -6,20 +6,25 @@
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
-#      AskUserQuestion, TodoWrite and sub-agent / subagent match in any case; the Agent tool
-#      matches as "Agent tool(s)", capitalised, with or without "the" or backticks, so everyday
-#      "the agent tool" and "Agent tool-use" do not. It fails when it read no file; its label
-#      says how many it read.
+#      AskUserQuestion, TodoWrite and sub-agent / subagent match in any case. The Agent tool
+#      matches as "Agent tool(s)", capitalised, after a word ("the Agent tool", "Use Agent
+#      tool") or in backticks (`Agent` tool, `Agent tool`), and a backticked `agent` tool in any
+#      case; so everyday "the agent tool", "Agent tool-use", and "Agent tools" opening a sentence,
+#      heading or table cell do not. A URL is blanked first, up to a space, ")", ",", ">", "|",
+#      a backtick or a backslash, so a name written right after one is still found. It fails
+#      when it read no file; its label says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
 # Usage: any-tool.sh [<repo-dir>...]   default: this checkout and the app repo beside it
 # exit 0 = all agree
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-# Spelling-insensitive names, and the `Agent` tool: capitalised only, so "the agent tool" in
-# everyday prose is not it, and a hyphen on either side makes it part of another word.
-NAMES_I='askuserquestion|todowrite|sub-?agent'
-NAMES_S='(^|[^[:alnum:]-])`?Agent`? tools?([^[:alnum:]_-]|$)'
+# Spelling-insensitive names, and the `Agent` tool. Bare, it is capitalised and follows a word
+# ("the Agent tool"), so "the agent tool" in everyday prose and "Agent tools ..." opening a
+# sentence, heading or table cell are not it; a hyphen on either side makes it part of another
+# word. Backticked, it is the tool in any case.
+NAMES_I='askuserquestion|todowrite|sub-?agent|`agent`? tools?([^[:alnum:]_-]|$)'
+NAMES_S='([[:alpha:]] |`)Agent`? tools?([^[:alnum:]_-]|$)'
 
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 routers() {
@@ -45,7 +50,7 @@ names_in() {
     n=$((n + 1))
     case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
     # a link's path (".../en/sub-agents") is an address, not a use of the tool: blank it first
-    sed -E 's#https?://[^[:space:]),>]*##g' "$f" > "$T/stripped"
+    sed -E 's#https?://[^[:space:]),>|`\]*##g' "$f" > "$T/stripped"
     { grep -n -i -E "$NAMES_I" "$T/stripped"; grep -n -E "$NAMES_S" "$T/stripped"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
   done < <(files_of "$r")
   [ "$n" -gt 0 ] || echo "$r: read no rule files, so nothing was checked"
