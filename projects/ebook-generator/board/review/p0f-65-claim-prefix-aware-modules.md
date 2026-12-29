@@ -4,7 +4,7 @@ title: "claim.sh holds a folder and a file inside it apart: module paths compare
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T21:55:55+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-65-claim-prefix-aware-modules — a folder and a file inside it are the same module at claim time
@@ -93,3 +95,4 @@ Notes: `board-scripts.sh` uses plain `release X todo` to free its test cards; th
   (HANDOFF §Milestone order).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 implementer: tests first (e4c9618c, 24 fail); implemented module_overlap in lib.sh, claim.sh message, claim-protocol.md; full factory suite green; released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). prefix-aware module holds; AC-to-evidence in Pre-flight
