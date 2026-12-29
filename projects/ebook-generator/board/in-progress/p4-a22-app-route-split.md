@@ -4,15 +4,15 @@ title: "Declare src/app per route folder, so screen cards of different features 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 milestone: M3
 repo: knowledge-repo
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T22:06:42+0530
+branch: 
 ---
 
 # p4-a22-app-route-split — `src/app` per route folder (ADR 0011)
@@ -79,3 +79,4 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` round 1 Medium 4): seeded on the
   coordinator's decision (owner-delegated, recommended option; HANDOFF §Decisions). Milestone M3: it must be accepted
   before M3's screen cards are re-moduled.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
