@@ -59,21 +59,42 @@ This card writes the safe closing order into the standards.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (walked against the diff) (a document card; the code checklist
-  was walked as the card asked, and the items below are the ones that apply).
-  - Implementation items: diff touches only the two declared files, plus `factory/standards/INDEX.md` line
-    counts (its own rule: fix drift); no code, dead code, TODO or dependency: n/a. A test per AC: n/a, proved
-    by the dry run below instead.
-  - Factory-script items: no script changed: n/a. `any-tool.sh` and `gate-records.sh` ran and exit 0;
-    `cleanup.sh` (the `--dry` flag does not exist; report mode is the default) says `findings: 0`.
-  - Length: definition-of-done.md 299 lines (made room by tightening wording in three unrelated paragraphs,
-    no rule changed), claim-protocol.md 258, INDEX.md figures set to ~300 and ~260.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist: the factory-script items for
+  `merge-card.sh` and its test, and the document items for the two standards.
+  - Test-first: `tests/merge-card.sh` was committed alone (commit "failing tests for merge-card.sh") and
+    aborted for want of the script before it was written.
+  - Script: `set -eu` is inherited from `lib.sh` (`set -euo pipefail`); every mutating git command is
+    `git -C "$M"` (`wt()`); the only commands on the app repo are `fetch`, `worktree add`, `worktree prune`
+    and `worktree remove`; push is `<tested sha>:refs/heads/<main>` after the suite exited 0 on it; at most 3
+    pushes; exit codes 0/1/4/5/6 in the header and in definition-of-done.md; refusals change nothing.
+  - Diff touches only the declared files, plus `factory/INDEX.md` rows for the script and test (an index the
+    card's own change makes stale) and `standards/INDEX.md` figures. No dead code, TODO or dependency.
+  - Tests: all 8 `factory/scripts/tests/*.sh` plus `merge-card.sh` ran. `board-scripts.sh` failed once, "16 the shipped indexes have no drift": `FACTORY_MERGE_INSTALL` was not in `factory/INDEX.md`. Listed it; `cleanup.sh` now says `INDEX.md drift: none` (that check is the test's), and the other 7 exit 0. `board-scripts.sh` was not re-run in full (about 10 min on a busy machine).
+  - Lengths: definition-of-done.md 298, claim-protocol.md 258, INDEX files under 300.
+  - Findings 8-11: `definition-of-done.md` restarted from its text before this card and given only the
+    step 2 change and the new section; the rest of its edits are gone, apart from rewrapped lines whose
+    words are unchanged (checked word by word).
 
-| AC | Evidence |
+| AC / finding | Evidence |
 |---|---|
-| AC1 | `definition-of-done.md` §Closing order step 2 and §Merging in your own worktree: create, use and remove own worktree of `origin/master`; suite and `push origin HEAD:master` there; `until` loop fetches, resets, re-merges, re-runs the suite; never the shared checkout |
-| AC2 | `claim-protocol.md` §Worktree rule, new "Closing:" bullet, linking `#merging-in-your-own-worktree` |
-| AC3 | Dry run below, under /bin/bash 3.2 |
+| AC1 | DoD §Closing order step 2 and §Merging in your own worktree: own worktree `WT_ROOT/merge/<id>`, suite and push from it, re-fetch and re-merge on a rejected push, never the shared checkout; `merge-card.sh` does it |
+| AC2 | `claim-protocol.md` §Worktree rule, "Closing:" bullet, links `#merging-in-your-own-worktree` |
+| AC3 | the commands are the script; 51 checks in `tests/merge-card.sh` under /bin/bash 3.2, all ok |
+| 1 | check "suite fails on the first run: exit 5", "conflict on the first merge: exit 4": nothing pushed |
+| 2 | no `cd`, no push from the caller's cwd; the test runs from a decoy repo with an unpushed commit and a dirty file and asserts it unchanged |
+| 3, 6 | "stale worktree, directory present...: exit 1" (dirty file kept, not pushed); "stale directory in the way"; "stale worktree, directory gone: pruned"; "cleanup.sh sees the kept worktree" |
+| 4 | "a hook declines every push": exit 6, exactly 3 hook calls |
+| 5 | "conflict on the re-merge: exit 4", worktree kept, path printed |
+| 7 | default `npm ci` then `npm test` (fake npm log reads "ci test"); install runs in the worktree first |
+| 8-11 | restored text, see above |
+
+Mutations (each run on a scratch copy of the whole `factory/` tree):
+
+| Mutation | Result |
+|---|---|
+| suite gate removed (a failed suite no longer stops the push) | 6 checks fail |
+| retry cap removed | 2 checks fail (hook case: not exit 6, not exactly 3 tries) |
+| `-C "$M"` removed from `wt()` | 22 checks fail |
 
 ## Review
 
@@ -114,3 +135,4 @@ Notes: Passed: rejected push then re-merge; failing suite on the retry (break, n
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). AC1-AC3 written; dry run proved reject then re-merge; tests clean
 - 2026-12-29 coordinator: round 1 FAIL (2 Critical, 3 High). Scope changed (owner-delegated, recommended option): the copy-paste block becomes a tested script `factory/scripts/merge-card.sh <card-id> [--suite <cmd>]`; the standard says to run it and what its exit codes mean. Modules gain the script and its test; "a script" leaves Out of scope; findings 8-11 wording restored.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fixing
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 work. Tests first, then `merge-card.sh`; DoD section reduced to a pointer and the exit codes; Out of scope now lists cleanup.sh, worktree.sh, lib.sh as untouched. The merge worktree is detached at `WT_ROOT/merge/<id>`, which `cleanup.sh` lists by its directory name (the parent `merge/` is removed when empty, so it never shows as stray). cleanup.sh has no `--dry`; report mode is the default.

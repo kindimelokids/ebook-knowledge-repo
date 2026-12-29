@@ -110,20 +110,20 @@ mkapp; mksuite 0 other.txt rival
 check "origin moved during the suite: exit 0"     code 0 c1 --suite "$SUITE"
 check "  the suite ran twice"                     equal "$(runs)" 2
 check "  origin holds the rival's commit and the card" bash -c "
-  git --git-dir='$ORIGIN' cat-file -e master:other.txt && git --git-dir='$ORIGIN' cat-file -e master:c1.txt"
+  git --git-dir='$ORIGIN' cat-file -e master:other.txt && git --git-dir='$ORIGIN' cat-file -e master:c1.txt 2>/dev/null"
 check "  the card was merged on top of the rival's commit" git --git-dir="$ORIGIN" merge-base --is-ancestor "$(git -C "$RIVAL" rev-parse HEAD)" master
 check "  the app and caller are untouched"        untouched
 
 mkapp conflict; mksuite 0 shared.txt rival
 check "conflict on the re-merge: exit 4"          code 4 c1 --suite "$SUITE"
-check "  origin has only the rival's commit"      bash -c "! git --git-dir='$ORIGIN' cat-file -e master:c1.txt"
+check "  origin has only the rival's commit"      bash -c "! git --git-dir='$ORIGIN' cat-file -e master:c1.txt 2>/dev/null"
 check "  the worktree is kept and its path printed" test -d "$M" -a -n "$(grep -F "$M" "$TMP/out")"
 check "  the app and caller are untouched"        untouched
 
 mkapp; mksuite 0 other.txt rival; : > "$TMP/n"
 check "suite fails on the re-run: exit 5, only the rival's commit on origin" bash -c "
   printf '#!/usr/bin/env bash\necho x >> \"%s/ran\"\n[ \$(wc -l < \"%s/ran\") -eq 1 ] && { git -C \"%s\" checkout -q master; git -C \"%s\" pull -q --rebase; echo r > \"%s/o.txt\"; git -C \"%s\" add -A; git -C \"%s\" commit -qm r; git -C \"%s\" push -q origin master; exit 0; }\nexit 1\n' '$TMP' '$TMP' '$RIVAL' '$RIVAL' '$RIVAL' '$RIVAL' '$RIVAL' '$RIVAL' > '$TMP/suite2.sh'
-  rm -f '$TMP/ran'; chmod +x '$TMP/suite2.sh'; cd '$DECOY'; '$MC' c1 --suite '$TMP/suite2.sh' >/dev/null 2>&1; [ \$? -eq 5 ] && ! git --git-dir='$ORIGIN' cat-file -e master:c1.txt"
+  rm -f '$TMP/ran'; chmod +x '$TMP/suite2.sh'; cd '$DECOY'; '$MC' c1 --suite '$TMP/suite2.sh' >/dev/null 2>&1; [ \$? -eq 5 ] && ! git --git-dir='$ORIGIN' cat-file -e master:c1.txt 2>/dev/null"
 
 # --- a push that is declined -----------------------------------------------------------
 mkapp; mksuite 0

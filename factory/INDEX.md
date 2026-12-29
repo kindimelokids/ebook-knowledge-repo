@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 1 | [standards/](standards/INDEX.md) | Always — these are the rules | `standards/INDEX.md` |
 | 2 | [agents/](agents/) | You are about to act as a role | `agents/<role>.md` |
-| 3 | [scripts/](scripts/) | Claiming, releasing, worktrees, cleanup | `scripts/claim.sh` |
+| 3 | [scripts/](scripts/) | Claiming, releasing, worktrees, merging, cleanup | `scripts/claim.sh` |
 | 4 | [templates/](templates/INDEX.md) | You are creating an artifact | `templates/INDEX.md` |
 | 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md`, read as instructions in any tool |
 
@@ -84,7 +84,9 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 | `scripts/chain.sh` | read-only answers about a split code card's chain (`standards/split-code-cards.md`): `<id>` lists it, `--tip` the branch a new chain card starts from, `--check-base` whether HEAD holds every closed card, `--may-merge` whether the chain may merge, `--merged` whether it already has (exit 0 yes, 2 no, 1 cannot tell); exit codes in its header. `claim.sh` uses the same helpers (`lib.sh`) to hold a card that touches a chain that has not merged, and a chain card while another card of its chain is in `in-progress/` or `review/` |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
+| `scripts/merge-card.sh` | a closer merges `card/<id>` into the app's main in its own throwaway worktree (`WT_ROOT/merge/<id>`), tests it there and pushes the tested commit; exit codes in its header and `standards/definition-of-done.md#merging-in-your-own-worktree` |
 | `scripts/tests/board-scripts.sh` | regression tests for claim, release, split, worktree, cleanup and `gate-records.sh`; run after changing any script |
+| `scripts/tests/merge-card.sh` | regression tests for `merge-card.sh` against a scratch app, origin and rival; run after changing it or `lib.sh`'s paths |
 | `scripts/tests/chain.sh` | regression tests for `chain.sh` and the chain guard in `claim.sh`; run after changing either, `lib.sh`'s chain helpers, or `split.sh`'s risk-card text |
 | `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing any script |
 | `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
@@ -96,7 +98,8 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
 `FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`, `FACTORY_APP_MAIN` (the app repo's
-main branch, for `chain.sh`).
+main branch, for `chain.sh` and `merge-card.sh`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
+command; default `npm ci`).
 
 ## Reusing this factory for another product
 

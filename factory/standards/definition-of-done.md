@@ -32,37 +32,36 @@ done depends on why; every case is in the table of
 
 ## Closing order
 
-The only statement of the order for a card on its own. A split-code chain card follows
-[split-code-cards.md](split-code-cards.md#closing-a-chain-card) at step 2 (rules 4-5 may merge the chain after step 4).
+This is the only place that states the order for a card on its own; other documents point here. A
+card of a split-code chain follows [split-code-cards.md](split-code-cards.md#closing-a-chain-card)
+instead at step 2, and its rules 4-5 can merge the chain after step 4.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
-2. Code card: [merge `card/<id>` in your own worktree](#merging-in-your-own-worktree) and push ([or only push](split-code-cards.md#closing-a-chain-card)).
+2. Code card: [merge `card/<id>` in your own worktree](#merging-in-your-own-worktree) and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
 3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
 4. `factory/scripts/release.sh <id> done -m '<closure>'`
-5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`, then without `--apply` until `findings: 0`
-   (earlier it removes nothing: a worktree is live until its card is in `done/`).
+5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
+   worktree and deletes the merged local branch. Run it once more without `--apply`: stop
+   only when that says `findings: 0`.
+
+Cleanup comes last because `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it
+earlier removes nothing. A card in `done/` whose worktree still exists is an unfinished step 5, and `cleanup.sh`
+reports it.
 
 ### Merging in your own worktree
 
 Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a
-tree they did not make. Create, use and remove your own throwaway worktree of `origin/master` (`$ID` = card id):
-
-```
-APP=$(cd ../ebook-app && pwd); M=$APP-wt/merge-$ID
-git -C "$APP" fetch origin && git -C "$APP" worktree add --detach "$M" origin/master
-cd "$M" && git merge --no-ff "card/$ID" -m "$ID: merge" && <full suite>
-until git push origin HEAD:master; do   # rejected: someone pushed first
-  git fetch origin && git reset --hard origin/master && git merge --no-ff "card/$ID" -m "$ID: merge" && <full suite> || break
-done
-cd "$APP" && git worktree remove --force "$M"
-```
-
-A conflict or failing suite leaves the loop: fix it there, never push past it; remove the worktree on every exit.
+tree they did not make. Run `factory/scripts/merge-card.sh <id> [--suite '<cmd>']` (default suite `npm test`
+after `npm ci`; the script's header has the rest). It tests in its own worktree and pushes only a passed
+commit. Exit **0** merged, or already merged; **1** nothing done (a directory is in the way: look, remove,
+rerun); **4** conflict; **5** install or suite failed; **6** push refused 3 times. On 4-6 nothing is pushed
+and the worktree is kept at the printed path: fix `card/<id>`, remove it as printed, rerun. Never take
+step 3 after a nonzero exit.
 
 ## The three closures
 
-[review-loop.md](review-loop.md) decides which closure applies. `release.sh` checks only that a marker is
-present; the last column is yours to check.
+[review-loop.md](review-loop.md) decides which closure applies. `release.sh` checks
+only that a marker is present; the last column is yours to check.
 
 | Closure | When | Marker on the card, exactly | Before `done/`, also |
 |---|---|---|---|
@@ -72,28 +71,28 @@ present; the last column is yours to check.
 
 `split.sh` writes the last two markers. Never add one by hand to get a card closed.
 
-**A fourth closure, outside review: folded.** A product document card's Medium/Low follow-up whose content
-now lives in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards)) is never claimed
-or reviewed. `release.sh --folded <list> -m 'folded into <list-name>' <card-id>...` moves it from `todo/` to
-`done/` and writes `## Review — outcome: FOLDED into <list>`. It checks that the list exists and holds the
-card's id; the other gates do not apply, since nothing was built.
+**A fourth closure, outside review: folded.** A product document card's Medium/Low follow-up whose content now
+lives in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards)) is never claimed or
+reviewed. `release.sh --folded <list> -m 'folded into <list-name>' <card-id>...` moves it from `todo/` to
+`done/` and writes `## Review — outcome: FOLDED into <list>`. The script checks that the list exists and holds
+the card's id; the other gates do not apply, since nothing was built.
 
-**Items a surviving finding breaks.** On a split or accepted closure, an acceptance criterion or gate item
-that fails *only* because of a surviving finding does not hold the card back: leave it unticked and write the
-id of the card that now carries it beside it. A chain card that closes unmerged, even with PASS, leaves its
-merge item unticked the same way ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 1).
-Every other item in both gates applies to all three closures unchanged.
+**Items a surviving finding breaks.** On a split or accepted closure, an acceptance criterion or gate item that
+fails *only* because of a surviving finding does not hold the card back. Leave it unticked and write the id of
+the card that now carries it beside it. A chain card that closes unmerged, even with PASS, leaves its merge item
+unticked the same way ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 1). Every other item
+in both gates applies to all three closures unchanged.
 
 ## Split code cards
 
-A code card that closes by split or accepted limitation never merges its branch, nor does any card of its
-chain until the last passes: **main never holds a known Critical or High** (owner, 2026-12-23).
-Rules: [split-code-cards.md](split-code-cards.md).
+A code card that closes by split or accepted limitation never merges its branch, and neither does any card of
+its chain until the last passes: **main never holds a known Critical or High** (owner, 2026-12-23). The rules,
+and how a child branches, are in [split-code-cards.md](split-code-cards.md).
 
 ## Which gate applies
 
-Go by **what the card delivers**, not the steps taken to make it nor its phase alone. A fix, `risk-` or
-correction card has the kind of the thing it changes.
+Go by **what the card delivers**, not by the steps taken to make it, nor by its phase alone. A fix card, a
+`risk-` card or a correction card has the kind of the thing it changes.
 
 | Phase | Card delivers | Gate | Reviewer |
 |---|---|---|---|
@@ -110,34 +109,34 @@ correction card has the kind of the thing it changes.
 | 8 | A bug fix, or the removal of dead code | Code — an implementation card | `code` |
 | 8 | A monitoring or cleanup sweep | Operations card | `plan` |
 
-The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`; name it
-on the card. A card with two kinds names the reviewer of the larger part, except that if any part can be
-run (app code, a script, a schema, a prototype) it names that part's reviewer, because `spec` and `research`
-have no shell. If that still leaves two, take the part whose row comes first in the table. Its pre-flight
-and review walk both checklists, and the reviewer may load what both agent files list. The pre-flight line
-names every checklist walked; the reviewer reports one that is missing.
+The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`. Name that
+reviewer on the card. A card with two kinds names the reviewer of the larger part, with one exception: if any
+part can be run (app code, a script, a schema, a prototype), it names the reviewer of that part, because `spec`
+and `research` have no shell. If that still leaves two, take the part whose row comes first in the table. Its
+pre-flight and its review walk both checklists, and the reviewer may load what both agent files list. The
+pre-flight line names every checklist walked; the reviewer reports one that is missing.
 
 ## The gate rules
 
-> **Rule 1 — no circular gate.** A gate may never require an artifact produced by a card which depends on
-> the gated card: that card cannot pass until the later one runs, and the later one cannot start until this
-> one passes. When a gate needs something a *different* card produces, either that card is a dependency of
-> this one, or the requirement belongs to that card's gate, not this one's.
+> **Rule 1 — no circular gate.** A gate may never require an artifact that is produced by a card which depends
+> on the gated card. Such a gate is circular: the card cannot pass until the later card runs, and the later card
+> cannot start until this one passes. When a gate needs something a *different* card produces, either that card
+> is a dependency of this one, or the requirement belongs to that card's gate, not this one's.
 
-> **Rule 2 — a gate applies only to what the card produced.** An item that asks
-> about an artifact this card did not produce is **not applicable**, and its
-> absence is not a finding. Mark it `n/a` and say why.
+> **Rule 2 — a gate applies only to what the card produced.** An item that asks about an artifact this card did
+> not produce is **not applicable**, and its absence is not a finding. Mark it `n/a` and say why.
 
-> **Rule 3 — a card producing several kinds satisfies several gates.** Each gate applies only to the part it
-> governs. A research card that writes a domain file *and* adds rows to an index meets the domain gate for
-> its claims and the index gate for its rows; neither judges the other's part.
+> **Rule 3 — a card producing several kinds satisfies several gates.** Each gate applies to the part it governs,
+> and only that part. A research card that writes a domain file *and* adds rows to an index meets the domain
+> gate for its claims and the index gate for its rows; neither gate judges the other's part.
 
-> **The one exception to rule 3:** a card that writes tests *and* the code that makes them pass delivers
-> working code, so it meets only the implementation gate. The test-first gate asks for a suite that still
-> fails at the end, which such a card can never show; that tests failed first is an implementation item.
+> **The one exception to rule 3:** a card that writes tests *and* the code that makes them pass delivers working
+> code, so it meets only the implementation gate. The test-first gate asks for a suite that still fails at the
+> end, which such a card can never show. That the tests failed first is an item of the implementation gate.
 
-If a gate seems unsatisfiable for a legitimate card, apply rule 2 before concluding the card is wrong. If it
-demands something no card of that kind can produce, that is a defect in the gate: raise it at review.
+If a gate seems unsatisfiable for a legitimate card, apply rule 2 before concluding the card is wrong. If the
+gate genuinely demands something no card of that kind can produce, that is a defect in the gate. Raise it at
+review; do not quietly violate it.
 
 ## Per-card-kind gates
 
