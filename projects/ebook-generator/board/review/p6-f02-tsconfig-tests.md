@@ -4,7 +4,7 @@ title: "tsc checks the test-first suites under tests/: tsconfig.json include cov
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tsconfig.json, ebook-app/test]
 depends_on: []
 repo: ebook-app
@@ -12,6 +12,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T16:41:29+0530
 branch: card/p6-f02-tsconfig-tests
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-tsconfig-tests — `tsc` checks the suites under `tests/`
@@ -86,3 +88,4 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 coordinator: added AC4 (guard test) and `ebook-app/test` to modules. Other cards hold `ebook-app/test` but touch other files; this card adds only the new `test/tsconfig-include.test.ts`.
 - 2026-12-29 implementer: done on ebook-app `fce8d75` (branch card/p6-f02-tsconfig-tests, pushed, not merged; base master `ebe800b`). AC1: `"tests/**/*.ts"` added to include. AC2: with tests/f02-quote and tests/f02-pay both present on master, `npx tsc --noEmit` exit 0 before and after (no errors in either suite); `npm run build` exit 0. Failing first: a deliberate `tests/f02-quote/zz-err.ts` type error gave exit 0 before the change, exit 2 (TS2322) after; reverted. AC3: `npm test` 166 pass, 0 fail, tests/PENDING unchanged. AC4 (coordinator): `test/tsconfig-include.test.ts` runs `tsc --listFilesOnly` and asserts both suites' support.ts are listed; written first, failed without the include change (support.ts not listed), passes with it.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). tsconfig include + guard test, pushed unmerged
