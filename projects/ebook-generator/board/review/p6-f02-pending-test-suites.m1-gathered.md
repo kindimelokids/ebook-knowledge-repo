@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
+modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts, ebook-app/tests/PENDING]
 depends_on: [p6-f02-pending-test-suites]
 repo: ebook-app
 created: 2026-12-29
@@ -41,6 +41,7 @@ and `npm test` and `tsc --noEmit` are green.
 - [x] AC2 — Finding 3: "| 3 | Low | ebook-app package.json:12 (`list`) | `readdirSync(dir, { recursive: true })` follows symlinked directories. The old glob does not (checked with `fs.globSync`). | Given `tests/link -> real` and the line `tests/real  p9-a`, the suite still runs, through `tests/link/r.test.ts`, and exits 1. Every symlinked directory also makes its files run twice. A symlink loop (`tests/loop -> ..`) lists 291 entries. No symlink is under `test/` or `tests/` today (the repo's only symlinks are the two under `.claude/`). |"
 - [x] AC3 — Finding 4: "| 4 | Low | ebook-app test/package-scripts.test.ts (bad-line table, :75-87) | No test covers the `fs.existsSync(path.dirname(d)) &&` guard. Of 16 mutants, it is the only one that survives (21/21 pass). | If that guard is deleted, the line `tests/nope/b  p9-a` makes `readdirSync` throw ENOENT. `npm test` exits 1 with a stack trace and never names the line, which AC2 requires. Today the line is named correctly. |"
 - [x] AC4 — (coordinator, from the ADR 0010 review) "It prints every bad line" was false for a path through a file (`tests/live/z.test.ts/sub  p6-x`) and for a dangling symlink under `tests/`: the script died with a stack trace. Each line is now checked in a try/catch, reported as `tests/PENDING line <n> (…)`, and the rest are still checked. Two tests, each paired with a second bad line.
+- [x] AC5 — (coordinator edit, with `ebook-app/tests/PENDING` added to `modules:`) The header comment of `tests/PENDING` gives ADR 0010's corrected hand-run command, `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 '<dir>/**/*.test.ts'` (`<dir>` as written on the line), and the rule "the run must report tests > 0; Node exits 0 on zero tests". The suite line is unchanged (the file holds one suite line, `tests/f02-quote`, not two).
 
 ## Files to load
 
@@ -71,3 +72,4 @@ and `npm test` and `tsc --noEmit` are green.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 implementer: AC1-4 built in `package.json` and `test/package-scripts.test.ts` only. AC1-3 fixed before the tests were written (order slip); each was then mutation-checked: reverting the fix, the guard (`!!st && st.isDirectory()`), the symlink walk or the try/catch each fails a test. tests/f02-quote stays skipped. Full `npm test` and `tsc --noEmit` green. Branch pushed, not merged.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-4 done on branch card/p6-f02-pending-test-suites.m1-gathered (7808e52), pushed, not merged
+- 2026-12-29 implementer: AC5 and the `modules:` addition are a coordinator edit, done after release on the same branch (new head pushed); full `npm test` 172/172 green. Card left in review.
