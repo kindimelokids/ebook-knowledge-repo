@@ -4,7 +4,7 @@ title: "claim.sh holds a folder and a file inside it apart: module paths compare
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
@@ -132,3 +132,4 @@ Closure: passed (round 2, `VERDICT: PASS`). Low 1 (the count of test scripts) is
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: High 1 accepted as exception, Low 5 fixed, m1/m2 gathered
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 2: exception recorded, Low 5 fixed, Mediums seeded
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 PASS. Low 1 appended as AC4 of `.m1-gathered`; closing to done/.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 2 VERDICT: PASS
