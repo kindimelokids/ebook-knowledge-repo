@@ -4,7 +4,7 @@ title: "Fail a book on the free checks that decide its delivery: content, page c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -152,3 +152,4 @@ Trial merge onto origin/master fb73e47, which is still the branch's base, run on
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (High 1): fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): round 1 FAIL (High 1) fixed as above; branch rebased onto origin/master and force-pushed with lease (only my branch); `.m1-gathered` seeded; `p6-f03-12` edited per the coordinator's decision. Released for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 High 1 fixed, pushed, not merged
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 2 VERDICT: PASS
