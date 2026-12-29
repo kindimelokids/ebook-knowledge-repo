@@ -98,6 +98,7 @@ VERDICT: PASS
 Notes: Branch 0550379..0d36f42 (2 commits); diff touches only content-policy/index.ts (+12, one export) and the new test file, matching modules: exactly; other content-policy functions untouched; description not returned. Tests first: 744974d fails on the missing export, 0d36f42 passes 6/6. Mutants 7: 6 killed, slice(0,4) survived (finding 1). Trial merge onto f352cc2 clean: npm test 286 (285 pass, 1 skipped env), tsc 0, build 0; aborted, scratch removed.
 ````
 - Round 2:
+- Closure: Passed; finding 1 to `.m1-gathered`; merged at fb73e47.
 
 ## Handoff log
 
@@ -106,4 +107,5 @@ Notes: Branch 0550379..0d36f42 (2 commits); diff touches only content-policy/ind
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/content-policy-refused-topics.test.ts`. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 implementer: built and pushed `card/p6-f02-05b-refused-topics-read` (2 commits); released to review, not merged.
+- 2026-12-29 implementer: round 1 PASS; merged at fb73e47; finding 1 filed as `p6-f02-05b-refused-topics-read.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). built; tests first, 286 pass, tsc and build clean
