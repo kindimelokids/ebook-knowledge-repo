@@ -4,7 +4,7 @@ title: "npm run dev starts the web process and a worker that reaches the same da
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 milestone: A
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-30T02:11:34+0530
 branch: card/p6-f03-17a-worker-entry-and-dev
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -185,3 +185,4 @@ Notes: Diff 40a7efe..ed2be94, 7 files, all declared, tests first. Trial merge on
     (a query, no longer the 3D000 error). Tests: a stand-in server answering 57P03; a real cluster whose `ebook` was dropped
     and made again; the shared test cluster as another checkout's.
   - `plans/milestones.md` §A setup now names `IMAGE_PROVIDER=placeholder` (no in-flight card held `plans/`).
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 H1 and M2-M4 fixed; 588/588, tsc, build green
