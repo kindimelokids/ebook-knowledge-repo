@@ -92,7 +92,7 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 | m/ui-kit | f02-01, 13, 14, 15 | —, 9-11 | No — 13 after f02-15, which follows f02-01 |
 | tests/f03-e2e | 16 | 12 | No — single card |
 
-Checked by script over every card in `todo/`, `in-progress/` and `review/` (60, 2026-12-29), pairs sharing a module key
+Checked by script over every card in `todo/`, `in-progress/` and `review/` (61, 2026-12-29), pairs sharing a module key
 must reach each other through `depends_on`. Today it reports p6-f02-14 and -15 against 04, 09 and 12 (`languages`,
 `src/app`), because f02-14 still waits on the planning card `p5-02`: **with the coordinator's swap of Risk 1 applied,
 none remains** (the script run with the swap: 0 collisions among app cards). It also finds 5 pairs among `p0f-53`,
@@ -152,10 +152,11 @@ none remains** (the script run with the swap: 0 collisions among app cards). It 
 | f03 m3, m4 / m5 | dropped: previews / credits, outside the core; they stay for those plans |
 | f02 m1, m4, m7, m8; m2; m5 | dropped: previews; credits; feature 02's template |
 | f02 m3, m6 | dropped: done by `p5-01` (f02 AC10a, AC5a) |
+| f02 m9 (preset style, tagged `orders`, `images`; added 2026-12-29) | criterion: 03 AC1 (a default preset for an order that names none, carried in `jobSpec.presetId`); the form's pick and its feature-02 criterion stay feature 02's (Risk 12) |
 | f02 §p5-01 r1 f4, f5 | addressed here: Risk 1 names the swap's card ids; §Generation interface fixes the payloads (Risk 2) |
 | f02 §p5-01 r1 f6, f7; r2 f1 | dropped: settled on `p5-01`; feature 02's own cards |
 | spec p2-20.m2, m6 | spec edits: AC6 counts the print interior PDF; its trace cites feature-08 Q1 |
-| spec p2-15.m1, m2, m3, m5, m6; p2-20.m1, m3, m4, m5, m7-m12; owner-answers.m1 | dropped: SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY, done cards or features 04-12, outside this card's modules (Risk 12) |
+| spec p2-15.m1, m2, m3, m5, m6; p2-20.m1, m3, m4, m5, m7-m12; owner-answers.m1 | dropped: SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY, done cards or features 04-12, outside this card's modules (Risk 12); p2-20.m9 and part of p2-15.m2 resolved by the coordinator on 2026-12-29 |
 | adr §1 f3 | criterion: 04 AC3, 10 AC1 (the map change, Risk 7) |
 | adr §1 f4, f5, f6 | dropped: local timing only, no NFR (16 times the path); ADR structure; a map pointer |
 | adr §2 f1 | dropped: the production marker is `p4-07`'s before launch; 03 AC4 keeps Decision 6; nothing here deploys |
@@ -216,8 +217,8 @@ review), options weighed.
 | 10 | **Validator scope here**: (a) create `validator` with the checks that decide delivery and the AI judge — **recommended**; (b) wait for `p5-03`'s cards — the interim-gate problem of f02 §p5-01 finding 4; (c) save unchecked until then — breaks AC7 | 06, 07, 11 | owner-delegated: (a); `p5-03` extends it |
 | 11 | **ADR 0004's release bar** (card AC7): every purpose runs on the local setting; no card opens a paying tier; G3's B1-B4 rerun is the owner's. 01 builds B2, B3 (no paid calls) | 01, 07 | the bar stays a named gate before any paying tier |
 | 12 | **Edits outside this card's modules, for the coordinator**: module-map rows (`render` returns `overflows`; `freeChecks` takes them; `generation` → `layout`, `imagePlaces`; `addVersion`'s `originRef`; `dropUnmade`; `images.make`'s request; `generation`'s `status` and event payloads from §Generation interface); SPEC Glossary "running" for orders and attempts (f03 f1.m4); `specs/INDEX.md` row 03's line count (200 → 224); SIGN-OFF's delegated list gets f03 D1-D6; f02-14: "a `JobLate` after the order ended does nothing" (D3) and its `jobSpec` as §Generation interface; f02-15: the notice links to the order's page (D5), `JobEnded.reason` as above | map, SPEC, f02-14, f02-15 | coordinator |
-| 13 | **Feature 06 and feature 11 have no Phase 5 card**: 03 carries the core of images (one style guide, presets); uploads, restyle and swaps, and the admin's not-ended list (N4's check) wait | 03 | **Coordinator:** seed them (f11 as f02 plan Risk 6) |
-| 14 | **No reordering of p5-03..p5-08** is needed: each already depends on `p5-02`; `p5-03`, `p5-04`, `p5-06`, `p5-07` now read this plan for the modules of Risk 6 | p5-03..p5-08 | none to change |
+| 13 | **Feature 06 has no Phase 5 card**: 03 carries the core of images (one style guide, presets); uploads, restyle and swaps wait. Feature 11's is now `p5-09-plan-f11-admin` (the admin's not-ended list, N4's check) | 03 | **Coordinator:** seed feature 06's when its later slice comes |
+| 14 | **No reordering of p5-03..p5-09** is needed: `p5-03` to `p5-08` already depend on `p5-02`; `p5-03`, `p5-04`, `p5-06`, `p5-07` now read this plan for the modules of Risk 6; `p5-09` (admin) reads `metering` and `orders`, untouched here but for 13-15's screens | p5-03..p5-09 | none to change |
 | 15 | The exclusivity script found five pairs among open factory cards (`p0f-53`/`-56`/`-57` on `board-scripts.sh`, `p0f-54`/`-55` on `review-loop.md`, `p0f-54`/`-56` on `release.sh`) with no `depends_on` between them; `claim.sh` still refuses a held module | p0f cards | coordinator |
 | 16 | 10 and 12 are at the edge of one day; if either will not finish, the implementer splits by the drift protocol (10: write and illustrate, then fit; 12: attempts, then timers) | 10, 12 | implementer |
 | 17 | 16 AC2 makes real DeepSeek calls (two 24-page books, a few rupees) with the owner's key from `.env.local`, never printed; the rest runs on the fake | 16 | owner's standing setting (HANDOFF 2026-12-28) |

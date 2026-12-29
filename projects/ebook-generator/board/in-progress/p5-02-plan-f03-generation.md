@@ -116,13 +116,13 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `plans/feature-03-generation.md:1-223` (INDEX :3, phase table :21-46, no prose plan; core slice only) | yes |
+| AC1 | `plans/feature-03-generation.md:1-224` (INDEX :3, phase table :21-46, no prose plan; core slice only) | yes |
 | AC2 | `plans/feature-03-generation.md:102-125` (AC1-AC19 and AC6a: a card, or later with its carrier) | yes |
-| AC3 | `plans/feature-03-generation.md:71-100`; `python3 excl.py board` (60 open cards: 6 app collisions, all f02-14/-15 vs 04, 09, 12, gone with Risk 1's swap; 5 among p0f factory cards, Risk 15); modules created by their first behaviour card (Risk 6) | yes, given the swap |
-| AC4 | `plans/feature-03-generation.md:127-190` (18 lists named; every entry loaded accounted); `known-issues-rule.sh` exit 0 | yes |
+| AC3 | `plans/feature-03-generation.md:71-100`; `python3 excl.py board` (61 open cards after the rebase onto `2ca3945`: 6 app collisions, all f02-14/-15 vs 04, 09, 12, gone with Risk 1's swap; 5 among p0f factory cards, Risk 15); modules created by their first behaviour card (Risk 6) | yes, given the swap |
+| AC4 | `plans/feature-03-generation.md:127-191` (18 lists named; every entry loaded accounted, f02 m9 added by `2ca3945` included); `known-issues-rule.sh` exit 0 | yes |
 | AC5 | the 16 cards `board/todo/p6-f03-01…16` (every field, <=5 criteria, map modules, exact Files to load with their lists, depends_on, test-writer 08 before 11, 12, reviewer and effort; local stand-ins) | yes |
 | AC6 | `plans/feature-03-generation.md:125` (carried by `p6-f02-07` AC3, `p5-01`'s plan) | yes |
-| AC7 | Risk 11 (`:217`); `p6-f03-01` AC5, `p6-f03-07` AC2 (local setting; no paying tier) | yes |
+| AC7 | Risk 11 (`:218`); `p6-f03-01` AC5, `p6-f03-07` AC2 (local setting; no paying tier) | yes |
 | AC8 | `git show --stat` of this card's commit: only `feature-03-generation.md` (spec), the plan, `plans/INDEX.md` row 2 and the 16 new cards; outside edits listed in Risk 12 | yes |
 
 ## Review

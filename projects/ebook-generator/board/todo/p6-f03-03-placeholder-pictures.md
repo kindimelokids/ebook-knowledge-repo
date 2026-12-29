@@ -36,7 +36,7 @@ created: 2026-12-29
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a book and a preset, when `styleGuide` runs twice, then one guide exists, holding the preset and the model `placeholder-1` (ADR 0005 §What a placeholder picture is, row Model id); `presets()` lists the presets `images`' own migration seeds, at least one.
+- [ ] AC1 — Given a book and a preset, when `styleGuide` runs twice, then one guide exists, holding the preset and the model `placeholder-1` (ADR 0005 §What a placeholder picture is, row Model id); `presets()` lists the presets `images`' own migration seeds, one marked the default, used when an order names none (known-issues-f02 m9).
 - [ ] AC2 — Given a request `{placeRef, widthPx, heightPx, description, attempt, references}`, when `make` runs, then it returns an sRGB JPEG of exactly that pixel size with `standIn: true`, the `PLACEHOLDER` band, the place label, the corner mark and the preset's palette (ADR 0005 §What a placeholder picture is); the same request gives the same bytes, another attempt a visibly different picture.
 - [ ] AC3 — Given a picture made, then it is stored under `images/` through `blob-store` at a new key, its asset row holds the description and the `standIn` mark, and `metering` records one image at `IMAGE_PRICE_PER_IMAGE` (default 0) against `costRef`.
 - [ ] AC4 — Given the settings, when the adapter is chosen, then an unset, empty or unknown `IMAGE_PROVIDER` is refused naming the setting or the folders that exist, and `placeholder` is refused under `VERCEL_ENV=production` (ADR 0005 Decisions 3, 6); the worker wires it in `p6-f03-12`.
