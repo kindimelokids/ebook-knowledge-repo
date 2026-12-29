@@ -144,7 +144,8 @@ dismissed, and it keeps its original severity.
 - [ ] AC2 — If fixed, the class is addressed, not only this instance.
 - [ ] AC3 — \`board/HANDOFF.md\` no longer lists it under Known gaps.
 
-This card is claimable by anyone, at any time. It gates nothing.
+This card is claimable by anyone, at any time. On a code card it gates the chain: the chain's
+passed scope stays off main until this card passes (standards/split-code-cards.md).
 
 ## Pre-flight
 
@@ -171,7 +172,7 @@ EOF
     printf 'rather than parked. This card is closed; the work proceeds.\n\n'
     printf '| Surviving finding | Recorded as |\n|---|---|\n'
     for slug in "$@"; do printf '| %s | `risk-*-%s` in `todo/` |\n' "$slug" "$slug"; done
-    printf '\nSee standards/review-loop.md#depth-guard. Nothing waits on this.\n'
+    printf '\nSee standards/review-loop.md#depth-guard. On a code card the chain'"'"'s passed scope stays off main until the `risk-` card passes.\n'
   } >> "$src"
   handoff_append "$src" "round 2 FAIL at depth $depth; finding(s) accepted and recorded as risk cards. Closed, not parked."
   kr_git add -- "$src"

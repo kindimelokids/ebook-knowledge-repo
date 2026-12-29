@@ -3,6 +3,8 @@
 # The commit is the claim. A rejected push means you lost — pick another card.
 # Usage: claim.sh <card-id>
 # Exit codes: factory/standards/claim-protocol.md#exit-codes
+#   3 (HELD) is also given for an open split-code chain (chain.sh): the card holds one of
+#   the chain's modules, or depends on a closed card of a chain that has not merged.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -38,6 +40,16 @@ while :; do
     held "card '$ID' needs module '${holder#* }', which card '${holder% *}' is working on.
   Wait until that card leaves in-progress/ and review/, or pick a different card."
   fi
+
+  # A split-code chain's passed scope is off main until the chain merges, so a card that
+  # holds the chain's modules, or depends on its closed cards, would be built without it.
+  # chain_claim_refusal says why it refused (0), or that nothing does (1), or fails (2).
+  rc=0; why="$(chain_claim_refusal "$src")" || rc=$?
+  case "$rc" in
+    0) held "$why" ;;
+    1) ;;
+    *) exit 1 ;;
+  esac
 
   BRANCH=""; is_code_card "$src" && BRANCH="card/$ID"
   dst="$BOARD/in-progress/$ID.md"

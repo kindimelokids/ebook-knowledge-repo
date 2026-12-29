@@ -615,3 +615,197 @@ require_committed_output() {
 $left
   Commit it, or remove what does not belong to this card, then release again."
 }
+
+# --- split-code chains --------------------------------------------------------
+# standards/split-code-cards.md. A chain is a code card that split (its root) and every
+# card whose parent: leads back to it, risk- cards and their fix cards included. A
+# ".m<n>-<slug>" follow-up card is never one of its cards: its link up is not followed,
+# so it is a card of its own, and the root of a chain of its own if it is split.
+# Call chain_load first, in the shell that asks (a subshell would lose what it loads).
+CHAIN_IDX=""            # one line per card with a parent: "<card> <parent>"
+CHAIN_FETCHED=""
+
+chain_followup() { # <id>: is it a ".m<n>-<slug>" card?
+  local seg="${1##*.}" n
+  [ "$seg" != "$1" ] || return 1
+  case "$seg" in m*-*) n="${seg%%-*}"; n="${n#m}" ;; *) return 1 ;; esac
+  case "$n" in ''|*[!0-9]*) return 1 ;; esac
+  return 0
+}
+chain_load() {
+  local f id p
+  CHAIN_IDX=""
+  for f in $(grep -l '^parent:' "$BOARD"/*/*.md 2>/dev/null || true); do
+    id="$(basename "$f" .md)"
+    chain_followup "$id" && continue
+    p="$(fm_get "$f" parent)"
+    [ -z "$p" ] || CHAIN_IDX="$CHAIN_IDX$id $p
+"
+  done
+}
+chain_parent_of() { printf '%s' "$CHAIN_IDX" | awk -v id="$1" '$1 == id { print $2; exit }'; }
+# chain_root_of <id> -> the card at the top of its parent: links
+chain_root_of() {
+  local cur="$1" p n=0
+  while :; do
+    p="$(chain_parent_of "$cur")"
+    [ -n "$p" ] || { printf '%s' "$cur"; return 0; }
+    card_path "$p" >/dev/null || die "card '$cur' names parent '$p', which is in no column of the board.
+  Correct its 'parent:' line, or put the card back."
+    cur="$p"; n=$((n+1))
+    [ "$n" -le 40 ] || die "the parent: links above card '$1' loop, or run deeper than 40 cards"
+  done
+}
+# chain_members <root> -> every card of its chain, one per line, the root first
+chain_members() {
+  local todo="$1" seen="" cur kids
+  while [ -n "$todo" ]; do
+    cur="$(printf '%s\n' "$todo" | sed -n 1p)"
+    todo="$(printf '%s\n' "$todo" | sed 1d)"
+    case "
+$seen" in *"
+$cur
+"*) continue ;; esac
+    seen="$seen$cur
+"
+    kids="$(printf '%s' "$CHAIN_IDX" | awk -v p="$cur" '$2 == p { print $1 }')"
+    [ -z "$kids" ] || todo="$todo
+$kids"
+    todo="$(printf '%s\n' "$todo" | sed '/^$/d')"
+  done
+  printf '%s' "$seen"
+}
+# chain_roots -> the root of every chain of a code card, one per line
+# (Inside $( ) a failure does not stop the script, so each one is passed up by hand.)
+chain_roots() {
+  local c r out=""
+  for c in $(printf '%s' "$CHAIN_IDX" | awk '{ print $1 }'); do
+    r="$(chain_root_of "$c")" || return 1
+    is_code_card "$(card_file "$r")" || continue
+    case "
+$out" in *"
+$r
+"*) ;; *) out="$out$r
+" ;; esac
+  done
+  printf '%s' "$out"
+}
+# chain_hops <id> -> how many parent: links lie between the card and its root
+chain_hops() {
+  local cur="$1" p n=0
+  while p="$(chain_parent_of "$cur")" && [ -n "$p" ] && [ "$n" -lt 40 ]; do cur="$p"; n=$((n+1)); done
+  printf '%s' "$n"
+}
+# chain_open <members> -> "<id> <column>" of each member that is not in done/
+chain_open() {
+  local m col
+  for m in $1; do
+    col="$(card_column "$m")"
+    [ "$col" = "done" ] || printf '%s %s\n' "$m" "$col"
+  done
+}
+# chain_modules <members> -> the modules of every member, once each
+chain_modules() {
+  local m f
+  for m in $1; do
+    f="$(card_file "$m")"
+    require_lists "$f"
+    fm_list "$f" modules
+  done | sort -u
+}
+
+# The app repo's side. CHAIN_REPO is where the questions are asked: the app repo, or for
+# the base check the checkout the session stands in. Branches are read as origin/card/<id>.
+CHAIN_REPO=""
+chain_git() { git -C "${CHAIN_REPO:-$APP_ROOT}" "$@"; }
+chain_require_repo() {
+  chain_git rev-parse --git-dir >/dev/null 2>&1 \
+    || die "${CHAIN_REPO:-$APP_ROOT} is not a git checkout, so the branches of a chain cannot be read.
+  Run it in the app repo or one of its worktrees, or set FACTORY_APP_ROOT."
+}
+# Once per run: a branch pushed a minute ago is not in a stale clone. A failed fetch is
+# said, and the refs already here are used.
+chain_fetch() {
+  [ -z "$CHAIN_FETCHED" ] || return 0
+  CHAIN_FETCHED=1
+  chain_git remote get-url origin >/dev/null 2>&1 || return 0
+  chain_git fetch -q origin 2>/dev/null || warn "could not fetch origin in ${CHAIN_REPO:-$APP_ROOT}; using the branches it already has"
+}
+chain_has_ref() { chain_git rev-parse -q --verify "refs/remotes/$1^{commit}" >/dev/null 2>&1; }
+# The app's main branch, as origin/<name>: FACTORY_APP_MAIN, else origin's own HEAD,
+# else origin/main, else origin/master.
+chain_main() {
+  local ref n
+  if [ -n "${FACTORY_APP_MAIN:-}" ]; then printf 'origin/%s' "$FACTORY_APP_MAIN"; return 0; fi
+  ref="$(chain_git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null || true)"
+  if [ -n "$ref" ]; then printf '%s' "${ref#refs/remotes/}"; return 0; fi
+  for n in main master; do chain_has_ref "origin/$n" && { printf 'origin/%s' "$n"; return 0; }; done
+  return 1
+}
+# chain_unmerged <root> <members> -> says why the chain is not on main yet and returns 0;
+# returns 3 when it is on main. (Not 1: that is what die returns.) A card still open means
+# it is not. Otherwise the root's branch decides: on origin and not in main, not merged; in
+# main, or gone from origin (deleted at the merge), merged.
+chain_unmerged() {
+  local open main
+  open="$(chain_open "$2" | sed -n 1p)"
+  if [ -n "$open" ]; then printf "card '%s' of the chain is still open (in %s/)" "${open% *}" "${open#* }"; return 0; fi
+  chain_require_repo
+  chain_fetch
+  chain_has_ref "origin/card/$1" || return 3
+  main="$(chain_main)" || die "cannot tell which branch of ${CHAIN_REPO:-$APP_ROOT} is main: it has no origin/main or origin/master.
+  Set FACTORY_APP_MAIN to its name."
+  if chain_git merge-base --is-ancestor "origin/card/$1" "$main"; then return 3; fi
+  printf "its root's branch origin/card/%s is not in %s" "$1" "$main"
+  return 0
+}
+
+# chain_claim_refusal <card-file> -> says why a chain stops the claim, and returns 0;
+# returns 1 if none does, 2 if the chains could not be read (it has said why). A card of a
+# chain is never stopped by that chain. Stopped: (1) it holds a module of a chain that has an
+# open card, (2) it depends on a closed card of a chain that has not merged. In both the
+# chain's passed scope is off main, and the card would be built without it.
+chain_claim_refusal() {
+  local f="$1" id mods deps roots r members open chain_mods m d why rc
+  id="$(basename "$f" .md)"
+  mods="$(fm_list "$f" modules)" || return 2
+  deps="$(fm_list "$f" depends_on)" || return 2
+  [ -n "$mods$deps" ] || return 1
+  chain_load
+  roots="$(chain_roots)" || return 2
+  for r in $roots; do
+    members="$(chain_members "$r")"
+    case "
+$members
+" in *"
+$id
+"*) continue ;; esac
+    open="$(chain_open "$members" | sed -n 1p)"
+    if [ -n "$open" ] && [ -n "$mods" ]; then
+      chain_mods="$(chain_modules "$members")" || return 2
+      for m in $chain_mods; do
+        case " $(printf '%s' "$mods" | tr '\n' ' ') " in *" $m "*)
+          printf "card '%s' needs module '%s', which split-code chain '%s' holds: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
+            "$id" "$m" "$r" "${open% *}" "${open#* }" "${open% *}"
+          return 0 ;;
+        esac
+      done
+    fi
+    for d in $deps; do
+      case "
+$members
+" in *"
+$d
+"*) ;; *) continue ;; esac
+      rc=0; why="$(chain_unmerged "$r" "$members")" || rc=$?
+      case "$rc" in
+        0) printf "card '%s' depends on '%s', a closed card of split-code chain '%s', which has not merged: %s.\n  Its scope is not on main, so the card would build without it. Wait for the chain to merge, or pick a different card." \
+             "$id" "$d" "$r" "$why"
+           return 0 ;;
+        3) ;;
+        *) return 2 ;;
+      esac
+    done
+  done
+  return 1
+}
