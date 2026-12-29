@@ -4,7 +4,7 @@ title: Fix surviving finding — never-shown-not-pictographic
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md]
 depends_on: [p5-03-plan-f04-validator.f1-suite-walk-upstream-only]
 repo: knowledge-repo
@@ -194,3 +194,4 @@ Notes: Scoped diff 3983163 to plan:58, :185 and card 11 (Goal, AC1, AC2), plus s
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and fixed: the emoji class is `Emoji_Presentation` (unless U+FE0E), U+FE0F and ZWJ sequences; © ® ™ ↔ ✔ ▶ ♥ ☎ tested in English and Hindi on card 11. Next: a fresh `reviewer-plan`, round 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). f2 fixed; next: fresh reviewer-plan, round 1
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
