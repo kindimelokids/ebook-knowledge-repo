@@ -4,12 +4,12 @@ title: "Write failing tests for a per-book payment confirmed once accepting its 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: todo
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered, p6-f02-map-sync]
 repo: ebook-app
-claimed_by: s-Prashants-MacBook-Pro-c8968afb
-claimed_at: 2026-12-29T13:28:37+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f02-04-pay-tests
 created: 2026-12-29
 review_round: 1
@@ -218,3 +218,4 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
   `billing/index.ts`; `setup()` before use. **Waits on**: `p6-f02-map-sync` (final names of `subscribe` and the wiring,
   9a, 9b, 9j) and `m1-gathered`. The reviewer's invented-interfaces table and the 9a-9j list are above. Released to
   `todo/` for the author to adapt to those rulings and run again before review round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to todo/. round 1 FAIL: tests fixed; waits on map-sync and f02-01.m1
