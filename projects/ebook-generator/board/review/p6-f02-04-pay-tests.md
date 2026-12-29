@@ -46,13 +46,13 @@ interfaces the suite follows).
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the criteria of `p6-f02-07` and `p6-f02-11`, when the suite runs, then each has a test named after it,
+- [ ] AC1 (round 2 High 1: two tests need `refundUnclaimed`, out of 07 and 11's scope; fixed in `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`) — Given the criteria of `p6-f02-07` and `p6-f02-11`, when the suite runs, then each has a test named after it,
   and each fails with a message naming the missing behaviour, not an import error.
 - [x] AC2 — Given the invariants, then the suite states and asserts them: a provider event whose event id is recorded
   does nothing; a `PaymentConfirmed` published in a `db.tx` that rolls back is never delivered (ADR 0002 Decision 3);
   `billing.claim` returns true once per payment; the amount sent to the provider is the quote's, never the current
   price (f02 AC16; map rule 5).
-- [x] AC3 — Given the fixtures (fake checkout completed, failed, cancelled; a confirmation delivered twice; a capture
+- [ ] AC3 (round 2 High 2, Mediums 3-4: the capture-mismatch fixture does not tell two payments' alerts apart; fixed in `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`) — Given the fixtures (fake checkout completed, failed, cancelled; a confirmation delivered twice; a capture
   after `failed`, Razorpay's late authorisation; the worker killed between the capture and the acceptance), when the
   suite runs, then each ends with one accepted order or none, and no payment is captured without its order accepted
   or held `unclaimed` (f02 AC26, AC28).
@@ -287,3 +287,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (coordinator): closed by split (round 2 FAIL, Highs 1-2) into `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, which also carries Mediums 3-6; Lows 7-10 are in `p6-f02-04-pay-tests.m1-gathered`. AC1 and AC3 unticked with the fix card beside them. Branch `card/p6-f02-04-pay-tests` is pushed, not merged (split-code rule 1); the chain merges after `p6-f02-pending-test-suites` lands (the `tests/PENDING` decision).
