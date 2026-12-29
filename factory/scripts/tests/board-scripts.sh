@@ -134,6 +134,8 @@ q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
 q46 '## Review — round 2 outcome: SPLIT' q46-done
 for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k c46-l c46-n c46-o1 c46-o2 c46-p c46-q c46-r; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
+# p0f-46.m1.f1: cards for the repair checks (one claimed per case, one claimed after it).
+for c in r46-1 r46-2 r46-3 r46-4 r46-5 r46-6 r46-7 r46-8 r46-9 r46-10 r46n-1 r46n-2 r46n-3 r46n-4 r46n-5 r46n-6 r46n-7; do make_card todo "$c" </dev/null; done
 # p0f-46.m1-gathered: cards for the reflog, hold and token checks, and a review that quotes a log heading.
 for c in c46m-12 c46m-13 c46m-14 c46m-15 c46m-21 c46m-pf c46m-u1 c46m-u2 c46m-u3 c46m-36 c46-t1 c46-t2 c46-t3 c46-t4 c46-t5 c46-t6 c46-qe c46-re \
          o46m-12 o46m-13 o46m-15 o46m-21 o46m-u1 o46m-a1 o46m-a2; do make_card todo "$c" </dev/null; done
@@ -1284,6 +1286,105 @@ check "46m AC3 ... the user's file is back in HEAD"      equal "$(git -C "$A" sh
 check "46m AC3 ... and not only staged"                  equal "$(git -C "$A" status --porcelain -- u18-46.txt)" ""
 rm -f "$A/.git/hooks/post-commit"
 repaired_after c46m-u3 u18-46.txt c46-t6 claim
+fresh46
+
+# p0f-46.m1.f1: the repair for each kind of change that can land first, with names git quotes, and its guards.
+# L lands just before ours, and a hook then puts a -C HEAD commit on top of ours: ours takes L back.
+( cd "$A" && echo base > mod.txt && echo base > del.txt && echo base > exe.sh && echo base > old.txt && echo base > 'q"t.txt' && echo base > 'q"u.txt' && echo base > mod2.txt && echo base > del2.txt \
+  && git add mod.txt del.txt exe.sh old.txt 'q"t.txt' 'q"u.txt' mod2.txt del2.txt && git commit -qm "files for the repair checks" && git push -q ) >/dev/null 2>&1 || abort "repair files"
+reset_to_origin "$B"
+rland() { # rland <card> <what L does, a shell script> <hook tail> [<more git shim cases>]
+  local c="$1"
+  fresh46; rm -f "$TMP/conc-46"
+  printf '%s\n' "$2" > "$TMP/L-46.sh"
+  shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && sh "'"$TMP"'/L-46.sh" )
+fi ;; '"${4:-}"' esac'
+  hook46 "echo x > v-$c.txt; git add v-$c.txt; git commit -q -C HEAD -- v-$c.txt$3"
+  check "46f1 $c: ours is covered, so refused" not_shimmed "$A" claim "$c"
+  rm -f "$A/.git/hooks/post-commit"
+}
+repaired() { # repaired <card> <next card>: HEAD has it all, the next claim runs and pushes it
+  check "46f1 $1: ... the message says restored"         says "restored"
+  check "46f1 $1: ... nothing is left only staged"       equal "$(git -C "$A" status --porcelain)" ""
+  check "46f1 $1: ... and no hold"                       test ! -e "$A/.git/factory-no-push"
+}
+pushed() { # pushed <card> <next card>
+  check "46f1 $1: the next claim runs"                   run "$A" claim "$2"
+  git -C "$A" fetch -q
+}
+held() { # held <card>
+  check "46f1 $1: ... the message says it was not repaired" says "not repaired"
+  check "46f1 $1: ... and the hold is written"              test -f "$A/.git/factory-no-push"
+}
+tail1() { git -C "$A" show "$1" 2>/dev/null | tail -n 1; }
+mode_of() { git -C "$A" ls-tree "$1" -- "$2" 2>/dev/null | cut -c1-6; }
+
+rland r46-1 'echo changed >> mod.txt; git add mod.txt; git commit -qm L' ""
+repaired r46-1 r46n-1
+check "46f1 r46-1: a landed modification is in HEAD"    equal "$(tail1 HEAD:mod.txt)" changed
+pushed r46-1 r46n-1
+check "46f1 r46-1: ... and on origin's tip"            equal "$(tail1 origin/master:mod.txt)" changed
+
+rland r46-2 'git rm -q del.txt; git commit -qm L' ""
+repaired r46-2 r46n-2
+check "46f1 r46-2: a landed deletion is in HEAD"        equal "$(git -C "$A" ls-tree HEAD -- del.txt)" ""
+pushed r46-2 r46n-2
+check "46f1 r46-2: ... and on origin's tip"            equal "$(git -C "$A" ls-tree origin/master -- del.txt)" ""
+
+rland r46-3 'chmod +x exe.sh; git add exe.sh; git commit -qm L' ""
+repaired r46-3 r46n-3
+check "46f1 r46-3: a landed chmod +x is in HEAD"        equal "$(mode_of HEAD exe.sh)" 100755
+pushed r46-3 r46n-3
+check "46f1 r46-3: ... and on origin's tip"            equal "$(mode_of origin/master exe.sh)" 100755
+
+rland r46-4 'git mv old.txt new.txt; git commit -qm L' ""
+repaired r46-4 r46n-4
+check "46f1 r46-4: a landed rename is in HEAD: the new name" equal "$(tail1 HEAD:new.txt)" base
+check "46f1 r46-4: ... and the old one is gone"        equal "$(git -C "$A" ls-tree HEAD -- old.txt)" ""
+pushed r46-4 r46n-4
+check "46f1 r46-4: ... and on origin's tip"            equal "$(git -C "$A" ls-tree --name-only origin/master -- old.txt new.txt)" new.txt
+
+# Names that git quotes: a backslash, a quote, a letter outside ASCII.
+rland r46-5 'echo x > '"'"'b\s.md'"'"'; echo x > "é.txt"; git add '"'"'b\s.md'"'"' "é.txt"; git commit -qm L' ""
+repaired r46-5 r46n-5
+check "46f1 r46-5: a landed b\\s.md is in HEAD"        equal "$(tail1 'HEAD:b\s.md')" x
+check "46f1 r46-5: ... and é.txt"                      equal "$(tail1 'HEAD:é.txt')" x
+pushed r46-5 r46n-5
+check "46f1 r46-5: ... and on origin's tip"            equal "$(tail1 'origin/master:b\s.md')" x
+
+rland r46-6 'echo changed >> '"'"'q"t.txt'"'"'; echo x > norm.txt; git add '"'"'q"t.txt'"'"' norm.txt; git commit -qm L' ""
+repaired r46-6 r46n-6
+check "46f1 r46-6: a landed change of q\"t.txt is in HEAD" equal "$(tail1 'HEAD:q"t.txt')" changed
+check "46f1 r46-6: ... and norm.txt"                   equal "$(tail1 HEAD:norm.txt)" x
+pushed r46-6 r46n-6
+check "46f1 r46-6: ... and on origin's tip"            equal "$(tail1 'origin/master:q"t.txt')" changed
+
+# Edited since, with a quoted name: held, and the hold lifts once the staged file is committed.
+rland r46-7 'echo changed >> '"'"'q"u.txt'"'"'; git add '"'"'q"u.txt'"'"'; git commit -qm L' "; echo more >> 'q\"u.txt'"
+held r46-7
+check "46f1 r46-7: ... the user's edit is left as it is" grep -q more "$A/q\"u.txt"
+check "46f1 r46-7: ... the next claim is refused"      refused "$A" claim r46n-7
+git -C "$A" commit -qm "restore q"
+check "46f1 r46-7: once it is committed, the next claim runs" run "$A" claim r46n-7
+git -C "$A" fetch -q
+check "46f1 r46-7: ... and origin has the staged change" equal "$(tail1 'origin/master:q"u.txt')" changed
+
+# A commit lands between the repair's read of HEAD and its update-ref: it is not dropped, nothing is repaired.
+rland r46-8 'echo cas > cas-L.txt; git add cas-L.txt; git commit -qm L' "" '*" commit-tree "*) [ -e "'"$TMP"'/conc-46" ] || { : > "'"$TMP"'/conc-46"; ( unset GIT_INDEX_FILE GIT_DIR; cd "'"$A"'" && echo c > conc-46.txt && "'"$REAL_GIT"'" add conc-46.txt && "'"$REAL_GIT"'" commit -qm conc -- conc-46.txt ) >/dev/null 2>&1; } ;;'
+held r46-8
+check "46f1 r46-8: ... the commit that landed meanwhile is in HEAD" equal "$(tail1 HEAD:conc-46.txt)" c
+check "46f1 r46-8: ... and is not only staged"         equal "$(git -C "$A" status --porcelain -- conc-46.txt)" ""
+
+# What is staged is not what landed (the disk is): nothing is repaired over it.
+rland r46-9 'echo L >> mod2.txt; git add mod2.txt; git commit -qm L' "; echo other > mod2.txt; git add mod2.txt; printf 'base\nL\n' > mod2.txt"
+held r46-9
+check "46f1 r46-9: ... what the user staged is still staged" equal "$(git -C "$A" show :mod2.txt)" other
+
+# The landed commit deleted a file, and the user has made it again: nothing is repaired over it.
+rland r46-10 'git rm -q del2.txt; git commit -qm L' "; echo y > del2.txt; git add del2.txt"
+held r46-10
+check "46f1 r46-10: ... the file is as the user has it"  equal "$(git -C "$A" show :del2.txt)" y
 fresh46
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
