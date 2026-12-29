@@ -4,7 +4,7 @@ title: "Download a saved book's PDF from the library, in local mode"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-30T03:28:21+0530
 branch: card/p6-f08-12-download-the-pdf-locally
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f08-12-download-the-pdf-locally — The book's PDF, from the library, locally
@@ -122,3 +124,4 @@ generation.
   does not run `library.setup()`; the route relies on the worker (or `f03-17`) having made `library_`'s tables, else it
   answers 500. **For the map card:** the `library` row gains `screenPdf(userId, versionId)` (card §Out of scope); `p6-f08-04`
   removes it with the route.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). built, app 415a6d5
