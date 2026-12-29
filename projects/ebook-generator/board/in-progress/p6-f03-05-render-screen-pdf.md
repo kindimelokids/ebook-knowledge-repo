@@ -87,6 +87,23 @@ PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added unde
 PASS (e) the working tree is clean
 OK pre-review p6-f03-05-render-screen-pdf: all checks passed
 ```
+- **Round 2 pre-flight (2026-12-30):** app head `8beb441`, rebased onto `c61c7b8`; round 1 tests committed first (`ea00d2f`), then the fixes (`8beb441`).
+  - H1: a PDF text-run reader (ToUnicode) checks each chapter title (30 pt) and section heading (14 pt) is shown once, in `AvenirNext-Heavy`; the always-true line is gone. H2: image XObjects counted, 0 with no picture, 1 with the cover, 2 with cover and an opener; the stand-in test checks `input.json` names the cover's file, with those bytes, and no file at a place without a picture.
+  - M4: a question is kept with its options or lines, a label with its answer area, headings stick to what follows; a table that fits on a page is kept whole, and a longer one repeats its header (checked with an 80-row table). The English sample is now 28 pages; 26 is `p6-f03-05b`'s AC2.
+  - M5: the environment holds the stand-in's hash under four names while `checkEngine` runs on its default; it still refuses. M6: the stand-in's work folder is gone after a render that is made, failed, has bad marks, or is stopped. M7: one deadline for compile and eval together; past it, SIGTERM, then SIGKILL to the child alone after 2 s; a late exit 0 is a failure (stand-in that ignores SIGTERM: ends in about 3.5 s). M9: every fixture folder is removed in `after`; a run leaves none.
+  - Mutants re-run on `8beb441`, each killed: m08b (Bold headings), m19 (no `files.set`), m04 (hash default from the environment), m01 (no `rm`).
+  - `npm test` 604 tests: 598 pass, 0 fail, 6 skipped (the real-engine tests, as before); then `tsc --noEmit` exit 0; then `npm run build` exit 0. With the scratchpad Typst 0.15.1 and the font copies: `test/render.test.ts` 32 of 32 pass.
+  - Follow-ups: M3 is `p6-f03-05b-match-the-approved-course-layout` (A; `p6-f03-05a` now depends on it); M8 and L10 seed `p6-f03-05-render-screen-pdf.m1-gathered` (side); L11 is in `adr/known-issues-adr.md` §ADR 0003 with both hashes (`known-issues-rule.sh` ok).
+- pre-review.sh output (round 2):
+```
+pre-review p6-f03-05-render-screen-pdf: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-07/p6-f03-05-render-screen-pdf
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-05-render-screen-pdf: all checks passed
+```
 
 ## Review
 
@@ -127,3 +144,4 @@ Notes: Branch fbbace8, tests first. Not a chain card. Only declared modules touc
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer): built; released to review. Interface as built, for `p6-f03-10`, `p6-f03-17c` and the next map sync (row `render`): `settingsFromEnv(env) → {binaryPath, fontDir}` (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR`); `checkEngine(settings, expectedSha256 = pinned) → Engine`; `createRender({engine, inTx, record?, now?, timeoutMs?})` returns `render(content, format, {costRef, pictures?}) → {bytes, pages, overflows}`. The third argument carries AC5's `costRef` and the picture bytes `layout.compose` needs (this card's log, `p6-f03-04` line); `inTx` is `db.inTx`, injected because `render` may not call `db` (map §Allowed calls), so the worker wiring (`p6-f03-17c`) passes it. Each render is metered as kind `render`, units `{format, pages}`, cost 0 paise (ADR 0003, locally ₹0). Overflows on a Course book: its back cover's text is the one fixed box (partRef `{kind: 'back-cover'}`).
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built at app fbbace8; pre-review OK; 3 real-engine tests skip when Typst is absent
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL (H1, H2); coordinator: fix Mediums 4-7, 9 in this loop
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer, round 1 fix): fixed H1, H2 and, by the coordinator's decision of 2026-12-30 (a recorded exception to rule 6: they touch the owner's first book or machine, each small), Mediums 4, 5, 6, 7 and 9; app `8beb441`, rebased onto `c61c7b8`. M3 → `p6-f03-05b-match-the-approved-course-layout` (A); M8, L10 → `.m1-gathered` (side); L11 → `adr/known-issues-adr.md` §ADR 0003. Released for round 2.
