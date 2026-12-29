@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open
 title: Merge a chain only when chain.sh says no chain card is open
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: [factory/standards/split-code-cards.md, factory/standards/review-loop.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-26-merge-policy-for-split-code-cards
 depth: 1
 source: review of p0f-26-merge-policy-for-split-code-cards round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T11:47:46+0530
+branch: 
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open — fix surviving finding: merge-only-when-none-open
@@ -96,3 +96,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p0f-26-merge-policy-for-split-code-cards round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/review-loop.md`, `factory/agents/reviewer-code.md`, because AC1-AC4 edit split-code-cards.md §Closing a chain card and §The held scope, and AC2 names the checker in reviewer-code.md or review-loop.md; `depends_on` gains `p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes` (they share a module). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
