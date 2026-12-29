@@ -35,6 +35,8 @@ R4 and research rows 12-18 (P4-d). Prototype code goes in `../ebook-app` on bran
 - [ ] AC2 — Seeds and reference images are tested as research rows 15-16 ask.
 - [ ] AC3 — Restyling an upload that carries facts (a chart, a photo) is tested; the README says when restyle must be refused or warned.
 
+- **Price condition carried from `p5-02…f1` (plan `feature-03-generation.md` Risk 18 (e), D7; known-issues-f03 §f1 round 2 finding 1):** the chosen image model must cost at most about **₹0.73 a picture hosted** (₹0.79 before the hosted render line): (₹23 − ₹0.54 payment fee − ₹0.50 render − ₹16.14 Basic Hindi course C) ÷ 8 pictures. D7's ₹0.85 counts C and pictures only. Above the ceiling the worst-case Basic Hindi book loses money; the admin then lowers K/T or the owner changes the price. Record the chosen model's price per picture against this ceiling.
+
 ## Files to load
 
 | Path | Why |
@@ -69,3 +71,4 @@ R4 and research rows 12-18 (P4-d). Prototype code goes in `../ebook-app` on bran
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). **Deferred:** no image AI key yet (DeepSeek has no image generation). Until then the `images` port uses placeholder pictures; this runs when the owner gives a key.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision: the Phase 4 gate passes with `p4-07` and `p4-09` deferred; they run before launch, not before Phase 5 (HANDOFF §Decisions). Not a gate prerequisite. Risk to carry: a model without reference-picture input may force rework in feature 06.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: restored: commit ba64af6 had truncated this card to its last log line (a script bug: the file was opened for writing before it was read). Content from ba64af6^ plus the 2026-12-28 line, unchanged.
+- 2026-12-29 coordinator: added the image-price condition from `p5-02-plan-f03-generation.f1-image-count-per-chapter` (round 2 finding 1 corrected the ceiling to ≈ ₹0.73 hosted).
