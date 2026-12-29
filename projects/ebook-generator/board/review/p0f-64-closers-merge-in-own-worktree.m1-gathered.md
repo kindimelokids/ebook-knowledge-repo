@@ -82,9 +82,9 @@ the same script and test. Finding 6 is declared here: both INDEX files are in `m
   the DoD and INDEX edits) on 2026-12-29, 4 items fixed: the DoD was 301 lines (limit 300); the exit trap kept git's
   own exit 128 instead of 7; a test generator named race files with `wc -l`'s padding; a test took its cleanup baseline
   with the card still live.
-  - Test-first: `tests/merge-card.sh` was committed alone first (commit 7821a5df; 48 checks failed against the old script),
-    then the fix (0a92507c).
-  - All 9 `factory/scripts/tests/*.sh` run once at the end: exit 0 each; `board-scripts.sh` in full (752 ok, 0 FAIL),
+  - Test-first: `tests/merge-card.sh` was committed alone first (commit cf83c7ac; 45 checks failed against the old script, as the reviewer measured),
+    then the fix (5df216d1).
+  - All 9 `factory/scripts/tests/*.sh` run once at the end: exit 0 each; `board-scripts.sh` in full (752 ok, 0 FAIL at my run before the rebase; 817 on the final tree, with other sessions' additions, as the reviewer counted),
     `merge-card.sh` 154 ok, 0 FAIL. `cleanup.sh` in report mode: 2 findings, both other sessions' (a worktree of a card
     that is in no column, and a card in review/ whose branch is gone); none from this card; the local board was 19 commits behind.
   - Decisions to look at: new exit **7** (stopped, not the card's fault) beside 6 (origin declined while it had not
@@ -105,7 +105,7 @@ the same script and test. Finding 6 is declared here: both INDEX files are in `m
 | AC5 | `modules:` of this card lists both INDEX files (set at the gather). One-off check, not a committed test: every file changed since the claim commit (`git diff --name-only f2b884a8`) is in `modules`; with the INDEX files removed from `modules` it names `factory/INDEX.md`. `factory/standards/INDEX.md` needed no edit (DoD is 300 lines, its row says ~300) | yes, no committed test |
 | AC6 | "AC6": a rival merges the same card while the suite runs -> exit 0, "already merged", one suite run, origin is the rival's commit; a fast-forwardable card is merged with two parents. Mutants m12 (done_merged dropped after the re-merge), m13 (no `--no-ff`) | yes |
 | AC7 | Header and DoD list exit 7 and the `worktree remove` run on the app repo (checked by text: m17, m18, m19); fetch failure in the loop and a git failure after the worktree is made (`chmod a-w` suite) end 7 with the worktree kept (m07, m08); the first-fetch failure is exit 1 with nothing made | yes |
-| AC8 | `tests/merge-card.sh` 154 ok, `board-scripts.sh` 752 ok, all 9 scripts exit 0. The reviewer's four survivors: m10 -> my m09, m11 -> m10, m13 -> m12, m14 -> m13, each fails 3-4 checks | yes |
+| AC8 | `tests/merge-card.sh` 154 ok, `board-scripts.sh` 752 ok at my run (817 on the final tree), all 9 scripts exit 0. The reviewer's four survivors: m10 -> my m09, m11 -> m10, m13 -> m12, m14 -> m13, each fails 3-4 checks | yes |
 | AC9 | "AC9": `status.showUntrackedFiles=no` and a suite that touches `new.txt` -> exit 5, nothing pushed. Mutant m14 (flag removed) fails 2 | yes |
 | AC10 | "AC10": first push declined, suite makes `dist/fx` a nested repo; the re-run must not see its marker. Mutant m15 (`-fdx`) fails 1 | yes |
 | AC11 | "AC11": skip-worktree edit and assume-unchanged edit -> exit 5, nothing pushed, message names skip-worktree. Mutant m16 (check dropped) fails 5 | yes |
@@ -122,13 +122,30 @@ c04 no dirty guard (1), c05 unknown card unseen (1), c06 merge/ left behind (1).
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
-- Round 2: pending
+- Round 1: 2026-12-29 (reviewer-code, fresh)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/cleanup.sh:65,75-93 | AC4 is fixed only for merge worktrees under this checkout's own `WT_ROOT/merge/`. A merge worktree made from another knowledge-repo checkout is at `ebook-app-wt/<other>/merge/<id>`, and it still gets the old wrong treatment. Each parallel session has its own checkout, and about 45 exist. | Checkout B runs merge-card.sh and it exits 5, keeping `wt/b/merge/c1`. The card later goes to done/ and checkout A runs cleanup. Report mode says `orphan: .../b/merge/c1` with `-> worktree.sh remove c1`. `--card c1 --apply` prints `WARN no worktree at .../wt/a/c1` and `branch card/c1 left in place: .../b/merge/c1 is still there`. The result is `findings: 1` in both modes, and it never clears. This is finding 5's failure, reached from a second checkout. |
+| 2 | Low | factory/scripts/merge-card.sh:180,186 | The tree-clean check passes when git itself fails. An error from `git status` or `ls-files` gives empty output, and empty output passes the check. | The suite is `echo good > c1.txt && grep -q good c1.txt && printf garbage > "$(git rev-parse --git-dir)/index"`. Git prints `fatal: ... index file smaller than expected` twice, then the script says "merged ... and pushed" and exits 0. Origin gets `c1.txt=c1`, but the suite passed on `good`. It needs a hostile suite, the same class as AC11. |
+| 3 | Low | merge-card.sh:117, header lines 39-41, definition-of-done.md:55 | Exit 1 promises "nothing done and nothing left behind". That is false when `worktree add` makes the worktree and then fails. | A `post-checkout` hook in the app repo exits 1 (for example git-lfs's hook with no git-lfs on PATH). The script prints `FAIL cannot make the merge worktree` and exits 1, but `git worktree list` shows `merge/c1` detached. A rerun refuses with "already exists", though it does print the remove command. |
+| 4 | Low | factory/scripts/tests/merge-card.sh | Some behaviours have no check. Of my 7 mutants, 5 pass all 154 checks; 2 of the 5 are unimportant (below). | X10: the jitter is always exactly 0.1 s with no random part. Closers that collide would retry in step, which is the reason AC2 asked for jitter. X11: no wait between declined pushes. X32: a failed `reset --hard` or `clean -ffdx` before a suite run is ignored, so the run can start from a tree that was not cleaned (AC10's concern). The other 2 matter little: X8 (a signal's exit status becomes 7) and X41 (`-e /node_modules`, close to equivalent). |
+| 5 | Low | merge-card.sh:47-49 vs definition-of-done.md:58 | The script header and the DoD do not describe exit 7 the same way. The header includes "git failed unexpectedly after the worktree was made"; the DoD leaves it out. | A closer reading only the DoD gets exit 7 from the `chmod a-w` case and finds none of the DoD's listed reasons (origin moved, fetch failed) in the output. |
+| 6 | Low | merge-card.sh:174; card Pre-flight | (a) A suite that catches Ctrl-C and exits 130, as test runners do, is reported as a failure of the card. (b) The card's record is out of date. | (a) The run ends with exit 5 "install or suite failed" and the advice "fix card/c1". (b) The Pre-flight cites commits 7821a5df and 0a92507c, which do not exist after the rebase; the real ones are cf83c7ac and 5df216d1. It says 48 checks failed at the test-first commit; I measured 45 at cf83c7ac. It says board-scripts 752 ok; on the final tree it is 817. |
+
+Notes: Tests on 8a83764d+, bash 3.2.57, git 2.31.1: all 9 tests exit 0 (board-scripts 817, merge-card 154, chain 151, session-identity 67, any-tool 122, known-issues-rule 18). Test-first holds (cf83c7ac fails 45). Invariants held: only fetch, worktree add/prune/remove touch the app repo; loops bounded; exits 0/1/4/5/6/7 reproduced; 6 concurrent closers x 4 rounds 24/24 exit 0, 37 races retried, nothing left. Prior scenarios hold (hook declines exit 6, trunk, no origin/HEAD exit 1, missing branch exit 1, odd ids exit 1, Ctrl-C 130, SIGTERM 143). cleanup.sh shows another card's live merge as live with findings 0. Not verified: AC12 against the real app.
+````
+- Round 2: not needed (round 1 PASS)
+
+Closure: Passed. Findings 1-6(a) to `.m2-gathered`; 6(b) fixed at closure
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: gathered at the split of `p0f-64-closers-merge-in-own-worktree`.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: added AC9-AC12 from the f1 card round 1 (findings 2-4 verbatim, and the real-app check with its result).
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
-- 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: the checkout `knowledge-repo-p4-04` did not exist; cloned it from origin (same remote and ssh option as `knowledge-repo`). Tests committed first (7821a5df), fix 0a92507c. All AC met; see Pre-flight.
+- 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: the checkout `knowledge-repo-p4-04` did not exist; cloned it from origin (same remote and ssh option as `knowledge-repo`). Tests committed first (cf83c7ac), fix 5df216d1 (ids after the rebase; the hashes first written here, 7821a5df and 0a92507c, no longer exist). All AC met; see Pre-flight.
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). merge-card.sh + cleanup.sh fixes, AC1-AC12; see Pre-flight
