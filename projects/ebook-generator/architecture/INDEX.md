@@ -5,7 +5,7 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 298 |
+| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 299 |
 | 2 | [module-map-surface.md](module-map-surface.md) | You send a notice, read a setting, write a route or a command, or need a table's or queue's columns: what the Phase 5 plans fixed beside the map | 89 |
 | 3 | [module-map-gaps.md](module-map-gaps.md) | You supersede an ADR the map extends, or build a call the map marks open (moved out of the map by `p5-10`) | 46 |
 | 3a | [module-map-choices.md](module-map-choices.md) | A map row cites "A<n>", or you change a boundary one of the author's choices set (moved out of the map by `p6-f02-map-sync`) | 175 |
