@@ -72,7 +72,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; the only kind) on 2026-12-29, 0 items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; the only kind) on 2026-12-29, 0 items fixed.
 
 ## Review
 
