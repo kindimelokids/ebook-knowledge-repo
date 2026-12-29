@@ -4,7 +4,7 @@ title: "Bring the module map and ADRs level with what f02 built and what its tes
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/adr, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -122,3 +122,4 @@ Notes: Reviewed knowledge-repo 294ce25 (author b955a56) against ebook-app 14e521
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: work complete. Map rows `db`, `jobs`, `metering`, `catalog`, `ai-text`, `content-policy`, `billing`, `orders` now match ebook-app `14e521c` and the accepted test-card interfaces; rules 2, 4 and a new rule 10; §Allowed calls gains `subscribe` and type-only imports (this also settles `p6-f02-02-topic-check` finding 8, carried by its `.m1-gathered`: no code change needed); Choices split to `module-map-choices.md` (A16-A21 new). ADR 0009 (proposed) amends ADR 0004 §Settings. `account-deletion.md` gains `db_migrations` and the `jobs` tables. **For the test cards** (full table in `known-issues-architecture.md` §p6-f02-map-sync): **p6-f02-03** — `orders.priceHold` rejected: use `createOrders({now, catalog, billing, accounts})`, `draft(form, {userId, orderId?})` + `summary(orderId)` for `show`, `draft` + `held(orderId)` for `forPayment` (`null` = reshow), `reopen(orderId)` for `leave`; no `currency` argument (₹ until f09's `billing.currencyFor`); Standard is `{refused: 'not-for-sale'}` from `summary`/`accept`, not a reshow; `createCatalog({now})` as already written. **p6-f02-04** — `createOrders` without `jobs`; call `summary(orderId)` before `accept`, which answers `{paymentId, quote}` (or `{reshow}` with no quote shown); import `createFakeProvider` from `billing/index.ts`, not `billing/adapters/fake/index.ts`; a tampered quote is refused `{refused: 'quote'}`; `await` every `catalog` call (`support.ts` `quoteFor` does not); the "no `.tsx` re-export" wording follows m1 AC20's choice. Left for code: `content-policy`'s built `costRef` default `{}` (the map now has it required: `p6-f02-02-topic-check.m1-gathered` finding 10) and `AI_USD_INR=0` (finding 7; ADR 0009 says more than zero). Noted, not in scope: `accounts` exports `refuseStandInUnlessLocal`, which the map's row does not list.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). map level with f02 as built; ADR 0009; priceHold rejected
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fixing Highs 1-3
