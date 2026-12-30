@@ -4,14 +4,14 @@ title: "Module map: a module whose index re-exports .tsx screens may have one .t
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-31
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T00:46:05+0530
 branch: 
 ---
 
@@ -82,3 +82,4 @@ can import it without breaking rule 1.
 - 2026-12-31 planner: created by the re-cut of `p6-f02-05a-order-draft-kept.m2-worker-orders-index` (its implementer's
   suggested re-cut, owner-delegated 2026-12-31: recommended option). The m2 code card depends on this one. No todo,
   in-progress or review card holds `module-map.md` at creation. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
