@@ -4,14 +4,14 @@ title: "Decide how a book's technical diagrams (ray diagrams, circuits, field li
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T22:50:48+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -73,3 +73,4 @@ with measured evidence and rejected alternatives.
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. ADR number
   0014 is the next free one on 2026-12-30; take the next free number if it has gone. Milestone `side` until the owner places it.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
