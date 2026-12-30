@@ -4,7 +4,7 @@ title: "Split code cards, text gaps after the m5 review: exit-5 split, who files
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m5-gathered]
 milestone: side
@@ -152,3 +152,4 @@ Closure: Passed. Findings 1-10 to `factory/standards/split-code-cards.md` §Know
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gained `projects/ebook-generator/board/HANDOFF.md` (AC9 row) and the m4 card file (AC8), as the coordinator's brief said; both edited with this log line. Owner-delegated 2026-12-30: recommended option: exit-5 split by "passes on tip alone and on main alone" with the module immaterial; board fault records BLOCKED; exit 1 row gets a remedy and a note after the same stop twice. Known gaps note added (AC10).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: round 1 PASS recorded; findings 1-10 to split-code-cards.md §Known gaps (AC10). Finding 7 fixed: `modules:` now lists HANDOFF.md and the m4 card, and the Pre-flight names the citer search. Finding 4 fixed: m4 `depends_on` gains this card. (Coordinator's instruction; a recorded exception.)
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to done/. round 1 PASS; findings to §Known gaps (AC10)
