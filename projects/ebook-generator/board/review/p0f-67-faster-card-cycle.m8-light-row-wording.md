@@ -72,7 +72,22 @@ Factory document card; reviewer `reviewer-spec`.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/standards/review-loop.md:113 | The light row names the four conditional reads but not their conditions. reviewer-code.md:122-138 gives them: a diff-added import for §Allowed calls, a changed exported name or signature for the §Modules row, and a diff-added `package.json` dependency for the ADR search. The row only says "when the diff calls for it", and the cell has no room for more. | No failure found. The row points to reviewer-code.md §Review depth, and a reader of the row alone would not learn the triggers. |
+
+Notes:
+- AC1 met: the row's four reads match reviewer-code.md:48-50, with the same qualifiers, and it points to reviewer-code.md §Review depth.
+- AC2 met: review-loop.md ends at line 300; INDEX of 11 entries exact.
+- Not run: the diff of 174cfa10 or pre-review.sh tests; current file text checked.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, 1 Low), 2026-12-31. The Low is accepted, coordinator 2026-12-31: the row links the triggers' source; no room in the cell. No card needed. Knowledge-repo card: no app merge.
 
 ## Handoff log
 
