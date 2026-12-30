@@ -4,7 +4,7 @@ title: "One-attempt generation: refuse an author the schema refuses, keep a chec
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-17b-rewrite-a-failing-part]
 repo: ebook-app
@@ -13,7 +13,7 @@ claimed_at: 2026-12-30T14:35:31+0530
 branch: card/p6-f03-17-one-attempt-in-the-worker.m1-gathered
 created: 2026-12-30
 milestone: side
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -104,6 +104,8 @@ Notes:
 - AC4, AC6 and AC7 met. The diff touches only the declared modules; tests first. Not a chain card.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (implementer of `p6-f03-17-one-attempt-in-the-worker`, coordinator's word): seeded from that card's round 1 (PASS), findings 1 (Medium) and 2-4 (Low) verbatim, AC5 the account-deletion gap of its notes, AC6 the map sync noted for the architect. `milestone: side`; depends on `p6-f03-17b` so it never holds `generation` ahead of A. Not claimed.
@@ -114,3 +116,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: 2 High (AC3 status failure while running; AC5 test too weak)
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 1 fix; coordinator's word, owner-delegated 2026-12-30, recommended option): `ebook-app/test/generation.test.ts` added to `modules:` (no other open card holds it), so AC3 is built here. Round 1 verdict pasted under `Review`; card back in `in-progress/`. Fixing High 1 (AC3: `statusOf` hides `failure` until the job has ended; the test at `test/generation.test.ts:661` moves to that contract) and High 2 (AC5's test counts the erased jobs' attempts and steps rows by job id and book id, and is shown to fail without the attempts delete).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 1 fix; pre-flight re-run): **High 1 (AC3)**: before: `statusOf` returned `{state: 'running', failure}` once the attempt had failed and `end` had not committed. Change: `job.ts` shows `failure` only when `state === 'ended'` (`types.ts` comment says so); `test/generation.test.ts:661` (p6-f03-10's, `AC4: a failed attempt keeps its stage and counts...`) moved to the new contract, as the coordinator decided: it now expects no `failure` on the running job and reads the failure from the attempt row; new test `m1 AC3` shows the failure appearing only once the job has ended. After: `m1 AC2`/`m1 AC3` failed first, 36 of 36 now. **High 2 (AC5)**: before: the test's regex found none of its strings in attempt or step rows. Change: it counts the erased jobs' `generation_jobs`, `generation_attempts` and `generation_steps` rows by job id (each at least 2 before the erase, 0 after) and by user id and book id, and orphans. After: with the attempts delete dropped from `eraseUser` the test fails, restored it passes. Checks: `npx tsc --noEmit` exit 0; `test/generation-one-attempt.test.ts` 36 of 36; `test/generation.test.ts` with the real Typst (already present) 138 of 138, 0 skipped; `pre-review.sh` all checks passed. `.github/workflows/test.yml` is not on origin/master, so no full suite and no GitHub run. App head `fe2b446`.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fixes: AC3 status hides failure until ended, AC5 test counts attempts and steps
