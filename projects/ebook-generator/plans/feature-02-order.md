@@ -85,9 +85,10 @@ and `p6-f02-pending-test-suites.m2-gathered` (`ebook-app/test/package-scripts.te
 paragraph was written `claim.sh` compared entries as exact strings, so those two did not conflict with `ebook-app/test`
 and could run beside the cards above; that is the state before `p0f-65`.* `claim.sh` now compares by prefix on whole
 path segments ([claim-protocol.md §Module exclusivity](../../../factory/standards/claim-protocol.md#module-exclusivity)):
-each of the two holds `ebook-app/test` by prefix, so it is one of the one-at-a-time cards in the line above, and
-`claim.sh` refuses any pair of them (exit 3), so neither may run beside 05a, 05b, 05 or the other, though neither
-file is one those cards edit (05a's Out of scope). *Restated 2026-12-30 by `p0f-65…m3-citing-files`, owner-delegated
+each of the two holds a path under `ebook-app/test`, so it conflicts with the cards in the line above that name
+`ebook-app/test` whole (05a, 05b, 05) and `claim.sh` refuses the pair (exit 3), though neither file is one those cards
+edit (05a's Out of scope). The two are siblings, which are two modules, so they do not conflict with each other and
+may run together. *Restated 2026-12-30 by `p0f-65…m3-citing-files`, owner-delegated
 2026-12-30: recommended option.* **Safe order on `ebook-app/test`** (owner-delegated 2026-12-29:
 recommended option): when `p6-f03-book-model-version-time` leaves review, (1) 05a (it unblocks the f02 chain and
 `p6-f04-01…m2`); (2) 05b; (3) `p6-f04-01…m2` (after 05a by `depends_on`; never beside 05b, `content-policy`);
