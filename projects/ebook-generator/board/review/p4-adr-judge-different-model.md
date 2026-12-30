@@ -4,7 +4,7 @@ title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tie
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T22:51:07+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-adr-judge-different-model — The judge as a different model, with a recall bar
@@ -100,3 +102,4 @@ Decision 6 and amends the bar, leaving ADR 0004 accepted, as ADR 0009 did for 00
   sample enters the bar). ADR number 0015 is the next free one on 2026-12-30 (0014 is `p4-adr-drawn-diagrams`').
   Milestone `side` until the owner places it.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). ADR 0015 written, awaiting reviewer-architecture round 1
