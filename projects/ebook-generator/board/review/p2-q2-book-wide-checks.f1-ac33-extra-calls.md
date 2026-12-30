@@ -4,7 +4,7 @@ title: "Fix surviving finding — ac33-extra-calls: AC38 counts, per check, the 
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T23:18:20+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-q2-book-wide-checks.f1-ac33-extra-calls — fix surviving finding: ac33-extra-calls
@@ -146,3 +148,4 @@ known-issues-f03.md are unchanged.
 - 2026-12-30 spec-writer (s-Prashants-MacBook-Pro-ab3cb2d4): D18 recorded (owner-delegated, recommended option); AC38's
   one counting rule (u + R per check, watched parts), the run order AC31 → AC32 → AC33 → AC34, cases (i)-(iv); Mediums
   2-4 folded, Lows 9-10 fixed; AC1-AC6 met (§The fix, checked). Released for round 1.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). D18: one counting rule (u + R), run order, cases (i)-(iv); Mediums 2-4 folded; ready for round 1
