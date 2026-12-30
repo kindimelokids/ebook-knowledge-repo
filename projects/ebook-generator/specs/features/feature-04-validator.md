@@ -19,7 +19,7 @@ created: 2026-12-22
 6. [Out of scope](#out-of-scope)
 7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29, D11–D13 2026-12-30)
 8. [Traceability](#traceability)
-9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D16, in a file of its own: overlap, contradictions, promises, the solver, repetition
+9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D17, in a file of its own: overlap, contradictions, promises, the solver, repetition
 
 ## User story
 
@@ -88,9 +88,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   present and carries the admin's wording for each kind AC26 names, as in force when the book was ordered. A later
   change of a wording applies to books ordered after it, never to a later version (rewrite, fix or the user's own
   edit) of a book ordered before it (D2). A missing page or a wording that differs fails.
-- **AC13** — Given a version of N ordered pages, when its pages are counted, then the screen PDF, the print
-  interior PDF and a fixed-layout EPUB each have N to N+2 pages, the disclaimer page included, and a reflowing EPUB carries
-  the same content as the PDF (N3).
+- **AC13** — Given a version of N ordered pages, when its pages are counted, then the screen PDF, the print interior
+  PDF and a fixed-layout EPUB each have N to N+2 pages, the disclaimer page included; a reflowing EPUB has the PDF's content (N3).
 - **AC14** — Given a version's files, when each page is compared with its type's template, then no page of the
   PDFs or a fixed-layout EPUB differs in fonts, colours or spacing; in a reflowing EPUB no text style's font
   differs, body text is at the reading app's default size and line height, and no font colour or background is
@@ -130,7 +129,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   judge model, then it lists an entry at the place of at least 90% of the known errors and of every I2 and I12 item,
   and at least 90% of the clean chapters get no entry (D13). Measured in ADR 0004's release-bar run, as
   `p4-adr-judge-different-model`'s ADR extends it, and again in Phase 7, as N7's sample is.
-- **AC17** — Given a version, when the AI judge checks it, then it records each kind (medical, legal, financial) it finds.
+- **AC17** — Given a version, when the AI judge checks it, then it records whether the content is medical, legal or
+  financial: each kind it finds, or none.
 
 ### D. Regeneration and attempts
 

@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
 status: in-progress
-modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md]
+modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
 repo: knowledge-repo
@@ -110,12 +110,30 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
   `modules:`, an index row only; feature-03 and -04 counts there corrected). feature-04 gains INDEX item 9 and a §H
   pointer (+3 lines), paid for by three compactions, meaning unchanged:
   1. AC10: "(one correct option per MCQ, D6)" → "(D6)" (D6 says exactly that); 3 lines → 2.
-  2. AC17: "records whether the content is medical, legal or financial, naming each kind it finds" → "records each
-     kind (medical, legal, financial) it finds"; 2 lines → 1.
+  2. AC17: round 1 cut it to one line and lost "whether the content is" (Low 9); round 1 fix restored it, 2 lines:
+     "records whether the content is medical, legal or financial: each kind it finds, or none".
   3. AC27: "Given a version that carries a disclaimer page, when any later version of the book is made, then that later
      version carries it too" → "Given a version with a disclaimer page, when any later version of the book is made,
      then that has the page too"; 2 lines → 1.
+    4. (round 1 fix, paying for AC17) AC13: "and a reflowing EPUB carries the same content as the PDF (N3)" → "; a
+     reflowing EPUB has the PDF's content (N3)"; 3 lines → 2.
   Nothing moved to known-issues-f04 (297 lines; a finding on this card goes to a `-part2` file).
+- **Modules note (round 1 Low 12):** `modules:` now also names `feature-04-validator-book-wide.md` (created here),
+  `known-issues-f04-part2.md` (created in the round 1 fix for Medium 8) and `specs/INDEX.md` (their rows, and the
+  03, 04 and known-issues-f04 counts). No other card in todo/, in-progress/ or review/ lists these files.
+- [x] Round 1 fix walked against the same checklist on 2026-12-30. High 1: AC38 counts calls per regeneration (a part
+  regenerated twice counts twice, at most 2 under AC18); AC31's cap is 1 + r the same way; AC32, AC33 and AC34 say
+  "one per regeneration"; the reviewer's 10-chapter case is AC38's worked case (12 calls). Mediums, folded as a
+  coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option, recorded as D17: M2 previewed
+  parts never re-run by any check in the paid version, n and c exclude a previewed chapter 1; M3 AC36 bars each half
+  of AC31 (wrong conventions, I1's sign rule among them); M4 must-fail key "1.61 m", 3 figures, 10% off 1.4634 m;
+  M5 AC32 compares with the conventions, the contents and the earlier chapters' claims lists, each at most 400
+  tokens, cut and marked past it (≤ 17,600 tokens at K = 45), one call per chapter kept; M6 numbered places looked
+  for in the version; M7 the paid check with AI runs the checks on changed parts against the rest, report only.
+  Lows: L9 AC17 restored; L10 specs/INDEX counts; L11 I6 is three entries (p9; 8.2, 8.3), each required; L12 AC37
+  names "what is wrong", modules added. M8 (SPEC/GLOSSARY, outside the files) copied verbatim to the new
+  `specs/features/known-issues-f04-part2.md` (21 lines, with INDEX; `known-issues-rule.sh` ok). Lines: feature-04
+  300, book-wide 175, feature-03 239. No TBD.
 - **For the reviewer:** AC16 to AC16c are untouched on purpose: `p4-adr-judge-different-model` (in progress) cites
   AC16c's five kinds; the promise check is therefore its own check (AC33) with its own bar (AC36), not a sixth kind.
   Outside `modules:`, not edited: SPEC F4 steps and GLOSSARY do not yet name the book-wide checks, *contents* (with
@@ -165,3 +183,6 @@ Notes:
   (see Pre-flight). For the planner: `plans/feature-04-validator.md` and the built judge have no book-wide step.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). spec written
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to in-progress/. round 1 fix
+- 2026-12-30 spec-writer (Opus 5.5 `high`, s-Prashants-MacBook-Pro-ab3cb2d4): round 1 FAIL (High 1, Mediums 2-8, Lows
+  9-12) recorded verbatim; all fixed or folded as the coordinator directed (Pre-flight, round 1 fix); M8 to
+  `known-issues-f04-part2.md`. Released for round 2.
