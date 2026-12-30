@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/worker-entry.test.ts]
-depends_on: [p6-f03-17c-render-in-worker]
+depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
 repo: ebook-app
 claimed_by:
@@ -98,3 +98,4 @@ at once, and a test of "settings first" can include `render`'s setting.
   coordinator's instruction. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: appended round 2 Lows 1-2 of `p6-f03-17a-worker-entry-and-dev` (PASS) as AC4 and
   AC5, verbatim, by the coordinator's instruction. Not claimed.
+- 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).

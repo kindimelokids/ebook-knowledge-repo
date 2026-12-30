@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts]
-depends_on: [p6-f03-17c-render-in-worker]
+depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
 repo: ebook-app
 severity: Low
@@ -81,3 +81,4 @@ extends.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: seeded from `p6-f03-17c-render-in-worker` round 1, Lows 2 and 3, by the
   coordinator's instruction. Not claimed.
+- 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
