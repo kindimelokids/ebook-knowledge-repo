@@ -57,7 +57,7 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 
 - [x] `split.sh` copies the parent's `reviewer:` agent into all three places: the `reviewer:` field, the Pre-flight line and `Reviewer agent:`.
 - [x] A self-test with a parent card that has both an effort field and a reviewer field fails first on the old script (test committed before the fix).
-- [ ] The scripts test suite exits 0.
+- [x] The scripts test suite exits 0 (see the handoff log: one timing flake outside this card, 0 on a rerun).
 - [x] The root cause is named in the handoff log.
 
 ## Files to load
@@ -92,3 +92,10 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
   fix b305c75a (adds a check for a card with no field and no line). The class: no other script parses `Reviewer agent:`
   (grep of `factory/scripts/*.sh`). Out of modules, filed `bug-split-sh-reviewer-field.m1-docs-three-places`:
   `review-loop.md` §The split and `templates/fix-card.md` still name two places. `tests/chain.sh` 0 failures.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: every file in `factory/scripts/tests/` under /bin/bash 3.2 at 22d6249d:
+  board-scripts 941 ok, 1 FAIL; all 12 checks of this card pass. The FAIL is `17 AC1 attempts '4x' is refused`
+  (claim.sh, `within 10`): its "... and named" passed, and the same refusal under `within 30` ("17 AC3") passed in the
+  same run, so the refusal took over 10 s on a loaded machine; rerun alone, all six values are refused in 1 s, 0
+  failures. Not this card's modules. chain 151/0, merge-card 270/0, pre-review 222/0, any-tool 142/0,
+  session-identity 67/0, fold-scope 34/0, pending-rule 27/0, worktree-base 26/0, known-issues-rule 24/0,
+  gate-records 1/0, dry-run 0 unexpected steps.

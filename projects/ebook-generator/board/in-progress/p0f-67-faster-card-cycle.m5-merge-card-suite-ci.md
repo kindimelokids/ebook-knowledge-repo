@@ -91,3 +91,6 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
   full suite, `npm test`, through an npm whose `test` runs the command they name (a wrapper in the test file). DoD
   §Merging in your own worktree states the rule for both commands, 300 lines, INDEX unchanged. `tests/merge-card.sh`:
   270 ok, 0 failures under /bin/bash 3.2; the full `factory/scripts/tests/` run is in the release note.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: every file in `factory/scripts/tests/` under /bin/bash 3.2 at 22d6249d:
+  0 failures in all but board-scripts (941 ok, 1 FAIL: `17 AC1 attempts '4x' is refused`, a 10-second timing cap in a
+  claim.sh check, outside this card; 0 failures rerun alone; details in `bug-split-sh-reviewer-field`'s handoff log).
