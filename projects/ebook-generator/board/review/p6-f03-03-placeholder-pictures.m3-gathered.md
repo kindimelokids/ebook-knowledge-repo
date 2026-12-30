@@ -84,7 +84,22 @@ OK pre-review p6-f03-03-placeholder-pictures.m3-gathered: all checks passed
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical, High, Medium or Low findings. | – |
+
+Notes:
+- Diff origin/master...4c8583d: two declared files, `src/modules/images/adapters/placeholder/draw.ts` and `test/images.test.ts`. Tests (888376d) before code (4c8583d).
+- Removing `description: 'a\u000Cb'` from the refused list is justified by AC1. NUL, control characters inside a word, and the place and reference name checks are unchanged; `a\u0001b` still refused.
+- `overlaySvg` and `undrawable` both call `drawnText`, so checked and drawn text cannot drift apart.
+- Injection probe `<script>&"'</text><g onload=x>` drew and the SVG parsed; `escapeXml` untouched.
+- `tsc` exit 0; `test/images.test.ts` 23/23. CI run 52773474599: Success on 4c8583d.
+````
 
 ## Handoff log
 
