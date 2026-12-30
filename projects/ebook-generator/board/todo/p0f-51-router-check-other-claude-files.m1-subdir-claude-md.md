@@ -1,0 +1,83 @@
+---
+id: p0f-51-router-check-other-claude-files.m1-subdir-claude-md
+title: "The router check reads a CLAUDE.md in a subfolder, or the script header stops claiming every file Claude Code loads"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/scripts/tests/any-tool.sh]
+depends_on: [p0f-51-router-check-other-claude-files]
+milestone: side
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-51-router-check-other-claude-files round 1, 2026-12-30 (finding 3, Medium)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p0f-51-router-check-other-claude-files.m1-subdir-claude-md — a subfolder CLAUDE.md
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+8. [Round 1 finding](#round-1-finding-p0f-51-router-check-other-claude-files-2026-12-30-medium)
+
+## Goal
+
+Source: `p0f-51-router-check-other-claude-files` round 1, finding 3 (Medium), verbatim below. The check's
+header and that card's title say it covers "the other files Claude Code loads", but a `CLAUDE.md` in a
+subfolder (which Claude Code loads when it reads files in that folder) is not read. Runs after
+`p0f-51-router-check-other-claude-files` closes (same file).
+
+## Acceptance criteria
+
+- [ ] AC1 — A rule in a `CLAUDE.md` in any subfolder of a repo makes the check fail, shown by a self-test
+  case (a subfolder at one level and one deeper, a symlinked one, and one under `node_modules/` or `.git/`
+  that is left out, if the card decides to leave those out and says so in the script header). Every such
+  file is held to the CLAUDE.md rule: only `@AGENTS.md`, blank lines aside.
+  Or the card records, in the script header, why a subfolder `CLAUDE.md` is not read, and drops "every" /
+  "the other files Claude Code loads" from the header and from `AGENTS.md` §Never wherever they claim a
+  complete list.
+- [ ] AC2 — `AGENTS.md` §Never names the files the check reads, including this one if AC1 reads it.
+- [ ] AC3 — Every file in `factory/scripts/tests/` passes under bash 3.2, the new self-tests failing first.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/scripts/tests/any-tool.sh` | the script, `other_claude_files` |
+| `factory/standards/definition-of-done.md` §Factory — a script card | the gate |
+
+## Out of scope
+
+- Symlinks under `.claude/rules/` (fixed on `p0f-51-router-check-other-claude-files`, round 1 High 1).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this: see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-30: filed from `p0f-51-router-check-other-claude-files` round 1, finding 3.
+
+## Round 1 finding (p0f-51-router-check-other-claude-files, 2026-12-30, Medium)
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | factory/scripts/tests/any-tool.sh:4-7 (header); card title | The title and header say the check covers "the other files Claude Code loads", but it misses one kind: a `CLAUDE.md` in a subdirectory. Claude Code loads those when it reads files in that folder. AC1 lists only three paths, so this is outside AC1, but the script header claims the list is complete. Not a defect in this card's ACs. It needs a follow-up card. | A scratch repo with `sub/CLAUDE.md` saying "Never ask Amit." passes the check. |
