@@ -78,7 +78,21 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card; not a chain card: `chain.sh` exit 3) on 2026-12-30, 3 items fixed before release: a side column taller than a page now drops into the main column instead of running off it (with a test), the contents' extras line no longer depends on a chapter having sections, and the AC3 sweep was moved into the window where a table fits a page but not below its heading (it now fails when the room-left check is removed; checked by reverting it locally).
+- Branch `card/p6-f03-05b-match-the-approved-course-layout` at `0bd584f` (pushed), based on `origin/master` `2088475`. Commits: `5bac3e9` failing tests (all 9 new tests failed on the old library), `bfc9e7f` test updates, `0bd584f` the library.
+- Full `npm test` with the real Typst 0.15.1 and the theme fonts (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR` on scratch copies): **649 tests, 649 pass, 0 fail, 0 skipped**. Then `tsc --noEmit`: exit 0. Then `npm run build`: exit 0. `test/render.test.ts` alone: 47 pass.
+- Regression checks by reverting locally: without the room-left `lead` the AC3 test fails (chapter 7, 36 rows: the header is not on the heading's page); with kept-together groups never breakable the AC4 test fails; with the side column only capped at a page the AC4 callout case fails.
+- English sample: 26 pages, openers on 5, 10, 15, 20, answer key on 25, overflows `[]`. Compared page by page as PNG with `sample-screen.pdf` (both drawn with Typst at 60 ppi).
+- `pre-review.sh` output:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-05b-match-the-approved-course-layout: all checks passed
+```
 
 ## Review
 
@@ -92,3 +106,23 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
   coordinator's decision of 2026-12-30 (a new milestone A card beside the critical path; `p6-f03-05a` depends on it). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC3 and AC4 added, `p6-f03-05` round 2 Mediums 4 and 5 verbatim (coordinator decision 2026-12-30, owner-delegated); the former AC3 is now AC5. This card is in the `p6-f03-05` chain's held scope (`render`) until `p6-f03-05-render-screen-pdf.f1-stable-tests` passes and the chain merges.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: built and released to review. `book.typ` follows the sample's arrangement: chapter
+  pages keep the side column as an outer margin (inside/outside margins), so text that breaks across pages stays in the main
+  column on the inner side, and callouts and notes are placed beside their heading on the outer side; accent rules under the
+  contents, section (number in a chip) and extras headings; grey write fields (1 write line in a worksheet, 3 under a question);
+  quiz options and the answer key in two columns (the key balanced when it fits on one page); contents with dotted leaders and
+  an extras line; cover title first; the opener on a page of its own with its ruled list; the running head over a hairline, also
+  on an opener's page (style-spec §Running heads: pages 5 to 25). A worksheet heading carries its title ("Worksheet: My first
+  zone") and its instructions become its side note, as in the sample. AC3: a table is kept whole only if it fits below its
+  heading (and the side note beside it). AC4: a kept-together group, or a side column, taller than a page breaks instead.
+  Tests changed in `test/render.test.ts`: the PDF reader now gives positions and shapes and reads balanced parentheses in a
+  string; two parent tests adapted (an option in two columns may wrap; a section's number is its own run in its chip; a
+  worksheet heading starts with "Worksheet").
+  Not done, for the reviewer to weigh (each needs content or styles from `layout`, outside this card's modules):
+  the side notes of tips, quiz, questions and checklist ("How to use these", "Answers", "Your own words", "Next step") and the
+  answer key's opening line are not in `RenderInput`; the extras line reads the extras headings joined with " · " (the sample's
+  short "Tips, worksheet, quiz, questions, self check" is not in the input); the tip numerals use the `calloutLabel` style
+  and the bold numbers of the opener list and the model answers are regular, for want of their own styles
+  (`p6-f03-04-compose-course-book.m2-gathered` holds the style table). Typst sets single lines 1em tall where the sample's
+  CSS gives them their line height, so pages are denser than the sample's and each chapter's last page holds only its self
+  check; the page count and page map still match.
