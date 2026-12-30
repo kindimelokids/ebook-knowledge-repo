@@ -4,13 +4,13 @@ title: "Direction 3: the sample sheet covers topics, versions, attempts, the ove
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 milestone: E
 repo: knowledge-repo
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T20:14:53+0530
 branch: 
 created: 2026-12-23
 review_round: 0
@@ -83,3 +83,4 @@ A verdict that comes later is no round. Paste it below this line as input for th
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). for review
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: not run: direction 2 was picked 2026-12-24 (coordinator)
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to todo/. not run: direction 2 was picked 2026-12-24 (coordinator)
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
