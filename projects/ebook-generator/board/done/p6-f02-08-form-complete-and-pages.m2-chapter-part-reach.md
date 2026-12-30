@@ -4,7 +4,7 @@ title: "Rendered words: the order.part.chapter reach check is met trivially by a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/rendered-words.test.ts, ebook-app/test/helpers/conditionals.ts]
 depends_on: [p6-f02-08-form-complete-and-pages.m1-gathered]
 repo: ebook-app
@@ -115,3 +115,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: pre-review at `3058af1`: OK, all checks passed; the card's tests 2 pass, 0 fail; review tier light (effort medium).
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS
