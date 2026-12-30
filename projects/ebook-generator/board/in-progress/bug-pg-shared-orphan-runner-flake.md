@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'High 1: a file whose runner was SIGKILLe
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Low
 modules: [ebook-app/test/pg-shared.test.ts, ebook-app/test/helpers/pg.ts]
 depends_on: []
@@ -13,6 +13,9 @@ repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-b97dc851
 found_at: 2026-12-31
 created: 2026-12-31
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T05:18:05+0530
+branch: card/bug-pg-shared-orphan-runner-flake
 ---
 
 # bug-pg-shared-orphan-runner-flake — `High 1` of `pg-shared.test.ts` times out under load
@@ -104,3 +107,4 @@ Environment: local Mac (12 cores), 2026-12-31, during the 50-run series of `bug-
 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed while running AC3 of `bug-pg-shared-start-error-flake-recurs`
   (implementer rule: an unrelated bug noticed is filed, not fixed). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
