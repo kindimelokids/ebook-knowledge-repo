@@ -6,7 +6,7 @@
 > unchanged from the verdict; its line numbers are those of the ADR as reviewed.
 
 ## INDEX
-1. [ADR 0015 fix card .f1-two-process-settings, round 2, findings 2-6](#adr-0015-fix-card-f1-two-process-settings-round-2-findings-2-6) — `ai-text`, `validator`: the probe's lock kind and whether a second drain waits; when an H2 worker checks probe staleness; "a new fingerprint" on redeploy; the closed window at a redeploy; the 23-hour re-probe's cost
+1. [ADR 0015 fix card .f1-two-process-settings, round 2, findings 2-6](#adr-0015-fix-card-f1-two-process-settings-round-2-findings-2-6) — `ai-text`, `validator`: folded: the probe's lock kind and whether a second drain waits, when an H2 worker checks probe staleness; open: "a new fingerprint" on redeploy; the closed window at a redeploy; the 23-hour re-probe's cost
 
 ## ADR 0015 fix card .f1-two-process-settings, round 2, findings 2-6
 
@@ -14,7 +14,9 @@ Source: `board/*/p4-adr-judge-different-model.f1-two-process-settings.md` §Revi
 `reviewer-architecture`, FAIL on High 1, which `split.sh` filed as
 `p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint`). Copied word for word (`review-loop.md`
 §Follow-up cards); numbered as in that verdict, its line numbers those of ADR 0015 as reviewed at commit `fc9feef9`.
-Findings 2 and 3 may be folded by the `.f1-stale-fingerprint` card (its direction allows it); 4 to 6 are for the planner.
+Findings 2 and 3 are **folded** into ADR 0015 C4 by the `.f1-stale-fingerprint` card (2026-12-31: `pg_try_advisory_lock`
+on a session-mode connection outside any `db.tx`, a second worker skips; probes checked on every beat and drain); 4 to 6
+are for the planner.
 
 Modules: `ai-text`, `validator` (`module-map.md`; the probe, the fingerprint and the open check's records).
 

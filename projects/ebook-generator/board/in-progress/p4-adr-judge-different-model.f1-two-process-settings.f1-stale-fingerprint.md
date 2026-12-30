@@ -24,11 +24,12 @@ branch:
 2. [Goal and direction](#goal-and-direction)
 3. [Reproduction](#reproduction)
 4. [Acceptance criteria](#acceptance-criteria)
-5. [Files to load](#files-to-load)
-6. [Out of scope](#out-of-scope)
-7. [Pre-flight](#pre-flight)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+5. [Regression walks (AC5)](#regression-walks-ac5)
+6. [Files to load](#files-to-load)
+7. [Out of scope](#out-of-scope)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -85,6 +86,21 @@ ran the sample, every part marked `judgeTested = tested`, until the 90-day age o
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
+## Regression walks (AC5)
+
+Input, both walks: Premium open on a passed fingerprint F(X) for judge id X; DeepSeek re-points the judge's alias; the
+next 24 h probe, or a live judge call, writes id Y to the judge row's probe record; settings and build unchanged.
+
+- **Pre-fix** (`git show fc9feef9:projects/ebook-generator/adr/0015-judge-different-model.md`, C4 :74-82, :88, :117).
+  The beat key already holds a fingerprint ("a worker whose key lacks a fingerprint", "once per beat key"), so none
+  is recomputed: (a) holds (Y is an id), (b) holds, (c) finds F(X)'s pass. Result: **Premium keeps selling** on a judge
+  that never ran the sample, parts marked `judgeTested = tested`, until the 90-day age or the next deploy. Open.
+- **Fixed** (this card's commit, C4 "Fingerprint record" and "The check"). The fingerprint record is keyed by (settings
+  hash, build id, judge row, current id). The write of Y leaves key (h, b, judge, Y) without a record; the next beat,
+  drain, probe or call computes F(Y), which holds Y in C5 (i), so it has no pass. Check (c) looks up the current key's
+  record, never F(X): `identity-unknown` until F(Y) is written, then `no-pass`. A judge call under Y is marked
+  `untested judge` (no record for its key, or F(Y) with no pass, C3). Result: **closed** from the next quote.
+
 ## Files to load
 
 | Path | Why |
@@ -103,7 +119,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (one kind: ADR card; module map n/a, no map
+      edit) on 2026-12-31, 2 items fixed: Low 6's "≤ ₹0.015 a day" became "≈" (23-hour re-probe); the reasons list
+      lacked "no fingerprint record" under `identity-unknown` (added). Line count re-run: ADR 300, part 2 29.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `adr/0015-judge-different-model.md` C4 "Fingerprint record" (:85-90), check (c) (:94-95), reasons (:98); C3 (:57-59); Consequences alias line (:227-228); walks above | yes |
+| AC2 | C4 "Fingerprint record" (:85-90): key, trigger, lookup by current key, none = `identity-unknown` / `untested judge` | yes |
+| AC3 | C4 state table "and what makes it stale" (:116-125): settings hash, beat, probe and live-call id, fingerprint, passes, marks, each with stale-when and refresh; none derived once and kept | yes |
+| AC4 | C4 "Probe" (:74-84): `pg_try_advisory_lock` on a session-mode connection outside `db.tx`, skip not wait (M2); checked on every beat and drain (M3); `adr/known-issues-adr-part2.md` marks both folded | yes |
+| AC5 | walks above; `wc -l` ADR = 300; rejected (n) (:217); `adr/INDEX.md` rows for 0015 and part 2 | yes |
 
 ## Review
 
@@ -115,3 +141,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: created by split.sh from p4-adr-judge-different-model.f1-two-process-settings round 2 (depth 2).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: ADR 0015 C4 gains the fingerprint record keyed by every C5 input
+  (settings hash, build id, judge row and current id), recomputed by the first worker after its key changes; check (c)
+  and C3 read the current key's record only; the state table now says what makes each value stale; Mediums 2-3 folded
+  (advisory try-lock outside `db.tx`, skip; probes checked every beat and drain); rejected (n); Consequences alias line
+  restated. ADR 300 lines; `adr/INDEX.md` and part 2 updated. Sent to review.
