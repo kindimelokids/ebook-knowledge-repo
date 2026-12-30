@@ -110,6 +110,8 @@ Notes:
 
 Round 1 follow-ups (coordinator 2026-12-31): Medium 1 is a coordinator exception to rule 6, board-only: `todo/p6-f05-09-attempt-makes-every-type` gains AC6 (generation appends each new case's `{title}` to `spec.outline.chapters[c].cases` before the next part; a test shows two added cases in one chapter get distinct titles), `writer/index.ts` (`writeCase` JSDoc) in its Files to load, and a handoff line citing this verdict. Low 2 filed verbatim as `todo/p6-f05-01-write-case-book.m4-length-check-title-test`.
 
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium, one Low), 2026-12-31. Medium 1 moved to `p6-f05-09` as AC6 (coordinator exception to rule 6, board-only); Low 2 filed as `p6-f05-01-write-case-book.m4-length-check-title-test`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--tested fc98a3c`) as `2282d2b` on the app's master, branch head `fc98a3c` (`ce264a2` merged with origin/master). coordinator 2026-12-31: narrow merge suite (`npx tsc --noEmit` and `test/writer-case.test.ts`, `test/writer.test.ts`, `test/writer-how-to.test.ts`, 173 of 173); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52821024152 (`fc98a3c`, Success).
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 2 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
