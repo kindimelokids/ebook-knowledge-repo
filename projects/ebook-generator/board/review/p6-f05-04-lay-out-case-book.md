@@ -4,7 +4,7 @@ title: "Lay out a reference / case book in its theme on A4: title bars, one page
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f02-17-local-order-makes-the-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T01:53:14+0530
 branch: card/p6-f05-04-lay-out-case-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-04-lay-out-case-book — Lay out a case book in its theme
@@ -172,3 +174,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened, before any work, by three new test files no card in flight declares (`test/layout-case.test.ts`, `test/render-case.test.ts`, `test/helpers/case-book.ts`): the card declared no test path, and `npm test` reads only `test/` and `tests/`, so its own tests-first files would fail `pre-review.sh` (a). claim-protocol.md exit 0 row: widen `modules:` before work starts. No existing test file is edited.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `4137426`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): released to review at app `4137426` (CI run 52838892229 Success). Residual risks for the reviewer: a chapter title too long for the band is clipped with no overflow mark (the band is not one of AC3's fixed boxes); `checkEngine` checks only the course theme's font files at start-up, not the case theme's (Georgia, Kohinoor, Devanagari Sangam MN), and `typst-verify/fonts` holds neither Georgia nor a Devanagari face; book-model's `BookType` is still `'course'` only, so layout names its own `LaidOutType` (book-model is outside this card); `test/render-case.test.ts` copies the PDF text reader of `test/render.test.ts` (that file is not this card's) and extends it with `/ActualText` for Devanagari; the Hindi pages have no approved sample to match.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). implementation at app 4137426, CI Success
