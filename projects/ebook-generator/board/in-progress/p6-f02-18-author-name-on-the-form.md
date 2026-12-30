@@ -4,13 +4,13 @@ title: "Ask for the author name on the order form, keep it with the draft, and r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/new, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f08-12-download-the-pdf-locally]
 milestone: A
 repo: ebook-app
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-30T07:31:30+0530
 branch: card/p6-f02-18-author-name-on-the-form
 created: 2026-12-30
 ---
@@ -103,3 +103,4 @@ the field is tested on the form and the draft alone.
   `p6-f02-07`/`-11`) will meet the refusal when they unpend them, and `tsc` reads them now. Released to `todo/`.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to todo/. modules miss test/orders-not-offered-yet.test.ts and test/orders-topic-refusal.test.ts; planner re-cut
 - 2026-12-30 coordinator (re-cut after the first claim stopped; owner-delegated: recommended option): `modules:` adds `test/orders-not-offered-yet.test.ts` (no other open card holds it) and `test/orders-topic-refusal.test.ts` (also held by `p6-f02-17`, which depends on this card, and `p6-f02-05…m1`, which depends on `f02-17`, so ordered). Update both to fill an author where a complete form is meant; do not weaken what they assert.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
