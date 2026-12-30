@@ -246,20 +246,21 @@ is_code_card() {
 
 # module_tidy <variable>: rewrites the module entry held in it in one spelling of its
 # path: no "./" in front, no "/" or "/." at the end, and "//" and "/./" inside cut to
-# "/". So "./a//b/./c/" is "a/b/c". It sets the variable, so it costs no subshell.
+# "/". So "./a//b/./c/" is "a/b/c". It sets the variable, so it costs no subshell; its own
+# local has a name no caller uses, so a caller's variable of any other name is set.
 module_tidy() {
-  local p="${!1}"
+  local __mt_p="${!1}"
   while :; do
-    case "$p" in
-      ./*) p="${p#./}" ;;
-      */) p="${p%/}" ;;
-      */.) p="${p%/.}" ;;
-      *//*) p="${p%%//*}/${p#*//}" ;;
-      */./*) p="${p%%/./*}/${p#*/./}" ;;
+    case "$__mt_p" in
+      ./*) __mt_p="${__mt_p#./}" ;;
+      */) __mt_p="${__mt_p%/}" ;;
+      */.) __mt_p="${__mt_p%/.}" ;;
+      *//*) __mt_p="${__mt_p%%//*}/${__mt_p#*//}" ;;
+      */./*) __mt_p="${__mt_p%%/./*}/${__mt_p#*/./}" ;;
       *) break ;;
     esac
   done
-  printf -v "$1" '%s' "$p"
+  printf -v "$1" '%s' "$__mt_p"
 }
 
 # module_overlap <a> <b> -> 0 if two module entries name the same path or one holds the
