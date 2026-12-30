@@ -4,7 +4,7 @@ title: "Plan whose name is on the book: an author name from the order to cover.a
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/milestones.md]
 depends_on: []
 milestone: A
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p6-f03-10-attempt-makes-book round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-30T07:10:11+0530
+branch: 
 ---
 
 # p5-author-name-on-the-book — Whose name is on the book
@@ -78,3 +78,4 @@ form gets an "Author name" field, defaulting to the account's name; `orders` pas
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: seeded by the implementer of `p6-f03-10-attempt-makes-book` after its round 1
   (FAIL), finding 6 verbatim, by coordinator decision of 2026-12-30. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: claimed.
