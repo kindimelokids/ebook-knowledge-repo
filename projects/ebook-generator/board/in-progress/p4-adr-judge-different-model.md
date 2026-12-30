@@ -4,7 +4,7 @@ title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tie
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -123,3 +123,4 @@ Notes:
   Milestone `side` until the owner places it.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). ADR 0015 written, awaiting reviewer-architecture round 1
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to in-progress/. round 1 FAIL (1 High), fixing
