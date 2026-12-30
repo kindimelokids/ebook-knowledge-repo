@@ -110,7 +110,26 @@ The worker passing `settingsFromEnv(env)` to `createGeneration`, and the module 
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/generation.test.ts:1144-1171 (no test for `rewrite` at src/modules/generation/attempt.ts:224) | AC1 asks for "a test with delays, with a stated margin" for each of three stages: the first writes, the pictures, and "each run of a fit change's **or a check's** rewrites". The tests cover the first writes, the pictures and a fit change. Nothing tests a check round's rewrites several at a time. The pre-flight AC1 row cites only the fit-change test. | Mutant: in `rewrite`, replace `await writeAgain(verdict.rewrite.map(...), ...)` with `for (const { partRef } of verdict.rewrite) await writeAgain([partRef], ...)`, so a check round's rewrites run one after another. All of generation.test.ts, generation-rewrite.test.ts and generation-one-attempt.test.ts still pass (132 pass, 0 fail). A regression that puts the judge-failed chapters back in sequence (45 x 15 s) would ship unnoticed. |
+| 2 | Medium | test/generation.test.ts:1264-1300; src/modules/generation/parallel.ts:21 | "The first failure in book order is the attempt's" (parallel.ts doc comment, attempt.ts:72) is not tested. In both AC3 tests the failing part is also the first to fail in time. | Mutant: `throw errors.values().next().value` (the first failure in time instead of the lowest index). generation.test.ts still passes (75/75). If a later part failed first, the attempt would then report that part. |
+| 3 | Medium | test/generation.test.ts:233 (concurrency 1 only); src/modules/generation/attempt.ts:153-156 | "The style guide is fetched only once" is asserted only at concurrency 1, where it held before this card too. | Mutant that brings back the old await-then-assign pattern (each picture under way fetches the guide itself): all 3 generation test files pass. The effect is k-1 extra `styleGuide` calls per attempt. `images.styleGuide` is idempotent (`on conflict do nothing`), so this costs extra queries, not wrong output. |
+| 4 | Medium | test/generation.test.ts:1201-1204 (`inWaves` upper bound) | The time tests' upper bound is (waves + 2) x 150 ms = 750 ms. Measured walls were 457-500 ms at load 12, so the headroom is about 250 ms, and that headroom absorbs the steps' database work between waves. The lower bound (waves x 150 - 5) is solid. | No failure observed: 6 repeated runs and the full card run all passed. On this shared Mac, which reaches load 70+, slower database round-trips between waves could exceed 750 ms. That would fail the merge-time suite run (`release.sh ... done --merge`). |
+| 5 | Low | src/modules/generation/settings.ts:23 | Nothing tests the `^\d+$` check in `settingsFromEnv`. | Mutant that removes the regex: the m3 tests pass, and `GENERATION_CONCURRENCY=1e3` or `0x10` would be accepted as 1000 or 16. |
+| 6 | Low | src/modules/generation/attempt.ts:196-197 vs AC1 | A fit change's first rewrite runs alone, so a fit change takes 1 + ceil((r-1)/k) waves rather than "about ceil(r/k)": 9 waves instead of 8 at r=45, k=6, about 15 s more each time. The test (`1 + Math.ceil(7 / 4)`) and parallel.md both state this. | About 15 s more per fit change than AC1's figure. This is stated in the work and is not a defect in behaviour. |
+
+Notes:
+- Full tier; read attempt.ts, store.ts, parallel.ts, settings.ts, the index.ts/types.ts diffs and the test diff. Tests first (4d8fab0 before 3cfee74). CI 52830665867 success on 7a788af.
+- Card test files: 281 tests, 198 pass, 0 fail, 83 skipped. Mutants for lanes, waiting, the limit and first-chapter-alone all caught; findings 1, 2, 3 and 5 survived.
+- The code checks out: at most k at once, book order kept, failure handling correct, per-call picture tries, shared style-guide promise, no unhandled rejections or leaked parts, shared state safe, k=1 gives the old order.
+- AC5 (8ec4a135) arithmetic checks out.
+````
 
 ## Handoff log
 
