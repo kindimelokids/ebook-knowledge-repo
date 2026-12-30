@@ -100,7 +100,27 @@ Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/action
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund code's tests). Author: `test-writer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`). High 1 fixed for round 2; Medium 2 folded (coordinator exception to rule 6, owner-delegated 2026-12-30); Lows 3, 4 to `p6-f09-01-refund-tests.m2-gathered`.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | tests/f09-refund/invariants.test.ts:184-195 | This card's AC5 change introduced a race. The fault is now armed inside the `refund` call. The poll loop at :187-189 stops as soon as `refundCalls(...)` is non-empty, and then `assert.ok(unfault, ...)` runs at once with no await. support.ts:215 says the hook runs "after the fake records it, before it answers", so for a few milliseconds the call is already logged while `failWrites` is still creating its function and trigger, and `unfault` is still `null`. | 03 builds the fake as support.ts documents it (record the call, then run `onCall`). In about 2-3% of runs the poll lands inside that window. The crash test then fails with "the fake's refund call reported no onCall('refund')", which is false. The `finally` calls `null?.()`, so the trigger is never dropped. Every later `billing_refunds` update in the file is refused, so the seeded invariants test fails as well. I measured this on embedded PG 17 with a copy of the loop: the hook took 1.2 / 1.8 / 8.4 ms (min / median / max), and `unfault` was still null at the assert in 2 of 60 trials. A correct 03 cannot pass this test reliably without changing it. |
+| 2 | Medium | tests/f09-refund/capture-nudge.test.ts:15-20 | AC2 is not fully closed. `refunding(newer)` performs a capture, and that capture nudges `older` (low balance still in force), so `older` is refused again at T+1m. `newer` is also refused at T+1m on the fake clock. VERIFY §Settled says the oldest refused row is always among the nudged, but it never defines "oldest". | Suppose 04 nudges one row per capture, ordered by least recently tried (`updated_at`). `older` and `newer` then tie at T+1m, and 04 may pick `newer`. :24 fails with "the capture did not nudge the oldest refused row". That is the same false failure finding 4 described, now caused by a tie instead of leftover rows. |
+| 3 | Low | tests/f09-refund/close-race.test.ts:30 | The 15 s bound's message blames "a lock held across a provider call (invariant 1)". Invariant 1 is about `db.tx` only. | Suppose 05's close waits for a session advisory lock that the entry holds around its POST (not a `db.tx`), and then answers `state`. The test deadlocks itself, because the hook holds up the POST. 05 is then told it broke invariant 1, which it did not. Only the message misleads: the safe outcome is still rejected because of how the hook is built. |
+| 4 | Low | tests/f09-refund/owner.test.ts:50-56 | The new `nextSweep` in iteration 1 also sweeps iteration 2's `owner-fix` row, which still has its fault in force. `rowBecomes` then drains only iteration 1's row before iteration 2 reads `before` and reissues. | On a slow runner, iteration 2's entry is still past its read when `{reissue}` is called. A correct 05 answers `{refused: 'in-flight'}` and `expectResolved` fails. Alternatively the attempt is bumped after `before` was read, and :59 fails. I judge this unlikely with a 1.2 s quiet drain, but it is new to this diff. |
+
+Notes:
+- Diff b6d3cc4..dd3e950 touches only `tests/f09-refund/` (10 files; no `.only`, skip or bare TODO).
+- AC1, AC3, AC4, AC6, AC7, AC8, AC9, AC10 and AC11 met. AC5 met, but its change introduced finding 1. AC2 mostly met; finding 2 remains.
+- Suite run: 59 tests, 0 pass, 59 fail, each on a named missing piece; no import, setup or TypeError failure.
+- `npx tsc --noEmit` exit 0. `pending-rule.sh --card … --base b6d3cc4 --head dd3e950` exit 0. Both idempotency 400 texts match create-normal.md word for word.
+- Timing: the 60 s drain and the 15 s close bound are generous; finding 1 is the only timing flake found.
+- CI: the run page shows Success on dd3e9502c82c… for the branch.
+````
+
 
 ## Handoff log
 
