@@ -58,7 +58,7 @@ the two can drift.
 
 | AC | Evidence | Met |
 |---|---|---|
-| AC1 | `release.sh` §--merge: `[ -z "$CI" ] \|\| set -- "$@" --ci "$CI"`; the `--ci` block (curl, page, Success, head contains main) and `--tested` are gone. Checks `m7 AC1 ...` in `tests/merge-card.sh`: no `curl`/`Status Success` in `release.sh`, `--ci "$CI"` given and no `--tested`; a run of another commit is refused by `merge-card.sh` (exit 1, `merge-card.sh exited 1`, names the head, nothing pushed, board unmoved); `--ci` without `--suite` merges, reads the page once, and the closure names the full suite and the run. Failed first: 4 failures at 952a6057 | yes |
+| AC1 | `release.sh` §--merge: `[ -z "$CI" ] \|\| set -- "$@" --ci "$CI"`; the `--ci` block (curl, page, Success, head contains main) and `--tested` are gone. Checks `m7 AC1 ...` in `tests/merge-card.sh`: no `curl`/`Status Success` in `release.sh`, `--ci "$CI"` given and no `--tested`; a run of another commit is refused by `merge-card.sh` (exit 1, `merge-card.sh exited 1`, names the head, nothing pushed, board unmoved); `--ci` without `--suite` merges, reads the page once, and the closure names the full suite and the run. Failed first: 4 failures at f72aabc8 | yes |
 | AC2 | The `round 1 High 2` and `m5 AC1` release.sh `--ci` checks (another commit, Failure, unreadable page, head without main, already merged) unchanged and passing. /bin/bash 3.2: `tests/merge-card.sh` 281 ok, 0 failures; `tests/chain.sh` 195 ok, 0 failures; `tests/any-tool.sh` 158 ok, exit 0; `tests/board-scripts.sh` (claim, release, split, worktree, cleanup) 942 ok, 0 failures, exit 0 | yes |
 | AC3 | `merge-card.sh` header: "This is the one CI-run check: release.sh --merge --ci passes its run here as --ci and checks nothing itself"; check `m7 AC3` | yes |
 
