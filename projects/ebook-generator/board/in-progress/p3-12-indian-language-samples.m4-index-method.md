@@ -32,8 +32,8 @@ Round 1 of `p3-12-indian-language-samples.m3-p5-gap` found a Low: INDEX.md:63 na
 
 ## Acceptance criteria
 
-- [ ] AC1 — INDEX.md:63 names the same method as style-spec.md:79 and tokens.md:57.
-- [ ] AC2 — Line counts exact.
+- [x] AC1 — INDEX.md:63 names the same method as style-spec.md:79 and tokens.md:57.
+- [x] AC2 — Line counts exact.
 
 ## Files to load
 
@@ -49,7 +49,14 @@ Round 1 of `p3-12-indian-language-samples.m3-p5-gap` found a Low: INDEX.md:63 na
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-30, 0 items fixed (one edit, the card's own).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `indian-languages/INDEX.md:63` now reads "connected-component method, closest Euclidean distance", the method named at `style-spec.md:79` (connected-component method) and `tokens.md:57` (closest Euclidean distance); the page 5 figure 0.333 in and the every-ink-mark rule are unchanged | Yes |
+| AC2 | `wc -l INDEX.md` 119 before and after; `git diff --stat` 1 insertion, 1 deletion; style-spec.md 111 and tokens.md 93 untouched | Yes |
+
+Rendered-artifact items do not apply: the card edits one table row of an index, no PDF changed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
