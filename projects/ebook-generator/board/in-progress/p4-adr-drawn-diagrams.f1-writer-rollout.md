@@ -3,7 +3,7 @@ id: p4-adr-drawn-diagrams.f1-writer-rollout
 title: "ADR 0014: the writer strips `diagram` until its own card, and the rollout order names the schema card's place"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-adr-drawn-diagrams
 depth: 1
 source: review of p4-adr-drawn-diagrams round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T23:30:05+0530
+branch: 
 ---
 
 # p4-adr-drawn-diagrams.f1-writer-rollout — fix surviving finding: writer-rollout
@@ -105,3 +105,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: created by split.sh from p4-adr-drawn-diagrams round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
