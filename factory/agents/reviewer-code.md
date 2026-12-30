@@ -46,8 +46,8 @@ tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`
   diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
   checklist below on that. The two items that name the map or an ADR say what a light review checks
   instead (*Light:*): every item is graded, the same way each time, and the module map's §Allowed calls, one
-  §Modules row per changed interface, and the ADR lines an added dependency's search finds are the only
-  reading beyond the diff, card and tests.
+  §Modules row per changed interface, the changed module's `index.ts` (to see what it re-exports), and the ADR
+  lines an added dependency's search finds are the only reading beyond the diff, card and tests.
 - **Full** (effort `high`; `xhigh` for money or deletion): everything in the table below.
   Every other card, a factory script card included, is full.
 
@@ -120,21 +120,22 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] Any bug fixed has a regression test that fails without the fix — check by reading the test, or by reverting the fix locally in a scratch copy.
 - [ ] The diff touches **only** the modules the card declared.
 - [ ] Public interfaces match the module map; vendor types stay in adapters. *Light:* from the diff, every
-      import of another module goes through that module's entry point (`index.ts`), never a file inside it, and
-      no vendor type leaves an adapter. If the diff adds an import from another module, read §Allowed calls of
+      import of another module goes through that module's entry point, never a file inside it, and no vendor type
+      leaves an adapter. An entry point is `index.ts`, or the `.tsx`-free `server.ts` that module-map rule 1 allows
+      for worker-process code. If the diff adds an import from another module, read §Allowed calls of
       `projects/ebook-generator/architecture/module-map.md` (that section only): the target's rank must be strictly
-      lower than the importer's and the importer's row must list it, the section's own named exceptions (`jobs` →
-      `db`, an `import type`) aside. If the diff changes anything reachable through an entry point, its exported
-      names or their signatures, also a symbol `index.ts` re-exports from an inner file whose signature changed
+      lower than the importer's, `jobs` → `db` being the only same-rank exception, and the importer's row must list
+      it; an `import type` waives only that row listing, never the strictly-lower-rank rule. If the diff changes anything reachable through an entry point, its exported
+      names or their signatures, also a symbol the entry point re-exports from an inner file whose signature changed
       there while `index.ts` is untouched, read that module's row of the map's §Modules table (its "Public
       interface" column) and grade it as full does. A breach of any of these is a finding.
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
 - [ ] No new dependency without an ADR. *Light:* for a dependency the diff adds to `package.json`, search
       `projects/ebook-generator/adr/` for its name (`grep -rn`), then read the hits' context only. It passes only if
-      an ADR whose `status:` starts `accepted` names it as chosen, in a part of its `## Decision` section the status
-      line does not mark superseded. A name found only under `## Alternatives rejected` (or Context, Evidence),
-      only in a `proposed` ADR, or nowhere is a finding.
+      an ADR, proposed or accepted, chooses it in its `## Decision` section, in a part the status line does not mark
+      superseded; its `@types/<x>` companion passes with it. A name found only under `## Alternatives rejected`,
+      Context or Evidence, or nowhere, is a finding.
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
 ### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0, or exits 1 on a board fault and the card has a `parent:` line or another card names it as `parent:`)

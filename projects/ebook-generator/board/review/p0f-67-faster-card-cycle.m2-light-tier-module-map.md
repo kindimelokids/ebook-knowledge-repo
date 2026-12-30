@@ -92,7 +92,31 @@ Notes:
 - any-tool.sh exit 0; pre-review.sh 320 ok, 0 failures.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/agents/reviewer-code.md:134-137 | The light note makes a name found "only in a `proposed` ADR" a finding. The full item ("No new dependency without an ADR") does not require an accepted ADR, and the project's practice does not either: ADRs 0009, 0010, 0012, 0014 and 0015 are all `proposed` and are being built. The note also fails companion packages such as `@types/<x>`, which only ADR 0010's Evidence names (E12). | ebook-app `e6c5193` (p6-f03-03) added `sharp` 0.35.6 under ADR 0012, which is still `status: proposed`, and passed review. The same `package.json` change on a light card is a finding under this note. The light tier would now be stricter than the full tier: a false FAIL that costs a round, and if it is disputed, a split. No light card planned today hits this: 0012 is the only proposed ADR that chooses a package, and sharp is already in. |
+| 2 | Medium | factory/agents/reviewer-code.md:122 | The round 1 fix turns "entry point" into "entry point (`index.ts`)". The module map's rule 1 (module-map.md:245-246) allows `orders/server.ts` as a second entry, which worker-process code must import. That rule is in §Rules every module keeps, which a light reviewer does not read. | Once `orders/server.ts` exists (it does not yet), take a light card in `src/worker` that adds `import { onPaymentConfirmed } from '../modules/orders/server.ts'`. It is a finding under the note but correct under rule 1, so a full reviewer passes it. |
+| 3 | Medium | factory/agents/reviewer-code.md:125-126 | "the section's own named exceptions (`jobs` → `db`, an `import type`) aside" sits after both conditions, the rank and the row. The map's exception (module-map.md:92-93) is narrower: an `import type` "from a lower-rank module", and it waives only the row listing, not the rank. | `layout` (rank 3) adds `import type { Rendered } from '../render/index.ts'` (rank 4). A reviewer who reads the note literally passes it as "an import type, aside". A reviewer who reads the section's sentence fails it. The map does give the right answer, so the reviewer can resolve it, but the note's wording points the other way. |
+| 4 | Low | factory/agents/reviewer-code.md:48-50 vs :126-129 | The re-export clause depends on knowing what `index.ts` re-exports. The §Review depth sentence lists the "only reading beyond the diff, card and tests", and the module's `index.ts` is not on that list. | A light card changes `settingsFromEnv` in an inner render file. Without opening `render/index.ts`, the reviewer cannot tell that it is public. "You may review deeper" (:54) allows opening it, so the effect is small. |
+
+Notes:
+- High 1 closed: writer→images, layout→render, languages→ui-kit all findings; rule run over all 58 cross-module edges on ebook-app master grades today's code correctly.
+- High 2 closed: vitest, puppeteer, react-pdf all findings; superseded-part clause fits ADR 0011.
+- M3 folded and points to the §Modules "Public interface" column.
+- INDEX exact; reviewer-code.md 190 lines; any-tool.sh exit 0, 156 ok.
+````
+
+- Closure: Passed (round 2 `VERDICT: PASS`), 2026-12-31; round 2 PASS; 4 findings folded (coordinator exception to rule 6,
+  2026-12-31), wording only in `factory/agents/reviewer-code.md`: M1 a proposed or accepted ADR's `## Decision` passes a
+  dependency, with its `@types/<x>` companion; M2 `server.ts` (module-map rule 1) is an entry point; M3 `import type`
+  waives only the row listing, never the rank rule, `jobs` → `db` the only same-rank exception; L4 the module's
+  `index.ts` added to the light tier's reads. INDEX unchanged, 191 lines; `any-tool.sh` exit 0 under /bin/bash 3.2.
+  No merge: factory card.
 
 ## Handoff log
 
