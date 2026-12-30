@@ -209,3 +209,16 @@ Notes: Trial merge onto b15f7f7 clean; npm test 697, 670 pass, 0 fail, 27 skip; 
   (37), as chapter page rounding misleads the secant; the real matrix holds. The real model's unasked and asked chapter
   lengths stay UNVERIFIED.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| fit-on-the-real-theme | `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
