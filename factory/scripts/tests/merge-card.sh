@@ -11,7 +11,7 @@ make_card in-progress c1 repo=ebook-app </dev/null
 # p0f-67 AC3: cards in review/ that release.sh --merge closes, or refuses to
 NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
 graded() { printf '## Review\n\n- Round 1: %s\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1" "$1"; }
-for c in rc1 rc-again rc-ci rc-ci-merged; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
+for c in rc1 rc-again rc-ci rc-ci-merged rc-m7; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
 graded FAIL | make_card review rc-fail repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 graded PASS | make_card review rc-kr repo=knowledge-repo claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 make_card done rc-root repo=ebook-app </dev/null
@@ -556,6 +556,22 @@ ci_page "$HEADCI" Success; ORIGIN0="$(origin_master)"
 check "m5 AC1 release.sh --merge --ci --suite on a card already merged: exit 0" relcode 0 rc-ci-merged done --merge --suite "$SUITE" --ci "$CIURL"
 check "  nothing ran, nothing pushed"                    bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(runs)" "$ORIGIN0" "$(origin_master)"
 check "  the card is in done/"                           in_col "$A" done rc-ci-merged
+
+# --- m7: one CI-run check. release.sh --merge --ci passes --ci to merge-card.sh and has no copy ---------
+RS="$A/factory/scripts/release.sh"
+check "m7 AC1 release.sh reads no CI page itself"        bash -c '! grep -qE "curl|Status Success" "$1"' _ "$RS"
+check "  it gives merge-card.sh --ci, never --tested"    bash -c 'grep -qF -- "--ci \"\$CI\"" "$1" && ! grep -qF -- "--tested" "$1"' _ "$RS"
+mkapp; mksuite 0; mkcard rc-m7; KR0="$(kr_origin)"; ci_page "$(origin_master)" Success
+check "m7 AC1 a CI run of another commit: refused by merge-card.sh, exit 1" relcode 1 rc-m7 done --merge --ci "$CIURL"
+check "  it is merge-card.sh that refused"               says "merge-card.sh exited 1"
+check "  it names the head it wanted"                    says "$(g rev-parse card/rc-m7)"
+check "  nothing pushed, the board unmoved"              nothing_pushed
+check "  ..."                                            board_still
+ci_page "$(g rev-parse card/rc-m7)" Success; rm -f "$TMP/curled"
+check "m7 AC1 --ci without --suite, the head's passing run: exit 0" relcode 0 rc-m7 done --merge --ci "$CIURL"
+check "  the page was read once"                         equal "$(wc -l < "$TMP/curled" | tr -d ' ')" 1
+check "  the full suite ran, and the closure names it and the run" bash -c 'grep "^- Closure:" "$1" | grep -qF "the full suite (\`npm test\`)" && grep "^- Closure:" "$1" | grep -qF "$2"' _ "$A/$BOARD_REL/done/rc-m7.md" "$CIURL"
+check "m7 AC3 the merge-card.sh header no longer says release.sh keeps a copy" bash -c '! grep -qiE "keeps (its own|a) copy" "$1"' _ "$MCR"
 
 # --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
 CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
