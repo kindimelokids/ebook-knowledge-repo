@@ -4,7 +4,7 @@ title: "Per-book payment m4: billing's error handling inside a caller's transact
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m3-gathered]
 milestone: C
@@ -137,3 +137,4 @@ Notes:
 ## Closure
 
 Passed round 1; Low 2 fixed at close in 19d9c60 (coordinator exception to rule 6); Low 1 is `.m5-gathered`; merged at 9cbfe9e
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. round 1 PASS
