@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check;
-# p0f-67: the card's tests (t), the AC table it writes, and the review tier.
+# p0f-67: the card's tests (t), the AC table it writes, and the review tier; p0f-67.f1: the money words and modules.
 # Runs the real script against a throwaway board and a throwaway app repo with its own
 # bare origin; never touches this checkout, the real app repo or any remote.
 # Usage: factory/scripts/tests/pre-review.sh      exit 0 = all passed
@@ -68,6 +68,26 @@ EOF
 n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pt-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF
 $LIGHT_TITLES
 EOF
+# p0f-67.f1: the money words, and the modules that hold money or deletion (xhigh, whatever the words)
+make_card in-progress pf-09 repo=ebook-app "title=\"See the order's per-book price before paying, held while the order is unchanged\"" 'modules=[ebook-app/src/app/new, ebook-app/src/modules/languages/catalogue/f02, ebook-app/src/modules/orders]' </dev/null
+make_card in-progress pf-10 repo=ebook-app 'title="Tick the sensitive box, or confirm the book is not sensitive, before paying for a topic judged so"' 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pf-plain repo=ebook-app 'title=Tidy the form' 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pf-orders repo=ebook-app 'title=Tidy the form' 'modules=[src/modules/orders]' </dev/null
+make_card in-progress pf-new repo=ebook-app 'title=Tidy the form' 'modules=[ebook-app/src/app/new]' </dev/null
+make_card in-progress pf-cat repo=ebook-app 'title=Tidy the form' 'modules=[src/mod, test/mod, src/modules/languages/catalogue/f02]' </dev/null
+MONEY_WORDS="price prices priced pricing quote quotes quoted quoting paying unpaid buy buys buying bought credit credits charge charges charged amount amounts rupee rupees ₹"
+n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-t$n" repo=ebook-app "title=Show the $w on the form" 'modules=[src/mod, test/mod]' </dev/null; done
+n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-m$n" repo=ebook-app 'title=Tidy the form' "modules=[src/mod, test/mod, src/modules/$w-x]" </dev/null; done
+# titles near the words that are not about money stay light
+NEAR_TITLES="List the phone chargers in the sample book
+A priceless first line
+Discharge advice in a medical book
+Quotation marks in a Hindi chapter
+Paymaster is a character name
+Paragraph amounting rules"
+n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pf-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF2
+$NEAR_TITLES
+EOF2
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -529,6 +549,76 @@ check "AC4 the limit in the script is the one review-loop.md states" bash -c '
   n="$(sed -n "s/^LIGHT_MAX_LINES=\([0-9]*\).*/\1/p" "$1/scripts/pre-review.sh")"
   [ -n "$n" ] && grep -q "$n changed source lines" "$1/standards/review-loop.md" && grep -q "$n changed source lines" "$1/agents/reviewer-code.md"' _ "$FACTORY_DIR"
 check "AC4 review-loop.md names the tiers"             bash -c 'grep -q "^## Review depth" "$1" && grep -q "light" "$1" && grep -q "xhigh" "$1"' _ "$FACTORY_DIR/standards/review-loop.md"
+
+echo "== p0f-67.f1: the money words, and the modules that hold money or deletion =="
+# AC1: the reviewer's p6-f02-09 case, a 5-line change to orders.ts and new/actions.ts
+branch f1-09
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/orders/orders.ts 'export const price = 1;
+export const held = 2;
+export const unchanged = 3;'
+put src/app/new/actions.ts 'export const show = 1;
+export const hold = 2;'; commit "impl"
+run "$A" pre-review pf-09 "$W" || true
+check "f1 AC1 the p6-f02-09 case: full, xhigh"         says "REVIEW full (effort xhigh)"
+run "$A" pre-review pf-10 "$W" || true
+check "f1 AC1 a p6-f02-10 title ('before paying'): full, xhigh" says "REVIEW full (effort xhigh)"
+# AC2: each money word, and each stem, in the title, in a changed path and in a module
+branch r-small
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+n=0; for w in $MONEY_WORDS; do n=$((n+1))
+  run "$A" pre-review "pf-t$n" "$W" || true
+  check "f1 AC2 '$w' in the title: full, xhigh"        says "REVIEW full (effort xhigh)"
+  run "$A" pre-review "pf-m$n" "$W" || true
+  check "f1 AC2 '$w' in a module: full, xhigh"         says "REVIEW full (effort xhigh)"
+done
+for w in $MONEY_WORDS; do
+  branch f1-p; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+  put "src/mod/$w-x.ts" 'export const r = 1;'; commit "impl"
+  run "$A" pre-review pf-plain "$W" || true
+  check "f1 AC2 '$w' in a changed path: full, xhigh"   says "REVIEW full (effort xhigh)"
+done
+# AC3 and AC4: the modules that hold money or deletion are full at xhigh, with a title of no listed word
+branch f1-o; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/orders/orders.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pf-orders "$W" || true
+check "f1 AC3 a one-line change in src/modules/orders: full, xhigh" says "REVIEW full (effort xhigh)"
+branch f1-n; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/app/new/page.tsx 'export const r = 1;'; commit "impl"
+run "$A" pre-review pf-new "$W" || true
+check "f1 AC3 a one-line change in src/app/new: full, xhigh" says "REVIEW full (effort xhigh)"
+for p in src/modules/orders/x.ts src/app/new/x.ts src/app/orders/x/page.tsx src/modules/catalog/index.ts \
+         src/modules/ledger/x.ts src/modules/edits/x.ts src/modules/fixes/x.ts src/modules/account-closure/x.ts \
+         src/modules/library/x.ts src/modules/blob-store/x.ts; do
+  branch f1-x; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+  put "$p" 'export const r = 1;'; commit "impl"
+  run "$A" pre-review pf-plain "$W" || true
+  check "f1 AC3/AC4 $p, with a title of no listed word: full, xhigh" says "REVIEW full (effort xhigh)"
+done
+# AC4: near the words, not about money: light
+branch r-small
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+n=0; while IFS= read -r t; do n=$((n+1))
+  run "$A" pre-review "pf-n$n" "$W" || true
+  check "f1 AC4 the title '$t': still light"           says "REVIEW light"
+done <<EOF2
+$NEAR_TITLES
+EOF2
+run "$A" pre-review pf-cat "$W" || true
+check "f1 AC4 the languages catalogue is not the catalog module: light" says "REVIEW light"
+branch f1-c; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/languages/catalogue/f02/x.ts 'export const r = 1;'; put src/modules/generation/x.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pf-plain "$W" || true
+check "f1 AC4 a change in the catalogue and generation: light" says "REVIEW light"
+# AC5: the documents name the list as it is now
+for doc in standards/review-loop.md agents/reviewer-code.md; do
+  check "f1 AC5 $doc names the money and deletion modules" bash -c 'd="$(awk "/^## Review depth/{p=1;next} /^## /{p=0} p" "$1")"
+    for m in orders src/app/new src/app/orders catalog ledger edits fixes account-closure library blob-store price quote credits rupee; do
+      printf "%s" "$d" | grep -q -- "$m" || { echo "missing: $m"; exit 1; }; done' _ "$FACTORY_DIR/$doc"
+  check "f1 AC5 $doc stays at most 300 lines"            test "$(wc -l < "$FACTORY_DIR/$doc")" -le 300
+done
 
 echo "== bad use =="
 check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope
