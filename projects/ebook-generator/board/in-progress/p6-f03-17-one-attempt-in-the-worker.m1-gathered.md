@@ -4,13 +4,13 @@ title: "One-attempt generation: refuse an author the schema refuses, keep a chec
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-one-attempt.test.ts]
 depends_on: [p6-f03-17b-rewrite-a-failing-part]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T14:35:31+0530
+branch: card/p6-f03-17-one-attempt-in-the-worker.m1-gathered
 created: 2026-12-30
 milestone: side
 ---
@@ -77,3 +77,4 @@ on its card, and the gap its notes record (module map rule 8). Depends on `p6-f0
 
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (implementer of `p6-f03-17-one-attempt-in-the-worker`, coordinator's word): seeded from that card's round 1 (PASS), findings 1 (Medium) and 2-4 (Low) verbatim, AC5 the account-deletion gap of its notes, AC6 the map sync noted for the architect. `milestone: side`; depends on `p6-f03-17b` so it never holds `generation` ahead of A. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915 (closer of `p6-f03-17b-rewrite-a-failing-part`, coordinator's word): AC7 and AC8 added, that card's round 1 Lows 1-2, verbatim. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
