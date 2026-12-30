@@ -376,6 +376,8 @@ drop "$A" pc-under
 check "65.m1 AC2 a file under a chain's folder spelled ./pfx//chdir/./c.ts is held" exits 3 "$A" claim pc-odd
 check "65.m1 AC2 ... naming the chain's open card"      says "pcd.f2-b"
 drop "$A" pc-odd
+tidied() { "$BASH" -c 'source "$1/factory/scripts/lib.sh"; p="$2"; module_tidy p; printf %s "$p"' _ "$A" "$1"; }
+check "65.m1 L5 module_tidy tidies a caller's variable named p" equal "$(tidied 'x//y/')" "x/y"
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
