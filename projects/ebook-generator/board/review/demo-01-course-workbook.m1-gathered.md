@@ -166,3 +166,4 @@ Closure: Passed. Low 1 to `demo-01-course-workbook.m2-gathered`.
   for 13 min, and another hung after it. I stopped the run with SIGTERM, nothing was pushed to app master, and I removed the throwaway
   merge worktree. `fe0be10` changes only `demo/`, which `tsconfig.json` and the app's `npm test` do not read. Retry
   `factory/scripts/merge-card.sh demo-01-course-workbook.m1-gathered` when the load is down, then Closure, `release.sh ... done`, `cleanup.sh --card ... --apply`.
+- 2026-12-30 coordinator: merge suite is the demo's own (diff is demo/ only; app suite does not read it).
