@@ -4,7 +4,7 @@ title: "Fix surviving finding — ac33-extra-calls: AC38 counts, per check, the 
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -176,3 +176,4 @@ Notes:
   2-4 folded, Lows 9-10 fixed; AC1-AC6 met (§The fix, checked). Released for round 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). D18: one counting rule (u + R), run order, cases (i)-(iv); Mediums 2-4 folded; ready for round 1
 - 2026-12-30 spec-writer (s-Prashants-MacBook-Pro-ab3cb2d4): round 1 PASS recorded verbatim; M1, L2-L4 folded; closure line.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; folds
