@@ -4,13 +4,13 @@ title: "The case plan counts the answer key at 0.14 a chapter for MCQs alone or 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts, projects/ebook-generator/prototypes/page-fit]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-31T03:44:22+0530
+branch: card/p6-f05-01-write-case-book.m1-key-pages-by-kind
 created: 2026-12-30
 milestone: B
 ---
@@ -67,3 +67,4 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: AC1 commits measured rows under `projects/ebook-generator/prototypes/page-fit/` (knowledge repo), which `modules:` (as the coordinator set it) does not name; the coordinator may add that path before a claim.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
