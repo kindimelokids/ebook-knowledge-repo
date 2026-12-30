@@ -3,7 +3,7 @@ id: p0f-67-faster-card-cycle.f1-money-words
 title: "A money word (price, quote, paying, unpaid, buy, credits...) or the orders and new-order modules always give a full review"
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/standards/review-loop.md, factory/agents/reviewer-code.md]
 depends_on: []
 repo: knowledge-repo
@@ -194,3 +194,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: self-tests first (`c7c29bf8`, 86 red), then the money words, `XHIGH_MODULES_RE` and the two documents (`0ad842f5`, 320 green); class search recorded; to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). money words and money/deletion modules give full xhigh; 320 self-tests green
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS; M1, M2, L6 folded; L3-L5 filed as `p0f-67-faster-card-cycle.m7-money-word-edges`; closing.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; 1 follow-up
