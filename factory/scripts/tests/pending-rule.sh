@@ -9,8 +9,9 @@
 #       spelling is compared as written (case included), and a line for a parent directory covers a nested one.
 #   (b) a line that still names a card in done/: its suite is skipped although that card has finished.
 # (b) runs on every use, on origin/master's tests/PENDING; (a) runs when --card is given.
-# LEFTOVERS held the two lines that predated the rule; p0f-63-test-first-branches-merge-with-implementer
-# .m1-gathered.f1-clean-pending-leftovers removed their ids from tests/PENDING, and a self-test keeps it empty.
+# LEFTOVERS held the two lines that predated the rule; their ids left tests/PENDING by
+# p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers,
+# and a self-test keeps LEFTOVERS empty.
 # It first proves on scratch copies that it catches each, then checks the real board and app.
 # Usage: pending-rule.sh [--card <id> [--base <ref>] [--head <ref>]] [<knowledge-repo-dir>]
 #   --base default origin/master; --head default card/<id> (local, else origin/). A merged card:
