@@ -116,7 +116,40 @@ Notes:
 - Finding 2 could be argued High; kept Medium because OQ4 says measure first.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-31 (1 Medium, 4 Lows, folded below)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/architecture/cost-model.md:214, :236 | §9's text-budget table ("course en (4.41)" within ₹6.21) and §10 row 4's Course picture-price ceiling (₹0.73, "binds `p4-09`", worked out from C = ₹16.14) are still calculated from C without the checks, and neither points to the new file. With the checks as specified, Basic Hindi costs ₹64.29 to make. That leaves no room under ₹23 for pictures, so there is no ceiling at all. | A `p4-09` author checks image prices against ₹0.73 and believes the Course book fits ₹23, unless they also read the Answers row or the new file. This is not High: OQ4 is open, and §10 row 7 already says that meeting the ceiling does not put a type on sale. |
+| 2 | Low | projects/ebook-generator/prototypes/quality-check-cost/model.py:235-236 | The "flash + v4-pro re-run of 25%" lever adds 0.25 × the whole `checks(bk,"pro",OPT_A)` sum. That sum includes the negative "old judge (removed)" row, so a quarter of the old judge is taken off a second time. | The lever comes out ₹0.20 too low for Basic en, ₹0.36 for Basic hi, ₹1.31 for Premium en and ₹2.42 for Premium hi. No verdict changes: Basic en off-peak would be ₹7.40, still ≤ ₹10, and Premium hi off-peak ₹102.44, still ≤ ₹119.12. |
+| 3 | Low | projects/ebook-generator/architecture/cost-model-quality-checks.md:82 | OQ4 row (e) says "₹23 met" with no qualifier. Basic Hindi under (e) is ₹32.44 at peak (levers.csv). Row (d) and line 67 do qualify Hindi. | An owner reading only the table thinks (e) meets ₹23 for Hindi at peak. |
+| 4 | Low | projects/ebook-generator/architecture/cost-model.md:265 | The UNVERIFIED row is still labelled "Quality checks (§13)", but §13 is now only a pointer. | A reader follows §13 and has to make one more hop. |
+| 5 | Low | projects/ebook-generator/architecture/cost-model.md:30-31 | The new checks figures in the N1 and ₹20 Answers cells (₹34.18 / ₹17.09, loss ₹11.72) carry no "modelled / `UNVERIFIED`" tag. Row :33 and the new file do carry it. | Someone quoting only row :31 presents a modelled loss as a measured one. |
+
+Notes:
+- Round 1 High 1 fixed: N1 and C8 stated as missed at peak and off-peak in cost-model.md :30, :31, :33, README §4 and cost-model-quality-checks.md; OQ4 checks every option against N1, C8, ₹23, ₹122.
+- `python3 -I model.py` re-run: results.csv, regens.csv, levers.csv and ac35-repeats.csv byte-identical.
+- Recomputed and correct (except finding 3): AC32 option (a) Premium en first pass ₹52.44; all 24 make-cost cells; fee bars ₹22.46 and ₹119.12; shortfalls ₹2.66, ₹2.32, ₹11.72; picture totals; cached lever ₹123.65.
+- Gemini price matches https://aistudio.google.com/docs/pricing ($0.10 in, $0.40 out, $0.01 cached per million).
+- AC3 "measured" read as "modelled" is acceptable; coordinator to confirm at closing.
+- HANDOFF.md still lacks OQ4 and the ≈ $0.30 top-up; not blocking, the cards carry both.
+- Recommendation (g) is presented for the owner, not decided.
+- New file 100 lines, cost-model.md 294.
+````
+
+- **Coordinator confirmation, 2026-12-31:** reading AC3's "measured rows" as "modelled rows" is accepted, on the
+  no-paid-calls ruling; `p4-measure-quality-check-cost.m1-live-runs` replaces those rows later.
+- **Round 2 findings folded, a coordinator exception to rule 6 (2026-12-31):** M1, a pointer in cost-model §9 and §10
+  row 4 (figures exclude the checks; with the checks as specified no Course picture ceiling remains until OQ4); L2,
+  the double subtraction in `model.py`'s spot-check lever fixed and `levers.csv` regenerated; L3, OQ4 row (e) qualified
+  for Hindi; L4, the UNVERIFIED row relabelled; L5, the Answers cells tagged "modelled, `UNVERIFIED`".
+
+- Closure: Passed (round 2 `VERDICT: PASS`, one Medium, four Lows), 2026-12-31. All five folded now (coordinator
+  exception to rule 6, 2026-12-31); follow-up cards `todo/p4-measure-quality-check-cost.m1-live-runs.md` and
+  `todo/p2-quality-checks-within-price.md`; OQ4 and the ≈ $0.30 top-up in `HANDOFF.md`.
 
 ## Handoff log
 
@@ -132,3 +165,4 @@ Notes:
   folded; `architecture/cost-model-quality-checks.md` split out of `cost-model.md` (294 lines); two follow-up cards filed
   in `todo/`. Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2). round 2 fixes
+- 2026-12-31 architect, round 2 PASS: verdict recorded, findings folded, HANDOFF line added, closed to done.

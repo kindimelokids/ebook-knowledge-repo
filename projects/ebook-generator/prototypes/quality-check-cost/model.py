@@ -233,7 +233,7 @@ def levers():
              ("(a), v4-pro, AC32 and AC34 on half the chapters", added(bk, "pro", OPT_A, 0.5)),
              ("(a), flash (the writer's model)", added(bk, "flash", OPT_A)),
              ("(a), flash + v4-pro re-run of 25% of the calls", added(bk, "flash", OPT_A) +
-              0.25 * sum(x["usd"] for x in checks(bk, "pro", opt=OPT_A).values()) * RS),
+              0.25 * sum(x["usd"] for k, x in checks(bk, "pro", opt=OPT_A).items() if x["usd"] > 0) * RS),  # re-run calls only
              ("(a), gemini-2.5-flash-lite (another company)", added(bk, "lite", OPT_A))]
         for name, rs in v:
             off = rs if "lite" in name else rs / 2  # lite has no off-peak price; overstated slightly (its rewrites)

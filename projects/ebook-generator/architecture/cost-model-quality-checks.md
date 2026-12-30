@@ -56,11 +56,11 @@ no peak hours (https://aistudio.google.com/docs/pricing, read 2026-12-31); its s
 | **(a)**, `v4-pro` | yes | yes | **27.18 / 13.59** | 51.64 / 25.82 | **243.55 / 121.78** | 359.38 / 179.69 |
 | AC32 and AC34 on half the chapters (sampling), `v4-pro` | **no**: half the chapters unchecked by them | yes | 21.84 / 10.92 | 43.26 / 21.63 | 198.94 / 99.47 | 289.82 / 144.91 |
 | The judge only on tiers above Basic: Basic's checks on `flash` | yes | **no** for Basic | 11.08 / 5.54 | 27.05 / 13.52 | as (a) | as (a) |
-| Every check on `flash`, a `v4-pro` re-run of 25% of its calls | yes | **no**: a spot check only | 14.60 / 7.30 | 32.44 / 16.22 | 133.94 / 66.97 | 202.45 / 101.23 |
+| Every check on `flash`, a `v4-pro` re-run of 25% of its calls | yes | **no**: a spot check only | 14.81 / 7.40 | 32.80 / 16.40 | 135.25 / 67.62 | 204.87 / 102.43 |
 | **A cheap judge from another company** (`gemini-2.5-flash-lite`'s price) | yes | **yes**, D11's preferred case | **7.77 / 5.57** | 22.00 / 13.93 | **74.75 / 50.34** | **116.80 / 78.95** |
 
 Against the bars: N1 and C8 (≤ ₹10, Basic): only Basic's checks on `flash` off-peak (5.54), the `v4-pro` spot check
-off-peak (7.30) and the other company's judge (7.77 / 5.57) meet it, Basic English only, on text. Add Basic's 8
+off-peak (7.40) and the other company's judge (7.77 / 5.57) meet it, Basic English only, on text. Add Basic's 8
 pictures at the cheapest listed ₹0.658 and the hosted render (₹5.76, cost-model §10 row 3) and none does: the best is
 ₹11.30 off-peak. With OQ2's 5 pictures (₹3.79 with render), the other company's judge (₹9.36) and Basic's checks on
 `flash` (₹9.33) meet N1 off-peak.
@@ -79,7 +79,7 @@ changes a spec, a price or a target. "The quality checks break N1, C8 and both p
 | (b) Raise the prices to the make cost | broken | met by definition | **yes: C8's ₹20 and ₹10, and N1** |
 | (c) Checks on `flash` locally; no paid tier until a measured fix | not tested: no paid book is sold | not tested | no, but nothing launches |
 | (d) (a), and Basic's checks on the writer's model (`flash`) | met off-peak on text (English) | ₹23 met for English (Hindi off-peak); ₹122 broken, as (a) | yes at peak; D11 changes for Basic |
-| (e) (a), every check on `flash`, `v4-pro` re-runs 25% | met off-peak on text (English) | ₹23 met; ₹122 met off-peak only | yes at peak; D11 changes |
+| (e) (a), every check on `flash`, `v4-pro` re-runs 25% | met off-peak on text (English) | ₹23 met for English (Hindi off-peak only); ₹122 met off-peak only | yes at peak; D11 changes |
 | (f) (a), AC32 and AC34 on half the chapters | broken | ₹23 met for English; ₹122 met off-peak for English only | yes; drops half of two checks |
 | **(g) (a), and a cheap judge from another company (recommended)** | **met on text, peak and off-peak (English)**; not with 8 hosted pictures | **both met** | **only where every option fails** (Basic Hindi; Basic with 8 hosted pictures) |
 
