@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras
 title: "Correct Hindi programming extras (worksheets, MCQs) are refused because lowercase code counts as English"
 phase: 6
 agent: implementer
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f3-masking-test]
 reviewer: reviewer-code
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T18:04:35+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras — fix surviving finding: code-in-extras
@@ -105,3 +107,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: branch made at the chain tip (`.f3`, 1fc032b). Finding confirmed real: the finding's Python worksheet is refused at 1fc032b. Chose the guidance's first option, recognising code (owner-delegated 2026-12-30: recommended option), not judging extras against the whole chapter, which would hide an English extra behind a Hindi body. Rule: each stretch of a text between Devanagari words is program code when it has a mark of code (a call or index `name(`/`name[`, a name after a dot, a name with `_`, `=` `;` `{` `}`, an operator between operands, a `<tag>`) and holds no prose (three prose words in a row) inside a string literal, nor outside one with Python/JavaScript keywords passed over (they neither count nor break a run). A whole text that is only `True`/`None`/`undefined`/… is code. Hindi beside code and inside string literals still counts. A string literal alone is not a mark, so straight-quoted English such as `"Getting Started"` is still counted.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: known limits, for the reviewer: (1) a loop whose names are three or more words with keywords between (`for name in names if name in allowed: print(name)`) reads as English and is counted; (2) English of at most two words around a mark of code (`Total = sum`) is left out; (3) an English sentence with an arithmetic mark and no three-word run (`Write 5 + 3 here`) is left out. Each is a few letters against a group, not a whole extra. node_modules cloned from p4-02's worktree (lock adds `sharp` over this branch's; unused here). Released to review/; not merged (chain card: the chain merges after this card passes, at closure).
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). program code in extras is left out of the language count; 441 tests green locally; check-base ok
