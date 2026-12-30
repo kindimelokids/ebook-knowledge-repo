@@ -4,7 +4,7 @@ title: "app_tests_reaching follows imports through app source files, so a test t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/tests/pre-review.sh]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-67-faster-card-cycle round 2, finding 4, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T04:27:10+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m6-reach-through-source — app_tests_reaching follows imports through app source files, so a test that reaches a module through another module is the card's
@@ -76,3 +76,4 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 4 (Medium), word f
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, at its round-2 split; owner-delegated 2026-12-30:
   recommended option): filed from the round 2 review. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
