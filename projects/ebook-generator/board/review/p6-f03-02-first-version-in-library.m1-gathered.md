@@ -126,7 +126,7 @@ Notes:
 ````
 
 - Medium 2: folded in by the coordinator, test first, as a recorded exception to rule 6 (`review-loop.md`): `test/library.test.ts` "the store will not remove the file and the record cannot be written either" (commit `537abb0`). It passes on the real code (36/36) and fails on the mutant with `removeOrRecord`'s inner try/catch deleted (35/36; the loser rejects with `the record was refused`).
-- Medium 1: touches the module map, held by an in-progress architecture card; added as AC5 of `p6-f02-07-per-book-payment.m2-gathered`, not edited here.
+- Medium 1: resolved by `p6-f02-07-per-book-payment.m2-gathered` (9b06ff00): `library_stray_files` is in the module map, the surface file and `account-deletion.md`.
 - Merge suite: coordinator 2026-12-30: narrow merge suite under host load (load average about 900, so the full suite cannot run): `tsc --noEmit` and `library`, `library-download-local`, `generation-one-attempt`, `orders-local-make`.
 
 ## Handoff log
@@ -138,3 +138,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: done AC1-AC4 test first (3 commits on the branch, head 1bcf41e); next a fresh `reviewer-code` round 1. Follow-up for the planner: map-sync of `library_stray_files` into `module-map-surface.md`.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closer): round 1 PASS pasted; Medium 2 folded test first (coordinator exception to rule 6, commit 537abb0); Medium 1 filed as AC5 of `p6-f02-07-per-book-payment.m2-gathered` (module map held by that card).
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closer): Medium 1 resolved by p6-f02-07-per-book-payment.m2-gathered (9b06ff00). The AC5 added there before it closed was left as it was, per the coordinator.
