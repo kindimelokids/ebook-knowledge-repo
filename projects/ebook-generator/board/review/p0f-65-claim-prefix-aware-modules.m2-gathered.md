@@ -4,7 +4,7 @@ title: "milestones.md and HANDOFF still say claim.sh compares exact strings"
 phase: 0
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-65-claim-prefix-aware-modules, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T16:16:59+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-65-claim-prefix-aware-modules.m2-gathered — Findings gathered from round 1
@@ -79,3 +81,4 @@ Planner. Reviewer: `reviewer-plan`, Opus, medium effort. Runs after `p0f-65-clai
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner): AC2 done. `plans/milestones.md` §Picking cards and HANDOFF §Next action and §Speed rules state the prefix rule as landed. Folded the stale counts, re-measured from the board (`depends_on` only; todo, in-progress, review; script run today): B 17 -> 16 open with chain 9 (own 9); C 45 open, which includes the new `p6-f03-08a` (added to C's "Beside" list), chain 33, own 24; D 14 -> 13; E 22 -> 21; side 53 -> 50; A 1 -> 0 (`f02-17` merged, app master `c969741`); total 154 -> 147; the §Method snapshot rewritten with these. Also corrected "in review" for `f02-17` and `.f1` (now merged, in progress) in §Milestones, §A and §In-flight, and B's chain 10 -> 9 and the done `.f1`/`.f2` fix cards in HANDOFF §Next action. Not touched, still stale: §Side track's "18 `p0f-` cards" and "22 `.mN-gathered`" (now 17 and 33 of the 50 side cards), and the §Known-issues accounting.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner): search of `projects/` and `factory/` (done/ excluded) for the exact-string rule: `grep -rnE "exact string|exact-string|compares exact|case \" ?<mods>|until it lands|never the folder|exact match|as exact|entries as"`. Citing files: outside the card's modules and still describing the old rule as current: `architecture/module-map-choices.md:57-58` (A22) and `plans/feature-02-order.md:83` -> filed `p0f-65-claim-prefix-aware-modules.m3-citing-files` (side; no other card holds either file). Left alone with a reason: `adr/0011-app-route-split.md:56, :125` (accepted ADR, dated wording "until then", "compared"), `plans/phase-5-gate.md:153` (gate packet's record of a run before `p0f-65`), `architecture/known-issues-architecture-part2.md:279` (a finding quoted), `board/todo/*` handoff-log lines of `p5-speedup-milestones` (history). Correct already: `architecture/module-map.md:76`, `factory/standards/claim-protocol.md` §Module exclusivity, `adr/0013` E4. `factory/` has no citing file.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: owner-delegated 2026-12-30: recommended option: the follow-up is a card, not a known-issues entry, because the card's Out of scope says "file a card" and the two files are not product-document findings of a review; and the other cited files are left, not edited (an accepted ADR is superseded, never edited).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
