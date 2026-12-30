@@ -33,15 +33,28 @@ case "$CMD" in
       mkdir -p "$WT_ROOT"
       ln -sfn "$KR_ROOT" "$LINK"
     fi
-    base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
     if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+      # An existing branch is kept as it is: a chain card makes its own first, at chain.sh --tip.
+      base="$BRANCH"
       app_git worktree add "$DIR" "$BRANCH" >/dev/null
     elif app_git rev-parse --verify --quiet HEAD >/dev/null; then
-      app_git worktree add -b "$BRANCH" "$DIR" "$base" >/dev/null
+      # A new branch starts at origin's main after a fetch, never at the app checkout's
+      # local HEAD: nobody pulls that checkout, so it goes stale (bug-worktree-stale-base).
+      if app_git remote get-url origin >/dev/null 2>&1; then
+        app_git fetch -q origin 2>/dev/null \
+          || warn "could not fetch origin in $APP_ROOT; using origin's main as last fetched"
+        base="$(chain_main)" && app_git rev-parse -q --verify "refs/remotes/$base^{commit}" >/dev/null \
+          || die "main branch of $APP_ROOT not found on origin. Set FACTORY_APP_MAIN to its name."
+      else
+        warn "app repo $APP_ROOT has no origin; starting $BRANCH at its local HEAD"
+        base="$(app_git symbolic-ref --quiet --short HEAD || echo HEAD)"
+      fi
+      app_git worktree add --no-track -b "$BRANCH" "$DIR" "$base" >/dev/null
     else
       die "app repo has no commits yet; make an initial commit before using worktrees"
     fi
     ok "worktree $DIR on branch $BRANCH"
+    say "base $(app_git rev-parse "$BRANCH") ($base)"
     say "cd $DIR"
     ;;
   remove)
