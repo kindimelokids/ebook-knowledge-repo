@@ -135,7 +135,25 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `risk-006-operator-pseudocode-heads`
+- Round 1: FAIL (reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/marked-code.ts:11 (`MARKED` = `` /`[^`]*`/ ``), :23-24 (`unmarked`), src/modules/writer/index.ts:117, src/modules/writer/prompts/chapter.ts:17-18 (no rule for code that holds a backtick) | **Code that contains a backtick is broken in the returned book, and in some cases correct code is refused.** In a Hindi book, the writer now treats every pair of backticks in every text as a mark and strips it. That includes a JS template literal's own backticks and shell command substitution. No test covers this case. The card says this was a residual, but only in its handoff log, and only as "split a span". Its Out of scope does not list it. | Tested through the writer with the fake adapter, in a Hindi book. **Worksheet items, marked as the prompt asks:** `` `console.log(`नमस्ते ${नाम}`);` `` is accepted in 1 call and returned as `console.log(नमस्ते ${नाम});`. `` `const संदेश = `कुल: ${a + b}`;` `` is returned as `const संदेश = कुल: ${a + b};`. Both are invalid JS, printed in the book. **MCQ:** "जावास्क्रिप्ट में टेम्पलेट लिटरल कौन सा है?" has the correct option `` `Hello ${name}` `` (answer 0). It is returned as `Hello ${name}`, which is not a template literal, so the answer key points at wrong code. **Running text (a regression):** "जावास्क्रिप्ट में `नमस्ते ${name}` जैसी स्ट्रिंग को टेम्पलेट लिटरल कहते हैं, और इसमें बैकटिक लगते हैं।" is returned as written at 507826e. At head it comes back without the backticks, so the paragraph about backticks shows none. `echo "आज `date` है"` becomes `echo "आज date है"`. **Refused:** a correct, marked MCQ set on template literals with English inside the literal (`` `console.log(`Hello ${name}, welcome back`)` `` ...) fails 3 calls and ends in `WriterError` "the extras.mcqs is not in Hindi". The text between the literal's backticks counts as unmarked English. This breaks the chain goal "correct code in its extras is accepted". |
+| 2 | Medium | src/modules/writer/marked-code.ts:17 (`MARKING_RULE`: "only what is in backticks is left out") | The re-ask tells the model how to get past the check, which widens the trusted residual. My judgement: the residual itself ("English in backticks where code goes is trusted") is acceptable and not a High. The card explicitly puts it out of scope as the approach, owner-delegated, and a whole wholly-backticked worksheet or MCQ set is refused. But the re-ask's last clause invites a model to wrap whatever was refused. | A worksheet "छद्म कोड" of unmarked English pseudocode (`if speed > 80 and road is wet:`, ...) is refused. The fake adapter's second answer has the same lines in backticks and is accepted (2 calls). The Hindi book ships `if speed > 80 and road is wet:` unchanged, which is the case round 2 High 2 described. This depends on how the model behaves, so it is Medium. |
+| 3 | Medium | src/modules/writer/checks.ts:122-129 (`placedLetters`: a prose place counts whole only when nothing is outside its marks) | English in backticks is also trusted where prose goes (a question, instructions, an explanation), provided one letter is outside the marks. The card's Out of scope covers only places where code goes. AC2 as worded is met. | 5 MCQs whose question is ``` `Which of these loops never ends in Python?` चुनें ``` and whose explanation is ``` `Because the condition is always true and nothing breaks it.` देखें ```: accepted in 1 call and returned as English questions. Instructions ``` `Write the output of each program in the box below.` लिखें ```: accepted in 1 call. Scenario: a model following "only code goes in them" would rarely write this. |
+
+Notes:
+- Diff 507826e..2625660; tests (50c7699, fd3c2af) before code (2625660). `tsc` exit 0 at fd3c2af and head; `writer.test.ts` 83/93 at fd3c2af (failing on behaviour), 93/93 at head. Scratch full suite: 36 environmental failures in suites not importing the writer.
+- Probes: 31 new wrapped lines accepted; 8 of 9 unwrapped English lines refused (`set total to zero` passes on the unchanged 50% threshold); wholly backticked worksheet and MCQ set refused.
+- Prompt rule only for the Hindi book; re-ask names the rule; no backtick left in the returned chapter; Latin-script books keep backticks.
+- Excel strict choice accepted as recorded owner-delegated decision.
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0. No merge this round.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
