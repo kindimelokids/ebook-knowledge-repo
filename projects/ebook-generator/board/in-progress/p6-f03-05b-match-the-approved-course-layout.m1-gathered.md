@@ -53,12 +53,12 @@ line, a short extras label); finding 6 needs styles of its own (`layout`'s style
 
 ## Acceptance criteria
 
-- [ ] AC1 — round 1 Medium 3, verbatim (book.typ:328-334 (input from `layout`)): "Author's gap, confirmed: the side notes for tips, quiz, Q&A and checklist ("How to use these", "Answers", "Your own words", "Next step"), the worksheet note's second sentence and the answer key's opening line are not in `RenderInput`. I checked the chapter, extras and answer-key keys in the composed JSON. Follow-up for `layout`. Not one of AC1's named departures." Concrete failure: "Pages 7, 8, 9 and 25 (and the same pages in chapters 2-4) have no note where `sample-screen.pdf` has one, so the owner's book differs from the approved theme there." A test with the real engine shows it gone.
-- [ ] AC2 — round 1 Medium 4, verbatim (book.typ:29-30 (`span`: top-edge 0.8em, bottom-edge -0.2em)): "Single-line boxes are 1em tall, so pages are denser than the sample and interior pages drift from its page map. The page count and the openers and answer key still match, so AC2 holds. This is inside `render`." Concrete failure: "Pages 9, 14, 19 and 24 hold only the self-check table and are about 3/4 blank, where the sample's pages are full. Section 1.3 starts on page 6, not 7; the quiz and Q&A share page 8 where the sample has worksheet and quiz there." A test with the real engine shows it gone.
-- [ ] AC3 — round 1 Low 5, verbatim (book.typ:200 (input from `layout`)): "Author's gap, confirmed: the extras line joins the extras headings with " · ", because the sample's short label is not in the input." Concrete failure: "The extras line wraps onto two lines in every chapter of the contents (page 4) and on every opener; the sample has one short line ("Tips, worksheet, quiz, questions, self check")." A test with the real engine shows it gone.
-- [ ] AC4 — round 1 Low 6, verbatim (book.typ:320, 417, 452): "Author's gap, confirmed: tip numerals use the `calloutLabel` style, and the opener-list numbers and model-answer numbers are regular weight because they have no styles of their own. Belongs with `p6-f03-04-compose-course-book.m2-gathered`." Concrete failure: "Opener lists (pages 5, 10, 15, 20) and the answer key (page 25) show "1.1" and "1." in regular weight where the sample sets them bold." A test with the real engine shows it gone.
-- [ ] AC5 — round 1 Low 7, verbatim (book.typ:339): "`lead` counts the side note's height, but the table sits in the main column beside the note, so the lead is overstated by about the note's height minus the heading's. AC3 still holds: the header repeats and no heading is left alone." Concrete failure: "A titled worksheet table of 34 or 35 rows is split across pages 7-8, although it fits whole below its heading. The same table without a title moves whole to page 8." A test with the real engine shows it gone.
-- [ ] AC6 — round 1 Low 8, verbatim (book.typ:162-166, 370-371): "Smaller arrangement differences not named in AC1." Concrete failure: "The cover and title-page titles use the full width ("Organise Your Home in Small / Steps") where the sample breaks after "Your". Quiz numbers run inline ("1. How long…") where the sample hangs them in their own column." A test with the real engine shows it gone.
+- [x] AC1 — round 1 Medium 3, verbatim (book.typ:328-334 (input from `layout`)): "Author's gap, confirmed: the side notes for tips, quiz, Q&A and checklist ("How to use these", "Answers", "Your own words", "Next step"), the worksheet note's second sentence and the answer key's opening line are not in `RenderInput`. I checked the chapter, extras and answer-key keys in the composed JSON. Follow-up for `layout`. Not one of AC1's named departures." Concrete failure: "Pages 7, 8, 9 and 25 (and the same pages in chapters 2-4) have no note where `sample-screen.pdf` has one, so the owner's book differs from the approved theme there." A test with the real engine shows it gone.
+- [x] AC2 — round 1 Medium 4, verbatim (book.typ:29-30 (`span`: top-edge 0.8em, bottom-edge -0.2em)): "Single-line boxes are 1em tall, so pages are denser than the sample and interior pages drift from its page map. The page count and the openers and answer key still match, so AC2 holds. This is inside `render`." Concrete failure: "Pages 9, 14, 19 and 24 hold only the self-check table and are about 3/4 blank, where the sample's pages are full. Section 1.3 starts on page 6, not 7; the quiz and Q&A share page 8 where the sample has worksheet and quiz there." A test with the real engine shows it gone.
+- [x] AC3 — round 1 Low 5, verbatim (book.typ:200 (input from `layout`)): "Author's gap, confirmed: the extras line joins the extras headings with " · ", because the sample's short label is not in the input." Concrete failure: "The extras line wraps onto two lines in every chapter of the contents (page 4) and on every opener; the sample has one short line ("Tips, worksheet, quiz, questions, self check")." A test with the real engine shows it gone.
+- [x] AC4 — round 1 Low 6, verbatim (book.typ:320, 417, 452): "Author's gap, confirmed: tip numerals use the `calloutLabel` style, and the opener-list numbers and model-answer numbers are regular weight because they have no styles of their own. Belongs with `p6-f03-04-compose-course-book.m2-gathered`." Concrete failure: "Opener lists (pages 5, 10, 15, 20) and the answer key (page 25) show "1.1" and "1." in regular weight where the sample sets them bold." A test with the real engine shows it gone.
+- [x] AC5 — round 1 Low 7, verbatim (book.typ:339): "`lead` counts the side note's height, but the table sits in the main column beside the note, so the lead is overstated by about the note's height minus the heading's. AC3 still holds: the header repeats and no heading is left alone." Concrete failure: "A titled worksheet table of 34 or 35 rows is split across pages 7-8, although it fits whole below its heading. The same table without a title moves whole to page 8." A test with the real engine shows it gone.
+- [x] AC6 — round 1 Low 8, verbatim (book.typ:162-166, 370-371): "Smaller arrangement differences not named in AC1." Concrete failure: "The cover and title-page titles use the full width ("Organise Your Home in Small / Steps") where the sample breaks after "Your". Quiz numbers run inline ("1. How long…") where the sample hangs them in their own column." A test with the real engine shows it gone.
 
 ## Files to load
 
@@ -83,7 +83,47 @@ change and is not declared here, stop and release to `todo/` for the planner (im
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card; not a chain card: `chain.sh` exit 3) on
+  2026-12-30, 3 items fixed before release: `lines` kept two parameters it no longer read (dropped, its five callers updated);
+  the AC5 test was checked to fail with the old lead (`calc.max(head, note) + s3` put back locally: "28 rows: whole beside the tall
+  note true, beside the short one false"), so it pins the fix and not only the keep-whole rule; a misworded comment.
+- Real engine (the (t) run below had no `RENDER_TYPST_PATH`, so its real-engine tests skipped): at `f7a11bf`, Typst 0.15.1 (sha256
+  `a6fb5786…6b46`) and the four theme font files whose sha256 `DRAWN.fonts` lists, `test/render.test.ts` +
+  `test/layout.test.ts` + `test/languages-catalogue.test.ts` 124 tests, 124 pass, 0 fail, 0 skipped (the recorded PDFs
+  included); `test/generation.test.ts --test-name-pattern "real engine"` 83 tests, 83 pass (the whole real fit matrix,
+  N = 24 to 60, and the two N = 33 / 7-chapter refusals), so `generation.test.ts`, which imports `layout` and `render` and is
+  outside this card's modules, needed no edit.
+- Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52803835345 on `f7a11bf`: Success
+  (tsc, `npm test` tests 1110, pass 992, fail 0, skipped 118, build).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-05b-match-the-approved-course-layout.m1-gathered at `f7a11bf` (base `c6cbc2b`), 2026-12-30: OK, all checks passed. Review tier: full (effort high): 275 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 3 file(s), 3 pass, 0 fail: `test/generation.test.ts` pass, `test/layout.test.ts` pass, `test/render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/layout.test.ts:1045` p6-f03-05b.m1 AC1: each extra carries the side note the sample gives it, in the book's language; the checklist's is a key point (pass, f6fcef1); `test/layout.test.ts:1068` p6-f03-05b.m1 AC1: the answer key opens with the sample's line, a sentence for each kind of answer it holds (pass, f6fcef1); `test/render.test.ts:954` real engine, AC1 (p6-f03-05b): the cover sets its title first, then its subtitle and picture, and the author at the foot (pass, 0df2f74); `test/render.test.ts:970` real engine, AC1 (p6-f03-05b): callouts are in the side column on the outer side of their page, the text beside them (pass, 0df2f74); `test/render.test.ts:989` real engine, AC1 (p6-f03-05b): the contents title, each section heading and each extras heading has an accent rule under it (pass, 0df2f74); `test/render.test.ts:1008` real engine, AC1 (p6-f03-05b): writing areas are grey fields, one write line high in a worksheet and three under a question (pass, 0df2f74); `test/render.test.ts:1032` real engine, AC1 (p6-f03-05b): quiz options are in two columns, and so is the answer key (pass, 0df2f74); `test/render.test.ts:1053` real engine, AC1 (p6-f03-05b): the contents have dotted leaders and, after each chapter's sections, an extras line with its page (pass, 0df2f74); `test/render.test.ts:1147` real engine, AC1 (p6-f03-05b): a block is at least as tall as its side column, so the next callout starts below it (pass, 0df2f74); `test/render.test.ts:1529` real engine, p6-f03-05b.m1 AC1: each extra's note is in the side column level with its heading, and the answer key opens with its line (pass, f6fcef1) | yes |
+  | AC2 | `test/render.test.ts:942` real engine, AC2 (p6-f03-05b): the English sample makes the approved 26 pages, on the sample's page map (pass, 0df2f74); `test/render.test.ts:1552` real engine, p6-f03-05b.m1 AC2: a line box is its style's line height, and the English sample is on the sample's page map, page by page (pass, f6fcef1) | yes |
+  | AC3 | `test/layout.test.ts:1085` p6-f03-05b.m1 AC3: the extras line is the sample's short one: commas in the contents, "and" before the last on the opener (pass, f6fcef1); `test/render.test.ts:1092` real engine, AC3 (p6-f03-05b): a worksheet table that fits on a page but not below its heading moves with the heading, or breaks with its header (pass, 0df2f74); `test/render.test.ts:1577` real engine, p6-f03-05b.m1 AC3: each chapter's extras line is the sample's short one, on one line in the contents and on its opener (pass, f6fcef1) | yes |
+  | AC4 | `test/layout.test.ts:1107` p6-f03-05b.m1 AC4: a chapter in a theme with no opener, tip or quiz number style, or an answer key with no answer number style, fails at compose, naming it (pass, f6fcef1); `test/render.test.ts:1123` real engine, AC4 (p6-f03-05b): a tip, a question or a callout taller than a page breaks across pages, and none of its text runs off the page (pass, 0df2f74); `test/render.test.ts:1589` real engine, p6-f03-05b.m1 AC4: opener-list, tip, quiz and model-answer numbers are set bold, each in its own style (pass, f6fcef1) | yes |
+  | AC5 | `test/render.test.ts:1614` real engine, p6-f03-05b.m1 AC5: a worksheet table that fits below its heading is kept whole, however tall the note beside it (pass, f6fcef1) | yes |
+  | AC6 | `test/render.test.ts:1647` real engine, p6-f03-05b.m1 AC6: the cover and title page titles are balanced as the sample breaks them, and quiz numbers hang in their own column (pass, f6fcef1) | yes |
+
+  ```
+  pre-review p6-f03-05b-match-the-approved-course-layout.m1-gathered: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f03-05b-match-the-approved-course-layout.m1-gathered
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (f6fcef1) precedes the first commit that touches src/ (f7a11bf)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 3 test file(s) are this card's: test/generation.test.ts test/layout.test.ts test/render.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/render.test.ts
+  REVIEW full (effort high): 275 changed source lines, over 200
+  OK pre-review p6-f03-05b-match-the-approved-course-layout.m1-gathered: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -122,3 +162,34 @@ change and is not declared here, stop and release to `todo/` for the planner (im
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to todo/. paused: render speed fix first
 - 2026-12-30 coordinator: if this card makes render draw the contents extras row from `ContentsEntry.extras` (layout, merged with p6-f03-04.m1), also label each extra by its `id` (`chapter-N-extras-<kind>`); render today labels only `<chapter-N-extras>`, so a link to `entry.extras.target` would point at a missing label (p6-f03-04.m1 round 1 Low 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: pre-review at `f7a11bf`: OK, all checks passed; the card's tests 3 pass, 0 fail; review tier full (effort high).
+- 2026-12-30 implementer (s-Prashants-MacBook-Pro-54179e75): built at `f7a11bf` (tests first at `f6fcef1`), branch
+  `card/p6-f03-05b-match-the-approved-course-layout.m1-gathered`, base `c036cb0`. Choices (each owner-delegated 2026-12-30:
+  recommended option):
+  - AC1: `note: Callout` on every `Extra` (never null: the sample gives every extra one), labels and texts in `catalogue/f03`
+    (`book.note.*`); the worksheet's note is labelled with its heading and opens with its instructions, so `Extra.instructions`
+    is gone; the checklist's is a key point. `note: Run` on the answer key, one sentence for each kind it holds
+    (`book.answerKey.note.mcqs`, `.qna`). Hindi wordings machine-made, marked in `hi.ts` for a Hindi speaker's review.
+  - AC2: `span` gives each line box its style's line height (half the leading on each edge), `lines` adds nothing between lines.
+    That alone left 1.3 on page 6 and the worksheet starting under the tips on page 7, so two more CSS heights: the h2 rule and the
+    h3 chip now take their box's height (`ruled`, the chip's inset), a quiz question has no gap above its options (`.mcq .q` has
+    none), a table that ends a worksheet has nothing under it; and an extra that fits on a page is kept on one (the sample sets
+    every extra so; style-spec's fit rules: one that does not fit "takes the next page"), a longer one flows on as before.
+    Result: 26 pages on the sample's map, page by page (x.1-x.2, x.3 + summary + tips, worksheet + quiz, questions + self check).
+  - AC3: `ContentsEntry.extras.text` and a new `openerExtras: Run | null` on the chapter part, from short-name keys
+    (`book.extras.short.*`), joined with ", " (the opener's last with `book.list.and`), first letter capitalised in the book's
+    locale. The two parent tests of p6-f03-04.m1 AC2 that pinned the " · " join now expect the short names. `render` draws the
+    contents' extras row from the entry itself and labels every extra by its `id` (the coordinator's note), so `book` no longer
+    builds `chapters` for the contents: the p4-render-speed allowlist shrank by those two lines, none added.
+  - AC4: styles `openerNumber`, `tipNumber`, `quizNumber`, `answerKeyNumber` (theme.css `.inthis b`, `.tips li::before`,
+    `.mcq .q span.n`, `.key2 p b`), read by `render` without a run, so `checkStyles` requires them on chapter and answer-key parts.
+  - AC5: the first table's lead is the heading and its gap; the note beside it no longer counts.
+  - AC6: `balanced` (narrowest width with the same line count) on the cover and title-page titles only; chapter titles are
+    headings whose body is the PDF bookmark, and one line in the sample, so they are left as they were. Quiz numbers hang in a
+    column of their own (s4 + s2 gap); questions-and-answers numbers stay inline, as the sample sets them.
+  - Parent tests adapted: two find a quiz question by its text (its number is a run of its own), the subtitle-room helper counts
+    half the leading under a line, the contents' extras line is found by its entry's text, the layout fixtures give an answer
+    key its `note` and an extra its `note`, `THEME_CSS` lists the four styles. The recorded PDFs (p4-render-speed AC1) are this
+    card's, named in the comment; longCourse(56) is 303 pages now (was 302).
+  Residual: the Hindi wordings need a Hindi speaker's review; the sample's own page map is static HTML, so the "kept on one page"
+  rule makes a chapter's extras leave white space at a page's foot where an extra does not fit (as the sample does on page 7).
