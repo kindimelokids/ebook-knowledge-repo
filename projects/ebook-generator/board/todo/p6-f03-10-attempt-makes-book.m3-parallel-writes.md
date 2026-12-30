@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and judge parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -12,8 +12,8 @@ repo: ebook-app
 severity: Medium
 source: p4-premium-attempt-time-measured round 1, 2026-12-30
 created: 2026-12-30
-claimed_by: s-Prashants-MacBook-Pro-c24486af
-claimed_at: 2026-12-31T00:00:23+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f03-10-attempt-makes-book.m3-parallel-writes
 review_round: 0
 review_lines: 1
@@ -112,3 +112,4 @@ A real picture's time (`p4-09`); the fit's first plan; the writer's own retries 
   1. **AC1's third stage, the judge.** Its chapters are asked one after another inside `validator` (`src/modules/validator/judge.ts`, `judge()`), and `generation` calls `validator.judge` once a check round; `test/generation-rewrite.test.ts` and `test/generation-one-attempt.test.ts` count one judge call a round, so judging from `generation` chapter by chapter would break them. Proposed: a card on `ebook-app/src/modules/validator` and its tests that asks a book's chapters k at a time inside `judge` (the same one call a round, so those tests stand); 53 s a round today (45 x 1.18 s).
   2. **AC4's start-up reading.** `src/worker/index.ts` (`ebook-app/src/worker`) passes no `concurrency`, so the worker runs at 6 whatever `GENERATION_CONCURRENCY` says; it should pass `...generation.settingsFromEnv(env)` to `createGeneration`, and the module map's `generation` row add `concurrency` and `settingsFromEnv`.
   Proposed re-cut: this card's AC1 narrowed to the writes, pictures and rewrites and AC4 to `generation`'s own setting, then to review as it stands; the judge and the worker's wiring as cards of their own.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to todo/. discovery: AC1's judge needs validator, AC4's reading the worker; re-cut by the planner (handoff log)
