@@ -4,16 +4,16 @@ title: "Split code cards, text gaps after the m5 review: exit-5 split, who files
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m5-gathered]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m5-gathered round 1, 2026-12-30 (findings 1-9)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0425fc14
+claimed_at: 2026-12-30T16:00:47+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -97,3 +97,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m5-gather
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m5-gathered round 1 (coordinator's instruction); AC10 closes the loop (owner-delegated 2026-12-30: recommended option).
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
