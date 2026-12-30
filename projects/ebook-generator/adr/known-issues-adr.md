@@ -16,6 +16,7 @@
 8. [ADR 0002 §Queues, the generation timer queue](#adr-0002-queues-the-generation-timer-queue) — `generation`, `jobs`: `generation.timers` (map row `generation`) has no settings in §Queues
 9. [ADR 0013 round 1, findings 1-7](#adr-0013-round-1-findings-1-7) — `src/app`, `languages`: route list misses `api/library` for f08-07; admin home link in f11-03/-04/-06/-07; ADR 0011 Decision 4 also superseded; sweep cards miss unheld screens; `NEEDW` verbs; map wording; README D figure. **`p5-a22` reads this before re-moduling**
 10. [ADR 0002 Decision 4, `jobs.step` not built](#adr-0002-decision-4-jobsstep-not-built) — `jobs`, `generation`, `account-closure`: steps are kept by their owner; `generation_steps`; no `jobs_steps`
+11. [ADR 0015 round 1, findings 6 and 7](#adr-0015-round-1-findings-6-and-7) — `validator`, `ai-text`: the sample may drift from what the writer produces; feature-04 AC16b, AC16c, AC28 need a matching spec edit
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -234,3 +235,15 @@ qualifies Decision 4.
 What becomes of `generation_steps` rows: erased with their attempt (foreign key, `on delete cascade`) by
 `generation.eraseUser(userId, bookIds)` (`account-deletion.md` AC30 row). A change of Decision 4 itself, such as a shared `jobs.step`
 for more than one owner, is a new ADR that supersedes it.
+
+## ADR 0015 round 1, findings 6 and 7
+
+Source: `board/*/p4-adr-judge-different-model.md` §Review, round 1 (2026-12-30, `reviewer-architecture`, FAIL on High 1; Mediums
+2-3 and Lows 4-5 were fixed by the card, by the coordinator's word). Copied word for word (`review-loop.md` §Follow-up cards);
+its line numbers are those of the ADR as reviewed. Modules: `validator`, `ai-text` (`module-map.md`). Finding 7's spec edit is
+named as a follow-up in ADR 0015 §Consequences.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 6 | Low | adr/0015-judge-different-model.md:84-98 | Leaving the writer's prompt out of the fingerprint is right: it does not change the judge's recall on the fixed sample. But no trigger checks that the sample still looks like what the writer produces. No failure shown beyond this scenario. | A writer card adds an extra type, or changes chapter length (ADR 0004 B3). The judge receives content the sample never tested, with no re-run and no review of the sample. |
+| 7 | Low | adr/0015-judge-different-model.md:183-185 | The Open section calls `known-issues-f04` §12 findings 1-3 "met". feature-04 AC16b, AC16c and AC28 still say "after any change of its judge model" and list no `independence` or `judgeTested` fields or 90-day expiry. No matching edit to the spec is named. | A planner builds from AC16c's text and the ADR's C5/C6. The two disagree on when a re-run is needed until someone edits the spec. |
