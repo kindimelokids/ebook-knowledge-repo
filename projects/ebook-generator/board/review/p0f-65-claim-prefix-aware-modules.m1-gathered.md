@@ -4,7 +4,7 @@ title: "module_holder and module_overlap: tests that kill the surviving mutants,
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-999d211c
 claimed_at: 2026-12-30T15:17:04+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-65-claim-prefix-aware-modules.m1-gathered — Findings gathered from round 1
@@ -85,3 +87,4 @@ Full run, /bin/bash 3.2.57, on 58e59815: `any-tool.sh` 122 ok, `chain.sh` 151 ok
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: checks committed first (30a2fc02; 11 fail on the old lib.sh), then `module_tidy` (58e59815). Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: noted, not fixed (outside the ACs): `module_holder`, the chain guard and `pre-review.sh` loop over entries with unquoted `for m in $mods`, so an entry with `?` is also pathname-expanded against the caller's working directory if a matching path exists there. And `fm_list` refuses `[`/`]` in an item, so a Next.js route such as `src/app/orders/[orderId]/page.tsx` cannot be listed; widening it would need the same loops fixed first, or `[` would glob there too. Both are candidates for a follow-up card.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). module_tidy + checks killing mutants a/b/c; full suite green on /bin/bash 3.2
