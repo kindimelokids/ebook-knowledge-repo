@@ -1,6 +1,6 @@
 ---
 id: p6-f03-10-attempt-makes-book.m3-parallel-writes
-title: "Write chapters, make pictures and judge parts several at a time"
+title: "Write chapters, make pictures and rewrite parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
@@ -19,7 +19,7 @@ review_round: 0
 review_lines: 1
 ---
 
-# p6-f03-10-attempt-makes-book.m3-parallel-writes — Write chapters, make pictures and judge parts several at a time
+# p6-f03-10-attempt-makes-book.m3-parallel-writes — Write chapters, make pictures and rewrite parts several at a time
 
 ## INDEX
 1. [Goal](#goal)
@@ -38,14 +38,23 @@ its 46 pictures and judges its 45 chapters one call after another (`attempt.ts`)
 pictures and judge parts several at a time, with a bounded concurrency (a setting, default 6), keeping each part's retries, the metering and the
 idempotent steps. By that card's model, a Premium 300-page attempt then fits N2.
 
+Re-cut 2026-12-31 (owner-delegated: recommended option): this card is `generation`'s part only. Judging chapters several at a time
+went to `p6-f03-10-attempt-makes-book.m5-parallel-judge` (`validator`), and the worker reading the setting at start-up went to
+`p6-f03-10-attempt-makes-book.m6-worker-concurrency` (`src/worker`, the module map's `generation` row).
+
 ## Acceptance criteria
 
-- [ ] AC1 — Given a fake writer, fake picture maker and fake judge with a per-call delay, when an attempt of n chapters runs with concurrency k,
-  then its wall time is at most about ceil(n/k) x the call time for each of the three stages (a test with delays, with a stated margin).
+- [ ] AC1 — Given a fake writer and fake picture maker with a per-call delay, when an attempt of n chapters runs with concurrency k,
+  then its wall time is at most about ceil(n/k) x the call time for each of the three stages inside `generation`: the first writes, the
+  pictures, and each run of a fit change's or a check's rewrites (a test with delays, with a stated margin). The judge's own chapters are
+  `p6-f03-10-attempt-makes-book.m5-parallel-judge`'s (re-cut 2026-12-31).
 - [ ] AC2 — Then the stored parts are in the same order as before (chapter order, picture order), whatever order the calls finish in; a step a
   crash retry already finished is not run again; metering records each call once.
 - [ ] AC3 — Then a part that fails fails only itself: its retries and regenerations are its own, and the other parts' results are kept.
-- [ ] AC4 — The concurrency is a setting, default 6, validated at start-up like the other settings; 1 gives today's order of calls.
+- [ ] AC4 — The concurrency is `generation`'s own setting: `GenerationDeps.concurrency`, default 6, checked by `createGeneration` at start-up
+  (a whole number, 1 or more), and `generation.settingsFromEnv(env)` reads and checks `GENERATION_CONCURRENCY`; 1 gives today's order of
+  calls. The worker passing it (`src/worker/index.ts`) and the module map's row are
+  `p6-f03-10-attempt-makes-book.m6-worker-concurrency`'s (re-cut 2026-12-31).
 - [ ] AC5 — Re-run `projects/ebook-generator/prototypes/render-time/attempt-time.ts` (README §A whole Premium attempt) against the card's
   merge and commit the new rows and summary; state whether a 300-page Premium attempt now fits N2 with the real per-call times
   (`attempt-summary.py`), each real-adapter figure tagged measured or `UNVERIFIED`.
@@ -62,6 +71,8 @@ idempotent steps. By that card's model, a Premium 300-page attempt then fits N2.
 ## Out of scope
 
 A real picture's time (`p4-09`); the fit's first plan; the writer's own retries (`writer`); a second attempt's policy.
+Judging a book's chapters several at a time inside `validator`'s `judge` → `p6-f03-10-attempt-makes-book.m5-parallel-judge`.
+The worker passing `settingsFromEnv(env)` to `createGeneration`, and the module map's `generation` row → `p6-f03-10-attempt-makes-book.m6-worker-concurrency`.
 
 ## Pre-flight
 
@@ -113,3 +124,4 @@ A real picture's time (`p4-09`); the fit's first plan; the writer's own retries 
   2. **AC4's start-up reading.** `src/worker/index.ts` (`ebook-app/src/worker`) passes no `concurrency`, so the worker runs at 6 whatever `GENERATION_CONCURRENCY` says; it should pass `...generation.settingsFromEnv(env)` to `createGeneration`, and the module map's `generation` row add `concurrency` and `settingsFromEnv`.
   Proposed re-cut: this card's AC1 narrowed to the writes, pictures and rewrites and AC4 to `generation`'s own setting, then to review as it stands; the judge and the worker's wiring as cards of their own.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to todo/. discovery: AC1's judge needs validator, AC4's reading the worker; re-cut by the planner (handoff log)
+- 2026-12-31 planner (re-cut, owner-delegated 2026-12-31: recommended option): AC1 narrowed to the first writes, the pictures and the rewrites, AC4 to `generation`'s own setting (`GenerationDeps.concurrency`, `settingsFromEnv`); `modules:` unchanged. The judge went to `p6-f03-10-attempt-makes-book.m5-parallel-judge`, the worker's wiring and the module-map row to `p6-f03-10-attempt-makes-book.m6-worker-concurrency`, both in `todo/`, both depending on this card. By the 2026-12-31 discovery and pre-review at `5471d85`, the branch meets AC1-AC5 as now written; the AC table above predates the re-cut, so re-run `pre-review.sh --write` before `release.sh ... review`. **Whoever resumes: in ebook-app run `git branch card/p6-f03-10-attempt-makes-book.m3-parallel-writes origin/card/p6-f03-10-attempt-makes-book.m3-parallel-writes` before `worktree.sh create`**, so the worktree starts at `5471d85`, not a fresh branch off master.
