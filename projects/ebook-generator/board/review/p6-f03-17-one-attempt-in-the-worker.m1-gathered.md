@@ -88,7 +88,21 @@ Run: `npm test` (full suite, with real Typst 0.15.1 through `RENDER_TYPST_PATH` 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/generation/job.ts:73 (`statusOf`); card AC3 | AC3 is not met, and it is an AC in the card, not in Out of scope. The DoD universal gate ("each satisfied, checked off") does not allow a card to close with an AC unticked unless the AC was split off. When the author found that AC3 needs `test/generation.test.ts`, implementer.md §"If you discover you must edit a module the card did not declare" says to stop, log it, and release the card to `todo/` for a re-cut. The author did the first two and then released to `review/` instead. So this does not count as an acceptable scope stop. It is a stated requirement left unmet, which is High. I checked the conflict and it is real: `test/generation.test.ts:661` asserts `{state:'running', failure:{...}}` after a failed `attempt()`. No spec text I found requires `failure` while the job is running. | AC3's own scenario still happens at head. While `end` has not committed, or keeps crashing for up to 3 runs, `status` returns `{state:'running', failure:{...}}`. A progress screen that branches on `failure` shows "failed" before the job has ended. |
+| 2 | High | test/generation-one-attempt.test.ts:619-649 (`m1 AC5`) | The test does not check what it is named for, or what AC5 requires: that none of the user's `generation_attempts` or `generation_steps` rows survive, and that no row holds the user's content. It only checks these things: (a) a regex for `user-erase`, `Erase Me Author` and `order-erase` over every row of the three tables; (b) the erased job ids are gone from `generation_jobs`; (c) `count(generation_jobs) = 1`; (d) the other user's rows are unchanged; (e) `status` is null. None of those strings is in an attempt or step row. Attempt rows hold the job id, stage, counts and failure. Steps hold `{assetId, standIn}`, `{pages, overflows}`, the writer's parts, and the check reports. Costs are keyed by bookId and jobId, not userId. `generation_attempts` has no foreign key to `generation_jobs`, and `statusOf` returns null as soon as the job row is gone. I found this by reading the code, not by running a mutation, because I was told to run only the two commits. | Suppose `eraseUser` stops deleting `generation_attempts`, for example by a refactor that drops the first `query`. The test still passes. After closure, the erased user's chapter text and the picture and PDF bytes stay in `generation_steps`. That breaks AC5 and account-deletion.md row 51 (AC30), and no test catches it. The code at head is correct today (index.ts:81-88 deletes the attempts, steps cascade, then the jobs, all in one `tx`). The missing piece is the test that holds it there. |
+
+Notes:
+- ca8db5d: `tsc` exits 2 (`eraseUser` does not exist yet, as expected); the test file gives 25 pass, 11 fail, each m1 test on its missing behaviour. 921bdd3: `tsc` exits 0; 35 of 35. Full suite not run.
+- AC1 met (the pattern is read from `bookSchema.$defs.Text.not.pattern`, index.ts:38). AC2 met (a refused save is written before `end`, run.ts:111-114). AC5's code is correct; only its test is weak (finding 2). AC8: the loop now terminates.
+- AC4, AC6 and AC7 met. The diff touches only the declared modules; tests first. Not a chain card.
+````
 
 ## Handoff log
 
