@@ -58,9 +58,11 @@ dismissed, and it keeps its original severity.
 
 ## Acceptance criteria
 
-- [ ] AC1 — The finding is reproduced, and either fixed or shown not to be real.
-- [ ] AC2 — If fixed, the class is addressed, not only this instance.
-- [ ] AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
+- [x] AC1 — The finding is reproduced, and either fixed or shown not to be real.
+  Evidence: the reviewer's worksheet, its MCQs and its 8 single texts are tests (`risk-006 AC1: …`, commit `3ad613d`); 4 of 117 fail at 9c37d57, and all pass at `56c9a61`. Fixed on the direction: in a head only the code tokens are dropped (`program-code.ts` `residueOf`, `isCodeHeader`; `STRONG_MARK` removed).
+- [x] AC2 — If fixed, the class is addressed, not only this instance.
+  Evidence: a head is code, keyword and all, only when its body is empty, or (no English function word) is a Python shape or leaves only one-letter names and `is/not/in/and/or` once its code tokens are gone (literals, calls, indexes, expressions, dotted names, names with `_` or a digit, `True/False/None`), and something was removed or a one-letter name stands. Otherwise the head stays and the line drops only its code tokens: `if marks >= 33, print pass:` keeps 11 of 16 letters, `with YouTube videos:`, `if PowerPoint is open:`, `for class-10 students:` keep all. Tests: 18 English heads refused alone (the review's, plus `if and/or:`, `if well-known:`, `if age>18 vote:`, `while True keep going:`, `if Hello.World:`); 5 kept more English than a 4-letter Hindi title; 6 code-token heads accepted (`if items[0] > 3:`, `if len(items) == 0:`, `while n > 0 and not done_flag:`, `if not x:`, `if x > 5: print(x)`, `if total // 2 > limit_2:`). Every test of rounds 1 and 2 passes unchanged (118/118). 16 mutants of the new code, each applied and reverted, each fail at least one test (no function words 1, no shapes 3, no expressions 2, no code names 2, literal not an operand 1, `if and/or` as code 1, no word operators 2, no one-letter names 2, `with … as` kept 1, no index 1, joined sentences in the residue 1, no dotted 1, no calls 1, no spaced minus 1, no CamelCase `except` 1).
+- [ ] AC3 — `board/HANDOFF.md` no longer lists it under Known gaps. (At closure, after the PASS: the closer removes the line with the chain merge.)
 
 This card is claimable by anyone, at any time. On a code card it gates the chain: the chain's
 passed scope stays off main until this card passes (standards/split-code-cards.md).
@@ -75,7 +77,18 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2026-12-30, 2 items fixed (`if and/or:` was taken for code: a head with nothing removed and no one-letter name is English; an unused `-` before a digit in the expression rule removed).
+- Branch `card/risk-006-operator-pseudocode-heads`, head `56c9a61`, cut from `chain.sh --tip` = `origin/card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` (`9c37d57`, `--no-track`); pushed. Commits: tests `3ad613d` (failing), `a71b7dd`; code `56c9a61`.
+- `npx tsc --noEmit` exit 0; `test/writer.test.ts` 118/118. Full suite locally (the chain branch has no CI), `--test-concurrency=1`, AI keys empty: `npm test` 470 tests, 470 pass, 0 fail, 0 skipped. `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`).
+- `pre-review.sh` final output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review risk-006-operator-pseudocode-heads: all checks passed
+  ```
 
 ## Review
 
@@ -88,3 +101,4 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filed by split.sh --accept from p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads at depth 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: finding verbatim, reproduction, cost, fix direction (coordinator, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`; it merges the chain when it passes.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9c37d57). Finding reproduced and fixed as above. Known limits for the reviewer: an English clause of exactly a Python shape is still code (`for practice in groups:`, recorded since the parent); a head with an operator keeps its keyword counted when English stays (`if , print pass` counts `if`); short markless code heads (`if done:`, `while running:`) are counted, the cautious side. node_modules cloned from another worktree (its lock adds `sharp`). Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
