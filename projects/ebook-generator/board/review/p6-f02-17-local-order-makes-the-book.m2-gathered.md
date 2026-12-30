@@ -120,7 +120,24 @@ OK pre-review p6-f02-17-local-order-makes-the-book.m2-gathered: all checks passe
 
 - Reviewer agent: `reviewer-code`
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/orders-local-make.test.ts:774, 794-810 (RUNNER_WAIT_MS, "the wait is long enough") | The worker half does not show that the wait covers a polling interval. A newly started pg-boss worker makes its first fetch when it starts, so it takes the entry within milliseconds whatever the interval is. All it shows is that the entry can be taken (good: no future `startAfter`). It does not show that 6 s covers 3 polls. Today the wait is sound: the default is 2 s and the wait is 6 s. | On a scratch copy I applied the role mutant (`role: 'worker'` in composeFor) and also changed the adapter's `pollingIntervalSeconds ?? 2` to `?? 10`. The test still passes (✔ 8.3 s): the web's runner registered before the send, so its next poll comes at 10 s and the regression goes unseen. The worker half also passes. This needs a change to `jobs` as well, so it is Low. |
+| 2 | Low | src/app/composition.ts:27-33 (comment) and the handoff log ("an edit under src/modules/db") | The recorded limitation ("a dev reload that also loads db again leaves the old composition running") happens more often than the handoff log says. In Next 16.5.3, editing any `.env*` file sets `reloadAfterInvalidation: envFileChange`, which runs `clearRequireCache(..., {force: true})` and `__next__clear_chunk_cache__` (node_modules/next/dist/server/dev/hot-reloader-turbopack.js:1692-1700, setup-dev-bundler.js:816). That re-evaluates every server module, `db` included. The same happens on server-HMR `recover`. | Under `npm run dev`, someone edits `.env.local`, which is the file the order form tells them to use for `AI_LIVE=on`. The new copy finds nothing under its new `connect`, so the old web PgBoss is never stopped. Its timers keep running on the orphaned pool until restart: a queue-cache query every 60 s and a registrar heartbeat every 30 s, plus one more instance per edit. m1's single slot used to stop it. This is dev only and takes no entries (a `web` role registers no `work`, adapter:192). It is recorded in general terms, so Low. |
+
+Notes:
+- Tests first: each m2 test fails at its own test commit with the missing behaviour's message and passes at head e3bfb63.
+- At head: `tsc` exit 0; `test/orders-local-make.test.ts` 36/36; m1 AC2 and m2 AC1/AC3/AC4 passed 3 more times in a row; the Chrome self-test passes.
+- AC1: a scratch `next build` shows separate copies of `db` and composition.ts for the route and the pages, so the route cannot stop the pages' composition.
+- AC3: only non-open or missing orders skip the check; open orders take the same path as before.
+- Not a chain card; only declared modules touched. CI run 52749641891 success at e3bfb63.
+- Side note: with `--test-name-pattern`, the file's `after` hook throws "Cannot read properties of undefined (reading 'stop')"; this happens at base 8e93e16 too.
+````
 
 ## Handoff log
 
