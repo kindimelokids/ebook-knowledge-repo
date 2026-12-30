@@ -95,8 +95,28 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m1-gathered`
-- Round 2: pending — fresh
+- Round 1: PASS (reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings. | — |
+
+Notes:
+- Branch head `1fc032b`, parent `841a18a` (the chain tip). The diff changes only `test/writer.test.ts` (+60/-1); no `src/`, no `.only`, `.skip` or `TODO`.
+- `npx tsc --noEmit` exit 0. `test/writer.test.ts` 79 pass, 0 fail. `chain.sh --check-base` exit 0. `chain.sh --may-merge` exit 2 (.f2 open): closes unmerged, not a finding.
+- AC1 and AC3 met: the `lettersOf` join mutant fails exactly the five new tests. AC2 met: a per-group join mutant for each group fails exactly its matching test.
+- "One extra stands for all" holds: every extra is built by the single `prose(extra)` expression at `checks.ts:133`.
+- The rename is honest.
+- Surviving mutants (joining only the `namesCounted` fallback; a join inside one group) need hypothetical inputs, so they are not findings.
+- 431 against about 890 tests comes from the older base; no tests went missing. The chain has never been tested against current master; that is checked when the chain merges.
+````
+
+- Round 2: not needed.
+
+**Closure:** Passed; closed unmerged; branch head 1fc032b kept. Per `split-code-cards.md` §Closing a chain card rule 1: `chain.sh --may-merge` exit 2 (`open p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras todo`). Merge item unticked: the chain merges when `.f2-code-in-extras`, its last open card, passes.
 
 ## Handoff log
 
@@ -105,3 +125,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: finding confirmed real (the reproduction's mutant passes the old test). Five tests added, each a group of several texts with a “ in its first text, a ” in its last and Hindi outside, so only joined masking hides the English: chapter titles (AC1, the card's exact titles), section headings, running text, tips, back cover (AC2). Mutants checked by applying each and reverting: the `lettersOf` join (5 fail), `found` only joined (5 fail), and a join where each group is built (1 fail each, the matching test). node_modules cloned from p4-28's worktree: its lock adds `sharp` over this branch's (no identical lock exists; superset, unused here). Released to review/; not merged (chain card; f2 still open). Owner-delegated 2026-12-30: recommended options taken (rename the old test rather than delete it; one extra stands for all extras).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). test-only: five per-text masking tests kill the joined-masking mutant; 431 tests green locally, check-base ok
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 PASS, no findings. Closed unmerged (`--may-merge` exit 2, `.f2` open). Held scope: step 1, Known gaps line added to HANDOFF; step 2, no re-point: the only card naming this one in `depends_on` is `.f2-code-in-extras`, the chain's own last open card (no other open card to point it at); step 3, this session claims `.f2` next. Medium/Low follow-ups: none.
