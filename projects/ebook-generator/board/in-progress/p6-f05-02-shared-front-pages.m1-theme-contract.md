@@ -4,15 +4,15 @@ title: "Key the Theme contract on the shared front matter's places and styles on
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/src/modules/layout/front-matter.ts, ebook-app/src/modules/layout/themes, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-02-shared-front-pages]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T19:22:47+0530
+branch: card/p6-f05-02-shared-front-pages.m1-theme-contract
 created: 2026-12-30
 ---
 
@@ -77,3 +77,4 @@ only its body.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: filed from `p6-f05-02-shared-front-pages` round 1, Medium 1 (coordinator's instruction). Added to `depends_on` of `p6-f05-04`, `-06`, `-07` (owner-delegated 2026-12-30: recommended option). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
