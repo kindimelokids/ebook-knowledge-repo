@@ -42,13 +42,13 @@ review of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 (Medium): given a self-test whose `only:` ERE is malformed (e.g. `abc(`), when the script runs,
+- [x] AC1 — Finding 1 (Medium): given a self-test whose `only:` ERE is malformed (e.g. `abc(`), when the script runs,
       then that self-test prints `FAIL` and the script exits non-zero; a self-test of `expect` itself shows it.
-- [ ] AC2 — Finding 2 (Low): a self-test plants a board card whose name contains `known-issues` and expects no defect;
+- [x] AC2 — Finding 2 (Low): a self-test plants a board card whose name contains `known-issues` and expects no defect;
       disabling the `*/board/*) continue` exclusion turns it red.
-- [ ] AC3 — Finding 3 (Low): the c1-c3 patterns are anchored at the start too, or the comment says exactly which
+- [x] AC3 — Finding 3 (Low): the c1-c3 patterns are anchored at the start too, or the comment says exactly which
       patterns are anchored and why.
-- [ ] AC4 — The disable-each-check table of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` still holds (each check turns only its own self-test red);
+- [x] AC4 — The disable-each-check table of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` still holds (each check turns only its own self-test red);
       `known-issues-rule.sh`, `any-tool.sh` and `board-scripts.sh` pass.
 
 ## Files to load
@@ -64,7 +64,17 @@ review of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Test first: commit `41c28a20` added the AC1 self-test (red: "expect did not fail a malformed pattern") and the AC2 self-test; commit `51c07d84` is the fix.
+`pre-review.sh` is for an app worktree and does not apply to a knowledge-repo script card.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `expect` probes the `only:` ERE first (`printf '' \| grep -q -E`): exit 2 prints `FAIL <label>: malformed only: pattern` and sets `fail=1`. Two new self-tests run `expect` in a subshell: `only:abc(` must print FAIL and leave `fail=1`; `only:^a$` on `a` must stay ok. Red before the fix, green after. | yes |
+| AC2 | New self-test `j` plants `board/done/p0f-x.known-issues-gathered.md` and wants `none`. Disabling the `*/board/*) continue` exclusion (`*/board-NEVER/*`) turns only that self-test red. | yes |
+| AC3 | c1, c2, c3 patterns now start `^$RT/cN/factory/...`, where `RT` is the scratch dir escaped by a new `re()` helper; the comment says the c1-c3 messages start with the absolute path. Every `only:` pattern is now anchored at both ends; no `\|` alternative remains. | yes |
+| AC4 | Disable-each-check harness (the parent's `disable.sh`, plus the exclusion and the new guard): C1-C11 each turn only their own self-test(s) red, as in the parent's table; C12 (exclusion) turns `a board card named like a list is not a list` red; C13 (malformed-pattern guard removed) turns `expect fails a malformed only: pattern` red. `known-issues-rule.sh` 21 ok (20 self-tests, the real repo), exit 0; `any-tool.sh` exit 0; `board-scripts.sh` 0 failures, 886 ok, exit 0 (clean tree; an earlier run with the card file edited and uncommitted showed 6 failures in the claim tests, which refuse a dirty tree). | yes |
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s §Factory script card on 2026-12-30, 0 items fixed beyond the findings.
 
 ## Review
 
@@ -76,3 +86,4 @@ review of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: gathered from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 findings 1-3.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: findings 1-3 fixed in `factory/scripts/tests/known-issues-rule.sh` (commits 41c28a20, 51c07d84); released to review/.
