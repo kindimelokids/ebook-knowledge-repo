@@ -64,7 +64,23 @@ Commands, in `/Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/start-up-database-app.test.ts:134-138 | The "a second process ran" check (`other.cycles() - before >= 1`) is read once, right after the refused start finishes. It does not wait for a neighbour cycle. | On a heavily loaded machine the refused start could end before the neighbour's first cycle prints. Then AC1 fails with "no start-up of the second process ran". This is a false failure, not a false pass. It did not happen in 3 runs plus 2 mutant runs. The neighbour's cycle is faster than the app's start-up and refusal (about 3 s). |
+
+Notes:
+- Scope: AC1 and AC2; the only change is `test/start-up-database-app.test.ts` (d298025 on c969741). Full suite not run.
+- `npx tsc --noEmit` exit 0. The file passed 5 of 5 in all 3 runs.
+- Mutant A (`tmpdir()` read once at load) and Mutant B (`removeDir` a no-op) each fail both tests: AC1 (Medium 1) met. Mutant C (old before/after listing) fails 3 of 3 while the neighbour runs: AC2 (Low 2) met.
+- The 5 ms polling cannot miss the app's folder, which exists for the whole start-up and refusal (about 3 s or more).
+- The neighbour is always stopped: `stop()` runs from a `finally`, with a SIGTERM after 30 s. No stray process remained.
+- Load sensitivity: the 250 s timeout is generous; the only load risk is finding 1, and it fails safe.
+````
 
 ## Handoff log
 
@@ -72,3 +88,4 @@ Commands, in `/Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: branch `card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered` at d298025 pushed; pre-flight filled; released to review. A first full `npm test` run was void (the machine's 32 shared-memory segments ran out, and two browser test files hung); the second, on a quiet machine, passed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-4979b207: round 1 Low folded as a coordinator exception to rule 6 (8ae9329: a bounded 30 s wait for a neighbour cycle); file run twice, 5 of 5 each time.
