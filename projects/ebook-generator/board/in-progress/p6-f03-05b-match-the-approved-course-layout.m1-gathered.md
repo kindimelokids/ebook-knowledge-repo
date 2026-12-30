@@ -4,15 +4,15 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts, ebook-app/src/modules/languages/catalogue/f03]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn, p4-render-speed-theme-dict]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05b-match-the-approved-course-layout round 1, 2026-12-30, findings 3-8
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2026-12-30T22:40:51+0530
 branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
 ---
@@ -121,3 +121,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: paused for the render-speed fix (owner asked 2026-12-30); resume from the same branch or cut fresh after it merges. No commits were made; worktree and local branch removed. Design notes for the resumer (owner-delegated 2026-12-30: recommended option): AC1 as `note: Callout | null` on each `Extra` (checklist's a key-point note; the worksheet's text is its instructions plus the fixed second sentence) and a `note: Run` on the answer-key part built from one sentence per kind present (quiz, Q&A); AC3 as two runs on the chapter part (contents list joined with ", ", opener list with ", " and a catalogue " and "), from per-extra short-name keys; AC4 as new styles for the opener-list and quiz numbers, tip numerals and model-answer numbers; AC2 by giving each line box its style's line height (half-leading on `top-edge`/`bottom-edge`, leading 0); AC6 by balancing titles (narrowest width with the same line count, as `text-wrap: balance`) and hanging quiz numbers in their own column, which changes the two parent tests that find a question as `"N. question"`. Hindi wording is to be machine-made and marked for review.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to todo/. paused: render speed fix first
 - 2026-12-30 coordinator: if this card makes render draw the contents extras row from `ContentsEntry.extras` (layout, merged with p6-f03-04.m1), also label each extra by its `id` (`chapter-N-extras-<kind>`); render today labels only `<chapter-N-extras>`, so a link to `entry.extras.target` would point at a missing label (p6-f03-04.m1 round 1 Low 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: claimed.
