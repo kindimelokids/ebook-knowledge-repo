@@ -4,7 +4,7 @@ title: "Re-measure src/app per route on today's board and decide it in ADR 0013,
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0013-app-route-split-per-route.md, projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md]
 depends_on: []
 milestone: side
@@ -157,3 +157,4 @@ Not verified: the NFR text of SPEC.md (not loaded; this decision changes no runt
   six relied-on edges; with `claim.sh` holds it is 40 on E). `ui-kit` per component, shared test files per feature and
   composition per module gain nothing (42). If accepted: `p5-a22` applies both in one pass; if not, ADR 0011 alone.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73: released to done/. 
