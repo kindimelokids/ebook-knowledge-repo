@@ -46,18 +46,18 @@ holds, and record that the two false positives on the real board are accepted. F
 
 ## Acceptance criteria
 
-- [ ] AC1 — `XHIGH_RE` also matches the missing money words, with their stems: buyer/buyers, payer/payers, prepaid,
+- [x] AC1 — `XHIGH_RE` also matches the missing money words, with their stems: buyer/buyers, payer/payers, prepaid,
       repaid, refundable, debit/debits/debited, checkout, purchase/purchases/purchased/purchasing, balance/balances,
       spend/spends/spent, dollar/dollars, paise, and any others the author finds in the module map and the app; each in a
       title, a module and a changed path, with a self-test naming each. Words near them that are not about money stay
       light, at least two as self-tests.
-- [ ] AC2 — The `catalog` boundary is pinned: a self-test where `src/modules/catalogue/x.ts` (no `languages/` above it)
+- [x] AC2 — The `catalog` boundary is pinned: a self-test where `src/modules/catalogue/x.ts` (no `languages/` above it)
       prints `REVIEW light`, so changing `catalog` to `catalog[a-z]*` in `XHIGH_MODULES_RE` fails a test.
-- [ ] AC3 — `credited` is pinned: a self-test with "credited" in a title prints `REVIEW full (effort xhigh)`, so removing
+- [x] AC3 — `credited` is pinned: a self-test with "credited" in a title prints `REVIEW full (effort xhigh)`, so removing
       it from `XHIGH_RE` fails a test.
-- [ ] AC4 — The card records that the 2 false positives of finding 4 (`p6-f03-01-write-course-book.m2-gathered`,
+- [x] AC4 — The card records that the 2 false positives of finding 4 (`p6-f03-01-write-course-book.m2-gathered`,
       "quoted"; `p6-f12-04-theme-fonts-draw-every-character`, `₹` as a glyph) are accepted: extra cost, never less review.
-- [ ] AC5 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
+- [x] AC5 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 
 ## Files to load
 
@@ -74,7 +74,24 @@ holds, and record that the two false positives on the real board are accepted. F
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script) on 2026-12-31, 0 items fixed.
+
+| AC | Evidence | Met |
+|----|----------|-----|
+| AC1 | `XHIGH_RE` gains buyers?, payers?, prepaid, repaid, refundable, debit(s/ed), checkout, purchas(e/es/ed/ing), balances?, spen(d/ds/t/ding), dollars?, paise, and from the module map and the app: currenc(y/ies), usd, inr, costs?, owed, settl(e/es/ed/ing/ement), tax(es), subscriptions?, cents?. `tests/pre-review.sh` (`MONEY_WORDS_M7`, 39 words, plus `credited`) checks each in a title, a module and a changed path (120 tests), and 11 near titles stay light (balanced, costume, taxonomy, currently, settlers, Spenser, Paisley, subscript, centered, debt, Owedge) | yes |
+| AC2 | `pf-cat2` (module `src/modules/catalogue`, no `languages/` above it) and a changed `src/modules/catalogue/x.ts` print `REVIEW light`; `src/modules/catalog/x.ts` prints `REVIEW full (effort xhigh)`. Mutant `catalog[a-z]*` matches `src/modules/catalogue`, so those two tests fail on it | yes |
+| AC3 | `credited` is in `MONEY_WORDS`: title, module and changed path all print `REVIEW full (effort xhigh)`. Mutant without `credited` matches none of them (`credits?` needs a non-letter after it), so they fail | yes |
+| AC4 | Recorded below, Accepted false positives | yes |
+| AC5 | Under /bin/bash 3.2: `tests/pre-review.sh` 502 ok, 0 failures (117 failures before the change, tests committed first in `a8ff5a79`); `tests/chain.sh` 195 ok, 0 failures; `tests/any-tool.sh` 158 ok, 0 failures | yes |
+
+### Accepted false positives (AC4)
+
+Both from round 1 finding 4, accepted: each only costs a full xhigh review where light would have done, never less review.
+
+- `p6-f03-01-write-course-book.m2-gathered`: "quoted" (a writer language check, not a price).
+- `p6-f12-04-theme-fonts-draw-every-character`: `₹` as a glyph, not an amount.
+
+The new words add more of the same kind, found by running the old and new `XHIGH_RE` over the 650 titles in `board/done/`: 20 cards go from light to xhigh. Most are about money or AI cost (`cost`, `debit`, `balance`); the incidental ones are `settle` (p0f-03, p0f-05, a process word) and `checkout` (a git checkout: bug-worktree-stale-base, p0f-23, p0f-64). Accepted on the same terms.
 
 ## Review
 
@@ -86,3 +103,4 @@ holds, and record that the two false positives on the real board are accepted. F
 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-67-faster-card-cycle.f1-money-words` round 1, Lows 3-5 (coordinator).
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-71328593: tests first (`a8ff5a79`), then `XHIGH_RE` widened; the three test files green under /bin/bash 3.2; the always-full module list is unchanged (only `catalog` pinned). To review.
