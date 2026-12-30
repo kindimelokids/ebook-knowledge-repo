@@ -4,7 +4,7 @@ title: "implementer.md and definition-of-done.md: a done card's id, and every ca
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/agents/implementer.md, factory/standards/definition-of-done.md, factory/INDEX.md]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T16:42:49+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row — the wording the parent's AC4 and AC5 name
@@ -75,3 +77,4 @@ not written there (on 2026-12-30 neither file says it). `reviewer-code.md` now a
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: seeded from the parent's AC4 and AC5 text, which its modules could not carry. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30: owner-delegated 2026-12-30: recommended option for the wording of Never (own id on close, done id on an edited line, open id on a deleted line). Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). AC1-3 done
