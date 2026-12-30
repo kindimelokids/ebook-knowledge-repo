@@ -159,3 +159,10 @@ Closure: Passed. Low 1 to `demo-01-course-workbook.m2-gathered`.
   refused". `demo/` `npm test`: 54 of 54, run with DEEPSEEK_API_KEY, AI_API_KEY, AI_LIVE, ANTHROPIC_API_KEY and OPENAI_API_KEY emptied.
   No test calls `loadAiConfig`, so the main checkout's `.env.local` is never reached (it cannot be hidden from a worktree, as it is read
   through the git common dir). `pre-review.sh`: all 5 PASS. Back for round 2 with a fresh reviewer.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: round 2 PASS and its verdict recorded; `.m2-gathered` seeded (Low 1). **Not merged, not in done/.**
+  `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, AI keys emptied) ran the app's `npm test` in its own worktree and the suite did
+  not finish: the machine's load average was 500 to 1000 with about 24 other `node --test` runs, so many tests timed out at 90 to 120 s
+  (the dev-server AGENTS.md test, ai-text-metering, pay, billing and others, which cascaded), and the explore test then hung at 0% CPU
+  for 13 min, and another hung after it. I stopped the run with SIGTERM, nothing was pushed to app master, and I removed the throwaway
+  merge worktree. `fe0be10` changes only `demo/`, which `tsconfig.json` and the app's `npm test` do not read. Retry
+  `factory/scripts/merge-card.sh demo-01-course-workbook.m1-gathered` when the load is down, then Closure, `release.sh ... done`, `cleanup.sh --card ... --apply`.
