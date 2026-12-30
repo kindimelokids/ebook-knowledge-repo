@@ -4,13 +4,16 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: High
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T04:16:41+0530
+branch: 
 ---
 
 # p0f-68-merge-and-review-use-ci — merges and reviews use the GitHub test run
@@ -70,3 +73,4 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
 ## Handoff log
 
 - 2026-12-30 coordinator: filed after p0f-66 merged and the merge-commit run (https://github.com/kindimelokids/ebook-app/actions/runs/52748864239) passed in 7 min 02 s. It depends on p0f-67 because both edit merge-card.sh and the same standards. The owner's direction: "set up GitHub test runners for the tests"; this card makes the factory use them.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
