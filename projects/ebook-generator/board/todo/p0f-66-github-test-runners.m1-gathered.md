@@ -56,6 +56,8 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 - `ebook-app/package.json` (`scripts.test`)
 - `factory/standards/definition-of-done.md`, `factory/agents/implementer.md`
 
+- [ ] AC4 — coordinator 2026-12-30 (owner-delegated: recommended option). The first runs used Node v26.15.0 on GitHub while the Mac has v24.14.0, because `node-version-file: package.json` resolves `>=24` to the newest. Done when the workflow pins Node to the same major as the Mac (24), the `Node version` notice shows v24.x, and a run is green.
+
 ## Out of scope
 
 - Running the schema-copy check on CI by checking out the knowledge repo (a separate card if wanted).
@@ -68,3 +70,4 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 ## Handoff log
 
 - 2026-12-30 implementer of `p0f-66-github-test-runners`: filed at the coordinator's request from round 1's findings 2, 3 and 4.
+- 2026-12-30 coordinator: added AC4 (pin Node 24 to match the Mac) after the p0f-66 merge run showed v26.15.0.
