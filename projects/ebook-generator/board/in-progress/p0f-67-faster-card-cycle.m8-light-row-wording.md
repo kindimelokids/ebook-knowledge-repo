@@ -63,7 +63,9 @@ Factory document card; reviewer `reviewer-spec`.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 0 items fixed.
+  - AC1 met: the light row of review-loop.md §Review depth now lists the conditional reads (§Allowed calls, one §Modules row per changed interface, the changed module's `index.ts`, the ADR lines an added dependency's search finds), matching reviewer-code.md:47-50.
+  - AC2 met: 300 lines (a table cell, no line added), INDEX untouched; any-tool, fold-scope, known-issues-rule and pre-review tests pass under /bin/bash 3.2.
 
 ## Review
 
