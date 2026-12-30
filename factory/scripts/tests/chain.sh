@@ -100,6 +100,15 @@ make_card todo oe.f2-b repo=ebook-app parent=oe 'modules=[]' </dev/null
 code done pr  "" core/pr
 code done pr.f1-a pr core/pr
 make_card todo dep-pr repo=ebook-app 'depends_on=[pr.f1-a]' </dev/null
+# p0f-61…m1 AC6: a closed chain only origin has, read by a clone whose fetch refspec is narrowed
+code done fe "" core/fe
+code done fe.f1-a fe core/fe
+make_card todo dep-fe repo=ebook-app 'depends_on=[fe.f1-a]' </dev/null
+# p0f-61…m1 AC11: a chain with an open card whose root never reached origin
+code done np "" core/np
+code todo np.f1-a np core/np
+# p0f-61…m1 AC5: a card in no chain, claimed after a dangling parent: is put on the board
+make_card todo free3 repo=ebook-app 'modules=[core/free3]' </dev/null
 # AC7: cards to split
 for c in to-accept to-split; do
   { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
@@ -204,6 +213,12 @@ check "AC4 ... the second fix"                          has "missing origin/card
 git -C "$APP" worktree add -q --detach "$TMP/wt-rm" origin/card/rm.f1-a || abort "wt"
 check "AC4 a root already on main fails the base check" exits_in 2 "$TMP/wt-rm" "$A" chain --check-base rm.f2-b
 check "AC4 ... and says so"                             says "root already on main: origin/card/rm"
+with_typo() { FACTORY_APP_MAIN=mian "$@"; }
+check "AC1m a FACTORY_APP_MAIN naming no branch fails the base check closed" with_typo exits_in 1 "$TMP/wt-rm" "$A" chain --check-base rm.f2-b
+check "AC1m ... naming FACTORY_APP_MAIN and its value"  says "FACTORY_APP_MAIN is 'mian'"
+check "AC1m ... and never says the base is sound"       silent "ok: HEAD holds"
+check "AC1m ... --merged gives no answer either"        with_typo exits 1 "$A" chain --merged cm1.f1-a
+check "AC1m ... naming FACTORY_APP_MAIN"                says "FACTORY_APP_MAIN is 'mian'"
 check "AC4 a card in no chain has no base check"        exits_in 3 "$TMP/wt-tip" "$A" chain --check-base solo
 check "AC4 outside a git checkout it is an error"       exits_in 1 "$TMP" "$A" chain --check-base t1.f3-c
 
@@ -221,13 +236,14 @@ check "AC5 a card in no chain has no merge question"    exits 3 "$A" chain --may
 h0="$(head_before)"
 check "AC6 a card on an open chain's module is held"    exits 3 "$A" claim by-module
 check "AC6 ... the message says HELD"                   says "HELD"
-check "AC6 ... names the chain"                         says "cg"
+check "AC6 ... names the chain"                         says "split-code chain 'cg'"
 check "AC6 ... names its open card"                     says "cg.f2-b"
 check "AC6 ... and the module"                          says "core/guard"
 check "AC6 ... the card stayed in todo/"                in_col "$A" todo by-module
 check "AC6 ... nothing was committed"                   equal "$h0" "$(head_before)"
 check "AC6 a card that depends on a closed chain card is held" exits 3 "$A" claim by-dep
-check "AC6 ... names the chain and its open card"       says "cg.f2-b"
+check "AC6 ... names the chain"                         says "split-code chain 'cg'"
+check "AC6 ... and its open card"                       says "cg.f2-b"
 check "AC6 ... and the dependency"                      says "cg.f1-a"
 check "AC6 ... and stayed in todo/"                     in_col "$A" todo by-dep
 check "AC6 the root counts as a closed chain card too"  exits 3 "$A" claim by-root-dep
@@ -239,6 +255,11 @@ check "AC6 the open card of another chain is claimed"   run "$A" claim oc.f1-a
 check "AC6 a card on other modules is claimed"          run "$A" claim free
 check "AC6 the chain's own open card is claimed"        run "$A" claim cg.f2-b
 check "AC6 ... and is in in-progress/"                  in_col "$A" in-progress cg.f2-b
+h0t="$(head_before)"
+check "AC1m a FACTORY_APP_MAIN naming no branch: the claim fails, not held" with_typo exits 1 "$A" claim dep-cm1
+check "AC1m ... naming FACTORY_APP_MAIN"                says "FACTORY_APP_MAIN is 'mian'"
+check "AC1m ... the card stayed in todo/"               in_col "$A" todo dep-cm1
+check "AC1m ... nothing was committed"                  equal "$h0t" "$(head_before)"
 check "AC6 a card with a closed chain, none of it merged, is held" exits 3 "$A" claim dep-cm1
 check "AC6 ... says the chain has not merged"           says "has not merged"
 check "AC6 ... and to merge it first"                   says "merge it first"
@@ -276,24 +297,35 @@ check "FETCH origin reachable: a branch only origin has holds the card" exits 3 
 check "FETCH ... because the chain has not merged"        says "has not merged"
 check "FETCH ... naming the chain"                        says "split-code chain 'fz1'"
 check "FETCH ... and the card stayed in todo/"            in_col "$A" todo dep-fz1
-push2 fz2 origin/master; push2 fz2.f1-a card/fz2     # after the fetch above: fz2 is not here
 push2 tp origin/master; push2 tp.f1-a card/tp
 check "FETCH --tip fetches before it reads the branches"  exits 0 "$A" chain --tip tp.f2-b
 check "FETCH ... and finds the tip only origin had"       equal "$(cat "$TMP/out")" "origin/card/tp.f1-a"
+push2 fz2 origin/master; push2 fz2.f1-a card/fz2     # after every fetch above: fz2 is not here
 good_url="$(git -C "$APP" remote get-url origin)"
 git -C "$APP" remote set-url origin "$TMP/no-such-origin.git"
+check "FETCH the app clone has never seen fz2"            bash -c '! git -C "$1" rev-parse -q --verify refs/remotes/origin/card/fz2 >/dev/null' _ "$APP"
 check "FETCH origin unreachable: the card is held, not claimed" exits 3 "$A" claim dep-fz2
 check "FETCH ... and the message names the fetch failure" says "cannot fetch origin"
 check "FETCH ... and says the chain has not merged"       says "has not merged"
 check "FETCH ... the card stayed in todo/"                in_col "$A" todo dep-fz2
 check "FETCH ... nothing was committed"                   equal "$h0" "$(head_before)"
 check "FETCH a card that touches no chain needs no origin" run "$A" claim plain
+check "AC7f --tip with origin unreachable gives no answer" exits 1 "$A" chain --tip t1.f3-c
+check "AC7f ... naming the fetch failure"                 says "cannot fetch origin"
+check "AC7f ... and prints no branch"                     silent "origin/card/t1.f2-b"
+check "AC7f --check-base with origin unreachable gives no answer" exits_in 1 "$TMP/wt-tip" "$A" chain --check-base t1.f3-c
+check "AC7f ... naming the fetch failure"                 says "cannot fetch origin"
+check "AC7f ... and never says the base is sound"         silent "ok: HEAD holds"
 git -C "$APP" remote set-url origin "$good_url"
 push2 fz3 origin/master; push2 fz3.f1-a card/fz3
 git -C "$APP" remote remove origin
 check "FETCH no origin: the card is held, not claimed"    exits 3 "$A" claim dep-fz3
 check "FETCH ... and the message says there is no origin" says "no origin"
 check "FETCH ... the card stayed in todo/"                in_col "$A" todo dep-fz3
+check "AC7f --tip with no origin gives no answer"         exits 1 "$A" chain --tip t1.f3-c
+check "AC7f ... and says there is no origin"              says "no origin"
+check "AC7f --check-base with no origin gives no answer"  exits_in 1 "$TMP/wt-tip" "$A" chain --check-base t1.f3-c
+check "AC7f ... and says there is no origin"              says "no origin"
 git -C "$APP" remote add origin "$good_url" && git -C "$APP" fetch -q origin
 check "FETCH origin back: the branch is seen, and holds"  exits 3 "$A" claim dep-fz3
 
@@ -302,7 +334,7 @@ h0="$(head_before)"
 check "AC2b a chain card is held while a sibling is in-progress, on disjoint modules" exits 3 "$A" claim ot.f2-b
 check "AC2b ... the message says HELD"                  says "HELD"
 check "AC2b ... names the card in flight"               says "ot.f1-a"
-check "AC2b ... and the chain"                          says "ot"
+check "AC2b ... and the chain"                          says "split-code chain 'ot'"
 check "AC2b ... the card stayed in todo/"               in_col "$A" todo ot.f2-b
 check "AC2b ... nothing was committed"                  equal "$h0" "$(head_before)"
 check "AC2b a chain card is held while a sibling is in review/, both on []" exits 3 "$A" claim oe.f2-b
@@ -325,8 +357,9 @@ push2 pr origin/master; push2 pr.f1-a card/pr
 git -C "$APP" fetch -q origin
 check "AC3m the clone has seen the branch pr"           bash -c 'git -C "$1" rev-parse -q --verify refs/remotes/origin/card/pr >/dev/null' _ "$APP"
 git -C "$APP2" push -q origin --delete card/pr card/pr.f1-a || abort "delete pr"
+# The claim runs first: a chain.sh --merged run before it would prune card/pr for it.
+check "AC3m the claim guard prunes: a deleted root branch frees the card" run "$A" claim dep-pr
 check "AC3m a branch deleted on origin is merged: the fetch prunes" exits 0 "$A" chain --merged pr.f1-a
-check "AC3m ... and the claim guard prunes too"         run "$A" claim dep-pr
 git -C "$APP" remote set-url origin "$TMP/no-such-origin.git"
 check "AC3m a failed fetch cannot tell"                 exits 1 "$A" chain --merged cm1.f1-a
 check "AC3m ... and says so"                            says "cannot fetch origin"
@@ -343,6 +376,29 @@ with_app3() { FACTORY_APP_ROOT="$TMP/app3" "$@"; }
 check "AC3m main not found cannot tell"                 with_app3 exits 1 "$A" chain --merged cm1.f1-a
 check "AC3m ... and names FACTORY_APP_MAIN"             says "FACTORY_APP_MAIN"
 
+# --- p0f-61…m1 AC6: a fetch refspec that leaves out refs/heads/card/* --------------------------
+git -C "$APP" config remote.origin.fetch '+refs/heads/master:refs/remotes/origin/master'
+push2 fe origin/master; push2 fe.f1-a card/fe
+check "AC6n the narrowed clone has not seen fe"         bash -c '! git -C "$1" rev-parse -q --verify refs/remotes/origin/card/fe >/dev/null' _ "$APP"
+h0="$(head_before)"
+check "AC6n a branch only origin has holds the card, whatever the refspec" exits 3 "$A" claim dep-fe
+check "AC6n ... naming the chain"                       says "split-code chain 'fe'"
+check "AC6n ... and its root's branch, not on main"     says "origin/card/fe is not in"
+check "AC6n ... the card stayed in todo/"               in_col "$A" todo dep-fe
+check "AC6n ... nothing was committed"                  equal "$h0" "$(head_before)"
+check "AC6n --merged does not read it as gone"          exits 2 "$A" chain --merged fe.f1-a
+check "AC6n --tip finds the branch too"                 exits 0 "$A" chain --tip fe
+check "AC6n ... the closed card's branch"               equal "$(cat "$TMP/out")" "origin/card/fe.f1-a"
+git -C "$APP2" push -q origin --delete card/fe card/fe.f1-a || abort "delete fe"
+check "AC6n a branch deleted on origin is still seen as gone" exits 0 "$A" chain --merged fe.f1-a
+check "AC6n ... and frees the card"                     run "$A" claim dep-fe
+git -C "$APP" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+
+# --- p0f-61…m1 AC11: --merged and an open chain whose root never reached origin ---------------
+check "AC11 an open card, no root branch on origin: not merged" exits 2 "$A" chain --merged np.f1-a
+check "AC11 ... said"                                   says "not merged"
+check "AC11 ... naming the open card"                   says "np.f1-a"
+
 # --- AC7: what split.sh writes -----------------------------------------------------
 export FACTORY_SESSION=me
 check "AC7 a finding is accepted as a limitation"       run "$A" split --accept to-accept slug
@@ -357,5 +413,22 @@ unset FACTORY_SESSION
 
 # --- AC8: the index lists it ---------------------------------------------------------
 check "AC8 factory/INDEX.md lists chain.sh"             grep -q 'scripts/chain.sh' "$FACTORY_DIR/INDEX.md"
+
+# --- p0f-61…m1 AC2: the exit-code table names every HELD cause ------------------------------
+held_has() { grep '^| 3 | `HELD`' "$FACTORY_DIR/standards/claim-protocol.md" | grep -qF -- "$1"; }
+check "AC2d the HELD row names a dependency on an unmerged chain" held_has "a dependency on a closed card of a chain that has not merged"
+check "AC2d ... and a merge that cannot be seen"        held_has "whose merge cannot be seen (no \`origin\`, or a failed fetch)"
+
+# --- p0f-61…m1 AC5: a dangling parent: stops every claim with modules or depends_on -----------
+make_card todo orphan.f1-a repo=ebook-app parent=orphan 'modules=[core/orphan]' </dev/null
+cp "$SEED/$BOARD_REL/todo/orphan.f1-a.md" "$A/$BOARD_REL/todo/" && publish "$A" "a dangling parent" || abort "orphan"
+h0="$(head_before)"
+check "AC5d a dangling parent: stops the claim of a card in no chain" exits 1 "$A" claim free3
+check "AC5d ... naming the card"                        says "card 'orphan.f1-a' names parent 'orphan'"
+check "AC5d ... the card stayed in todo/"               in_col "$A" todo free3
+check "AC5d ... nothing was committed"                  equal "$h0" "$(head_before)"
+check "AC5d a card with no modules and no depends_on is claimed" run "$A" claim solo
+check "AC5d chain.sh's header states the rule"          grep -q 'dangling parent' "$FACTORY_DIR/scripts/chain.sh"
+check "AC5d claim-protocol.md states it"                grep -q 'stops every card declaring a module or a dependency' "$FACTORY_DIR/standards/claim-protocol.md"
 
 finish

@@ -1098,23 +1098,71 @@ chain_fetch() {
   chain_git remote get-url origin >/dev/null 2>&1 || return 0
   chain_git fetch -q origin 2>/dev/null || warn "could not fetch origin in ${CHAIN_REPO:-$APP_ROOT}; using the branches it already has"
 }
+# chain_fetch_or_die <what>: fetch origin, or stop with exit 1. <what> ends "so <what> cannot
+# be read". For --tip and --check-base: an answer from refs a failed fetch left stale is no
+# answer (p0f-61…m1 AC7), unlike chain_fetch above, which only warns.
+chain_fetch_or_die() {
+  local err repo="${CHAIN_REPO:-$APP_ROOT}"
+  [ -z "$CHAIN_FETCHED" ] || return 0
+  chain_git remote get-url origin >/dev/null 2>&1 \
+    || die "the app repo $repo has no origin, so $1 cannot be read."
+  err="$(chain_fetch_all)" || die "cannot fetch origin in $repo, so $1 cannot be read (git said: $err)
+  Get the fetch working and ask again: refs from an earlier fetch may be stale."
+  CHAIN_FETCHED=1
+}
+# chain_fetch_all: fetch every branch of origin into origin/<name>, pruning the ones origin no
+# longer has; on failure, print git's first line and return 1. The refspec is given here, not
+# taken from the clone: a --single-branch or --depth clone's own leaves out refs/heads/card/*,
+# and after its fetch a card branch would look gone from origin when it is not (p0f-61…m1 AC6).
+chain_fetch_all() {
+  local err
+  err="$(chain_git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*' 2>&1)" && return 0
+  printf '%s' "$err" | sed -n 1p
+  return 1
+}
 chain_has_ref() { chain_git rev-parse -q --verify "refs/remotes/$1^{commit}" >/dev/null 2>&1; }
 # The app's main branch, as origin/<name>: FACTORY_APP_MAIN, else origin's own HEAD,
-# else origin/main, else origin/master.
+# else origin/main, else origin/master. A FACTORY_APP_MAIN with no branch behind it (a typo)
+# returns 1, never a ref that every ancestry question answers "no" (p0f-61…m1 AC1);
+# chain_main_missing says why. (A dangling origin/HEAD is caught by chain_in.)
 chain_main() {
   local ref n
-  if [ -n "${FACTORY_APP_MAIN:-}" ]; then printf 'origin/%s' "$FACTORY_APP_MAIN"; return 0; fi
+  if [ -n "${FACTORY_APP_MAIN:-}" ]; then
+    chain_has_ref "origin/$FACTORY_APP_MAIN" || return 1
+    printf 'origin/%s' "$FACTORY_APP_MAIN"; return 0
+  fi
   ref="$(chain_git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null || true)"
   if [ -n "$ref" ]; then printf '%s' "${ref#refs/remotes/}"; return 0; fi
   for n in main master; do chain_has_ref "origin/$n" && { printf 'origin/%s' "$n"; return 0; }; done
   return 1
 }
+# chain_main_missing: why chain_main found no main, for a die.
+chain_main_missing() {
+  local repo="${CHAIN_REPO:-$APP_ROOT}"
+  if [ -n "${FACTORY_APP_MAIN:-}" ]; then
+    printf "FACTORY_APP_MAIN is '%s', but %s has no branch origin/%s, so it cannot be seen what is on main.\n  Correct FACTORY_APP_MAIN, or unset it to use origin's HEAD." \
+      "$FACTORY_APP_MAIN" "$repo" "$FACTORY_APP_MAIN"
+  else
+    printf "cannot tell which branch of %s is main: it has no origin/main or origin/master.\n  Set FACTORY_APP_MAIN to its name." "$repo"
+  fi
+}
+# chain_in <ref> <main>: is <ref> in <main>? 0 yes, 1 no; any other git answer stops with exit 1,
+# so an error is never read as "not on main".
+chain_in() {
+  local rc=0
+  chain_git merge-base --is-ancestor "$1" "$2" 2>/dev/null || rc=$?
+  case "$rc" in
+    0|1) return "$rc" ;;
+    *) die "git cannot tell whether $1 is in $2 in ${CHAIN_REPO:-$APP_ROOT} (merge-base exit $rc)" ;;
+  esac
+}
 # chain_unmerged <root> <members> -> says why the chain is not on main yet and returns 0;
 # returns 3 only on positive evidence that it is on main. (Not 1: that is what die returns.)
 # A card still open means it is not merged. Otherwise origin decides, and what cannot be
 # seen counts as not merged: no origin, or a fetch that failed, is a reason, never a "gone".
-# Merged is: the root's branch is in main, or a fetch that succeeded just now shows it is
-# no longer on origin (deleted when the chain merged).
+# Merged is: the root's branch is in main, or a fetch of every branch that succeeded just
+# now (chain_fetch_all, whatever the clone's own refspec) shows it is no longer on origin
+# (deleted when the chain merged).
 chain_unmerged() {
   local open main repo err
   open="$(chain_open "$2" | sed -n 1p)"
@@ -1125,15 +1173,14 @@ chain_unmerged() {
     printf "the app repo %s has no origin, so it cannot be seen whether the chain's branches are on main" "$repo"
     return 0
   fi
-  if ! err="$(chain_git fetch -q --prune origin 2>&1)"; then
+  if ! err="$(chain_fetch_all)"; then
     printf "cannot fetch origin in %s, so it cannot be seen whether the chain's branches are on main (git said: %s)" \
-      "$repo" "$(printf '%s' "$err" | sed -n 1p)"
+      "$repo" "$err"
     return 0
   fi
   chain_has_ref "origin/card/$1" || return 3
-  main="$(chain_main)" || die "cannot tell which branch of $repo is main: it has no origin/main or origin/master.
-  Set FACTORY_APP_MAIN to its name."
-  if chain_git merge-base --is-ancestor "origin/card/$1" "$main"; then return 3; fi
+  main="$(chain_main)" || die "$(chain_main_missing)"
+  if chain_in "origin/card/$1" "$main"; then return 3; fi
   printf "its root's branch origin/card/%s is not in %s" "$1" "$main"
   return 0
 }

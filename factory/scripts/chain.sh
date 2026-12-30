@@ -10,8 +10,9 @@
 #        chain.sh --may-merge <card-id>   may the chain merge when this card passes?
 #        chain.sh --merged <card-id>      has the chain merged? Yes when the root's branch is
 #                                         in main, or is gone from origin after a fetch (with
-#                                         --prune) that worked; whether a card is still open
-#                                         is not asked
+#                                         --prune) that worked and no card of the chain is
+#                                         open; an open card with the root's branch in main
+#                                         is still "merged" (that is a base-check fault)
 # <card-id> is any card of the chain, on any board column. A chain is a code card that
 # split (its root) and every card whose parent: leads back to it, risk- cards and their
 # fix cards included; a ".m<n>-<slug>" follow-up card is not part of it.
@@ -24,13 +25,23 @@
 #
 # Exit codes:  0  yes, or the answer was printed
 #              1  the question could not be answered (no such card, unreadable board, no git
-#                 checkout, a closed card with no branch on origin, branches that diverge;
-#                 --merged: no origin, a failed fetch, no main branch found)
+#                 checkout; --tip, --check-base and --merged: no origin, a failed fetch, a main
+#                 branch not found, or a FACTORY_APP_MAIN that names no branch; --tip: a closed
+#                 card with no branch on origin, branches that diverge). standards/
+#                 split-code-cards.md's exit-code list governs where this summary differs.
 #              2  the answer is no: --check-base found a fault, --may-merge found an open card,
 #                 --merged found the chain not merged
 #              3  the card is in no split-code chain (also: its chain's root is a document card)
-# A branch is read as origin/card/<id>, after a fetch. Main is FACTORY_APP_MAIN if set,
-# else origin's HEAD, else origin/main, else origin/master.
+# A branch is read as origin/card/<id>, after a fetch of every branch of origin (the refspec
+# is given, not the clone's own, so a --single-branch clone sees card branches too). Main is
+# FACTORY_APP_MAIN if set, else origin's HEAD, else origin/main, else origin/master; a name
+# with no branch behind it is an error (exit 1), never "not on main".
+#
+# A dangling parent: (a card whose parent: names a card in no column) makes every chain
+# unreadable: this script exits 1 naming it, for any card, and so does claim.sh for every
+# card that declares a module or a dependency (its guard asks every chain); a card with
+# neither, and in no chain, is still claimed. The fix is the parent: line, never a skip:
+# the card's chain could hold the very module asked about (p0f-61…m1 AC5).
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -76,7 +87,7 @@ list)
 
 tip)
   [ -n "$closed" ] || die "chain '$root' has no closed card yet, so it has no tip"
-  chain_require_repo; chain_fetch
+  chain_require_repo; chain_fetch_or_die "the branches of chain '$root'"
   gone=""
   for c in $closed; do [ -n "$(branch_sha "$c")" ] || gone="$gone origin/card/$c"; done
   [ -z "$gone" ] || die "closed card(s) of chain '$root' with no branch on origin:$gone
@@ -115,17 +126,16 @@ $sc
 
 base)
   CHAIN_REPO="$PWD"
-  chain_require_repo; chain_fetch
+  chain_require_repo; chain_fetch_or_die "the branches of chain '$root'"
   bad=0
   for c in $closed; do
-    if [ -z "$(branch_sha "$c")" ] || ! chain_git merge-base --is-ancestor "origin/card/$c" HEAD; then
+    if [ -z "$(branch_sha "$c")" ] || ! chain_in "origin/card/$c" HEAD; then
       say "missing origin/card/$c"; bad=1
     fi
   done
   if [ -n "$(branch_sha "$root")" ]; then
-    main="$(chain_main)" || die "cannot tell which branch is main: there is no origin/main or origin/master.
-  Set FACTORY_APP_MAIN to its name."
-    if chain_git merge-base --is-ancestor "origin/card/$root" "$main"; then
+    main="$(chain_main)" || die "$(chain_main_missing)"
+    if chain_in "origin/card/$root" "$main"; then
       say "root already on main: origin/card/$root"; bad=1
     fi
   fi
@@ -151,17 +161,22 @@ merged)
   repo="${CHAIN_REPO:-$APP_ROOT}"
   chain_git remote get-url origin >/dev/null 2>&1 \
     || die "the app repo $repo has no origin, so it cannot be seen whether chain '$root' is on main."
-  if ! err="$(chain_git fetch -q --prune origin 2>&1)"; then
-    die "cannot fetch origin in $repo, so it cannot be seen whether chain '$root' is on main (git said: $(printf '%s' "$err" | sed -n 1p))"
+  if ! err="$(chain_fetch_all)"; then
+    die "cannot fetch origin in $repo, so it cannot be seen whether chain '$root' is on main (git said: $err)"
   fi
   if [ -z "$(branch_sha "$root")" ]; then
+    # A chain merges when its last card passes, so with a card open the branch never reached
+    # origin (a root whose session died before its push), or went for another reason.
+    first="$(printf '%s' "$open" | sed -n 1p)"
+    if [ -n "$first" ]; then
+      say "not merged: origin has no branch card/$root, but card '${first% *}' of the chain is open (in ${first#* }/)"
+      exit 2
+    fi
     say "merged: origin has no branch card/$root (deleted when the chain merged)"
     exit 0
   fi
-  main="$(chain_main)" || die "cannot tell which branch of $repo is main: it has no origin/main or origin/master.
-  Set FACTORY_APP_MAIN to its name."
-  chain_has_ref "$main" || die "main branch $main of $repo is not on origin. Set FACTORY_APP_MAIN to its name."
-  if chain_git merge-base --is-ancestor "origin/card/$root" "$main"; then
+  main="$(chain_main)" || die "$(chain_main_missing)"
+  if chain_in "origin/card/$root" "$main"; then
     say "merged: origin/card/$root is in $main"
     exit 0
   fi
