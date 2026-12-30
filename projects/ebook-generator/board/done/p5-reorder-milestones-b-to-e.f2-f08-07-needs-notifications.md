@@ -3,7 +3,7 @@ id: p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications
 title: "B's `f08-07` extends C's `notifications` module before `f03-09` creates it"
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md, projects/ebook-generator/board/todo/p6-f03-14-ready-notice.md, projects/ebook-generator/board/todo/p6-f04-12-passed-and-disclaimer-shown.md]
 depends_on: [p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order]
 repo: knowledge-repo
@@ -213,3 +213,4 @@ p6-f03-09-notify-by-email-and-in-app:10:milestone: C
 ```
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). f08-07, f08-02 moved B -> C (f08-07 after f09-10, before f04-12); class: no other B card holds an uncreated module; next: fresh reviewer-plan round 1
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, closing): round 1 PASS. Medium 1 folded by coordinator decision (INDEX line 18 += `languages`); Lows 2-3 filed word for word as F2-3, F2-4 in `plans/known-issues-plans.md`. To keep the list at 300 lines, the `.f2` paragraph now runs straight into its table, with no blank line between them. Next: `p0f-55-lean-review.m2-gathered`, `p0f-65-claim-prefix-aware-modules.m2-gathered`, `p5-a22-remodule-screens` no longer wait on this card.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. Passed (round 1). Medium 1 folded (INDEX line 18 += languages); Lows 2-3 to plans/known-issues-plans.md F2-3, F2-4
