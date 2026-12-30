@@ -4,14 +4,14 @@ title: "Direction 2: gathered dated-frame findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2/]
 depends_on: [p3-06-direction-2-money-admin-screens.m4-allowance-split]
 milestone: E
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-30T15:23:44+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -66,3 +66,4 @@ Gathered per speed-up (b), picked direction only: run near the Phase 4 gate. Sou
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m4-allowance-split`'s round-1 PASS.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
