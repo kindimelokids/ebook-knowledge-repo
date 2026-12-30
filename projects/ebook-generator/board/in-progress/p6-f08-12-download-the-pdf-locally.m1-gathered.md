@@ -63,7 +63,19 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/ap
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Head `be1eedb45f76deeae2778e50ae866d1423b8aeb2` on `card/p6-f08-12-download-the-pdf-locally.m1-gathered`, one commit on `cc5eb3c` (origin/master). Only `test/library-download-local.test.ts` changed: the code already behaves as the findings say, so no `src/` edit and the tests cannot fail on it; each is shown to fail on a mutant of the old code instead (owner-delegated 2026-12-30: recommended option).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 (file name safe against header injection, m06) | `m1 AC1` tests: 11 titles (`a"b`, CR/LF with `Set-Cookie`, `;filename*=`, `ﬁne`, `Ｆｕｌｌ`, `Straße`, `İstanbul`, emoji, `-`, 200 chars) each answer 200 with `content-disposition` matching `^attachment; filename="[A-Za-z0-9-]+\.pdf"$` and no `set-cookie`; an all-quotes/CRLF title gives `book.pdf`. m06 (filter lets `"`, CR, LF through) fails both | yes |
+| AC2 (web and worker blob folder, m11) | `m1 AC2` test: reads `DEFAULT_BLOB_DIR` from `src/worker/index.ts` and `composition.ts`, asserts equal; then, with `LOCAL_BLOB_DIR` unset and cwd a temp folder, a fresh copy of `composition.ts` connects and the file lands under the worker's default folder. m11 (web default changed) fails it. `src/worker/index.ts` is not in `modules:`, so the pin reads it and does not edit it | yes |
+| AC3 (m07, m09, m13; m16 is out of scope) | `m1 AC3` tests: 200-char title cut to 80 and a trailing hyphen after the cut dropped (m07, and the trailing trim); `cache-control: private, no-store` (m09); `libraryStore()` rejects with APP_MODE production/unset (m13) | yes |
+
+- Mutants run on the old code, each restored after: m06 fails 2 tests, m07 (no slice) 1, trailing-trim removed 1, m09 1, m13 1, m11 1; 14 of 14 tests pass on the unmutated code. `npx tsc --noEmit` clean. The card's test file, run by hand with `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1`: 14 pass, 0 fail.
+- `tests/PENDING`: no line names this card, nothing to remove.
+- pre-review.sh: `OK pre-review ...: all checks passed` (checks a to e PASS; c passes as no commit touches `src/`).
+- Full suite (tsc, npm test, build): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52773636405 on `be1eedb`, Status Success, read from the HTML page.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
 
 ## Review
 
@@ -76,3 +88,4 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/ap
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `src/app`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/library/versions`, `src/app/composition.ts`. Why gains the entry behind each edge. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-30T20:26:07+0530 s-Prashants-MacBook-Pro-999d211c (implementer; owner-delegated 2026-12-30: recommended option): tests only, no src change; head be1eedb; CI run 52773636405 Success. Not merged.
