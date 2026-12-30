@@ -4,7 +4,7 @@ title: "Shared test Postgres: the owner's cleanup keeps its lock until the folde
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m1-gathered]
@@ -131,3 +131,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: merged into ebook-app master at `f9f2c9c4` (branch head `b092afd`) with `merge-card.sh`, `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied. Suite: `npx tsc --noEmit` and `test/pg-shared.test.ts` with `--test-concurrency=1`: 25/25. coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52794288045
 
 Closure: Passed round 2. Merged at f9f2c9c4 in ebook-app master. The flaky test "Medium 2: a start that fails..." (CI run 52790418582) is `p6-f02-shared-test-postgres.m3-start-fails-flake`.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 2 PASS
