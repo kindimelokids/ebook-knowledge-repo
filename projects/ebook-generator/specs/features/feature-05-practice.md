@@ -48,7 +48,8 @@ a number, with or without a unit; in a curriculum book it is the numerical forma
 ### Formats of a curriculum book (D14)
 
 - **AC33** — Given a curriculum book with MCQs ordered, when a chapter's MCQs are counted, then they are AC32's number,
-  of which clamp(ceil(s / 4), 2, 4) are assertion-reason items when its exam formats include them. Given QnA ordered,
+  of which clamp(ceil(s / 4), 2, 4) are assertion-reason items when its exam formats include them, numbered in among
+  the other MCQs under the MCQs' one heading, with no heading of their own. Given QnA ordered,
   then the chapter holds no plain QnA but, for each of these exam formats the list records, under its own heading in
   this order: clamp(ceil(s / 2), 3, 8) short-answer items, split evenly between the list's two short-answer mark values
   when it records two (the odd one at the lower value); AC34's numericals; clamp(ceil(s / 8), 1, 2) case-based items,
@@ -66,7 +67,8 @@ a number, with or without a unit; in a curriculum book it is the numerical forma
 - **AC35** — *Error path:* Given a curriculum book whose syllabus list records no exam format, when its extras are
   written, then the book gets AC32's MCQs and QnA as if it had no curriculum, no marks shown, and the order's record
   says so for the admin (feature-02 AC41 keeps the list). A list that records neither MCQ nor assertion-reason gives
-  AC32's plain MCQs; one that records none of short answer, numerical, case-based and long answer gives AC32's plain
+  AC32's plain MCQs; one that records assertion-reason but not MCQ gives the rest of AC32's MCQs as plain MCQs, which
+  AC41 does not fail; one that records none of short answer, numerical, case-based and long answer gives AC32's plain
   QnA in the QnA place; neither shows marks. An exam format outside the six is not offered in v1 (Out of scope).
 
 ### Worked examples (D15)
@@ -147,7 +149,8 @@ spec edit; this card's modules do not hold them.
 | feature-04-book-wide AC34 | The solver also computes each worked example's and numerical's Substitution (AC36, AC34) |
 | feature-02-order-curriculum AC41 | A syllabus list records its board's exam formats, of the six, each with its marks (short answer at one or two values), citing a source, the board's sample paper first |
 | feature-03 (generation) | The writer is given s, the exam formats with marks and AC36's parts (`writer`, `generation`) |
-| SPEC.md F2 step 2; feature-02 AC6 | D4's fixed numbers become AC19's counts; a worksheet stays after each chapter when ordered (D19) |
+| SPEC.md F2 step 2 | D4's fixed numbers (SPEC.md alone states them) become AC19's counts; feature-02 AC6's "worksheets after each chapter" stands (D19) |
+| ANSWERS-F01-F06.md, D4's row | D4 recorded as superseded 2026-12-31 by D13 to D19 for course, case and how-to books, kept for the picture book |
 | feature-07, R47, GLOSSARY "Part" | A curriculum book's exam formats sit in the QnA place and are edited and rewritten as its QnA; GLOSSARY gains this file's terms (practice item, s, formula, exam formats, worked example) |
 
 ## User story

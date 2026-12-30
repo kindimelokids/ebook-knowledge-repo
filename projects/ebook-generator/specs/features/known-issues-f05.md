@@ -11,7 +11,7 @@
 4. [p5-04-plan-f05-book-types round 1, findings 3-10](#p5-04-plan-f05-book-types-round-1-findings-3-10) — `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`: C quoted as a floor, the free bias runs on no card, card 08's Course test against its AC5, two Course-only image-count texts, the heading set with no ordering; Lows: a test suite on the generation row, f08 m1 unaccounted, the render line left out of the make cost
 5. [p5-04-plan-f05-book-types round 2, findings 2-5](#p5-04-plan-f05-book-types-round-2-findings-2-5) — `generation`, `app`, `orders`, `catalog`, `billing`, `ai-text`: known-issues-f04 §4 unaccounted, the pay-again path and books with no quote unrouted, card 11's earlier groups, its tests against DoD; Low: the topic check spent on an off-sale type
 6. [p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2](#p5-04-plan-f05-book-typesf1-off-sale-card-payment-depth-round-1-findings-1-2) — `orders`, `billing`, `catalog`: the Phase-table preamble still says no payment code and Sonnet `medium`; card 11 cites a parallel card's AC5 and pins its `todo/` path
-7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`: feature-05's practice rules (D13 to D18) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
+7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`: feature-05's practice rules (D13 to D19) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
 
 ## How to use this list
 
@@ -198,8 +198,9 @@ Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `ord
 5. feature-02-order-curriculum AC41's syllabus list is to record its board's exam formats, of feature-05-practice's six,
    each with its marks (short answer at one or two values), citing a source, the board's sample paper first.
 6. feature-03's writer is to be given s, the exam formats with marks and AC36's five parts.
-7. SPEC.md F2 step 2 and feature-02 AC6 still state D4's numbers; they are to point to feature-05 AC19. A worksheet
-   stays after each chapter when ordered (D19), as they say.
+7. SPEC.md F2 step 2 alone still states D4's numbers; it is to point to feature-05 AC19. feature-02 AC6 gives no
+   numbers, and its "worksheets after each chapter" stands (D19). ANSWERS-F01-F06.md's D4 row is to record D4 as
+   superseded 2026-12-31 by D13 to D19 for course, case and how-to books, kept for the picture book.
 8. feature-07, R47 and GLOSSARY "Part": a curriculum book's exam formats are its QnA part; GLOSSARY is to gain
    feature-05-practice.md's terms.
 9. **Sizing card the planner needs (round 1 finding 7, Medium).** Before the writer cards, measure whether a small

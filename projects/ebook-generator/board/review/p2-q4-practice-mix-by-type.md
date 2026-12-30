@@ -96,11 +96,11 @@ AC10, AC16a rows, AC41 routes answers to AC10); Medium 7 (A9, and a sizing card 
 coordinator's exception to rule 6 (2026-12-31); nothing overflowed 300 lines. Lines: feature-05-practice.md 243,
 feature-05-book-types.md 299, known-issues-f05.md 210.
 
-What changed: `specs/features/feature-05-book-types.md` 298 → 299 lines (INDEX, AC1, AC18, AC19, AC20, D4, traces);
-`specs/features/feature-05-practice.md` new, 217 lines (AC32 to AC41, D13 to D18, A8 to A10); `known-issues-f05.md`
-174 → 191 (changes other files need: feature-04 AC8, AC9, book-wide AC34, feature-02 AC6, AC41, feature-03, feature-07,
-SPEC F2, GLOSSARY); `specs/INDEX.md` (row 05b). Owner questions 1 to 4 not asked: the owner delegated every open question
-to the recommended option (coordinator, 2026-12-31), recorded "owner-delegated 2026-12-31: recommended option".
+What changed (as of the round 1 fix and round 2's Lows): `specs/features/feature-05-book-types.md` 298 → 299 lines
+(INDEX, AC1, AC18, AC19, AC20, D4, traces); `specs/features/feature-05-practice.md` new, 246 lines (AC32 to AC41, D13
+to D19, A8 to A10); `known-issues-f05.md` 174 → 211 (changes other files need, with the sizing card); `specs/INDEX.md`
+(row 05b and counts). Owner questions 1 to 4 not asked: the owner delegated every open question to the recommended
+option (coordinator, 2026-12-31), recorded "owner-delegated 2026-12-31: recommended option".
 
 ## Review
 
@@ -133,7 +133,29 @@ Notes:
 ````
 
 
-- Round 2: pending
+- Round 2: FAIL, 2026-12-31 (a fresh reviewer-spec, Opus 5.5 high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-05-practice.md:136-151 (Changes other files need); known-issues-f05.md:184-186 (Modules tag) vs architecture/book-schema.md:46-48, :97-99, architecture/book-schema.json:379-382, and the built ebook-app/src/modules/book-model/book-schema.json:381 | The changes table is not complete. It leaves out the book schema and the `book-model` module. book-schema.md:47 says the extras' counts "3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements" never change, in any version. The schema, both in architecture and already built in the app, fixes `mcqs` at minItems 5 / maxItems 5 and `qna` at 3/3. It also has nowhere to put an assertion-reason, short-answer, numerical, case-based or long-answer item, a mark value, a case passage, or a worked example's five labelled parts (a section holds only paragraphs, a figure and Tip/Key point callouts). `writer/schemas.ts` copies these definitions. The known-issues section's Modules tag leaves out `book-model`, so §Finding every list does not send this section to any `book-model` planning card. | A planner works from the table and the list, and schedules writer, validator and layout cards. Take the demo-sized book, N=62, c=8, s=7. AC32 asks for 7 MCQs, but the built `book-model.validate` and the writer's strict schema allow exactly 5. So either every such attempt fails AC8/AC41 and the order is refunded, or the writer card stops halfway because module rules keep it out of `book-model` and a schema version bump has to be re-planned. Every course, case or how-to book with s ≥ 6 is affected, and so is every curriculum book whatever its s, because its new formats have no field. |
+| 2 | Low | known-issues-f05.md:14 | The INDEX line says "(D13 to D18)". The section itself (:180) and the spec say D13 to D19. | A planner reading only the INDEX (step 2 of the rule) does not know that D19, the worksheet rule, is part of this section. |
+| 3 | Low | feature-05-practice.md:150; known-issues-f05.md:201 | Both say that feature-02 AC6 "still state[s] D4's numbers". AC6 (feature-02-order.md:59-62) gives no numbers: it says "worksheets after each chapter". Only SPEC.md:82-83 states D4's numbers. | The feature-02 editor goes looking for numbers to replace and finds none. |
+| 4 | Low | specs/ANSWERS-F01-F06.md:121 | The owner-answers ledger still records D4 as "Each chapter has 3 tips, 1 worksheet, 5 MCQs…". The changes table does not list it. | Someone checking owner answers reads D4 as still in force for every type. |
+| 5 | Low | feature-05-practice.md:50-56 (AC33) | Each QnA-place format gets "its own heading". AC33 does not say whether the assertion-reason items inside the MCQs get a heading or are mixed in with the other MCQs. | The layout card or the checker has to guess, and two builds may differ. |
+| 6 | Low | board/review/p2-q4-practice-mix-by-type.md:99-103 | The "What changed" paragraph is still round 1's ("217 lines", "D13 to D18", "174 → 191"). It sits next to the round-2 line counts (243/299/210). | A reader of the card trusts the stale figures. |
+| 7 | Low | feature-05-practice.md:66-70 (AC35) | A list that records assertion-reason but not MCQ is not covered. AC33 makes the rest of the MCQs plain MCQs, a format the list does not record, and AC41 fails them. No failure scenario for CBSE, whose list records both. | A future list built this way fails every chapter. |
+
+Notes:
+- Both round-1 Highs fixed: numerical has its own format and marks; AC37 gives exactly 1 worksheet per chapter when ordered, 0 when not, agreeing with feature-04 AC8's row, D19 and KICKOFF.md:126.
+- Must-hold example at s=7 totals 40 marks; floors at s=0 and ceilings at s=30 check out; A9, AC32 and AC36 figures correct.
+- AC37 holds for picture books; AC40 L9-L12 match html.js; A8 treated as verified.
+- No new contradiction with feature-04 AC8/AC9/AC10/AC16a or book-wide AC34.
+````
+
+Round 2 Lows 2-7 folded the same day, by the coordinator's exception to rule 6 (2026-12-31).
 
 ## Handoff log
 
