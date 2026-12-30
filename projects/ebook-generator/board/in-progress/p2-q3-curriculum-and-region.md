@@ -4,7 +4,7 @@ title: "An order can name a curriculum and a region; the book covers that syllab
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
@@ -139,3 +139,4 @@ Notes:
   D19-D20); feature-03 AC21, AC22, D9; SPEC scope, F2-F4, F11, C10; TRACEABILITY R51-R55; five HANDOFF §Decisions rows.
   CBSE Science 086 2025-26 syllabus read at its official URL (no induction, generator or motor in Class 10 Unit IV).
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). spec written: feature-02-order-curriculum (AC30-AC46, D5-D9), feature-04 §I (AC39-AC45, D19-D20), feature-03 AC21-AC22 D9, SPEC, R51-R55, HANDOFF; Q1-Q5 owner-delegated (a)
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to in-progress/. round 1 FAIL: fixing Highs 1-3, folding M4-M8, L9-L12
