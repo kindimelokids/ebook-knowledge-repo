@@ -4,7 +4,7 @@ title: "Write a how-to / guide as valid content: five parts a chapter, numbered 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-30T23:18:42+0530
 branch: card/p6-f05-03-write-how-to-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -167,6 +167,8 @@ Notes:
 - Scripts kept for the author: /private/tmp/claude-501/s/911132847170/scratchpad/f0503-scripts
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
@@ -176,3 +178,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-cf9b085a'. implementation at 7e7cfba; full suite green on run 97
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 1 FAIL: fixing Highs 1-2, folding Mediums 3-5 (coordinator exception)
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `83b6017`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 2: Highs 1-2 fixed, Mediums 3-5 folded; 83b6017, run 103 green
