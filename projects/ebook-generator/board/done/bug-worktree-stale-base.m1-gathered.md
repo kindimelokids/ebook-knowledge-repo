@@ -4,7 +4,7 @@ title: "worktree.sh base change: split-code-cards.md wording and factory/INDEX.m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/INDEX.md]
 depends_on: [bug-worktree-stale-base]
 milestone: side
@@ -93,3 +93,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: doc edits done, any-tool.sh green, released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/. round 1 PASS; M1 L2 folded
