@@ -4,7 +4,7 @@ title: "worktree.sh base change: split-code-cards.md wording and factory/INDEX.m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/INDEX.md]
 depends_on: [bug-worktree-stale-base]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-30T19:05:32+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # bug-worktree-stale-base.m1-gathered — documents that still describe the old worktree.sh base
@@ -74,3 +76,4 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from `bug-worktree-stale-base` round 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: doc edits done, any-tool.sh green, released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
