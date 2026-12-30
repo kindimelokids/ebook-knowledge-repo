@@ -4,7 +4,7 @@ title: "Render follow-ups: the map's render row gains its third argument, and an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05b-match-the-approved-course-layout]
 milestone: side
@@ -135,3 +135,4 @@ Notes: Scope: app 0df2f74 and 93e4570 (test/render.test.ts only) and knowledge 6
 - 2026-12-30 implementer (session of claim s-Prashants-MacBook-Pro-a20c58c3): built all four ACs, AC3 first; released to review. AC3: each test in `render.test.ts` is bounded by `node:test`'s `timeout` (60 s; real-engine tests 180 s). `afterEach` SIGKILLs only the stand-in pids that the test's stand-ins wrote, and only while `ps` shows the pid still runs that stand-in's script. If the file's process or a hanging stand-in finds its parent gone, it exits. AC4: `timeoutMs` 3 600 000 with the hand limit. AC2: `pageMarks` keeps each run's clip box (W/W* then a path end). AC1 by the architect role: map rows only. `npm test`'s spawnSync still has no timeout (package.json, not this card's module); the per-test bounds make that moot for this file.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). all four ACs built; full suite, tsc, build green; real Typst 49/49, three copies at once
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS pasted; Lows 1-2 into `p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered`; merged as eabbdb5; closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
