@@ -11,13 +11,16 @@
 #            commits nothing: fill every "?" in the table, tick the checklist line, commit.
 # Exit 0: every check passed. 1: a check failed (each failure is named). 2: bad usage or
 # something that could not be read (no such card, not a git worktree, no main branch).
-# Checks, on the diff <origin main>...HEAD of the worktree:
+# Checks, on the diff <base>...HEAD of the worktree. The base is the app's main branch, or on a
+# split-code chain card the chain's tip, as `chain.sh --tip <card-id>` names it, so the parent's
+# commits are not read as this card's (a chain whose tip chain.sh cannot name: exit 2).
 #   (a) every changed file lies under one of the card's `modules:` (module_overlap's rule; a
-#       module written "ebook-app/<path>" is read as "<path>")
+#       module written "ebook-app/<path>" is read as "<path>"); a package-lock.json is under
+#       the module that declares the package.json of its own directory
 #   (b) no line added under src/ builds a `new URL('./...` or `new URL('../...` (any quote,
 #       spaces and line breaks allowed) in a file that uses import.meta.url: the bundler
 #       reads that as an asset to resolve. Comments are not read (line and block, also after
-#       code), nor is code already on main
+#       code), nor is code already on main. Every line a hit starts on is named
 #   (c) tests came first: a commit that touches only test files precedes the first commit
 #       that touches src/ (tests/PENDING does not count as a test file), or a card in
 #       `depends_on:` that is done and has `agent: test-writer` put the tests on main
@@ -47,7 +50,10 @@
 # file's result and the commit of the line. Met is "yes" only if such a test's file passed, "no" if
 # all failed, and "?" with no evidence if no such test names it: the author fills that in.
 # The app's main branch is the one chain_main finds (FACTORY_APP_MAIN, else origin's HEAD).
-# It fetches nothing, and writes nothing but the card, with --write.
+# Paths are read as they are (core.quotepath=off): a non-ASCII name or one with a space.
+# It fetches only on a chain card (chain.sh --tip fetches origin), and writes nothing but the
+# card, with --write: its git runs with --no-optional-locks, so the worktree's index is not
+# refreshed (lib.sh and chain.sh read only commits and refs).
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -75,13 +81,21 @@ card="${loc#*:}"
 [ "$WRITE" -eq 0 ] || grep -q '^## Pre-flight' "$card" \
   || bad "card '$id' has no '## Pre-flight' section to write into (factory/templates/task-card.md has one)"
 [ -d "$wt" ] && git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || bad "'$wt' is not a git worktree"
-g() { git -C "$wt" -c core.quotepath=off "$@"; }   # a path with a non-ASCII byte (₹) is printed as it is
+# A path with a non-ASCII byte (₹) is printed as it is; no optional lock, so the index is not refreshed.
+g() { git --no-optional-locks -C "$wt" -c core.quotepath=off "$@"; }
 CHAIN_REPO="$wt"
 base="$(chain_main)" || bad "no main branch found in '$wt': set FACTORY_APP_MAIN"
 chain_has_ref "$base" || bad "'$base' does not exist in '$wt'"
 
 TMPD="$(mktemp -d)" || bad "cannot make a temp directory"
 trap 'rm -rf "$TMPD"' EXIT
+# A split-code chain card's diff starts at the chain's tip: its parent's commits are not on main.
+rc=0; tip="$(FACTORY_APP_ROOT="$wt" "$(dirname "${BASH_SOURCE[0]}")/chain.sh" --tip "$id" 2>"$TMPD/chain")" || rc=$?
+case "$rc" in
+  0) base="$tip"; chain_has_ref "$base" || bad "chain.sh --tip $id named '$base', which does not exist in '$wt'" ;;
+  3) ;;                          # in no chain: main
+  *) bad "chain.sh --tip $id could not name the chain's tip, so the card's own diff cannot be read: $(sed -n 1p "$TMPD/chain")" ;;
+esac
 LOG="$TMPD/out"; : > "$LOG"
 fails=0
 emit() { printf '%s\n' "$1"; printf '%s\n' "$1" >> "$LOG"; }    # printed, and kept for --write
@@ -102,7 +116,12 @@ n=0
 while IFS= read -r f; do
   [ -n "$f" ] || continue
   ok=1
-  for m in $mods; do module_overlap "$f" "$m" && { ok=0; break; }; done
+  # A lockfile goes with the package.json of its directory: a card that declares one has both.
+  case "$f" in package-lock.json|*/package-lock.json) also="${f%package-lock.json}package.json" ;; *) also="" ;; esac
+  for m in $mods; do
+    module_overlap "$f" "$m" && { ok=0; break; }
+    [ -z "$also" ] || ! module_overlap "$also" "$m" || { ok=0; break; }
+  done
   [ "$ok" -eq 0 ] || { flag a "$f is not under any of the card's modules (modules: ${shown:-none declared})"; n=$((n+1)); }
 done <<EOT
 $changed
@@ -111,7 +130,7 @@ EOT
 
 # (b) a relative new URL added in a changed src/ file that uses import.meta.url.
 # The awk program blanks comments, then looks for the pattern across line breaks, and names
-# the line it starts on when any line it spans was added. It prints nothing, and exits 1,
+# each line a hit starts on when any line it spans was added. It prints nothing, and exits 1,
 # when the file has no import.meta.url outside comments.
 B_AWK='
 BEGIN { n = split(added, a, ","); for (i = 1; i <= n; i++) isadd[a[i] + 0] = 1
@@ -134,9 +153,9 @@ END { if (text !~ /import\.meta\.url/) exit 1
         s = base + RSTART; e = s + RLENGTH - 1
         for (l = 1; l < last && off[l + 1] <= s; l++) ;
         for (m = l; m < last && off[m + 1] <= e; m++) ;
-        for (k = l; k <= m; k++) if (k in isadd) { print l; exit 0 }
+        for (k = l; k <= m; k++) if (k in isadd) { if (!(l in said)) print l; said[l] = 1; found = 1; break }
         base += RSTART; rest = substr(rest, RSTART + 1) }
-      exit 1 }'
+      exit !found }'
 n=0
 while IFS= read -r f; do
   case "$f" in src/*) ;; *) continue ;; esac
@@ -145,8 +164,12 @@ while IFS= read -r f; do
              c = split(r, p, ","); from = p[1] + 0; cnt = (c > 1) ? p[2] + 0 : 1
              for (i = 0; i < cnt; i++) printf "%d,", from + i }')"
   at="$(g show "HEAD:$f" 2>/dev/null | awk -v added="$addl" "$B_AWK")" || continue
-  flag b "$f:$at adds a relative new URL(...) and the file uses import.meta.url: use join(dirname(fileURLToPath(import.meta.url)), ...)"
-  n=$((n+1))
+  while IFS= read -r l; do
+    flag b "$f:$l adds a relative new URL(...) and the file uses import.meta.url: use join(dirname(fileURLToPath(import.meta.url)), ...)"
+    n=$((n+1))
+  done <<EOL
+$at
+EOL
 done <<EOT
 $changed
 EOT
@@ -177,7 +200,7 @@ else flag c "no commit touching only test files precedes the first commit that t
 
 # (d) skipped, exclusive or unfinished tests, TODO and FIXME added under src/ test/ tests/
 hits="$(g diff -U0 --no-renames "$base...HEAD" -- src test tests | awk '
-  /^\+\+\+ / { f = substr($0, 7); next }
+  /^\+\+\+ / { f = substr($0, 7); sub(/\t$/, "", f); next }   # git ends a path with a space in a tab
   /^@@ / { match($0, /\+[0-9]+/); ln = substr($0, RSTART + 1, RLENGTH - 1) + 0; next }
   /^\+/ { line = substr($0, 2)
           if (line ~ /\.(only|skip|todo)[[:space:]]*(\(|\.each)|(^|[{,[:space:]])(only|skip|todo)[[:space:]]*:[[:space:]]*true|TODO|FIXME/) printf "%s:%d: %s\n", f, ln, line

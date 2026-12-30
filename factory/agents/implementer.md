@@ -59,7 +59,6 @@ Load nothing else. The card's `Files to load` is the whole budget.
    it again. It writes into the card's Pre-flight its output, the review tier and the AC table from the
    test run, and a handoff line. Fill only what it could not derive (each `?`), walk the checklist, tick
    its line, commit. It does not replace the review.
-   On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed.
 7. Push, and wait for the branch's full-suite CI run to show Success on the head you send (read its run page,
    `actions?query=branch%3Acard%2F<id>`; name the run in Pre-flight). Then release to `review/`. After PASS or a
    split, follow `factory/standards/definition-of-done.md` §Closing order: after a PASS,

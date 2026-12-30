@@ -88,6 +88,14 @@ Paragraph amounting rules"
 n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pf-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF2
 $NEAR_TITLES
 EOF2
+# p0f-66.m1 AC1: a split-code chain (a closed root, its open fix card), and one whose root has no branch on origin
+make_card done pc-root repo=ebook-app agent=implementer 'modules=[src/mod, src/other, test/mod]' </dev/null
+make_card in-progress pc-root.f1-fix repo=ebook-app parent=pc-root 'modules=[src/mod, test/mod]' </dev/null
+make_card done pc-gone repo=ebook-app agent=implementer 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pc-gone.f1-fix repo=ebook-app parent=pc-gone 'modules=[src/mod, test/mod]' </dev/null
+# p0f-66.m1 AC3: a card that declares package.json, at the root or deeper
+make_card in-progress pl repo=ebook-app 'modules=[ebook-app/package.json, src/mod, test/mod]' </dev/null
+make_card in-progress pl-demo repo=ebook-app 'modules=[demo/package.json, src/mod, test/mod]' </dev/null
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -618,6 +626,140 @@ for doc in standards/review-loop.md agents/reviewer-code.md; do
     for m in orders src/app/new src/app/orders catalog ledger edits fixes account-closure library blob-store price quote credits rupee; do
       printf "%s" "$d" | grep -q -- "$m" || { echo "missing: $m"; exit 1; }; done' _ "$FACTORY_DIR/$doc"
   check "f1 AC5 $doc stays at most 300 lines"            test "$(wc -l < "$FACTORY_DIR/$doc")" -le 300
+done
+
+echo "== p0f-66.m1 AC1: a split-code chain card reads its diff from the chain's tip =="
+# The root's branch: its tests first, then source in and out of the fix card's modules.
+branch pc-root
+put test/mod/root.test.ts 'it("root", () => {});'; commit "root: tests first"
+put src/mod/root.ts 'export const r = 1;'; put src/other/root-only.ts 'export const o = 1;'; commit "root: impl"
+git -C "$W" push -q origin HEAD:refs/heads/card/pc-root || abort "push card/pc-root"
+git -C "$W" fetch -q origin || abort "fetch"
+# from-tip <name>: a clean branch at the chain's tip
+from_tip() { git -C "$W" checkout -q -f -B "$1" origin/card/pc-root && git -C "$W" clean -qfd; }
+from_tip fix-no-tests
+put src/mod/fix.ts 'export const f = 1;'; commit "fix: impl, no tests of its own first"
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "m1 AC1 the diff is read from the chain's tip"   says "origin/card/pc-root...HEAD"
+check "m1 AC1 (a) a file only the parent changed is not named" silent "FAIL (a)"
+check "m1 AC1 (c) the parent's test-first commit does not count for the fix card" says "FAIL (c)"
+check "m1 AC1 ... so it exits 1"                       exits 1 "$A" pre-review pc-root.f1-fix "$W"
+from_tip fix-good
+put test/mod/fix.test.ts 'it("fix", () => {});'; commit "fix: tests first"
+put src/mod/fix.ts 'export const f = 1;'; commit "fix: impl"
+check "m1 AC1 a fix card with its own tests first: exits 0" exits 0 "$A" pre-review pc-root.f1-fix "$W"
+check "m1 AC1 ... and its (c) names its own test commit" says "PASS (c) a test-only commit ($(git -C "$W" rev-parse --short HEAD~1))"
+branch m1-plain
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+run "$A" pre-review pr "$W" || true
+check "m1 AC1 a card in no chain still reads from main" says "origin/master...HEAD"
+check "m1 AC1 a chain whose tip cannot be found: exits 2" exits 2 "$A" pre-review pc-gone.f1-fix "$W"
+check "m1 AC1 ... and says chain.sh --tip could not name it" says "chain.sh --tip pc-gone.f1-fix"
+check "m1 AC1 implementer.md no longer excuses a FAIL caused by the parent" \
+  bash -c '! grep -q "caused only by the parent" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+
+echo "== p0f-66.m1 AC2: (b) reads past // and /* inside a string =="
+for form in "const api = 'https://api.example/'; const m = new URL('./migrations', import.meta.url);" \
+  'const api = "https://api.example/"; const m = new URL("./migrations", import.meta.url);' \
+  'const api = `https://api.example/`; const m = new URL(`./migrations`, import.meta.url);' \
+  "const g = '/*'; const m = new URL('./x', import.meta.url);"; do
+  branch b-str
+  put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+  put src/mod/b.ts "$form"; commit "impl"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC2 form: $form" says "FAIL (b) src/mod/b.ts:1 "
+done
+
+echo "== p0f-66.m1 AC3: package.json declared covers its package-lock.json =="
+branch lock
+put test/mod/l.test.ts 'it("l", () => {});'; commit "tests"
+put package.json '{"name":"x"}'; put package-lock.json '{"lockfileVersion":3}'; commit "a dependency"
+check "m1 AC3 package.json declared: its lockfile passes (a)" exits 0 "$A" pre-review pl "$W"
+run "$A" pre-review pr "$W" || true
+check "m1 AC3 neither declared: both are named"        says "FAIL (a) package-lock.json"
+check "  ... package.json too"                         says "FAIL (a) package.json"
+branch lock-demo
+put test/mod/l.test.ts 'it("l", () => {});'; commit "tests"
+put demo/package.json '{"name":"d"}'; put demo/package-lock.json '{"lockfileVersion":3}'; commit "a demo dependency"
+check "m1 AC3 demo/package.json declared: demo/package-lock.json passes" exits 0 "$A" pre-review pl-demo "$W"
+run "$A" pre-review pl "$W" || true
+check "m1 AC3 the root package.json does not cover demo/'s lockfile" says "FAIL (a) demo/package-lock.json"
+branch lock-other
+put test/mod/l.test.ts 'it("l", () => {});'; commit "tests"
+put demo/package-lock.json '{"lockfileVersion":3}'; commit "a lockfile in another directory"
+run "$A" pre-review pl-demo "$W" || true
+check "m1 AC3 a lockfile needs the package.json of its own directory" silent "FAIL (a) demo/package-lock.json"
+run "$A" pre-review pl "$W" || true
+check "  ... and root package.json alone does not cover it" says "FAIL (a) demo/package-lock.json"
+
+echo "== p0f-66.m1 AC4: (b) names every hit in a file =="
+branch b-two
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+printf '%s\n' "export const dir = new URL('./migrations', import.meta.url);" \
+  "export const seed = new URL('./seed.json', import.meta.url);" "export const n = 1;" \
+  "export const a = new URL('./a', import.meta.url), b = new URL('./b', import.meta.url);" > "$W/src/mod/b.ts"; commit "impl"
+run "$A" pre-review pr "$W" || true
+check "m1 AC4 the first hit is named"                  says "FAIL (b) src/mod/b.ts:1 "
+check "m1 AC4 the second hit is named too"             says "FAIL (b) src/mod/b.ts:2 "
+check "m1 AC4 a line with two hits is named once"      test "$(grep -c 'FAIL (b) src/mod/b.ts:4 ' "$TMP/out")" -eq 1
+check "m1 AC4 three lines, three failures"             says "FAIL pre-review pr: 3 problem(s)"
+
+echo "== p0f-66.m1 AC5: the worktree's index is left as it was =="
+mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
+branch idx
+put test/mod/i.test.ts 'it("i", () => {});'; commit "tests"
+git -C "$W" status --porcelain >/dev/null; sleep 1
+touch "$W/src/mod/old.ts"
+before="$(mtime "$W/.git/index")"; sleep 1
+run "$A" pre-review pr "$W" || true
+check "m1 AC5 the run passes"                          says "OK pre-review pr"
+check "m1 AC5 .git/index's mtime is unchanged after a run on a touched file" equal "$before" "$(mtime "$W/.git/index")"
+run "$A" pre-review pr "$W" --tests --runner true || true
+check "m1 AC5 ... also with --tests"                   equal "$before" "$(mtime "$W/.git/index")"
+check "m1 AC5 the header no longer says it writes nothing at all" \
+  bash -c '! grep -q "^# It fetches nothing, and writes nothing" "$1"' _ "$FACTORY_DIR/scripts/pre-review.sh"
+
+echo "== p0f-66.m1 AC6: a non-ASCII name and a name with a space =="
+for f in "src/mod/café.ts" "src/mod/my a.ts"; do
+  branch odd-a
+  put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+  put "$f" 'export const a = 1;'; commit "impl"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (a) $f under a module passes"          says "PASS (a)"
+done
+for f in "src/other/café.ts" "src/other/my a.ts"; do
+  branch odd-a-out
+  put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+  put "$f" 'export const a = 1;'; commit "impl"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (a) $f outside is named by its real name" says "FAIL (a) $f is not under"
+done
+for f in "src/mod/café.ts" "src/mod/my b.ts"; do
+  branch odd-b
+  put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+  put "$f" "const m = new URL('./migrations', import.meta.url);"; commit "impl"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (b) $f is read, by its real name"      says "FAIL (b) $f:1 "
+done
+for t in "test/mod/café.test.ts" "test/mod/my c.test.ts"; do
+  branch odd-c
+  put "$t" 'it("c", () => {});'; commit "tests"
+  put src/mod/c.ts 'export const c = 1;'; commit "impl"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (c) $t first is a test-only commit"    says "PASS (c)"
+done
+for f in "src/mod/café.ts" "src/mod/my c.ts"; do
+  branch odd-c-src
+  put "$f" 'export const c = 1;'; commit "impl"
+  put test/mod/c.test.ts 'it("c", () => {});'; commit "tests after"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (c) $f before the tests is source"     says "FAIL (c)"
+done
+for t in "test/mod/café.test.ts" "test/mod/my d.test.ts"; do
+  branch odd-d
+  put "$t" "it.only('x', () => {});"; commit "tests"
+  run "$A" pre-review pr "$W" || true
+  check "m1 AC6 (d) $t is named by its real name, then the line" says "FAIL (d) added $t:1: "
 done
 
 echo "== bad use =="
