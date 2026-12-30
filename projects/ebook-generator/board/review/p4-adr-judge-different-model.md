@@ -4,7 +4,7 @@ title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tie
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T22:51:07+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -115,6 +115,8 @@ Notes:
 - Closing on a comment-only edit is acceptable (fails closed, recorded), though every judge-file deploy closes all paying tiers until a ~630-call run passes.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 `p2-q1-judge-lists-every-error`: seeded by its AC4, as `p4-adr-judge-other-provider`; re-seeded under this
@@ -124,3 +126,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). ADR 0015 written, awaiting reviewer-architecture round 1
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to in-progress/. round 1 FAIL (1 High), fixing
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 2). round 1 fixed (High 1, Mediums 2-3, Lows 4-7), awaiting round 2
