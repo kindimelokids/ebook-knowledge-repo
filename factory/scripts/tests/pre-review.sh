@@ -34,6 +34,7 @@ ACS='## Acceptance criteria
 - Round 1: pending'
 printf '%s\n' "$ACS" | make_card in-progress pt repo=ebook-app 'title=Show the author name on the form' 'modules=[ebook-app/src/mod, ebook-app/test/mod, ebook-app/test/helpers/h.ts]'
 printf '%s\n' "$ACS" | make_card review pt-review repo=ebook-app 'modules=[src/mod, test/mod]'
+printf '%s\n' "$ACS" | make_card in-progress p6-f99-01-words repo=ebook-app 'modules=[src/mod, test/mod]'
 make_card in-progress pt-bill repo=ebook-app 'title=Show a total' 'modules=[src/mod, test/mod, src/modules/billing]' </dev/null
 make_card in-progress pt-del repo=ebook-app 'title=Delete a book from the library' 'modules=[src/mod, test/mod]' </dev/null
 make_card in-progress pt-acct repo=ebook-app 'title=Keep the account name' 'modules=[src/mod, test/mod]' </dev/null
@@ -61,6 +62,7 @@ printf "export const h = 1;\n" > "$APPSRC/test/helpers/h.ts"
 printf "import { h } from './helpers/h.ts';\ntest('helped', () => {});\n" > "$APPSRC/test/helped.test.ts"
 printf "import { a } from '../../src/mod/a.ts';\ntest('pending', () => {}); // FAILME\n" > "$APPSRC/tests/f98/p.test.ts"
 printf 'x\ntests/f98 p6-later\n' > "$APPSRC/tests/PENDING"
+printf "test('AC1 — an older card on main', () => {});\n" > "$APPSRC/test/mod/main-ac.test.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -351,6 +353,15 @@ check "AC2 AC1: its test, file:line, passed, and the commit that added it" says 
 check "AC2 AC2: found by its id, though more follows it" says "| AC2 | \`test/mod/new.test.ts:2\`"
 check "AC2 AC12's test is not taken for AC1"           silent "| AC1 | \`test/mod/new.test.ts:3\`"
 check "AC2 AC3: no test names it, so nothing is ticked" says "| AC3 | ? | ? |"
+check "AC2 a test on main that names AC1 is no evidence of this card" silent "main-ac.test.ts:1"
+branch t-own
+printf '%s\n' "test('AC1 — the card\\'s words show', () => {});" "test('p6-f99-01 AC2: it refuses', () => {});" \
+  "test('AC2 — another card in the same file', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+run "$A" pre-review p6-f99-01-words "$W" --tests || true
+check "AC2 a name with an escaped quote is read whole"  says "AC1 — the card's words show (pass,"
+check "AC2 a name with the card's short id is evidence" says "\`test/mod/new.test.ts:2\` p6-f99-01 AC2: it refuses"
+check "  ... and then only such names"                  silent "test/mod/new.test.ts:3"
 check "AC2 the tests-first commits are named"          says "$TC"
 check "AC2 the head commit is named"                   says "$HC"
 branch t-fail2
