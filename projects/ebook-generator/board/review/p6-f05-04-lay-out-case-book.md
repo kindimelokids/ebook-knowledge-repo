@@ -48,12 +48,14 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `langua
 
 ## Acceptance criteria
 
-- [x] AC1 — Given valid case content in English and in Hindi, when it is composed and rendered, then its pages come in
+- [ ] AC1 — Given valid case content in English and in Hindi, when it is composed and rendered, then its pages come in
   feature-05 AC1's order, the disclaimer page in the case theme when the content holds one (AC8;
   the theme's §Disclaimer page); the contents lists every chapter and every case under it with its page (D9); each chapter's
   title sits in a bar at the top of its first case page with no opener page, its extras after its last case (D2,
   AC18's order); each case fills exactly one page: its title, one photo and the seven parts in order; the answer key
   groups each chapter's answers under its title (AC20); the page is A4 (AC24) and no page is blank (AC2).
+  Unticked at the split: a case table's column names are not printed (round 2 finding 1), moved to
+  `p6-f05-04-lay-out-case-book.f1-case-table-shape`.
 - [x] AC2 — Given `caseHeadingSet` `medical` and `general`, then the seven headings are feature-05 AC13's set, in the
   book's language, from `languages` (English and Hindi added by this card); a heading key with no wording for the
   book's language fails naming the key, never falling back to another language.
@@ -257,3 +259,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: Medium 2, Medium 3 and Lows 4-5 filed verbatim as `p6-f05-04-lay-out-case-book.m2-running-head-width`, `.m3-chapter-title-overflow-target`, `.m4-band-limit-and-cell-gap-tests`; Medium 3 also recorded in `p6-f05-09-attempt-makes-every-type` §Handoff log as a known input. Branch `card/p6-f05-04-lay-out-case-book` (head `ff25f06`) left unmerged for the chain (split-code-cards.md).
