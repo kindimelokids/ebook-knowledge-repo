@@ -68,24 +68,30 @@ Hindi"; the English pseudocode worksheet is accepted in 1 call.
 
 ## Acceptance criteria
 
-- [ ] AC1 — **Prompt.** For a book whose script is not Latin, the chapter prompt tells the model to put every code fragment in
+- [x] AC1 — **Prompt.** For a book whose script is not Latin, the chapter prompt tells the model to put every code fragment in
       single backticks: inline code in a sentence, and a whole code line in an extra, a worksheet item or an MCQ option. A
       Latin-script book's prompt is unchanged. Shown by a test on the prompt the fake adapter receives.
-- [ ] AC2 — **Check.** In a worksheet and in MCQs the language check drops only the text inside backtick spans; everything
+  Evidence: `prompts/chapter.ts` adds `markingLine` when `marksCode(profile)` (script not `Latn`, `marked-code.ts`): "Put every piece of code in single backticks, as in `print(x)` or `=SUM(A1:A5)`: code inside a sentence, and a whole line of code as a worksheet item or an MCQ option. The backticks are the one mark allowed; only code goes in them, and every other word is in Hindi." Test `AC1 (marked code)`: the Hindi prompt has it, the English prompt has no `backtick`.
+- [x] AC2 — **Check.** In a worksheet and in MCQs the language check drops only the text inside backtick spans; everything
       outside them is counted as written, with no shape guessing. The head and operand heuristics (`program-code.ts`) are gone.
       Abuse is refused: a text wholly in backticks where prose goes (a worksheet's title or instructions, an MCQ's question or
       explanation) counts whole, and a group with nothing outside backticks counts whole. Titles, headings and running text keep
       their current rules.
-- [ ] AC3 — **Re-ask.** When a worksheet or MCQs fail, the re-ask names the backtick rule. Shown with the fake adapter: unmarked
+  Evidence: `checks.ts` `chapterGroups` gives `extras.worksheet` and `extras.mcqs` as placed texts (`PLACED`): title, instructions, question and explanation where prose goes; items (labels, options, cells) and options where code goes. `placedLetters` drops only marked spans and counts every other letter as written (no quote, formula or ALL-CAPS rule there); a wholly marked text where prose goes counts whole, and a group with nothing outside its marks counts whole. `program-code.ts` deleted. Tests: marked English instructions, a whole worksheet in backticks, items-only marked English, a marked English question over Hindi options, a marked English explanation: refused; English around marked code and an English title over marked Hindi: refused; an unmarked formula, function name or code line counts as written; chapter title and headings in backticks refused, a Hindi paragraph with marked code kept (titles, headings and running text keep their rules).
+- [x] AC3 — **Re-ask.** When a worksheet or MCQs fail, the re-ask names the backtick rule. Shown with the fake adapter: unmarked
       code is refused, the second prompt carries the rule, and the answer with its code in backticks is accepted in 2 calls.
-- [ ] AC4 — **Output.** After the check the writer strips the backticks: the chapter it returns, and its word count, hold no
+  Evidence: a failing worksheet or MCQs gets "…write all of it in the Devanagari script, and put each piece of program code in single backticks, as in `print(x)`: only what is in backticks is left out" (`MARKING_RULE`); other groups' re-asks are as before. Test `AC3 (marked code)` with the fake adapter: unmarked code worksheet and MCQs refused, the second prompt carries the rule, the marked answer accepted (2 calls), returned labels unmarked; an English title's re-ask has no backtick.
+- [x] AC4 — **Output.** After the check the writer strips the backticks: the chapter it returns, and its word count, hold no
       backtick span, so everything downstream is unchanged. A Latin-script book's text is returned as written.
-- [ ] AC5 — **Tests, written first.** Every text from the chain's review verdicts (`.f2-code-in-extras` rounds 1-2,
+  Evidence: `index.ts` returns `unmarked(part)` for a book that marks code, and counts its words after. Test `AC4 (marked code)`: no backtick anywhere in the returned chapter; intro, labels and options as written without marks; `words` equals the words of the returned part; an English chapter's backticks are kept as written.
+- [x] AC5 — **Tests, written first.** Every text from the chain's review verdicts (`.f2-code-in-extras` rounds 1-2,
       `.f1-colon-lines-and-property-reads` rounds 1-2, risk-006 rounds 1-2), wrapped as a correct model would wrap it, is
       accepted; their English, unwrapped, is refused; English in backticks in a whole field is refused; the re-ask path is
       covered. They fail at `507826e`.
-- [ ] AC6 — **Scope.** Changes stay in `ebook-app/src/modules/writer` and `ebook-app/test/writer.test.ts` (the prompt lives in
+  Evidence: tests `50c7699`, `fd3c2af` before code `2625660`; 10 of 93 fail on the old code (program-code.ts in place), 93/93 pass at head. 196 lines of code from the six verdicts and the tests they became (Python, JS, Excel), each marked and alone under the title अभ्यास: accepted. 10 worksheets (the reviews' Python, JS, blocks, loops, search, errors, files, literals, JS loop worksheets, and an inline one) and 9 MCQ sets marked: accepted in 1 call. 115 English texts (round 1 marks, headers, operator heads, round 2's `and`/`or` heads, laid-out-as-code English, joined sentences) unmarked, each alone: refused; the reviews' pseudocode worksheets and 4 MCQ sets: refused. The Excel MCQ test of an earlier card now marks its function names.
+- [x] AC6 — **Scope.** Changes stay in `ebook-app/src/modules/writer` and `ebook-app/test/writer.test.ts` (the prompt lives in
       `src/modules/writer/prompts/`, checked 2026-12-30).
+  Evidence: `pre-review.sh` (a) PASS; the diff is `src/modules/writer/{checks.ts,index.ts,marked-code.ts,program-code.ts (deleted),prompts/chapter.ts}` and `test/writer.test.ts`.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -110,7 +116,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2026-12-30, 3 items fixed (two mutants survived: a question or an explanation taken as a code place; tests added before the code. The marked-span pattern's `\n` guard was untestable, as the schema refuses line breaks: removed).
+- Branch `card/risk-006-operator-pseudocode-heads.f1-marked-code`, head `2625660`, cut from `chain.sh --tip` = `origin/card/risk-006-operator-pseudocode-heads` (`507826e`, `--no-track`); pushed. Commits: tests `50c7699` (failing), `fd3c2af`; code `2625660`.
+- `npx tsc --noEmit` exit 0; `test/writer.test.ts` 93/93. Full suite locally (the chain branch has no CI), `--test-concurrency=1`, AI keys empty: `npm test` 445 tests, 445 pass, 0 fail, 0 skipped (474 at the parent's head, less its 122 writer tests, plus these 93). `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`).
+- 20 mutants, each applied and reverted, each fail at least one test (code place counts whole 5, prose place drops whole marks 1, no whole-group fallback 1, marks not dropped 6, no rule in re-ask 1, rule in every re-ask 1, no unmarking 2, unmark a Latin book 1, no prompt line 1, prompt line for Latin 2, options as prose 3, items as prose 3, title as code place 1, explanation as code place 1, question as code place 1, old rules on worksheet 1, no placed groups 5, no unmark in arrays 16, unmark drops code 2).
+- `pre-review.sh` final output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review risk-006-operator-pseudocode-heads.f1-marked-code: all checks passed
+  ```
 
 ## Review
 
@@ -123,3 +141,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: created by split.sh from risk-006-operator-pseudocode-heads round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: Highs 1-2 verbatim, reproduction, the marked-code approach and its ACs (coordinator direction, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: branch at the chain tip (507826e). Built test-first on the marked-code approach. Decisions (owner-delegated 2026-12-30: recommended option): in a worksheet and MCQs no other rule applies outside the marks, so Excel's formula and ALL-CAPS rules no longer leave anything out there (the prompt names `=SUM(A1:A5)`; the earlier Excel MCQ test now marks its function names); a text wholly marked counts whole only where prose goes, and a group with nothing outside its marks counts whole; the re-ask names the rule only for those two groups. Residual risks: a model that marks English as code in an item or option is trusted (the approach); a JS template literal's own backticks split a span (`const s = `hi``); a model that ignores the rule costs a re-ask, now one it can meet; outline and back cover are not asked to mark and are not unmarked. Likely also closes `risk-006-operator-pseudocode-heads.m1-js-and-plain-lines` (its lines, marked, are in this card's tests) and `.f2-code-in-extras.m1-gathered` findings 4-5 (marked strings and comments are dropped). node_modules cloned from another worktree. Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
