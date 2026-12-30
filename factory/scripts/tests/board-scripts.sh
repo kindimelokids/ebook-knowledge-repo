@@ -130,6 +130,7 @@ rv_card rv-path '`factory/agents/reviewer-code.md`, Opus 5.5 at `high`.' reviewe
 rv_card rv-accept '`reviewer-spec`, Opus 5.5 at `xhigh`.' reviewer=reviewer-design
 rv_card rv-nofield '`reviewer-plan`, Opus 5.5 at `high`.'
 rv_card rv-noline 'none named'
+twice_failed | make_card review rv-bare claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
 # p0f-44: a fence that is closed again can still hide a round.
 { printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
 # p0f-57: the closure that release.sh --folded writes, and a card with no closing record.
@@ -727,6 +728,8 @@ check "bug-split-sh-reviewer-field AC1 no reviewer: field: split" run "$A" split
 check "bug-split-sh-reviewer-field AC1 ... the first agent on the line, not the effort" reviewer_is "$A/$BOARD_REL/todo/rv-nofield.f1-rvslug.md" reviewer-plan
 check "bug-split-sh-reviewer-field AC1 no field and no agent on the line: split" run "$A" split rv-noline rvslug
 check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-noline.f1-rvslug.md" reviewer-code
+check "bug-split-sh-reviewer-field AC1 no field and no line at all: split" run "$A" split rv-bare rvslug
+check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-bare.f1-rvslug.md" reviewer-code
 unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
@@ -1116,7 +1119,7 @@ check "44 AC2 ... and is not left on disk"              test ! -e "$T44/risky.f1
 : > "$A/.git/info/exclude"
 check "44 AC2 ... so the split works afterwards"        run "$A" split --accept risky slug
 check "44 AC6 a risk card asks for every checklist"     grep -q 'Checked against .*(two kinds: name both) on' "$(ls "$T44"/risk-*-slug.md | tail -n 1)"
-check "44 AC6 the steps name both places"               says "in both places"
+check "44 AC6 the steps name all three places"         says "in all three places, the reviewer: field, the Pre-flight line and"
 
 my() { FACTORY_SESSION=me "$@"; }            # the owner named on the seeded cards
 check "44 AC5 a round hidden by a closed fence: todo"   my refused "$A" release hidden-2 todo

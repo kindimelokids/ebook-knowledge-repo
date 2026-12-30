@@ -42,9 +42,16 @@ repo="$(fm_get "$src" repo)";    [ -n "$repo" ] || repo=knowledge-repo
 agent="$(fm_get "$src" agent)";  [ -n "$agent" ] || agent=implementer
 # The defect is in what the parent changed, so the new card holds the same modules.
 modules="$(fm_list "$src" modules | tr -s ' \n' '  ' | sed -e 's/^ *//' -e 's/ *$//' -e 's/  */, /g')"
+# The reviewer is the parent's frontmatter 'reviewer:' field. A card without one
+# falls back to the first backticked word of its 'Reviewer agent:' line (the line
+# can go on with an effort, "Opus 5.5 at `high`", which is never the agent), and
+# then to reviewer-code. A path or '.md' is cut to the agent's name; anything that
+# is still not a reviewer-<kind> name is not used.
 # "|| true": a card that names no reviewer must reach the default below, not end
 # the script without a word.
-reviewer="$(grep -m1 'Reviewer agent:' "$src" | sed -e 's/.*`\(.*\)`.*/\1/' || true)"
+reviewer_name() { sed -e 's|.*/||' -e 's/\.md$//' | grep -E '^reviewer-[a-z0-9-]+$' || true; }
+reviewer="$(fm_get "$src" reviewer | tr -d "\"'" | reviewer_name)"
+[ -n "$reviewer" ] || reviewer="$({ grep -m1 'Reviewer agent:' "$src" || true; } | sed -n -e 's/^[^`]*`\([^`]*\)`.*/\1/p' | reviewer_name)"
 [ -n "$reviewer" ] || reviewer=reviewer-code
 
 # What is left to do by hand, in the order that keeps the parent honest.
@@ -55,8 +62,9 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   say "  1. fill in every <...> in the new card(s) but the date and count of the Pre-flight line,"
   say "     which are for whoever takes the card. The finding goes in word for word:"
   for p in "$@"; do say "       ${p#$KR_ROOT/}"; done
-  say "     Their reviewer was copied from this card. Name the one for what the finding is"
-  say "     about, in both places, the Pre-flight line and 'Reviewer agent:':"
+  say "     Their reviewer was copied from this card's reviewer: field. Name the one for what the"
+  say "     finding is about, in all three places, the reviewer: field, the Pre-flight line and"
+  say "     'Reviewer agent:':"
   say "     definition-of-done.md, Which gate applies"
   [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
   say "  $((i+1)). record any Medium/Low findings: the known-issues list on a product document card"
@@ -97,6 +105,7 @@ id: $rid
 title: Accepted limitation — $slug
 phase: $phase
 agent: $agent
+reviewer: $reviewer
 status: todo
 modules: [$modules]
 depends_on: []
@@ -202,6 +211,7 @@ id: $cid
 title: Fix surviving finding — $slug
 phase: $phase
 agent: $agent
+reviewer: $reviewer
 status: todo
 modules: [$modules]
 depends_on: []
