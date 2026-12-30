@@ -4,7 +4,7 @@ title: "A book is checked as a whole: one set of conventions, no contradictions,
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T22:50:30+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -172,6 +172,8 @@ Notes:
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
@@ -186,3 +188,4 @@ Notes:
 - 2026-12-30 spec-writer (Opus 5.5 `high`, s-Prashants-MacBook-Pro-ab3cb2d4): round 1 FAIL (High 1, Mediums 2-8, Lows
   9-12) recorded verbatim; all fixed or folded as the coordinator directed (Pre-flight, round 1 fix); M8 to
   `known-issues-f04-part2.md`. Released for round 2.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 2). round 1 fix
