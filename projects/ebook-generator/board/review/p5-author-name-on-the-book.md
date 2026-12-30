@@ -4,7 +4,7 @@ title: "Plan whose name is on the book: an author name from the order to cover.a
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/INDEX.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f02-18-author-name-on-the-form.md, projects/ebook-generator/board/todo/p6-f02-17-local-order-makes-the-book.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-12-order-record.md, projects/ebook-generator/board/todo/p6-f01-02-google-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f08-12-download-the-pdf-locally.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered.md]
 depends_on: []
 milestone: A
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-30T07:10:11+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-author-name-on-the-book — Whose name is on the book
@@ -105,3 +107,4 @@ routed to `known-issues-plans.md` §9 rows 7-9 (the map-sync owner). Left open: 
   map rows routed (`known-issues-plans.md` §9 rows 7-9); `milestones.md`, INDEX counts and HANDOFF §Decisions updated.
   `known-issues-rule.sh` and the cleanup INDEX drift check pass. Seen, not fixed (outside this card): side cards
   `p6-f03-17a…m1` and `p6-f03-17c…m1` hold `src/worker` and do not wait behind `p6-f03-17`, A's step 4.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). planning done; pre-flight and plan on the card
