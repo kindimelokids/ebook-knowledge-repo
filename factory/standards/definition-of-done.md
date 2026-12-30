@@ -72,11 +72,11 @@ only that a marker is present; the last column is yours to check.
 
 `split.sh` writes the last two markers. Never add one by hand to get a card closed.
 
-**A fourth closure, outside review: folded.** A product document card's Medium/Low follow-up whose content now
-lives in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards)) is never claimed or
-reviewed. `release.sh --folded <list> -m 'folded into <list-name>' <card-id>...` moves it from `todo/` to
-`done/` and writes `## Review — outcome: FOLDED into <list>`. The script checks that the list exists and holds
-the card's id; the other gates do not apply, since nothing was built.
+**A fourth closure, outside review: folded.** A product document card's Medium/Low follow-up whose content now lives
+in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards)) is never claimed or reviewed.
+`release.sh --folded <list> -m 'folded into <list-name>' <card-id>...` moves it from `todo/` to `done/` and writes
+`## Review — outcome: FOLDED into <list>`. The script checks that the list exists and holds the card's id, and refuses a code
+card, a factory card (phase 0, or a module in `factory/`, `AGENTS.md` or `CLAUDE.md`) and a phase 6-8 card. No other gate applies.
 
 **Items a surviving finding breaks.** On a split or accepted closure, an acceptance criterion or gate item that
 fails *only* because of a surviving finding does not hold the card back. Leave it unticked and write the id of

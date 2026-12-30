@@ -19,10 +19,30 @@
 # Folding (a different form: it takes a list, not a destination):
 #   release.sh --folded <known-issues-list> -m "folded into <list-name>" <card-id>...
 #   todo -> done   the cards' content now lives in the named known-issues-*.md, which
-#                  must exist and hold each id. Unclaimed document cards only. One
+#                  must exist and hold each id. Unclaimed product document cards only
+#                  (phase 1-5): never a code card, a factory card (phase 0, or a module
+#                  in factory/, AGENTS.md or CLAUDE.md) or a phase 6-8 card, whose
+#                  follow-ups stay cards (standards/review-loop.md, Follow-up cards). One
 #                  commit and one push for all the ids; any refusal moves none.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+# fold_refusal <card-file>: why a card may not be folded, or nothing. Only a product
+# document card's follow-up is folded (review-loop.md, Follow-up cards). A card with no
+# numeric phase is judged by its repo and modules alone.
+fold_refusal() {
+  local f="$1" phase m mods
+  ! is_code_card "$f" || { echo "it changes the app repo; code is never folded into a list"; return; }
+  mods="$(fm_list "$f" modules)" || { echo "its 'modules' list cannot be read whole, so it may be a factory card"; return; }
+  phase="$(fm_get "$f" phase)"
+  [ "$phase" != 0 ] || { echo "it is a factory card (phase 0); its follow-up stays a card"; return; }
+  while IFS= read -r m; do
+    m="${m#./}"; while [ "${m%/}" != "$m" ]; do m="${m%/}"; done
+    case "$m" in factory|factory/*|AGENTS.md|CLAUDE.md)
+      echo "it is a factory card (module '$m'); its follow-up stays a card"; return ;; esac
+  done <<< "$mods"
+  case "$phase" in 6|7|8) echo "it is a phase $phase card (code, end-to-end, operations or investigation); its follow-up stays a card" ;; esac
+}
 
 # --- folded: todo/ -> done/ for a card whose content is in a known-issues list ------
 # Refuses before it changes anything, so a bad id in a long list moves nothing.
@@ -67,7 +87,8 @@ if [ "${1:-}" = "--folded" ]; then
     [ "${loc%%:*}" = todo ] || die "card '$ID' is in ${loc%%:*}/; only an unclaimed todo/ card can be folded"
     f="${loc#*:}"
     [ -z "$(fm_get "$f" claimed_by)" ] || die "card '$ID' is claimed by '$(fm_get "$f" claimed_by)'; a claimed card is not folded"
-    ! is_code_card "$f" || die "card '$ID' changes the app repo; code is never folded into a list"
+    why="$(fold_refusal "$f")"
+    [ -z "$why" ] || die "card '$ID' is not folded: $why (standards/review-loop.md, Follow-up cards)"
     esc="$(printf '%s' "$ID" | sed 's/[][\.*^$/+?(){}|]/\\&/g')"
     grep -qE "(^|[^A-Za-z0-9._-])${esc}(\.?($|[^A-Za-z0-9._-]))" "$lpath" \
       || die "'$lname' does not hold the id '$ID', so its content is not folded there"
