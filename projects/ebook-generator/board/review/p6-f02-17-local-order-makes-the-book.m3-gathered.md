@@ -86,6 +86,24 @@ Head `35a318f` (tests first at `695b297`), branch `card/p6-f02-17-local-order-ma
 
 - Reviewer agent: `reviewer-code`
 
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/jobs/index.ts:3 (new export `DEFAULT_POLLING_SECONDS`) vs architecture/module-map.md `jobs` row | The `jobs` public surface now has an export (`DEFAULT_POLLING_SECONDS`), and `composition.ts` now keeps its compositions by `globalThis` and stops every kept one under dev. The module-map `jobs` and `app` rows describe neither. The card did not declare a map edit, so this is map drift, not a code defect. | A reader of the map's `createJobs` options sees no default interval to read. The `app` row still says only "stops a composition an earlier dev reload left" (m1's wording). Nothing breaks. A map-sync card or the next card that touches those rows can carry it. |
+
+Notes:
+- At 35a318f: `tsc` exit 0; `orders-local-make.test.ts` `^m[123] AC` 10/10; `jobs.test.ts` 22/22. At 695b297: tsc TS2339 on `DEFAULT_POLLING_SECONDS`; `m3 AC1` and `m3 AC2` fail for the stated reasons. CI run 52786700044: Success, 1011 tests, 900 pass, 0 fail, 111 skipped.
+- The file-level `after` hook error under a name pattern is pre-existing (same at 695b297).
+- In production a copy stops only its own `db`'s entry; `m2 AC1` passes unchanged. The `NODE_ENV === 'development'` stand-in is dev-only, self-healing and recorded on the card: not a High.
+- `polling.ts` is inside `jobs`; no cycle; the diff touches only the declared modules.
+````
+
+- Low 1 (module-map drift) is carried by `p6-f03-04-compose-course-book.m2-module-map-row` (its AC2).
+
 - Round 1: pending
 
 ## Handoff log
