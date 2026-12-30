@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+# Is the ebook-app/tests/PENDING rule kept? (p0f-63-test-first-branches-merge-with-implementer.m1-gathered)
+# The rule: a test-first card puts its suite's directory on one line of tests/PENDING, naming the implementer
+# cards that will pass it; each implementer card removes its own id; the line goes when no open id is left
+# (definition-of-done.md §Per-card-kind gates, test-writer.md, implementer.md). Two things drift:
+#   (a) a test-first card (agent: test-writer) whose diff adds a suite under tests/ with no line for that
+#       directory, so master's `npm test` goes red when the card merges. The diff is `git diff <base>...<head>`
+#       in the app repo, filtered to added files named *.test.ts; the lines are read at <head>. Directory
+#       spelling is compared as written (case included), and a line for a parent directory covers a nested one.
+#   (b) a line that still names a card in done/: its suite is skipped although that card has finished.
+# (b) runs on every use, on origin/master's tests/PENDING; (a) runs when --card is given.
+# Two lines that predate the rule still name a done card; LEFTOVERS lists them, and nothing else may be
+# added (p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers removes
+# the ids from tests/PENDING and the entries from LEFTOVERS).
+# It first proves on scratch copies that it catches each, then checks the real board and app.
+# Usage: pending-rule.sh [--card <id> [--base <ref>] [--head <ref>]] [<knowledge-repo-dir>]
+#   --base default origin/master; --head default card/<id> (local, else origin/). A merged card:
+#   --base <merge>^1 --head <merge>. The app repo is $FACTORY_APP_ROOT, else ../ebook-app beside the repo.
+# exit 0 = sound
+
+set -uo pipefail
+CARD=""; BASE=""; HEAD=""; ROOT=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --card) CARD="${2:-}"; shift 2 ;;
+    --base) BASE="${2:-}"; shift 2 ;;
+    --head) HEAD="${2:-}"; shift 2 ;;
+    -*) echo "usage: pending-rule.sh [--card <id> [--base <ref>] [--head <ref>]] [<knowledge-repo-dir>]" >&2; exit 1 ;;
+    *) ROOT="$1"; shift ;;
+  esac
+done
+[ -n "$ROOT" ] || ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+APP="${FACTORY_APP_ROOT:-$(cd "$ROOT/.." && pwd)/ebook-app}"
+# <dir>:<done card id> pairs that predate the rule; the same id on another line is still a defect.
+LEFTOVERS='tests/f02-quote:p6-f02-06-catalog-quote tests/f02-pay:p6-f02-07-per-book-payment'
+
+# leftovers <label> <PENDING file> <knowledge-repo> <exempt pairs>: one line per id on a line of the file
+# whose card is in done/ (board of project any), naming the card and the line.
+leftovers() { :; }
+# uncovered <app repo> <base> <head> <card id> <knowledge-repo>: one line per directory under tests/ that
+# the card's diff adds a *.test.ts suite to with no line in tests/PENDING at <head>. Only a card whose
+# `agent:` is test-writer is checked; a card not on the board is a defect.
+uncovered() { :; }
+
+fail=0
+# expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
+# defect line matches the ERE, so a self-test passes only for the defect it plants.
+expect() {
+  local ok=no
+  case "$3" in
+    none) [ -z "$2" ] && ok=yes ;;
+    only:*) [ -n "$2" ] && ! printf '%s\n' "$2" | grep -q -v -E -- "${3#only:}" && ok=yes ;;
+    *) echo "FAIL $1: unknown want '$3'"; fail=1; return ;;
+  esac
+  if [ "$ok" = yes ]; then echo "ok   $1"
+  else fail=1; echo "FAIL $1 (want $3)"; [ -z "$2" ] || printf '%s\n' "$2" | sed 's/^/     /'; fi
+}
+
+# --- self-test on scratch copies -------------------------------------------------
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
+B=projects/p/board
+# kr <dir>: a scratch knowledge repo: open cards `open-1`, `open-2`; done cards `done-1`, `done-2`;
+# a test-first card `tf-1` (agent: test-writer) and an implementer card `impl-1`.
+kr() {
+  mkdir -p "$1/$B/done" "$1/$B/todo" "$1/$B/in-progress"
+  : > "$1/$B/todo/open-1.md"; : > "$1/$B/in-progress/open-2.md"
+  : > "$1/$B/done/done-1.md"; : > "$1/$B/done/done-2.md"
+  printf -- '---\nid: tf-1\nagent: test-writer\n---\n' > "$1/$B/in-progress/tf-1.md"
+  printf -- '---\nid: impl-1\nagent: implementer\n---\n' > "$1/$B/in-progress/impl-1.md"
+}
+HDR='# header line
+# another header line
+'
+pend() { printf '%s%s' "$HDR" "$1" > "$2"; }   # pend <lines> <file>
+
+kr "$T/kr"
+# --- (b) a line naming a done card
+pend 'tests/s1  open-1 open-2
+tests/s2  open-2
+' "$T/p-ok"
+expect "self-test (b): lines naming open cards only pass"                    "$(leftovers "x" "$T/p-ok" "$T/kr" "")" none
+pend '' "$T/p-empty"
+expect "self-test (b): a PENDING with only a header passes"                  "$(leftovers "x" "$T/p-empty" "$T/kr" "")" none
+pend 'tests/s1  open-1 done-1
+' "$T/p-b1"
+expect "self-test (b): a line naming a done card fails, naming card and line" "$(leftovers "x" "$T/p-b1" "$T/kr" "")" \
+  'only:^x:3: tests/s1 names done-1, a card in done/ \(remove the id; delete the line if no open id is left\)$'
+pend 'tests/s1  open-1
+tests/s2  done-1 done-2 open-2
+' "$T/p-b2"
+expect "self-test (b): every done id on a line is named, on the right line"   "$(leftovers "x" "$T/p-b2" "$T/kr" "")" \
+  'only:^x:4: tests/s2 names done-[12], a card in done/ .*$'
+got="$(leftovers "x" "$T/p-b2" "$T/kr" "" | wc -l | tr -d ' ')"
+expect "self-test (b): two done ids on one line give two defects"            "$([ "$got" = 2 ] || echo "got $got defect lines, not 2")" none
+pend 'tests/s1  open-1 done-1
+' "$T/p-b3"
+expect "self-test (b): a listed leftover is accepted"                        "$(leftovers "x" "$T/p-b3" "$T/kr" "tests/s1:done-1")" none
+expect "self-test (b): a leftover does not cover the same id on another dir"  "$(leftovers "x" "$T/p-b3" "$T/kr" "tests/s9:done-1")" \
+  'only:^x:3: tests/s1 names done-1, a card in done/ '
+expect "self-test (b): a leftover does not cover another id on its dir"       "$(leftovers "x" "$T/p-b3" "$T/kr" "tests/s1:done-2")" \
+  'only:^x:3: tests/s1 names done-1, a card in done/ '
+printf 'tests/s1  open-1\n  # indented comment done-1\n\n   \ntests/s2  open-2\n' > "$T/p-b4"
+expect "self-test (b): comments and blank lines are not read"                 "$(leftovers "x" "$T/p-b4" "$T/kr" "")" none
+expect "self-test (b): a missing PENDING file fails"                         "$(leftovers "x" "$T/none" "$T/kr" "")" \
+  'only:^x: .*no such file'
+
+# --- (a) a test-first card's diff
+# app <dir> <PENDING lines>: a scratch app repo with commit `base`: tests/old/old.test.ts and a PENDING header
+app() {
+  mkdir -p "$1/tests/old"; git -C "$1" init -q -b master
+  printf 'it\n' > "$1/tests/old/old.test.ts"; pend "$2" "$1/tests/PENDING"
+  git -C "$1" add -A; git -C "$1" commit -q -m base; git -C "$1" branch base
+}
+# on <dir> <branch> <PENDING lines> <file>...: a branch from base adding files, and PENDING set to the lines
+on() {
+  local d="$1" b="$2" l="$3" f; shift 3
+  git -C "$d" checkout -q -b "$b" base
+  for f in "$@"; do mkdir -p "$d/$(dirname "$f")"; printf 'it\n' > "$d/$f"; done
+  pend "$l" "$d/tests/PENDING"; git -C "$d" add -A; git -C "$d" commit -q -m "$b"
+}
+A="$T/app"; app "$A" ''
+on "$A" ok     'tests/s1  impl-1
+' tests/s1/a.test.ts
+expect "self-test (a): a suite with its line passes"                         "$(uncovered "$A" base ok tf-1 "$T/kr")" none
+on "$A" nol    '' tests/s1/a.test.ts
+expect "self-test (a): a suite with no line fails, naming card and dir"       "$(uncovered "$A" base nol tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1 \(tests/s1/a\.test\.ts\) with no line for tests/s1 in tests/PENDING$'
+on "$A" two    '' tests/s1/a.test.ts tests/s1/b.test.ts tests/s3/c.test.ts
+got="$(uncovered "$A" base two tf-1 "$T/kr" | wc -l | tr -d ' ')"
+expect "self-test (a): one defect per directory, not per file"               "$([ "$got" = 2 ] || echo "got $got defect lines, not 2")" none
+on "$A" case   'tests/S1  impl-1
+' tests/s1/a.test.ts
+expect "self-test (a): a line spelled in another case does not count"         "$(uncovered "$A" base case tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1 '
+on "$A" other  'tests/s2  impl-1
+' tests/s1/a.test.ts
+expect "self-test (a): a line for another directory does not count"           "$(uncovered "$A" base other tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1 '
+on "$A" parent 'tests/s1  impl-1
+' tests/s1/deep/a.test.ts
+expect "self-test (a): a line for a parent directory covers a nested suite"   "$(uncovered "$A" base parent tf-1 "$T/kr")" none
+on "$A" slash  'tests/s1/  impl-1
+' tests/s1/a.test.ts
+expect "self-test (a): a trailing slash on the line is allowed"               "$(uncovered "$A" base slash tf-1 "$T/kr")" none
+on "$A" prefix 'tests/s1  impl-1
+' tests/s1x/a.test.ts
+expect "self-test (a): tests/s1 does not cover tests/s1x"                     "$(uncovered "$A" base prefix tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1x '
+on "$A" impl   '' tests/s1/a.test.ts
+expect "self-test (a): an implementer card is not asked for a line"           "$(uncovered "$A" base impl impl-1 "$T/kr")" none
+on "$A" nontest '' tests/s1/helper.ts tests/s1/README.md
+expect "self-test (a): added files that are not *.test.ts are not suites"     "$(uncovered "$A" base nontest tf-1 "$T/kr")" none
+git -C "$A" checkout -q -b edit base; printf 'more\n' >> "$A/tests/old/old.test.ts"; git -C "$A" commit -q -am edit
+expect "self-test (a): a suite edited, not added, needs no line"              "$(uncovered "$A" base edit tf-1 "$T/kr")" none
+expect "self-test (a): a card not on the board fails"                        "$(uncovered "$A" base ok ghost-1 "$T/kr")" \
+  'only:^ghost-1: not on the board'
+expect "self-test (a): an unknown ref fails"                                 "$(uncovered "$A" base nosuchref tf-1 "$T/kr")" \
+  'only:^tf-1: cannot read the diff base\.\.\.nosuchref'
+git -C "$A" checkout -q master; git -C "$A" merge -q --no-ff -m merge nol 2>/dev/null
+expect "self-test (a): a merge commit is checked as <merge>^1 .. <merge>"     "$(uncovered "$A" master^1 master tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1 '
+
+# --- the real board and app --------------------------------------------------------
+echo "real board and app: not wired yet"; fail=1
+exit "$fail"
