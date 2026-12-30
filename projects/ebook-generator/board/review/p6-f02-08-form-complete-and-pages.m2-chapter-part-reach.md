@@ -91,7 +91,23 @@ Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/action
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical, High, Medium or Low findings. | - |
+
+Notes:
+- Light tier, test-only: 67 insertions, 2 deletions across `test/helpers/conditionals.ts` and `test/rendered-words.test.ts`, both declared modules. `test/conditionals.test.ts` and `test/rendered-words.test.ts` pass 14/14.
+- AC1 met: `SHOWN_AS` gives `order.part.chapter` the pattern `कहाँ: अध्याय \d+।`; the guard test rejects "हर अध्याय में एक सवाल है।", "अध्याय 3 में" and "कहाँ: हर अध्याय में"; all 11 patterns are seen on the live page; a new key without a drawn example fails the guard.
+- AC2 met against the base check (c6cbc2b): mutant A (part not drawn) — new check names both keys, old names only `order.failed.part`. Mutant B (back-cover words for a chapter) — new check fails, old check passes 1/1. Both reverted.
+- Not checked: each of the other `SHOWN_AS` patterns mutated individually; CI run 52808136708 taken from the card.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, no findings), 2026-12-30. Merged by `merge-card.sh` as `45090ba` on the app's master (coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52808136708 at `3058af1`; the narrow suite was `tsc`, `test/conditionals.test.ts` and `test/rendered-words.test.ts`, 14 of 14).
 
 ## Handoff log
 
