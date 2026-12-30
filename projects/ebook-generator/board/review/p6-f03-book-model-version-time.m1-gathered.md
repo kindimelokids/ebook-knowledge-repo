@@ -4,7 +4,7 @@ title: "versionTime leftovers, round 1: the year range, the fraction test, the s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Medium
 modules: [ebook-app/src/modules/book-model, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-book-model-version-time]
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-30T14:33:16+0530
 branch: card/p6-f03-book-model-version-time.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-book-model-version-time.m1-gathered — versionTime leftovers
@@ -92,3 +94,4 @@ Full run: `npm test` 891 tests, 787 pass, 103 skipped, 1 fail on the first run. 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: tests first (6e44c7a), then code (94b7df7); pre-review all PASS; released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). ready for review
