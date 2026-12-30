@@ -4,7 +4,7 @@ title: "A book is checked as a whole: one set of conventions, no contradictions,
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -227,3 +227,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-30 spec-writer (s-Prashants-MacBook-Pro-ab3cb2d4): round 2 FAIL recorded verbatim; split on High 1 into
   `p2-q2-book-wide-checks.f1-ac33-extra-calls` (todo/, reviewer-spec); Mediums 2-7 and Lows 8-10 copied verbatim to
   `specs/features/known-issues-f04-part2.md` §p2-q2 round 2. AC7 unticked for the fix card; closed with the rest.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 2 split into 1 fix card(s)
