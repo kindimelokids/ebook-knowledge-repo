@@ -61,8 +61,8 @@ the overlap and still never moves the head under review:
   commit U, the `ci-scratch/<id>` run of U is the run of `card/<id>`'s head, and U contains main.
 - **No force push.** Each new scratch commit descends from the branch's previous head, from `card/<id>`'s head and from
   origin's main. So every push to `ci-scratch/<id>` is a fast-forward, and so is `--land`'s push to `card/<id>`. The
-  branch is deleted after the merge (`--clean`). That keeps `README-ci.md:37`: a `ci-scratch/**` branch is never merged
-  and is deleted after. Its commit reaches master only through `card/<id>`, after a PASS.
+  branch is deleted once the card is closed (`--clean`). That keeps `README-ci.md:37`: a `ci-scratch/**` branch is
+  never merged and is deleted after. Its commit reaches master only through `card/<id>`, after a PASS.
 - **What it lands is what passed.** `--land` fast-forwards only if U's tree equals the tree of merging origin's main into
   `card/<id>`'s head. Otherwise it falls back to that direct merge. So the reviewed diff, plus main, is exactly what lands.
 
@@ -79,8 +79,12 @@ chain card, rules 1, 3-5). So `merge-up.sh` asks what `pre-review.sh` asks, `cha
 - any other exit (the chain cannot be read): it exits 1 the same way, with `chain.sh`'s message. It cannot tell, so it
   never merges on a guess.
 
-The default mode, `--watch` and `--land` ask. `--clean` does not: it only deletes `ci-scratch/<id>` once `card/<id>` is
-in main, and a card served while in no chain may have split since (its branch then reaches main with the chain).
+The default mode, `--watch` and `--land` ask. `--clean` does not: a card served while in no chain may have split since,
+and its `ci-scratch/<id>` must still go. **`--clean` deletes `ci-scratch/<id>` whenever the card is closed**: in `done/`
+on origin/master's board (read as `--watch` reads it), merged or not: a PASS, a split, an accepted limitation, or a chain
+card closed unmerged under split-code-cards.md rule 1 (m11.f2 round 1 M1, coordinator exception to rule 6, 2026-12-31).
+It does not wait for `card/<id>` in main: deleting a scratch branch writes nothing else, and nothing reads it once the
+card is closed (the merge, if any, came before the release).
 
 **Every place that tells a reviewer which head and CI run to read:**
 
@@ -144,8 +148,11 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
       as today's closer does, pushes, and prints the `card/<id>` query; a conflict aborts it, exit 4.
     - Tests: the card's worktree lies under another checkout's `WT_ROOT` (it is found and used); there is no card
       worktree (the scratch one is used and none is left).
-  - (h) `--clean` deletes `origin ci-scratch/<id>` once `card/<id>` is in origin's main (exit 0, also when it is already
-    gone), and refuses with exit 1 before that.
+  - (h) `--clean` deletes `origin ci-scratch/<id>` when the card is in `done/` on origin/master's board (exit 0, also
+    when the branch is already gone), and changes nothing else (`card/<id>` local and origin, the card's worktree). Card
+    not in `done/` there: exit 1, the branch kept. Tests: a card that passed and merged; a card served in no chain that
+    then split (in `done/`, `card/<id>` not in main, its fix card open): its `ci-scratch/<id>` goes, `card/<id>`
+    unchanged; a chain card closed unmerged under rule 1 with no `ci-scratch/<id>`: exit 0, nothing done.
   - (i) After (g)'s fast-forward, `merge-card.sh <id> --ci <url>` (unedited, with the fake curl of
     `tests/merge-card.sh:42-45` serving a page whose commit is U) passes its commit check.
 - [ ] AC2 — No check moves. `merge-card.sh` is not edited, and its `--ci`/`--tested` refusals in `tests/merge-card.sh`
@@ -165,7 +172,8 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   - a split-code chain card has no merge-up step (`merge-up.sh` refuses it): it closes as `split-code-cards.md`
     §Closing a chain card says, and its reviewed diff stays `<chain tip>...card/<id>`;
   - a conflict (exit 4) goes back to the author as a new round, never resolved by the closer;
-  - after step 5, run `merge-up.sh <id> --clean`.
+  - after step 5, at every closure, run `merge-up.sh <id> --clean`: a PASS, a split, an accepted limitation, and a
+    chain card's rule-1 close (unmerged) alike. It exits 0 when there is no `ci-scratch/<id>`.
 
   `implementer.md`'s closing summary (step 7, "after a PASS, `release.sh <id> done --merge` ...", lines 63-66) names
   `merge-up.sh <id> --land` before it and points to DoD for the rest (m10.f1 round 1 L5). `factory/INDEX.md` lists
@@ -189,7 +197,7 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
 | `factory/scripts/release.sh` lines 351-371 | the `--ci` check by commit that `--land` feeds; read only |
 | `factory/scripts/tests/merge-card.sh` (its scratch-repo setup, the fake curl at 42-45) | the fixture pattern to copy; read only |
 | `factory/scripts/lib.sh` (`WT_ROOT`, `card_column`, `app_git`, `this_round`) | worktree path, board lookup, verdict reader; read only |
-| `factory/scripts/chain.sh` lines 1-48 (usage, exit codes) | the chain check, AC1 (d2); read only |
+| `factory/scripts/chain.sh` header comment, from `# Usage:` through the `# Exit codes:` block | the chain check, AC1 (d2); read only |
 | `factory/scripts/pre-review.sh` lines 91-97 | how it calls `chain.sh --tip` and reads its exit; copy it; read only |
 | `factory/standards/split-code-cards.md` §Closing a chain card | why chain cards are refused; the message names it |
 | `factory/scripts/tests/chain.sh` lines 11-19, 119-130 (`code()`, `branch()`) | the chain fixture for (d2); read only |
@@ -243,3 +251,6 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   recommended option). §Design says why and how (`chain.sh --tip`, as `pre-review.sh` asks); AC1 (d2) tests it; AC3's land sentence is
   limited to cards in no chain, and a chain card has no merge-up step; the pre-review table row names both bases; Goal and Out of scope
   updated; four read-only Files to load added. Modules and `depends_on` unchanged. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: `.f2` round 1 PASS; its 1 Medium and 1 Low folded here (coordinator exception to rule 6,
+  2026-12-31). M1: `--clean` deletes `ci-scratch/<id>` whenever the card is in `done/` on origin/master's board, merged or not
+  (§Design, AC1 (h) with split and rule-1 tests, AC3 "at every closure"). L2: `chain.sh` named by its header comment, not lines. Not claimed.

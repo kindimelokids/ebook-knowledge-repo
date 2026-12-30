@@ -95,8 +95,25 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-67-faster-card-cycle.m10-post-review-merge-wait`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md:82-83, :168, :147-148 | The reason given for exempting `--clean` says a card served while in no chain "may have split since (its branch then reaches main with the chain)". That implies `ci-scratch/<id>` gets deleted later, but no step re-runs `--clean` at that point. AC3 puts `--clean` only "after step 5", and DoD §Closing order applies to every closure, a split included. At that moment `card/<root>` is not in main, so (h) exits 1. The chain is later merged under split-code rules 3-4, and neither rule runs `--clean` for the root. The same exit 1 hits every chain card that closes unmerged under rule 1, because AC3's chain bullet ("no merge-up step") does not say whether that includes skipping `--clean`. | A card in no chain is served (`ci-scratch/r` pushed), fails round 2 and splits. Its closer runs step 5's `merge-up.sh r --clean`, gets exit 1, and has no instruction for that. Weeks later the chain merges, nobody runs `--clean r`, and `ci-scratch/r` stays on origin. That breaks the "deleted after" rule of `README-ci.md:37` until the out-of-scope cleanup.sh card reports it. This is untidy, not unsafe: nothing is merged and no check moves. |
+| 2 | Low | m11:192 | Files to load names `factory/scripts/chain.sh lines 1-48`. `p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause` is in review/ and rewrites that header comment (its AC4). Nothing in the code changes, but the line range can shift. | The implementer of m11 loads lines 1-48 and the exit-code block is cut off or out of range. That is easy to see and costs one extra read. |
+
+Notes:
+- Finding 2 gone: no `main...card` left in 8915eefe; chain cards refused (§Design 69-83, (d2) 122-128); AC3 gives a chain card no merge-up step.
+- `chain.sh --tip` exit codes mean what m11 says: exit 3 is decided from the board alone; every other chain ending is exit 1; exit 2 never produced for `--tip`.
+- Skipping the check under `--clean` is safe; the only gap is finding 1.
+- Nothing else in m11 assumes main is the base.
+- m11 well formed: 245 lines, 4 ACs, AC1 test-first with (d2), depends_on complete.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, 1 Medium and 1 Low, both folded into m11), 2026-12-31. Coordinator exception to rule 6 (2026-12-31): cheap text edits to a todo card not yet built. Knowledge-repo card: no app merge.
 
 ## Handoff log
 
@@ -106,3 +123,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: done the recommended option in m11 (§Design chain paragraph, AC1 (d2), AC3 lines,
   table row, Goal, Out of scope, Files to load); Pre-flight filled; any-tool.sh exit 0 under /bin/bash 3.2. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 refuses split-code chain cards; AC1 (d2); AC3 scoped
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 1 PASS recorded; M1 (`--clean` at every closure, gated on `done/` not main; AC1 (h) tests,
+  AC3) and L2 (`chain.sh` header named, not lines) folded into m11 (now 256 lines). Closure line added.
