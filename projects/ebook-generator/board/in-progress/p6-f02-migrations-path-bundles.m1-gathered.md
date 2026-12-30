@@ -51,6 +51,8 @@ Source: `p6-f02-migrations-path-bundles` round 1 (PASS), finding 1 (Low), verbat
 
 ## Pre-flight
 
+- [x] Checked against `factory/agents/reviewer-code.md`'s Implementation card checklist on 2026-12-30, 0 items fixed (comment-only diff, one declared module, no dead code or dependency; no test-first possible, see pre-review (c) below).
+
 | AC | Evidence | Met? |
 |---|---|---|
 | AC1 | `src/instrumentation.ts` `register` doc comment (commit 14a7f9f, +2/-4, comment only): the `new URL('./migrations', import.meta.url)` bundler reason is gone; the true reason (a bundled copy would hold its own `db`) and the "nothing here is relied on from a route" line stay. `grep new URL src` finds none in metering, catalog or content-policy. No code line changed. | Yes |
