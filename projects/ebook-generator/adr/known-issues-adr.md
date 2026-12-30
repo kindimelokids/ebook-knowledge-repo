@@ -19,6 +19,7 @@
 11. [ADR 0015 round 1, findings 6 and 7](#adr-0015-round-1-findings-6-and-7) — `validator`, `ai-text`: the sample may drift from what the writer produces; feature-04 AC16b, AC16c, AC28 need a matching spec edit
 12. [ADR 0015 round 2, findings 2-6](#adr-0015-round-2-findings-2-6) — `ai-text`, `validator`, `catalog`: the probe's id may differ from a live call's; no probe retry or admin notice; the duty to re-run names only the judge's files; serverless probe records; `no-pass` or `identity-unknown`
 13. [ADR 0014 round 2, finding 2](#adr-0014-round-2-finding-2) — `book-model`, `diagrams`: the schema shape uses `dependentSchemas`, which the app's checker neither enforces nor allows; `if`/`then` does (folded into `.f1-writer-rollout`)
+14. [ADR 0014 fix card .f1-writer-rollout, round 2, finding 2](#adr-0014-fix-card-f1-writer-rollout-round-2-finding-2) — `writer`: the prototype names its two writer schemas by hand, so it cannot show a new one is caught; only the schema card's app test over every exported writer schema can
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -275,3 +276,14 @@ checker), `diagrams` (`module-map.md`). Folded into the `.f1` card's direction (
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 2 | Medium | adr/0014-drawn-diagrams.md:67-68 | The shape the ADR fixes uses `dependentSchemas`. The app's only schema checker does not support that keyword: `schema-check.ts` lists it in neither ENFORCED nor NOTES. `unsupportedKeyword` refuses it, and `schemaProblems` (which `book-model.validate` uses) would not enforce it. The `if`/`then` keywords, which the checker does support, express the same rule. | The existing test `test/schema-check.test.ts:146` (`unsupportedKeyword(bookSchema) === null`) fails on the schema card, so the schema card has to depart from "this ADR fixes its shape". The test catches it at low cost, which is why this is Medium and not High. |
+
+## ADR 0014 fix card .f1-writer-rollout, round 2, finding 2
+
+Source: `board/*/p4-adr-drawn-diagrams.f1-writer-rollout.md` §Review, round 2 (2026-12-30, `reviewer-architecture`, PASS;
+Medium 1 was folded into ADR 0014's how-to row by the coordinator's exception to rule 6). Copied word for word
+(`review-loop.md` §Follow-up cards); its line numbers are those of the prototype as reviewed. Modules: `writer` (the schema
+card's no-`diagram` test), `prototypes/drawn-diagrams`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Low | projects/ebook-generator/prototypes/drawn-diagrams/writer-strip.mjs:79, writer-strip.test.mjs:73-74 | `writerSchemas` names its two schemas by hand. The test then asserts that the keys equal `['chapterSchema','howToSchema']`, which is always true, so the prototype cannot catch a new writer schema. ADR line 99 correctly asks the schema card's test to cover every exported writer schema. The prototype only models that rule. | A reader of E14 may think the prototype shows that a new writer schema would be caught. It does not; only the schema card's app test can. |

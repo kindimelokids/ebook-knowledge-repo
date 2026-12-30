@@ -130,7 +130,26 @@ Notes:
 - Prototype copies match the app at c6cbc2b; book-schema.json byte-identical. 4/4 pass; the strip test fails with a figure-only strip. Tests came first.
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-30 (`reviewer-architecture`, Opus 5.5 high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/adr/0014-drawn-diagrams.md:93 (against ebook-app `origin/card/p6-f05-03-write-how-to-book`, now at 7e7cfba, `src/modules/writer/schemas.ts:146-159`) | The how-to row describes the branch at 95d10b1. That was right when the fix was committed, but the branch moved 22 seconds later. At 7e7cfba, `howToSchema` keeps a list of allowed step properties (`title`, `text`, then `figureDescription`); it no longer deletes only `figure`. Its code comment says schema 1.2's `diagram` is handled. It still does not delete the step's `if`/`then`. So the row's "removes only a step's `figure`", its line range, and "Not handed to the how-to card" are out of date. The row's instruction is still correct: strip a step's `diagram` and its `if`/`then`. | I modelled 7e7cfba's step code on the prototype's `schema12`. In JSON mode the how-to step still carries `if: {required: ['diagram']}` and `then`, so `assertNoDiagramAnywhere` throws. Strict mode is clean. A schema-card author who trusts the code comment could skip the strip. The ADR's test over every exported writer schema (line 99) would then fail in CI, and that is what saves it. Nothing wrong ships: the leftover `if`/`then` does nothing, because `additionalProperties` is false and `figure` is gone. This belongs in known-issues. |
+| 2 | Low | projects/ebook-generator/prototypes/drawn-diagrams/writer-strip.mjs:79, writer-strip.test.mjs:73-74 | `writerSchemas` names its two schemas by hand. The test then asserts that the keys equal `['chapterSchema','howToSchema']`, which is always true, so the prototype cannot catch a new writer schema. ADR line 99 correctly asks the schema card's test to cover every exported writer schema. The prototype only models that rule. | A reader of E14 may think the prototype shows that a new writer schema would be caught. It does not; only the schema card's app test can. |
+
+Notes:
+- The strip covers `chapterSchema` and `howToSchema`; the grep rule, rollout step 1, the strict-mode text and the general test over every exported writer schema are in place. origin/master c6cbc2b `chapterSchema` matches the row.
+- 8/8 prototype tests pass; book-schema.json byte-identical on master and the how-to branch. A figure-only strip fails 3 tests, covering both schemas. Tests came first (490e27b8, then 69728cf6).
+- ADR 285 lines with INDEX; adr/INDEX.md updated.
+````
+
+- Closure: Passed (round 2 `VERDICT: PASS`), 2026-12-30. Medium 1 folded (coordinator exception to rule 6, 2026-12-30):
+  ADR 0014's how-to row now points at the branch at `7e7cfba` (allow-list of step properties, `if`/`then` still left), keeps
+  the strip of `diagram` and its `if`/`then`, and says the branch's code comment is not enough. Low 2 filed verbatim in
+  `adr/known-issues-adr.md` §ADR 0014 fix card .f1-writer-rollout, round 2, finding 2.
 
 ## Handoff log
 
@@ -145,3 +164,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 FAIL (1 High: the how-to writer) recorded; fixed as above; ADR 285
   lines; how-to writer read read-only at `origin/card/p6-f05-03-write-how-to-book` `95d10b1`. Released to review for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 2). round 1 High fixed; ready for round 2
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 2 PASS recorded; Medium 1 folded, Low 2 to known-issues-adr; closed.
