@@ -104,7 +104,23 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2 Lows (folded)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/chrome-close.test.ts:143-161 | Both new tests call `removeProfile` directly. None checks that `close()` calls it. | If `close()` went back to a bare `rmSync` (chrome.ts:182), both new tests would still pass and the ENOTEMPTY flake would return. I did not run this revert. |
+| 2 | Low | test/helpers/chrome.ts:70-72 | The empty `catch` drops every error, including EACCES and EPERM, with no log. | A profile that can never be removed leaves a `/tmp/ebook-chrome-*` directory behind with no signal. |
+
+Notes:
+- Swallowing cannot hide a real failure: `removeProfile` only cleans Chrome's temporary profile in `close()`, after `stopChild`; AC1 asks for exactly this.
+- The retry is bounded: at most 10 attempts, 200 ms apart, about 1.8 s.
+- The `modules:` addition is justified by the card's handoff log, Files to load and AC2; the diff touches only the two declared files.
+- Tests: `node --test test/chrome-close.test.ts` at f58e60b, AI keys emptied: 5 pass, 0 fail. CI run 52836634510 Success covers the rest.
+- Light tier matches the REVIEW line (0 changed source lines).
+````
 
 ## Handoff log
 
