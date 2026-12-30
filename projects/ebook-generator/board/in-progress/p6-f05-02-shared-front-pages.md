@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render]
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f04-02-disclaimer-page-drawn]
 milestone: B
 repo: ebook-app
@@ -42,20 +42,20 @@ type's theme, so `p6-f05-04`, `-06` and `-07` compose the same pages in their ow
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a 300-page Course book whose contents list fills more than one page, with and without a disclaimer
+- [x] AC1 — Given a 300-page Course book whose contents list fills more than one page, with and without a disclaimer
   page, when it is rendered, then the contents runs onto further pages, each counted, every entry's page number is
   the page the PDF starts it on, and the cover, title, copyright and contents pages carry no page number (feature-05
   AC7, A1, A3).
-- [ ] AC2 — Given content with no subtitle, then the cover and title page show none and leave no gap; given one, both
+- [x] AC2 — Given content with no subtitle, then the cover and title page show none and leave no gap; given one, both
   show it; the copyright page shows "©", the year of the version, the author as holder and the title, and no name,
   logo or link of the app (feature-05 AC4, AC5 as amended, D8).
-- [ ] AC3 — Given the front pages and the back cover, then every text style of 24 pt or below on them resolves to 100%
+- [x] AC3 — Given the front pages and the back cover, then every text style of 24 pt or below on them resolves to 100%
   black ink (owner G8, 2026-12-29; feature-05 D12: text reversed out of a ground stays as drawn), each colour with an
   RGB and a CMYK value; two Course books in the same language compose those pages with identical style values (AC9).
-- [ ] AC4 — Given N = 24 with every extra ordered and a disclaimer page, when the book is rendered, then its page size is
+- [x] AC4 — Given N = 24 with every extra ordered and a disclaimer page, when the book is rendered, then its page size is
   A4, every chapter starts at the top of a new page, and no page of the screen PDF is blank (feature-05 AC2, AC3,
   AC24).
-- [ ] AC5 — Given a second theme fixture (a copy of the course tokens with other values), when the front pages are
+- [x] AC5 — Given a second theme fixture (a copy of the course tokens with other values), when the front pages are
   composed with it, then the same pages come out in that theme's values: the front matter takes the type's theme and
   holds no Course-only value, so a type card adds only its body.
 
@@ -91,7 +91,43 @@ accounted in the plan.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Implementation card) on 2026-12-30, 2 items fixed (`modules:` gained the two test files the card edits, map §Files no module owns (b); the AC2 real-engine test measured the gap the engine draws instead of assuming the theme's step).
+
+Branch `card/p6-f05-02-shared-front-pages`, head `8a087de`, cut from origin/master `ed5970b`. Tests first: `6497a03` (tests only; on it `test/layout.test.ts` fails, `ERR_MODULE_NOT_FOUND` for `src/modules/layout/front-matter.ts`, the shared front matter AC5 asks for), then `8a087de` (code). The real-engine tests of AC1, AC2 and AC4 already passed on `ed5970b`: the Course pages behaved so since `p6-f03-04`, `-05`, `-05b` and `p6-f04-02`; they now hold that behaviour for every type built on the shared front matter. Real engine: Typst 0.15.1 (pinned sha256 passed), `RENDER_FONT_DIR` a scratch folder of links to Charter, Avenir Next and the system's Devanagari Sangam MN and Kohinoor (nothing downloaded or installed).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/render.test.ts:1330` real engine: 56 chapters, 302 pages without a disclaimer page (measured) and one more with it; the contents start on page 4 (5 with the disclaimer page) and run onto at least a second page (asserted), and every one of the 281 page numbers down them equal to the page the PDF starts its chapter, section, extras line or answer key on; no run at the folio's or running head's size on any front page; every page after them shows its own number. `test/layout.test.ts:599` (front parts in order, `folio: false`, no running head, with and without a disclaimer). Code: `src/modules/layout/front-matter.ts:49-102` | Yes |
+| AC2 | `test/layout.test.ts:612` (en, hi: subtitle on cover and title page only when there is one; copyright part holds only its line and the title; line = `book.copyright` with ©, year 2029 from `copyrightPage.year`, the author; no run of the shared pages holds `app.name`); `test/render.test.ts:1353` real engine: no subtitle text on pages 1-2, the cover picture and the title page's author move up by exactly the room the subtitle and its gap took (12.0 mm); `test/render.test.ts:1384` page 3 draws exactly the line and the title, no picture, no `/Annots` | Yes |
+| AC3 | `test/layout.test.ts:631` (en, hi; two books with other title, subtitle, author, year, description and a disclaimer page): every run on the front pages and the back cover at 24 pt or below is `#000000` / CMYK 0,0,0,100, or white with no ink on the covers' ground (D12); every colour has RGB and CMYK; the styles used, page, colours, fonts and spacing are deep-equal between the two books | Yes |
+| AC4 | `test/render.test.ts:1394` real engine: the sample (a 24-page order, 4 chapters, every extra) with a disclaimer page, 27 pages: every page's MediaBox 210 x 297 mm; each chapter's numeral tops the text area of its page (within 0.5 mm) with nothing above it; every page draws text or a picture beside its folio and head | Yes |
+| AC5 | `test/layout.test.ts:684` (a second theme fixture, a copy of the course tokens with other page, margins, colours, spacing, frames, sizes, line heights and faces: the same parts with the same text and styles come out, in the fixture's page, colours, styles, fonts, spacing and cover frame), `:702` (no course face, font path, non-ink colour or cover frame size in a book of the fixture theme), `:710` (a body's parts go between the contents and the back cover, its entries make the contents), `:726` (Course = the front matter in the course theme + the Course body). Code: `front-matter.ts` `composeBook(content, format, theme, pictures, body)`, `themes/course.ts:139` `course: Theme`, `templates/course.ts:17-23` | Yes |
+
+Runs (2026-12-30, load average 6-16):
+- `test/layout.test.ts` + `test/render.test.ts`, real engine with the Hindi faces: 94 tests, 94 pass, 0 skipped (5 min 48 s; the 300-page test 262 s for its two renders).
+- Full suite (`npx tsc --noEmit`, `npm test`, `npm run build`): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52760088712 on `8a087de`: Success (real-engine tests skip there: no Typst on the runner).
+- `npx tsc --noEmit` locally: exit 0.
+- `compose` before and after: byte-identical JSON for the English and Hindi samples, each plain, without a subtitle and with a two-wording disclaimer page, with a cover picture given (`ed5970b` vs `8a087de`).
+- `factory/scripts/pre-review.sh p6-f05-02-shared-front-pages <worktree>`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f05-02-shared-front-pages: all checks passed
+```
+
+Choices (owner-delegated 2026-12-30: recommended option):
+1. The front matter is internal to `layout` (`front-matter.ts`), not exported from `index.ts`: the map's `layout` row is unchanged (`compose`, `imagePlaces`), and the type cards call it from their templates. The AC5 tests import it and `themes/course.ts` directly, as other tests import an internal file (`orders/form-model.ts`, `images/adapters/placeholder/draw.ts`).
+2. The disclaimer page's composition moved from the Course template into the shared front matter, unchanged: its place in the order (feature-05 AC8) is every type's, its styles (`sectionHeading`, `body`) come from the type's theme. `p6-f05-04`, `-06`, `-07` still draw it in their own element library.
+3. `render` needed no change: `book.typ` already drew the front pages as AC1-AC4 ask; the card's tests now hold it.
+
+Residual risks:
+- A 300-page Course book takes about 127 s to render on this Mac at load 10 (Typst 0.15.1; contents with 281 page references): 42% of ADR 0002's 300 s per step, the render's own limit. A Premium book on a loaded host could come near it; not measured on the production host.
+- The 300-page test adds about 4.5 min to a local real-engine run (it has its own bound, 600 s); it is skipped on GitHub, which has no Typst.
+- The disclaimer heading uses the theme's `sectionHeading`; no theme token names a disclaimer style (as `p6-f04-02` left it).
 
 ## Review
 
@@ -104,3 +140,4 @@ accounted in the plan.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): Why: `p6-f04-02` is B now; depends_on unchanged; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: the reason `p6-f04-02` is B restated; depends_on unchanged; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c (implementer): built on `card/p6-f05-02-shared-front-pages` (pushed, head `8a087de`; tests `6497a03` first and failing, code `8a087de`). `layout` gains `front-matter.ts`: `composeBook(content, format, theme, pictures, body)` and the `Theme`, `Kit`, `Body` types; `themes/course.ts` exports `course: Theme`; the Course template is `composeBook` with the course theme and its body. `modules:` gained `ebook-app/test/layout.test.ts` and `ebook-app/test/render.test.ts`, the existing test files this card edits (map §Files no module owns (b); no card in flight holds either). Next: `p6-f05-04`, `-06`, `-07` call `composeBook` with their own theme and body. Released to review, not merged.
