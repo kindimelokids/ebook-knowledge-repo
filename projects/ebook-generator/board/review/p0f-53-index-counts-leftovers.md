@@ -78,7 +78,23 @@ Notes:
 - To fix finding 1: give the table a link column before `Lines`, assert a count on the bare file, and add a row with link and bare name in the other order.
   ````
 
-- Round 2: pending
+- Round 2: PASS
+  ````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| (none) | | | No Critical or High finding. Round 1 findings 1 (High) and 2 (Medium) are both resolved. | |
+
+Notes:
+- Scope: commit 1b591a63 changes only `factory/scripts/tests/board-scripts.sh`; `cleanup.sh` unchanged since round 1. The 52/53 block (lines 853-877) ran in a harness against the real `cleanup.sh` in a sandbox clone: 0 failures unmutated, all 14 checks pass.
+- Round-1 mutants now caught: link-wins (2 AC4 checks), right-to-left (all 4 AC4 checks), anchor-kept ("52 AC1 no row names a document that is not there"), bare-mangled (that 52 check and an AC4 check). Extra mutant title-not-stripped fails both 53 AC1 checks.
+- The new `silent` patterns are not vacuous: they match cleanup.sh's "is listed in ... but does not exist" and "has N lines, not M, in" messages, and failed under the relevant mutants.
+- The AC4 test is no longer vacuous: `| File | Link | Lines |`, both cell orders pinned.
+- No new gap; check count 944 + 5 = 949 matches the pre-flight.
+  ````
+
+- Closure: Passed (round 2 `VERDICT: PASS`, no findings; round 1 High 1 and Medium 2 fixed), 2026-12-31.
 
 ## Handoff log
 
