@@ -56,7 +56,18 @@ reviewer. Findings 1 to 3 are fixed on that card.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed. Choices recorded as owner-delegated 2026-12-30: recommended option.
+
+Branch `card/p6-f02-08-form-complete-and-pages.m1-gathered`, head `d898097` (commits: tests `6763e9d`, test fix `18191ab`, source `d898097`). Full suite: GitHub Actions run 58, https://github.com/kindimelokids/ebook-app/actions/runs/52787089605 result Success (read from the Actions HTML page). Locally only the card's own test files and `npx tsc --noEmit` (clean).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `form-model.ts` `asKept` now keeps the digits entered (script digits to 0-9, leading zeros and the sign of nothing dropped) and no longer goes through `Number`. Test `orders-form-complete` "m1 AC1" (400 nines, 400 Devanagari nines, 20 digits, padded 20 digits, "-0"): failed on the old code (kept as "Infinity", the form then read as not-whole), passes now; with `orders-form` 46 of 46 pass. | yes |
+| AC2 | `src/app/new/page.tsx` redirects to `/sign-in?next=` plus the encoded `/new?order=<id>` (id encoded once more; two ids or none give `/new`). Test `order-form-app` "m1 AC2" failed on the old code (`next` was `/new`), passes now; the whole file passes, 29 of 29. | yes |
+| AC3 | `order-form-app` "round 1 Medium 2" now asserts each tile group's message equals `t('form.error.<field>')` in en and hi. Mutant (swap `typeError`/`tierError` in `order-form.tsx`): test fails with "en: the type tiles say another field's words"; source restored. | yes |
+| AC4 | `rendered-words` AC15 reach check: per reading (not all pages joined); for `form.error.pages.min`, listed in the new `READS_AS_ALWAYS_DRAWN` (`helpers/conditionals.ts`) next to `form.pages.hint`, the words must stand on a page more than once (shown text plus the text of steps not shown). A second test checks the two keys still read the same. Mutant H (drop the number-boxes-first sort in `explore.ts`, local only, restored): AC15 fails with `form.error.pages.min` never seen; unmutated, `rendered-words` 12 of 12 pass. | yes |
+
+Noted: the old reach check matched across readings; per reading, `form.make.standIn.body` needed spaces around its blanked names ignored (parts are trimmed). `pre-review.sh`: PASS (a) to (e), "OK pre-review ...: all checks passed".
 
 ## Review
 
@@ -69,3 +80,4 @@ reviewer. Findings 1 to 3 are fixed on that card.
 - 2026-12-30 implementer: AC3 and AC4 added from `p6-f02-08-form-complete-and-pages` round 2 (PASS), Mediums 1 and 2, verbatim; `modules:` adds `test/order-form-app.test.ts`, `test/rendered-words.test.ts` and `test/helpers/conditionals.ts`, the files the findings name.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app` and `orders`, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its Lows do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593 (implementer): done on `card/p6-f02-08-form-complete-and-pages.m1-gathered`, head `d898097`; GitHub run 58 Success (https://github.com/kindimelokids/ebook-app/actions/runs/52787089605). Choices (owner-delegated 2026-12-30: recommended option): AC1 fixed by keeping the entered digits in `asKept` and not touching `readPages`; AC2 encodes the whole `next`; AC4 counts the words (more than once) in the reach check, no edit to `explore.ts` (outside `modules:`), the drive already reaches the message in a step not shown. Released to review.
