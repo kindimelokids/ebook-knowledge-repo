@@ -4,13 +4,13 @@ title: "Rendered words: the order.part.chapter reach check is met trivially by a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/rendered-words.test.ts, ebook-app/test/helpers/conditionals.ts]
 depends_on: [p6-f02-08-form-complete-and-pages.m1-gathered]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T23:20:39+0530
+branch: card/p6-f02-08-form-complete-and-pages.m2-chapter-part-reach
 created: 2026-12-30
 milestone: side
 ---
@@ -68,3 +68,4 @@ order's page holds it whether or not the part of a failed order is ever drawn. C
 ## Handoff log
 
 - 2026-12-30 implementer: filed from the round 1 note of `p6-f02-08-form-complete-and-pages.m1-gathered` (coordinator instruction), a Low.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
