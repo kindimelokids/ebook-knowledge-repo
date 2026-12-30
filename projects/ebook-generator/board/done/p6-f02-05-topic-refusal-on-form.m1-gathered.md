@@ -4,7 +4,7 @@ title: "Topic refusal on the form: composition that can be retried, wiring place
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/new/actions.ts, ebook-app/src/app/composition.ts, ebook-app/src/app/ai.ts, ebook-app/src/app/local-ai.ts, ebook-app/src/modules/ui-kit, ebook-app/src/modules/orders/order-form.tsx, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-08-form-complete-and-pages, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -111,3 +111,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): AC2 left undone, owner-delegated 2026-12-30: recommended option (the AC's own fallback): ADR 0011 is accepted but no longer holds `_wiring` (narrowed to `languages`; Decision 2 superseded by ADR 0013, which rejects per-module composition files too), so the premise is gone. AC1: the cascade of the finding is gone on master already (the `databaseConnected` flag); this card makes the list independent of the composition and adds the test. AC4: test only; the orphan draft is noted in Pre-flight. Released to review at `f304bc7`.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). Head f304bc7, CI 52794535586 Success
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; Lows folded
