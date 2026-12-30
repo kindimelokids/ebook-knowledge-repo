@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings
 title: "Amend ADR 0015 so its open check reads probe records and settings from the shared database, because the web and the worker can hold different settings"
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:01:11+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -178,3 +178,4 @@ Notes:
   (m); E11, E12; Revisit names `p4-07`; INDEX row names hosting. Lows 2-4 folded (coordinator exception to rule 6):
   database `now()`, case (a) points to the stop-to-start window, a judge call before its fingerprint is `untested
   judge`. ADR at 300 lines. Sent to review round 2.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 1 fix: C4 works under H2 and H3 (hash-keyed probes with TTL, beats by DB now()); Lows 2-4 folded
