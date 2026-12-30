@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint
 title: "Recompute ADR 0015's judge fingerprint whenever any of its inputs changes, a probe or live-call id included, so a re-pointed alias never keeps the old pass"
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr-part2.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -176,3 +176,4 @@ Notes:
   check (c) reads, a row in the state table; L4 (m) before (n); L5 C3 keys on the id that call reported. Nothing left
   for `known-issues-adr-part2.md`. ADR 299 lines; `adr/INDEX.md` updated.
 - Closure: Passed (round 1 `VERDICT: PASS`, Mediums 1-3 and Lows 4-5 folded by the author at the coordinator's word), 2026-12-31.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 1 PASS
