@@ -4,14 +4,14 @@ title: "Quote tests follow-ups: the type of a quote's time, prices that do not r
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-03-quote-tests.f1-suite-matches-map]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-164243b2
+claimed_at: 2026-12-30T15:01:17+0530
+branch: card/p6-f02-03-quote-tests.m1-gathered
 created: 2026-12-29
 ---
 
@@ -61,3 +61,4 @@ Source: review of `p6-f02-03-quote-tests` round 2, 2026-12-29 (Low 5).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written from `p6-f02-03-quote-tests` round 2 Low 5. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: AC2 added from `p6-f02-03-quote-tests.f1-suite-matches-map` round 1 finding 1.
 - 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
+- 2026-12-30 s-Prashants-MacBook-Pro-164243b2: claimed.
