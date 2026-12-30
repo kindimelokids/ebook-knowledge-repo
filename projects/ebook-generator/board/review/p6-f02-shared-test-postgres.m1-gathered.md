@@ -4,7 +4,7 @@ title: "Shared test Postgres: runner re-check in the wait loop, SIGTERM during s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T15:26:21+0530
 branch: card/p6-f02-shared-test-postgres.m1-gathered
 created: 2026-12-30
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-shared-test-postgres.m1-gathered — Lows 1-3 of round 2
@@ -82,3 +84,4 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a (implementer): done on `card/p6-f02-shared-test-postgres.m1-gathered` (head `c62d3e5`),
   `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. Needs reviewer-code. Not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). branch card/p6-f02-shared-test-postgres.m1-gathered c62d3e5
