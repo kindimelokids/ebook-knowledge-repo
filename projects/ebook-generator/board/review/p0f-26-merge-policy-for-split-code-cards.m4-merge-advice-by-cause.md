@@ -79,7 +79,28 @@ Note for the reviewer, not fixed (out of this card's modules): `split-code-cards
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `factory/scripts/lib.sh:1193` | The advice leaves out four details of rule 5's table. (a) Exit 5 "merge-only" row: the reconcile card must name the failing tests. (b) Exit 7 / exit 1 row: the exact HANDOFF phrases `merge waits: merge-card.sh exit 7` and `merge waits: merge-card.sh exit 1, <the cause>`. (c) Exit 1: "fix it, then run it again". The advice says only "file nothing, run it again". (d) "When both kinds of test fail, file both cards". The card allows naming the table instead of listing it, and the line points to it. | A session whose `merge-card.sh` stops with exit 1 on "no such branch" is told "file nothing, run it again". It gets the same stop and has no cue to run `git fetch origin card/<id>:card/<id>`. A session that writes the second-stop note picks its own wording, not the table's phrase. Both are recoverable, because the refusal names the table. |
+| 2 | Low | `factory/scripts/tests/chain.sh:258-290` | The retained clause "leave the chain held and pick a card off the chain's modules" is asserted only in the module refusal (the AC6 checks), not in the dependency refusal. Both refusals call the same `chain_merge_advice`. | A mutant that drops the clause is caught by the module-refusal AC6 check, not by any dependency-refusal check. I found no way for the two paths to diverge. |
+
+Notes:
+- Table check: `claim.sh` run on a closed, unmerged chain in a scratch sandbox at 520ef0b0, for both refusals; each line matches its row of rule 5's table, apart from the omissions in finding 1.
+- Author's fetch-failure note is stale: p0f-61.m2 (24eadff1) already aligned split-code-cards.md with chain.sh (exit 1 on a failed fetch). No card needed.
+- tests/chain.sh 0 failures; tests/merge-card.sh 270 ok, 0 failures; board-scripts.sh skipped as instructed.
+- Test-first order holds (bb2a51e2 before 386412e2).
+- 11 advice-text mutants: 10 caught by m4 checks, the 11th only by the module-refusal AC6 check (finding 2).
+- Scope: only the three declared modules; claim.sh exit codes unchanged.
+````
+
+Lows folded (coordinator exception to rule 6, 2026-12-31), test-first: tests c4ffb4bf (8 failed), fix 101bbb59. L1: the advice now names the failing tests for the reconcile card, "file both" when both kinds fail, "fix the cause, then run it again" for exit 1, and the table's exact HANDOFF phrases for exit 7 and exit 1. L2: the dependency refusal now asserts the retained clause too. After the fix: tests/chain.sh 216 ok, 0 failures; tests/merge-card.sh 270 ok, 0 failures (/bin/bash 3.2).
+
+Closure: Passed. Lows 1-2 folded on this card (coordinator exception, 2026-12-31); no follow-up cards.
 
 ## Handoff log
 
@@ -89,4 +110,5 @@ Note for the reviewer, not fixed (out of this card's modules): `split-code-cards
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: `depends_on` gains `.m6-gathered` (finding 4 of its round 1): AC5 reads the table as `.m6-gathered` leaves it, so m6 must be done first. AC5's "a suite that fails only on the merge" is now "tests that fail only on the merge, whichever module" in the table: copy the table, not that phrase. Before correction, AC5 grouped exit 7 and exit 1 with the no-card causes ("no card, a HANDOFF note and a word to the owner for exit 4 ..., exit 6, exit 7 and exit 1"); now exit 7 and exit 1 are "run it again", the note only after the same stop twice.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests bb2a51e2 (16 fail), fix 386412e2; all five test scripts green; released to review/.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded, Lows folded (c4ffb4bf, 101bbb59), closure line.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
