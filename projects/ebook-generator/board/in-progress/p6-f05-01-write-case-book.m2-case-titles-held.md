@@ -4,13 +4,13 @@ title: "A rewritten case can take a new title, and one more case is checked agai
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-31T00:22:22+0530
+branch: card/p6-f05-01-write-case-book.m2-case-titles-held
 created: 2026-12-30
 milestone: B
 ---
@@ -66,3 +66,4 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 2, ver
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 2 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
