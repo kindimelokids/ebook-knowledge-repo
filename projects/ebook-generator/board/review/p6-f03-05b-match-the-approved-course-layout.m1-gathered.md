@@ -4,7 +4,7 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts, ebook-app/src/modules/languages/catalogue/f03]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn, p4-render-speed-theme-dict]
 milestone: side
@@ -15,7 +15,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T22:40:51+0530
 branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -228,3 +228,4 @@ Notes:
   three chapters on both columns. Low 2, folded by the coordinator's exception to rule 6 (2026-12-30): the back-cover title is
   `balanced` as the cover's; test "round 1 Low 2" reads "Organise Your / Home in Small Steps" on page 26. The drawing changed, so
   the three English PDFs of `DRAWN` are re-pinned, the reason in its comment; the Hindi sample's is unchanged.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 2: High 1 fixed (key head measured at text width), Low 2 folded; CI run 52812196903 Success at 2ba407c
