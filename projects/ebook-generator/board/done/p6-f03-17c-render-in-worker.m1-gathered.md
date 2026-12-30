@@ -4,7 +4,7 @@ title: "Worker render follow-ups: a test fixes the render check before the Postg
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
@@ -120,3 +120,4 @@ Notes:
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to done/. round 1 PASS; Low folded
