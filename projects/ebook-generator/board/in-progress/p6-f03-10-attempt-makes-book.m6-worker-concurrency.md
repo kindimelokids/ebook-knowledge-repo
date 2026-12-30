@@ -66,7 +66,37 @@ like `images` and `render` settings, and the module map's `generation` row says 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (a `generation` namespace import would sit in the TDZ of `startWorker`'s own `let generation`: imported as `settingsFromEnv as generationSettingsFromEnv` instead).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-10-attempt-makes-book.m6-worker-concurrency at `9dfa8a3` (base `7e45251`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 6 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 5 file(s), 5 pass, 0 fail: `test/orders-local-make.test.ts` pass, `test/package-scripts.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/worker-concurrency.test.ts:105` m6 AC1: with GENERATION_CONCURRENCY=3 the worker's generation writes 3 parts at a time (pass, 2e12951); `test/worker-concurrency.test.ts:109` m6 AC1: with no GENERATION_CONCURRENCY the worker's generation writes 6 parts at a time (pass, 2e12951) | yes |
+  | AC2 | `test/worker-concurrency.test.ts:134` m6 AC2: GENERATION_CONCURRENCY=${bad} stops the worker at start-up, naming the setting, before the database is connected (pass, 2e12951) | yes |
+  | AC3 | `src/worker/index.ts:60` reads `generationSettingsFromEnv(env)` (the module's `settingsFromEnv`, renamed at the import, line 10, because `startWorker`'s own `let generation` would hide a namespace `generation`) right after `images.settingsFromEnv` and `render.settingsFromEnv`; `:92` spreads it into `createGeneration`; `test/worker-entry.test.ts` unchanged (`git diff 1f02336..9dfa8a3 -- test/worker-entry.test.ts` is empty) and passes above and in the full-suite CI run https://github.com/kindimelokids/ebook-app/actions/runs/52860890554 (Success on `9dfa8a3`) | yes |
+  | AC4 | knowledge-repo `198fb844`: `module-map.md` `generation` row: `settingsFromEnv(env) → {concurrency}` beside `setup()` and `concurrency?` among `createGeneration`'s arguments (whole number, 1 or more, default 6, writes, pictures and rewrites that many at a time); `app` row: the worker entry reads `GENERATION_CONCURRENCY` with `images`' and `render`'s settings and makes `generation` with `generation.settingsFromEnv(env)`; the reading line names this card and ebook-app `9dfa8a3` | yes |
+
+  ```
+  pre-review p6-f03-10-attempt-makes-book.m6-worker-concurrency: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-41/p6-f03-10-attempt-makes-book.m6-worker-concurrency
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (2e12951) precedes the first commit that touches src/ (9dfa8a3)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 5 test file(s) are this card's: test/orders-local-make.test.ts test/package-scripts.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/startup.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/package-scripts.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  REVIEW light (effort medium): 6 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f03-10-attempt-makes-book.m6-worker-concurrency: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -77,3 +107,4 @@ like `images` and `render` settings, and the module map's `generation` row says 
 
 - 2026-12-31 planner: filed by the re-cut of `p6-f03-10-attempt-makes-book.m3-parallel-writes` (owner-delegated 2026-12-31: recommended option). Not claimed. `modules:` names `src/worker/index.ts`, not `src/worker`, and a new test file, not `test/worker-entry.test.ts`; the open cards that declare `ebook-app/src/worker` (none in flight, none claimable on 2026-12-31) can still not be in flight with it together, which `claim.sh` refuses (exit 3).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `9dfa8a3`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
