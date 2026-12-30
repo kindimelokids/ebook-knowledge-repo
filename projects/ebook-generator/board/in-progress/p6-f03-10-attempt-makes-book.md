@@ -4,7 +4,7 @@ title: "One attempt writes, illustrates and renders a book within N to N+2 pages
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 milestone: A
@@ -163,3 +163,4 @@ Notes: Trial merge onto 2088475: 667 tests, 657 pass, 0 fail, 10 skip; tsc 0; bu
      then stops below `images.total`. Course chapters have 1 or more sections, so only a very short book with a large T
      meets it.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to in-progress/. round 1 FAIL: fixing H1, H2 and M3, M4, M7
