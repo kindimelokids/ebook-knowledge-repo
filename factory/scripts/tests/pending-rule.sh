@@ -207,6 +207,7 @@ expect "self-test (a): a merge commit is checked as <merge>^1 .. <merge>"     "$
   'only:^tf-1: the diff adds a suite under tests/s1 '
 
 # --- the real board and app --------------------------------------------------------
+expect "LEFTOVERS is empty: no tests/PENDING line is exempt from (b)"            "$LEFTOVERS" none
 # pending_at <ref>: tests/PENDING of the app at <ref> in $T/pending-real, or a defect line when it cannot be read
 pending_at() {
   git -C "$APP" show "$1:tests/PENDING" > "$T/pending-real" 2>/dev/null || echo "$APP: cannot read tests/PENDING at $1"
