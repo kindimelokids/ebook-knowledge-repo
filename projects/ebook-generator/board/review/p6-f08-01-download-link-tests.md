@@ -4,7 +4,7 @@ title: "Write failing tests for downloading a version's screen PDF through a 15-
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f08-download, ebook-app/tests/PENDING]
 depends_on: []
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T14:30:12+0530
 branch: card/p6-f08-01-download-link-tests
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -105,6 +105,8 @@ Notes:
 - `npm test` on the trial merge: every failure is environmental (Postgres shared memory, Chrome did not start) and in files this diff does not touch.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
@@ -120,3 +122,4 @@ Notes:
 - 2026-12-30 coordinator: added `ebook-app/tests/PENDING` to modules; a test-first card writes its own PENDING line (definition-of-done, p0f-63). Clears pre-review check (a).
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to in-progress/. 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (test-writer, round 1 fix): High 1 fixed at `30f6037` (from `c638703`): the "last character changed" fixture flips the top of the last character's 6 bits (always one of the 4 the 32 bytes keep), so it never decodes to the real token's bytes (200,000 random tokens: 0 collisions, was 1 in 16); `link.test.ts` self-checks that no bad-token fixture equals the real token as text or as decoded bytes; VERIFY.md §Settled interfaces: non-canonical encodings are not required to be refused (owner-delegated 2026-12-30, recommended option: no criterion asks for it). Run: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f08-download/**/*.test.ts'`: 24 tests, 0 pass, 24 fail, none an import error: 22 `POST /api/library/download (the 15-minute link) is not implemented yet: src/app/api/library/download/route.ts does not exist (p6-f08-04-download-a-version makes this pass)`, 2 `library does not export download(requester, versionId, format) …`. `tsc --noEmit` 0; `pre-review.sh` (a)-(e) PASS. Full `npm test` not run (machine load, as instructed).
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). round 1 High 1 fixed; failing suite: 24 tests, 24 fail naming the missing route or library.download; branch card/p6-f08-01-download-link-tests at 30f6037
