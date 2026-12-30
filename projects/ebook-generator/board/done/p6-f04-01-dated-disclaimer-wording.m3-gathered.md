@@ -4,7 +4,7 @@ title: "A register test that refuses a non-local mode with a draft in force"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m2-gathered]
 milestone: side
@@ -111,3 +111,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). 
 - 2026-12-30 coordinator: narrow merge suite under host load (`npx tsc --noEmit` and `test/instrumentation.test.ts`, 3 of 3, via `merge-card.sh` with `FACTORY_MERGE_INSTALL='npm ci --offline'` and the AI keys emptied). Merged into app master at 02480b6.
 
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS
