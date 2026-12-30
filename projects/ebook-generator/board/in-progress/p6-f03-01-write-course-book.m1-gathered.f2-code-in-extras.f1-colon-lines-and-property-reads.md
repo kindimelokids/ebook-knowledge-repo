@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -14,9 +14,9 @@ parent: p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras
 depth: 2
 source: review of p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-30T18:44:53+0530
+branch: card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads — fix surviving finding: colon-lines-and-property-reads
@@ -85,3 +85,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: created by split.sh from p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras round 2 (depth 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in. Finding verbatim; AC from the coordinator's direction (owner-delegated 2026-12-30: recommended option). Depth 2: a round-2 failure here is accepted and recorded (`split.sh --accept`), not split. Start from `factory/scripts/chain.sh --tip` (`split-code-cards.md` §Starting a chain card); never merge it by hand. split.sh copied the reviewer as `high`; corrected to `reviewer-code`.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
