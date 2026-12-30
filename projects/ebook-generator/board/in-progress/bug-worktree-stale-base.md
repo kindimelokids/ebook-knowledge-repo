@@ -4,15 +4,15 @@ title: "worktree.sh create branches from the main app checkout's local HEAD, whi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/worktree.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 milestone: side
 repo: knowledge-repo
 severity: Medium
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T18:47:19+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -34,3 +34,6 @@ created: 2026-12-30
 ## Files to load
 - factory/scripts/worktree.sh
 - factory/standards/split-code-cards.md §tip
+
+## Handoff log
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
