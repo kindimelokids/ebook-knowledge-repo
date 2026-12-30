@@ -1091,6 +1091,7 @@ chain_require_repo() {
     || die "${CHAIN_REPO:-$APP_ROOT} is not a git checkout, so the branches of a chain cannot be read.
   Run it in the app repo or one of its worktrees, or set FACTORY_APP_ROOT."
 }
+# No live caller today (release.sh calls only chain_load); kept as the lenient counterpart of chain_fetch_or_die.
 # Once per run: a branch pushed a minute ago is not in a stale clone. A failed fetch is
 # said, and the refs already here are used.
 chain_fetch() {
