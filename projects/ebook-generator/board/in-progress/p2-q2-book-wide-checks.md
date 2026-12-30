@@ -4,14 +4,14 @@ title: "A book is checked as a whole: one set of conventions, no contradictions,
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-30T22:50:30+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -87,3 +87,4 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
   `p2-q1` because both edit feature-04. Milestone `side` until the owner places it.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
