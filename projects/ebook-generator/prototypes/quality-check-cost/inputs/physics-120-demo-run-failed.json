@@ -1,0 +1,25 @@
+{
+  "topic": "CBSE class 10th Physics note",
+  "pages": 120,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "error": "The outline was rejected twice: the answer for outline was not valid JSON.",
+  "seconds": 33,
+  "tokens": {
+    "input": 928,
+    "output": 7963
+  },
+  "costUsd": 0.0098,
+  "calls": [
+    {
+      "label": "outline",
+      "input": 457,
+      "output": 3987
+    },
+    {
+      "label": "outline",
+      "input": 471,
+      "output": 3976
+    }
+  ]
+}

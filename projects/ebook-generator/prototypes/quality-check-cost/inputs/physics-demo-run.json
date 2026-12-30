@@ -1,0 +1,126 @@
+{
+  "topic": "CBSE class 10th Physics note",
+  "pages": 62,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "title": "Class 10 Physics: Notes and Practice",
+  "check": {
+    "ok": true,
+    "message": "62 pages; ordered 60, so 60 to 62 is met."
+  },
+  "fitRenders": 2,
+  "counts": [
+    64,
+    62
+  ],
+  "rewrites": 3,
+  "chapters": 8,
+  "words": 5875,
+  "layout": [
+    {
+      "pages": 6,
+      "fill": 0.9000580967131472
+    },
+    {
+      "pages": 7,
+      "fill": 0.35929614873837973
+    },
+    {
+      "pages": 7,
+      "fill": 0.32029382470119516
+    },
+    {
+      "pages": 7,
+      "fill": 0.35929614873837973
+    },
+    {
+      "pages": 6,
+      "fill": 0.5384960159362548
+    },
+    {
+      "pages": 6,
+      "fill": 0.5184677954847277
+    },
+    {
+      "pages": 7,
+      "fill": 0.35929614873837973
+    },
+    {
+      "pages": 7,
+      "fill": 0.3403220451527224
+    }
+  ],
+  "seconds": 63,
+  "tokens": {
+    "input": 34624,
+    "output": 26226
+  },
+  "costUsd": 0.0419,
+  "calls": [
+    {
+      "label": "outline",
+      "input": 457,
+      "output": 2683
+    },
+    {
+      "label": "chapter 2",
+      "input": 2934,
+      "output": 1793
+    },
+    {
+      "label": "chapter 1",
+      "input": 2932,
+      "output": 2117
+    },
+    {
+      "label": "chapter 4",
+      "input": 2932,
+      "output": 2282
+    },
+    {
+      "label": "chapter 3",
+      "input": 2930,
+      "output": 2171
+    },
+    {
+      "label": "chapter 6",
+      "input": 2931,
+      "output": 1989
+    },
+    {
+      "label": "chapter 5",
+      "input": 2930,
+      "output": 2134
+    },
+    {
+      "label": "chapter 2",
+      "input": 2947,
+      "output": 2244
+    },
+    {
+      "label": "chapter 7",
+      "input": 2932,
+      "output": 2080
+    },
+    {
+      "label": "chapter 8",
+      "input": 2931,
+      "output": 1781
+    },
+    {
+      "label": "chapter 5, shorter",
+      "input": 2612,
+      "output": 1700
+    },
+    {
+      "label": "chapter 3, shorter",
+      "input": 2696,
+      "output": 1803
+    },
+    {
+      "label": "chapter 6, shorter",
+      "input": 2460,
+      "output": 1449
+    }
+  ]
+}

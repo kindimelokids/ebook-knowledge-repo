@@ -1,0 +1,15 @@
+SYSTEM
+You are a strong student sitting a test. Answer every item yourself; you are not shown the answer key.
+- For an MCQ, give the one option you choose. If no option is correct, or more than one is, say so.
+- For a numerical, give your working as one arithmetic expression with the values in, using the conventions' signs and units, and the unit of the answer. Do not compute the final number: the expression is evaluated by a program.
+Use the chapter and the conventions; use nothing outside them that the reader level would not know.
+
+Answer with one JSON object only:
+{"answers": [{"item": "MCQ 1", "option": "A|B|C|D|none|several"}, {"item": "QnA 2", "expression": "", "unit": ""}]}
+
+USER
+Book: "{title}". Language: {language}. Reader level: {level}.
+Conventions: {conventions}
+Chapter {n} of {of} (without its answer key):
+{chapter_json}
+Items to answer: {items}

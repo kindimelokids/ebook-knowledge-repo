@@ -1,0 +1,5 @@
+book,chapters_judged,judge1_calls,judge_calls,judge_in_mean,judge_out_mean,judge_sec_mean,write_in_mean,write_out_mean,write_sec_mean,book_peak_usd,judge_peak_usd
+course-workbook-basic-en,7,7,7,3477,163,1.11,414,3079,15.38,0.04364,0.00867
+course-workbook-basic-hi,6,6,7,6099,313,1.79,453,6007,22.26,0.11900,0.01540
+course-workbook-premium-en,43,43,43,3434,177,1.18,415,3255,15.10,0.32398,0.05342
+course-workbook-premium-hi,43,43,47,6678,332,1.89,468,6241,23.08,0.66312,0.11279

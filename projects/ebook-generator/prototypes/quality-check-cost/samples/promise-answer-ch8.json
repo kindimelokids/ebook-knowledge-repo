@@ -1,0 +1,3 @@
+{"errors": [
+ {"place": "8.2 Light numerical practice", "as_written": "8.2 Light numerical practice", "what_is_wrong": "The section is headed numerical practice but holds no problem to solve, only advice.", "correct": "Add at least three light numericals with answers (a mirror, a lens, a power problem), or retitle the section \"How to approach light numericals\"."},
+ {"place": "8.3 Electricity numerical practice", "as_written": "8.3 Electricity numerical practice", "what_is_wrong": "The section is headed numerical practice but holds no problem to solve.", "correct": "Add at least three electricity numericals with answers, or retitle the section \"How to approach electricity numericals\"."}]}

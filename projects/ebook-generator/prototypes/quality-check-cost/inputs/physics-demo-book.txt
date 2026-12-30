@@ -1,0 +1,2016 @@
+=== PAGE 1
+Class 10 Physics:
+Notes and Practice
+Light, electricity and magnetism for self-study
+=== PAGE 2
+Class 10 Physics:
+Notes and Practice
+Light, electricity and magnetism for self-study
+=== PAGE 3
+Class 10 Physics: Notes and Practice
+Demo book. The text was written by AI and has not been checked by a person.
+=== PAGE 4
+Class 10 Physics: Notes and Practice
+Contents
+1 Light: Reflection and Refraction 7
+1.1 Light, rays and reflection 8
+1.2 Plane mirrors and images 8
+1.3 Spherical mirrors and ray diagrams 8
+1.4 Mirror formula and magnification 9
+1.5 Refraction and lenses 9
+Tips, worksheet, quiz, questions, self check 10
+2 Refraction, Lenses and the Eye 13
+2.1 Lens formula and magnification 14
+2.2 Power of a lens 14
+2.3 The human eye 14
+2.4 Vision defects and correction 15
+2.5 Dispersion and the atmosphere Tips, worksheet, quiz, questions, self check 15
+16
+3 Electric Charge and Current 20
+3.1 Electric charge and conductors 21
+3.2 Electric current 21
+3.3 Potential difference 21
+3.4 Circuit diagrams and connections 22
+3.5 Current and voltage in circuits Tips, worksheet, quiz, questions, self check 22
+23
+4 Ohm's Law and Resistance 27
+4.1 Ohm's law 28
+4.2 Resistance and resistivity 28
+4.3 Resistors in series 28
+4
+=== PAGE 5
+Contents
+4.4 Resistors in parallel 29
+4.5 Heating effect of current Tips, worksheet, quiz, questions, self check 29
+30
+5 Electric Power and Circuits 34
+5.1 Electric power 35
+5.2 Electrical energy and cost 35
+5.3 Household circuits 35
+5.4 Fuses and safety 35
+5.5 Mixed circuit practice 36
+Tips, worksheet, quiz, questions, self check 36
+6 Magnetism Around Currents 40
+6.1 Magnets and magnetic fields 41
+6.2 Field around a straight wire 41
+6.3 Right-hand thumb rule 41
+6.4 Solenoid and electromagnet 41
+6.5 Force on a current in a field 42
+Tips, worksheet, quiz, questions, self check 42
+7 Electromagnetic Induction and Generators 46
+7.1 Electromagnetic induction 47
+7.2 Fleming's right-hand rule 47
+7.3 The electric generator 47
+7.4 The electric motor 48
+7.5 AC, DC and supply Tips, worksheet, quiz, questions, self check 48
+49
+8 Physics Problem Solving and Revision 8.1 Building your formula sheet 53
+54
+8.2 Light numerical practice 54
+5
+=== PAGE 6
+Class 10 Physics: Notes and Practice
+8.3 Electricity numerical practice 54
+8.4 Magnetism and diagram practice 55
+8.5 Revision routine and self-check 55
+Tips, worksheet, quiz, questions, self check 56
+Answer key 60
+6
+=== PAGE 7
+Chapter 1: Light: Reflection and Refraction
+1Chapter 1
+Light: Reflection
+and Refraction
+Begin with how light travels, reflects off mirrors and bends as it passes into glass or water.
+You will be able to
+use the laws of reflection to trace rays on plane and spherical mirrors
+draw ray diagrams to locate images formed by concave and convex mirrors
+apply the mirror and lens formulas to solve numerical problems
+1.1 Light, rays and reflection
+1.2 Plane mirrors and images
+1.3 Spherical mirrors and ray diagrams
+1.4 Mirror formula and magnification
+1.5 Refraction and lenses
+• Tips, worksheet, quiz, questions and self check
+7
+=== PAGE 8
+Class 10 Physics: Notes and Practice
+1.1 Light, rays and reflection
+Light travels in straight lines as long as it stays in one material. We
+draw a narrow line with an arrow and call it a ray. A ray shows the
+direction light travels.
+A beam is a bundle of many rays. Sunlight through a window is a
+beam. Because rays are straight, we can predict where light goes and
+draw ray diagrams.
+When a ray hits a mirror, part of it bounces back. This is reflection.
+The ray hitting the mirror is the incident ray. The ray leaving is the
+reflected ray.
+The normal is an imaginary line drawn at right angles to the mirror
+surface at the point where the ray hits. We always measure angles
+from the normal, not from the mirror.
+The two laws of reflection are simple. First, the angle of incidence
+equals the angle of reflection. Second, the incident ray, the reflected
+ray and the normal all lie in the same plane.
+1.2 Plane mirrors and images
+A plane mirror is a flat reflecting surface. When you stand in front of
+it, you see an image of yourself. The image looks as far behind the
+mirror as you stand in front of it.
+The image in a plane mirror is virtual. This means the light rays do
+not actually meet behind the mirror. They only appear to come from
+there when you look into the mirror.
+The image is the same size as the object. It is upright and laterally
+inverted. That means your left hand appears as the right hand of the
+image.
+To draw a ray diagram, take a point on the object and draw two rays
+to the mirror. Reflect each ray using the laws of reflection. Extend the
+reflected rays backward with dotted lines to find the image.
+The image distance behind the mirror equals the object distance in
+front. This is why a mirror only needs to be half your height to show
+your full body.
+8
+Key point
+Angle of incidence
+equals angle of
+reflection. Always
+measure both angles
+from the normal.
+Tip
+Use dotted lines for
+virtual images. Solid
+lines are for real rays
+and real images.
+=== PAGE 9
+1.3 Spherical mirrors and ray diagrams
+A spherical mirror is a part of a hollow sphere. If the reflecting
+surface curves inward, it is a concave mirror. If it curves outward, it is
+a convex mirror.
+The pole is the centre point of the mirror surface. The centre of
+curvature is the centre of the sphere. The focus is the point where
+parallel rays close to the principal axis meet after reflection.
+For a concave mirror, the focus is in front of the mirror. For a convex
+mirror, the focus is behind it. The focal length is half the radius of
+curvature, so f equals R divided by two.
+To locate an image, draw at least two standard rays. A ray parallel to
+the axis reflects through the focus. A ray through the focus reflects
+parallel to the axis. A ray through the centre of curvature reflects
+back along itself.
+Concave mirrors can form real or virtual images, depending on
+where the object stands. Convex mirrors always form virtual, upright
+and smaller images. They give a wide field of view, so they are used
+as rear-view mirrors.
+Chapter 1: Light: Reflection and Refraction
+Key point
+Two standard rays locate
+an image. Choose the
+pair that is easiest to
+draw for the object
+position.
+1.4 Mirror formula and magnification
+We use a sign convention to keep the algebra consistent. Measure all
+distances from the pole. Distances in the direction of the incident
+light are positive. Distances opposite are negative.
+The mirror formula is one over f equals one over v plus one over u.
+Here u is object distance, v is image distance and f is focal length. For
+a concave mirror, f is negative. For a convex mirror, f is positive.
+Magnification is m equals minus v over u. It also equals image height
+over object height. A negative magnification means a real, inverted
+image. A positive value means a virtual, upright image.
+Work through a numerical example slowly. Write down u, f and the
+formula. Substitute with signs. Solve for v. Then find m and state
+whether the image is real or virtual.
+Check your answer for reasonableness. A virtual image behind a
+concave mirror occurs when the object is between the pole and the
+focus. Use that idea to catch sign errors early.
+Tip
+Write signs before you
+substitute. Most
+mistakes in mirror sums
+come from dropping a
+minus sign.
+9
+=== PAGE 10
+Class 10 Physics: Notes and Practice
+1.5 Refraction and lenses
+Refraction is the bending of light when it passes from one material
+into another. Light bends because its speed changes between
+materials. It bends toward the normal when it enters a denser
+medium.
+The refractive index tells you how much a material bends light. It is
+the speed of light in vacuum divided by the speed in the medium.
+Water has a higher refractive index than air.
+A lens is a piece of transparent material with curved surfaces. A
+convex lens is thicker in the middle and converges parallel rays to a
+focus. A concave lens is thinner in the middle and diverges rays.
+For a lens, the sign convention is similar. Distances measured along
+the incident light direction are positive. The lens formula is one over
+f equals one over v minus one over u.
+Magnification for a lens is m equals v over u. Draw two rays to locate
+the image. A ray parallel to the axis passes through the focus after
+the lens. A ray through the optical centre goes straight.
+Key point
+Light bends toward the
+normal when it enters a
+denser medium. The
+lens formula has a minus
+sign before u.
+Summary
+Light travels in straight rays and reflects by two laws. Plane
+mirrors give virtual, upright, laterally inverted images.
+Concave and convex mirrors form images found with standard
+rays and the mirror formula. Refraction bends light; convex
+and concave lenses use the lens formula with sign
+conventions.
+Tips How to use these
+1
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+3
+Draw every ray diagram with a ruler and label the normal,
+focus and centre of curvature.
+Write the sign convention at the top of your page before
+starting mirror or lens sums.
+Check each numerical answer against the known image type
+for that object position.
+10
+=== PAGE 11
+Worksheet: Mirror and Lens Practice
+Your name
+Chapter 1: Light: Reflection and Refraction
+Worksheet
+Fill the table with the
+correct formula or
+image type, then solve
+one example for each.
+Date
+Practice number
+Topic Your answer
+Laws of reflection
+Mirror formula
+Magnification (mirror)
+Lens formula
+Quiz: choose one answer
+1. Answers
+Check your answers in
+the answer key at the
+back of the book.
+2. 3. 4. 5. The angle of reflection is measured from which line?
+A. The principal axis B. The mirror surface
+C. The normal D. The incident ray
+What type of image does a plane mirror form?
+A. Virtual and upright B. Real and smaller
+C. Virtual and inverted D. Real and inverted
+Which mirror always forms a virtual, upright, smaller
+image?
+A. Plane mirror C. Concave mirror B. Cylindrical mirror
+D. Convex mirror
+In the mirror formula, what is the sign of f for a concave
+mirror?
+C. Zero A. Positive B. Negative
+D. It depends on u
+Light entering glass from air bends in which direction?
+A. It does not bend B. Away from the normal
+C. Toward the normal D. Along the normal
+11
+=== PAGE 12
+Class 10 Physics: Notes and Practice
+Questions and answers
+1. State the two laws of reflection.
+2. An object is 15 cm in front of a concave mirror of focal length
+10 cm. Find the image distance using the mirror formula.
+3. Why does a convex lens converge light while a concave lens
+diverges it?
+How much did you learn?
+I can ... Yes Partly
+Not
+yet
+I can state and apply the two laws
+of reflection.
+I can draw ray diagrams for plane,
+concave and convex mirrors.
+I can use the mirror formula and
+magnification with correct signs.
+I have checked my numerical
+answers against the expected
+image type.
+12
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+=== PAGE 13
+Chapter 2: Refraction, Lenses and the Eye
+2Chapter 2
+Refraction, Lenses
+and the Eye
+Go deeper into refraction, lens calculations, and how the human eye and simple optical
+instruments work.
+You will be able to
+calculate image position and size using the lens formula and magnification
+explain how the eye focuses light and what causes short and long sight
+describe how a prism disperses light and how a rainbow forms
+2.1 Lens formula and magnification
+2.2 Power of a lens
+2.3 The human eye
+2.4 Vision defects and correction
+2.5 Dispersion and the atmosphere
+• Tips, worksheet, quiz, questions and self check
+13
+=== PAGE 14
+Class 10 Physics: Notes and Practice
+2.1 Lens formula and magnification
+A lens bends light at two surfaces. The lens formula links object
+distance u, image distance v and focal length f: 1/v minus 1/u equals
+1/f. Use the same sign convention as for mirrors, measuring distances
+from the optical centre.
+For a convex lens, f is positive. For a concave lens, f is negative.
+Object distance u is always negative when the object sits on the left.
+Image distance v is positive for a real image on the right and negative
+for a virtual image on the same side as the object.
+Magnification m equals v divided by u. It also equals image height
+divided by object height. A negative m means the image is inverted.
+A positive m means it is erect. The size of m tells you how many
+times larger or smaller the image is.
+Work through a convex lens with f equals 10 cm and an object 30 cm
+away. Put u as minus 30 cm. Then 1/v equals 1/10 minus 1/30,
+which gives 1/v equals 2/30, so v is 15 cm. Magnification is 15
+divided by minus 30, or minus 0.5. The image is real, inverted and
+half the size.
+2.2 Power of a lens
+Power measures how strongly a lens bends light. It is defined as P
+equals 1/f, where f is in metres. The unit of power is the dioptre,
+written D. A lens with focal length 0.5 m has power 2 D.
+Power is positive for a converging convex lens and negative for a
+diverging concave lens. A shorter focal length means a larger power.
+A steeper, more curved lens bends rays more and has higher power.
+When two thin lenses sit close together, their powers add. The
+combined power is P equals P1 plus P2. The combined focal length
+follows from P equals 1/f in metres. This rule helps you find the
+power of a simple combination.
+Example: a convex lens of power plus 5 D is placed with a concave
+lens of power minus 3 D. The combined power is plus 2 D. The
+combined focal length is 1 divided by 2, or 0.5 m, which is 50 cm.
+The pair behaves as a converging lens.
+14
+Key point
+Lens formula: 1/v minus
+1/u equals 1/f.
+Magnification m equals
+v/u. Keep signs
+consistent.
+Tip
+Always convert focal
+length to metres before
+dividing to find power.
+=== PAGE 15
+2.3 The human eye
+The eye focuses light on the retina, a light-sensitive layer at the back.
+The cornea and the eye lens form an image. The iris controls the
+pupil size, letting in more or less light as needed.
+The eye lens is flexible. Muscles around it change its shape. This
+ability to adjust focal length is called accommodation. For near
+objects, the lens becomes thicker and its focal length shortens. For
+distant objects, it flattens.
+A relaxed eye focuses parallel rays from a distant object onto the
+retina. The nearest point the eye can focus clearly is the near point,
+about 25 cm for a healthy young adult. The far point is at infinity.
+The retina sends signals through the optic nerve to the brain. The
+lens forms a real, inverted image on the retina, but the brain
+interprets it as upright. Damage to the retina or optic nerve limits
+vision even if the lens is perfect.
+Chapter 2: Refraction, Lenses and the Eye
+Key point
+Accommodation is the
+eye lens changing
+shape to focus at
+different distances.
+2.4 Vision defects and correction
+In myopia, or short sight, a person sees near objects clearly but
+distant objects appear blurred. The image forms in front of the retina.
+The far point is closer than infinity. A concave, diverging lens spreads
+the rays so they focus on the retina.
+The power needed depends on the far point. If the far point is 50 cm,
+the corrective lens must have focal length minus 50 cm. Its power is
+1 divided by minus 0.5, which is minus 2 D. This lens forms a virtual
+image at the person's far point.
+In hypermetropia, or long sight, near objects blur because the image
+forms behind the retina. The near point is farther than 25 cm. A
+convex, converging lens adds power and brings the image forward
+onto the retina.
+Presbyopia comes with age as the lens loses flexibility. Reading
+glasses with convex lenses help. Astigmatism makes the cornea
+uneven and needs cylindrical lenses. For your own eyes, always ask
+an optician or doctor for an eye test and prescription.
+Tip
+Use a concave lens for
+myopia and a convex
+lens for hypermetropia.
+15
+=== PAGE 16
+Class 10 Physics: Notes and Practice
+2.5 Dispersion and the atmosphere
+White light is a mixture of colours. When it enters a glass prism, each
+colour bends by a different amount. Violet bends most and red bends
+least. This splitting is called dispersion, and the band of colours is a
+spectrum.
+The sky looks blue because tiny air molecules scatter short-
+wavelength blue light more strongly than red. This is called
+scattering. At sunset, sunlight travels a longer path through the air, so
+much of the blue is scattered away and the sun looks red.
+A rainbow forms when sunlight enters raindrops. Refraction at entry
+separates the colours, reflection inside the drop sends them back, and
+refraction at exit bends them again. You see the rainbow when the
+sun is behind you and rain is ahead.
+A blue sky is not itself proof of any one theory. The pattern of
+scattering and the order of colours in the rainbow both come from
+the same idea: shorter wavelengths bend and scatter more strongly
+than longer ones.
+Key point
+Dispersion is the
+splitting of white light
+into colours because
+each colour bends
+differently.
+Summary
+This chapter shows how light bends in lenses and the eye. You
+use the lens formula and power to calculate images, explain
+vision defects and their correction, and describe dispersion
+and rainbows.
+Tips How to use these
+1
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+3
+Keep the sign convention consistent in every lens calculation
+and check the sign of the answer.
+Convert focal length to metres before finding power in
+dioptres.
+After each numerical answer, check whether the image is real
+or virtual.
+16
+=== PAGE 17
+Chapter 2: Refraction, Lenses and the Eye
+Worksheet: Lens and eye practice
+Your name
+Worksheet
+Solve each problem.
+Show the formula,
+substitution, and final
+answer with units.
+Date
+Total marks
+Task Your answer
+Find image distance
+for a convex lens f =
+10 cm and u = 30 cm
+Find the power of a
+lens with f = 0.25 m
+Which lens corrects
+myopia
+Explain why the sky is
+blue in one sentence
+Quiz: choose one answer
+Answers
+Check your answers in
+the answer key at the
+back of the book.
+1. A convex lens has focal length 0.25 m. What is its power?
+A. plus 2.5 D B. plus 4 D
+C. plus 0.25 D D. minus 4 D
+2. Which lens corrects myopia?
+A. No lens at all C. Concave lens B. Convex lens
+D. Cylindrical lens
+3. In the lens formula, what is u always for a real object?
+A. Positive B. Negative
+C. Zero D. Infinite
+4. Which colour bends most when passing through a prism?
+A. Green B. Red
+C. Yellow D. Violet
+17
+=== PAGE 18
+Class 10 Physics: Notes and Practice
+5. Accommodation of the eye means the lens changes its:
+A. Shape and focal length B. Distance from the retina
+C. Colour D. Position in the eye
+Questions and answers
+1. A convex lens has f = 20 cm. An object is 30 cm away. Find the
+image distance and magnification.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+2. Explain why a concave lens is used to correct myopia.
+3. Describe how a rainbow forms.
+18
+=== PAGE 19
+How much did you learn?
+I can ... Yes Partly
+I can use the lens formula and
+magnification in numerical
+problems.
+I can calculate lens power in
+dioptres and combine two powers.
+I can describe myopia,
+hypermetropia and presbyopia and
+their corrections.
+I can explain dispersion and why
+the sky appears blue.
+Not
+yet
+Chapter 2: Refraction, Lenses and the Eye
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+19
+=== PAGE 20
+Class 10 Physics: Notes and Practice
+3Chapter 3
+Electric Charge
+and Current
+Start with what electric charge is and how it flows as current in a circuit.
+You will be able to
+describe electric charge and explain how current flows in a conductor
+define current and potential difference and use their units correctly
+draw and read simple circuit diagrams using standard symbols
+3.1 Electric charge and conductors
+3.2 Electric current
+3.3 Potential difference
+3.4 Circuit diagrams and connections
+3.5 Current and voltage in circuits
+• Tips, worksheet, quiz, questions and self check
+20
+=== PAGE 21
+3.1 Electric charge and conductors
+Everything around you is made of tiny particles. Some carry a
+positive charge, some a negative charge, and some carry none.
+Charge is a property of matter, like mass. The unit of charge is the
+coulomb, written C.
+When two different materials rub together, electrons move from one
+to the other. The material that gains electrons becomes negatively
+charged. The one that loses them becomes positively charged. This is
+charging by friction.
+A conductor lets charge move through it easily. Copper and
+aluminium are good conductors because they have free electrons.
+Insulators, such as rubber, glass and dry wood, hold charge in place
+and do not let it flow.
+You can test whether an object is charged with a simple electroscope.
+Bring the object near the metal cap. If the foil leaves spread apart,
+the object carries charge. Like charges repel, so the leaves push away
+from each other.
+Chapter 3: Electric Charge and Current
+Key point
+Like charges repel and
+unlike charges attract.
+Charge flows easily
+through conductors but
+stays put on insulators.
+3.2 Electric current
+Electric current is the rate at which charge flows through a
+conductor. If a charge Q passes a point in time t, the current is I = Q
+/ t. The unit of current is the ampere, written A. One ampere is one
+coulomb per second.
+In a metal wire, the moving charges are free electrons. They drift
+slowly from the negative end to the positive end. Even so, the electric
+signal travels quickly because the push is passed along the whole
+wire at once.
+By convention, we say current flows from the positive terminal of a
+cell to the negative terminal, through the outside circuit. This is
+called conventional current. It is opposite to electron flow, but we use
+it because early scientists chose it first.
+In a series circuit, the current is the same at every point. Charge is
+not used up. What gets used up is energy, which appears as light,
+heat or motion in the components.
+Tip
+Write I = Q / t and check
+units: coulombs divided
+by seconds gives
+amperes.
+21
+=== PAGE 22
+Class 10 Physics: Notes and Practice
+3.3 Potential difference
+Potential difference is the energy transferred per unit charge as
+charge moves between two points. If W joules of energy are
+transferred when Q coulombs pass, then V = W / Q. The unit is the
+volt, written V . One volt is one joule per coulomb.
+A cell or battery provides potential difference across a circuit. Inside
+the cell, chemical energy pushes charge to the positive terminal.
+When the circuit is complete, that energy drives current through the
+wires and components.
+Potential difference is measured with a voltmeter. The voltmeter is
+connected in parallel across the component you want to measure. Its
+two leads touch the two sides of the component at the same time.
+A higher potential difference gives more energy to each coulomb.
+That is why a 9 V battery can push more energy into a circuit than a
+1.5 V cell. The current also depends on resistance.
+3.4 Circuit diagrams and connections
+A circuit diagram is a drawing that shows how components are
+connected. We use standard symbols so anyone can read the
+diagram. A cell is drawn as two parallel lines, one long and one
+short. A battery is a row of cells.
+A resistor is drawn as a rectangle. A switch is a gap with a lever. A
+bulb is a circle with a cross inside. An ammeter is a circle with the
+letter A, and a voltmeter is a circle with the letter V .
+Draw diagrams neatly with straight lines and clear corners. Keep the
+cell at one side and the rest of the circuit around it. Label every
+component. Good diagrams help you check connections before you
+calculate.
+A series connection has one path. The same current flows through
+each component in turn. A parallel connection has branches. Current
+splits at a junction and rejoins later. Each branch has its own current.
+3.5 Current and voltage in circuits
+In a series circuit, current is the same everywhere. The potential
+difference across each component adds up to the total supplied by
+the cell. If two bulbs are in series, each gets part of the voltage, so
+they are dimmer.
+22
+Key point
+Potential difference is
+energy per coulomb.
+Connect a voltmeter in
+parallel across a
+component.
+Tip
+An ammeter goes in
+series. A voltmeter goes
+in parallel. Check both
+before you calculate.
+Key point
+Series: same current,
+voltages add. Parallel:
+same voltage, currents
+add.
+=== PAGE 23
+Chapter 3: Electric Charge and Current
+In a parallel circuit, the potential difference across each branch is the
+same. The current from the cell splits between the branches. Total
+current is the sum of the branch currents. A 6 V battery gives 6 V to
+each branch, whatever their resistances.
+For example, a cell of 6 V drives a 2 ohm resistor. Using V = IR, the
+current is 6 / 2 = 3 A. If a second 2 ohm resistor is added in series,
+total resistance is 4 ohm and current falls to 1.5 A.
+These two rules, current constant in series and voltage constant in
+parallel, are the basis of all circuit analysis. They are used again
+when you study Ohm's law and household wiring.
+Summary
+Charge is a property of matter that moves through conductors.
+Current is the rate of charge flow, and potential difference is
+energy per coulomb. Circuit diagrams show series and parallel
+connections, where current and voltage behave in simple,
+predictable ways.
+Tips How to use these
+1
+Write I = Q / t and V = W / Q with their units.
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+Connect an ammeter in series and a voltmeter in parallel.
+3
+Check series and parallel rules before solving any circuit
+problem.
+23
+=== PAGE 24
+Class 10 Physics: Notes and Practice
+Worksheet: Charge and Current
+Practice
+Name
+Date
+Section
+Quantity Working and answer
+Charge Q if I = 2 A
+and t = 5 s
+Current I if Q = 60 C
+and t = 12 s
+Potential difference V
+if W = 240 J and Q =
+20 C
+Total current with
+parallel branches 0.5
+A and 1.5 A
+Quiz: choose one answer
+1. 2. What is the unit of electric charge?
+A. Ohm B. Ampere
+C. Volt D. Coulomb
+Conventional current flows from which terminal?
+A. Positive to negative
+B. Both terminals at once
+through circuit
+C. Only inside the cell 3. D. Negative to positive
+through circuit
+A voltmeter should be connected how?
+A. In place of a switch B. In series with component
+C. In parallel with component D. Across the cell only
+24
+Worksheet
+Use the formula for each
+row. Show your working
+and answer in the
+second column.
+Answers
+Check your answers in
+the answer key at the
+back of the book.
+=== PAGE 25
+Chapter 3: Electric Charge and Current
+4. 5. In a series circuit, what stays the same?
+A. Current at every point C. Voltage across each part B. Power in each part
+D. Resistance of each part
+A charge of 30 C passes in 10 s. Current is:
+A. 0.33 A B. 20 A
+C. 300 A D. 3 A
+Questions and answers
+1. Explain the difference between conductors and insulators,
+giving one example of each.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+2. Why is a voltmeter connected in parallel rather than in series?
+3. A 12 V battery drives 3 A for 10 s. Show that the energy
+transferred is 360 J.
+25
+=== PAGE 26
+Class 10 Physics: Notes and Practice
+How much did you learn?
+I can ... Yes Partly
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+I can state the formula for current
+and use it to calculate.
+I can explain what potential
+difference means and its unit.
+I have drawn a circuit diagram
+using standard symbols.
+I can compare current and voltage
+in series and parallel circuits.
+26
+=== PAGE 27
+Chapter 4: Ohm's Law and Resistance
+4Chapter 4
+Ohm's Law
+and Resistance
+Learn how current, voltage and resistance are linked, and how to use Ohm's law with
+confidence.
+You will be able to
+state Ohm's law and explain the conditions under which it holds
+calculate current, voltage or resistance from the other two
+describe how resistors combine in series and parallel
+4.1 Ohm's law
+4.2 Resistance and resistivity
+4.3 Resistors in series
+4.4 Resistors in parallel
+4.5 Heating effect of current
+• Tips, worksheet, quiz, questions and self check
+27
+=== PAGE 28
+Class 10 Physics: Notes and Practice
+4.1 Ohm's law
+Georg Ohm found a simple link. For many conductors at steady
+temperature, the current through a wire is proportional to the
+potential difference across it. Double the voltage and the current
+doubles. Halve the voltage and the current halves. This is Ohm's law.
+Write it as V equals I times R. V is potential difference in volts, I is
+current in amperes, and R is resistance in ohms. The triangle V over I
+R helps you rearrange it: R equals V over I, and I equals V over R.
+A graph of V against I for a metal wire is a straight line through the
+origin. The slope of that line equals the resistance. If the line curves,
+the resistance changes, and the conductor does not obey Ohm's law.
+Ohm's law is not universal. It holds for metallic conductors kept at
+constant temperature. For a filament bulb, the resistance rises as the
+filament heats, so the graph bends. A diode lets current flow one way
+only.
+4.2 Resistance and resistivity
+Resistance measures how hard it is for current to pass. A long thin
+wire resists more than a short thick one. Resistance depends on the
+length of the conductor, its cross-sectional area, and the material it is
+made from.
+At constant temperature, resistance is directly proportional to length
+and inversely proportional to area. So R equals rho times L over A.
+Here rho is resistivity, a property of the material. Its unit is the ohm
+metre.
+Your experiment: pass a steady current through a wire, measure V
+with a voltmeter in parallel and I with an ammeter in series. Then R
+equals V over I. Repeat with different lengths of the same wire and
+plot R against L.
+Copper has low resistivity, so it carries current well and is used for
+connecting wires. Nichrome has high resistivity and does not melt
+easily, so it is used in heater coils. Manganin is used in resistance
+boxes.
+28
+Key point
+Ohm's law: V equals I
+times R, true for a
+conductor at constant
+temperature.
+Tip
+Keep current small and
+switch off between
+readings. Heating the
+wire changes its
+resistance.
+=== PAGE 29
+4.3 Resistors in series
+In a series circuit, resistors are joined end to end so there is one path
+for current. The same current I flows through every resistor. The total
+potential difference divides between them in proportion to their
+resistances.
+So V total equals V1 plus V2 plus V3. Using V equals IR for each
+resistor, I R total equals I R1 plus I R2 plus I R3. Cancel I to get R
+total equals R1 plus R2 plus R3.
+The total resistance is always larger than the largest single resistor.
+That makes sense: you have made the path longer. A break anywhere
+stops the current everywhere, which is why old series fairy lights all
+went out together.
+Worked example. A 3 ohm and a 5 ohm resistor are in series with a
+16 volt battery. R total equals 8 ohms. Current I equals V over R, so I
+equals 16 over 8, which is 2 amperes. The voltage across the 3 ohm
+resistor is 6 volts.
+Chapter 4: Ohm's Law and Resistance
+Key point
+In series, resistors add: R
+total equals R1 plus R2
+plus R3. Current is the
+same everywhere.
+4.4 Resistors in parallel
+In a parallel circuit, resistors are connected across the same two
+points. The voltage V is the same across each resistor. The main
+current splits into branches, and each branch carries a current set by
+its own resistance.
+The total current is the sum of branch currents: I total equals I1 plus
+I2 plus I3. Write each branch current as V over R. Then V over R total
+equals V over R1 plus V over R2 plus V over R3. Divide by V .
+So one over R total equals one over R1 plus one over R2 plus one
+over R3. The total resistance is always smaller than the smallest
+single resistor. Adding branches gives current more paths to take.
+Worked example. Two 6 ohm resistors are in parallel. One over R
+total equals one over 6 plus one over 6, which is one over 3. So R
+total is 3 ohms. For two resistors, R total equals R1 times R2 divided
+by R1 plus R2.
+Tip
+Check your answer:
+parallel total resistance
+must be smaller than the
+smallest resistor in the
+group.
+29
+=== PAGE 30
+Class 10 Physics: Notes and Practice
+4.5 Heating effect of current
+When current flows through a resistor, electrical energy is converted
+into heat. The energy transferred in time t is V times I times t. Using
+V equals IR, this also equals I squared R t, or V squared over R times
+t. The unit is the joule.
+Power is energy transferred per second. So P equals VI, P equals I
+squared R, and P equals V squared over R. The unit is the watt. A 100
+watt bulb converts 100 joules of electrical energy into light and heat
+every second.
+Devices use this effect differently. A filament bulb glows because its
+thin tungsten filament gets white hot. An electric heater uses a high-
+resistance coil to give out useful heat. A fuse melts and breaks the
+circuit when current is too large.
+Choose the formula that fits what you know. If you know current and
+resistance, use P equals I squared R. If you know voltage and
+resistance, use P equals V squared over R. Always write the formula,
+then substitute values with units.
+Key point
+Heating: energy equals
+VIt, also I squared R t or
+V squared over R times
+t. Power is energy per
+second.
+Summary
+Ohm's law links voltage, current and resistance as V equals IR
+at constant temperature. Resistance depends on length, area
+and material. Resistors add in series, and their reciprocals add
+in parallel. Current through a resistor produces heat, with
+power P equals VI, I squared R or V squared over R.
+Tips How to use these
+1
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+3
+Convert all lengths to metres and areas to square metres
+before using R equals rho L over A.
+Draw the circuit and mark known values before choosing a
+formula.
+Check units in every answer: volts, amperes, ohms, watts and
+joules.
+30
+=== PAGE 31
+Worksheet: Ohm's Law in Practice
+Name
+Chapter 4: Ohm's Law and Resistance
+Worksheet
+Solve each problem,
+then write the final
+answer with its unit in
+the second column.
+Date
+Circuit or problem reference
+Problem Your answer
+12 V across 4 ohms:
+find current
+3 A through 5 ohm
+resistor: find voltage
+6 ohm and 3 ohm in
+series: total
+resistance
+6 ohm and 3 ohm in
+parallel: total
+resistance
+2 A through 5 ohm
+resistor: power in
+watts
+Quiz: choose one answer
+1. Answers
+Check your answers in
+the answer key at the
+back of the book.
+2. Ohm's law states that V equals which expression?
+A. I times R B. R divided by I
+C. I plus R D. I divided by R
+A V-I graph for a metal wire at constant temperature is
+A. a circle B. a horizontal line
+C. a vertical line D. a straight line through
+origin
+3. The unit of resistivity is the
+A. volt per ampere C. watt per metre B. ohm metre
+D. ohm
+31
+=== PAGE 32
+Class 10 Physics: Notes and Practice
+4. 5. Two 4 ohm resistors in parallel give a total resistance of
+A. 4 ohms B. 1 ohm
+C. 2 ohms D. 8 ohms
+The power of a resistor can be written as
+A. V times R B. I squared R
+C. I over R D. R over V
+Questions and answers
+1. Explain why the resistance of a filament bulb does not obey
+Ohm's law while lit.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+2. A 6 ohm and a 3 ohm resistor are connected in parallel across
+a 12 V battery. Find the current in each branch and the total
+current.
+3. Why is copper used for household wiring while nichrome is
+used in heater coils?
+32
+=== PAGE 33
+Chapter 4: Ohm's Law and Resistance
+How much did you learn?
+I can ... Yes Partly
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+I can state Ohm's law and use V
+equals IR to find any missing
+quantity.
+I can explain how length, area and
+material affect resistance.
+I can calculate total resistance for
+series and parallel combinations.
+I have practised power and heating
+calculations using the correct
+formula.
+33
+=== PAGE 34
+Class 10 Physics: Notes and Practice
+5Chapter 5
+Electric Power
+and Circuits
+Connect resistance to power, energy use, and the safe wiring of everyday electric circuits.
+You will be able to
+calculate electric power and energy consumed in a circuit
+explain how household wiring uses parallel circuits and fuses
+solve mixed circuit problems using Ohm's law and power formulas
+5.1 Electric power
+5.2 Electrical energy and cost
+5.3 Household circuits
+5.4 Fuses and safety
+5.5 Mixed circuit practice
+• Tips, worksheet, quiz, questions and self check
+34
+=== PAGE 35
+5.1 Electric power
+Power is the rate at which energy is transferred. In a circuit, a battery
+or mains supply transfers energy to the charges. One watt is one
+joule per second. A 100 W bulb transfers 100 J every second.
+You can calculate power in three ways. P equals V times I. Since V
+equals IR, P also equals I squared R. Since I equals V over R, P equals
+V squared over R. Choose the formula that uses the quantities you
+know.
+Worked example. A bulb carries 0.5 A at 12 V . Power equals V times I,
+so 12 times 0.5 is 6 W . With resistance 24 ohms, I squared R gives
+0.25 times 24, also 6 W .
+Chapter 5: Electric Power and Circuits
+Key point
+Three power formulas: P
+= VI, P = I squared R, P =
+V squared / R.
+5.2 Electrical energy and cost
+Energy is power multiplied by time. With power in watts and time in
+seconds, energy is in joules. A 60 W lamp for 100 seconds uses 60
+times 100, or 6000 J.
+Bills use the kilowatt-hour, kWh. One kWh is the energy used by a
+1000 W device for one hour. To find kWh, multiply power in
+kilowatts by time in hours. A 2 kW heater for 3 hours uses 6 kWh.
+To find cost, multiply kWh by the price per unit on your bill. Practise
+reading a meter and comparing two months of readings. Ask an adult
+if you are unsure about bill details.
+Tip
+Convert watts to
+kilowatts by dividing by
+1000 before finding
+kWh.
+5.3 Household circuits
+Lights and sockets are connected in parallel. Each device gets the full
+supply voltage and can be switched on or off without affecting the
+others. In series, one failed bulb would break the whole circuit.
+The live wire carries the supply voltage and is dangerous. The neutral
+wire completes the circuit and carries current back. The earth wire is
+a safety connection to the ground and normally carries no current.
+A switch belongs in the live wire, so switching off disconnects the
+device from the high voltage. Sockets may also have a fuse in the live
+path. Never touch wiring with wet hands. For wiring changes or
+fuses, ask a qualified electrician.
+Key point
+Parallel wiring gives
+each device full voltage;
+switches go in the live
+wire.
+35
+=== PAGE 36
+Class 10 Physics: Notes and Practice
+5.4 Fuses and safety
+A fuse is a thin wire inside a cartridge. It sits in the live wire and
+melts when current exceeds its rating. This breaks the circuit and
+prevents overheating in the wiring downstream.
+Choose a fuse rating slightly above the device's normal current. A
+1000 W heater on 230 V draws about 4.3 A. A 5 A fuse suits it. A 3 A
+fuse would blow too easily, and a 13 A fuse would protect too little.
+Do not overload a socket with too many adaptors. Keep water away
+from switches and sockets. Replace cracked plugs and frayed cords at
+once. For repairs beyond changing a plug or bulb, call a qualified
+electrician.
+5.5 Mixed circuit practice
+Break a mixed circuit into parts. First find the resistance of any series
+group and any parallel pair inside. Then redraw the circuit with those
+single resistances. Work outward until one total resistance remains.
+Worked example. A 6 ohm and a 3 ohm resistor in parallel give 2
+ohms. This pair is in series with a 4 ohm resistor, so total resistance is
+6 ohms. A 12 V supply then gives current I equals V over R, which is
+2 A.
+Next, find voltage across each part. The 4 ohm resistor takes 2 times
+4, or 8 V . The parallel pair takes the remaining 4 V . Branch currents
+are 4 over 6, about 0.67 A, and 4 over 3, about 1.33 A. They add to 2
+A.
+Summary
+Electric power is energy transferred per second, found with P
+= VI, P = I squared R, or P = V squared / R. Energy bills use
+kilowatt-hours. Household circuits use parallel wiring, live-
+wire switches and correctly rated fuses.
+36
+Tip
+Match the fuse rating to
+the device current, not
+to the socket.
+Key point
+Reduce series and
+parallel groups step by
+step, then check
+currents add.
+=== PAGE 37
+Chapter 5: Electric Power and Circuits
+Tips How to use these
+1
+List known values with units, then choose a power formula
+that fits.
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+Simplify mixed circuits one group at a time and redraw each
+step.
+3
+Check answers by units and by whether current adds at
+junctions.
+Worksheet: Power and Cost Practice
+Working space
+Worksheet
+Fill in the missing value
+for each row. Show your
+working in the space
+provided.
+Final answers
+Date
+Situation Your answer
+A 12 V, 0.5 A bulb:
+power?
+A 2 kW heater for 3
+hours: energy in
+kWh?
+A 1000 W heater on
+230 V: choose a fuse
+rating.
+Two 6 ohm and 3
+ohm in parallel: total
+resistance?
+A 12 V supply across
+6 ohms total:
+current?
+37
+=== PAGE 38
+Class 10 Physics: Notes and Practice
+Quiz: choose one answer
+1. 2. 3. Which formula gives electric power from current and
+resistance?
+A. P = IR B. P = VI
+C. P = I squared R D. P = V squared R
+One kilowatt-hour is the energy used by
+A. a 1 W device for 1 hour B. a 1000 W device for 1 hour
+C. hours
+a 100 W device for 10
+D. hours
+a 1000 W device for 1000
+Why are household lights wired in parallel?
+A. It uses less wire B. It makes each bulb dimmer
+C. It allows one switch for all D. Each gets full voltage and
+works independently
+4. 5. A fuse should be placed in the
+A. live wire C. neutral wire B. any wire
+D. earth wire
+Two 6 ohm and 3 ohm resistors in parallel have total
+resistance
+A. 9 ohms B. 4.5 ohms
+C. 2 ohms D. 1.5 ohms
+Questions and answers
+1. A 60 W lamp is used for 5 hours. Calculate the energy used in
+kWh.
+2. Explain why a switch is placed in the live wire.
+38
+Answers
+Check your answers in
+the answer key at the
+back of the book.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+=== PAGE 39
+Chapter 5: Electric Power and Circuits
+3. A 4 ohm resistor is in series with a parallel pair of 6 ohm and
+3 ohm resistors across 12 V . Find the total current.
+How much did you learn?
+I can ... Yes Partly
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+I can use P = VI, P = I squared R and
+P = V squared / R correctly.
+I can calculate energy in kWh and
+estimate the cost.
+I can explain parallel household
+wiring, live wires and fuse choice.
+I have solved a mixed series-
+parallel circuit and checked the
+currents.
+39
+=== PAGE 40
+Class 10 Physics: Notes and Practice
+6Chapter 6
+Magnetism
+Around Currents
+Discover that electric currents create magnetic fields and learn how to map them.
+You will be able to
+describe the magnetic field of a bar magnet and how to plot it
+explain the field produced around a straight wire and a coil
+state the right-hand thumb rule and apply it to simple cases
+6.1 Magnets and magnetic fields
+6.2 Field around a straight wire
+6.3 Right-hand thumb rule
+6.4 Solenoid and electromagnet
+6.5 Force on a current in a field
+• Tips, worksheet, quiz, questions and self check
+40
+=== PAGE 41
+6.1 Magnets and magnetic fields
+Every magnet has two poles, north and south. Like poles repel.
+Unlike poles attract. Repulsion is the true test of a magnet, because
+iron also attracts a magnet.
+A magnetic field is the region where a magnet's force acts. We draw it
+as lines with arrows. Outside the magnet, field lines run from north
+to south.
+Field lines never cross. They are closest together where the field is
+strongest, near the poles. A compass needle lines up along the field
+line.
+Chapter 6: Magnetism Around Currents
+Key point
+Field lines run north to
+south outside a magnet
+and never cross. Closer
+lines mean a stronger
+field.
+6.2 Field around a straight wire
+In 1820 Oersted saw a compass needle move when current flowed in
+a nearby wire. The current had created a magnetic field.
+Around a straight wire, the field lines are circles centred on the wire.
+They lie at right angles to it. Iron filings on cardboard show this.
+The field is strongest close to the wire. More current makes it
+stronger. Reversing the current reverses the field direction.
+Grip the wire with your right hand, thumb along the conventional
+current. Your curled fingers show the field direction.
+Tip
+Draw the wire, then
+circles around it. Mark
+arrows with the right-
+hand rule before
+labelling.
+6.3 Right-hand thumb rule
+The right-hand thumb rule links current to field. Point your right
+thumb along the current. Your curled fingers give the field direction.
+For a vertical wire with current flowing up, the field circles
+anticlockwise seen from above. Reverse the current and it circles
+clockwise.
+For a loop, curl your fingers along the current. Your thumb points
+along the field through the centre.
+Always use conventional current, from positive to negative. Electron
+flow is opposite. State which you used.
+Key point
+Right thumb along
+conventional current,
+curled fingers along the
+field. For a loop, fingers
+along current, thumb
+along field.
+41
+=== PAGE 42
+Class 10 Physics: Notes and Practice
+6.4 Solenoid and electromagnet
+A solenoid is a long coil of insulated wire. Each turn makes its own
+field. Inside the coil the fields add into straight, parallel lines.
+Outside, the field looks like a bar magnet's. One end acts as north,
+the other as south.
+Make the field stronger by increasing the current, adding turns, or
+placing a soft iron core inside. A coil with an iron core is an
+electromagnet.
+An electromagnet can be switched on and off and loses its magnetism
+when current stops. Cranes, bells and loudspeakers use this.
+6.5 Force on a current in a field
+Place a current-carrying wire between magnet poles. The wire may
+jump. The magnets' field pushes on the current's field, giving a force.
+The force is largest when the wire is at right angles to the field, and
+zero when it runs along the field.
+Fleming's left-hand rule gives the direction. Hold thumb, forefinger
+and middle finger at right angles. Forefinger points along the field,
+middle finger along the current, thumb gives the force.
+This force drives the electric motor and acts on moving charges. It
+grows with current, field strength and length of wire.
+Summary
+Electric currents create magnetic fields. A straight wire gives
+circular field lines, found by the right-hand thumb rule. A
+solenoid acts like a bar magnet, forming an electromagnet. A
+magnetic field exerts a force on a current-carrying conductor,
+found by Fleming's left-hand rule.
+42
+Tip
+Soft iron magnetises
+and demagnetises
+easily, so it suits
+electromagnets. Steel
+keeps its magnetism, so
+it suits permanent
+magnets.
+Key point
+Fleming's left-hand rule:
+forefinger field, middle
+finger current, thumb
+force. It gives direction,
+not size.
+=== PAGE 43
+Chapter 6: Magnetism Around Currents
+Tips How to use these
+1
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+Use the right-hand rule first, then check it against a simple
+diagram.
+Remember conventional current is opposite to electron flow.
+3
+Draw field lines with arrows before answering a question.
+Worksheet: Magnetic fields checklist
+Your name
+Worksheet
+Draw the field pattern
+for each case, then write
+your rule or observation
+in the right column.
+Date
+Case studied
+Case Field notes
+Bar magnet, outside
+the magnet
+Straight wire, current
+flowing up
+Loop of wire, current
+anticlockwise
+Solenoid with iron
+core
+Wire at right angles
+to a field
+43
+=== PAGE 44
+Class 10 Physics: Notes and Practice
+Quiz: choose one answer
+1. 2. 3. 4. 5. Which rule gives the direction of the field around a straight
+current-carrying wire?
+A. Right-hand thumb rule B. Ohm's law
+C. Fleming's right-hand rule D. Fleming's left-hand rule
+Outside a bar magnet, magnetic field lines run from
+A. centre to pole B. south pole to north pole
+C. north pole to south pole D. pole to centre
+A solenoid behaves most like which object?
+A. A bar magnet B. A resistor
+C. A lens D. A prism
+The force on a current-carrying wire in a magnetic field is
+largest when the wire is
+A. outside the field C. at forty-five degrees to the
+B. parallel to the field
+at right angles to the field
+D. field
+Which rule gives the direction of the force on a current-
+carrying conductor?
+A. Right-hand thumb rule B. Fleming's left-hand rule
+C. Fleming's right-hand rule D. Lenz
+'s rule
+Questions and answers
+1. Describe the magnetic field around a straight wire carrying
+current.
+2. Why is soft iron used for the core of an electromagnet?
+44
+Answers
+Check your answers in
+the answer key at the
+back of the book.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+=== PAGE 45
+Chapter 6: Magnetism Around Currents
+3. State Fleming's left-hand rule and say what each finger
+represents.
+How much did you learn?
+I can ... Yes Partly
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+I can draw the field lines around a
+bar magnet and a straight wire.
+I can apply the right-hand thumb
+rule to a wire and a loop.
+I can explain how a solenoid acts
+like a bar magnet.
+I have used Fleming's left-hand rule
+to find a force direction.
+45
+=== PAGE 46
+Class 10 Physics: Notes and Practice
+7Chapter 7
+Electromagnetic
+Induction and Generators
+See how moving magnets and changing currents produce electricity, and how lives are
+wired for power.
+You will be able to
+explain electromagnetic induction and the factors that increase it
+describe how an AC generator and a DC motor work
+distinguish DC from AC and explain why AC is used for supply
+7.1 Electromagnetic induction
+7.2 Fleming's right-hand rule
+7.3 The electric generator
+7.4 The electric motor
+7.5 AC, DC and supply
+• Tips, worksheet, quiz, questions and self check
+46
+=== PAGE 47
+7.1 Electromagnetic induction
+Electromagnetic induction is the production of a voltage when a
+conductor and a magnetic field move relative to each other. No
+battery is needed. Move a magnet near a coil and the coil feels a brief
+voltage. Stop the motion and the voltage disappears.
+Michael Faraday discovered this effect. The induced voltage depends
+on the speed of motion, the strength of the magnetic field, and the
+number of turns in the coil. A faster magnet, a stronger field or more
+turns all give a larger voltage.
+A changing magnetic field is the key idea. The field can change
+because the magnet moves or because the coil rotates. Either way, a
+stationary magnet and a stationary coil give nothing. There must be
+change.
+In class you may see this with a coil connected to a galvanometer.
+When the magnet moves into the coil, the pointer swings. When it
+stops, the pointer returns to zero. This deflection shows an induced
+current is flowing.
+Chapter 7: Electromagnetic Induction and Generators
+Key point
+Induced voltage needs
+relative motion or a
+changing magnetic
+field, never a stationary
+setup.
+7.2 Fleming's right-hand rule
+Fleming's right-hand rule predicts the direction of induced current.
+Hold your right hand with the thumb, forefinger and middle finger at
+right angles. The forefinger points along the magnetic field, the
+thumb points along the direction of motion, and the middle finger
+points along the induced current.
+Use the rule when a conductor moves across a magnetic field. Check
+the order: Field, Motion, Current. The three fingers are always
+mutually perpendicular. In practice, you line up the forefinger with
+the field lines first.
+The rule gives direction only. It does not give the size of the induced
+voltage. Size comes from speed, field strength and number of turns.
+Direction and size are separate questions, so answer them separately.
+A common mistake is to use the left-hand rule, which is for force on a
+current in a field. For induction, always use the right hand.
+Remember: right hand for generation, left hand for motors.
+Tip
+Line your forefinger
+along the field first. Then
+align the thumb with
+motion and read the
+middle finger.
+47
+=== PAGE 48
+Class 10 Physics: Notes and Practice
+7.3 The electric generator
+An electric generator converts mechanical energy into electrical
+energy. A coil of wire rotates between the poles of a magnet. As the
+coil turns, the magnetic field through it changes, so an induced
+voltage appears across its ends.
+The main parts are the rotating coil, the magnet, slip rings or a split-
+ring commutator, and brushes that connect the rotating parts to the
+external circuit. Slip rings give alternating current. A split-ring
+commutator gives direct current.
+In a simple AC generator, the coil rotates continuously. The induced
+voltage changes direction every half rotation. The output is an
+alternating current. Its size rises and falls as the coil moves through
+different positions.
+The generator is the reverse of a motor in energy terms. A motor
+takes electricity and gives motion. A generator takes motion and
+gives electricity. Both use the same interaction between current and
+magnetic field.
+7.4 The electric motor
+An electric motor converts electrical energy into motion. A current-
+carrying coil sits in a magnetic field. Each side of the coil experiences
+a force, and because the forces act in opposite directions, the coil
+turns.
+The direction of the force is given by Fleming's left-hand rule. The
+forefinger points along the field, the middle finger along the current,
+and the thumb shows the force. The two sides of the coil feel
+opposite forces, which produces rotation.
+A split-ring commutator reverses the current every half turn. This
+keeps the coil turning in the same direction. Without it, the coil
+would stop and reverse at each half rotation.
+Motors are everywhere: fans, washing machines and drills. A
+stronger current, a stronger magnet or more turns in the coil make
+the turning effect stronger. For a fixed size, the design and current
+determine the torque.
+48
+Key point
+A generator converts
+motion to electricity. Slip
+rings give AC, a split-
+ring commutator gives
+DC.
+Tip
+Use the left hand for
+motor force and the
+right hand for induced
+current. Keep them
+separate.
+=== PAGE 49
+7.5 AC, DC and supply
+Direct current flows in one direction only. A battery gives DC.
+Alternating current changes direction at regular intervals. Household
+supply in most countries is AC, changing direction many times per
+second. In India the frequency is 50 hertz.
+AC is used for supply because it is easy to change voltage with a
+transformer. High voltage reduces energy loss in transmission. The
+voltage is then stepped down before it reaches homes. This is why
+long-distance power uses AC.
+In a graph, DC appears as a straight horizontal line above or below
+zero. AC appears as a wave that crosses zero repeatedly. The
+frequency tells how many complete cycles occur each second.
+For calculations at this level, use RMS values when a question gives
+an effective supply voltage. A 230 V supply is an RMS value. Do not
+mix peak and RMS values unless the question makes the distinction
+clear.
+Chapter 7: Electromagnetic Induction and Generators
+Key point
+DC flows one way; AC
+reverses regularly. AC is
+used for supply because
+transformers can
+change its voltage.
+Summary
+Electromagnetic induction produces voltage when a magnetic
+field changes relative to a conductor. Fleming's right-hand rule
+gives the induced current direction. Generators turn motion
+into electricity; motors do the reverse. AC reverses direction
+and is used for supply because transformers change its voltage
+efficiently.
+Tips How to use these
+1
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+3
+Draw the coil, magnet and connections before you answer any
+generator question.
+Say which hand rule you are using and why before you
+predict a direction.
+Label AC and DC waveforms on a sketch to keep direction and
+frequency separate.
+49
+=== PAGE 50
+Class 10 Physics: Notes and Practice
+Worksheet: Induction and Generator
+Check
+Name
+Date
+Chapter
+Question Your answer
+What causes induced
+voltage in a coil?
+Which hand rule
+gives induced current
+direction?
+What does a
+generator convert?
+What does a split-
+ring commutator do?
+Quiz: choose one answer
+1. 2. 3. 4. Electromagnetic induction needs which of these?
+A. Only a battery in the circuit B. Only a compass near the
+wire
+C. A stationary magnet and
+D. Relative motion between
+coil
+magnet and coil
+Which rule gives the direction of induced current?
+A. Fleming's left-hand rule B. Fleming's right-hand rule
+C. Ohm's law D. Right-hand thumb rule
+A split-ring commutator in a generator gives which output?
+A. No current B. Only magnetic field
+C. Direct current D. Alternating current
+An electric motor converts which energy change?
+A. Mechanical to electrical B. Electrical to mechanical
+C. Chemical to electrical D. Light to electrical
+50
+Worksheet
+Fill the second column
+with one short answer
+for each row. Check
+your answers against the
+chapter notes.
+Answers
+Check your answers in
+the answer key at the
+back of the book.
+=== PAGE 51
+Chapter 7: Electromagnetic Induction and Generators
+5. Why is AC used for long-distance supply?
+A. It needs no wires B. It has zero frequency
+C. It never changes direction D. Its voltage can be changed
+easily
+Questions and answers
+1. Explain why moving a magnet near a coil produces a current,
+but holding it still does not.
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+2. State Fleming's right-hand rule and use it to describe one
+check for an induction setup.
+3. Give two differences between an AC generator and a DC
+generator.
+51
+=== PAGE 52
+Class 10 Physics: Notes and Practice
+How much did you learn?
+I can ... Yes Partly
+I can explain how electromagnetic
+induction produces a voltage.
+I can apply Fleming's right-hand
+rule to find induced current
+direction.
+I can describe the parts and energy
+conversion of a simple generator.
+I have compared AC and DC and
+explained why AC is used for
+supply.
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+52
+=== PAGE 53
+Chapter 8: Physics Problem Solving and Revision
+8Chapter 8
+Physics Problem
+Solving and Revision
+Bring every chapter together with a system for revision, numerical practice and checking
+your own answers.
+You will be able to
+make a one-page formula sheet for light, electricity and magnetism
+solve numerical problems in a clear, step-by-step way
+plan a revision routine and spot your own weak areas
+8.1 Building your formula sheet
+8.2 Light numerical practice
+8.3 Electricity numerical practice
+8.4 Magnetism and diagram practice
+8.5 Revision routine and self-check
+• Tips, worksheet, quiz, questions and self check
+53
+=== PAGE 54
+Class 10 Physics: Notes and Practice
+8.1 Building your formula sheet
+A formula sheet is a working tool, not a decoration. Write every
+formula from your notes onto one page, in your own handwriting.
+Under each formula list what each symbol means and its unit. Read
+the sheet aloud once. If a unit feels unfamiliar, stop and check it in
+your notes before you continue.
+Group the formulas by chapter. Light formulas sit together, then
+charge and current, then resistance, power and energy. Leave a blank
+line between groups so your eye can find a formula fast. Keep the
+sheet beside you whenever you solve a problem. After a week, add
+the one formula you keep forgetting.
+Before you trust the sheet, test it. Pick one mirror problem and one
+Ohm's law problem. Solve both using only the sheet. If you hesitate,
+the sheet is missing a symbol or a sign rule. Fix it then, while the gap
+is fresh.
+8.2 Light numerical practice
+Start every light problem with a sketch. Draw the principal axis, the
+mirror or lens, and the object as an arrow. Mark the focal point and
+the centre of curvature. A rough sketch tells you where the image
+should fall, so a strange answer stands out at once.
+Then list your known values with signs. For mirrors, distances
+measured from the pole along the incident light are negative. For
+lenses, distances measured along the incident light are negative too;
+check your convention and keep it for the whole problem. Write the
+mirror formula or lens formula, then substitute.
+Solve for the unknown, then work out the magnification. A negative
+magnification means an inverted image, and a value below one
+means a smaller one. Finally, compare the result with your sketch. If
+the sketch says the image is real and your sign says virtual, look for
+an error in your signs before moving on.
+Add one power problem. Power in dioptres is one over focal length in
+metres, so convert centimetres first. For a combined lens, add the
+powers. Write the unit with the answer, because a power without
+dioptres is incomplete.
+54
+Tip
+Rewrite the sheet from
+memory once a week.
+Gaps show you what to
+revise.
+Key point
+Always give the unit with
+the answer.
+=== PAGE 55
+8.3 Electricity numerical practice
+Read an electricity problem twice before you write anything. First
+find what is asked. Then find what is given. Underline the words
+series and parallel, because they change which rules you use. If a
+circuit has both, redraw it so each small part can be handled alone.
+For series circuits, the current is the same everywhere and resistances
+add. For parallel circuits, the voltage is the same across each branch
+and the total resistance is smaller than any branch. Work out one
+part at a time, name it, and carry the result into the next step.
+Write the formula you are using on its own line, then substitute
+numbers with units. Keep units through the calculation. If current is
+in amperes and resistance in ohms, voltage comes out in volts
+without any extra work. Round only at the end, so early rounding
+does not distort the answer.
+Check against common sense. A total resistance of fifty ohms is
+reasonable for a parallel pair of one hundred ohm resistors; one of
+two hundred ohms is not. For energy problems, convert power in
+watts to kilowatts before multiplying by hours to get kilowatt-hours.
+Chapter 8: Physics Problem Solving and Revision
+Tip
+Underline the words
+series and parallel. They
+decide which rule you
+use.
+8.4 Magnetism and diagram practice
+Magnetism marks are often lost on diagrams rather than calculations.
+Practise drawing neatly and labelling every part. For a field around a
+bar magnet, draw line after line curving from the north pole to the
+south pole outside the magnet. Add arrows in the middle of each
+line, not at the ends.
+For a straight wire, draw the wire as a circle seen end on and the
+field as circles around it. Show the arrow direction with the right-
+hand thumb rule. For a solenoid, draw the field like a bar magnet
+outside and nearly straight lines inside. Label the north end clearly.
+For a generator, sketch the coil between two magnet poles and mark
+the rotation. Show the axis and the two ends of the coil. For an
+electric motor, add the battery and show the force direction with
+Fleming's left-hand rule. Check your labels against the rule, not
+against memory.
+Key point
+Label first, then draw.
+Marks often come from
+the labels.
+55
+=== PAGE 56
+Class 10 Physics: Notes and Practice
+8.5 Revision routine and self-check
+A revision routine works best when it is short and regular. Pick three
+fixed days each week and give each day thirty minutes. On the first
+day, read one chapter's notes aloud. On the second, solve three
+numerical problems from that chapter. On the third, draw two
+diagrams and check your formula sheet.
+Keep a simple checklist of topics. Mark each topic green when you
+can explain it, amber when you can solve it with notes, and red when
+you still need the textbook. Spend most of your time on red topics.
+Tick a topic only after you have done a problem on it without help.
+Review your mistakes regularly. Keep a page where you write the
+problem, your wrong step, and the correct one. Read that page
+before each revision session. Most marks are lost to repeated sign or
+unit errors, and reading your own list catches them before the exam.
+Tip
+Tick a topic only after
+you solve a problem on
+it without notes.
+Summary
+This chapter shows how to collect formulas on one page, solve
+light and electricity problems step by step, draw magnetism
+diagrams with clear labels, and run a short weekly revision
+routine that targets your weak topics first.
+Tips How to use these
+1
+Sketch the problem before choosing a formula.
+Pick one tip and try it
+this week. Come back to
+the others next week.
+2
+Keep units through every step and round only at the end.
+3
+Read your own error page before each revision session.
+56
+=== PAGE 57
+Worksheet: Weekly Revision Planner
+Week starting
+Chapter 8: Physics Problem Solving and Revision
+Worksheet
+Fill one row for each
+topic you revise this
+week. Mark a colour and
+the date.
+Topics planned
+Topics finished
+Topic Your rating and note
+Light: mirrors and
+lenses
+Electric current and
+Ohm's law
+Power and
+household circuits
+Magnetism and
+generators
+Formula sheet check
+Quiz: choose one answer
+1. Answers
+Check your answers in
+the answer key at the
+back of the book.
+2. What does a negative magnification mean for an image?
+The image is real and
+B. The image is inverted
+A. upright
+C. upright
+The image is virtual and
+D. The image has no size
+In a parallel circuit, the total resistance is always:
+A. Zero in every case B. Greater than each branch
+C. Equal to the largest branch D. Less than the smallest
+branch
+3. Power of a lens is measured in:
+A. Dioptres B. Watts
+C. Metres D. Ohms
+57
+=== PAGE 58
+Class 10 Physics: Notes and Practice
+4. 5. Magnetic field lines of a bar magnet outside the magnet
+run:
+A. Straight along the magnet B. South to north
+C. North to south D. In circles around the poles
+Which rule gives the force on a current-carrying conductor?
+A. Fleming's left-hand rule B. Ohm's law
+C. Fleming's right-hand rule D. Right-hand thumb rule
+Questions and answers
+1. How should you begin a mirror numerical problem?
+Your own words
+Write two or three
+sentences for each. A
+model answer is in the
+answer key.
+2. Why is a rough circuit sketch useful?
+3. What should you do with a problem you got wrong?
+58
+=== PAGE 59
+How much did you learn?
+Chapter 8: Physics Problem Solving and Revision
+Not
+yet
+Next step
+Any
+“Not yet”? Read that
+section again before
+you move on.
+I can ... Yes Partly
+I can write every formula with
+symbols and units on one page.
+I can solve a mirror, lens and Ohm's
+law problem without notes.
+I have drawn and labelled field
+diagrams for a wire, solenoid and
+generator.
+I have a weekly revision plan and an
+error page I read regularly.
+59
+=== PAGE 60
+Class 10 Physics: Notes and Practice
+Answer key
+Quiz answers are letters. The other answers are models; your own words may differ.
+Chapter 1: Light: Reflection and
+Refraction
+1. C 2. A 3. D 4. B 5. C
+1. The angle of incidence equals the angle of
+reflection. The incident ray, reflected ray and
+normal lie in the same plane.
+2. u equals minus 15, f equals minus 10. One over v
+equals one over f minus one over u, giving one
+over v equals minus one over 30, so v equals minus
+30 cm. The image is 30 cm in front, real and
+inverted.
+3. A convex lens is thicker in the middle, so parallel
+rays bend toward its focus. A concave lens is
+thinner in the middle, so rays bend outward as if
+from a focus behind the lens.
+Chapter 2: Refraction, Lenses and the
+Eye
+1. B 2. C 3. B 4. D 5. A
+1. 1/v = 1/20 minus 1/30 = 1/60, so v = 60 cm.
+Magnification m = v/u = 60 divided by minus 30 =
+minus 2. The image is real, inverted and twice the
+size.
+2. In myopia the image forms in front of the retina,
+so distant objects blur. A concave lens diverges rays
+before they enter the eye, moving the image back
+onto the retina.
+3. Sunlight enters a raindrop and refracts, splitting
+into colours. It reflects inside the drop, then refracts
+again on exit. The observer sees the colours as a
+rainbow.
+Chapter 3: Electric Charge and Current
+1. D 2. A 3. C 4. A 5. D
+1. Conductors let charge move easily because they
+have free electrons, for example copper. Insulators
+hold charge in place and do not let it flow, for
+example rubber.
+2. A voltmeter measures potential difference across
+a component. In parallel it touches both sides
+without stopping current. In series it would block
+the circuit and give wrong readings.
+3. Charge Q = I × t = 3 × 10 = 30 C. Energy W = V ×
+Q = 12 × 30 = 360 J. This uses the definitions of
+current and potential difference.
+Chapter 4: Ohm's Law and Resistance
+1. A 2. D 3. B 4. C 5. B
+1. As current flows, the filament heats up. Higher
+temperature increases its resistance. So current is
+not proportional to voltage, and the V-I graph
+curves instead of being a straight line.
+2. Voltage is 12 V across each. Current in 6 ohms is
+12 over 6, which is 2 A. Current in 3 ohms is 12 over
+3, which is 4 A. Total current is 6 A.
+3. Copper has low resistivity, so it carries current
+with little heating and energy loss. Nichrome has
+high resistivity and a high melting point, so it gives
+out heat without melting.
+60
+=== PAGE 61
+Chapter 5: Electric Power and Circuits
+1. C 2. B 3. D 4. A 5. C
+1. Energy = 0.06 kW × 5 h = 0.3 kWh. Convert watts
+to kilowatts by dividing by 1000, then multiply by
+time in hours.
+2. Switching off the live wire disconnects the device
+from the high voltage supply, so it is safe to touch.
+A switch in the neutral wire leaves the device live.
+3. Parallel pair: 1/R = 1/6 + 1/3 = 1/2, so R = 2
+ohms. Total R = 4 + 2 = 6 ohms. Current I = 12/6 = 2
+A.
+Chapter 6: Magnetism Around Currents
+1. A 2. C 3. A 4. D 5. B
+1. Field lines are circles centred on the wire, at right
+angles to it. They are strongest near the wire.
+Reversing the current reverses the direction, found
+by the right-hand thumb rule.
+2. Soft iron magnetises strongly when current flows
+and loses its magnetism when current stops. This
+lets the electromagnet be switched on and off.
+3. Hold the left hand with thumb, forefinger and
+middle finger at right angles. Forefinger points
+along the field, middle finger along the current,
+thumb along the force.
+Answer key
+Chapter 7: Electromagnetic Induction
+and Generators
+1. D 2. B 3. C 4. B 5. D
+1. Moving the magnet changes the magnetic field
+through the coil, which induces a voltage. Holding
+it still gives no change in field, so no voltage is
+induced.
+2. Hold right-hand fingers mutually perpendicular:
+forefinger along field, thumb along motion, middle
+finger along induced current. Align field and
+motion, then read the middle finger direction.
+3. AC generator uses slip rings and produces
+alternating current. DC generator uses a split-ring
+commutator and produces direct current. The rest
+of the basic setup is similar.
+Chapter 8: Physics Problem Solving and
+Revision
+1. B 2. D 3. A 4. C 5. A
+1. Sketch the axis, mirror, object, focus and centre
+of curvature. Then write known values with signs
+under your chosen convention before substituting
+into the mirror formula.
+2. It shows series and parallel parts clearly. You can
+solve each small part alone, keep track of current
+and voltage, and spot a strange answer early.
+3. Write the problem, the wrong step and the
+correct step on an error page. Read it before each
+revision session so the same sign or unit mistake
+does not return.
+61
+=== PAGE 62
+Class 10 Physics:
+Notes and Practice
+This workbook covers the Class 10 physics syllabus in eight clear chapters, from
+reflection of light to the magnetic effects of current. Each chapter opens with a short
+lead, three learning goals and five sections that explain one idea at a time.
+Every section gives you the notes in plain words, the reasoning behind each formula,
+and the worked steps you need to solve numerical problems on your own. You will
+draw ray diagrams, apply Ohm's law, and trace what happens in a circuit before you
+calculate.
+Practice questions and revision checkpoints close each chapter, so you can test
+yourself as you go. Answers and key formula summaries help you spot gaps early. Use
+it alone, at your own pace, alongside your school textbook.

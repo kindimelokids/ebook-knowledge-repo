@@ -1,0 +1,18 @@
+{"note": "A stand-in of the same shape and roughly the same length as a syllabus list for CBSE Science Class 10 Units III and IV, written for token counting only; not copied from the official list.",
+ "curriculum": "CBSE Science (086), Class 10, 2026-27", "units": [
+ {"unit": "III", "name": "Natural Phenomena", "topics": [
+  {"id": "III.1", "name": "Reflection of light by curved surfaces; images formed by spherical mirrors, centre of curvature, principal axis, principal focus, focal length, mirror formula (derivation not required), magnification", "required": true},
+  {"id": "III.2", "name": "Refraction; laws of refraction, refractive index", "required": true},
+  {"id": "III.3", "name": "Refraction of light by spherical lens; image formed by spherical lenses; lens formula (derivation not required); magnification; power of a lens", "required": true},
+  {"id": "III.4", "name": "Functioning of a lens in the human eye, defects of vision and their corrections, applications of spherical mirrors and lenses", "required": true},
+  {"id": "III.5", "name": "Refraction of light through a prism, dispersion of light, scattering of light, applications in daily life", "required": true, "excluded": ["advantage of danger signals", "sun's colour at sunrise and sunset"]}]},
+ {"unit": "IV", "name": "Effects of Current", "topics": [
+  {"id": "IV.1", "name": "Electric current, potential difference and electric current; Ohm's law; resistance, resistivity, factors on which the resistance of a conductor depends", "required": true},
+  {"id": "IV.2", "name": "Series combination of resistors, parallel combination of resistors and its applications in daily life", "required": true},
+  {"id": "IV.3", "name": "Heating effect of electric current and its applications in daily life; electric power, interrelation between P, V, I and R", "required": true},
+  {"id": "IV.4", "name": "Magnetic effects of current: magnetic field, field lines, field due to a current carrying conductor, field due to current carrying coil or solenoid; force on current carrying conductor, Fleming's left hand rule", "required": true},
+  {"id": "IV.5", "name": "Direct current, alternating current: frequency of AC; advantage of AC over DC; domestic electric circuits", "required": true},
+  {"id": "IV.6", "name": "Electric motor", "required": false},
+  {"id": "IV.7", "name": "Electromagnetic induction; induced potential difference, induced current, Fleming's right hand rule", "required": false},
+  {"id": "IV.8", "name": "Electric generator", "required": false}]}],
+ "curriculum_values": [{"name": "mains supply", "value": "AC 220 V, 50 Hz", "source": "NCERT Science Class 10 chapter 12, section 12.4"}]}

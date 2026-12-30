@@ -1,0 +1,6 @@
+{"contradictions": [
+ {"place": "8.2 Light numerical practice", "as_written": "For mirrors, distances measured from the pole along the incident light are negative. For lenses, distances measured along the incident light are negative too.", "place_2": "Conventions, sign rules; chapter 1, 1.4", "as_written_2": "Distances measured in the direction of the incident light are positive; distances against it are negative.", "what_is_wrong": "Reverses the book's sign convention for both mirrors and lenses.", "correct": "For mirrors and lenses, distances measured from the pole or optical centre along the incident light are positive; against it, negative."}],
+ "claims": [
+ {"place": "8.2", "claim": "Power of a lens P = 1/f with f in metres, in dioptres; powers of lenses in contact add."},
+ {"place": "8.3", "claim": "V = I R; series resistances add; 1/R = 1/R1 + 1/R2 in parallel; P = V I; E = P t, in kWh with P in kW and t in hours."},
+ {"place": "8.4", "claim": "Right-hand thumb rule gives the field direction around a straight current; Fleming's left-hand rule gives the force on a current in a field."}], "cut": false}
