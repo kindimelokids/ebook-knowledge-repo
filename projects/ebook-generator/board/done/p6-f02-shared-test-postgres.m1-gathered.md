@@ -4,7 +4,7 @@ title: "Shared test Postgres: runner re-check in the wait loop, SIGTERM during s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres]
 repo: ebook-app
@@ -114,3 +114,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: merged into ebook-app master at `fb61417d` (branch head `d158fd9`) with `merge-card.sh`, `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied. Suite: `npx tsc --noEmit` and `test/pg-shared.test.ts` with `--test-concurrency=1`: 21/21. coordinator 2026-12-30: narrow merge suite under host load.
 
 Closure: Passed round 1. Medium 1 folded in this loop (coordinator exception to rule 6); Lows 2 and 3 to `p6-f02-shared-test-postgres.m2-gathered`; merged at fb61417d in ebook-app master.
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: released to done/. round 1 PASS; M1 folded; Lows to .m2
