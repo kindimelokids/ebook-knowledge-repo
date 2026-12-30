@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [risk-006-operator-pseudocode-heads]
+depends_on: [risk-006-operator-pseudocode-heads.f1-marked-code]
 milestone: D
 repo: ebook-app
 created: 2026-12-30
@@ -66,3 +66,4 @@ Gathered from `risk-006-operator-pseudocode-heads` round 2 (FAIL, 2026-12-30, `r
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: written from `risk-006-operator-pseudocode-heads` round 2 FAIL, finding 3 (review-loop §Follow-up cards; coordinator direction, owner-delegated 2026-12-30: recommended option). Not claimed. Likely closed by `.f1-marked-code`; check after it merges.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: depends_on re-pointed from the closed `risk-006-operator-pseudocode-heads` to its fix card `risk-006-operator-pseudocode-heads.f1-marked-code` (split-code-cards.md §The held scope, step 2).
