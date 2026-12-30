@@ -4,7 +4,7 @@ title: "Write a children's picture book as valid content: titled parts, 1 to 3 s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-03-write-how-to-book]
 milestone: B
@@ -189,3 +189,4 @@ Notes:
   (5) A story part takes no `feedback.targetWords`: a story page is a fixed box, so its words move no page (page-fit: picture books fit by whole pages).
   (6) A picture-book profile with the checklist is refused `unsupported` (the schema's `Profile` refuses it, AC16); the two older tests that expect a picture book to be refused (`test/writer.test.ts:410`, `test/writer-how-to.test.ts:372`) use profiles with the checklist, so they pass unchanged.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). head e352cc2, CI run 149 Success; book-schema-copy fail is the 2.0 vs 1.1 copy, not this card's
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/. round 1 FAIL
