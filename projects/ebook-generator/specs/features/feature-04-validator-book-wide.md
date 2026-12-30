@@ -166,7 +166,7 @@ the repetition list (AC35); the AI calls per check per attempt (AC38).
 ## Out of scope
 
 - A chapter's own errors, scores and question errors → feature-04 AC16 to AC16c.
-- The curriculum, the region and the coverage check → `p2-q3-curriculum-and-region`.
+- The curriculum, the region and the coverage check → [feature-04-validator-curriculum.md](feature-04-validator-curriculum.md) (`p2-q3`).
 - Removing the template's repeated text, question formats, worksheet answers → `p2-q4-practice-mix-by-type`.
 - Which model judges, and the cost in tokens and rupees → `p4-adr-judge-different-model`,
   `p4-measure-quality-check-cost`. Diagrams → `p4-adr-drawn-diagrams`. Code → the planner, after review.

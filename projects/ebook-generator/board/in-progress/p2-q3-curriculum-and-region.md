@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
 status: in-progress
-modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md]
+modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
 repo: knowledge-repo
@@ -52,18 +52,18 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 ## Acceptance criteria
 
-- [ ] AC1 — SPEC.md and feature-02 carry the owner's answers 1, 2 and 4 as order fields, defaults and refusals, with
+- [x] AC1 — SPEC.md and feature-02 carry the owner's answers 1, 2 and 4 as order fields, defaults and refusals, with
   testable ACs.
-- [ ] AC2 — feature-03: given an order with a curriculum, the outline maps every syllabus topic to a section, and lists
+- [x] AC2 — feature-03: given an order with a curriculum, the outline maps every syllabus topic to a section, and lists
   none outside it except what the list marks optional.
-- [ ] AC3 — feature-04: a coverage check fails the outline (before writing) and the book (after) for a missing topic or
+- [x] AC3 — feature-04: a coverage check fails the outline (before writing) and the book (after) for a missing topic or
   one outside the list, naming it (I3, I4).
-- [ ] AC4 — Owner answer 3 is specified: who keeps the lists, the source URL and year each carries, and what happens when
+- [x] AC4 — Owner answer 3 is specified: who keeps the lists, the source URL and year each carries, and what happens when
   the list is older than the curriculum's current year.
-- [ ] AC5 — The region reaches the writer and the judge; a value from another region (e.g. 230 V for India) is a judge
+- [x] AC5 — The region reaches the writer and the judge; a value from another region (e.g. 230 V for India) is a judge
   entry under `p2-q1`'s list (I5).
-- [ ] AC6 — Owner answer 5 is an AC in feature-02.
-- [ ] AC7 — The decisions go to HANDOFF §Decisions as one dated line each.
+- [x] AC6 — Owner answer 5 is an AC in feature-02.
+- [x] AC7 — The decisions go to HANDOFF §Decisions as one dated line each.
 
 ## Files to load
 
@@ -86,7 +86,14 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-30, 3 items fixed: AC37's must-fail made
+  concrete (Standard's maximum is Phase 4's), AC44's must-fail made AC44's own, feature-03's new D9 and trace rows put
+  in order. Not fixed, outside this card's modules: GLOSSARY.md does not yet hold the new terms (*curriculum*, *unit*,
+  *syllabus list*, *region*, *region sheet*); each is defined at the top of the file that uses it.
+- Correction to the card's AC5 example: 230 V is not by itself wrong for India (India's nominal value under IS 12360,
+  230 V or 240 V, is UNVERIFIED here); the review's 220 V is NCERT's (UNVERIFIED, no NCERT page fetched). So 230 V is a
+  region entry only against a list's curriculum value of 220 V (feature-04 AC43, D20); the 13 A plug fuse is the plain
+  India must-fail.
 
 ## Review
 
@@ -98,3 +105,8 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
   `p2-q2` because both edit feature-03 and -04. Milestone `side` until the owner places it.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7 (spec-writer, Opus 5.5 at high): written. Q1-Q5 each taken as its
+  recommended option (a), owner-delegated 2026-12-30, not asked (the owner's standing instruction): feature-02 D5-D9.
+  New files `feature-02-order-curriculum.md` (AC30-AC46) and `feature-04-validator-curriculum.md` (§I, AC39-AC45,
+  D19-D20); feature-03 AC21, AC22, D9; SPEC scope, F2-F4, F11, C10; TRACEABILITY R51-R55; five HANDOFF §Decisions rows.
+  CBSE Science 086 2025-26 syllabus read at its official URL (no induction, generator or motor in Class 10 Unit IV).

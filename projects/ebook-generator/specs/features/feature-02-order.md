@@ -19,6 +19,7 @@ created: 2026-12-22
 6. [Out of scope](#out-of-scope)
 7. [Open questions](#open-questions) — all answered by the owner
 8. [Traceability](#traceability) — every AC to its source
+9. [Curriculum and region](feature-02-order-curriculum.md) — AC30 to AC46 and D5 to D9, in a file of its own: the curriculum, the pages a syllabus needs, the region, syllabus lists
 
 "Owner 2026-12-22" and "owner 2026-12-23" are answers given in this card's interview (`p2-03`); "owner-delegated
 2026-12-22: recommended option" is a choice the owner delegated that day ("go ahead with your recommended approach"):
@@ -138,7 +139,10 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
   charged, no order is accepted, the order's fields are kept as entered, and the user may try again.
 - **AC29** — Given an accepted order, when the user or the admin looks at it, then it records the topic, type,
   language, tier, pages, the author name, every extra, the reader level (chosen or default), the sensitive tick or the user's
-  confirmation, whether it was previewed and kept the preview, and the price paid and whether in credits or money.
+  confirmation, whether it was previewed and kept the preview, and the price paid and whether in credits or money;
+  and AC46's curriculum and region fields.
+
+### Curriculum and region: AC30 to AC46, in [feature-02-order-curriculum.md](feature-02-order-curriculum.md)
 
 ## User story
 
@@ -170,7 +174,7 @@ and first chapter free, so that I pay only for a book I know I want, at a price 
 tier (required, one of three); pages (required, whole number, 24 to the tier's maximum); author name (required,
 free text, starting as the account's name, D4); optional: reader level
 (one of four), MCQs, QnA, checklist (not for picture books), tips, worksheets (each on or off), uploaded images,
-sensitive tick; and, when AC11 applies, the user's tick or confirmation.
+sensitive tick; and, when AC11 applies, the user's tick or confirmation. A curriculum and the region: AC30 to AC46.
 **Out:** the price shown in credits and per book; a free preview (contents page and chapter 1); an accepted order
 that starts the making of the book (feature-03); a receipt for a per-book payment (feature-09).
 **Persisted:** the accepted order with everything AC29 lists; the account's previews taken this calendar month;

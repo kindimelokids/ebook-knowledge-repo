@@ -19,7 +19,7 @@ created: 2026-12-22
 6. [Out of scope](#out-of-scope)
 7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29, D11–D13 2026-12-30)
 8. [Traceability](#traceability)
-9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D18, in a file of its own: overlap, contradictions, promises, the solver, repetition
+9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D18, in a file of its own: overlap, contradictions, promises, the solver, repetition; and [curriculum and region checks](feature-04-validator-curriculum.md) — §I, AC39 to AC45, D19, D20: syllabus coverage, the region's values
 
 ## User story
 
@@ -110,7 +110,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   reflected rays meet, which a convex mirror's never do; or a reason that does not lead to what it is said to show);
   a formula error; a unit error; a sign error; and a question error (AC16a). The chapter passes only with 4 or more on
   each of the three scores and no entry: one entry fails it, whatever its scores. An entry with a field missing or
-  empty, or a kind not one of the five, makes the judge's answer invalid, and no valid answer is AC21's case.
+  empty, or a kind not one of the five (seven with §I's *syllabus* and *region*, AC42), makes the judge's answer invalid, and no valid answer is AC21's case.
 - **AC16a** — Given a chapter's MCQs, QnA questions and worksheet tasks, when the AI judge runs, then it reads each as
   a student at the reader level would and answers it. A question that reads two ways with different answers ("two 6
   ohm and 3 ohm resistors in parallel"), lacks a value or condition it needs, or (an MCQ) has no correct option or
@@ -123,7 +123,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   model (ADR 0004 Decision 1) is marked *same model*. If a settings change breaks either condition for an open tier,
   it takes no new orders until both hold again; orders already taken are judged as set, and marked.
 - **AC16c** — Given a tier's judge model and, per language the tier is sold in, a labelled sample of at least 10 known
-  errors of each of the five kinds, each planted alone in a chapter a person has checked (I2's three statements and
+  errors of each of the five kinds (and of §I's two, AC42), each planted alone in a chapter a person has checked (I2's three statements and
   I12's question among them, translated for other languages; `prototypes/book-quality-review/README.md`), and at least
   20 checked chapters with none, when the judge judges the sample before the tier opens and after any change of its
   judge model, then it lists an entry at the place of at least 90% of the known errors and of every I2 and I12 item,
@@ -180,7 +180,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   harder). A pair that reaches 20 of either kind without 5 gets no free readability check (AC11); the AI judge
   alone checks its readability (N6). The limits are derived as D9.
 
-### H. Book-wide checks: AC31 to AC38, in [feature-04-validator-book-wide.md](feature-04-validator-book-wide.md)
+### H. Book-wide checks: AC31 to AC38, in [feature-04-validator-book-wide.md](feature-04-validator-book-wide.md); I. Curriculum and region: AC39 to AC45, in [feature-04-validator-curriculum.md](feature-04-validator-curriculum.md)
 
 ## Assumptions
 

@@ -2,7 +2,7 @@
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
 > Status: signed off by the owner 2026-12-23, Phase 2 gate passed (`p2-01-spec`, `p2-14` to `p2-19`, `p2-15`, `p2-20`; [SIGN-OFF.md](SIGN-OFF.md))
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-30 by `p2-q3-curriculum-and-region` (curriculum and region, R51 to R55; owner-delegated, for the owner's bulk review)
 
 ## INDEX
 1. [Scope](#scope) — what v1 is and is not; read first
@@ -30,6 +30,9 @@
 - Four files per version: a PDF for screens, a print-ready interior PDF and its wrap cover (back, spine, front),
   which meet KDP's and IngramSpark's file rules for colour printing, and an EPUB (R9).
 - A content validator, free text edits, a paid "rewrite with AI", a 7-day fix, and account deletion (R10–R14).
+- A course / workbook book may name a curriculum, CBSE classes 9 to 12 by subject and unit, from syllabus lists the
+  admin keeps with their official source and year; the book covers every required topic and nothing outside them.
+  Every book follows its region, the account's billing country (India until one is set) (R51 to R55).
 
 **Explicitly not in v1** — reviewers may not flag these as gaps:
 - Prices, pack sizes, plan allowances and free credits as numbers: set by the owner in the admin view, from the
@@ -38,6 +41,7 @@
 - Novels, poetry, cookbooks, puzzle books and any book type beyond the four above.
 - Printing or shipping paper books, and publishing to stores for the user: v1 delivers files only.
 - Book languages beyond the nine; scripts that read right to left other than Urdu.
+- Curricula other than CBSE classes 9 to 12; syllabus lists made by an AI; a region chosen on the order (R51, R53, R54).
 - Choosing the payment provider and the AI models: Phase 4 ([Left to Phase 4](#left-to-phase-4)).
 
 ## Users and roles
@@ -77,18 +81,20 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
   2. Optionally: reader level (R25), MCQs with answers, QnA (open questions with model answers, R33), a "how much
   did you learn" checklist (R46), tips and worksheets, in fixed numbers after each chapter (once at the end of a
   picture book): 3 tips, 1 worksheet, 5 MCQs, 3 QnA questions and 4 checklist statements (feature-05 D4), uploaded images, each attached to a chapter or the cover with the user's tick that they may use it, and a "this book is medical, legal
-  or financial" tick. If the box is not ticked and the topic check judges the topic medical, legal or financial, the user must tick it or confirm that the book is
+  or financial" tick; for a course / workbook book, a curriculum and its units (R51, feature-02 AC30). If the box is not ticked and the topic check judges the topic medical, legal or financial, the user must tick it or confirm that the book is
   not, before paying; the choice is recorded with the order (R24). 3. Sees the price before
   ordering: in credits, and as a fixed price per book (R7). 4. May first get the table of contents and chapter 1
   free, up to 3 free previews a month per account; the paid book keeps them as previewed, unless a previewed part
   fails the validator itself: it is then regenerated and the user told (R15, R45). 5. Pays or spends credits.
 - **Success:** the order is accepted and generation starts.
 - **Failure modes:** a topic on the refused list is refused with the reason, before any charge (R16); too few
-  credits offers a pack, the plan, or the per-book price; a page count outside the tier's range is refused.
+  credits offers a pack, the plan, or the per-book price; a page count outside the tier's range is refused; with a
+  curriculum, a page count below the pages its syllabus needs, shown on the form, is refused (R55).
 
 ### F3 — Generate the book, with progress → `features/feature-03-generation.md`
 - **Trigger:** an accepted (paid) order.
-- **Steps:** 1. A progress page shows each stage. 2. The user may leave; they get an email (an SMS for a phone-only account) and an in-app notice
+- **Steps:** 1. A progress page shows each stage; a curriculum book's contents name the syllabus topics each section
+  teaches, and every book is written to its region's values (R52, R54). 2. The user may leave; they get an email (an SMS for a phone-only account) and an in-app notice
   when the book is ready (R17). 3. The validator checks it (F4). 4. All four files are made (F8).
 - **Success:** a book with its files in the library, with a page count of N to N+2 for N pages ordered (R18),
   within 30 minutes of the order (N2).
@@ -105,7 +111,8 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
 - **Steps:** the free checks (counts, required sections per type, MCQ and QnA answers, readability by sentence
   and word length for the reader level and language, the disclaimer page when there is one, page count), then
   the AI judge (accuracy, simplicity at the reader level (N6), repetition, fit to the topic, and whether the
-  content is medical, legal or financial). A failing part is regenerated up to 2 times within the attempt; if it still fails, the attempt fails and
+  content is medical, legal or financial); for a curriculum book, coverage of every required syllabus topic and
+  nothing outside them, before and after writing; for every book, no value from another region (R52, R54). A failing part is regenerated up to 2 times within the attempt; if it still fails, the attempt fails and
   counts as one of the 3 retries (R49).
 - **Success:** a pass recorded with the book; the user sees that it passed.
 - **Failure modes:** still failing after regeneration → the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix). The AI judge finds medical, legal or
@@ -192,7 +199,7 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
 - **Steps:** the admin sets and changes prices (each above zero, in rupees and in dollars), packs, the plan, preset
-  image styles, a user's billing country and free sign-up credits at any time; sees every
+  image styles, a user's billing country, free sign-up credits, syllabus lists and region sheets (R53) at any time; sees every
   user, book, payment and the cost of making each book; sees orders and fixes not yet ended after 30 minutes, and sensitive content
   found in confirmed-not books (R36); grants or returns credits and triggers fixes and refunds; and edits the
   disclaimer wording per topic (R13, R23).
@@ -212,9 +219,9 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
 | # | Feature file | Flow | Priority | Status |
 |---|---|---|---|---|
 | 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | F1 | must | written, reviewed |
-| 02 | [features/feature-02-order.md](features/feature-02-order.md) | F2 | must | written, reviewed |
+| 02 | [features/feature-02-order.md](features/feature-02-order.md), with [its curriculum part](features/feature-02-order-curriculum.md) | F2 | must | written, reviewed; curriculum part in review (`p2-q3`) |
 | 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | F3 | must | written, reviewed |
-| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | F4 | must | written, reviewed |
+| 04 | [features/feature-04-validator.md](features/feature-04-validator.md), with [§H](features/feature-04-validator-book-wide.md) and [§I](features/feature-04-validator-curriculum.md) | F4 | must | written, reviewed; §I in review (`p2-q3`) |
 | 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | F5 | must | written, reviewed |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | F6 | must | written, reviewed |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | F7 | must | written, reviewed |
@@ -250,6 +257,7 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
 | C7 | A monthly plan is a recurring payment under RBI's e-mandate rules: registration with extra authentication, and a notice from the issuer 24 hours before each debit with a way to opt out; the app itself also tells every plan user 24 hours before each debit, with how to cancel. A renewal that fails pauses the plan (R37) | `payments-india` C4.1, C4.2 (safe form); owner 2026-12-22 |
 | C8 | Prices set from measured costs; a Basic book sells at about ₹20 and costs at most ₹10 to make (N1, R34) | KICKOFF §3 Pricing; owner 2026-12-22 |
 | C9 | The factory works with any agentic tool | HANDOFF decisions, 2026-12-21 |
+| C10 | Syllabus topics and region values come only from the admin's lists and sheets, each with its source; none is guessed at generation (R53) | owner-delegated 2026-12-30 (feature-02 D7, D8) |
 
 ## Left to Phase 4
 
@@ -271,6 +279,6 @@ by one feature file only is also defined there.
 
 ## Traceability
 
-Every requirement R1 to R50, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
+Every requirement R1 to R55, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
 constraints above cite them by id. The owner answers recorded in the feature files are in [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md)
 and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md); what the sign-off decides is in [SIGN-OFF.md](SIGN-OFF.md).
