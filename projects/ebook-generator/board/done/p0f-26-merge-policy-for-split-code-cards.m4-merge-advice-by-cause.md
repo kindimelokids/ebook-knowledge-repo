@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause
 title: "chain_merge_advice names a reconcile card for every blocker, but rule 5 files one only for a conflict with main"
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered, p0f-26-merge-policy-for-split-code-cards.m5-gathered, p0f-26-merge-policy-for-split-code-cards.m6-gathered]
 milestone: side
@@ -112,3 +112,4 @@ Closure: Passed. Lows 1-2 folded on this card (coordinator exception, 2026-12-31
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests bb2a51e2 (16 fail), fix 386412e2; all five test scripts green; released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded, Lows folded (c4ffb4bf, 101bbb59), closure line.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; Lows folded
