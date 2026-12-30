@@ -26,10 +26,10 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 |---|---|---|---|---|---|
 | [INDEX.md](INDEX.md) | 278 | this index | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
-| [sample-sheet.md](sample-sheet.md) | 255 | every sample figure, the ledger, the starting balances, and where each appears | n/a | n/a | n/a |
+| [sample-sheet.md](sample-sheet.md) | 263 | every sample figure, the ledger, the starting balances, and where each appears | n/a | n/a | n/a |
 | [checks/check2.py](checks/check2.py) | 46 | check: 184 actions, six states, tokens only, nothing external | n/a | n/a | n/a |
-| [checks/check_sample.py](checks/check_sample.py) | 281 | check: sample figures, the ledger replay, the credits in every dated frame, My Library, links, spec ids | n/a | n/a | n/a |
-| [checks/mutate.py](checks/mutate.py) | 61 | check of the checks: breaks one thing at a time in a temporary copy | n/a | n/a | n/a |
+| [checks/check_sample.py](checks/check_sample.py) | 341 | check: sample figures, the ledger replay, the credits in every frame (own account, dated, alternatives labelled), order status, My Library items, links, spec ids | n/a | n/a | n/a |
+| [checks/mutate.py](checks/mutate.py) | 71 | check of the checks: breaks one thing at a time in a temporary copy | n/a | n/a | n/a |
 | [a01-public-home.html](a01-public-home.html) | 132 | A01 Public home, refused-topics list | 3 | 3 | 7 |
 | [a02-sign-up.html](a02-sign-up.html) | 169 | A02 Sign up | 5 | 1 | 10 |
 | [a03-sign-in.html](a03-sign-in.html) | 154 | A03 Sign in | 5 | 1 | 8 |
@@ -267,7 +267,7 @@ Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls th
 - Open any file in a browser. The pills under the title jump to a state; the last pill lists the actions on that screen.
 - Screens link to each other, so a reviewer can walk a path (A08 "Use 18 credits" opens A10; B04 "Pay now" opens B05).
 - All amounts, names and dates are sample data. Amounts follow the billing country; the sample user is in India (rupees).
-- Part B samples all come from [sample-sheet.md](sample-sheet.md): 5 accounts, 10 books, 16 ledger entries, 2 orders or fixes and 1 file overdue, 1 finding, 27 wordings; balance 42 = allowance 4 + credits that never expire 38, replayed from the ledger. Its last section lists each figure and the states where it must appear, checked by `checks/check_sample.py` against the built pages; every frame of a user screen carries its moment and the credits it shows, and the script compares them with the replay.
+- Part B samples all come from [sample-sheet.md](sample-sheet.md): 5 accounts, 10 books, 16 ledger entries, 2 orders or fixes and 1 file overdue, 1 finding, 27 wordings; balance 42 = allowance 4 + credits that never expire 38, replayed from the ledger. Its last section lists each figure and the states where it must appear, checked by `checks/check_sample.py` against the built pages; every frame of a user screen carries its moment, its account and the credits it shows, and the script compares them with the replay of that account. A frame that is not "now" says its date in its caption; a frame that shows what did not happen on the sheet (a retry, a failure, a renewal that has not come) is marked "An alternative" in its caption and listed as one in section 6 of the sheet. Phone-only frames are drawn for the phone-only account +91 98765 43210 (balance 20), not for Maya. My Library lists the same items (books, an ended order, a free preview) in every state and language at one moment, checked against the sheet.
 - Each page carries only the CSS its own markup uses.
 
 ## Choices the spec does not settle

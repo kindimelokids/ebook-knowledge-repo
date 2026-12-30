@@ -42,6 +42,16 @@ M = [  # (name, file, state or None, function on the state html or the whole fil
  ('A comma after a number span may start a line (inline-block)', 'b17-admin-costs.html', None, sub1('span.ltr{display:inline;', 'span.ltr{display:inline-block;'), 'comma'),
  ('Sheet ledger loses the Chess spend (the old split 10 + 32)', 'sample-sheet.md', None, drop_line('Credits spent: an order (Chess for beginners)'), 'Replay'),
  ('Sheet ledger loses the Chess return', 'sample-sheet.md', None, drop_line('Credits returned: the order for Chess for beginners'), 'Replay'),
+ # m5: one mutation per finding of the m4 review (and the labels the m5 checks added)
+ ('A10 "In progress" (a 1 Dec order) drawn again as now, at 42 credits', 'a10-order-progress.html', 'progress', lambda s: s.replace('data-at="2026-12-01T14:15"', 'data-at="2026-12-23T11:00"', 1).replace('data-credits="23"', 'data-credits="42"', 1).replace('<span class="ltr">23</span>&nbsp;credits', '<span class="ltr">42</span>&nbsp;credits', 1), 'order status'),
+ ('A10 "Delayed" alternative loses its label', 'a10-order-progress.html', 'recov', sub1('An alternative: ', 'Note: '), 'alternative flag'),
+ ('A16 "Failed" alternative with the wrong balance (42, not 42 + 8)', 'a16-rewrite-with-ai.html', 'fatal', lambda s: s.replace('data-credits="50"', 'data-credits="42"', 1).replace('<span class="ltr">50</span>&nbsp;credits', '<span class="ltr">42</span>&nbsp;credits', 1), 'replay'),
+ ('B07 phone-only frame tagged as Maya again, 42 credits', 'b07-billing-and-balance.html', 'phoneonly', lambda s: s.replace('data-user="+91 98765 43210" data-credits="20"', 'data-user="maya@example.com" data-credits="42"', 1).replace('<span class="ltr">20</span>&nbsp;', '<span class="ltr">42</span>&nbsp;', 1), 'phone-only frame'),
+ ('A10 phone-only frame tagged as Maya again, 42 credits', 'a10-order-progress.html', 'sms', lambda s: s.replace('data-user="+91 98765 43210" data-credits="20"', 'data-user="maya@example.com" data-credits="42"', 1).replace('<span class="ltr">20</span>&nbsp;', '<span class="ltr">42</span>&nbsp;', 1), 'phone-only frame'),
+ ('A11 #s-urdu loses the ended Chess order', 'a11-my-library.html', 'urdu', lambda s: re.sub(r'<div class="card"><div class="book"><span class="cover s">[^<]*</span><div class="grow stack-s"><h3 lang="en" dir="ltr">Chess for beginners.*?</div></div></div>', '', s, 1, re.S), 'lists the same items'),
+ ('A11 #s-progress loses the free preview', 'a11-my-library.html', 'progress', lambda s: re.sub(r'<div class="card"><div class="book"><span class="cover ">Book</span><div class="grow stack-s"><h3 lang="en" dir="ltr">Growing herbs.*?</div></div></div>', '', s, 1, re.S), 'lists the same items'),
+ ('B04 "paused" (a failed renewal) drawn on 23 Dec, before the first renewal', 'b04-monthly-plan.html', 'paused', sub1('data-at="2027-01-12T20:15"', 'data-at="2026-12-23T11:00"'), 'failed renewal'),
+ ('A16 "In progress" back to chapter 2', 'a16-rewrite-with-ai.html', 'progress', sub1('Rewriting chapter 4', 'Rewriting chapter 2'), 'chapter 4'),
 ]
 base = tempfile.mkdtemp(prefix='d2-mut-'); miss = 0
 try:

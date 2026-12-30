@@ -1,7 +1,8 @@
 """Direction 2, Part A and B: every sample figure is checked against the built pages.
 The data come from sample-sheet.md (ledger, accounts, books, opening balances); the credits shown in
 every frame come from a replay of that ledger. Paths are resolved from this file's location.
-Usage: python3 check_sample.py [direction-2 dir]      (exit 1 when any check fails)"""
+Usage: python3 check_sample.py [direction-2 dir]      (exit 1 when any check fails)
+       python3 check_sample.py --table                 (prints the table of section 7 of sample-sheet.md)"""
 import re, html, sys, glob, os, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else os.path.join(HERE, '..')) + os.sep
@@ -38,7 +39,7 @@ def replay(user, at):
     a returned or granted credit never expires (f09 AC15)."""
     if user == 'maya@example.com' and at < dt.datetime(2026, 12, 17):
         st = [e for e in EARLY if e[0] <= at]
-        return (st[-1][1], st[-1][2]) if st else (0, 15)
+        return (st[-1][1], st[-1][2]) if st else (EARLY[0][1], EARLY[0][2])
     A, N = OPENING[user]
     for d, u, w, a, s in sorted(LEDGER, key=lambda r: pdt(r[0])):
         m = re.match(r'(\d+) credits', a)
@@ -180,8 +181,12 @@ SECS = lambda b: [(m.group(1), m.group(0)) for m in re.finditer(r'<section class
 def frames_of(b):
     return [(sid, fr) for sid, sh in SECS(b) for fr in with_class(tree(sh), 'frame')]
 
-# ---- m4: the credits in every frame come from the replay; dated frames are listed in the sheet
+# ---- m4/m5: the credits in every frame come from the replay of the frame's own account; dated frames are
+# listed in the sheet; an alternative frame says so on the page and in the sheet; a phone-only frame is the phone account
 S6 = section('Frames that are not')
+RENEW = (lambda m: dt.datetime(2027 if MON[m.group(2)] < 12 else 2026, MON[m.group(2)], int(m.group(1)), 0, 0))(re.search(r'next renewal is (\d+) (\w{3})', SHEET))
+def cap_of(b, sid):
+    m = re.search(r'<p class="cap">(.*?)</p>', state_html(b, sid), re.S); return txt(m.group(1)) if m else ''
 pages_user = []
 for b in sorted(RAW):
     fl = [(sid, fr) for sid, fr in frames_of(b) if 'data-user' in fr.attrs]
@@ -189,19 +194,53 @@ for b in sorted(RAW):
     bad = []; dated = set(); skipped = 0
     for sid, fr in fl:
         at = dt.datetime.strptime(fr.attrs['data-at'], '%Y-%m-%dT%H:%M'); u = fr.attrs['data-user']; basis = fr.attrs['data-basis']
+        isalt = fr.attrs.get('data-alt') == '1'
         shown = int(fr.attrs['data-credits'])
         pill = [x for x in walk(fr) if 'bal' in x.cls and 'pill' in x.cls]
         seen = int(re.search(r'\d+', text_of(pill[0])).group(0)) if pill else None
         if seen != shown: bad.append(f'{sid}: topbar shows {seen}, data says {shown}'); continue
-        if at != NOW: dated.add(at)
+        if at != NOW or isalt: dated.add((at, isalt))
+        cap = cap_of(b, sid)
+        if at != NOW and fmt(at) not in cap: bad.append(f'{sid}: drawn on {fmt(at)} but the caption does not say so')
+        if isalt != ('An alternative' in cap): bad.append(f'{sid}: alternative flag {isalt} and caption disagree')
+        if basis.startswith('alt:') and not isalt: bad.append(f'{sid}: basis {basis} and alternative flag {isalt} disagree')
+        if sid in ('sms', 'phoneonly'):
+            if not u.startswith('+'): bad.append(f'{sid}: a phone-only frame is tagged as {u}, not a phone-only account')
         if u not in OPENING: skipped += 1; continue
         A_, N_ = replay(u, at); nowA, nowN = replay(u, NOW)
-        exp = A_ + N_ if basis == 'total' else N_ if basis == 'never' else nowA + nowN + int(basis.split('+')[1])
+        exp = A_ + N_ if basis == 'total' else N_ if basis == 'never' else int(basis.split(':')[1]) + A_ + N_ if basis.startswith('alt:') else nowA + nowN + int(basis.split('+')[1])
         if exp != shown: bad.append(f'{sid}: shows {shown}, replay of {u} at {fmt(at)} gives {exp}')
+        if b == 'b04' and sid in ('paused', 'recov') and at < RENEW: bad.append(f'{sid}: a failed renewal is drawn on {fmt(at)}, before the first renewal on {fmt(RENEW)}')
     rows.append((f'Credits in every frame of {b.upper()} match the ledger replay', f'{len(fl)} frames, {skipped} of other or new accounts', b, not bad, bad))
-    for at in sorted(dated):
-        ok = any(b.upper() in l and fmt(at) in l for l in S6.splitlines())
-        rows.append((f'{b.upper()} frame dated {fmt(at)} is listed in the sheet', f'{b.upper()} and {fmt(at)} on one line of section 6', b, ok, []))
+    for at, isalt in sorted(dated):
+        ok = any(b.upper() in l and fmt(at) in l and (not isalt or 'alternative' in l) for l in S6.splitlines())
+        rows.append((f'{b.upper()} frame dated {fmt(at)}{" (an alternative)" if isalt else ""} is listed in the sheet', f'{b.upper()} and {fmt(at)}{" and the word alternative" if isalt else ""} on one line of section 6', b, ok, []))
+# ---- m5: an A10 frame shows an order in the state the sheet has it in at the frame's moment
+STORY = {}
+DT = r'\d+ \w{3}(?: \d+:\d+)?'
+for r in table_with(section('Books, payments and windows'), 'Book')['rows']:
+    ds = re.findall(DT, r[1]); dl = re.findall(DT, r[2]); en = re.search(r'on (' + DT + r') the \d+ credits came back', r[4])
+    if ds: STORY[re.sub(r' \(.*', '', r[0])] = (pdt(ds[-1]), pdt(dl[0]) if dl else None, pdt(en.group(1)) if en else None)
+A10KIND = {'loading': 'making', 'progress': 'making', 'phone': 'making', 'attempt': 'making', 'preview': 'making', 'recov': 'making', 'sour': 'making', 'success': 'ready', 'fatal': 'ended', 'fatalm': 'ended', 'fatalz': 'ended'}
+for sid, fr in frames_of('a10'):
+    if sid not in A10KIND or 'data-user' not in fr.attrs: continue
+    at = dt.datetime.strptime(fr.attrs['data-at'], '%Y-%m-%dT%H:%M'); k = A10KIND[sid]
+    title = re.search(r'Topic (.+?) Type', text_of(fr)).group(1); paid, deliv, ended = STORY[title]
+    if fr.attrs.get('data-alt') == '1': continue   # an alternative says so on the page and in the sheet (checked above)
+    ok = (paid <= at and (deliv is None or at < deliv)) if k == 'making' else (deliv is not None and at >= deliv) if k == 'ready' else (ended is not None and at >= ended)
+    rows.append((f'A10 #{sid}: order status: {title} is in the state its frame shows ({k}) on {fmt(at)}', f'paid {fmt(paid)}' + (f', delivered {fmt(deliv)}' if deliv else '') + (f', ended {fmt(ended)}' if ended else ''), f'a10#{sid}', ok, []))
+# ---- m5: the running rewrite on the sheet is chapter 4 of Growing vegetables (3 versions, so a rewrite that ends makes version 4)
+has('A16 progress is the running rewrite: chapter 4', 'Rewriting chapter 4 Growing vegetables on a balcony · started 23 Dec 10:58', ['a16#progress'])
+lacks('A16: no frame rewrites chapter 2 (that rewrite is the 5 Dec one)', '[Cc]hapter 2', ['a16'], True)
+has('A16 success: version 4', 'Chapter 4 rewritten: version 4', ['a16#success'])
+# ---- m5: My Library lists the same items in every state and language at one moment (books, ended orders, previews)
+LISTED = [(r[0], pdt(r[2])) for r in table_with(section('Books, payments and windows'), 'Listed item')['rows']]
+for sid, sh in SECS('a11'):
+    for fr in with_class(tree(sh), 'frame'):
+        if fr.attrs.get('data-user') != 'maya@example.com' or sid in ('loading', 'empty', 'recov', 'fatal'): continue
+        at = dt.datetime.strptime(fr.attrs['data-at'], '%Y-%m-%dT%H:%M')
+        want = sorted(n for n, f in LISTED if f <= at); got = sorted(text_of([h for h in walk(c) if h.tag == 'h3'][0]) for c in with_class(fr, 'book'))
+        rows.append((f'A11 #{sid} lists the same items as the sheet at {fmt(at)}', f'{len(want)} items: ' + ', '.join(want), f'a11#{sid}', got == want, [f'got {len(got)}: ' + ', '.join(got)] if got != want else []))
 # ---- m4: every book of Maya is in My Library, with its version count, in every state that lists books
 MAYA = [b for b in BOOKS if b[0] == 'maya@example.com' and b[5] != 'Being made']
 for sid in ('progress', 'success', 'urdu', 'phone'):
@@ -275,6 +314,27 @@ has('A11 Chess row: order ended, credits returned', 'Chess for beginners Order e
 lacks('A11 Chess row not called Refunded', 'Chess for beginners Order ended, no book was made · no file Refunded', ['a11#success'])
 
 bad=[r for r in rows if not r[3]]
+if __name__=='__main__' and '--table' in sys.argv:   # the table of section 7 of sample-sheet.md (repeated rows are grouped)
+    esc = lambda s: str(s).replace('|', '\\|')
+    GROUPS = [(r'^Credits in every frame of (\w+)', 'Credits in every frame of (all pages) match the replay of the frame\'s own account', 'each page'),
+              (r'^No spec ids inside the frames of (\w+)', 'No spec ids inside the frames of (all pages)', 'each page'),
+              (r'^(\w+): a comma after a number span', 'A comma after a number span cannot start a line (span.ltr is inline)', 'each page'),
+              (r'^(\w+) frame dated .* is listed in the sheet', 'Every frame that is not "now" or is an alternative is listed in section 6', 'each page'),
+              (r'^(A10 #\w+): order status', 'A10: every real frame shows its order in the state the sheet has at the frame\'s moment', 'a10'),
+              (r'^(A11 #\w+) lists the same items', 'A11: every state lists the same items as the sheet at its moment', 'a11'),
+              (r'^(A11 #\w+): every one of Maya', 'A11: every one of Maya\'s 4 books is listed', 'a11'),
+              (r'^(A11 #\w+): version rows', 'A11: version rows and stated counts match the sheet', 'a11')]
+    out = []; seen = {}
+    for r in rows:
+        for pat, name, where in GROUPS:
+            m = re.match(pat, r[0])
+            if m:
+                if name not in seen: seen[name] = [name, [], where, True]; out.append(seen[name])
+                seen[name][1].append(m.group(1)); seen[name][3] &= r[3]; break
+        else: out.append([r[0], r[1], r[2], r[3]])
+    print('| Figure | Value | Where | Result |\n|---|---|---|---|')
+    for n, v, w, ok in out: print('| ' + ' | '.join([esc(n), esc(', '.join(v) if isinstance(v, list) else v), esc(w), 'agrees' if ok else 'FAILS']) + ' |')
+    sys.exit(1 if bad else 0)
 if __name__=='__main__':
     for r in rows:
         print(('ok  ' if r[3] else 'FAIL'),r[0],'|',r[1],'|',r[2], ('| '+'; '.join(map(str,r[4])) if r[4] else ''))

@@ -29,6 +29,9 @@ The script `checks/check_sample.py` replays the ledger below from these starting
 
 | Maya, before the ledger | Allowance | Never expire |
 |---|---|---|
+| 1 Dec 14:00, before the Growing vegetables order | 0 | 41 |
+| 1 Dec 14:05, that order paid (18 credits) | 0 | 23 |
+| 5 Dec 10:40, chapter 2 rewritten (8 credits) | 0 | 15 |
 | 12 Dec 20:05, before the plan | 0 | 15 |
 | 12 Dec 20:10, plan paid, allowance added | 40 | 15 |
 | 14 Dec, Check with AI (5 credits) | 35 | 15 |
@@ -67,6 +70,17 @@ The books with a story on the screens:
 | Chess for beginners (maya, Basic, 40 pages), an order that made no book | 6 credits, 18 Dec 10:00 | never made | n/a | no attempt started in 24 hours, so on 19 Dec 10:00 the 6 credits came back and no book exists (f03 AC14, AC16). Both movements are in the ledger (B16, 18 Dec 10:00 and 19 Dec 10:00). A11 lists it as an ended order with no file and links to the A10 frame "Fatal: not started", which says what ended, why and what came back. B14 lists no book for it. B17 shows an order with no cost lines and a total of ₹ 0.00 |
 | Home remedies for colds (sana, Basic) | ₹ 99 per book, 2 Jun | 2 Jun | long ended | the finding on B19; a refund now would be too old for money (over 6 months), so 6 credits |
 | மண் அடிப்படைகள் (ravi, Premium) | ₹ 249 per book, 23 Dec 09:40 | being made | n/a | order attempt 2 of 4, started 23 Dec 09:40, 1 h 20 min old |
+
+What My Library lists for Maya (the same items in every state and every language at one moment; an ended order and a free preview are listed but are not books, so they are not in the Books table or in the B14 count of 4):
+
+| Listed item | Kind | Listed from |
+|---|---|---|
+| Growing vegetables on a balcony | Book | 1 Dec 14:30 |
+| बालकनी में सब्ज़ियाँ उगाना | Book | 10 Dec 15:00 |
+| Growing herbs on a windowsill | Free preview, screen PDF only | 15 Dec 10:00 |
+| Chess for beginners | Ended order, no book, no file | 18 Dec 10:00 |
+| بالکونی میں سبزیاں اگانا | Book | 21 Dec 09:30 |
+| Weekend sourdough | Book (being made until 21 Dec 14:30) | 21 Dec 14:02 |
 
 ## The credit and payment ledger
 
@@ -111,8 +125,15 @@ Credit prices of a book (sample): Basic 6, Standard 9, Premium 18. A rewrite cos
 
 ## Frames that are not "now"
 
-- B04 "No plan yet" and "Registering the method": 12 Dec 20:05, balance 15. B04 "You are subscribed": 12 Dec 20:10, balance 55 (15 + 40). The other B04 frames are now; "paused" and "failed" show the credits that never expire only (38), because a paused plan has no allowance.
-- A11 "In progress" frame and A10 "Other order" frame: 21 Dec 14:10. Weekend sourdough is still being made (paid 14:02, delivered 14:30), the Urdu book is delivered and not yet refunded, and the balance is 33 (replay: 50 - 6 + 6 - 8 - 9). The "Watch it" link opens the A10 frame, the sourdough's own record.
+- B04 "No plan yet" and "Registering the method": 12 Dec 20:05, balance 15. B04 "You are subscribed": 12 Dec 20:10, balance 55 (15 + 40). The other B04 frames are now.
+- B04 "paused" and "failed" are an alternative future: 12 Jan 20:15, five minutes after a renewal that failed. A failed renewal cannot exist before 12 Jan, because the plan is paid until then. The allowance of 4 is removed at that moment, so the frames show the 38 credits that never expire only. (Ravi's real failed renewal, 23 Dec 09:55, is on B14 and B16, not drawn on B04.)
+- A10, the order of Growing vegetables on a balcony (paid 1 Dec 14:05, delivered 14:30; Maya had 41 before and 23 after paying 18): "Loading" is 1 Dec 14:05, "In progress" and "Phone view" 1 Dec 14:15, "Ready" 1 Dec 14:30, balance 23 in each. A10 "Not started" is the Chess order read today. A10 "Phone-only" is the phone-only account +91 98765 43210, now, balance 20, in Hindi.
+- A10 alternatives (not what happened to that order, which was delivered 25 minutes after it was paid): "Attempt k of 4" and "After a preview" are drawn on 1 Dec 14:15, balance 23; "Delayed" on 1 Dec 14:36, balance 23; "Could not be made" (credits) and "Could not be made" (money refunded) on 1 Dec 15:05, balance 41 (23 + 18 back, or 18 never taken).
+- A16, the running rewrite of chapter 4 of Growing vegetables on a balcony (confirmed 23 Dec 10:58, 8 credits): the part pick, the typed instructions and the phone view are 23 Dec 10:57, balance 50; "Loading" is 23 Dec 10:58, balance 42; "In progress" is now, balance 42. The book has 3 versions, so a rewrite that ends well makes version 4.
+- A16 alternatives: "Success" is drawn on 23 Dec 11:05 as an alternative (version 4, balance 42); "Failed" on 23 Dec 11:30 as an alternative (8 back, balance 50); "Not enough credits" on 23 Dec 10:57 as an alternative (5 credits); "Phone-only" is the phone-only account +91 98765 43210 on 23 Dec 11:00 as an alternative, had it rewritten a part of its book (20 - 8 = 12). Nothing on the sheet says it did.
+- B07 "Phone-only" is the phone-only account +91 98765 43210, now: balance 20 = allowance 0 + never expire 20, no plan, in Hindi.
+- A18 "SMS" and B06 "Phone-only" are alternatives: the phone-only account +91 98765 43210 has no book called Growing vegetables, no plan and no purchase of Weekend sourdough on the sheet, so they are drawn on 23 Dec 11:00 as how those texts would read for it, balance 20.
+- A11 "In progress" frame and A10 "Other order" frame: 21 Dec 14:10. Weekend sourdough is still being made (paid 14:02, delivered 14:30), the Urdu book is delivered and not yet refunded, and the balance is 33 (replay: 50 - 6 + 6 - 8 - 9). My Library lists the same items it lists now: Chess for beginners (ended 19 Dec) and the Growing herbs preview too. The "Watch it" link opens the A10 frame, the sourdough's own record.
 - B08 second request form, also its phone view (the Hindi book, versions v1 order 10 Dec and v2 rewrite 20 Dec): 22 Dec 17:55, balance 33, before the fix of the Hindi book's chapter 2 rewrite was asked. B09 "rewrite credits returned" is how that fix ended on 23 Dec 06:10. Now, that rewrite's window is closed (credits returned close it, f10 AC28), which B08 "Refused" says.
 - B09 "credits returned" (alternative A): the Urdu book's fix, asked 22 Dec 09:30, ended 22 Dec 21:40.
 - B09 "refund issued" (alternative B): how the sourdough fix running now would end if it failed (by 24 Dec 10:20). The running frames are now.
@@ -121,7 +142,7 @@ Credit prices of a book (sample): Basic 6, Standard 9, Premium 18. A rewrite cos
 
 ## Where each figure appears
 
-Generated by a script that reads the built pages (`checks/check_sample.py`, in the repository). A row says where the value must appear; "agrees" means every listed state contains it, and an "absent" row means none of the pages contains it.
+Generated by `python3 checks/check_sample.py --table`, which reads the built pages (repeated per-page rows are grouped). A row says where the value must appear; "agrees" means every listed state contains it, and an "absent" row means none of the pages contains it.
 
 | Figure | Value | Where | Result |
 |---|---|---|---|
@@ -164,7 +185,7 @@ Generated by a script that reads the built pages (`checks/check_sample.py`, in t
 | Renewal | Next renewal 12 Jan | b04#progress, b04#success | agrees |
 | Renewal on the account | renews 12 Jan | b14#success | agrees |
 | Old plan dates | absent: 28 Nov | b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20 | agrees |
-| Old renewal date | absent: (renew|Renewal|Ends on)[^.]{0,30}28 Dec | b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20 | agrees |
+| Old renewal date | absent: (renew\|Renewal\|Ends on)[^.]{0,30}28 Dec | b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20 | agrees |
 | Price change on 20 Dec only on the sheet | absent: ₹ 449 | b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20 | agrees |
 | Book window end: Weekend sourdough (delivered 21 Dec 14:30 + 168 h) | 28 Dec 14:30 | b08#progress, b09#success | agrees |
 | Book window end: The Hindi book (delivered 10 Dec 15:00 + 168 h) | 17 Dec 15:00 | b08#progress, b09#fatalr | agrees |
@@ -205,34 +226,19 @@ Generated by a script that reads the built pages (`checks/check_sample.py`, in t
 | Costs total with the running rewrite | ₹ 39.30 | b17#success | agrees |
 | Credits paid total | 39 credits | b17#success | agrees |
 | Sourdough fix running (B09, B11, B18) | 23 Dec 10:20 | b09#progress, b11#progress, b18#progress | agrees |
-| Credits in every frame of (all pages) | A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | each page | agrees |
-| A10 frame dated 21 Dec 14:10 is listed in the sheet | A10 and 21 Dec 14:10 on one line of section 6 | a10 | agrees |
-| A11 frame dated 21 Dec 14:10 is listed in the sheet | A11 and 21 Dec 14:10 on one line of section 6 | a11 | agrees |
-| B04 frame dated 12 Dec 20:05 is listed in the sheet | B04 and 12 Dec 20:05 on one line of section 6 | b04 | agrees |
-| B04 frame dated 12 Dec 20:10 is listed in the sheet | B04 and 12 Dec 20:10 on one line of section 6 | b04 | agrees |
-| B08 frame dated 22 Dec 17:55 is listed in the sheet | B08 and 22 Dec 17:55 on one line of section 6 | b08 | agrees |
-| A11 #progress: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#progress | agrees |
-| A11 #progress: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#progress | agrees |
-| A11 #success: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#success | agrees |
-| A11 #success: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#success | agrees |
-| A11 #urdu: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#urdu | agrees |
-| A11 #urdu: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#urdu | agrees |
-| A11 #phone: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#phone | agrees |
-| A11 #phone: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#phone | agrees |
+| Credits in every frame of (all pages) match the replay of the frame's own account | A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | each page | agrees |
+| Every frame that is not "now" or is an alternative is listed in section 6 | A10, A10, A10, A10, A10, A10, A10, A11, A16, A16, A16, A16, A16, A16, A18, B04, B04, B04, B06, B08 | each page | agrees |
+| A10: every real frame shows its order in the state the sheet has at the frame's moment | A10 #loading, A10 #progress, A10 #fatalz, A10 #sour, A10 #success, A10 #phone | a10 | agrees |
+| A16 progress is the running rewrite: chapter 4 | Rewriting chapter 4 Growing vegetables on a balcony · started 23 Dec 10:58 | a16#progress | agrees |
+| A16: no frame rewrites chapter 2 (that rewrite is the 5 Dec one) | absent: [Cc]hapter 2 | a16 | agrees |
+| A16 success: version 4 | Chapter 4 rewritten: version 4 | a16#success | agrees |
+| A11: every state lists the same items as the sheet at its moment | A11 #progress, A11 #success, A11 #urdu, A11 #phone | a11 | agrees |
+| A11: every one of Maya's 4 books is listed | A11 #progress, A11 #success, A11 #urdu, A11 #phone | a11 | agrees |
+| A11: version rows and stated counts match the sheet | A11 #progress, A11 #success, A11 #urdu, A11 #phone | a11 | agrees |
 | A11 #success: Chess cover tile says Order | Order | a11#success | agrees |
 | A11 #phone: Chess cover tile says Order | Order | a11#phone | agrees |
 | No spec ids inside the frames of (all pages) | A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20 | each page | agrees |
-| A02: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | a02 | agrees |
-| A03: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | a03 | agrees |
-| B04: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b04 | agrees |
-| B07: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b07 | agrees |
-| B08: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b08 | agrees |
-| B09: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b09 | agrees |
-| B11: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b11 | agrees |
-| B12: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b12 | agrees |
-| B14: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b14 | agrees |
-| B15: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b15 | agrees |
-| B17: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b17 | agrees |
+| A comma after a number span cannot start a line (span.ltr is inline) | A02, A03, B04, B07, B08, B09, B11, B12, B14, B15, B17 | each page | agrees |
 | B14 every state: Maya has 4 books | 4 in each user row and detail | b14, all states | agrees |
 | B16: the sheet ledger entry of 19 Dec 10:00 (Chess) is in B16 | 19 Dec 10:00 maya@example.com Credits returned: the order for Chess for beginners was not started in 24 hours, so no book was made 6 credits | b16#success | agrees |
 | B16: the sheet ledger entry of 18 Dec 10:00 (Chess) is in B16 | 18 Dec 10:00 maya@example.com Credits spent: an order (Chess for beginners) 6 credits | b16#success | agrees |
@@ -240,9 +246,11 @@ Generated by a script that reads the built pages (`checks/check_sample.py`, in t
 | B16 carries the entry count | 16 entries from 17 Dec 00:00 | b16 | agrees |
 | B08 Hindi book has v1 and v2 like A11 | v1 · Order · 10 Dec v2 · Rewrite with AI · 20 Dec | b08#progress | agrees |
 | A11 #progress link "Weekend sourdough" -> a10-order-progress.html#s-sour is about the same order | Weekend sourdough | a10-order-progress.html#s-sour | agrees |
+| A11 #progress link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
 | A11 #progress link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
 | A11 #success link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
 | A11 #success link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
+| A11 #urdu link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
 | A11 #urdu link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
 | A11 #phone link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
 | A11 #phone link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
