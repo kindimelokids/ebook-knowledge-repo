@@ -4,7 +4,7 @@ title: "A test holds the case length check to the outline's title, not the answe
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f05-01-write-case-book.m2-case-titles-held]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-31T01:38:53+0530
 branch: card/p6-f05-01-write-case-book.m4-length-check-title-test
 created: 2026-12-31
 milestone: B
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-01-write-case-book.m4-length-check-title-test — A test holds the case length check to the outline's title, not the answer's
@@ -88,3 +90,4 @@ Source: review of `p6-f05-01-write-case-book.m2-case-titles-held` round 1, 2026-
 - 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: pre-review at `ce501aa`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: AC1 mutant M8 shown killed. With `writeCase`'s judge changed to `lengthVerdict({ title: answer.title, parts: part.parts }, targetWords)` (src/modules/writer/index.ts:194, reverted, not committed), `node --test test/writer-case.test.ts` gave 38 pass, 1 fail: `m4 AC1: an existing case's length is checked with its outline title's words...`; unmutated: 39 pass, 0 fail. The test answers with a 60-word title against a 2-word outline title, once with the target at the outline-title count (one call expected) and once at the answer-title count (asked again, prompt names both counts). GitHub CI for head `ce501aa`: Success, https://github.com/kindimelokids/ebook-app/actions/runs/52830869594
+- 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: released to review/ (round 1). 
