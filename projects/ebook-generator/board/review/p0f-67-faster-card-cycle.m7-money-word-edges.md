@@ -4,7 +4,7 @@ title: "The money words the tier still misses (buyer, payer, purchase, checkout,
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: [p0f-67-faster-card-cycle.f1-money-words]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-71328593
 claimed_at: 2026-12-31T02:17:27+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m7-money-word-edges — the money words the tier still misses, two tests to pin, two false positives accepted
@@ -104,3 +106,4 @@ The new words add more of the same kind, found by running the old and new `XHIGH
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-67-faster-card-cycle.f1-money-words` round 1, Lows 3-5 (coordinator).
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: tests first (`a8ff5a79`), then `XHIGH_RE` widened; the three test files green under /bin/bash 3.2; the always-full module list is unchanged (only `catalog` pinned). To review.
+- 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
