@@ -59,7 +59,20 @@ on its card. Mediums 4 (fixed there), 7 and Low 8 are not here: 7 and 8 are map 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Head `f304bc7` (tests first at `354be87`; code at `66b0306`, then a merge of origin/master), branch `card/p6-f02-05-topic-refusal-on-form.m1-gathered`. CI run: https://github.com/kindimelokids/ebook-app/actions/runs/52794535586 (Success at f304bc7: tsc, npm test, build).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `refusedTopicsIn` now calls `connectDatabase()` alone, no longer `composition()`, so `/refused-topics` needs the database only. `composeFor` builds `makeAi(env)` first, before `seedLocal` writes. On the tip the "already connected" cascade of the finding no longer occurs: `connectDatabase` keeps a per-process `databaseConnected` flag (added after the finding by the dev-reload cards), so a build that fails after it leaves nothing to trip on; the docstring says so. Test `m1 AC1` (child process on the app's Postgres, no AI key, production mode) calls `composition()` 3 times, sees the same error naming `DEEPSEEK_API_KEY`/`AI_API_KEY` each time (no "already connected"), then reads the list (4+ categories) and tries `composition()` again with the same error. Failed at `354be87` ("the list needs more than the database: list failed: No API key for deepseek"), passes at the head. | Met |
+| AC2 | Not done, as the AC allows. The AC's condition was ADR 0011 "accepted by the time this card is claimed" as the `_wiring/orders.ts` / `_wiring/content-policy.ts` split. ADR 0011 is accepted, but narrowed to `languages` per feature: Decision 2 (the glue-file list) is superseded by ADR 0013, and its `_wiring` composition is in "Alternatives rejected" (line 106; ADR 0013 line 115 rejects `src/app/composition/<module>.ts` too). `src/app` stays whole, so `composition.ts`, `ai.ts` and `local-ai.ts` stay where they are. | Met (left as the AC says) |
+| AC3 | `Notice` takes `tone: 'info' \| 'warn' \| 'err'` (a lookup table, no new drawing conditional: `test/conditionals.test.ts` passes, `KNOWN` untouched); `ui-kit.css` gains `.notice.err` (danger on danger-soft), `.btn.soft` and `.btn.sm`, tokens only. `order-form.tsx` draws the refusal as `Notice tone="err"` with `<a class="btn soft sm">`; "could not run" stays `warn`. Tests: `ui-kit.test.ts` (err markup and CSS, soft/sm CSS) failed at `354be87`; `orders-topic-refusal.test.ts` AC1 test asserts the refusal's class is `notice err` and its link `btn soft sm`, and the "could not run" notice `notice warn`. | Met |
+| AC4 | Tests `m1 AC4` (hi page with en book, en page with hi book): a Postgres trigger deletes the policy rows once the refused draft is stored, so the lookup misses. The form shows no refusal, shows "could not run" in the page's language (no Latin script on the hi page; "try again" on the en page) and keeps the topic and book language; the policy rows are restored. Mutant `if (!entry) return answer;` in `actions.ts`: both tests fail ("a refusal with a reason of some language was shown"); mutant reverted, not committed. `actions.ts` itself is unchanged: the throw stays. | Met |
+
+- Residual: the orphan draft of finding 1 (the throw comes after `draft` stored the row; a retry stores a second one) is not changed: the AC asks for the test only, and no failure is realistic while `checkTopic` and `refusedTopics` read the same table.
+- Local (AI keys emptied): `npx tsc --noEmit` exit 0; `test/ui-kit.test.ts` and `test/conditionals.test.ts` 9 of 9; `test/orders-topic-refusal.test.ts` with a name pattern on the AC1/AC3/AC4 tests, 9 of 9.
+- Full suite: CI, https://github.com/kindimelokids/ebook-app/actions/runs/52794535586, Success at f304bc7.
+- pre-review.sh, final output: `OK pre-review p6-f02-05-topic-refusal-on-form.m1-gathered: all checks passed` (a-e PASS).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
 
 ## Review
 
@@ -73,3 +86,4 @@ on its card. Mediums 4 (fixed there), 7 and Low 8 are not here: 7 and 8 are map 
 - 2026-12-30 coordinator: now depends on `p6-f02-08-form-complete-and-pages`. Both edit `orders-topic-refusal.test.ts`, `ui-kit` and `src/app/new/actions.ts`, so they run one after the other. Rebase over f02-08's changes to `askToGoOn`.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app` and `orders`, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): AC2 left undone, owner-delegated 2026-12-30: recommended option (the AC's own fallback): ADR 0011 is accepted but no longer holds `_wiring` (narrowed to `languages`; Decision 2 superseded by ADR 0013, which rejects per-module composition files too), so the premise is gone. AC1: the cascade of the finding is gone on master already (the `databaseConnected` flag); this card makes the list independent of the composition and adds the test. AC4: test only; the orphan draft is noted in Pre-flight. Released to review at `f304bc7`.
