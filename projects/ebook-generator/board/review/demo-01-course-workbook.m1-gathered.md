@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T14:59:52+0530
 branch: card/demo-01-course-workbook.m1-gathered
 created: 2026-12-28
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -35,14 +35,14 @@ Run only if the demo is used past 31 Dec; nothing else waits for it.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 (Medium): when one parallel chapter call fails, the book waits for (or aborts) the calls in flight
+- [x] AC1 — Finding 1 (Medium): when one parallel chapter call fails, the book waits for (or aborts) the calls in flight
   before the record is written and the server frees itself, so every billed call's tokens are in the failed book's record.
   A test shows it with a writer whose first chapter fails while others are still running.
-- [ ] AC2 — Finding 2 (Medium): tests cover `fillOrder` (tokens summed, cost, provider and model, record kept on failure)
+- [x] AC2 — Finding 2 (Medium): tests cover `fillOrder` (tokens summed, cost, provider and model, record kept on failure)
   and the server's ready state and PDF download.
-- [ ] AC3 — Findings 3, 4 (Low): the README's stale "How far Claude really misses is unknown" line is corrected;
+- [x] AC3 — Findings 3, 4 (Low): the README's stale "How far Claude really misses is unknown" line is corrected;
   `ClaudeWriter` and the test fixtures are named for any provider.
-- [ ] AC4 — Findings 5-7 (Low): a reload during a job finds the job again (or the page says where the PDF is);
+- [x] AC4 — Findings 5-7 (Low): a reload during a job finds the job again (or the page says where the PDF is);
   `parseEnv` drops an inline ` # comment`; growing a chapter does not repeat its own section topics (or the README
   states that it may).
 
@@ -110,6 +110,35 @@ Notes:
 - Boundary. Only `demo/` changed, which matches `modules: [ebook-app/demo]`. I did not run the app-level `tsc`, `next build` or `npm test`, because `tsconfig.json` excludes `demo`. I did not trial-merge: the branch is based on current origin/master (c969741), so there was nothing to merge.
 - Not verified. The README's example of repeated topics ("Opening, middle, close" then "Opening with clarity") comes from a 120-page proof book that I did not re-check. I did not run the headless Chrome reload check, so I did not re-verify the author's claim from it.
 ````
+
+- Round 2: `reviewer-code`, fresh agent, 2026-12-30. PASS
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | demo/src/order.js `fillOrder` (`const given = deps !== undefined`, default `live`) | Calling `fillOrder(order, { id, progress })` with no `deps` still runs the real path, as the production caller and `cli.js` do. A helper that forwards `deps: opts.deps` when `opts.deps` is undefined also lands there. The card's wording is "give every piece, or none", so this is by design, and no committed test does it. | A future test that forgets `deps` entirely, or passes an undefined one, reads the key from `.env.local` and makes paid calls. This is not a path today. Closing it would need the real path split out of `fillOrder`. |
+
+Notes:
+- Round 1 Medium 1 is closed.
+  - A given `deps` must have all five of config, client, writer, render and outDir. A missing or null piece throws before anything real is read or made. This covers a lone writer, `config: null`, and `deps: null` or `{}`.
+  - `createApp` throws unless `fill` is a function. `server.test.js` checks both `createApp()` and `createApp({})`.
+  - I replaced `loadAiConfig` and `makeClient` in `src/ai.js` with throwing traps in a scratch worktree. With the traps in, the full demo suite still passed 54 of 54, so no test reaches either. I did not reach `readEnvFiles` or `.env.local` from any test either: `readEnvFiles` is only called from `loadAiConfig`. I restored `ai.js` afterwards.
+- Full suite: `cd demo && npm test` on fe0be10 gave 54 of 54 pass, 0 fail, with DEEPSEEK_API_KEY, AI_API_KEY, AI_LIVE, ANTHROPIC_API_KEY, OPENAI_API_KEY, AI_PROVIDER and DEMO_SAMPLE_TEXT emptied. No live AI call was made.
+- Entry check: I ran `DEMO_SAMPLE_TEXT=1 PORT=48731 node src/server.js` with every AI key emptied. It printed "Open http://localhost:48731 (sample text, no API calls)". `GET /` returned 200 text/html with the page, and `GET /books` returned 200 `{"id":null}`. SIGTERM stopped it.
+  - The `curl` calls hung in this sandbox, so I used node `fetch` for the GETs. I killed the hung curl processes, which I had started.
+- AC re-grade:
+  - AC1 met. `inParallel` waits for the calls in flight, and the in-flight tests in `book.test.js` and `order.test.js` pass. Round 1 showed by mutation that they fail without the fix.
+  - AC2 met. `order.test.js` asserts tokens summed, cost, provider and model, a null cost when no price is set, and the record kept on failure. `server.test.js` covers the ready state and the PDF download.
+  - AC3 met: the README line is corrected and `BookWriter` replaces `ClaudeWriter`.
+  - AC4 met. The reload test, the `parseEnv` inline-comment test, and the README note on repeated topics (allowed by the card's "or") are all in place. I did not re-run the headless Chrome check.
+- Test-first: tests come before code in git (7150afb before fd2ebbd, e29d75c before fe0be10). I did not re-run the revert mutation for the new all-or-nothing tests.
+- Boundary: the diff against c969741 touches only `demo/` (13 files), matching `modules: [ebook-app/demo]`. App-level `tsc`, `next build` and `npm test` were not run because `tsconfig.json` excludes `demo`. No trial merge was needed, since the branch is based on the current origin/master (c969741).
+- All scratch worktrees and files I made are removed.
+````
+
+Closure: Passed. Low 1 to `demo-01-course-workbook.m2-gathered`.
 
 ## Handoff log
 
