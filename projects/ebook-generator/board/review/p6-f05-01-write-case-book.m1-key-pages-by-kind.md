@@ -114,7 +114,25 @@ Notes:
 
 Round 1 follow-ups (coordinator 2026-12-31): High 1 fixed; Medium 2 and Lows 3, 4 folded (coordinator exception to rule 6, 2026-12-31).
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app `src/modules/writer/case-plan.ts:16` (MCQs only 0.20); the model is knowledge repo `prototypes/page-fit/ac1_key_by_kind.csv` | Page-fit measures the key as one continuous column. The app's `answer-key` (`render/adapters/typst/book.typ`, the same text on master and on `origin/card/p6-f05-04-lay-out-case-book`) sets two balanced columns of about 80 mm and keeps each chapter whole (`together`). A column holds 2 or 3 chapters, so the key's length jumps in steps instead of growing smoothly. I rendered real 38-chapter MCQs-only keys with Typst 0.15.1 on the layout branch's composed input. They came to 7 to 10 pages; the plan reserves 8. That spread (4 page counts) is wider than the N..N+2 band (3), so no fixed per-chapter figure can keep every realistic book inside it. The plan is made before any explanation is written, which makes this the case fit's problem (p6-f05-09) rather than a wrong figure on this card. | N=300, K=45, MCQs only, 38 chapters. The plan gives 301 pages with 8 key pages. Explanations as long as the author's measure (the sample's QnA sentences), with chapter headings 2 or 3 characters longer than "Chapter 12: Stomach, fever and urine" so they wrap, give a 10-page key and a 303-page book (N+3). The same happens at 30 chapters (N=240): 6 key pages planned, 8 real. With the sample's own shorter MCQ explanations the key is 7 pages and the book 300 (N, still in the band). At 25 chapters (N=200) the real key is 6 pages against 5 planned for every heading length I tried: N+2, or N+3 once the judge adds the disclaimer page. |
+
+Notes:
+- Round 1's High is fixed: 0.20 / 0.13 / 0.27, each the smallest hundredth at or above the CSV ratios (0.1945, 0.1205, 0.2678). N=300, K=45, MCQs only, 38 chapters gives 301 (N+1) with 8 key pages.
+- Real Typst key pages (sample-length / author's length / author's length with wrapping headings) vs plan: MCQs only 19ch 4/4/5 vs 4; 25ch 5/6/6 vs 5; 30ch 5/6/8 vs 6; 38ch 7/8/10 vs 8. Both 38ch 10/10/12 vs 11. QnA only 6/25/38ch 1/4/5, exactly the plan.
+- Rated Medium: at the author's own content the key matches at 38 chapters; the book leaves N..N+2 only with longer content; no figure can fix a spread wider than the band.
+- M2 mutants: all six ±0.01 now fail.
+- pre-review.sh --tests OK, 6/6; writer-case 49/49; tests first (503b2ae fails 8 of 49 on 157600a's code); light tier; declared modules only.
+- Not verified: CI run (no gh); English only; explanation length assumed.
+````
+
+Round 2 follow-up (coordinator 2026-12-31): Medium 1 filed verbatim as `todo/p6-f05-01-write-case-book.m2-key-column-steps`, and noted on `todo/p6-f05-09-attempt-makes-every-type` as a known input.
 
 ## Handoff log
 
