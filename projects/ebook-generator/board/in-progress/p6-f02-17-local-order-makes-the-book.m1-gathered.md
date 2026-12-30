@@ -4,7 +4,7 @@ title: "Local order: owner check inside orders.order, web generation, translate=
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/orders, ebook-app/src/app/composition.ts, ebook-app/src/app/orders, ebook-app/test/orders-local-make.test.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 milestone: side
@@ -177,3 +177,4 @@ Round 1 fix (High 1 only; Mediums 2-3 and Lows 4-5 are `todo/p6-f02-17-local-ord
   pattern to the file's hooks. It is not from this fix. In-process run with the five Chrome page tests skipped: 33 of 33 pass. The shared test
   Postgres first failed three times with `could not create shared memory segment` (machine-wide); each retry came after a 5 minute wait, with no
   ipcrm. Mediums 2-3 and Lows 4-5 were seeded as `todo/p6-f02-17-local-order-makes-the-book.m2-gathered.md`, milestone A, with finding 2 first.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL; fixing High 1
