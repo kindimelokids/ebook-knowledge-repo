@@ -4,7 +4,7 @@ title: "Local order: the runner-wait guard proves no poll interval; a dev reload
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/jobs]
 depends_on: [p6-f02-17-local-order-makes-the-book.m2-gathered]
 milestone: side
@@ -12,6 +12,9 @@ repo: ebook-app
 severity: Low
 source: review of p6-f02-17-local-order-makes-the-book.m2-gathered round 1, 2026-12-30 (findings 1-2)
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
+claimed_at: 2026-12-30T20:33:18+0530
+branch: card/p6-f02-17-local-order-makes-the-book.m3-gathered
 ---
 
 # p6-f02-17-local-order-makes-the-book.m3-gathered — Local order: review leftovers of m2
@@ -75,3 +78,4 @@ Each AC gets a test named after it that fails before the change and passes after
 
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer of `p6-f02-17-local-order-makes-the-book.m2-gathered`, coordinator's
   word): seeded from round 1's Lows 1-2. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
