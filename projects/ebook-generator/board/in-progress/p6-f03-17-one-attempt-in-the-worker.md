@@ -4,14 +4,14 @@ title: "Make an order's book in one attempt in the worker: checked, saved in the
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-747442ec
+claimed_at: 2026-12-30T11:05:19+0530
+branch: card/p6-f03-17-one-attempt-in-the-worker
 created: 2026-12-30
 ---
 
@@ -129,3 +129,4 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC4 adds handing the worker's exposed `render` (`p6-f03-17c`) to `generation`; 17c no longer does it, as `generation` is not there at its step.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1 gains `jobSpec.author`, required by `start` and put in `cover.author` (`p6-f03-10` round 1, finding 6). Merged into AC1, as the card already has 5 ACs; `p6-f03-08…m1-gathered` AC3 adds `author` to the C suite's spec.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 1: `modules:` adds `ebook-app/test/generation.test.ts` (free once `p6-f03-10` closes; this card depends on it); AC6 gives every `JobSpec` in it `author`.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: claimed.
