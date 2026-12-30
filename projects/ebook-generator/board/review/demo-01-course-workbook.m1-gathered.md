@@ -64,7 +64,7 @@ Run only if the demo is used past 31 Dec; nothing else waits for it.
   (README sentence about the reload and the repeat-topics note added so the README matches the behaviour).
 
 App branch `card/demo-01-course-workbook.m1-gathered`, tests-first commit `7150afb` (9 new tests failing), code `fd2ebbd`.
-`demo/` has its own `npm test`: **52 of 52 pass** (43 before; +9). Only `demo/` changed; `tsconfig.json` excludes `demo`, so the
+`demo/` has its own `npm test`: **54 of 54 pass** after the round 1 fix (43 before; +11). Only `demo/` changed; `tsconfig.json` excludes `demo`, so the
 app's `tsc`, `next build` and `npm test` do not see it (not re-run). `pre-review.sh`: all 5 checks PASS.
 No live AI call in any test (every one takes a fake client, writer and render). The page check below used
 `DEMO_SAMPLE_TEXT=1`, no key.
@@ -82,7 +82,34 @@ No live AI call in any test (every one takes a fake client, writer and render). 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: `reviewer-code`, fresh agent, 2026-12-30. PASS with one Medium, folded in by the coordinator as a recorded exception to rule 6.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | demo/src/order.js (fillOrder: `deps.config ?? (sampleText ? null : loadAiConfig(DEMO))`, `deps.client ?? ...makeClient(config)`, `deps.writer ?? ...`); demo/src/server.js `createApp({ fill = fillOrder })` | Each dependency in the test seam falls back on its own to the real config, client and writer. The fallback is not guarded. `readEnvFiles` also reads the main checkout's `.env.local` through `git --git-common-dir`, so running from a worktree does not help. No committed test reaches it today. `order.test.js` always passes config, client, writer, render and outDir together. Every `serve()` in `server.test.js` passes an explicit `fill`. | A later test that passes `{ deps: { writer } }` with no `client`, or `deps: { config: null }` to mean sample mode, hits the fallback. `null ?? loadAiConfig` loads the real key and makes paid calls. `serve(t)` with no fill does the same through `createApp`'s default `fillOrder`. This is the way the author's first run made paid calls. The suite does not prevent it, but nothing committed triggers it. |
+
+Notes:
+- No-live-call check.
+  - I ran the demo suite from a throwaway worktree of fd2ebbd. It has no `.env.local`; the main checkout's is not read, because no test calls `loadAiConfig`.
+  - I set `DEEPSEEK_API_KEY=`, `AI_API_KEY=`, `ANTHROPIC_API_KEY=`, `OPENAI_API_KEY=`, `AI_PROVIDER=` and `DEMO_SAMPLE_TEXT=` all empty. The shell wins over the file in `loadAiConfig`, so empty values would also have blocked a key from the file.
+  - Result: 52 of 52 pass, 0 fail.
+  - `claude.test.js` and `openai-client.test.js` inject a fake `fetch`. `order.test.js` injects config, client, writer, render and outDir. `server.test.js` injects `fill`. I found no path to a live provider in the committed tests, so I did not raise it as High. Finding 1 is the latent trap. Making the seam all-or-nothing would close it: if any dep is given, none falls back to real.
+- Test-first and mutation.
+  - Git history shows the tests committed (7150afb) before the code (fd2ebbd).
+  - I reverted `inParallel` to its previous version in my scratch copy and ran `book.test.js` and `order.test.js`. Both in-flight tests failed ("waits for the calls in flight", "every billed call is in the failed book's record"), so they test the fix. I restored the file and removed the worktree.
+  - I did not run 7150afb's `order.test.js` because it would call the real `fillOrder`.
+- AC verdicts.
+  - AC1 and AC2 are met. The `fillOrder` tests assert tokens summed, cost to 4 places, provider, model, a null cost when no price is set, and the record kept on failure. The server tests assert the ready state and the PDF headers and bytes.
+  - AC3 is met: the README line is corrected and `BookWriter` replaces `ClaudeWriter`.
+  - AC4 is met. The card allows "or the README states that it may". The README documents the repeated topics, so the deviation is within the card.
+  - AC4 reload: `GET /books` returns the latest id and the page follows it on load. A new test covers it.
+  - AC4 `parseEnv`: inline `# comment` is dropped; `a#b` and `#` inside quotes are kept.
+- Boundary. Only `demo/` changed, which matches `modules: [ebook-app/demo]`. I did not run the app-level `tsc`, `next build` or `npm test`, because `tsconfig.json` excludes `demo`. I did not trial-merge: the branch is based on current origin/master (c969741), so there was nothing to merge.
+- Not verified. The README's example of repeated topics ("Opening, middle, close" then "Opening with clarity") comes from a 120-page proof book that I did not re-check. I did not run the headless Chrome reload check, so I did not re-verify the author's claim from it.
+````
 
 ## Handoff log
 
@@ -94,3 +121,12 @@ No live AI call in any test (every one takes a fake client, writer and render). 
   deleted the `out/` files, and ran the suite with the key variables emptied until the seam existed. The final tests make no live call.
   Also: this board checkout had no `core.sshCommand`, so `git pull` failed; I set the same one the main checkout has.
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). AC1-AC4 met; 52 of 52 demo tests; branch card/demo-01-course-workbook.m1-gathered fd2ebbd
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: round 1 Medium 1 folded in (recorded exception to rule 6). Tests first, then code on app branch
+  `card/demo-01-course-workbook.m1-gathered`, head `fe0be10` (pushed). `fillOrder`'s `deps` is all or nothing: if `deps` is given, a missing or null
+  config, client, writer, render or outDir throws "fillOrder was given deps without ..." and nothing real is read or made; without `deps` it
+  runs as before (the third argument `live` holds the real `loadAiConfig` and `makeClient`, so a test can prove they are not called).
+  `createApp` throws unless it is given a `fill` function; the demo passes `fillOrder` explicitly. New tests: "deps given in part is refused ...
+  nothing real is read or made" (6 partial cases, spies on `loadAiConfig` and `makeClient`, no file written) and "a server made with no fill is
+  refused". `demo/` `npm test`: 54 of 54, run with DEEPSEEK_API_KEY, AI_API_KEY, AI_LIVE, ANTHROPIC_API_KEY and OPENAI_API_KEY emptied.
+  No test calls `loadAiConfig`, so the main checkout's `.env.local` is never reached (it cannot be hidden from a worktree, as it is read
+  through the git common dir). `pre-review.sh`: all 5 PASS. Back for round 2 with a fresh reviewer.
