@@ -42,6 +42,26 @@ ends (`chapter 1 has no regeneration left`, `rewrite()` in `attempt.ts`). A chec
   whether the part may be written again (and how many times), and record the decision on this card.
 - [ ] AC2 — A test reaches that case on fakes (the fit rewrites a chapter twice, then the judge fails it) and shows the decided behaviour.
 
+### Decision (AC1)
+
+**The attempt ends; the part is written again 0 more times in that attempt.** The spec decides it, so the owner is not asked:
+
+- feature-04 AC19: a fit change (lengthen or shorten) "is one of that part's 2 regenerations (F5)". The fit and the checks draw on one budget.
+- feature-04 AC18: a part that fails a free check or the AI judge is regenerated "up to 2 times within the attempt". This counts every
+  regeneration, the fit's included, not only the checks'.
+- feature-04 AC20: "a part that still fails after its 2 regenerations": the attempt fails, and the next of the 3 more attempts starts
+  (4 in all; feature-04 A1, "each with up to 2 regenerations per part"). feature-03 AC11 says the same: a new attempt starts by
+  itself, up to attempt 4.
+
+So a judge failure on a chapter the fit wrote twice ends the attempt. Its failure is the judge's own (stage `checking`, kind `check`,
+check `judge`, the chapter's `partRef`, the report's reason), with "`<part>` has no regeneration left" added. No other part is written
+again, and nothing is kept. The next attempt gives the chapter 2 regenerations again. `rewrite()` in `attempt.ts` already does this, so
+the card changes no code. AC2's test pins the behaviour.
+
+The cost (`bias1-check`: a whole attempt lost to a check the fit left no room for) comes from AC19's wording. Changing it would mean the
+fit keeps a regeneration back for the checks, or the checks get a budget of their own. That is a spec change for whoever owns
+feature-04, not this card's to make.
+
 ## Files to load
 
 | Path | Why |
