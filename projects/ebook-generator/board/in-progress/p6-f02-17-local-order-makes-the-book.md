@@ -103,7 +103,36 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 3 items fixed:
+  the rendered check read every route after a visitor read as a visitor (one Chrome shares cookies, so the order's
+  page showed sign-in and its words were never seen: a signed-in read now sets `local_visitor=0`); its "seen in
+  Hindi" regex backtracked without end on an unseen key starting with `{name}` (now a one-pass part-by-part search);
+  the order page's no-controls checks were scoped to the order's section (the shell's nav links `/new`).
+
+Branch `card/p6-f02-17-local-order-makes-the-book`, head `1159e4a`, on `origin/master` `b75b469`. Tests first:
+`934b478`, `85fbfaf` (failing), then `af9a60b` (code), `1159e4a` (rendered check). `npm test`: 866 tests, 763 pass,
+0 fail, 103 skipped (`tests/PENDING`'s three directories). `npx tsc --noEmit -p .` clean. `next build` exit 0,
+`/orders/[orderId]` listed, only the four existing `instrumentation.ts` Edge warnings. No live AI, Razorpay or
+Typst in any test: fake fetch, fake topic AI, a stub `typst`.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `src/modules/orders/orders.ts:236-272` `makeLocally` (one `tx`, row `for update`, `library.createBook`, `generation.start` with `LOCAL_POLICY` 1 / +30 min / +24 h, T and K from `catalog.tier`, `author`); `profile.ts` `profileOf`; migration `orders/migrations/002-accepted-locally.sql`. Tests `test/orders-local-make.test.ts:133` (accept, book, job, policy, profile), `:175` (Premium T/K), `:187` (again starts nothing), `:200` (two at once), `:210` (all or nothing), `:225` (kept refusal), `:248` (crafted), `:261` (blank author, no throw), `:275`, `:288`; `:534` (composition to a kept book in a worker, on fakes); `:657` (button where the price will be, lands on `/orders/<id>`) | Yes |
+| AC2 | `orders.ts:237-238` (`APP_MODE !== 'local'` → `not-local`; `textAi !== 'live'` → `stand-in-ai`), `:208` (only a `live` outcome is reused, else re-checked); `src/app/ai.ts:8` `textAiOf`, used by `makeAi` (`:16`) and `composition.ts`; `src/app/new/page.tsx` passes `makeBook` only in local mode; `order-form.tsx:338`. Tests `:299` (production, empty, unset: nothing recorded), `:318`, `:327`, `:334`, `:360`, `:377`, `:389`, `:403`, `:517`, `:657` (stand-in notice names `AI_LIVE=on`, DeepSeek, `.env.local`; nothing recorded) | Yes |
+| AC3 | `orders.ts:275-293` `order`; `src/modules/orders/order-screen.tsx`, `order-words.ts`; `src/app/orders/[orderId]/page.tsx:34` and `refresh.tsx` (`router.refresh` every 3 s while running). Tests `:415`, `:454`, `:468`, `:474`, `:484`, `:500`, `:687` (changes without a reload), `:703` (PDF link; stage, check, part; no retry) | Yes |
+| AC4 | `src/app/orders/[orderId]/page.tsx:24-29` (visitor → sign-in; open own order → `/new?order=<id>`, the form as entered; anyone else's or unknown → `notFound()`). Test `:715` | Yes |
+| AC5 | `src/app/composition.ts:60` `createJobs({role: 'web'})` in `src/app`'s glue; none in `src/instrumentation.ts`. Tests `:525`, `:735` (en and hi, 360 px, every state); `test/rendered-words.test.ts` reads the order's page in each state (samples `:36`), no English word in Hindi, every new conditional's words seen | Yes |
+
+pre-review.sh output (`factory/scripts/pre-review.sh p6-f02-17-local-order-makes-the-book <worktree>`):
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
+```
 
 ## Review
 
@@ -122,3 +151,15 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 2: AC1 re-runs the author check before `start`; a blank author names the field and starts nothing; a test for a draft saved before `p6-f02-18`.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (implementer of `p6-f03-17-one-attempt-in-the-worker`, coordinator's word): the local stand-in text AI (`src/app/local-ai.ts`, `localAdapter`) answers topic checks only, so a job run on it fails at the writing stage (`contents`, kind `writer`). This card's local run either needs `AI_LIVE=on` with the owner's DeepSeek key, or its tests use fakes: `test/worker-entry.test.ts`'s `fakeProvider` (a `fetch` answering the writer and the judge, passed to `startWorker` with `AI_LIVE=on`) is one. `startWorker` now returns `generation` (`start`, `status`), and `generation.start` takes `{…, author}` and `{maxAttempts, lateAt, endAt}` (`Date`s) inside the caller's `db.tx`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer): built on `card/p6-f02-17-local-order-makes-the-book`
+  (head `1159e4a`); released to review. For the map sync (`known-issues-architecture-part2.md` §11, out of scope here):
+  `orders` gains `makeLocally(orderId, {userId}) → MakeAnswer` (`{orderId}` | the draft's refusals | `{refused:
+  'not-local'}` | `{refused: 'stand-in-ai'}`), `order(orderId) → OrderView | null`, deps `library`, `generation`
+  (`start`, `status`), `textAi: 'live' | 'stand-in'`, the screen `OrderScreen` and type `MakeBook`; a kept topic outcome
+  now records which AI computed it (`checked_by`), and only a `live` one is reused by `makeLocally`; `languages`'
+  `LangInfo` gains `script` (the book schema's pair); `src/app` gains `composeFor(env)`, `textAiOf(env)` and the route
+  `/orders/[orderId]`. Test helpers: the rendered check skips the text of a `translate="no"` element that is one token
+  with no space and a non-letter (a setting name such as `AI_LIVE=on`, `.env.local`); the drive presses a button that
+  appears after a press once (`pressAppeared`). The web's `generation` is built with `start`/`status` only used:
+  its attempt deps throw (`inTheWorker`), as `generation` has no start-and-status-only facade. Residual: no real
+  DeepSeek or Typst run was made (the owner's end-to-end run).
