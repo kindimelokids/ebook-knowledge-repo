@@ -34,31 +34,31 @@ Gathered from `p6-f03-06-free-checks-decide` round 1 (FAIL on High 1, fixed on t
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 1 finding 2 (Medium), word for word, below. Done when `book-model.validate` reports every schema problem in the content, each naming its part (not only the first), `freeChecks` names each defective part once, and a test breaks three chapters with three different defects (a missing `summary`, `extras.mcqs: 'x'`, `title: 7`) and sees all three in one `freeChecks` call; `test/book-model.test.ts` shows the same for `validate`. A caller of `validate` outside `validator` keeps working (`ai-text` uses `schemaProblem`, which this card leaves as it is).
+- [x] AC1 — Round 1 finding 2 (Medium), word for word, below. Done when `book-model.validate` reports every schema problem in the content, each naming its part (not only the first), `freeChecks` names each defective part once, and a test breaks three chapters with three different defects (a missing `summary`, `extras.mcqs: 'x'`, `title: 7`) and sees all three in one `freeChecks` call; `test/book-model.test.ts` shows the same for `validate`. A caller of `validate` outside `validator` keeps working (`ai-text` uses `schemaProblem`, which this card leaves as it is).
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 2 | Medium | src/modules/validator/index.ts:50-55 (cause: book-model/index.ts:68-69, `schemaProblem` returns only the first problem) | AC1 says the report names each part. For schema defects it names only the first defective part in the whole book. The intro and table-row rules are the exceptions: they report every part. The test for AC1 originally broke two chapters with different defects; that version was replaced by two missing intros, which avoids the gap. Pre-flight describes the limit as "two defects of one kind in one part show once", which understates it. | Measured: chapter 1 has no `summary`, chapter 2 has `extras.mcqs: 'x'`, chapter 3 has `title: 7`. `freeChecks` returns one failure, chapter 1 only. `p6-f03-11` regenerates chapter 1, checks again, and only then learns of chapter 2, then chapter 3. That costs one extra regenerate-and-check round per defective part, against the job's deadline. Nothing defective is delivered. The fix lies in book-model (`validate` reporting every schema problem), so a follow-up card goes there. |
 
-- [ ] AC2 — Round 1 finding 4 (Low), word for word, below. Done when a test shows an `image-missing` failure alone making `passed` false (the schema check stubbed out or fed a content the schema accepts but the check refuses), and the mutant the finding names is killed.
+- [x] AC2 — Round 1 finding 4 (Low), word for word, below. Done when a test shows an `image-missing` failure alone making `passed` false (the schema check stubbed out or fed a content the schema accepts but the check refuses), and the mutant the finding names is killed.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Low | test/validator.test.ts:129-147 | No test shows an `image-missing` failure alone making `passed` false. Every input that check catches today is also refused by `book-model` (probe: opener null, asset '' or spaces, cover image deleted, figure with no asset or null image all fail `schema` too). My mutant `passed: failures.filter(f => f.check !== 'image-missing').length === 0` survives. | No failure scenario identified today. If the schema ever relaxes an image place, nothing guards that a missing picture still fails the book. |
 
-- [ ] AC3 — Round 1 finding 5 (Low), word for word, below. Done when a test shows the `partRef` of a cover defect is `'cover'` and of a copyright-page defect `'copyrightPage'`, and the mutant the finding names is killed.
+- [x] AC3 — Round 1 finding 5 (Low), word for word, below. Done when a test shows the `partRef` of a cover defect is `'cover'` and of a copyright-page defect `'copyrightPage'`, and the mutant the finding names is killed.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Low | src/modules/validator/index.ts:40; test/validator.test.ts:51-61 | Nothing tests the `partRef` given to a top-level part (`'cover'`, `'copyrightPage'`). My mutant that returns `'content'` for every non-chapter part survives. | No failure scenario identified: `p6-f03-11` could be handed `'content'` for a cover defect and not know which part to regenerate. |
 
-- [ ] AC4 — Round 1 finding 6 (Low), word for word, below. Done when `validator` imports `type { CostRef }` from `../metering/index.ts` and holds no copy of it.
+- [x] AC4 — Round 1 finding 6 (Low), word for word, below. Done when `validator` imports `type { CostRef }` from `../metering/index.ts` and holds no copy of it.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 6 | Low | src/modules/validator/index.ts:21 | `CostRef` is copied instead of `import type { CostRef } from '../metering/index.ts'`, which map §Allowed calls permits. | No failure scenario identified; the two copies can drift if metering's `CostRef` changes. |
 
-- [ ] AC5 — Round 1 finding 7 (Low), word for word, below. Done when the check's doc comment and `src/modules/validator/README.md` say that only the Course places are read, and the handoff log of this card lists the places each other type must add, for the planner of feature 05.
+- [x] AC5 — Round 1 finding 7 (Low), word for word, below. Done when the check's doc comment and `src/modules/validator/README.md` say that only the Course places are read, and the handoff log of this card lists the places each other type must add, for the planner of feature 05.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -101,7 +101,22 @@ Branch `card/p6-f03-06-free-checks-decide.m1-gathered`, head `a6fea4d` (tests fi
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/book-model/schema-check.ts:~262-270 (the `allOf` `if/then` for `profile.type` and `properties.body`, both walked in all-problems mode); consumer src/modules/validator/index.ts:55 | `schemaProblems` reports a non-object `body` twice: once through the `then` branch and once through `properties.body`. Before the card, `validate` gave it once. The new test "no problem is repeated" covers a different input. | `content.body = null` (also `'x'`, `[]`, `7`). `validate` returns two identical problems for part `body`. `freeChecks` gives `detail.problem: "the answer.body is not of type object; the answer.body is not of type object"`. At 4711502 it gave the sentence once. Only the wording is affected: the failure count and `partRef` are right. The sentence is later passed on as the regeneration reason. |
+
+Notes:
+- `tsc` clean at 4711502 and a6fea4d. At 4711502, the card's 8 new tests fail on behaviour; at a6fea4d, 113/113 (validator 56, book-model 26, schema-check 26, ai-text-strict-schema 5). CI run 52774018708: Success on a6fea4d.
+- Callers: `validate` only by `validator/index.ts:52`; `schemaProblem` by validator, `library/library.ts:81`, `ai-text/index.ts:86` and book-model. None break.
+- `ai-text` unchanged: on 4000 randomly corrupted contents, old and new `schemaProblem` differ 0 times, and `schemaProblems[0]` equals `schemaProblem`.
+- AC1-AC5 verified with mutants C, D, the AC2 and AC3 mutants killed. AC2's schema mutation is restored in `finally` and cannot leak (one child process per file).
+- AC4: `import type { CostRef }` from metering allowed by module-map line 92. Both delegated choices sound.
+````
 
 ## Handoff log
 
