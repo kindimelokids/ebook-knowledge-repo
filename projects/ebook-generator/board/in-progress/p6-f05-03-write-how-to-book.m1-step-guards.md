@@ -66,7 +66,37 @@ The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/9111
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+- Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52824727019 on `76c0a01`: Success (tsc, npm test, build).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-03-write-how-to-book.m1-step-guards at `76c0a01` (base `2282d2b`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 8 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 5 file(s), 5 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-how-to.test.ts:275` AC1 (m1-step-guards AC1) (pass at bf2d05c and 76c0a01). The test asserts the first answer is Hindi everywhere but the step texts, then 2 calls and "the running text is not in Hindi". Mutants (`f0503-r2-scripts/mut.sh` pattern, run in the card worktree, file restored after each): dropping `...chapter.steps.flatMap((s: Json) => s.text)` from how-to's running text: 39 pass, 1 fail (this test) | yes |
+  | AC2 | `test/writer-how-to.test.ts:307` (pass, 76c0a01): each quantity, `"3-way valve: open it"` included, is put on `steps[0]`, which every chapter keeps, in its own run; 1 call each and the title kept. Mutants (`f0503-r2-scripts/mut.sh` pattern, run in the card worktree, file restored after each): adding `\p{Nd}+[^:]*:\s` to the regex: 39 pass, 1 fail (this test) | yes |
+  | AC3 | `test/writer-how-to.test.ts:307` (fails at bf2d05c, passes at 76c0a01): `"5 - 10 minute rest"`, `"1 – 2 minutes rest"`, `"10 – 15 cm cut"` on `steps[0]` with 1 call each; `"1- Turn the bike over"` (and `"1 – Turn the bike over"`) refused, 2 calls, "has a number". `src/modules/writer/checks.ts` `numberedStep`: dash branch now `\p{Nd}+\s*[-–]\s+(?![\s\p{Nd}])`. Mutants (`f0503-r2-scripts/mut.sh` pattern, run in the card worktree, file restored after each): restoring the old dash branch, or dropping the lookahead: 39 pass, 1 fail each. The reviewer's `num.mts` sweep: only the three ranges and "1- Turn" changed verdict | yes |
+
+  ```
+  pre-review p6-f05-03-write-how-to-book.m1-step-guards: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-03-write-how-to-book.m1-step-guards
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (bf2d05c) precedes the first commit that touches src/ (76c0a01)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 5 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 8 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-03-write-how-to-book.m1-step-guards: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -77,3 +107,5 @@ The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/9111
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Mediums 1-2 and Low 3 of `p6-f05-03-write-how-to-book` round 2 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `76c0a01`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented on `card/p6-f05-03-write-how-to-book.m1-step-guards` at `76c0a01` (tests first at `bf2d05c`, the range/`1- ` part failing there). `numberedStep`'s dash branch is `\p{Nd}+\s*[-–]\s+(?![\s\p{Nd}])`; the quantity test now puts each title on the kept first step. CI run 52824727019: Success. Mutants for each finding fail the new tests (Pre-flight table). Not merged; released to review.
