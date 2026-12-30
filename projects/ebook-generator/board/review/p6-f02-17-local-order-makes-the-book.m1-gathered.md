@@ -120,6 +120,7 @@ OK pre-review p6-f02-17-local-order-makes-the-book.m1-gathered: all checks passe
 ## Review
 
 - Reviewer agent: `reviewer-code`
+- Closure: Passed (round 2 `VERDICT: PASS`, no findings), 2026-12-30. Round 1 High 1 fixed in `501352d`; round 1 Mediums 2-3 and Lows 4-5 to `p6-f02-17-local-order-makes-the-book.m2-gathered`. Merged by `merge-card.sh` as `9acbdd1` on the app's master (narrow suite under host load: `tsc` and the in-process tests of `test/orders-local-make.test.ts` plus `test/languages.test.ts`, 47 of 47; Chrome page tests and full suite unverified).
 - Round 1:
 
 ````
@@ -204,3 +205,4 @@ Round 1's High 1 is fixed, and the fix adds no new Critical or High.
   33 failures). Nothing was pushed, the kept worktree was removed, and no Postgres of mine is left. `card/<id>` is not in app master (`740e411`). To
   close: rerun the same `merge-card.sh` command when the host's shared memory allows a test Postgres, then add the Closure line, `release.sh <id> done
   -m "round 2 PASS"`, and `cleanup.sh --card <id> --apply`.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: third merge try (load about 85) exited 0: merged as `9acbdd1` and pushed (one lost race, re-merged, suite 47 of 47 both runs).
