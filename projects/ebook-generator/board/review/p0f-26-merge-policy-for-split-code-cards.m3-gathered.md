@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m3-gathered
 title: "Split code cards, text gaps after the m2 review: the fallback card, exit-1 procedures, exit lists, the claim path"
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: []
 milestone: side
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-0425fc14
 claimed_at: 2026-12-30T15:33:49+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m3-gathered — Split code cards: text gaps after the m2 review
@@ -100,3 +102,4 @@ Findings 1-3 and 5-7, verbatim (review of p0f-26-merge-policy-for-split-code-car
   `p0f-61…m1-gathered` (`claim-protocol.md`), all in `todo/` and none in flight, so `depends_on` is empty; `claim.sh` serializes them at claim time.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done AC1-AC7 in the four modules; seeded `p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause` (script card) for `chain_merge_advice`. Decisions marked owner-delegated 2026-12-30: recommended option (rule 5: conflict -> reconcile card; no push right -> no card, chain held, HANDOFF line). Next: reviewer-spec round 1.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
