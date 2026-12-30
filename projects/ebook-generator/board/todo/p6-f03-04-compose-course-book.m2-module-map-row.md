@@ -1,0 +1,64 @@
+---
+id: p6-f03-04-compose-course-book.m2-module-map-row
+title: "Module map row `layout`: compose takes the pictures"
+phase: 6
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+severity: Low
+modules: [projects/ebook-generator/architecture/module-map.md]
+depends_on: [p6-f03-04-compose-course-book.m1-gathered, p6-f02-17-local-order-makes-the-book.m3-gathered]
+milestone: side
+repo: knowledge-repo
+created: 2026-12-30
+claimed_by:
+claimed_at:
+branch:
+review_round: 0
+review_lines: 1
+---
+
+# p6-f03-04-compose-course-book.m2-module-map-row — Module map row `layout`: compose takes the pictures
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: `p6-f03-04-compose-course-book.m1-gathered` AC1, moved here by the coordinator on 2026-12-30: `module-map.md` was
+held by `p6-f02-17-local-order-makes-the-book.m3-gathered`, so the m1 card could not edit it. Row 3 (`layout`) still
+reads `compose(content, format) → RenderInput`; the code takes `compose(content, format, pictures?)`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `architecture/module-map.md` row 3, then it reads `compose(content, format, pictures?) → RenderInput`,
+  matching `src/modules/layout/index.ts` at the app master after the m1 card's merge, and the file stays at most 300 lines.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `projects/ebook-generator/architecture/module-map.md` §Modules row 3 | the row |
+
+## Out of scope
+
+Any other row.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-30 coordinator: filed from `p6-f03-04-compose-course-book.m1-gathered` AC1 (owner-delegated 2026-12-30: recommended option).
