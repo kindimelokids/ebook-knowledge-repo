@@ -109,7 +109,25 @@ OK pre-review p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english`
+- Round 1: FAIL, 2026-12-30 (`reviewer-code`), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:92-93 (new fallback in `counted`), :107 (a group's letters are added up text by text); test/writer.test.ts:715-753 (no test has a code-only text inside a Hindi group) | The rule now counts **every** text made only of function names or keys as English, in every group, even when the other texts in that group are Hindi. AC1 only asks this for "a text, or a chapter-titles group" whose letters are all code words. The author records MCQs whose options are bare function names as residual risk, says such a group is refused "as master counts every ALL-CAPS word", and calls the cost "one more call". The probe shows that reasoning is wrong. Main counts every Devanagari character, vowel signs included, so main accepts this MCQ set at 0.77. At the parent's head 3ed7475 it is also accepted. Only this diff refuses it. This is a new regression on realistic content, of the same kind as the High in sibling `.f2-code-in-extras`. That card's acceptance criteria test only Python and JS code, so nothing later in the chain catches this case. | Take a Hindi Excel chapter whose `extras.mcqs` has 5 ordinary questions. Examples: "निम्न में से कौन सा लुकअप फ़ंक्शन नहीं है?", "किसी रेंज का कुल योग निकालने के लिए कौन सा फ़ंक्शन है?", and so on. Give them function-name options such as `VLOOKUP/HLOOKUP/XLOOKUP/SUMPRODUCT`, `SUM/SUMIF/SUMIFS/SUMPRODUCT`, `COUNT/COUNTA/COUNTIF/COUNTBLANK`, `TODAY/NOW/DATE/DATEVALUE`, `MAX/MAXA/MAXIFS/LARGE`. At 7d4acf6 `languageProblem` returns "the extras.mcqs is not in Hindi" (0.45 Devanagari letters). At 3ed7475 and on main it is accepted. With shorter questions, 3 of 5 MCQs with function-name options are already enough to be refused. The re-ask asks for Devanagari, but Excel function names cannot be written in Devanagari. Each refusal is a paid call, and 3 refusals end the chapter with `WriterError invalid-answer` (index.ts:31, :82). |
+| 2 | Medium | src/modules/writer/checks.ts:59-60, :92 (`withoutCodeShapes` does not treat `+`-joined keys as code by form); handoff log, class decision (3) | The class decision says a code-shaped token alone counts for nothing. A key combination joined by `+` is code by its form, but it is now counted as English letters. No test covers it. | Section headings `ऐरे फ़ॉर्मूला` / `CTRL+SHIFT+ENTER` / `उदाहरण` for a Hindi book: refused at 7d4acf6, accepted at 3ed7475. A lone `CTRL+SHIFT+ENTER` title: refused at 7d4acf6, accepted at 3ed7475. (`CTRL+C` and `$A$1` were already refused at 3ed7475 because of their one-letter parts. That is not this diff.) |
+
+Notes:
+- Scope: AC1-AC3 against the diff 3ed7475..7d4acf6, which changes only `src/modules/writer/checks.ts` and `test/writer.test.ts`.
+- Tests: `tsc --noEmit` exits 0 at both commits. At 8f5f135, 73 tests, 70 pass, 3 fail (the AC1 tests). At 7d4acf6, 73/73. AC3 is met.
+- Probe 1 (whole-English ALL-CAPS from code words): all refused at 7d4acf6. AC1 is met.
+- Probe 2 (lone function name with Hindi, a formula alone, an error value alone, a code-shaped token alone): all still accepted. AC2 is met as written.
+- Probe 3 (MCQ options that are only function names): graded High, as finding 1.
+- `chain.sh --check-base` exit 0. `chain.sh --may-merge` exit 2 (.f2 and .f3 open): closes unmerged, not a finding.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
