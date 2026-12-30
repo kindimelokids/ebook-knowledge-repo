@@ -4,7 +4,7 @@ title: "Topic refusal on the form: composition that can be retried, wiring place
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/new/actions.ts, ebook-app/src/app/composition.ts, ebook-app/src/app/ai.ts, ebook-app/src/app/local-ai.ts, ebook-app/src/modules/ui-kit, ebook-app/src/modules/orders/order-form.tsx, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-08-form-complete-and-pages, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T22:06:33+0530
 branch: card/p6-f02-05-topic-refusal-on-form.m1-gathered
 created: 2026-12-29
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05-topic-refusal-on-form.m1-gathered — Topic refusal on the form: composition that can be retried, wiring placement, a final-looking refusal
@@ -87,3 +89,4 @@ Head `f304bc7` (tests first at `354be87`; code at `66b0306`, then a merge of ori
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app` and `orders`, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): AC2 left undone, owner-delegated 2026-12-30: recommended option (the AC's own fallback): ADR 0011 is accepted but no longer holds `_wiring` (narrowed to `languages`; Decision 2 superseded by ADR 0013, which rejects per-module composition files too), so the premise is gone. AC1: the cascade of the finding is gone on master already (the `databaseConnected` flag); this card makes the list independent of the composition and adds the test. AC4: test only; the orphan draft is noted in Pre-flight. Released to review at `f304bc7`.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). Head f304bc7, CI 52794535586 Success
