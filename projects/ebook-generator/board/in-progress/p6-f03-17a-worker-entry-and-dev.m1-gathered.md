@@ -4,14 +4,14 @@ title: "Worker entry follow-ups: settings read before the database, the runner's
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-30T21:20:32+0530
+branch: card/p6-f03-17a-worker-entry-and-dev.m1-gathered
 created: 2026-12-30
 ---
 
@@ -99,3 +99,4 @@ at once, and a test of "settings first" can include `render`'s setting.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: appended round 2 Lows 1-2 of `p6-f03-17a-worker-entry-and-dev` (PASS) as AC4 and
   AC5, verbatim, by the coordinator's instruction. Not claimed.
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
