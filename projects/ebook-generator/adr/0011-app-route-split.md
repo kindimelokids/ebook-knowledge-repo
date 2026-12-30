@@ -1,7 +1,7 @@
 ---
 id: 0011
 title: A card holds the words of its own feature, not all of languages; src/app and ui-kit stay whole
-status: accepted
+status: accepted; Decision 2 superseded by ADR 0013 (accepted 2026-12-30)
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-29c28627 (architect, `p4-a22-app-route-split`, narrowed by `p4-a22-languages-only`, author), amit (accepts or rejects at the owner's bulk review)
 modules: [languages]   # how a card names it in `modules:`; amends map choice A22 (module-map-choices.md) once accepted

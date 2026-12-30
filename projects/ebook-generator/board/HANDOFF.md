@@ -52,7 +52,7 @@ questions: see §Decisions made since KICKOFF.
 (35 → 0); chains B 9 (was 42), C 33, D 38 (was 47), E 51 (was 48), re-measured 2026-12-30 by `p0f-65…m2`; `plans/milestones.md` has
 the moves. Its fix cards `.f1-f03-15-waits-on-failed-order` and `.f2-f08-07-needs-notifications` are done. `p5-a22` and
 `p0f-55…m2` wait in `todo/` and hold plans files (`depends_on` done; `claim.sh` exit 3 if one is in flight). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
-visitor (lever L2). Owner to decide: accept ADR 0013 (`src/app` per route, `proposed`); ADR 0011 is accepted (§Decisions). Seeded
+visitor (lever L2). ADR 0011 and ADR 0013 (`src/app` per route) are accepted by the owner (2026-12-30). Seeded
 `p0f-67-faster-card-cycle` (owner: a simple card in 15-20 min, every check kept). Coordinator slip to avoid: round-2
 fixes made in `review/` leave `review_round: 1`; release the card back first, and never send round 2 to round 1's reviewer.
 

@@ -6,7 +6,7 @@
 
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
-2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (`languages` per feature by ADR 0011, accepted; `src/app` per route by ADR 0013, pending the owner)
+2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (`languages` per feature by ADR 0011, accepted; `src/app` per route by ADR 0013, accepted)
 3. [A23-A27: the second map sync](#a23-a27-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, `orders.draft`, or `catalog`'s page span
 4. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
@@ -75,7 +75,7 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   (`p4-a24`, README §Results): chains to finish B, C, D, E 9/33/38/51 today, 7/29/33/46 with this split.
   Would change: `p0f-65` reverted.
 - **A22, amended by [ADR 0013](../adr/0013-app-route-split-per-route.md)** (`p4-a24-app-route-split-remeasured`,
-  2026-12-30; **ADR 0013 pending the owner**; until accepted, `src/app` stays whole as the first bullet says). A card
+  2026-12-30; **ADR 0013 accepted by the owner 2026-12-30**; it replaces the first bullet's "whole"). A card
   names the route folders it edits (`ebook-app/src/app/new`; `admin/<area>`, `api/<area>`, `api/admin/<area>`) and each
   root file by path (`layout.tsx`, `page.tsx`, the glue, `composition.ts`, `ai.ts`, `local-ai.ts`); `src/app` whole only
   for a change under every route; `p6-f12-07` and `-08` name A-D's route folders; a route a card did not name is a

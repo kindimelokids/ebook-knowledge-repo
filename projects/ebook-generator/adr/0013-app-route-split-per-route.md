@@ -1,7 +1,7 @@
 ---
 id: 0013
 title: A card names the src/app route folders and root files it edits, not src/app whole
-status: proposed
+status: accepted   # owner (amit) accepted 2026-12-30
 date: 2026-12-30
 deciders: s-Prashants-MacBook-Pro-312bee73 (architect, `p4-a24-app-route-split-remeasured`, author), amit (accepts or rejects at the owner's bulk review)
 modules: [app]   # how a card names `ebook-app/src/app` in `modules:`; amends map choice A22 and, once accepted, replaces ADR 0011 Decision 2
