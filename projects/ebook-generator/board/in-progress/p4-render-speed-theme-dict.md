@@ -4,16 +4,16 @@ title: "Render a 300-page book in well under a minute: pass Typst's element func
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: High
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
 milestone: A
 repo: ebook-app
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T21:19:07+0530
+branch: card/p4-render-speed-theme-dict
 review_round: 0
 review_lines: 1
 ---
@@ -76,3 +76,4 @@ The fit loop's render count (`generation`), the per-step limit (ADR 0002), layou
 ## Handoff log
 
 - 2026-12-30 coordinator: filed from `p4-render-time-remeasured` on the owner's instruction ("yes, apply the fix"). Milestone A, High.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
