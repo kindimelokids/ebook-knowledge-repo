@@ -3,7 +3,7 @@ id: p0f-51-router-check-other-claude-files
 title: The router check reads every file Claude Code loads, and tolerates CRLF
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh, AGENTS.md]
 depends_on: [p0f-48-any-tool-check-holes, p0f-48-any-tool-check-holes.m1-gathered, p0f-48-any-tool-check-holes.m2-gathered, p0f-48-any-tool-check-holes.m3-gathered, p0f-48-any-tool-check-holes.m4-gathered]
 milestone: side
@@ -124,3 +124,4 @@ Closure: Passed. No new findings; round 1 High 1 (symlinked rules) fixed, Medium
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). 
 - 2026-12-30: round 2 PASS. Closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 2 PASS
