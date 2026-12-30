@@ -4,7 +4,7 @@ title: "Placeholder pictures: a description that cannot be drawn answers a typed
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/images, ebook-app/test/images.test.ts, ebook-app/test/images-picture.test.ts, ebook-app/test/images-settings.test.ts]
 depends_on: [p6-f03-03-placeholder-pictures]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T14:31:15+0530
 branch: card/p6-f03-03-placeholder-pictures.m1-gathered
 created: 2026-12-30
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-03-placeholder-pictures.m1-gathered — Placeholder pictures: a description that cannot be drawn answers a typed failure, and three tests and a clean-up that prove less than they say
@@ -88,3 +90,4 @@ OK pre-review p6-f03-03-placeholder-pictures.m1-gathered: all checks passed
 - 2026-12-30 implementer: filed from `p6-f03-03-placeholder-pictures` round 1 (PASS) Mediums 4, 5, 6 and Low 7 (coordinator decision). Each criterion's "Done when" sentence is the implementer's wording of what proves the finding fixed; the finding text before it is verbatim.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: AC1-AC4 done on branch `card/p6-f03-03-placeholder-pictures.m1-gathered` (head d1db3ce), tests first (0fdbe3b). AC1 also covers the place name, the same bug class in the same SVG. AC4 drops the clean-up's own error on purpose (an orphan stays under `<bookId>/`); no log line, since `images` has no logger.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). 
