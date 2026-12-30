@@ -77,7 +77,7 @@ Cards done after p0f-67 but claimed before it closed (e.g. `p6-f03-05b….m1-gat
 | B `p6-f02-02-topic-check.m4-schema-problem-memo` (light, 18 lines) | 3.6 | 0.7 | 13.3 | not separable | (45.3 with review) | 2.9 | **65.8** |
 | C `p6-f05-01-write-case-book.m4-length-check-title-test` (light, 0 lines, test only) | 2.3 | none | 10.5 (from tests) | not separable | (12.6 with review) | 1.2 | **26.6** |
 
-Mean total **43.5 min** against the 20-minute target of p0f-67 AC6: over on all three (by 18.0, 45.8, 6.6).
+Mean total **43.5 min** (median **38.0**; B's two merge-ups inflate the mean) against the 20-minute target of p0f-67 AC6: over on all three (by 18.0, 45.8, 6.6).
 
 Sources per row (all rounds were round 1 PASS; no fix round):
 
@@ -97,8 +97,9 @@ Not readable, and why:
 - **`release.sh --merge` time.** None of the three used it: each was `merge-card.sh` by hand with `--tested <sha>`
   (closure lines), so no `release.sh --merge` run exists to time.
 
-**Slowest step: verdict → merge, the post-review merge-up and CI re-run.** On all three, master moved while the card was
-in review, the branch got `origin/master` merged in, and a full CI run was waited on again before the merge: A 7.6, B
+**Slowest step: release → merge, including the merge-up and the re-run CI.** Only card A separates verdict → merge (8.6 min);
+for B and C the verdict was committed after the merge, so the merge-up may have come before or after it. On all three, the
+branch got `origin/master` merged in after release, and a full CI run was waited on again before the merge: A 7.6, B
 7.3 + 6.4 (two merge-ups, 13.7), C 6.4. Review plus merge is 15.2 / 45.3 / 12.6 min (mean 24.4, 56% of the mean total); the
 author side, claim → release, is 14.2 / 17.6 / 12.8 (mean 14.9). The branch's own CI (6.0-7.7) is a second wait. Even the
 test-only card C is 26.6, over the target by 6.6, nearly all of it the same 6.4-min wait and the 7.7-min first CI run.
@@ -107,7 +108,7 @@ Earlier row (kept for comparison; not light tier): `p6-f05-03-write-how-to-book`
 62.3 min (claim `1d885278` 23:18:43, done `d16590f5` 00:21:03; review 8.8 + 10.8; CI runs 52809738231, 52813778139).
 That card's claim preceded p0f-67's done, so it is not one of the three.
 
-AC3: total 43.5 min against ≤ 20, **over**; the slowest step is verdict → merge (merge-up plus CI re-run). One follow-up
+AC3: total 43.5 min against ≤ 20, **over**; the slowest step is release → merge, including the merge-up and the re-run CI. One follow-up
 card filed: `p0f-67-faster-card-cycle.m10-post-review-merge-wait`.
 
 ## Out of scope
@@ -124,7 +125,27 @@ card filed: `p0f-67-faster-card-cycle.m10-post-review-merge-wait`.
 ## Review
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/review/p0f-67-faster-card-cycle.m3-measure-the-cycle.md §Measured, "Slowest step"; todo/…m10-post-review-merge-wait.md §Goal | The slowest step is named "verdict → merge", but only card A has a verdict commit before its merge. For A that step is 8.6 min, and its impl → release step is longer at 11.8. For B and C the card's own text says review is "not separable", so the time from release to the app merge (45.3 and 12.6) is not verdict → merge. The 17.7 and 3.0 min gaps before the merge-ups are measured from release, not from the verdict. So "master moved while the card was in review … after review" is not shown for B and C. What the data support is "release → merge, including the merge-up and the re-run CI". | m10 is scoped to the post-verdict wait. Its AC3 will compare a post-verdict number against 15.2 / 45.3 / 12.6, which are release → merge. If a merge-up happened before the verdict, m10 will cut a step the reviewer was not waiting on, and its comparison will not match. |
+| 2 | Low | same, "Mean total 43.5" and "Earlier row" | The 43.5 mean includes B at 65.8. Of that, 45.3 min is release → merge with two merge-ups. B's 66-minute total is also the only one where the merge-up came while the reviewer may still have been working. | The mean overstates a typical light card. Low, because the card shows every row. |
+
+Notes:
+- 12 board and 12 app commit timestamps match `git log`; every step, total, the 43.5 mean and the 56% share recomputed correctly.
+- 5 cited CI runs checked via the API: times, head SHAs and `success` all match. B's two later runs not queried.
+- No estimated numbers; each unreadable item says why.
+- AC1 selection correct: all three claims after the p0f-67 done commit.
+- m10 well-formed; finding 1 is the only reason to reword its Goal.
+````
+
+- Fix: none (no Critical/High). Medium 1 and Low 2 folded in this card now (coordinator exception to rule 6, 2026-12-31): the slowest step renamed to release → merge, the median added, `m10` Goal and AC3 reworded.
+
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium and one Low, both folded), 2026-12-31. Operations card; no merge.
 
 ## Handoff log
 

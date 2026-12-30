@@ -31,8 +31,9 @@ branch:
 ## Goal
 
 Three light-tier `p6-` code cards measured after p0f-67 took 43.5 min on average, against the 20-minute target. The slowest
-step is verdict → merge: master moved during review on all three, `origin/master` was merged into the branch and a full CI
-run was waited on again (7.6, 13.7 in two rounds, 6.4 min). Review plus merge is 15.2 / 45.3 / 12.6 min, 56% of the total.
+step is release → merge, including the merge-up and the re-run CI: after release, `origin/master` was merged into the branch
+on all three and a full CI run was waited on again (7.6, 13.7 in two rounds, 6.4 min). Only card A separates verdict → merge
+(8.6 min). Review plus merge is 15.2 / 45.3 / 12.6 min, 56% of the total.
 Find what forces the second CI wait, and cut it where the safety check stays.
 
 ## Acceptance criteria
@@ -43,7 +44,7 @@ Find what forces the second CI wait, and cut it where the safety check stays.
 - [ ] AC2 — A change to the script or the standard, with its test under `factory/scripts/tests/`, shortens the wait for a
   light-tier card without removing a check: the full suite still runs on the commit that merges, by CI or locally.
 - [ ] AC3 — The next three light-tier `p6-` code cards after this card's merge are measured the same way as
-  `p0f-67-faster-card-cycle.m3-measure-the-cycle` (or this card says why they cannot be), and verdict → merge is
+  `p0f-67-faster-card-cycle.m3-measure-the-cycle` (or this card says why they cannot be), and release → merge is
   stated against the 15.2 / 45.3 / 12.6 min above.
 
 ## Files to load
