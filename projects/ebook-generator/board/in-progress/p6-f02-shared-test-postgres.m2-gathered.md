@@ -68,21 +68,20 @@ Test first for both: commit the failing test, then the change.
 
 ## Pre-flight
 
-Branch `card/p6-f02-shared-test-postgres.m2-gathered`, head `f035671` (tests first in `ab3d891`). Choices (owner-delegated 2026-12-30:
-recommended option): the lock is deleted last and the folder only if empty (never recursively, because a waiter's new lock may be in it);
-the test samples the folder to see the lock, so it does not depend on the order of the run folder's listing in the fix; the AC2 test samples
-`cluster.json` every 2 ms and polls for `data/` every 2 ms, and fails, instead of passing, if the first owner had served.
+Round 2 pre-flight (round 1 failed on a High: the AC1 test was timing-dependent). Branch `card/p6-f02-shared-test-postgres.m2-gathered`, head `f8a0707`
+(merged with origin/master, `f4296b1`). Choices (owner-delegated 2026-12-30: recommended option): `removeOwnedRunDir(runDir, remove?)` is exported
+with an injectable `remover`; the AC1 guard tests the order of removal, not timing; the 6000-file sampler test is dropped (it showed the
+lock only by luck, so it is not kept as a guard). Tests first in `2212b9d`, helper in `f8a0707`.
 
 | AC | Evidence | Met |
 |---|---|---|
-| AC1 | New test "Low 2: while an owner deletes its run folder, the lock stays until nothing else is left in it": on `ab3d891` against the old helper it fails ("the folder was seen without its lock, with 1 sample(s) still holding cluster.json"); on `f035671` it passes. `removeOwnedRunDir` in `test/helpers/pg.ts` removes every entry but `lock`, then `lock`, then `rmdirSync` (non-recursive), used by the exit hook and the runner-gone exit. | yes |
-| AC2 | "Low 2: SIGTERM to the owner while it starts does not fail the caller" now: polls `data/` every 2 ms, asserts `cluster.json` is absent at the signal, samples `cluster.json` every 2 ms and asserts the first owner never served, asserts a second owner (not the first) wrote `cluster.json`, and that the caller's `owner` is that second owner. Mutant (signal sent only once `cluster.json` exists, run by hand, not committed): fails with "the first owner was already serving when initdb was seen"; the old test passes with that mutant. | yes |
-| Full suite | `npx tsc --noEmit` exit 0; `test/pg-shared.test.ts` 22/22 pass locally. GitHub run (tsc, npm test, build) Success on `f035671`: https://github.com/kindimelokids/ebook-app/actions/runs/52785909444 | yes |
+| AC1 | Four tests "Low 2 (AC1)": (1) `removeOwnedRunDir` on a built folder (lock, cluster.json, data with files) with a spying remover: `lock` is removed once, last, and nothing else is in the folder at that call; (2) a lock a waiter makes after the owner's is removed is left in place; (3) a real owner whose runner is gone and (4) a real owner that gets SIGTERM, each run with a `--require` copy of `fs.rmSync` that logs paths: the folder is never removed in one call, and `lock` is the last path removed. Runs of those four tests, 10 each: against the old behaviour (one recursive remove of the folder, same signature) 10 red of 10; against a lock-first mutant 10 red of 10; at head 10 green of 10. At `2212b9d` (tests alone) tests 1 and 2 are red ("the helper does not export removeOwnedRunDir"). Fix: `removeOwnedRunDir` in `test/helpers/pg.ts`. | yes |
+| AC2 | Unchanged from round 1 (reviewer: sound, 5/5 idle, 4/4 under load): "Low 2: SIGTERM to the owner while it starts does not fail the caller" checks the first owner never served and a second owner served the caller. | yes |
+| Full suite | `npx tsc --noEmit` exit 0; `test/pg-shared.test.ts` 25/25 locally. GitHub run on `f8a0707`: https://github.com/kindimelokids/ebook-app/actions/runs/52791670544, Success (tsc, npm test, build). | yes |
 
-pre-review.sh (final output): `PASS (a)` files under declared modules, `PASS (b)` no relative new URL, `PASS (c)` no commit touches src/, `PASS (d)` no .only/.skip/TODO,
-`PASS (e)` tree clean, `OK pre-review ...: all checks passed`.
+pre-review.sh (final output): `PASS (a)` to `PASS (e)`, `OK pre-review p6-f02-shared-test-postgres.m2-gathered: all checks passed`.
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (the High of round 1).
 
 ## Review
 
@@ -110,3 +109,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926 (implementer): done on `card/p6-f02-shared-test-postgres.m2-gathered` (head `f035671`), `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. CI Success. Needs reviewer-code. Not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. 
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926 (implementer): round 1 FAIL fixed (the AC1 guard now tests the removal order); head `f8a0707`, CI Success. Needs reviewer-code round 2. Not merged.
