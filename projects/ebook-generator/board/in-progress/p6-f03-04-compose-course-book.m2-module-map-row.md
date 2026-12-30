@@ -4,16 +4,16 @@ title: "Module map row `layout`: compose takes the pictures"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 severity: Low
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f03-04-compose-course-book.m1-gathered, p6-f02-17-local-order-makes-the-book.m3-gathered]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-30T23:56:41+0530
+branch: 
 review_round: 0
 review_lines: 1
 ---
@@ -67,3 +67,4 @@ Any row but `layout`, `jobs` and `app`.
 - 2026-12-30 coordinator: filed from `p6-f03-04-compose-course-book.m1-gathered` AC1 (owner-delegated 2026-12-30: recommended option).
 - 2026-12-30 coordinator: AC2 added from p6-f02-17...m3-gathered round 1 Low 1 (map drift, same file).
 - coordinator 2026-12-30: folded into p6-f03-10-attempt-makes-book.m1-gathered (AC1 and AC2 done there, read against app master: `layout.compose(content, format, pictures?)`, `jobs` `DEFAULT_POLLING_SECONDS`, `app` compositions kept on `globalThis`, a dev reload stops every other kept one). The coordinator will close this card.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
