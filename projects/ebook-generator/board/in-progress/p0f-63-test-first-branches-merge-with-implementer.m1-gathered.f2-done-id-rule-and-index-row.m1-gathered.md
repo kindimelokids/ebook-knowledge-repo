@@ -4,14 +4,14 @@ title: "tests/PENDING id rule: who removes the id of a card that closes by split
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/agents/implementer.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T16:50:21+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -63,3 +63,4 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 ## Handoff log
 
 - 2026-12-30: filed from round 1 of `p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row` (review-loop.md §Follow-up cards). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
