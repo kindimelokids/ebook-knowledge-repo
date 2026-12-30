@@ -4,7 +4,7 @@ title: "The tests/PENDING runner: four Lows from round 1 of m1-gathered"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Low
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
 depends_on: [p6-f02-pending-test-suites.m1-gathered, p6-f03-17-one-attempt-in-the-worker]
@@ -103,3 +103,4 @@ Closure: Passed. No findings; merged at f96ba0a
 - 2026-12-30 s-Prashants-MacBook-Pro-f4b27b02: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f4b27b02: released to review/ (round 1). AC1-4 done on branch card/p6-f02-pending-test-suites.m2-gathered (ef06061), pushed, not merged
 - 2026-12-30 coordinator: merged with a narrow suite (`npx tsc --noEmit` and `test/package-scripts.test.ts`, 33/33) instead of the full `npm test`, under host load. "coordinator 2026-12-30: narrow merge suite under host load".
+- 2026-12-30 s-Prashants-MacBook-Pro-f4b27b02: released to done/. round 1 PASS
