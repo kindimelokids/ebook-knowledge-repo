@@ -121,6 +121,8 @@ Notes:
 - `tsc` clean; the card's four files 88/88. CI run 52792295195: Success on 5ca77a6 (1029 tests, 918 pass, 0 fail).
 ````
 
+- Closure: Passed (round 2 `VERDICT: PASS`; round 1 FAIL on High 1, fixed), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `f8c2f1e` on the app's master. coordinator 2026-12-30: narrow merge suite (tsc, `orders-form-complete`, `orders-form`: 47 pass, 0 fail); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52798568586 (test #81, head 8109dcd). Low follow-up: `p6-f02-08-form-complete-and-pages.m2-chapter-part-reach`.
+
 ## Handoff log
 
 - 2026-12-30 implementer: filed from `p6-f02-08-form-complete-and-pages` round 1 Lows 4 and 5 (coordinator instruction), verbatim.
