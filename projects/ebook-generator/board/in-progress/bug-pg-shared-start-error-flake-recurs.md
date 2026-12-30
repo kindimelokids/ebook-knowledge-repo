@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'Low 1 (flake): a peer that read no error
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Low
 modules: [ebook-app/test/pg-shared.test.ts, ebook-app/test/helpers/pg.ts]
 depends_on: []
@@ -13,9 +13,9 @@ repo: ebook-app
 found_by: coordinator
 found_at: 2026-12-30
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T02:37:36+0530
+branch: card/bug-pg-shared-start-error-flake-recurs
 ---
 
 # bug-pg-shared-start-error-flake-recurs — the start-error flake of `pg-shared.test.ts` is back
@@ -95,3 +95,4 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
 ## Handoff log
 
 - 2026-12-31: filed on the coordinator's word; evidence read from the GitHub API (jobs and check-run annotations, unauthenticated). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
