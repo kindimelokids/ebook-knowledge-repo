@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -124,3 +124,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9cac5f9). Finding confirmed: the review's three extras are refused there. Fixed on the coordinator's direction (owner-delegated 2026-12-30: recommended option), in `extras.worksheet` and `extras.mcqs` only. Known limits for the reviewer: a header's own words are dropped with it when they are short (`for example:` drops two words); `x = a == b` and slices in a header (`if x[1:2]:`) are not handled; English inside string literals and comments is still counted (round 1 Medium 4, card `.f2-code-in-extras.m1-gathered`). node_modules cloned from p4-21's worktree (its lock adds `sharp`). Released to review/; not merged: the chain merges when this card, its last open card, passes (`chain.sh --may-merge` at closure).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). review's three extras accepted; 460 tests green locally; check-base ok
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix; Low 2 folded (coordinator exception to rule 6)
