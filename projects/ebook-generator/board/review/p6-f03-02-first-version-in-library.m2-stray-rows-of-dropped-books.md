@@ -99,7 +99,25 @@ for rows already recorded whose book is still there (by `starts_with(blob_key, b
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/library.test.ts:675-690 | The migration test checks that `b-1/` does not catch `b-10/` only through `eraseStrayFiles('user-1')` returning `{removed: 1}`. It never checks that `b-10/b.pdf` got `user-2`. | Suppose 003 used `like b.book_id \|\| '%'`. Then `b-10/b.pdf` matches both `b-1` and `b-10`, and `UPDATE … FROM` keeps whichever match Postgres finds first. I ran this mutant and it failed only because Postgres happened to pick `b-1`. With the other order it would pass. This does not affect real data: real book ids are UUIDs, which all have the same length and contain no `/`. |
+
+Notes:
+- Tests (25ae830) before code (abfd60c); only declared modules; no new dependency.
+- At 25ae830: `tsc` exit 2 (no `eraseStrayFiles`); library tests 36/44, the 8 new ones fail. At head: `tsc` exit 0; 44/44. CI run 52755408675: Success on abfd60c.
+- Mutants (no tx guard, delete on failed removal, stop at first failure, LIKE prefix) each fail their target test.
+- `addVersion` reads `user_id` in the same single statement; no new window. `eraseStrayFiles` refuses in a tx, keeps refused rows, is idempotent. Migration 003 runs once under the advisory lock and uses `starts_with` with the trailing `/`.
+- Privacy: one user's call selects only that user's rows; it cannot erase another user's stray.
+- `eraseStrayFiles` in the module map is a documentation follow-up, not a merge blocker. Nothing in `src/` calls it yet: the feature 08 card that builds `library.eraseUser` must call it.
+````
+
+- Low 1 folded (coordinator exception to rule 6, 2026-12-30): `test/library.test.ts` migration test now asserts each row's user (`b-1/a.pdf` user-1, `b-10/b.pdf` user-2, `b-gone/c.pdf` null), commit `9d17511`. Mutant `s.blob_key like b.book_id || '%'` in 003 run by hand and reverted: it fails that test. Library tests 44/44, tsc exit 0.
 
 ## Handoff log
 
@@ -121,3 +139,10 @@ for rows already recorded whose book is still there (by `starts_with(blob_key, b
   `user_id` null and no erasure finds it (none expected: milestone C is not deployed).
 
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS (1 Low). Low 1 folded as a coordinator exception to rule 6 (`9d17511`).
+  Doc gap closed, each owner-delegated 2026-12-30 (coordinator decision): (a) no card in `todo/` builds `library.eraseUser`
+  (feature 01's plan: deletion's build cards come with the deletion plan; feature 08: `deleteBook` is its later slice), so the AC
+  "`library.eraseUser` calls `library.eraseStrayFiles(userId)`" could not be appended to one; (b) filed
+  `todo/p6-f03-02-first-version-in-library.m3-docs` (architect, `reviewer-architecture`, milestone side) with the three AC2 gaps
+  verbatim, its AC3 carrying the call into `account-deletion.md`, which that card will be planned from.
+
