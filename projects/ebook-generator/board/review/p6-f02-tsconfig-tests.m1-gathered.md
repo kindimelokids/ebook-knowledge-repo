@@ -4,7 +4,7 @@ title: "tsconfig guard test: list every suite by glob and assert every .ts file 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/tsconfig-include.test.ts]
 depends_on: [p6-f02-tsconfig-tests]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T15:31:14+0530
 branch: card/p6-f02-tsconfig-tests.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-tsconfig-tests.m1-gathered — the guard checks every file of every suite
@@ -84,3 +86,4 @@ Residual risk: the guard now runs `tsc --listFilesOnly` four times in parallel (
 
 - 2026-12-29 coordinator: seeded from `p6-f02-tsconfig-tests` round 1. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). guard lists tests/ by glob, checks every .ts file; three narrowed configs caught; AC3 already in the parent card
