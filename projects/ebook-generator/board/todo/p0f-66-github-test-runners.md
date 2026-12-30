@@ -1,0 +1,83 @@
+---
+id: p0f-66-github-test-runners
+title: "Run the app's tests on GitHub's test runners"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+severity: High
+modules: [ebook-app/.github]
+depends_on: []
+milestone: side
+repo: ebook-app
+created: 2026-12-30
+---
+
+# p0f-66-github-test-runners — run the app's tests on GitHub's test runners
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The owner asked on 2026-12-30: "set up GitHub test runners for the tests". The full test suite has been running on the owner's laptop, which has 12 cores. With many cards testing at once, the load average reached 550-980. Suites then timed out, the embedded Postgres could not start, and reviewers could not tell real failures from load.
+
+Add a GitHub Actions workflow to `ebook-app`, which is at `git@github.com:kindimelokids/ebook-app.git`. It runs the type check, the full `npm test` and the build on GitHub's own Linux runners for every pushed card branch and for `master`, so a card's evidence can be a run link rather than a run on the laptop.
+
+## Acceptance criteria
+
+1. **AC1 — the workflow.** `ebook-app/.github/workflows/test.yml` runs on `push` to `master` and `card/**`, and on `pull_request`, using `ubuntu-latest`.
+   - It uses the Node version from `package.json` `engines` (>=24) via `actions/setup-node`, with the npm cache.
+   - It runs `npm ci`, then `npx tsc --noEmit`, then `npm test`, then `npm run build`, as separate named steps, so a failure names its step.
+2. **AC2 — no paid AI, no secrets.** The job sets `DEEPSEEK_API_KEY`, `AI_API_KEY`, `AI_LIVE`, `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` explicitly to empty. It reads no repository secret.
+   - A test in the workflow, or a step's guard, fails the run if any of those variables is non-empty.
+   - `.env.local` is never created or read.
+3. **AC3 — it works on Linux as it is.**
+   - The embedded Postgres is taken from the lockfile: `@embedded-postgres/linux-x64` is already in `package-lock.json`.
+   - Chrome is the runner's own, found by `test/helpers/chrome.ts`; set `CHROME_PATH` only if needed.
+   - Typst stays stubbed, as in the tests today. The workflow installs no Typst and no fonts.
+   - Postgres shared memory on Linux needs no settings; record it if it does.
+4. **AC4 — it saves free minutes.**
+   - A `concurrency` group per branch cancels a superseded run.
+   - The job has `timeout-minutes` (at most 45).
+   - Runs on branches whose only change is under `knowledge-repo` paths do not apply here (this is the app repo).
+   - Record the measured run time in the handoff log.
+5. **AC5 — evidence.** Push the card branch and record the URL of its run on GitHub, its result and the time it took, on the card.
+   - If tests fail ONLY on Linux, list each one with its first error in the handoff log. Do not fix them in this card, apart from workflow settings.
+   - The coordinator files them as new cards.
+   - A run that is red only because of those listed Linux-only failures still meets this AC.
+6. **AC6 — readable to agents without a GitHub login tool.** `gh` is not installed on this Mac. Document in `ebook-app/.github/README-ci.md`, under 40 lines, how an agent reads a run's result without `gh`:
+   - for example, the public Actions API with `curl`, if the repository is public;
+   - or say plainly that the owner's browser is needed if it is private.
+   - Find out which it is with an unauthenticated `curl` of `https://api.github.com/repos/kindimelokids/ebook-app`; a 404 means private. Record the answer.
+
+## Files to load
+
+- `ebook-app/package.json` (`engines`, `scripts.test`, `scripts.build`)
+- `ebook-app/test/helpers/pg.ts`, `ebook-app/test/helpers/chrome.ts`, `ebook-app/test/helpers/server.ts`
+- `factory/standards/definition-of-done.md`, `factory/agents/implementer.md`
+
+## Out of scope
+
+- Changing `merge-card.sh`, `review-loop.md` or any factory script to use CI results. That is a follow-up factory card once this one is green.
+- Fixing Linux-only test failures (AC5 lists them).
+- Deploying, Vercel, or any paid service. Any repository secret.
+
+## Pre-flight
+
+(implementer fills in: AC → evidence → run URL)
+
+## Review
+
+## Handoff log
+
+- 2026-12-30 coordinator: filed at the owner's request ("set up GitHub test runners for the tests").
+  - Severity High because local load blocks every app card.
+  - No test-first commit applies to a workflow file. The evidence is the GitHub run itself (AC5).
+  - Pushing a card branch runs the workflow on GitHub; that is the owner's request.
