@@ -354,6 +354,8 @@ check "AC2 AC2: found by its id, though more follows it" says "| AC2 | \`test/mo
 check "AC2 AC12's test is not taken for AC1"           silent "| AC1 | \`test/mod/new.test.ts:3\`"
 check "AC2 AC3: no test names it, so nothing is ticked" says "| AC3 | ? | ? |"
 check "AC2 a test on main that names AC1 is no evidence of this card" silent "main-ac.test.ts:1"
+check "AC2 the tests-first commits are named"          says "$TC"
+check "AC2 the head commit is named"                   says "$HC"
 branch t-own
 printf '%s\n' "test('AC1 — the card\\'s words show', () => {});" "test('p6-f99-01 AC2: it refuses', () => {});" \
   "test('AC2 — another card in the same file', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
@@ -362,8 +364,6 @@ run "$A" pre-review p6-f99-01-words "$W" --tests || true
 check "AC2 a name with an escaped quote is read whole"  says "AC1 — the card's words show (pass,"
 check "AC2 a name with the card's short id is evidence" says "\`test/mod/new.test.ts:2\` p6-f99-01 AC2: it refuses"
 check "  ... and then only such names"                  silent "test/mod/new.test.ts:3"
-check "AC2 the tests-first commits are named"          says "$TC"
-check "AC2 the head commit is named"                   says "$HC"
 branch t-fail2
 printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
