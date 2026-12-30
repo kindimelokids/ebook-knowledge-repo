@@ -65,6 +65,19 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 
 ## Pre-flight
 
+Branch head `4a1a75a9e884142112e9ee7f476dc31f4c1f0235` (card/p0f-66-github-test-runners.m1-gathered). Full-suite evidence: green run https://github.com/kindimelokids/ebook-app/actions/runs/52750713006 (tsc, report-script test, npm test, build all success). Recommended options taken, owner-delegated 2026-12-30.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | New `.github/ci-report.mjs` (tests first: `.github/ci-report.test.mjs`, committed failing, then passing) runs in an `if: always()` step after Test and emits one `::error` per failed test. Scratch branch `ci-scratch/p0f-66-m1-red` (added `ci-scratch/**` to the push triggers) held a deliberately failing test; run 52750723420, job 163266706604 failed at Test. Unauthenticated `GET /check-runs/163266706604/annotations` returned `Failed test: ci scratch deliberately failing test` with `AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:`. The scratch branch was never merged and is deleted from origin (`git ls-remote` shows none). README-ci says so. | yes |
+| AC2 | Every run emits notice `Test counts`. Green run, job 163266673122: `tests 937, pass 833, fail 0, skipped 104; PENDING: tests/f02-quote/ tests/f02-pay/ tests/f03-generation/ tests/f08-download/ tests/f09-refund/`. README-ci names it. | yes |
+| AC3 | `actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1` and `actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0`; SHAs from unauthenticated `GET /repos/<action>/commits/<tag>`. Run 52750713006 green. | yes |
+| AC4 | `node-version: 24`; the `Node version` notice shows v24.24.0; run green. | yes |
+
+pre-review.sh output: PASS (a) to (e); `OK pre-review ...: all checks passed`.
+
+Residual risks: the unauthenticated API allows 60 calls an hour per IP, shared by all agents on one network; polling hit the limit once (about 25 minutes lost). GitHub shows at most 10 error annotations per step. A stack trace still needs the log.
+
 ## Review
 
 ## Handoff log
