@@ -134,7 +134,25 @@ Notes:
 - All throwaway worktrees under `p301f1rv/` were removed, and both repos are unchanged.
 ````
 
-- Round 2: pending — fresh
+- Round 2: FAIL (fresh reviewer-code, 2026-12-30). Coordinator decision 2026-12-30: High 1 splits (`all-caps-code-only`); Mediums 2-4 go to a gathered follow-up card.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:64-65 (`withoutCodeWords`), :77-84 (`counted` returns `''` when no letters are left), :97-99 (`letters.length > 0` guard); src/modules/writer/code-words.ts:18-37 (AND, OR, NOT, TRUE, FALSE, FIND, REPLACE, DATE, TIME, SORT, FILTER, ROWS, COLUMNS, INDEX, MATCH, TEXT, VALUE, LEFT, RIGHT, HOME, INSERT, DELETE ...) | AC2 is not met for the ALL-CAPS rule. AC2 says a text "wholly made of what it removes" must be counted whole. Under the new rule, an ALL-CAPS text made only of `CODE_WORDS` has no counted letters, so its group is skipped. That is the card's own hole: ALL-CAPS English accepted for a Hindi book. The round-1 fix brought it back. Round 0 (443a1df) and master both refuse every example in the next column. The author's conflict argument (`IF AND OR फ़ंक्शन` and `एक्सेल MADE EASY` have the same shape) does not apply here: these texts contain no Hindi letters to protect. No test covers a text made wholly of code words. The handoff log records this as residual (a). It is still graded as a finding: it contradicts the card's own AC2, and the fix round created it. | Calling `languageProblem` for a Hindi book on the branch at 3ed7475 accepts these chapter titles, each a standard Excel chapter name: `SORT AND FILTER`, `FIND AND REPLACE`, `DATE AND TIME`, `ROWS AND COLUMNS`, `INDEX AND MATCH`, `INSERT AND DELETE`, `TRUE OR FALSE`, `COUNT, SUM AND AVERAGE`, `LEFT, RIGHT AND MID`, `HOME`. The chapter `title` group holds one text, so a chapter with any of these titles passes in 1 call. An outline whose chapter titles are `ROWS AND COLUMNS` / `SORT AND FILTER` / `FIND AND REPLACE` / `DATE AND TIME` also passes `outlineGroups`, so every chapter title is English. Round 0 and master refuse all of these. Nothing later judges titles, so the English titles ship. |
+| 2 | Medium | src/modules/writer/checks.ts:64-65; code-words.ts | Hindi plus English made of words that are also function names or keys is still judged on its Hindi letters alone. Here the author's same-shape conflict is real: `अध्याय 4: FIND AND REPLACE` has the shape of the accepted `IF AND OR फ़ंक्शन`. So the orchestrator should decide this one, not the author. | `एक्सेल: DATE AND TIME`, `अध्याय 4: FIND AND REPLACE`, `अध्याय 5: INSERT, DELETE AND SORT`, and the outline `अध्याय 1: ROWS AND COLUMNS` ... `अध्याय 4: DATE AND TIME` as a chapter-titles group are all accepted. Round 0 and master refuse them. |
+| 3 | Medium | checks.ts:56 (`#[A-Z0-9/!?]+`), :65 (a digit, `.` or `_` makes a word code) | The handoff log says no English sentence fits in a `#` token. A run of tokens does fit, and a text made wholly of them counts for nothing. The same holds for words joined by underscores or dots. No realistic model output was found, hence Medium. | `#EXCEL #MADE #EASY #FOR #BEGINNERS`, `EXCEL_MADE_EASY_FOR_BEGINNERS`, `EXCEL.MADE.EASY` and `STEP1 STEP2 STEP3` are accepted as a title. Round 0 refused all of them except the `#` one, which it also accepted. |
+| 4 | Medium | checks.ts:64-65 | New false refusals of realistic Hindi Excel titles that contain an ALL-CAPS product name or UI term. These are not function names and not covered by residual (b), which names SQL keywords and missing functions. Master refuses them too. Round 0 and the parent accepted them. Each refusal costs a paid retry, and a repeat ends in a `WriterError`. | `MS EXCEL सीखें` and `एक्सेल में PIVOT TABLE` are refused. `GST बिल बनाना`, `VBA और मैक्रो` and `PDF और CSV में सेव करें` still pass. |
+
+Notes:
+- Round 2, fresh reviewer. Scope: diff `origin/card/p6-f03-01-write-course-book.m1-gathered..3ed7475`, all in declared modules; tests (898c359) before code (8ef5607).
+- AC1 is met; round 1's High 1 is fixed. AC2 is not met for ALL-CAPS (finding 1). AC3 is met.
+- `npx tsc --noEmit` no errors; `test/writer.test.ts` 68 of 68. About 75 titles probed on 3ed7475, 443a1df and origin/master.
+- Residuals (b) and (c) are acceptable as recorded; (a) is finding 1. The bracket case is left to the orchestrator.
+- `chain.sh --check-base` exit 0. `chain.sh --may-merge` exit 2 (f2 and f3 open): must not merge, not a finding.
+````
 
 ## Handoff log
 
