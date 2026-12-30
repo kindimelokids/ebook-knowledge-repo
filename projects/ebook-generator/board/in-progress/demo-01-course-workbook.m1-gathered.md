@@ -4,14 +4,14 @@ title: "Demo: tokens of in-flight calls, fillOrder and download tests, README an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/demo]
 depends_on: []
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2026-12-30T14:59:52+0530
+branch: card/demo-01-course-workbook.m1-gathered
 created: 2026-12-28
 ---
 
@@ -71,3 +71,4 @@ Run only if the demo is used past 31 Dec; nothing else waits for it.
 ## Handoff log
 
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: filed from `demo-01-course-workbook` round 1 findings 1-7.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: claimed.
