@@ -15,9 +15,9 @@
 7. [E Admin and launch-ready](#e-admin-and-launch-ready)
 8. [F Live](#f-live)
 9. [Side track](#side-track) — factory cards and non-customer hardening
-10. [Dependency conflicts](#dependency-conflicts) — eleven edges where a card waits on a later milestone
+10. [Dependency conflicts](#dependency-conflicts) — the eleven edges re-ordered; what is kept, why, and the measures
 11. [In-flight cards](#in-flight-cards) — what keeps running
-12. [Next speed lever](#next-speed-lever)
+12. [Next speed lever](#next-speed-lever) — the one screen line; levers outside the re-order, each measured
 13. [Decisions and accounting](#decisions-and-accounting) — owner decisions, edges cut and added, `p6-f03-08`, method
 14. [Known-issues accounting](#known-issues-accounting) — the 20 lists, each loaded, and where each entry went
 
@@ -25,20 +25,19 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 6 (5 code, 1 planning) | **3** (`f03-10` in review → `f03-17` → `f02-17`) | 3 |
-| B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
-| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
-| E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 2 (`f02-17` in progress, `f03-17b` in review) | **1** | 1 |
+| B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 22 | **42** (42 before the re-order) | 10 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 40 | **28** (33) | 23 |
+| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 17 | **45** (47) | 5 |
+| E | Admin screens, every end-to-end suite, monitoring | 19 | **51** (48) | 13 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
-| side | Factory cards and non-customer hardening | 51 | — | — |
-| | | **156** | | |
+| side | Factory cards and non-customer hardening | 53 | — | — |
+| | | **155** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
-excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
-[§Dependency conflicts](#dependency-conflicts); `p5-reorder-milestones-b-to-e` re-orders them and measures again.
-Open cards and A's chain recounted on 2026-12-30 by `p5-author-name-on-the-book` (A adds `f02-18`); B-E's chains are
-round 2's measure.
+excluded), measured on 2026-12-30 before and after `p5-reorder-milestones-b-to-e` ([§Decisions and accounting](#decisions-and-accounting)).
+Every screen card holds `src/app` whole, so B to E share one line of about 45 cards: the re-order moves milestones
+along it and cannot shorten it ([§Next speed lever](#next-speed-lever)).
 
 ## Picking cards
 
@@ -47,8 +46,7 @@ round 2's measure.
   `depends_on` the last A card on it, so `claim.sh` keeps them behind A ([§Side track](#side-track)).
 - `claim.sh` compares module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on
   whole path segments, and a trailing `/` changes nothing. A card names its test files by path, never `ebook-app/test`.
-- A split-code chain's scope is held until the chain merges (`claim.sh` exit 3): the open `f03-01…m1-gathered` chain
-  holds `writer`, which no A card touches, but B's `f05-01`, `-03`, `-05` and D's `f12-03` wait for it.
+- A split-code chain's scope is held until it merges (`claim.sh` exit 3): see [§In-flight cards](#in-flight-cards).
 
 ## A My first book, locally
 
@@ -71,24 +69,12 @@ refused if called; on the no-network fake AI it is refused outside tests.
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |
 | 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere and on the fake AI; the order's page | 3-4 |
 
-**Beside the path** (no step waits for them longer than the path does): `f03-17a-worker-entry-and-dev` (new; step 1,
-before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` on `languages`),
-`f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17c-render-in-worker` (new; the real Typst
-in the worker and its start-up check, after `f03-05` and `f03-17a`, before `f03-17`), `f03-17b-rewrite-a-failing-part`
-(new; after `f03-17`, beside `f02-17`), `f03-05b-match-the-approved-course-layout` (new; after `f03-05` on `render`, the approved sample's arrangement and 26 pages),
-`f02-18-author-name-on-the-form` (new; after `f08-12` on `src/app`, before `f02-17`: the author name, feature-02 D4).
+**Beside the path** (each done or in review): `f03-17a` (worker entry, `npm run dev`), `f02-16` (the form refuses
+what A cannot make), `f08-12` (local download), `f03-17c` (real Typst in the worker), `f03-17b` (rewrite a failing part),
+`f03-05b` (the approved course layout), `f02-18` (the author name, feature-02 D4).
 
-| Step | Claimable together (`claim.sh` permitting) |
-|---|---|
-| 1 | `f03-04` (in progress), `f03-17a` (in progress) |
-| 2 | `f03-05`, `f02-16` |
-| 3 | `f03-10`, `f08-12`, `f03-17c` |
-| 4 | `f03-17`, `f02-18` |
-| 5 | `f02-17`, `f03-17b` |
-
-**ETA:** 5 serial steps of 3-4 hours: **about 15-20 hours** if each card passes its first review, about 20-25 with a
-second round on a few; 11 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
-`f03-17` was split three ways (round 1 of this card, finding 3) and its render wiring cut to `f03-17c` (round 2).
+Steps 1-4 are done or in review (2026-12-30); step 5 is `f02-17` (in progress), beside `f03-17b` (in review).
+**ETA:** one step, 3-4 hours with its review. No card on the path exceeds a day.
 
 **The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
 1. In `ebook-app/.env.local`: `AI_LIVE=on`, with the DeepSeek key already there. Without it the web and the worker use
@@ -116,7 +102,7 @@ One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); 
 |---|---|
 | a sensitive topic or ticked box refused (`f02-16` AC1); a judged sensitive kind not saved (`f03-17` AC5) | `f02-10-sensitive-tick-or-confirm`, `f04-05-disclaimer-page-added` (C) |
 | course book only (`f02-16` AC2) | `f05-11-case-and-picture-off-sale` (B) |
-| English book PDFs only | `f03-05a-render-hindi` (D, new); `f03-04` was built whole, English and Hindi: there is no `f03-04a` |
+| English book PDFs only; any book language but English refused at the form (`f02-16` AC2) | `f03-05a-render-hindi` (D) for the PDFs; the form's refusal has no lifting card yet: a D card on `orders` after `f03-05a` is owed (`known-issues-plans.md` §p5-replan-milestones-a-f.f2 finding 1). `f03-04` was built whole: no `f03-04a` |
 | the local download route (`f08-12`) | `f08-04-download-a-version` (B), which removes it |
 | one attempt, no deadline acts, no events (`f03-17`, `-17b`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
 | the run command stops when the worker exits (`f03-17a` AC4) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
@@ -133,11 +119,14 @@ outside local mode, shared front pages; the library: download link, book page, M
 remake a missing file, a book being made in My Library (f08, `f03-15`). English, local. **Demo:** order one book of
 each type locally; open each from My Library; download a version; delete a stored file and see it remade.
 
-**Path today** (B's own cards, by depth in the open graph): `p5-reorder-milestones-b-to-e` (first; planning, runs
-beside A) · `f05-01` → `f05-03` → `f05-05` (after the `f03-01…m1` chain merges) · `f05-02` · `f03-15` · `f08-02` ·
-`f08-01` · `f05-11`, `f08-03` → `f05-04` → `f05-06` → `f05-07` → `f05-08`, `f08-04` → `f05-09`, `f08-05` → `f08-06` →
-`f08-07` → `f08-08`. **Chain today 46**, 10 of them B's: `f05-02`, `f03-15`, `f08-01`, `f08-03` and `f05-11` wait on C,
-D or E cards ([§Dependency conflicts](#dependency-conflicts)). **Beside:** nothing until A ends.
+**Path after the re-order:** A → C's `f02-09` … `f03-12` → the validator cards `f04-03` … `-10` → `f05-04` → `-06` →
+`-07` (step 16: every type laid out) → `f03-15` → C's sign-in and refunds (`f01-04` … `f09-10`) → `f04-12` → `f04-11` →
+E's `f11-01` … `-08` → `f08-01` → `f08-04` … `-07` → `f08-08`. **Chain 42** (42 before), 10 of them B's. The type cards
+come early: `f05-09` (every type made in an attempt) at step 18, not 39; on this Mac a type's PDF downloads by A's local
+route (`f08-12`) until `f08-04` removes it. The library waits on E's admin screens: `f08-01` AC4 makes a visitor the
+way `f11-01`'s tests do, and `f11-03` … `-08` wait only on `f11-01` ([§Dependency conflicts](#dependency-conflicts)).
+**Beside:** `f05-01` → `-03` → `-05` (after the `f03-01…m1` chain merges), `f05-02`, `f04-02` (B since the re-order),
+`f05-11`, `f08-02`, `f08-03`.
 
 ## C Ready to sell
 
@@ -149,10 +138,10 @@ payment that accepts the order (`f02-09` to `-12`); disclaimer pages and the nam
 topic asks for the tick and gets a disclaimer page; stop the worker: the delay notice arrives, and at 24 hours the
 order is refunded; a receipt is in the mail log.
 
-**Path today:** `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` → `f02-15` → `f03-13` →
-`-14` → (B's `f03-15`) → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10`, then
-`f04-12` behind E's `f11-01` to `-09` and D's `f04-11`. **Chain today 37**, 22 of them C's. **Beside:** `f03-08` (in
-review), `f09-01`, `f04-02`, `f03-11`, `f01-01` to `-03`, `f04-03` to `-10`, `f02-13`, `f09-02`, `f03-worker-adapters`.
+**Path after the re-order:** A → `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f04-03` … `-10` → (B's
+`f05-04` … `-07`, `f03-15`) → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10` →
+`f04-12`. **Chain 28** (33 before), 23 of them C's. **Beside:** `f09-01`, `f02-13` … `-15`, `f09-03`, `f03-11`,
+`f03-13`, `f03-14`, `f01-01` … `-03`, `f04-04` … `-09`, `f09-02`, `f03-worker-adapters`; `f04-07` after B's `f05-09`.
 
 ## D Hindi and other languages
 
@@ -160,9 +149,11 @@ review), `f09-01`, `f04-02`, `f03-11`, `f01-01` to `-03`, `f04-03` to `-10`, `f0
 that draw every character (`f12-04`), public pages and the app in the user's language (`f12-05` to `-08`), the
 `f03-01…m1-gathered` fix chain (`.f1` in review, `.f3`, `.f2`) and its `.m2`, and the Indian-language samples' index
 (`p3-12…m4`). **Demo:** switch the app to Hindi, order a Hindi course book locally, open its PDF: Devanagari joined, ₹
-drawn, the language check passed. **Path today:** the chain `.f1` → `.f3` → `.f2` → `.m2` (`writer`; beside A) ·
-`f12-03` · `f04-11` → `f12-01` → `f12-02` · `f12-04` · `f12-05` → `-06` → `-07` → `-08`. **Chain today 51**, 5 of them
-D's (`f04-11`, `f12-02` and `f12-05` wait on E's).
+drawn, the language check passed. **Path after the re-order:** the `f03-01…m1` chain (`.f1` in review, `.f3`, `.f2`,
+`.m2`; beside A) · `f03-05a` and `f12-04` (step 17, after B's `f05-07`) · `f03-16` (D since the re-order: its Hindi order
+needs `f03-05a`) · `f04-11` (29, after C's `f04-12`) → `f12-01` → `f04-13` (D since the re-order) → `f12-02` · `f12-05`
+→ `-06` → `-07` → `-08` after B's library. **Chain 45** (47 before), 5 of them D's. **Owed:** the lift of A's
+English-only form refusal has no card ([§A](#a-my-first-book-locally), What A leaves out).
 
 ## E Admin and launch-ready
 
@@ -170,8 +161,10 @@ D's (`f04-11`, `f12-02` and `f12-05` wait on E's).
 (`p3-05…m4`, `p3-06…m5`, `p3-07…m3`, before `f11-03`); every end-to-end suite (`f03-16`, `f04-13`, `f05-10`, `f08-11`,
 `f09-11`, `f11-10`, `f12-09`); monitoring (not carded yet: the coordinator seeds it with the owner when C is half
 done). **Demo:** sign in as the owner: change a tier's price, find an order, refund a book, see overdue orders and a
-book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path today:** `f11-01` → … → `-10` ·
-`f08-09` → `-10` → `-11` · `f12-09` last. **Chain today 52**, 11 of them E's.
+book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path after the re-order:** `f11-01`
+(after D's `f04-11`) → `-03` … `-08` → (B's library, D's screens) → `f11-09` → `f11-10` → `f08-09` → `-10` → `f08-11` →
+`f12-09`. **Chain 51** (48 before), 13 of them E's: D's screens now come before `f11-09`, `f08-09` and `f08-10`, which
+puts the e2e cards `f11-10` and `f08-11` on the path ([§Next speed lever](#next-speed-lever), last row).
 
 ## F Live
 
@@ -197,35 +190,45 @@ not meet (`f03-02…m1`), a Low or a test Medium of the form (`f02-08…m1`), or
 
 ## Dependency conflicts
 
-Eleven `depends_on` edges, all shared-module serialisation from the feature plans' order, make a card wait on a card
-of a later milestone (34 cards wait through them). `p5-reorder-milestones-b-to-e` (B's first card) removes or replaces
-each; A has none.
+`p5-reorder-milestones-b-to-e` (2026-12-30) took the eleven edges that made a card wait on a later milestone (each
+outcome is in its handoff log). Serialisation edges were replaced, each card behind the card before it on every module
+it shares. A real test need kept its edge, and the card waited on moved to the earliest milestone its dependencies allow
+(moving the dependent would take C's sign-in or B's library out): **`f04-02` C → B** (`f12-04` waits only on `f05-07`,
+sharing `layout`), **`f04-13` E → D** (`f12-02` AC5 re-runs it), **`f03-16` E → D** (`f01-06` needs it first; its Hindi
+order needs `f03-05a`). Kept, each a card waiting on a later milestone:
 
-| Card | Waits on | | Card | Waits on |
-|---|---|---|---|---|
-| `f05-02` (B) | `f04-02` (C) | | `f05-11` (B) | `f04-12` (C) |
-| `f05-09` (B) | `f04-07` (C) | | `f08-01` (B) | `f11-01` (E) |
-| `f03-15` (B) | `f03-14` (C) | | `f04-12` (C) | `f04-11` (D) |
-| `f08-03` (B) | `f04-12` (C) | | `f01-06` (C) | `f03-16` (E) |
-| `f04-11` (D) | `f11-09` (E) | | `f12-02` (D) | `f04-13` (E) |
-| `f12-05` (D) | `f08-10` (E) | | | |
+| Card | Waits on | Why it stays | Lever |
+|---|---|---|---|
+| `f05-11` (B) | `f03-13` (C); so every B screen card follows C's `f02-09` … `f03-13` | `f02-09` waits only on A and holds `src/app` | L3 |
+| `f05-04` (B) | `f04-10` (C) | keeps `f12-04` (on `package.json`) behind `f04-09`, `-10` | L1 |
+| `f05-09` (B) | `f04-05` (C) | real: the disclaimer page added in an attempt; `f04-05` holds `generation` | — |
+| `f08-03` (B) | `f04-07` (C) | real: the record and the checks its suite drives (AC3, AC5) | — |
+| `f08-01` (B) | `f11-01`, `f11-08` (E) | real: AC4's visitor; `f11-03` … `-08` wait only on `f11-01` | L2 |
+| `f01-06` (C) | `f03-16` (D) | real: the stand-in user goes only after the e2e run (feature-01 plan Risk 3) | owner |
+
+**Measured** (§Decisions and accounting, Method): direct edges to a later milestone 11 → 7; todo cards waiting on a
+later milestone, directly or not, 35 → 29; collision pairs 410 → 410, the same set (each pair on an edited card is
+with a side `.m-gathered` card, none edited here).
 
 ## In-flight cards
 
-| Card | Milestone | Advice |
-|---|---|---|
-| `f03-04-compose-course-book` (in progress, round 1 fixes) | A | step 1; built whole, English and Hindi: no `f03-04a` |
-| `f03-17a-worker-entry-and-dev` (in progress) | A | beside step 1; `render` left as a named slot for `f03-17c` |
-| `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing |
-| `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
-| `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |
+`f02-17` (A) is in progress; `f03-17b` (A) and the `f03-01…m1` chain's `.f1` (D) are in review: finish each. Run `.f3`,
+`.f2` in side slots: the open chain holds `writer`, which B's `f05-01`, `-03`, `-05` and D's `f12-03` need.
 
 ## Next speed lever
 
-`src/app` (map choice A22) and `languages` put most screen cards of B to E on one line. ADR 0011 (proposed) narrows
-`languages` per feature; once the owner accepts it, `p5-a22-remodule-screens` (seeded by `p5-reorder-milestones-b-to-e`
-AC5) re-modules the cards. A is on that line once: `f02-17` (step 5) holds `src/app` after `f02-16`, `f08-12` and `f02-18`,
-which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
+Every screen card holds `src/app` whole (map choice A22), so B to E run on one line of about 45 cards. These change its
+length; each needs a card outside `p5-reorder-milestones-b-to-e`'s `modules:` (measured on a copy of the board, 0 new
+collision pairs; after the re-order: B 42, C 28, D 45, E 51):
+
+| Lever | Change | B | C | D | E |
+|---|---|---|---|---|---|
+| L1 | `f12-04` also waits on `f04-10`; `f05-04` drops it | 41 | 27 | 44 | 50 |
+| L2 | `f08-01` AC4 makes its visitor without `f11-01` (an AC change), so the library precedes E: `f08-01` → `f09-10`, `f04-12` → `f08-07`, `f12-05` → `f04-11`, `f11-01` → `f12-08` | 33 | 33 | 38 | 51 |
+| L1 + L2 | both | 32 | 32 | 37 | 50 |
+| L3 | `f02-09` waits on B's last screen card (needs L2, and `f05-09`, `f08-03` re-cut off C's `generation` and validator cards) | not measured | | | |
+| ADR 0011 | `languages` per feature (`p5-a22-remodule-screens`, once the owner accepts it); `src/app` stays whole | E 47 on the 2026-12-29 board (`prototypes/app-route-split/README.md`) | | | |
+| keep `f12-05` → `f08-10` | E's last admin screens before D's, D waiting on E | 43 | 28 | 48 | 49 |
 
 ## Decisions and accounting
 
@@ -257,9 +260,10 @@ which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
   → `f02-17` (collision check, script run 2026-12-30: 0 pairs left on `f02-18`'s modules). A's path stays 5 steps.
 - **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
   re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
-- **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
-  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30, after round 2's fix `.f1`: 155 open
-  cards (A 12, B 20, C 42, D 15, E 21, F 2, side 43); chains A 5, B 46, C 37, D 51, E 52 (unchanged since round 1).
+- **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as `measure.py` E1 counts it. On
+  2026-12-30, after `p5-reorder-milestones-b-to-e` (no A card edited; `f03-16`, `f04-13` gained the missing edge to
+  `f03-05a`): 155 open cards (A 2, B 22, C 40, D 17, E 19, F 2, side 53); chains A 1, B 42, C 28, D 45, E 51 (before:
+  B 42, C 33, D 47, E 48).
 
 ## Known-issues accounting
 

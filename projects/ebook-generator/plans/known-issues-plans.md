@@ -19,6 +19,7 @@
 12. [p5-replan-milestones-a-f.f2-english-only-in-a round 1, findings 1-2](#p5-replan-milestones-a-ff2-english-only-in-a-round-1-findings-1-2) — `orders`: who lifts A's English-only refusal; f02-16's title and AC3 example
 13. [p5-replan-milestones-a-f.f1-render-in-worker round 1, finding 4](#p5-replan-milestones-a-ff1-render-in-worker-round-1-finding-4) — no module: a fix card edited a card outside its `modules:`
 14. [p5-author-name-on-the-book round 1, findings 6 and 10](#p5-author-name-on-the-book-round-1-findings-6-and-10) — `orders`, `render`, `app`: a Devanagari author name on an English A book; two worker side cards not ordered against each other
+15. [Accounted by p5-reorder-milestones-b-to-e](#accounted-by-p5-reorder-milestones-b-to-e) — where each entry of §4-§7, §10, §12 and §14 went (2026-12-30)
 
 ## How to use this list
 
@@ -202,3 +203,30 @@ next card that holds `plans/milestones.md`. Modules: `orders`, `render`, `app` (
 |---|----------|-----------|---------|------------------|
 | 6 | Low | plans/milestones.md:290-293; specs/features/known-issues-f12.md m5 | f12 m5 is dropped as "D's language checks". The new free-text field is a new way, in A, to put a script the theme cannot draw on an English book: the form is offered in Hindi, and Avenir Next and Charter have no Devanagari. | The owner types the name in Devanagari and the A demo PDF shows missing glyphs on the cover and copyright page. The characters-show check is C or D (`f04-11`). |
 | 10 | Low | board/todo/p6-f03-17a…m1-gathered.md:8; p6-f03-17c…m1-gathered.md:8 | Both side cards hold `src/worker` and `test/worker-entry.test.ts`, are not ordered against each other, and both become claimable when `f03-17` closes. (This predates d598a0db, and `claim.sh` refuses overlap with a card in flight.) | Two sessions race for them. The second claim is refused, so nothing is corrupted, but one session's work is lost. |
+
+## Accounted by p5-reorder-milestones-b-to-e
+
+`p5-reorder-milestones-b-to-e` (2026-12-30), AC5: every entry of §4-§7 and §10, and of §12 and §14, which name it.
+"Applied" names where; "dropped" gives the reason.
+
+| Entry | Outcome |
+|---|---|
+| §4 f3 | dropped: `milestones.md` §Known-issues accounting names all 20 lists (`p5-replan-milestones-a-f`) |
+| §4 f5 | dropped: `tests/PENDING` is held by the side card `p6-f02-pending-test-suites.m2-gathered` |
+| §4 f6 | dropped: M1-M5 are gone; the at-a-glance table counts one measure, the longest chain, and its own cards on it |
+| §4 f7 | applied: A's step table is replaced by the steps' state; B-E paths are named by card and the chains dated |
+| §4 f8 | dropped: `claim.sh` compares entries by prefix since `p0f-65`, so a split card's folder entry is held |
+| §5 f2 | dropped: `p4-a22-app-route-split` is done and ADR 0011 narrowed to `languages`; `p5-a22-remodule-screens` AC2 re-derives the list with `measure.py -v` |
+| §5 f3 | applied: `p5-a22-remodule-screens` depends on `p0f-65-claim-prefix-aware-modules` |
+| §5 f5 | dropped: a record of a past loop; nothing to apply |
+| §6 f3 | applied: `p6-f05-04`'s Why rewritten (it was in this card's `modules:`) |
+| §6 f4 | applied: this card's Files to load opens the front matter and Why of every card in its `modules:` |
+| §6 f5 | dropped: cosmetic counts, superseded by this card's measure (its handoff log) |
+| §7 f1 | applied: `p6-f12-08`'s Why rewritten; E's last admin screens follow it, which is not an upstream test need |
+| §10 item 1 | applied: this card's AC1-AC4 (`milestones.md` §Dependency conflicts) |
+| §10 item 2 | applied: `board/todo/p5-a22-remodule-screens.md` seeded |
+| §10 item 3 | applied: this table |
+| §12 f1 | applied in part: `milestones.md` §A, What A leaves out, names the lift as owed. No card carries it: a D card on `orders` after `p6-f03-05a` needs a criterion, and this card changes none; left to the coordinator |
+| §12 f2 | dropped here: `p6-f02-16` is in review, outside this card's `modules:`; for the next card that holds it |
+| §14 f6 | dropped here: `p6-f02-18` is outside this card's `modules:`; the characters check is D's `p6-f04-11` (now step 29, was 32) |
+| §14 f10 | dropped here: both side cards are outside this card's `modules:`; still an unordered pair on `src/worker`, for the next card that holds them |
