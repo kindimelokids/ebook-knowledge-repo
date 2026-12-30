@@ -4,14 +4,14 @@ title: "An unreached reason's test reads a key only by the key itself, a read of
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts, ebook-app/src/modules/orders/conditionals.known.ts]
 depends_on: [p6-f02-01-order-form.m3-unreached-proof]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-31T04:26:49+0530
+branch: card/p6-f02-01-order-form.m5-reads-key-strictly
 created: 2026-12-31
 ---
 
@@ -84,3 +84,4 @@ Gathered from `p6-f02-01-order-form.m3-unreached-proof` (PASS, round 1, 2026-12-
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c (implementer of `p6-f02-01-order-form.m3-unreached-proof`, at the coordinator's request): seeded at that card's closure from its round 1 findings 1 to 5. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
