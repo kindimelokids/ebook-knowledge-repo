@@ -128,3 +128,5 @@ Notes:
   - Picture book (`PictureBody`): `body.parts[i].pages[j].picture`, a required place on every page, and the cover.
   Each also needs its own `validator.test.ts` case like the Course one.
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). pre-flight filled, CI Success on a6fea4d
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: round 1 PASS with 1 Low. Low folded (coordinator exception to rule 6, 2026-12-30): `schemaProblems` drops an identical problem (same path, same message), so a non-object `body` is reported once; test first (`content.body = null`), then the fix. Merged origin/master into the branch, head `b49bfc6`, GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52787944043 Success. Merged by `merge-card.sh` at `19b5093`; coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52787944043.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Low 1 folded now (coordinator exception to rule 6). App merge `19b5093`.
