@@ -4,7 +4,7 @@ title: "Fix surviving findings: the page fit works on the approved course theme,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T08:01:35+0530
 branch: card/p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme — fix surviving finding: fit-on-the-real-theme
@@ -178,3 +180,4 @@ Coordinator decisions of 2026-12-30 (owner-delegated, recommended option) are wr
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: built test-first in `card/p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`
   (origin/master merged in, not rebased: the base check needs the parent's commits); matrix 80/80 on the merged theme within 4
   renders; pushed, not merged (chain rule 1). Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). fit on the approved theme: real matrix 80/80 within 4 renders
