@@ -87,7 +87,30 @@ AC2 needed no change to `test/helpers/stub-typst.mjs`: the test writes its own r
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/worker-render.test.ts (AC1 17c.m1 test, `Date.now() - started < 15_000`) | The 15 s bound sits inside startRefused's own 30 s "kept running" bound, so it catches nothing the 30 s bound misses, and it can flake on a loaded host. The 120 s wait mutant already fails at 30 s. | On a host so loaded that spawn, start-up and the `tables()` query take over 15 s, the correct worker fails this test. It passed here at 26.6 s total test time, at a load average of about 550. |
+
+Notes:
+- Scope: a test-only diff, `test/worker-render.test.ts` (+60/-1). It stays inside the card's `modules:`. `src/` and `stub-typst.mjs` are untouched. I read both new tests against AC1 and AC2 and graded them independently.
+- Trial merge of 9e70f18 onto origin/master c969741 (the branch's own base, so the merge was clean). `tsc --noEmit` printed nothing and exited 0.
+- `test/worker-render.test.ts` plus `test/worker-entry.test.ts`: the two new tests passed in an isolated run (`--test-name-pattern='17c.m1'`, 2 of 2, 65 s).
+- The combined run took 14.5 minutes at a load average of 550 to 950 (the machine is swamped). `worker-entry.test.ts` failed there, 7 tests: "The shared test Postgres did not come up", plus timeouts in tests that wait on Postgres and the dev runner. This card does not touch that file, and the failures are start-up timeouts from load, not assertion failures about this card's behaviour. I did not re-run them on clean master.
+- I could not see worker-render's other tests in the combined run, because the output was cut to a tail. They were already in the branch before this card, and the author reports 786 pass, 0 fail.
+- Mutants I re-ran myself on the trial merge, then reverted:
+  - M6' (`checkEngine` and `createRender` moved after `databaseUrl`'s wait): the AC1 test fails with "the worker kept running".
+  - M10 (the started worker returns a hand-written render, not the Typst adapter): the AC2 test fails with "the binary at RENDER_TYPST_PATH was never run: render is not the Typst adapter".
+  - Both mutants pass on the unmutated code, so each test does assert what it is named for.
+- Not applicable: test-first evidence. The card says the code was already correct, and the mutants stand in for failing-first.
+- All my worktrees are removed. Only my output logs remain in the scratchpad folder `/private/tmp/claude-501/s/911132847170/scratchpad/17c-r1`.
+````
+
+- Closure: VERDICT: PASS. The Low (finding 1) is folded here as a recorded exception to rule 6, by the coordinator's instruction, because it is a one-line flake fix: the 15 s bound is dropped and startRefused's 30 s bound kept (branch head e6ef13f). Machine load average 500+, so the full suite was not re-run: `tsc --noEmit` (exit 0) and `--test-name-pattern='17c.m1'` on `test/worker-render.test.ts` with the AI keys emptied (2 of 2 pass); the merge's suite is the same two commands.
 - Round 2: pending — fresh
 
 ## Handoff log
