@@ -3,7 +3,7 @@ id: p0f-58-self-tests-any-defect
 title: Make any-tool.sh self-tests fail only for the defect each one plants
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T15:24:15+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-58-self-tests-any-defect — make any-tool.sh self-tests fail only for the defect each one plants
@@ -73,3 +75,4 @@ it so. `known-issues-rule.sh` now uses `only:<ERE>` (at least one defect, every 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filed from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` AC2.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: `some` replaced by `only:<ERE>` in `any-tool.sh` (+3 router self-tests, which had none); mutation runs in Pre-flight; releasing to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
