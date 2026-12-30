@@ -4,13 +4,16 @@ title: "Shared test Postgres: the test 'Medium 2: a start that fails removes the
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m2-gathered]
 milestone: side
 repo: ebook-app
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T22:27:04+0530
+branch: card/p6-f02-shared-test-postgres.m3-start-fails-flake
 ---
 
 # p6-f02-shared-test-postgres.m3-start-fails-flake — a flaky test in `pg-shared.test.ts`
@@ -64,3 +67,4 @@ A test that fails by chance costs every later card a re-run.
 ## Handoff log
 
 - 2026-12-30: filed while closing `p6-f02-shared-test-postgres.m2-gathered` (coordinator instruction).
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
