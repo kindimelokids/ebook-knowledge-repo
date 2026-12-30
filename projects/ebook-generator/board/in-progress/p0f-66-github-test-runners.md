@@ -4,13 +4,16 @@ title: "Run the app's tests on GitHub's test runners"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: High
 modules: [ebook-app/.github]
 depends_on: []
 milestone: side
 repo: ebook-app
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-30T17:23:38+0530
+branch: card/p0f-66-github-test-runners
 ---
 
 # p0f-66-github-test-runners — run the app's tests on GitHub's test runners
@@ -81,3 +84,4 @@ Add a GitHub Actions workflow to `ebook-app`, which is at `git@github.com:kindim
   - Severity High because local load blocks every app card.
   - No test-first commit applies to a workflow file. The evidence is the GitHub run itself (AC5).
   - Pushing a card branch runs the workflow on GitHub; that is the owner's request.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
