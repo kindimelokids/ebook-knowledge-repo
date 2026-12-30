@@ -76,7 +76,27 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/pg-shared.test.ts:360 | The M7a check uses a fixed 28 s limit, so whether it passes depends on machine load. The mutant always takes at least 30 s plus a cluster start, but the correct helper takes one cluster start, and that start can be slower than 28 s on this Mac. No fixed time limit fixes this. The implementation commit c62d3e5 also raised the limit from the 25 s set in a938a7f. | During this review, another session's owner (run p93278) took 57 s from writing `lock/pid` (17:38:17) to writing `cluster.json` (17:39:14). The card's own M7a figure, 82 s, is about 30 s plus a start of roughly 50 s. Under that load the correct helper fails with "the stale error held the start for N ms". My runs of the correct helper: 6.5 s and 12.8 s. Mutant: 33.6 s. |
+| 2 | Low | test/helpers/pg.ts:156-157 with :95-105 | When the owner exits, its cleanup deletes the whole run folder in one recursive call. On this APFS disk the folder lists `lock` before `data`, so `lock` is gone while the owner is still deleting the roughly 1000 files in `data/`. In that window the waiter finds no `lock/pid`, creates a new lock and starts owner B. | After a SIGTERM during start: owner A removes `lock`. The waiter, which checks every 50 ms, starts owner B. If B's initdb begins before A has finished deleting `data/`, initdb fails, `lock/error` is written, and the caller throws "could not start". This is the outcome AC2 rules out. A's final removal of the folder also fails (ENOTEMPTY). I did not reproduce it: the Low 2 pair passed 7 times out of 7, because B takes at least ~150 ms to boot. |
+| 3 | Low | test/pg-shared.test.ts:414-433 | The test "Low 2: SIGTERM to the owner while it starts does not fail the caller" never checks that the signal reached an owner that was still starting. For example, it does not check that a second owner served the caller. | If initdb and start finish within the 100 ms polling step after `data/` appears, the first owner is already serving and the caller already has its URL. The test then passes without testing the fix. |
+
+Notes:
+- Scope: 740e411..c62d3e5; only `test/helpers/pg.ts` and `test/pg-shared.test.ts`, the declared modules.
+- `tsc --noEmit` exits 0 at both commits. At a938a7f: 18/21 pass, the 3 failures naming the missing behaviour. At c62d3e5: 21/21 (87.9 s); the Low 2 pair passed 6 more re-runs.
+- Mutants: M8, M10 and M7a each fail their test (M7a at 33 552 ms).
+- Signal handling is correct; no initdb outlives the owner on SIGINT, SIGTERM or SIGHUP. A SIGKILL during initdb still leaves initdb running (out of scope).
+- No harm to other runs: the owner and the waiter touch only their own run folder. Full suite not run.
+````
+
+  Coordinator exception to rule 6 (2026-12-30): Medium 1 is folded in this loop, because a flaky test in `npm test` costs every
+  later card. Lows 2 and 3 are `p6-f02-shared-test-postgres.m2-gathered`.
 
 ## Handoff log
 
@@ -85,3 +105,9 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a (implementer): done on `card/p6-f02-shared-test-postgres.m1-gathered` (head `c62d3e5`),
   `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. Needs reviewer-code. Not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). branch card/p6-f02-shared-test-postgres.m1-gathered c62d3e5
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a (implementer, Medium 1 folded, `d158fd9`, rebased head unchanged below it): the stale-error test
+  no longer compares a call's elapsed time with a constant that a slow cluster start can pass. The child now polls (5 ms) for
+  the stale `lock/error` and reports `staleGoneMs`, the time until the helper's first round removed it; the test needs under
+  20 s, where the 30 s old-lock rule is the only other way it goes. What is timed is one decision of the helper, never a
+  cluster start. M7a (unreadable-error clause removed) still fails it (38.6 s); the real helper passes it, and
+  `pg-shared.test.ts` passed 21/21 three times in a row (no `shmget` errors). `tsc` 0; `pre-review.sh` all PASS.
