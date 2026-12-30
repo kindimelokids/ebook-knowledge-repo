@@ -49,7 +49,9 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
   later card edits it. Each existing key is in exactly one folder: `core` for `app.name`, `nav.*`, `notfound.*` and
   `error.*` (ADR 0011 Decision 1); any other key in the folder of the feature whose card added it (from `git log -S`), and a
   key whose card is unclear in `core`. The key-to-folder table is in this card's handoff log. `catalogue/en.ts` and
-  `catalogue/hi.ts` are gone.
+  `catalogue/hi.ts` are gone. A comment at the top of `catalogue/index.ts` says that a later card puts a new word in its own
+  feature's folder whatever the key's prefix, and reuses an existing key rather than moving it; `core` holds only what
+  this card moved there.
 - [ ] AC2 — Given the restructure, then `t`, `Key`, `LANGS`, `OFFERED` and every other export of `languages/index.ts` behave
   as before: `npm test` passes with no test changed except the catalogue import paths in `test/languages.test.ts` and
   `test/orders-form.test.ts`, and the TypeScript check still rejects `t('no.such.key', 'en')` (`Key` is the union of every

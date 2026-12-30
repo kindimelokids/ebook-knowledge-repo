@@ -222,3 +222,13 @@ here, and re-run. `measure.py` prints whether each README list is still the deri
   ADR 0011 (until then, ADR 0013 Decision 3 governs the two sweep cards, and their `modules:` follow it). 5 dropped: a Low on
   `measure.py`'s verb list, which this card does not edit; the nine drops are the derived ones and `diff_up.py --0013` shows
   every loss. 6 dropped: ADR 0013 is accepted, so the map's wording now states the rule in force. 7 → §Results (D 20 → 19).
+- **Other lists the rule selects for `app` and `languages`, as they bear on this pass** (`architecture/known-issues-architecture-part2.md`
+  §6, §8, §9, each tagged for the re-module planner; loaded whole). §6 f6 → `f02-01.m2` keeps `src/app` whole (above);
+  f7 and §9 f2 (who owns a new `nav.*` or `error.*` key) → `p6-languages-catalogue-per-feature` AC1 (a later word goes in
+  its card's own folder; `core` holds only the words moved); §9 f5 → `plans/milestones.md` §Next speed lever, rewritten.
+  Dropped: §6 f4 (ADR 0011 now has an `orders` row), f5 (no `_wiring`: composition stays in `composition.ts`), f8 (a route
+  file shared across folders is ADR 0013 Decision 5's stop-and-release), f9, f10 (records of a done card), f11 (`B14`
+  under `admin/orders`: `f11-01` holds `admin` whole); §8 f1-f3 (superseded by the re-measure and ADR 0013 E1), f4
+  (`diff_up.py` now exits 2 with a re-derive message), f5 (one board per measurement); §9 f1, f6 (ADR 0011 wording, not in
+  this card's `modules:`), f3 (`p5-milestone-reorder` folded), f4 (`p6-f02-05…m1`'s AC2 cites `_wiring`: not in this
+  card's `modules:`, left to its implementer), f7 (`measure.py` comments; not edited here).
