@@ -4,7 +4,7 @@ title: "Direction 2: gathered dated-frame findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2/]
 depends_on: [p3-06-direction-2-money-admin-screens.m4-allowance-split]
 milestone: E
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T15:23:44+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p3-06-direction-2-money-admin-screens.m5-gathered — Direction 2: gathered dated-frame findings
@@ -74,3 +76,4 @@ Gathered per speed-up (b), picked direction only: run near the Phase 4 gate. Sou
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m4-allowance-split`'s round-1 PASS.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed (lost the push race 3 times, then won on the 4th attempt of an 8-attempt run).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: all four findings closed on 12 design files, checks and sheet; rendered A10 phone-only, A10 fatal, A11 Urdu, B07 phone-only and B04 paused in headless Chrome at 1300 px and read the output. Known limit: the new Hindi and Urdu strings were written by the agent and are not native-reviewed; the A05 phone-only frame still shows English as the selected app language for a Hindi account (not in this card's findings).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). findings 1-4 closed; checks 218/0, check2 bad 0, mutate 25/25
