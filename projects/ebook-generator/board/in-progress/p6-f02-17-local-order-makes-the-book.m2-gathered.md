@@ -4,16 +4,16 @@ title: "Local order: two live copies of composition.ts, AC2's short wait, rechec
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/rendered.ts]
 depends_on: [p6-f02-17-local-order-makes-the-book.m1-gathered]
 milestone: A
 repo: ebook-app
 severity: Medium
 source: review of p6-f02-17-local-order-makes-the-book.m1-gathered round 1, 2026-12-30 (findings 2-5)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-30T17:37:42+0530
+branch: card/p6-f02-17-local-order-makes-the-book.m2-gathered
 created: 2026-12-30
 ---
 
@@ -96,3 +96,4 @@ Each AC gets a test named after it that fails before the change and passes after
 
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (fixer of `p6-f02-17-local-order-makes-the-book.m1-gathered` round 1,
   coordinator's word): seeded from round 1's findings 2-5. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
