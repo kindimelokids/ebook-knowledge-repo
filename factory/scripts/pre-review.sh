@@ -37,9 +37,11 @@
 # (effort high), or if over LIGHT_MAX_LINES lines of non-test files changed (high); else "light"
 # (effort medium).
 # The AC table: one row per "AC<n>" in the card's Acceptance criteria. Its evidence is each test
-# (it/test/describe) in the card's tests whose name holds that id, with file:line, its file's
-# result and the commit that added the line. Met is "yes" only if such a test's file passed, "no"
-# if all failed, and "?" with no evidence if no test names it: the author fills that in.
+# (it/test/describe) in the card's tests whose name holds that id and that is the card's own: a
+# line its commits added or changed, or a name with the card's short id ("p6-f02-18" of
+# "p6-f02-18-author-name"; when any test names it, only those). Each comes with file:line, its
+# file's result and the commit of the line. Met is "yes" only if such a test's file passed, "no" if
+# all failed, and "?" with no evidence if no such test names it: the author fills that in.
 # The app's main branch is the one chain_main finds (FACTORY_APP_MAIN, else origin's HEAD).
 # It fetches nothing, and writes nothing but the card, with --write.
 
@@ -253,6 +255,10 @@ summary="${verdict%% *},${verdict#*:}"          # "OK, all checks passed" or "FA
 # without a passing test that names the criterion.
 acs="$(awk '/^## /{p=($0 ~ /^## Acceptance criteria/); next}
   p && match($0, /^[[:space:]]*- \[[ xX]\][[:space:]]+AC[0-9]+[a-z]?/) { s = substr($0, RSTART, RLENGTH); sub(/.*[[:space:]]/, "", s); print s }' "$card")"
+# The card's own evidence: a test this card's commits added or changed, or one whose name holds the
+# card's short id ("p6-f02-18" of "p6-f02-18-author-name"); if any names that id, only those.
+mine="$(g rev-list "$base..HEAD")"
+cid="$(printf '%s' "$id" | sed -E 's/^(p[0-9]+-f[0-9]+-[0-9]+[a-z]?)-.*/\1/')"
 evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
   local f
   for f in $tests; do
@@ -261,8 +267,11 @@ evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
       /(^|[^A-Za-z0-9_.])(it|test|describe)(\.[a-z]+)*[[:space:]]*\(/ {
         if (!match($0, "(^|[^A-Za-z0-9])" id "([^0-9A-Za-z]|$)")) next
         s = $0; if (!match(s, "\\([[:space:]]*[\"" sq bt "]")) next
-        q = substr(s, RSTART + RLENGTH - 1, 1); s = substr(s, RSTART + RLENGTH)
-        e = index(s, q); name = (e ? substr(s, 1, e - 1) : s)
+        q = substr(s, RSTART + RLENGTH - 1, 1); s = substr(s, RSTART + RLENGTH); name = ""
+        for (k = 1; k <= length(s); k++) { ch = substr(s, k, 1)
+          if (ch == "\\") { name = name substr(s, k + 1, 1); k++; continue }
+          if (ch == q) break
+          name = name ch }
         gsub(/\|/, "\\|", name); gsub(bt, sq, name)
         printf "%s:%d\t%s\n", f, NR, name }'
   done
@@ -274,17 +283,24 @@ evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
   printf '%s' "$results" | awk 'NF { printf "%s `%s` %s", (n++ ? "," : ":"), $1, $2 } END { print "." }'
   printf '\n  | AC | Evidence (file:line or command) | Met? |\n  |---|---|---|\n'
   for a in $acs; do
-    ev=""; met="?"
+    ev=""; met="?"; : > "$TMPD/ev"
     while IFS="$(printf '\t')" read -r at name; do
       [ -n "$at" ] || continue
-      r="$(printf '%s' "$results" | awk -v f="${at%:*}" '$1 == f { print $2 }')"
       c="$(g blame -L "${at##*:},${at##*:}" --porcelain HEAD -- "${at%:*}" 2>/dev/null | sed -n '1s/ .*//p' || true)"
-      if [ -n "$c" ]; then c="$(short "$c")"; else c="?"; fi
-      ev="$ev${ev:+; }\`$at\` $name ($r, $c)"
-      if [ "$r" = pass ]; then met=yes; elif [ "$met" != yes ]; then met=no; fi
+      own=0; case "$name" in *"$cid"*) own=1 ;; esac
+      [ "$own" -eq 1 ] || { [ -n "$c" ] && printf '%s\n' "$mine" | grep -qx -- "$c"; } || continue
+      printf '%s\t%s\t%s\t%s\n' "$own" "$at" "$c" "$name" >> "$TMPD/ev"
     done <<EOT
 $(evidence "$a")
 EOT
+    want=0; ! grep -q '^1' "$TMPD/ev" || want=1
+    while IFS="$(printf '\t')" read -r own at c name; do
+      [ "$own" -ge "$want" ] || continue
+      r="$(printf '%s' "$results" | awk -v f="${at%:*}" '$1 == f { print $2 }')"
+      if [ -n "$c" ]; then c="$(short "$c")"; else c="?"; fi
+      ev="$ev${ev:+; }\`$at\` $name ($r, $c)"
+      if [ "$r" = pass ]; then met=yes; elif [ "$met" != yes ]; then met=no; fi
+    done < "$TMPD/ev"
     printf '  | %s | %s | %s |\n' "$a" "${ev:-?}" "$met"
   done
   printf '\n  ```\n'; sed 's/^/  /' "$LOG"; printf '  ```\n'
