@@ -4,7 +4,7 @@ title: "A test's Chrome close fails CI with ENOTEMPTY while removing its tempora
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-31T02:02:35+0530
 branch: card/bug-chrome-profile-rm-enotempty
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # bug-chrome-profile-rm-enotempty — Chrome's profile removal fails CI with ENOTEMPTY
@@ -109,3 +111,4 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): filed from that card's CI run 52827477569. Not claimed. `test/chrome-close.test.ts` is not in `modules:`: the claimer adds it if the regression test goes there.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: pre-review at `f58e60b`: OK, all checks passed; the card's tests 8 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
