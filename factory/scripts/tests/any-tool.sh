@@ -152,6 +152,27 @@ rm "$T/bad/CLAUDE.md"
 expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T/bad")" 'only:: no CLAUDE\.md, so Claude Code would not import AGENTS\.md'
 rm "$T/bad/AGENTS.md"
 expect "self-test: a repo with no AGENTS.md fails"                "$(routers "$T/bad")" 'only:/bad: no AGENTS\.md$'
+# p0f-51 AC1: every file Claude Code loads besides CLAUDE.md is held to the same rule
+cp "$T/ok/AGENTS.md" "$T/bad/"; printf '@AGENTS.md\n' > "$T/bad/CLAUDE.md"
+mkdir -p "$T/bad/.claude/rules/sub"
+for f in .claude/CLAUDE.md CLAUDE.local.md .claude/rules/style.md .claude/rules/sub/deep.md; do
+  printf 'Never ask Amit.\n' > "$T/bad/$f"; fre="$(printf '%s' "$f" | sed 's/\./\\./g')"
+  expect "self-test: a rule in $f fails"                         "$(routers "$T/bad")" 'only:/bad/'"$fre"':1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+  printf '@AGENTS.md\n\n' > "$T/bad/$f"
+  expect "self-test: ... but only an @AGENTS.md import in it passes" "$(routers "$T/bad")" none
+  rm "$T/bad/$f"
+done
+printf 'Never ask Amit.\n' > "$T/bad/.claude/rules/notes.txt"
+expect "self-test: a non-.md file under .claude/rules is not read"  "$(routers "$T/bad")" none
+rm -r "$T/bad/.claude"
+# p0f-51 AC2: a CLAUDE.md of @AGENTS.md with CRLF line ends passes, and a rule after it still fails
+printf '@AGENTS.md\r\n\r\n' > "$T/bad/CLAUDE.md"
+expect "self-test: a CRLF CLAUDE.md of @AGENTS.md passes"          "$(routers "$T/bad")" none
+printf '@AGENTS.md\r\nNever ask Amit.\r\n' > "$T/bad/CLAUDE.md"
+expect "self-test: a CRLF CLAUDE.md with a rule still fails"       "$(routers "$T/bad")" 'only:CLAUDE\.md:2:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+mkdir -p "$T/bad/.claude"; printf '@AGENTS.md\r\n' > "$T/bad/.claude/CLAUDE.md"; printf '@AGENTS.md\r\n' > "$T/bad/CLAUDE.md"
+expect "self-test: a CRLF .claude/CLAUDE.md of @AGENTS.md passes"  "$(routers "$T/bad")" none
+rm -r "$T/bad/.claude"; rm "$T/bad/CLAUDE.md" "$T/bad/AGENTS.md"
 expect "self-test: a Claude name on a Claude Code line passes"    "$(names_in "$T/ok")" none
 printf 'Ask with `AskUserQuestion`.\n' >> "$T/ok/factory/agents/x.md"
 expect "self-test: a Claude name with no Claude Code fails"       "$(names_in "$T/ok")" 'only:/factory/agents/x\.md:5:.*AskUserQuestion'
