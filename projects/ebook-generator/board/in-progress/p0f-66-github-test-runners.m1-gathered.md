@@ -4,14 +4,14 @@ title: "GitHub test runner follow-ups: failed tests readable without a login, te
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/.github]
 depends_on: [p0f-66-github-test-runners]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-30T18:01:13+0530
+branch: card/p0f-66-github-test-runners.m1-gathered
 created: 2026-12-30
 ---
 
@@ -71,3 +71,4 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 
 - 2026-12-30 implementer of `p0f-66-github-test-runners`: filed at the coordinator's request from round 1's findings 2, 3 and 4.
 - 2026-12-30 coordinator: added AC4 (pin Node 24 to match the Mac) after the p0f-66 merge run showed v26.15.0.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
