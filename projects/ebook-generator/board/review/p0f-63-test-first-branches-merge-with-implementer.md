@@ -101,7 +101,41 @@ Notes:
 ````
 
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/agents/implementer.md:84 against :46-48; factory/standards/definition-of-done.md:269-270 | The removal rule is unambiguous for ids that are all still open. It does not say what to do with an id of a card already in `done/` that was never removed. The live `tests/f02-quote` line is in that state: `p6-f02-06-catalog-quote` is in `done/` (its log says "the line stays for p6-f02-09"), and the line still names it. That card closed before this rule existed. Never has two clauses that collide here: "leave a done card's id" and "delete the line while another card's id is still on it". DoD's "the line goes if no id is left (a done card's id never stays)" can be read either way. | The implementer of `p6-f02-09-price-shown-and-held` (criterion AC1: p6-f02-03's tests "each passes, unchanged") removes its own id. `p6-f02-06-catalog-quote` is left on the line. Following clause 2, it keeps the line. Following clause 1, it must remove a done id, and then the line is empty and goes. A literal reader keeps the line, and `npm test` goes on skipping a suite that now passes. This is the round-1 failure again, but only for ids left over from before the rule. It does not touch a line whose ids are all open. |
+| 2 | Low | factory/standards/definition-of-done.md:269 against factory/agents/implementer.md:45-48, :84 and factory/agents/test-writer.md:70 | The DoD gate item and Method 5 apply only to a card whose criteria say "the tests of `<test card>` pass unchanged". The implementer Never and the test-writer Never say every implementer card removes its own id. A card with different wording has an unconditional Never but no gate item that a reviewer ticks. | An implementer card for a pending suite words its criterion "the hold tests pass". The gate item does not apply, a reviewer does not check the line, and the id stays. Only the Never catches it, and the Never is not on the reviewer's checklist. |
+| 3 | Low | projects/ebook-generator/board/todo/p0f-63-test-first-branches-merge-with-implementer.m1-gathered.md:35-37 | AC1(b) makes the new check fail on any `tests/PENDING` line that names a done card. The live `tests/f02-quote` line does that today (finding 1). AC1(a) says "a test-first card's diff" without saying how a script finds that diff. | Added as written, the check is red on master from its first run, until someone edits the line by hand. The card lists no step for that. |
+
+Notes:
+- High 1 is closed. Walk of `tests/f02-quote p6-f02-06 p6-f02-09` with both cards open:
+  - Whichever card closes first removes its own id. The line is not empty, so it stays, and that card logs its pass and fail counts.
+  - The card that leaves no id deletes the line and shows the suite passing by hand.
+  - The reverse order gives the same result, so there is no order dependence.
+  - The three files say the same thing: DoD :269-271, implementer Method 5 (:45-49) with Never (:84), and test-writer Never (:70-71). Of the three, only DoD's "the last card shows ..." sentence is worded differently, and it says the same.
+- Finding 1 is the live-line case. It comes from legacy data, not from the rule, so I graded it Medium. The `ebook-app/tests/PENDING` header wording is excluded, as you asked.
+- M2 and L5 are folded. test-writer.md:55 now says "a directory under `ebook-app/tests/`", and the card names `reviewer-spec` (frontmatter :6 and the Review line :82). The fold is a recorded exception to rule 6, made on the coordinator's instruction (handoff log :142). I treated it as authorised.
+- M3 and M4 are carried by the new todo card.
+  - AC1 is the script check (M3).
+  - AC2 and AC3 are the reviewer-code.md checklists (M4).
+  - Its dependency `p0f-26-merge-policy-for-split-code-cards.m2-gathered` is in `done/`.
+  - It names reviewer-code, as DoD :114-119 requires for a card with a script part. Its Pre-flight date is still a `<date>` placeholder, as expected in `todo/`.
+- AC1 to AC5 are met on the files as they stand.
+  - AC4 rests on my search finding no script or router change, since I had no git command and could not diff.
+  - AC5: the follow-up card is filed and named in the log.
+- definition-of-done.md is 300 lines (line 300 is the last) and opens with its 8-entry priority-sorted INDEX.
+  - Lines 1-120 are identical to the p4-42 copy.
+  - The trims since then are: the research-gate note, the themed-document note, the cost-model note, and the Not done bullets. I read each of these and none lost a rule.
+  - That copy is a stand-in, not the true pre-change file, so a trim in lines 121 onward that the stand-in already contained would not show.
+````
+
+Closure: Passed. Findings 1-3 to `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (new ACs 4-6) and `p6-f02-09-price-shown-and-held` (log line).
+
 
 ## Handoff log
 
@@ -141,3 +175,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: round 1 FAIL (verdict pasted under Round 1). Fixing it, with the coordinator's decision (owner-delegated 2026-12-30: recommended option): every implementer card named on a `tests/PENDING` line removes its own id when it closes; the card whose removal leaves no id deletes the line; the DoD "passes unchanged" item applies to that last card only, an earlier card logs the suite's pass and fail counts and shows its own criteria's tests pass; a done card's id is never left on a line. Stated the same way in definition-of-done.md (implementation gate), implementer.md (Method 5, Never) and test-writer.md (Never).
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: M2 (test-writer.md Output now names a directory under `ebook-app/tests/`) and L5 (reviewer is `reviewer-spec`) are folded into this card as a recorded exception to rule 6, on the coordinator's instruction. M3 and M4 are seeded as `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (depends on `p0f-26-merge-policy-for-split-code-cards.m2-gathered`, which holds reviewer-code.md). Follow-up for an app card (not edited here, the app repo is out of scope): the header of `ebook-app/tests/PENDING`, line 6, says "The last implementer card to make the suite pass removes its line". It should say each implementer card removes its own id and the one that leaves none deletes the line; as written it agrees with the new rule only for the last card. It is not filed as a card by me; the coordinator may add it to an app card on `ebook-app/tests/PENDING`.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 2). round 2 ready
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: round 2 PASS. Findings 1-3 carried verbatim into `.m1-gathered` as AC4-AC6, on the coordinator's instruction (no new card); the coordinator's clean-up note for the live `tests/f02-quote` line is in `p6-f02-09-price-shown-and-held`'s log. Not merged: a factory document card has no branch.
