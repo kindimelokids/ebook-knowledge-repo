@@ -38,6 +38,36 @@ printf '%s\n' "$ACS" | make_card in-progress p6-f99-01-words repo=ebook-app 'mod
 make_card in-progress pt-bill repo=ebook-app 'title=Show a total' 'modules=[src/mod, test/mod, src/modules/billing]' </dev/null
 make_card in-progress pt-del repo=ebook-app 'title=Delete a book from the library' 'modules=[src/mod, test/mod]' </dev/null
 make_card in-progress pt-acct repo=ebook-app 'title=Keep the account name' 'modules=[src/mod, test/mod]' </dev/null
+# round 1 High 1: the project's own words, and the modules that are always full, whatever the words
+make_card in-progress pt-admin repo=ebook-app 'title=Only the admin opens the admin view: a visitor is sent to sign in, a user is refused' 'modules=[src/app/admin, src/app/api/admin, src/modules/admin]' </dev/null
+make_card in-progress pt-erase repo=ebook-app "title=A user's erasure removes the stray files of their books" 'modules=[src/modules/library, src/modules/blob-store]' </dev/null
+TITLES="Record a chargeback
+GDPR: forget a user
+Remove a user's books
+Remove a user
+A visitor is sent to sign in
+Signin copy
+Login copy
+Show the Razorpay order id
+Retry the webhook
+Payout report
+Invoice number on the receipt
+Purge old drafts
+Password rules text
+Rotate the token
+Keep the secret out of logs
+Give the user a role
+Permission text
+Erasure note
+Admin page heading"
+LIGHT_TITLES="Remove the blank line under the heading
+Show a design in the margin"
+n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pt-w$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF
+$TITLES
+EOF
+n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pt-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF
+$LIGHT_TITLES
+EOF
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -63,6 +93,22 @@ printf "import { h } from './helpers/h.ts';\ntest('helped', () => {});\n" > "$AP
 printf "import { a } from '../../src/mod/a.ts';\ntest('pending', () => {}); // FAILME\n" > "$APPSRC/tests/f98/p.test.ts"
 printf 'x\ntests/f98 p6-later\n' > "$APPSRC/tests/PENDING"
 printf "test('AC1 — an older card on main', () => {});\n" > "$APPSRC/test/mod/main-ac.test.ts"
+# round 1 High 3: a test reaches a module through a helper, its suite's support.ts, or the running app
+printf "import { a } from '../../src/mod/a.ts';\nexport const x = a;\n" > "$APPSRC/test/helpers/mod-helper.ts"
+printf "import { x } from './mod-helper.ts';\nexport const d = x;\n" > "$APPSRC/test/helpers/deep.ts"
+printf "import { x } from './helpers/mod-helper.ts';\ntest('via', () => {});\n" > "$APPSRC/test/via-helper.test.ts"
+printf "import { d } from './helpers/deep';\ntest('via deep', () => {});\n" > "$APPSRC/test/via-deep.test.ts"
+mkdir -p "$APPSRC/tests/f97" "$APPSRC/tests/f96" "$APPSRC/src/app"
+printf "import { a } from '../../src/mod/a.ts';\nexport const s = a;\n" > "$APPSRC/tests/f97/support.ts"
+printf "import { s } from './support.ts';\ntest('suite', () => {});\n" > "$APPSRC/tests/f97/s.test.ts"
+printf "import { m } from '../../src/other/m.ts';\nexport const s = m;\n" > "$APPSRC/tests/f96/support.ts"
+printf "import { s } from './support.ts';\ntest('other suite', () => {});\n" > "$APPSRC/tests/f96/s.test.ts"
+printf "export const startApp = () => 1;\n" > "$APPSRC/test/helpers/server.ts"
+printf "import { startApp } from './helpers/server.ts';\ntest('the app', () => {});\n" > "$APPSRC/test/app.test.ts"
+printf "export const next = new URL('../../node_modules/next/dist/bin/next', import.meta.url);\n" > "$APPSRC/test/helpers/boot.ts"
+printf "import { next } from './helpers/boot.ts';\ntest('booted', () => {});\n" > "$APPSRC/test/boot.test.ts"
+printf "export const Form = () => null;\n" > "$APPSRC/src/mod/form.tsx"
+printf "export const page = 1;\n" > "$APPSRC/src/app/page.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -335,6 +381,16 @@ check "AC1 ... nor a suite in tests/PENDING"           bash -c '! grep -q tests/
 check "AC1 ... which it names as skipped"              says "tests/f98/p.test.ts"
 check "AC1 ... and says that each passed"              says "PASS (t) test/mod/new.test.ts"
 check "AC1 ... a non-test file is never run"           bash -c '! grep -q helpers/h.ts "$1/ran"' _ "$TMP"
+check "AC1 ... a test that reaches a declared module through a helper runs" ran test/via-helper.test.ts
+check "AC1 ... through two helpers, imported without an extension" ran test/via-deep.test.ts
+check "AC1 ... through its suite's support.ts"         ran tests/f97/s.test.ts
+check "AC1 ... but not through another suite's support.ts" bash -c '! grep -qx tests/f96/s.test.ts "$1/ran"' _ "$TMP"
+check "AC1 ... a test that starts the app reaches a module with a .tsx file" ran test/app.test.ts
+check "AC1 ... also when its helper runs next itself"  ran test/boot.test.ts
+reaching() { bash -c 'source "$1/factory/scripts/lib.sh"; app_tests_reaching "$2" HEAD "$3"' _ "$A" "$W" "$1"; }
+check "AC1 the running app reaches every module under src/app" bash -c 'printf "%s\n" "$1" | grep -qx test/app.test.ts && printf "%s\n" "$1" | grep -qx test/boot.test.ts' _ "$(reaching src/app)"
+check "AC1 ... but not a module of no .tsx file outside src/app" bash -c '! printf "%s\n" "$1" | grep -q -e app.test.ts -e boot.test.ts' _ "$(reaching src/other)"
+check "AC1 ... where the other suite's support.ts does lead" bash -c 'printf "%s\n" "$1" | grep -qx tests/f96/s.test.ts' _ "$(reaching src/other)"
 branch t-fail
 printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
@@ -436,6 +492,39 @@ run "$A" pre-review pt-del "$W" || true
 check "AC4 'Delete' in the title: xhigh"               says "REVIEW full (effort xhigh)"
 run "$A" pre-review pt-acct "$W" || true
 check "AC4 'account' in the title: full, high"         says "REVIEW full (effort high)"
+# round 1 High 1: the project's words, and the modules that are always full
+for p in src/adapters/razorpay/webhook.ts src/app/api/books/route.ts src/modules/blob-store/x.ts src/modules/library/library.ts \
+         src/app/admin/page.tsx src/modules/admin/x.ts src/modules/payments/x.ts src/modules/auth/x.ts; do
+  branch r-x; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+  put "$p" 'export const r = 1;'; commit "impl"
+  run "$A" pre-review pt "$W" || true
+  check "AC4 $p: full"                                 says "REVIEW full"
+done
+branch r-admin
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/admin/gate.ts 'export const gate = 1;'; commit "impl"
+run "$A" pre-review pt-admin "$W" || true
+check "AC4 the admin-gate card: full"                  says "REVIEW full"
+branch r-erase
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/library/library.ts 'export const eraseStrayFiles = 1;'; commit "impl"
+run "$A" pre-review pt-erase "$W" || true
+check "AC4 the erasure card: full"                     says "REVIEW full"
+branch r-small
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+n=0; while IFS= read -r t; do n=$((n+1))
+  run "$A" pre-review "pt-w$n" "$W" || true
+  check "AC4 the title '$t': full"                     says "REVIEW full"
+done <<EOF
+$TITLES
+EOF
+n=0; while IFS= read -r t; do n=$((n+1))
+  run "$A" pre-review "pt-n$n" "$W" || true
+  check "AC4 the title '$t': still light"              says "REVIEW light"
+done <<EOF
+$LIGHT_TITLES
+EOF
 check "AC4 the limit in the script is the one review-loop.md states" bash -c '
   n="$(sed -n "s/^LIGHT_MAX_LINES=\([0-9]*\).*/\1/p" "$1/scripts/pre-review.sh")"
   [ -n "$n" ] && grep -q "$n changed source lines" "$1/standards/review-loop.md" && grep -q "$n changed source lines" "$1/agents/reviewer-code.md"' _ "$FACTORY_DIR"
@@ -466,5 +555,12 @@ check "p0f-67 AC1 reviewer-code.md: the card's tests, not the full suite" \
   bash -c 'grep -q "pre-review.sh <id> <app-worktree> --tests" "$1" && ! grep -q "Run the full test suite" "$1"' _ "$FACTORY_DIR/agents/reviewer-code.md"
 check "p0f-67 AC1 the implementation gate: the full suite runs at the merge, not locally" \
   bash -c '! grep -q "Full test suite passes locally" "$1" && grep -q "full suite passes on the merge" "$1"' _ "$FACTORY_DIR/standards/definition-of-done.md"
+
+# round 1 High 3: the full suite runs in CI before review, and a merge that fails after a PASS is reviewed again
+check "round 1 High 3 DoD: the branch's full-suite CI run passes before review" grep -q "the branch's full-suite CI run" "$FACTORY_DIR/standards/definition-of-done.md"
+check "  ... a merge that fails after a PASS goes back to review as a new round" grep -q "back to review as a new round" "$FACTORY_DIR/standards/definition-of-done.md"
+check "round 1 High 3 review-loop.md says the same"   bash -c 'grep -q "full-suite CI run" "$1" && grep -q "back to review as a new round" "$1"' _ "$FACTORY_DIR/standards/review-loop.md"
+check "round 1 High 3 the implementer waits for it"    grep -q "full-suite CI run" "$FACTORY_DIR/agents/implementer.md"
+check "round 1 High 3 the reviewer reads it"           grep -q "full-suite CI run" "$FACTORY_DIR/agents/reviewer-code.md"
 
 finish
