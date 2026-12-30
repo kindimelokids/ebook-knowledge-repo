@@ -73,7 +73,26 @@ subfolder (which Claude Code loads when it reads files in that folder) is not re
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/any-tool.sh:85-97 (`other_claude_files`) | `find -L` follows any symlink. A link that points out of the repo or to `node_modules` under another name gets walked, and the prune is by name only. | In a probe tree: `up -> ..` walked the parent folder and reported `up/outside/x/CLAUDE.md`. `nm -> node_modules` reported `nm/p/CLAUDE.md`. Neither link exists in the real repos, so nothing fails today. It finished in 0.01s with BSD find and gave no false result on the current repos. |
+
+Notes:
+- Full review of commit f495b53a (any-tool.sh plus AGENTS.md §Never).
+- any-tool.sh under /bin/bash 3.2.57: 158 ok, 0 FAIL, in 24s; removing the new `find` lines fails exactly the 7 new self-tests.
+- Other suites passed with 0 FAIL: board-scripts, chain, dry-run, fold-scope, gate-records, known-issues-rule, merge-card, pending-rule. Not run: pre-review, sandbox, session-identity, worktree-base (none refers to any-tool.sh).
+- Link loops: BSD find stops without hanging; the new find takes 0.02s on ebook-app and 0.01s on knowledge-repo.
+- Skips hide only package or git files; lowercase `claude.md` is a recorded accepted limitation.
+- AGENTS.md stays a router (62 lines); the out-of-module edit is required by AC2 and is acceptable.
+````
+
+- Low 1 accepted (coordinator 2026-12-31: no such link exists; the header already records the prune limits). The header's ACCEPTED LIMITATION note now also says `find -L` walks any link, so a link out of the repo is read; `any-tool.sh` re-run under /bin/bash 3.2: 158 ok, 0 FAIL.
+- Closure: Passed (round 1 `VERDICT: PASS`, one Low accepted), 2026-12-31.
 
 ## Handoff log
 

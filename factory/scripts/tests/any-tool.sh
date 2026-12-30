@@ -8,7 +8,8 @@
 #      may be absent, and symlinks among them (a linked rules folder, subfolder or file) are followed.
 #      A CLAUDE.md or CLAUDE.local.md under node_modules/ or .git/ is left out: a package's or git's own file is not this repo's rule, and
 #      node_modules is too large to walk. Only those exact names count, not claude.md (ACCEPTED
-#      LIMITATION, p0f-51.m1, though a case-insensitive disk such as macOS's may let Claude Code load it);
+#      LIMITATION, p0f-51.m1, though a case-insensitive disk such as macOS's may let Claude Code load it;
+#      and find -L walks any link, so a link out of the repo, or to node_modules under another name, is read);
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
