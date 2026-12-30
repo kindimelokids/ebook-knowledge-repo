@@ -3,16 +3,16 @@ id: p0f-51-router-check-other-claude-files
 title: The router check reads every file Claude Code loads, and tolerates CRLF
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh, AGENTS.md]
 depends_on: [p0f-48-any-tool-check-holes, p0f-48-any-tool-check-holes.m1-gathered, p0f-48-any-tool-check-holes.m2-gathered, p0f-48-any-tool-check-holes.m3-gathered, p0f-48-any-tool-check-holes.m4-gathered]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-47 round 2, 2026-12-22 (finding 1, Medium; finding 2, Low)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-30T16:17:33+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -72,3 +72,4 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` gains `p0f-48-any-tool-check-holes.m2-gathered` (both edit `any-tool.sh`; coordinator's ordering).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: depends_on gained `p0f-48-any-tool-check-holes.m3-gathered` (was: `...m2-gathered` as the last). m3 edits `any-tool.sh`'s name check, the file this card edits too, so running them apart would conflict; coordinator's call, recorded here.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: depends_on gained `p0f-48-any-tool-check-holes.m4-gathered`. m4 rewrites how `names_in` matches (it normalises each line first) in `any-tool.sh`, the file this card edits, and this card's new file list feeds `names_in`; the two cards would conflict if run apart. Kept `m3-gathered` in the list (m4 depends on it). Choice: re-point by adding, not replacing.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
