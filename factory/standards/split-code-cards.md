@@ -45,14 +45,16 @@ except `--check-base`, which reads `HEAD` where you stand: run that from the car
 | Where does a new card start? | `chain.sh --tip <card-id>` | `origin/card/<id>` |
 | Does this branch hold the chain? (app worktree) | `chain.sh --check-base <card-id>` | [The base check](#the-base-check) |
 | Is any other chain card open? | `chain.sh --may-merge <card-id>` | [Closing](#closing-a-chain-card) |
+| Has the chain merged? (not whether a card is open) | `chain.sh --merged <card-id>` | exit 0 merged, 2 not merged, 1 no answer; [rules 4-5](#closing-a-chain-card) |
 
 Exit codes (the script's header is the reference):
 
-- **0** answered, or yes. **2** the answer is no: `--check-base` found a fault, `--may-merge` an open card.
+- **0** answered, or yes. **2** the answer is no: `--check-base` found a fault, `--may-merge` an open card,
+  `--merged` a chain not merged.
 - **1** not answerable, so never a yes. Every option: no such card, a board it cannot read, a
   `parent:` naming a card on no column, or links that loop. `--tip` and `--check-base` also: no git
   checkout, a closed card with no branch on origin, closed branches that diverge
-  ([rule 6](#closing-a-chain-card)); `--check-base` also: main not found (set `FACTORY_APP_MAIN`).
+  ([rule 6](#closing-a-chain-card)); `--check-base` and `--merged` also: main not found (set `FACTORY_APP_MAIN`); `--merged` also: no origin, or a failed fetch.
 - **3** the card is in no split-code chain, or its chain's root is a document card.
 
 `--tip` and `--check-base` fetch the app repo first. If they warn that the fetch failed, their answer
@@ -65,31 +67,49 @@ Whether any other chain card is open is never judged by hand, nor from the HANDO
 `git pull --rebase` there**: it reads the local board and pulls nothing. Exit 0: no other chain card
 is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
 
-1. **A chain card that closes while `--may-merge` exits 2 never merges.** That covers the root, a
+1. **A chain card that closes while `--may-merge` exits 2 or 1 never merges.** That covers the root, a
    fix card that splits again, the accepted card at the depth guard, and a fix card that passes
-   while another chain card is open. Push `card/<id>` to origin and leave it unmerged. Leave the
-   gate's merge item **unticked**, with the open cards `--may-merge` printed beside it, whatever the
-   closure, PASS included ([definition-of-done.md](definition-of-done.md#the-three-closures)).
+   while another chain card is open (exit 2), and a board `--may-merge` cannot read (exit 1: a
+   `parent:` naming a card on no column, links that loop; never a yes). Push `card/<id>` to origin
+   and leave it unmerged. Leave the gate's merge item **unticked**, with the open cards `--may-merge`
+   printed beside it (exit 2) or its message (exit 1), whatever the closure, PASS included
+   ([definition-of-done.md](definition-of-done.md#the-three-closures)). On exit 1 also file a bug
+   card for its cause; the re-check of rule 4 asks again after the release.
 2. **Do [the held scope](#the-held-scope) steps** before `release.sh <id> done`.
 3. **The chain card that passes last merges the chain**, and it is last only when `--may-merge`
    exits 0. Who checks: its code reviewer, before the PASS, and its author again right before
-   [Closing order step 2](definition-of-done.md#closing-order), which then merges its branch alone
-   (it holds the tip and its own work).
+   [Closing order step 2](definition-of-done.md#closing-order), which then merges **its own
+   branch**, `card/<id>`, alone (owner-delegated 2026-12-30: recommended option). Not the branch
+   `chain.sh --tip <id>` prints: while this card is still open, `--tip` names the card that closed
+   before it, and merging that would leave this card's work off main (seen at the first chain
+   merge, `p6-f02-01`, 2026-12-29). Before merging, check that the branch holds the tip:
+   `git -C <app> merge-base --is-ancestor "$(factory/scripts/chain.sh --tip <id>)" card/<id>`
+   must succeed (after the push, so `origin/card/<id>` is the same commit). If it fails, or `--tip`
+   exits 1, do not merge: the branch was not started from the tip, so [rule 6](#closing-a-chain-card).
 4. **Some closer always merges** (owner-delegated 2026-12-29: recommended option). Two chain cards
    can close at once, each seeing the other open. So a closer that closed unmerged under rule 1,
-   once its release to `done/` is pushed, pulls again and re-runs `--may-merge <id>`. On exit 0 it
-   runs `git -C <app> fetch --prune origin`, then: if `origin/card/<root>` is gone, a merger already
-   merged and deleted the chain, so nothing is left to do; if it is in `origin/<main>`
-   (`git -C <app> merge-base --is-ancestor origin/card/<root> origin/<main>` succeeds), likewise.
-   Otherwise it merges the chain then: Closing order step 2, run after the release, on the branch
-   `chain.sh --tip <id>` prints, and records it in its card's handoff log. Two closers racing on one
+   once its release to `done/` is pushed, pulls again and re-runs `--may-merge <id>`. On exit 0
+   (no chain card is open) it asks `chain.sh --merged <id>`, which fetches with `--prune` itself:
+   exit 0, the root's branch is in main or gone from origin, so a merger already merged the chain
+   and nothing is left to do; exit 2, it has not merged, so the closer merges the chain then:
+   Closing order step 2, run after the release, on the branch `chain.sh --tip <id>` prints (the
+   card is closed now, so that is its own branch), and records it in its card's handoff log. Exit
+   1 is no answer (no origin, a failed fetch, no main): fix it and ask again, never merge on a
+   guess. `--merged` never looks at open cards, so it is asked only after `--may-merge` exits 0, never
+   alone. Two closers racing on one
    tip is harmless: the second merge is "Already up to date". Two that diverged get exit 1 from
    `--tip`, and rule 6 applies.
 5. **Any session that finds a chain closed and unmerged merges it first.** If `chain.sh <root>`
-   lists no open card and the root's branch is not in main (`claim.sh` refuses a dependent with
-   "… which has not merged"), that session merges the tip (`chain.sh --tip <root>`) into main
-   before anything else, as in rule 4, and records it in HANDOFF. Three paths lead here: the
-   HANDOFF chain line, the claim protocol's first step, and `claim.sh`'s "which has not merged".
+   lists no open card and `chain.sh --merged <root>` exits 2 (`claim.sh` refuses a card with
+   "… has not merged"), that session merges the tip (`chain.sh --tip <root>`) into main before
+   anything else, as in rule 4, and records it in HANDOFF. Never `--merged` alone: with a card
+   open the chain is not ready, and `--merged` does not look. Three paths lead here: the HANDOFF
+   chain line, the claim protocol's first step, and `claim.sh`'s "has not merged" refusal (a
+   module the chain holds, or a dependency on a closed card of it).
+   **If the session cannot finish the merge** (no right to push main, or a conflict that needs
+   review rather than a guess), it merges nothing, leaves the chain held (`claim.sh` keeps
+   refusing its modules), files a reconcile card (rule 6) and picks a card off the chain's
+   modules; HANDOFF's chain line stays.
 6. **Diverged branches are reconciled by a card, never merged by hand.** When `--tip` says the
    closed cards diverge, file a reconcile card by hand in the shape of `factory/templates/fix-card.md`:
    a code card, `parent:` the first head `--tip` names, the chain's modules. Its author starts from
@@ -113,19 +133,25 @@ accepted card itself, the deepest one (`<root>.f1-x.f1-y`, not `<root>.f1-x`).
 app checkout's current branch. So make the branch first, then create the worktree:
 
 ```sh
-tip="$(factory/scripts/chain.sh --tip <child>)" &&           # e.g. origin/card/<last>
+git -C <app> fetch -q origin &&                              # a failed fetch stops the block
+  tip="$(factory/scripts/chain.sh --tip <child>)" &&         # e.g. origin/card/<last>
   git -C <app> branch --no-track card/<child> "$tip" &&
   factory/scripts/worktree.sh create <child>
 ```
 
-The `&&`s stop the block when `--tip` fails, so `worktree.sh` never branches from main; read why in
-its message (exit codes above). A fetch warning is a failure too.
+The `&&`s stop the block when the fetch or `--tip` fails, so `worktree.sh` never branches from
+main or from a stale tip; read why in the message (exit codes above). `--tip` itself only warns
+on a failed fetch, so the fetch is made first, where its exit code counts.
 
-**One chain card at a time** (owner-delegated 2026-12-29: recommended option). Claim a chain card
-only when `chain.sh <card-id>` shows no other chain card in `in-progress/` or `review/`. Two at once
-start from the same tip and their branches diverge ([rule 6](#closing-a-chain-card)). Module
-exclusivity already stops this when the cards hold modules; `claim.sh` does not when they hold
-`modules: []`, so this is checked by hand by the claiming session until a script does.
+**One chain card at a time** (owner-delegated 2026-12-29: recommended option). Two at once start
+from the same tip and their branches diverge ([rule 6](#closing-a-chain-card)). `claim.sh` refuses
+a chain card (exit 3, naming the card in flight) while another card of its chain is in
+`in-progress/` or `review/`, whatever their modules: `[]`, narrowed, or disjoint. Module exclusivity
+alone does not stop it, since narrowed cards share no module, so the guard is the script's
+(`p0f-62`) and nothing is checked by hand. The [claim protocol](claim-protocol.md#claiming-a-card)
+names it before the claim. **Found already broken** (two chain cards in flight): claim no third; the
+second to close fails its base check or gets `--tip` exit 1, and rule 6 reconciles it. Record it in
+HANDOFF Known gaps.
 
 `--no-track` matters: without it git makes the tip's branch the child's upstream. Push the child
 under its own name (`git push origin card/<child>`).
@@ -154,9 +180,9 @@ never from a list, so nothing here depends on the HANDOFF line being complete. A
 merged only when origin shows it; with no origin, or a failed fetch, the card is held. (Since
 `p0f-61-claim-respects-open-chains`, 2026-12-29; this replaced the hand skip rule.)
 
-One gap is left in the script: once every chain card is closed, `claim.sh` no longer holds the
-chain's modules, though the chain is still off main. [Rule 5](#closing-a-chain-card) closes it: the
-first session that sees such a chain merges it before claiming anything.
+Since `p0f-62` the script holds the chain's modules also once every chain card is closed, until the
+chain merges. So the first session that sees such a chain merges it ([rule 5](#closing-a-chain-card));
+when it cannot, the chain stays held and rule 5 says what to do.
 
 The session that closes a chain card under [Closing](#closing-a-chain-card) rule 1, before its
 release:

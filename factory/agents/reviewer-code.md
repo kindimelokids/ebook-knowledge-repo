@@ -92,8 +92,9 @@ Walk these as well as the card's own section above.
 - [ ] **Base check:** from the card's app worktree, `chain.sh --check-base <id>`. Exit 2 is a High
       finding; exit 1 or a fetch warning means it has not run, so no PASS until it exits 0.
 - [ ] **May merge:** `chain.sh --may-merge <id>`, after `git pull --rebase` in the knowledge repo. Record
-      its exit and output in the verdict's Notes. Any exit but 0 means the author must close it
-      unmerged (`split-code-cards.md` §Closing a chain card, rule 1); that is not a finding.
+      its exit and output in the verdict's Notes. Exit 2 (another chain card is open) or 1 (the board
+      cannot be read) means the author closes it unmerged (`split-code-cards.md` §Closing a chain
+      card, rule 1, which covers both); that is not a finding. A `parent:` fault behind an exit 1 is a bug card.
 
 ### End-to-end card (the real app, after the code exists)
 

@@ -87,7 +87,21 @@ Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-ga
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-30, 0 items open. Author: a Sonnet 5.5 session
+  taking the spec-writer role with a shell (spec-writer has none); no `AskUserQuestion` was needed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `review-loop.md` §Depth guard: "It gates nothing" is gone; it says the `risk-` card `split.sh` writes gates the chain (split.sh:147 says so). | yes |
+| AC2 | `claim-protocol.md` first step: a session that cannot finish the merge leaves the chain held, files a reconcile card (rule 6) and picks a card off the chain's modules; exit-3 row says the same. `split-code-cards.md` rule 5 has "If the session cannot finish the merge". Both match `chain_merge_advice` in `lib.sh:1025` (built by `p0f-62` AC1). | yes |
+| AC3 | `claim-protocol.md` §Claiming a card: new "One chain card at a time" paragraph before the claim, including what to do when found broken (claim no third, record in Known gaps, rule 6). `split-code-cards.md` §Starting: no longer says module exclusivity covers it; describes `claim.sh`'s exit 3 naming the card in flight, whatever the modules (`p0f-62` AC2); the hand check is retired. The §The held scope "One gap is left" paragraph is replaced (stale since `p0f-62` AC1). | yes |
+| AC4 | Checked at claim, 2026-12-30: `p0f-62-chain-guard-script-gaps` is in `done/` and this card is in `in-progress/`, so findings 1-2 and AC20 have owners. | yes |
+| AC5 | Checked: HANDOFF §Decisions has the 2026-12-29 row "One split-code chain card at a time; the hand skip rule is superseded" (it names the superseded row above it, "every session skips a card touching an open chain"). | yes |
+| AC6 | `split-code-cards.md` §Starting: the snippet begins `git -C <app> fetch -q origin &&`, so a failed fetch stops it; `chain.sh --tip` itself only warns (`lib.sh` `chain_fetch`), so the fetch is made first. No script change. | yes |
+| AC7 | Rule 1 now covers `--may-merge` exit 2 and exit 1 (close unmerged, merge item unticked with the message, a bug card for the cause, rule 4's re-check after the release). `reviewer-code.md` chain-card item names exit 2 or 1 and rule 1. | yes |
+| AC8 | Search for files citing the changed text: `grep -rn -i "split-code-cards\|split-code chain\|chain\.sh" --include=*.md --include=*.sh` over `factory`, `AGENTS.md`, `README.md`, `plans/` and `INDEX.md` (hits: factory/INDEX.md:81,84, implementer.md:39,53, cleanup SKILL:23,51, severity-rubric, definition-of-done:36-37, phase-5-gate items 29-31, AGENTS.md); and `grep -rn "gates nothing\|hand skip\|checked by hand\|skips a card\|One gap is left"`. Each agrees with the new text; none needs a change (phase-5-gate items are historical, "last to pass merges the chain alone" still holds). Edited files: review-loop.md, split-code-cards.md, claim-protocol.md, reviewer-code.md, standards/INDEX.md (line counts only): all in `modules:`. `cleanup.sh` reports no INDEX drift. | yes |
+| AC9 | Rule 4 asks `--may-merge` exit 0 first, then `chain.sh --merged`; rule 5 requires `chain.sh <root>` to list no open card before `--merged` exit 2, and says never `--merged` alone. | yes |
+| AC10 | Coordinator decision, recorded as "owner-delegated 2026-12-30: recommended option" in rule 3: the last chain card merges its own branch `card/<id>`, after `git merge-base --is-ancestor "$(chain.sh --tip <id>)" card/<id>` succeeds. `chain.sh` untouched (`p0f-61…m1-gathered` holds it). A HANDOFF §Decisions row for this choice is owed (HANDOFF is outside this card's modules): see the handoff log. | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -104,3 +118,4 @@ Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-ga
   `p0f-61…m1` (`claim-protocol.md`); `claim.sh` serializes them at claim time.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC10 appended (coordinator's instruction; first real chain merge, p6-f02-01). `chain.sh` stays out of the modules: `p0f-61…m1-gathered` holds it.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done: AC1-AC10 in the four documents and standards/INDEX.md counts; pre-flight filled. Next: reviewer-spec. AC10 recorded as owner-delegated 2026-12-30, recommended option (weighed: the script counting the asking card, which belongs to `p0f-61…m1-gathered`; the text fix taken). Owed outside this card's modules: a HANDOFF §Decisions row for AC10 ("the last chain card merges its own branch after checking it holds `--tip`"; source `p0f-26…m2-gathered` AC10).

@@ -24,7 +24,9 @@ that moves a card file is the lock acquisition.
 
 ## Claiming a card
 
-**First, merge any split-code chain that waits for it:** if HANDOFF Known gaps lists an open split-code chain and `chain.sh <root>` shows no open card, merge it before claiming ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5). `claim.sh` holds back a card that touches an open or unmerged chain itself (exit 3, below).
+**First, merge any split-code chain that waits for it:** if HANDOFF Known gaps lists an open split-code chain and `chain.sh <root>` shows no open card, merge it before claiming ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5). If you cannot finish that merge (no right to push main, or a conflict that needs review), do not merge by guesswork and do not claim a card on the chain's modules: leave the chain held, file a reconcile card (rule 6), and pick a card off those modules. `claim.sh` holds back a card that touches an open or unmerged chain itself (exit 3, below), also when every card of the chain is closed.
+
+**One chain card at a time.** A card of a split-code chain is claimed only when no other card of its chain is in `in-progress/` or `review/` ([split-code-cards.md](split-code-cards.md#starting-a-chain-card)). `claim.sh` refuses it (exit 3, naming the card in flight), whatever the modules of the two cards; nothing is checked by hand. If you find two chain cards in flight anyway, claim no third, and record it in HANDOFF Known gaps: the second to close is reconciled by a card (rule 6).
 
 Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 
@@ -54,7 +56,7 @@ whole-file dump of a file over 100 lines. Re-reading context is most of what a c
 | 0 | `OK` | Claimed and pushed. The card is yours. (In a checkout with no `origin` it is only committed: the script warns, and no other session can see the claim) | Work on it |
 | 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list that cannot be read on this card or on one in flight, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
 | 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
-| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules, or a split-code chain holds it back (a module of a chain with an open card, or a dependency on a closed card of a chain that has not merged) | Wait for the card it names, or pick a different one. If it says the chain "has not merged" and `chain.sh <root>` shows no open card, merge the chain first ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5) |
+| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules, or a split-code chain holds it back (a module of a chain that has not merged, also when all its cards are closed; a dependency on a closed card of a chain that has not merged; or the card is itself a chain card while another card of its chain is in `in-progress/` or `review/`) | Wait for the card it names, or pick a different one. If it says the chain "has not merged" and `chain.sh <root>` shows no open card, merge the chain first ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5); if you cannot finish the merge, leave the chain held, file a reconcile card (rule 6) and pick a card off its modules |
 
 ## Losing the race
 
