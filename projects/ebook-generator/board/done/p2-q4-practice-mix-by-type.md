@@ -4,7 +4,7 @@ title: "A book's practice follows its type, curriculum and length: the right que
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q3-curriculum-and-region]
 milestone: side
@@ -182,3 +182,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 2 split into 1 fix card(s)
