@@ -63,7 +63,18 @@ gates, does not ask for it. This card closes both. `reviewer-code.md` is held by
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (and `reviewer-spec.md` for the agent file) on <date>, <n> items fixed.
+Checked against `factory/agents/reviewer-code.md`'s factory-script checklist and `reviewer-spec.md` for the agent file, 2026-12-30. Self-tests were committed first (a8d16cd0, 14 red against stubs), then the checks.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `factory/scripts/tests/pending-rule.sh` (bash 3.2). (b): a line naming a card in `done/` prints `<label>:<line>: <dir> names <id>, a card in done/ ...`. (a): `--card <id>` takes `git diff --name-only --diff-filter=A <base>...<head>` in the app repo (default `origin/master...card/<id>`; a merged card `--base <merge>^1 --head <merge>`), keeps added `*.test.ts`, and for a card whose `agent:` is `test-writer` prints `<id>: the diff adds a suite under <dir> (<file>) with no line for <dir> in tests/PENDING` (lines read at `<head>`, spelling and case compared as written, a parent dir's line covers a nested suite). 25 `ok` lines, 0 FAIL: 24 self-tests with `none`/`only:<ERE>` (one fixture per failure, passing fixtures for each, a merge commit) plus the real check. Mutations each turn a self-test red: no `LEFTOVERS` (real run red), exemption ignoring dir, prefix cover, no `agent:` filter, any file as a suite, no per-dir dedupe, no `--diff-filter=A`, comments read. It runs with the script suite (`README.md`: every file in `factory/scripts/tests/`). | yes |
+| AC2 | `factory/agents/reviewer-code.md` §Test-first card: item "Its `tests/PENDING` line" (directory as on disk, implementer card(s) named, runs `pending-rule.sh --card <id>`) and item "The handoff log" (hand-run command, expected failures). | yes |
+| AC3 | `reviewer-code.md` §Implementation card: item "A card named on a `tests/PENDING` line" (id gone from the line in its diff, line gone if no id left, last card's suite passes by hand with tests > 0, an earlier card logs counts, `pending-rule.sh` green). Worded as `definition-of-done.md` §Per-card-kind gates. | yes |
+| AC4 | The card's modules exclude `implementer.md` and `definition-of-done.md`, so the text of the coordinator's fix is not written here; `reviewer-code.md` asks it. Filed `...m1-gathered.f2-done-id-rule-and-index-row` for those two files. The live-line half is AC6. | partly: card filed |
+| AC5 | `reviewer-code.md`'s item applies to every card named on a `tests/PENDING` line, whatever its criteria's wording. The `implementer.md`/DoD gate text is in the f2 card. | yes (reviewer side); f2 for the rest |
+| AC6 | (a)'s diff is found as in AC1. The two live lines that name a done card (`tests/f02-quote` / `p6-f02-06-catalog-quote`, and `tests/f02-pay` / `p6-f02-07-per-book-payment`, both `done/`) are listed in `LEFTOVERS` (exactly those two pairs; a self-test shows an exemption covers neither the same id on another dir nor another id), so the real run is green on app `origin/master` (`ok   app origin/master: no tests/PENDING line names a card in done/`, exit 0). `...f1-clean-pending-leftovers` (an app card, modules `tests/PENDING` and the script) removes the ids and the entries. The app repo was not edited. | yes, with f1 filed |
+
+Other scripts: `any-tool.sh`, `known-issues-rule.sh`, `gate-records.sh` exit 0. Residual: `LEFTOVERS` stays until f1 closes; (a) runs only with `--card`, so it is the reviewer's step, not a step of the plain run.
 
 ## Review
 
@@ -75,3 +86,4 @@ gates, does not ask for it. This card closes both. `reviewer-code.md` is held by
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: seeded from round 1 findings 3 and 4 of `p0f-63-test-first-branches-merge-with-implementer` (the script check AC5 asked for, and the reviewer-code.md checklists). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: AC4-AC6 added from round 2 findings 1-3 of `p0f-63-test-first-branches-merge-with-implementer` (PASS), on the coordinator's instruction.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: self-tests first (a8d16cd0), then the checks; `reviewer-code.md` items added. Found: app master has TWO lines naming a done card, not one (`tests/f02-pay` names `p6-f02-07-per-book-payment` too). Both are in `LEFTOVERS` (owner-delegated 2026-12-30: recommended option: ship the check green with an explicit two-pair exemption, not edit the app, since the card's modules exclude `tests/PENDING`), and card `...f1-clean-pending-leftovers` is filed. Card `...f2-done-id-rule-and-index-row` is filed for `implementer.md`, `definition-of-done.md` and `factory/INDEX.md`, which AC4/AC5's fix text names and this card's modules do not include. Releasing to review.

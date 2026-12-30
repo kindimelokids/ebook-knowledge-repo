@@ -70,6 +70,12 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] Invariants are stated, not just examples; the output contract is asserted.
 - [ ] Nothing asserts against an implementation that does not exist yet — a test
       that passes here asserts nothing.
+- [ ] **Its `tests/PENDING` line:** `ebook-app/tests/PENDING` has a line for the suite's directory, spelled as on disk (case
+      included), naming the implementer card(s) that will pass it, in the same diff as the tests. Run
+      `factory/scripts/tests/pending-rule.sh --card <id>` (a merged card: `--base <merge>^1 --head <merge>`); each defect it prints is
+      a finding (High when the suite is missing from the line, since master's `npm test` goes red).
+- [ ] **The handoff log** holds the exact hand-run command (the `tests/PENDING` header's, with this suite's directory) and the
+      expected failures.
 - [ ] A failing suite is the deliverable. **Do not raise it as a finding.**
 
 ### Implementation card
@@ -77,6 +83,11 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] **Run the full test suite.** Report the result in Notes. A review without a test run is incomplete.
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.
 - [ ] Git history shows tests committed **before** the implementation, or the card's handoff log evidences failing-first.
+- [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; a criterion "the tests of `<test card>` pass
+      unchanged" is the usual one): in the card's diff its id is gone from the line, and the line is gone if no id is left. The
+      last card's suite passes by hand with the header's command, tests > 0 (an earlier card logs the suite's pass and fail counts
+      and shows its own criteria's tests pass). The suite's tests are unedited. `pending-rule.sh` is green, so no line still names
+      a card in `done/`. Wording as in `definition-of-done.md` §Per-card-kind gates.
 - [ ] Any bug fixed has a regression test that fails without the fix — check by reading the test, or by reverting the fix locally in a scratch copy.
 - [ ] The diff touches **only** the modules the card declared.
 - [ ] Public interfaces match the module map; vendor types stay in adapters.
