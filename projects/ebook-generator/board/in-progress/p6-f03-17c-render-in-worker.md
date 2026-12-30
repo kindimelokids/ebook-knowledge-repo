@@ -87,7 +87,23 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 2 items fixed (a type error in
+  `test/worker-render.test.ts` that failed `tsc` and `next build`; its real-Typst run used `t.skip()`, now the `skip:` option
+  with its reason, as `test/render.test.ts`).
+- Branch `card/p6-f03-17c-render-in-worker` (pushed), 4 commits on `origin/master` 2088475: tests first (d2add61), then `src/`.
+- Failing first: at d2add61 the suites fail on `main` not exported; with only `main` exported (scratch copy, not committed),
+  `test/worker-render.test.ts` fails on behaviour: 4 of 4 (`the worker kept running` x3, `worker.render is not a function`).
+- `npm test`: 646 tests, 637 pass, 0 fail, 9 skipped (the real-Typst runs: this host's RENDER_TYPST_PATH and
+  RENDER_FONT_DIR are unset). `npx tsc --noEmit`: exit 0. `npm run build`: exit 0. Run one at a time.
+- `pre-review.sh`:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f03-17c-render-in-worker: all checks passed
+  ```
 
 ## Review
 
@@ -102,3 +118,10 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): `modules:` adds `test/helpers/worker-stub-entry.ts`; AC3's last sentence now names the `startWorker` hash option, the test-only entry, and every worker start in `worker-entry.test.ts` (round 2, findings 1-2).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam` round 1 Medium 1; coordinator decision, owner-delegated: recorded exception to rule 6): AC3 adds that the stub entry calls the exported `main`, so the spawns test the real ready line, error line, exit code and signal handling.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer): built. `startWorker` reads settings, then runs
+  `render.checkEngine` before the database is opened, builds `createRender({engine, inTx: db.inTx})` and exposes it as
+  `worker.render`; `main(options?)` exported, the real entry passes none; `StartOptions.engineSha256` is the only way to
+  another hash. Tests: `test/worker-render.test.ts` (AC1-AC3), `test/worker-entry.test.ts` (every start on the stub; AC2's
+  no-Typst spawn on the real entry, the database left empty). Note for `p6-f03-12` (not this card's module):
+  `tests/f03-generation/startup.test.ts` (pending) spawns the real entry with no RENDER_* settings, so once un-pended its
+  AC5/AC6 start will stop at the render check; it needs `test/helpers/worker-stub-entry.ts` and the stub settings. Released to review.
