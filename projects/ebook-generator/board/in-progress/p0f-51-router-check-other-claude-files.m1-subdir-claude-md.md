@@ -4,16 +4,16 @@ title: "The router check reads a CLAUDE.md in a subfolder, or the script header 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-51-router-check-other-claude-files]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-51-router-check-other-claude-files round 1, 2026-12-30 (finding 3, Medium)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T00:33:12+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -81,3 +81,4 @@ subfolder (which Claude Code loads when it reads files in that folder) is not re
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 3 | Medium | factory/scripts/tests/any-tool.sh:4-7 (header); card title | The title and header say the check covers "the other files Claude Code loads", but it misses one kind: a `CLAUDE.md` in a subdirectory. Claude Code loads those when it reads files in that folder. AC1 lists only three paths, so this is outside AC1, but the script header claims the list is complete. Not a defect in this card's ACs. It needs a follow-up card. | A scratch repo with `sub/CLAUDE.md` saying "Never ask Amit." passes the check. |
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
