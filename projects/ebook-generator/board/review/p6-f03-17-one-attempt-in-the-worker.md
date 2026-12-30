@@ -166,6 +166,8 @@ Not in this card, for the map and follow-ups: the map's `generation` row (`creat
 - Round 1: PASS, 2026-12-30
 
 ````
+VERDICT: PASS
+
 VERDICT: PASS — 2026-12-30, reviewer-code (Opus 5.5, high), on cd91325 (base origin/master f5f8e38)
 
 | # | Severity | File:line | Finding | Concrete failure |
@@ -183,6 +185,7 @@ Notes:
 - Not built (the code was read only): build-time `next build`, and a live worker run on the real Typst. The worker tests use the stub Typst. All scratch worktrees are removed, and both repos are clean.
 ````
 
+- The bare `VERDICT: PASS` line at the top of the fence was added by the closer so the scripts read the verdict (review-loop.md §The verdict: alone on its line); the reviewer's block below it is verbatim.
 - Follow-up: findings 1-4 (one Medium, three Low) are `p6-f03-17-one-attempt-in-the-worker.m1-gathered` (`todo/`), with the account-deletion gap of the notes.
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `b75b469` on the app's master (suite 832: 728 pass, 104 skip, 0 fail). Medium 1 and Lows 2-4, with the account-deletion gap (AC5) and the map sync note (AC6), filed as `p6-f03-17-one-attempt-in-the-worker.m1-gathered`.
 
