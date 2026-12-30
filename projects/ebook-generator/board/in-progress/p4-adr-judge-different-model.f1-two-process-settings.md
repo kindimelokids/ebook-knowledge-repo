@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings
 title: "Amend ADR 0015 so its open check reads probe records and settings from the shared database, because the web and the worker can hold different settings"
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
 repo: knowledge-repo
@@ -165,3 +165,4 @@ Notes:
   E11 retries, E12; Consequences, Constraints, Revisit restated. 300 lines; `adr/INDEX.md` counts updated; findings 3
   and 5 marked folded in `known-issues-adr.md`. Sent to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. ADR 0015 C4 rewritten for web and worker: state in the shared database, settings-hash match, probe retry and admin notice; AC1-AC5 addressed; walks on the card
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 1 FAIL: High 1 (H3 hosting); Lows 2-4 folded by coordinator exception
