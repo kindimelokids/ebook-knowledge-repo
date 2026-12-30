@@ -77,7 +77,21 @@ Runs at 2b9fc3b: `tsc --noEmit` 0; `npm run build` 0; `npm test` 889 tests, 785 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending (author released 2026-12-30; branch `card/p6-f02-07-per-book-payment.m3-gathered` head 2b9fc3b)
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/billing/billing.ts:190-196, 209 (with src/modules/db/index.ts:23-26) | `inCallersTx` assumes that when no pool is open, the caller has no transaction. That is false. `db.close()` sets `open = null` at once, but a caller's `db.tx` on that pool keeps its client and its transaction marker until it ends. Inside such a transaction, a failure after `apply`'s first write now returns 500 instead of throwing. The caller's transaction then commits `apply`'s partial writes. The doc comment at :198-202 and the map row ("may run inside a caller's `db.tx`") both say the error must reach the caller in that case. At c969741 the same case threw and rolled back. | Reproduced with a reviewer probe, card code against c969741. A capture of the right amount went through `db.tx(() => billing.handleProviderEvent(ev))`, and the pool was closed after the `unclaimed` update and before the publish. Card: answers 500, and the caller's tx commits. The payment is `unclaimed`, the event id is spent, and no `PaymentConfirmed` is enqueued. When the provider resends, the answer is 200 "event already recorded", so `PaymentConfirmed` is never published and the paid order never gets its book. Base: throws "The database is not connected" and rolls back to `created`; the resend then confirms the payment and publishes the event. Medium, not High: no code calls it inside a `db.tx` today, and the pool has to close during the call. The worker's `stop()` does close it after `jobs.stop()`'s 5 s timeout while handlers are still running. |
+| 2 | Low | test/jobs.test.ts:260-280 | The new test covers one case only: a start that changes the queue row, with the waiting entry in `created`. Two mutants of the fix pass all 19 jobs tests: one runs the backfill only `if (!same)`, the other cuts the state list to `('created')`. | m1's code (merged at 6758e19) has already started on some databases, so their queue rows already read `jobs.giveup` and `same` is true. Under the first mutant, the entries finding 5 named stay with no dead letter, and every test still passes. Under the second, a `billing.events` entry waiting in `retry` at the upgrade gets no dead letter and ends `failed` with no last step. |
+| 3 | Low | src/modules/jobs/adapters/pg-boss/index.ts:88-91 | The backfill can miss an entry that pg-boss moves to `retry` at the same moment. pg-boss does that move by deleting the row and inserting it again under the same id (`failJobsBody`). An UPDATE that was waiting on that row's lock skips the deleted version and cannot see the new row. | Reproduced on Postgres with the same statements: the backfill updated 0 rows, and the row ended `retry` with `dead_letter` null. `boss.start()` arms supervision before `ensureQueue` runs, and another worker may still be running. So during the first start after the upgrade, an entry a crashed worker left `active` can expire into `retry`. It then has no dead letter until the next start. If its retries run out before that, it ends `failed` with no copy and no last step. |
+
+Notes: Scope: c969741..2b9fc3b, 4 files, all in `modules:`. Not a chain card (`chain.sh` exit 3). Tests came first in 1ba41ab: there the AC1 test fails (null vs `jobs.giveup`) and the AC2 test fails ("not connected" thrown); the other 34 pass. Backfill safety: it never points an entry at the wrong queue. `enqueue` sets no per-entry dead letter, and `jobs.giveup` is set to null, which ends the chain. The foreign key `job.dead_letter -> queue(name)` holds because `jobs.giveup` is ensured first. The jobs trigger fires on DELETE only. pg-boss reads `dead_letter` from the row when an entry fails, and caches nothing. Two starts at once are safe: the second UPDATE waits, rechecks `is distinct from`, and skips. The only gap is row 3. `inCallersTx` catches only `connected()`'s error. It never lets a payment confirm outside a transaction, because `apply` always runs in one, and it never answers 200 on a failure; row 1 is its only wrong case. AC3: the assertions hold. Mutant `entryId: job.id` fails 2 tests and sweep `owner: 'unknown'` fails 1. Runs on the trial merge onto origin/master c969741 (aborted after): `tsc` exit 0. Full `npm test` 891: 727 pass, 57 fail, 3 cancelled, 104 skipped. Every failure came from the machine: the test Postgres was not up within 90 s, shmget failed with "No space left on device", or an app or Chrome timed out. Every failing file passed on a rerun on the merge (38/38; 93 pass, 19 skipped, 0 fail; 50/51), the only failure left being the AC4 test below. f02-pay (PENDING): 54 pass / 14 fail on both the merge and c969741, the same failing set. Build not run: `src/app` is unchanged.
+````
+
+- Follow-ups: round 1 Mediums/Lows are `todo/p6-f02-07-per-book-payment.m4-gathered`; it is a `depends_on` of `p6-f02-11-pay-accepts-order`.
 
 ## Handoff log
 
@@ -86,3 +100,8 @@ Runs at 2b9fc3b: `tsc --noEmit` 0; `npm run build` 0; `npm test` 889 tests, 785 
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: done: tests first, the three fixes, pre-flight; next: reviewer-code round 1, then merge. Residual: the worker-entry AC4 SIGTERM test fails on the base too under load.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). 
+- 2026-12-30 coordinator 2026-12-30: narrow merge suite under host load
+
+## Closure
+
+Passed round 1; round 1 Medium/Lows are `.m4-gathered` (a `depends_on` of `p6-f02-11`); merged at 56639cc
