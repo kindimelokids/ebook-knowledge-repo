@@ -83,7 +83,7 @@ Notes:
 - Not verified: the author's full-suite result. One test-only commit; the failing-first proof is the mutant.
 ````
 - Round 2:
-- Closure: Passed round 1, no findings; merged (sha in the handoff log).
+- Closure: Passed round 1, no findings; merged at a977c97.
 
 ## Handoff log
 
@@ -92,3 +92,4 @@ Notes:
 - 2026-12-30 implementer: test-only change on `card/p6-f02-05b-refused-topics-read.m1-gathered` (3a6dbae, one commit; the failing-first proof is the slice(0, 4) mutant, which the old test passed per round 1). A first full run, which I thought had ended, kept running beside the second and exhausted the host's Postgres shared memory (69 spurious failures, all `shmget: No space left on device`); I stopped it with SIGTERM and re-ran clean (0 fail).
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: released to review/ (round 1). built; test only, mutant slice(0,4) fails it; tsc clean; full suite failures are shm exhaustion
 - 2026-12-30 coordinator: round 1 VERDICT: PASS, no findings. Narrow merge suite under host load (tsc plus the card's own test file).
+- 2026-12-30 coordinator: narrow merge suite under host load (tsc plus the card's own test file, 6 of 6); merged at a977c97 (one lost race, re-merged).
