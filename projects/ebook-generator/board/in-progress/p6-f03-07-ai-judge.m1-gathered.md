@@ -4,12 +4,15 @@ title: "AI judge follow-ups: the retry prompt keeps the chapter and the reason, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text, ebook-app/test/validator.test.ts, ebook-app/test/ai-text.test.ts]
 depends_on: [p6-f03-07-ai-judge]
 milestone: side
 repo: ebook-app
 created: 2026-12-29
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-30T14:32:37+0530
+branch: card/p6-f03-07-ai-judge.m1-gathered
 ---
 
 # p6-f03-07-ai-judge.m1-gathered — AI judge follow-ups
@@ -80,3 +83,4 @@ Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that car
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written from `p6-f03-07-ai-judge` round 1, finding 3 and finding 6. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: AC3-AC4 added from `p6-f03-07-ai-judge` round 2 (PASS), Lows 1 and 2, word for word.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
