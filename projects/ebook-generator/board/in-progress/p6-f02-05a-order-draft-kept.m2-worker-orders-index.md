@@ -4,15 +4,15 @@ title: "The worker's start-up reaches orders through its index.ts (or a .tsx-fre
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/src/modules/orders/index.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered]
 milestone: side
 repo: ebook-app
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-31T00:40:57+0530
+branch: card/p6-f02-05a-order-draft-kept.m2-worker-orders-index
 ---
 
 # p6-f02-05a-order-draft-kept.m2-worker-orders-index — The worker reaches orders through its public interface
@@ -70,3 +70,4 @@ record it in the handoff log and release to `todo/` for the planner to re-cut (c
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: filed at the closure of `p6-f02-05a-order-draft-kept.m1-gathered` (round 1 PASS, finding 1 Medium), coordinator decision. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
