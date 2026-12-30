@@ -29,6 +29,7 @@ check "AC1 create succeeds with a stale local master"      run "$A" worktree cre
 check "AC1 ... the branch is cut from origin/master"       equal "$(br_sha fresh)" "$FRESH"
 check "AC1 ... not from the stale local HEAD"              differ "$(br_sha fresh)" "$STALE"
 check "AC1 ... and the worktree stands on it"              equal "$(wt_head fresh)" "$FRESH"
+check "AC1 ... the new branch tracks nothing (no push to main)" bash -c '! git -C "$1" config --get branch.card/fresh.merge >/dev/null' _ "$APP"
 check "AC1 ... the local master is left alone"             equal "$(git -C "$APP" rev-parse master)" "$STALE"
 # --- AC2: it prints the base it used --------------------------------------------
 check "AC2 the base sha is printed"                        says "base $FRESH"
@@ -59,6 +60,14 @@ git -C "$APP" remote set-url origin "$TMP/no-such-remote.git"
 check "a failed fetch: create still succeeds"              run "$A" worktree create offline
 check "... and warns that the fetch failed"                says "could not fetch origin"
 check "... the branch is origin/master as last fetched"    equal "$(br_sha offline)" "$FRESH"
+git -C "$APP" remote set-url origin "$AREMOTE"
+
+# --- a failed fetch and no origin main ever fetched: the refusal names the fetch ---
+git -C "$APP" update-ref -d refs/remotes/origin/master && git -C "$APP" update-ref -d refs/remotes/origin/trunk \
+  && git -C "$APP" remote set-head origin -d >/dev/null && git -C "$APP" remote set-url origin "$TMP/no-such-remote.git" || abort "unfetched"
+check "never fetched, fetch fails: create refuses"        refused "$A" worktree create unfetched
+check "... and the refusal names the failed fetch"         says "the fetch of origin failed"
+check "... no branch is left behind"                       bash -c '! git -C "$1" show-ref --verify --quiet refs/heads/card/unfetched' _ "$APP"
 git -C "$APP" remote set-url origin "$AREMOTE"
 
 # --- an app repo with no origin: the local HEAD, as before, with a warning -------
