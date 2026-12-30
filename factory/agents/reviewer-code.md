@@ -44,7 +44,9 @@ tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`
   `account-closure`, `library`, `blob-store`, and `src/app/new`, `src/app/orders`, and billing and payments, whose
   path words are money words; `high`: admin, accounts, auth, `src/app/api`. The lists are `pre-review.sh`'s (`XHIGH_RE`, `XHIGH_MODULES_RE`). Load the
   diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
-  checklist below on that.
+  checklist below on that. The two items that name the map or an ADR say what a light review checks
+  instead (*Light:*): every item is graded, the same way each time, and the one map row a changed entry
+  point calls for is the only reading beyond the diff, card and tests.
 - **Full** (effort `high`; `xhigh` for money or deletion): everything in the table below.
   Every other card, a factory script card included, is full.
 
@@ -58,7 +60,7 @@ You may review deeper than the tier, never lighter. A tier that does not match t
 | the card | acceptance criteria |
 | the card's tests (`pre-review.sh`'s `TESTS` line) | what the run covers |
 | the feature file (full tier) | states and edge cases |
-| `architecture/module-map.md` + the card's ADRs (full tier) | declared boundaries |
+| `architecture/module-map.md` + the card's ADRs (full tier; light: see the *Light:* notes in the checklist) | declared boundaries |
 | end-to-end card: the evidence it committed and the bug cards it filed | the output |
 | a card that also delivers documents: those files, every file that cites them, and the document checklist and document-card rows in `reviewer-spec.md` | you grade both parts |
 | factory script card: the whole script, its tests, and every document that describes it | the output |
@@ -116,10 +118,15 @@ Go by what the card delivers, not by whether it contains tests:
       while `pending-rule.sh` is red on origin/master (no script enforces this). Same wording as `definition-of-done.md` §Per-card-kind gates.
 - [ ] Any bug fixed has a regression test that fails without the fix — check by reading the test, or by reverting the fix locally in a scratch copy.
 - [ ] The diff touches **only** the modules the card declared.
-- [ ] Public interfaces match the module map; vendor types stay in adapters.
+- [ ] Public interfaces match the module map; vendor types stay in adapters. *Light:* from the diff alone, every
+      import of another module goes through what that module exports from its entry point, never a file inside it;
+      no vendor type leaves an adapter. A breach of either is a finding. If the diff adds, removes or changes an
+      exported name or signature of a module's entry point, go deeper for this item only: read that module's row
+      of `projects/ebook-generator/architecture/module-map.md`, nothing else of it, and grade the item as full does.
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
-- [ ] No new dependency without an ADR.
+- [ ] No new dependency without an ADR. *Light:* a dependency the diff adds to `package.json` is searched for by
+      name in `projects/ebook-generator/adr/` (`grep -rl`, a search, not a load); no ADR file names it is a finding.
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
 ### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0, or exits 1 on a board fault and the card has a `parent:` line or another card names it as `parent:`)

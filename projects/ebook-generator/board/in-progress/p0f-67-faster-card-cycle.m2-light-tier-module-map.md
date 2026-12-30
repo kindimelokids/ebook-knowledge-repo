@@ -43,11 +43,11 @@ A light-tier review loads no module map, yet the implementation checklist asks w
 
 ## Acceptance criteria
 
-- [ ] AC1 — `factory/agents/reviewer-code.md` says, for the light tier, exactly how the item "Public interfaces match the
+- [x] AC1 — `factory/agents/reviewer-code.md` says, for the light tier, exactly how the item "Public interfaces match the
   module map" is graded: either the light tier loads the module map's rows for the card's modules (and only those), or
   the item names what a light reviewer checks instead. No item of the checklist is left that the light tier's load rule
   forbids the reviewer to grade.
-- [ ] AC2 — `review-loop.md` §Review depth still matches (its light row's "The review" column), or is left unchanged if it
+- [x] AC2 — `review-loop.md` §Review depth still matches (its light row's "The review" column), or is left unchanged if it
   already does; both files keep their INDEX exact and stay at most 300 lines.
 
 ## Files to load
@@ -63,7 +63,9 @@ A light-tier review loads no module map, yet the implementation checklist asks w
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 1 item fixed: "What you load"'s
+  module-map row now points light reviews to the checklist's *Light:* notes. No other file cites the light load rule
+  (`grep -rn "module map or ADRs"` over `factory/`).
 
 ## Review
 
@@ -75,3 +77,11 @@ A light-tier review loads no module map, yet the implementation checklist asks w
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, round 1 fix; owner-delegated 2026-12-30:
   recommended option): filed from the round 1 review. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (implementer): `factory/agents/reviewer-code.md` only. Option chosen:
+  the item names what a light reviewer checks instead. Light, from the diff alone: cross-module imports go through the
+  other module's entry point, vendor types stay in adapters; a changed entry-point export or signature makes the
+  reviewer read that one module's row of the module map (deeper than the tier, which §Review depth allows). The same
+  conflict held for "No new dependency without an ADR" (light loads no ADRs): light greps `adr/` for the package
+  name. "What you load" row points to the notes. AC2: `review-loop.md` light row ("the diff, the card's tests and its
+  criteria") still matches, so it is unchanged. 182 lines, INDEX unchanged (no heading added).
+  `factory/scripts/tests/pre-review.sh` and `any-tool.sh` run under /bin/bash 3.2.
