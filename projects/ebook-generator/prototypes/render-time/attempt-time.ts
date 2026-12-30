@@ -1,7 +1,7 @@
 // p4-premium-attempt-time-measured: times a whole Premium attempt of a Course book, stage by stage, through `generation`'s attempt.
 //
 //   DEEPSEEK_API_KEY= AI_API_KEY= AI_LIVE= ANTHROPIC_API_KEY= OPENAI_API_KEY= \
-//   node attempt-time.ts APP TYPST FONTS OUT CASE...
+//   node attempt-time.ts APP TYPST FONTS OUT CASE...   (OUT: a new folder: rows are appended to what is there)
 //
 // APP: a copy of ebook-app master (c036cb06, `git archive`) with node_modules; TYPST: the pinned 0.15.1 binary (its sha256 is
 // checked here and by the app's `checkEngine`); FONTS: the folder holding the course theme's font files; OUT: where runs.csv

@@ -4,9 +4,10 @@
 1. [Results](#results) — the whole render step and its parts, 100, 200 and 300 pages, with and without pictures, with the load
 2. [The cause](#the-cause) — the measurement that shows it, and what differs from ADR 0003's 1.35 s method
 3. [Renders per attempt](#renders-per-attempt) — counted in the app's fit loop
-4. [Does a Premium book fit N2?](#does-a-premium-book-fit-n2) — the arithmetic
-5. [Files and how to run them](#files-and-how-to-run-them)
-6. [Not measured](#not-measured)
+4. [Does a Premium book fit N2?](#does-a-premium-book-fit-n2) — the arithmetic, render only, before the speed fix
+5. [A whole Premium attempt, after the speed fix](#a-whole-premium-attempt-after-the-speed-fix) — card `p4-premium-attempt-time-measured`: every stage, the answer on N2
+6. [Files and how to run them](#files-and-how-to-run-them)
+7. [Not measured](#not-measured)
 
 Card `p4-render-time-remeasured` (2026-12-30). Read-only copy of ebook-app master `7c6cd1d` (a detached worktree in the
 session scratchpad, node_modules cloned), Node 24.14.0, Typst 0.15.1 from the session scratchpad (sha256 of the binary
@@ -114,6 +115,9 @@ Counted in `src/modules/generation/attempt.ts` and `fit.ts` at `7c6cd1d`:
 
 ## Does a Premium book fit N2?
 
+*(Render only, on `7c6cd1d`, before `p4-render-speed-theme-dict`. The render is 5x faster since, and the whole attempt is measured in
+[the next section](#a-whole-premium-attempt-after-the-speed-fix): read that for the answer now.)*
+
 N2: 30 minutes from the paid order to files, "for every book up to 300 pages that passes on its first attempt"
 (`specs/SPEC.md` N2). Render time per 300-page render on this Mac: **106.4 s** (mean of the four 302-page whole renders
 in `runs.csv`) and **130.9 s** (the highest of them, load 23.5). Render only, nothing else in the attempt counted:
@@ -138,6 +142,114 @@ the render alone at 71-87% of N2; three attempts put it past 30 min. Every figur
 **With the cause removed** (`ablate.csv`, not the app's code: a follow-up card): `slim2` compile 7.3-21.2 s and eval
 9.9-15.9 s at 302 pages and load 6-12, so a render is about 19-37 s and 6 renders 1.9-3.7 min, against 10.6-13.1 min now.
 
+## A whole Premium attempt, after the speed fix
+
+Card `p4-premium-attempt-time-measured` (2026-12-30; each choice below owner-delegated 2026-12-30: recommended option).
+**Answer first: the render is no longer the limiter, but a whole Premium attempt does not fit N2's 30 minutes as it is built.**
+Writing the 46 parts one after another takes 17.4 min of it at the real text AI's measured per-call times, before one picture, one
+rewrite or one render. The 46 pictures, also made one after another, then have 15 s each at best (1 render, no rewrite), and a real
+picture's time has no committed measurement (ADR 0005 allows up to 2 min: 92 min for 46).
+
+**What ran.** ebook-app master `c036cb06` (`p4-render-speed-theme-dict` merged; a `git archive` copy, `node_modules` cloned from a
+worktree with the same `package-lock.json`), Node 24.14.0, Typst 0.15.1 (the same binary, sha256 `a6fb5786…6b46`, from the session
+scratchpad's `typst-verify`, with its two font files, Charter and Avenir Next: `checkEngine` passed; nothing downloaded), AI keys
+empty, this Mac (x86_64, 16 GB), shared with other agents. `attempt-time.ts` runs `generation`'s own queue handler (`run`, the one
+the worker's `generation.attempts` queue runs) on a real Postgres (the app's test helper), with the real `writer`, `ai-text`,
+`images`, `render` (two Typst runs a render), the free checks, the judge call and `library.addVersion`. Fake, so no paid call: the
+text-AI adapter (`attempt-time.ts` answers each prompt with a chapter of the schema's English sample, its sections repeated to the
+words asked, times a bias, and a spread of -15% to +15% between chapters; `fakeJudge` for the judge) and the image adapter (`images`'
+placeholder, which draws a photo-sized JPEG, with its own database, blob and metering work around it). The order is a 300-page
+Premium Course book: 45 chapters (the tier's cap K), 46 pictures (`pictureCount` = max(T, 1 + n); the seed's T = 10 gives 46 at
+n = 45), all five extras. Each stage is timed by wrapping what `generation` is given, as `src/worker/index.ts` passes it
+(`attempt-events.csv`: every call, its start, its length and the 1-minute load); the app's code is untouched.
+
+**Order of work.** The script was committed at `8cabd1d5` (2026-12-30 17:41 UTC); every committed row was run after it, from 17:42
+UTC (`started_utc`, `uptime_before` and `uptime_after` in `attempt-runs.csv`); after the runs only a comment line of the script changed. Before it, 14 trial attempts in the scratchpad (not
+kept, not cited) found the fake writer's bias for a book that fits at the first render; the script changed after the first 8 of them
+(the chapter builder's spread and trimming) and once more for two columns, before the committed runs.
+
+**The fake writer decides the rewrites.** The fit's first plan (`fit.ts` START: 580 words a page, 3.5 pages of fixed room a chapter)
+was measured on the approved theme. Against this fake text its first render, at 1,772 words a chapter, makes 410 pages for 300
+ordered (`bias1`), so the loop takes 4 renders and rewrites 66 chapters. Whether the real writer's text lands as this does is
+`UNVERIFIED`. So the cases below are chosen by bias to give each count of renders (1 to 6), and their rewrites are what the loop
+did with that text. A bias far from 1 makes the fake text miss the writer's 20% tolerance, so the writer asks again (137 fake calls
+in `bias0.627`); the real-text arithmetic below counts each part's calls from `calls.csv`, not the fake's.
+
+### Results with fake adapters (`attempt-runs.csv`, 18 attempts; `attempt-summary.md` has every row)
+
+| Case (bias) | Attempts | Renders | Pages per render | Attempt total s | Render s, mean | Load 1-min |
+|---|---|---|---|---|---|---|
+| `bias0.627` | 3 | 1 | 301 | 23.0 - 30.3 | 12.3 | 5.8 - 7.3 |
+| `bias0.627-check` (one check round) | 2 | 2 | 301, 301 | 38.2 - 49.2 | 14.0 | 6.1 - 8.8 |
+| `bias0.62` | 2 | 3 | 297, 303, 301 | 64.3 - 84.4 | 18.4 | 8.8 - 14.2 |
+| `bias1` | 2 | 4 | 410, 245, 297, 302 | 92.4 - 93.2 | 18.1 | 11.8 - 14.2 |
+| `bias0.57` | 2 | 5 | 269, 331, 304, 303, 302 | 94.5 - 100.5 | 16.1 | 11.3 - 12.9 |
+| `bias0.5` | 2 | 6 | 249, 346, 320, 305, 303, 302 | 127.1 - 208.8 | 25.0 | 12.9 - 24.7 |
+| `bias1-check3` (one check round) | 2 | 5 | 410, 245, 297, 302, 302 | 142.9 - 166.6 | 26.1 | 16.0 - 22.9 |
+| `bias1-check` (one check round) | 2 | 4 | 410, 245, 297, 302 | 98.1 - 154.2 | 25.6 | 16.7 - 25.3 |
+
+- **With fake adapters the renders are the time.** The 1-render attempt (`bias0.627` run 3, load 5.8-6.3): 23.0 s, of which the
+  render 11.6 s, the pictures 9.4 s (9.2 s the placeholder's drawing), the save and database steps 1.5 s, the checks 0.08 s, all 46
+  writes 0.4 s. The 6-render attempts took 127-209 s, of which 110-190 s the renders. A whole attempt on fakes: 0.4-3.5 min.
+- **A render of the 300-page book now takes 11.3-41.9 s** (mean 20.9 s over 61 renders), against 106.4 s mean and 130.9 s highest
+  before (`runs.csv`): 5x at the mean, 3x at the highest. It follows the load: mean 13.7 s at load 0-8, 17.5 s at 8-14, 22.4 s at 14-20,
+  27.9 s at 20 and over. Render alone, 6 renders: 125 s at the mean, 252 s at the highest (4.2 min, 14% of N2); 12: 4.2-8.4 min; 24 (four
+  attempts at the fit's worst): 8.4-16.8 min, 28-56%. Each render stays far inside ADR 0002's 300 s step limit (highest 41.9 s).
+- **The fit loop's rewrites are one call after another.** `bias1`: 66 rewrites in 4 renders; `bias0.5`: 52 in 6; `bias0.57`: 27 in
+  5; `bias0.627`: 0 in 1.
+- **A check cannot repair a part the fit used up.** `bias1-check` fails chapter 0 at the judge, which the fit had already written
+  twice: the attempt ends (`chapter 1 has no regeneration left`, `rewrite()` in `attempt.ts`). It is a finding, not a timing;
+  `bias1-check3` fails chapter 3, which had one left, and passes on its 5th render.
+
+### Adding the real adapters (AC2)
+
+The fake adapters' own time is apart in the csv (`*_adapter_s`): the text answers 0.05-0.17 s in total over 113-293 calls, the judge
+0.000-0.005 s over 45 or 90 calls, the placeholder 0.2-0.55 s a picture (9-25 s for the 46). A real adapter's time is the fake run's
+call count times a per-call time of a committed source, with the app's own time kept (`app` = total less the fake adapters' time:
+renders, database steps, checks and save stay). Text: `prototypes/ai-cost/calls.csv`, `course-workbook-premium-en`, DeepSeek
+flash, thinking off, **measured** 2026-12-28 under that prototype's own concurrency, so a call made alone may differ: outline 9.2 s
+(1 call), write 15.1 s mean (67 calls, 23.7 s highest, 1.49 calls a chapter with the retries for length and format), judge 1.18 s
+(43 calls). The back cover is counted as one more write (`UNVERIFIED`: calls.csv has none). Pictures: **no committed measurement of a
+real picture**. ADR 0005 Q5 and E7 say "up to 2 minutes", a vendor document; E22's 1.03 s is the placeholder. Both are `UNVERIFIED`
+as a real picture's time, so pictures appear as a break-even.
+
+### Does N2 hold? (AC3)
+
+N2: 30 minutes from the paid order to files, for a 300-page book that passes on its first attempt (`SPEC.md` N2). The arithmetic is
+in `attempt-summary.md` (its last section), in seconds:
+
+| Item | Arithmetic | Time |
+|---|---|---|
+| First writes | 9.2 + 46 x 1.49 x 15.1 | 1,043 s = 17.4 min |
+| One check round's judge | 45 x 1.18 | 53 s = 0.9 min |
+| The app, 1 render, no rewrite (renders, database, checks, save; mean of 3, measured) | `bias0.627` | 14.6 s |
+| **Left for 46 pictures** | 1,800 - 1,043 - 53 - 14.6 | **689 s = 11.5 min = 15.0 s a picture** |
+| Each rewrite | 1.49 x 15.1 | 22.5 s: the budget is 0 at 31 rewrites |
+| Each further render | measured | 20.9 s mean, 41.9 s highest |
+
+| Case (counts measured on the fake text) | Text, judge and app, no pictures | Picture budget, 46 |
+|---|---|---|
+| 1 render, 0 rewrites, 1 check round | 18.5 min | 15.0 s each |
+| 2 renders, 1 rewrite, 2 check rounds | 20.0-20.1 min | 12.9-13.0 s |
+| 3 renders, 3 rewrites | 20.2-20.5 min | 12.4-12.7 s |
+| 5 renders, 27 rewrites | 29.7-29.9 min | 0.2-0.4 s |
+| 6 renders, 52 rewrites | 39.7-41.0 min | none: the text alone is over 30 min |
+| 4 renders, 66 rewrites | 44.3 min | none |
+| 5 renders, 67 rewrites, 2 check rounds | 46.4-46.7 min | none |
+
+**Answer: no, not as the attempt is built.** The render fits (6 renders: at most 4.2 min) and so does the app's own work, but the
+attempt writes and then draws one after another (`attempt.ts`: the chapters' `for`, then `for (const place of placed) await
+makePicture(place)`), and at the real text's measured per-call times the writing alone is 17.4 min and 18.5 min with the judge and
+one render. N2 holds only if all of these do: each real picture takes 15 s or less on average (`UNVERIFIED`; ADR 0005 says up to 2
+min), the fit needs few rewrites (22.5 s each; the first plan against the real writer's text is `UNVERIFIED`), and the book is
+English (Hindi: 11.8 + 46 x 1.56 x 23.1 s = 27.8 min of first writes alone, `calls.csv` `course-workbook-premium-hi`, per call and
+not the app's writer: `UNVERIFIED`). A second attempt adds at least another 17 min of writing (N2 does not promise it). A busier
+Mac adds render time (27.9 s a render at load 20 and over), but that is the small term.
+
+**What would change the answer** (a follow-up card, as this card's Out of scope says; not decided here): writing the chapters, and
+making the pictures, several at a time (the ai-cost prototype's parallel run took 2.0 min English and 3.8 min Hindi end to end, in
+the section above), and a measured real picture time (`p4-09`).
+
 ## Files and how to run them
 
 | File | What |
@@ -145,9 +257,12 @@ the render alone at 71-87% of N2; three attempts put it past 30 min. Every figur
 | `measure.ts` | The matrix: per run, compose, the work folder, `typst compile`, `typst eval`, read, free checks, then the whole port; `runs.csv` |
 | `bench-images.ts`, `bench301.sh` | ADR 0003's 301-page bench run again (pictures by sharp, not Chrome); `bench301_runs.csv` |
 | `ablate.sh`, `trace.py` | The cause experiment, byte-identical check, layout iterations from `--timings`; `ablate.csv` |
+| `attempt-time.ts` | The whole Premium attempt through `generation`'s handler on fake adapters, each stage timed; `attempt-runs.csv`, `attempt-events.csv` |
+| `attempt-summary.py` | Adds up those two csv files and `../ai-cost/calls.csv` into `attempt-summary.md` (no measurement) |
 | `traces.jsonl` | `trace.py`'s reading of the 101-, 302-page and bench `--timings` traces (the hand-made variants before `ablate.sh`; their loads are those `uptime` printed then) |
 
 ```sh
+# the render's parts (card p4-render-time-remeasured, app 7c6cd1d)
 S=<scratch>; git -C ebook-app worktree add --detach "$S/app" 7c6cd1d    # then clone node_modules from a worktree with pg-boss
 mkdir "$S/fonts" && ln -s /System/Library/Fonts/Supplemental/Charter.ttc "/System/Library/Fonts/Avenir Next.ttc" \
   "/System/Library/Fonts/Supplemental/Devanagari Sangam MN.ttc" /System/Library/Fonts/Kohinoor.ttc "$S/fonts/"
@@ -160,8 +275,19 @@ mkdir "$S/b" && git -C ebook-app archive ab859de prototypes/renderer-bench | tar
 KR=. APP="$S/app" TYPST=$T FONTS=<the four + NotoNastaliq.ttc> $P/bench301.sh "$S/b/prototypes/renderer-bench" "$S/bw" "$S/out" 3
 ```
 
+```sh
+# a whole attempt (card p4-premium-attempt-time-measured): a copy of app master c036cb06 with node_modules, Typst 0.15.1, its fonts
+S=<scratch>; mkdir "$S/app" && git -C ebook-app archive c036cb06 | tar -x -C "$S/app" && cp -c -R <a worktree with the same package-lock>/node_modules "$S/app/"
+P=projects/ebook-generator/prototypes/render-time; T=<typst 0.15.1>; F=<folder with Charter.ttc and Avenir Next.ttc>
+DEEPSEEK_API_KEY= AI_API_KEY= AI_LIVE= ANTHROPIC_API_KEY= OPENAI_API_KEY= node $P/attempt-time.ts "$S/app" $T $F "$S/out" \
+  bias0.627:0.627:-:300:45:3 bias0.627-check:0.627:0:300:45:2 bias0.62:0.62:-:300:45:2 bias1:1:-:300:45:2 bias0.57:0.57:-:300:45:2 \
+  bias0.5:0.5:-:300:45:2 bias1-check:1:0:300:45:2 bias1-check3:1:3:300:45:2    # NAME:BIAS:FAILCHAPTER:PAGES:CHAPTERS:RUNS
+python3 $P/attempt-summary.py "$S/out"    # the committed rows: python3 $P/attempt-summary.py $P > $P/attempt-summary.md
+```
+
 ## Not measured
 
 A server or a 2-vCPU limit (`p4-07`); two renders at once (ADR 0002 runs 2 jobs); a 300-page book of 45 chapters
-(Premium's cap; the test book has 56); Hindi or Urdu books; the print interior; the whole attempt's time with writing and
-pictures; which of difference 3's constructs costs what; whether a Typst setting other than the template changes it.
+(Premium's cap; the test book has 56); Hindi or Urdu books; the print interior; a real text-AI or picture call (the attempt's writing and pictures are timed on fakes; the real per-call times
+are calls.csv's); the fit's first plan against the real writer's text; the attempt on a quiet Mac (load 5.8-25 here); a 2-vCPU host; two
+attempts at once (ADR 0002 runs 2 jobs); which of difference 3's constructs costs what; whether a Typst setting other than the template changes it.
