@@ -4,7 +4,7 @@ title: "Split code cards, text gaps after the m5 review: exit-5 split, who files
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m5-gathered]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-0425fc14
 claimed_at: 2026-12-30T16:00:47+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m6-gathered — Split code cards: text gaps after the m5 review
@@ -114,3 +116,4 @@ No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no scr
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m5-gathered round 1 (coordinator's instruction); AC10 closes the loop (owner-delegated 2026-12-30: recommended option).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gained `projects/ebook-generator/board/HANDOFF.md` (AC9 row) and the m4 card file (AC8), as the coordinator's brief said; both edited with this log line. Owner-delegated 2026-12-30: recommended option: exit-5 split by "passes on tip alone and on main alone" with the module immaterial; board fault records BLOCKED; exit 1 row gets a remedy and a note after the same stop twice. Known gaps note added (AC10).
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
