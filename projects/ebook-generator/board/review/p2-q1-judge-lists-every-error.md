@@ -4,7 +4,7 @@ title: "The AI judge names every wrong or unclear statement in a chapter and fai
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f04.md]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T22:05:33+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p2-q1-judge-lists-every-error — The AI judge names every wrong or unclear statement
@@ -113,3 +115,4 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
   `p6-f03-07` `kinds` backstop is about AC17, unchanged). For the planner after review: `plans/feature-04-validator.md`,
   `plans/feature-03-generation.md`, `architecture/module-map*.md` and the built judge (`p6-f03-07`) still use an
   accuracy score; `specs/ANSWERS-F01-F06.md` Q1 still reads "accuracy ≥ 4" (an owner record, not edited here).
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). spec written; owner-delegated choices D11, D12
