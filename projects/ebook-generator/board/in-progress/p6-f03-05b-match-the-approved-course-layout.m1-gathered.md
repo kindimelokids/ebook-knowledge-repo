@@ -98,3 +98,20 @@ change and is not declared here, stop and release to `todo/` for the planner (im
   `render` with `p6-f03-05-render-screen-pdf.m1-gathered`; the claim guard keeps the two apart. Not claimed.
 - 2026-12-30 coordinator: depends_on gained `p6-f04-02-disclaimer-page-drawn` (milestone B, same layout and render modules) so this side card cannot block B.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-30 implementer (s-Prashants-MacBook-Pro-f3ccb5d7): **stopped before any edit, scope discipline (implementer §Scope
+  discipline; this card's §Files to load).** AC1 and AC3 need new fixed text in the book's language, which lives only in
+  `ebook-app/src/modules/languages/catalogue/f03/en.ts` and `hi.ts` (ADR 0011: a card names its words as
+  `…/languages/catalogue/<fNN>`), and that folder is not in `modules:`. Checked on `cbb7091` (origin/master): no catalogue
+  folder holds any of the wordings (`grep -rn` over `src/`). The wordings `sample-screen.html` needs, eight or more new
+  `book.*` keys in English and Hindi: the side-note label and text of tips ("How to use these" / "Pick one tip and try it this
+  week. Come back to the others next week."), quiz ("Answers" / "Check your answers in the answer key at the back of the
+  book."), Q&A ("Your own words" / "Write two or three sentences for each. A model answer is in the answer key.") and
+  checklist ("Next step" / "Any “Not yet”? Read that section again before you move on.", a `key` callout); the answer key's
+  opening line ("Quiz answers are letters. The questions and answers section shows a model answer; your own words may
+  differ."); the worksheet note's second sentence ("Write straight onto the page, or copy it into a notebook."); and AC3's short extras names (contents: "Tips, worksheet, quiz, questions,
+  self check"; opener list: "Tips, worksheet, quiz, questions and self check"), built from the ordered extras only. Nothing
+  was edited; worktree removed, branch `card/…m1-gathered` had no commits. Recommended re-cut (owner-delegated 2026-12-30:
+  recommended option): add `ebook-app/src/modules/languages/catalogue/f03` to `modules:` and keep the six ACs on one card
+  (AC2, AC4-AC6 are inside `layout` and `render` and need no catalogue change; splitting them off would put two cards on
+  `book.typ` and `test/render.test.ts` at once). Watch: `p6-f12-08`, `p6-f03-13`, `-14`, `-15` in `todo/` also name
+  `catalogue/f03`, so the claim guard will serialise with them. Released to `todo/` for the planner.
