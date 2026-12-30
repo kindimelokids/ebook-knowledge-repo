@@ -119,6 +119,17 @@ twice_failed() { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round
 { printf '## Review\n\nThe test card says\n\nVERDICT: PASS\n\n- Round 1: pending\n'; } | pasted head-pass 1
 for c in late-no late-yes space twice-run; do twice_failed | pasted "$c" 2; done
 for c in to-split to-accept; do twice_failed | make_card review "$c" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0 'modules=[core/split, ui/split]'; done
+# bug-split-sh-reviewer-field: a 'Reviewer agent:' line with an effort after the agent, or a path.
+rv_card() { # rv_card <id> <the line's text> [k=v ...]
+  local id="$1" line="$2"; shift 2
+  { printf -- '## Review\n\n- Reviewer agent: %s\n\n' "$line"; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
+    | make_card review "$id" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0 "$@"
+}
+rv_card rv-effort '`reviewer-spec`, Opus 5.5 at `high`. Author: x at `medium`.' reviewer=reviewer-design
+rv_card rv-path '`factory/agents/reviewer-code.md`, Opus 5.5 at `high`.' reviewer=reviewer-design
+rv_card rv-accept '`reviewer-spec`, Opus 5.5 at `xhigh`.' reviewer=reviewer-design
+rv_card rv-nofield '`reviewer-plan`, Opus 5.5 at `high`.'
+rv_card rv-noline 'none named'
 # p0f-44: a fence that is closed again can still hide a round.
 { printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
 # p0f-57: the closure that release.sh --folded writes, and a card with no closing record.
@@ -699,6 +710,23 @@ done
 check "33 AC2 ... and keeps the modules"                equal "$(field "$A" todo "$risk" modules)" "[core/split, ui/split]"
 check "36 AC1 an accepted card is not split either"     refused "$A" split to-accept other
 check "27 AC2 the accepted marker is accepted"          run "$A" release to-accept "done"
+# bug-split-sh-reviewer-field: the new card names the parent's reviewer in all three places.
+reviewer_is() { # reviewer_is <card path> <agent>: the field, the Pre-flight line and 'Reviewer agent:'
+  [ "$(sed -n 's/^reviewer: *//p' "$1")" = "$2" ] \
+    && grep -qF -- "- [ ] Checked against \`factory/agents/$2.md\`'s checklist" "$1" \
+    && [ "$(grep -c '^- Reviewer agent: `'"$2"'`$' "$1")" = 1 ] \
+    && [ "$(grep -c 'Reviewer agent:' "$1")" = 1 ]
+}
+check "bug-split-sh-reviewer-field AC1 a parent whose line has an effort: split" run "$A" split rv-effort rvslug
+check "bug-split-sh-reviewer-field AC1 ... the fix card has the parent's reviewer: field" reviewer_is "$A/$BOARD_REL/todo/rv-effort.f1-rvslug.md" reviewer-design
+check "bug-split-sh-reviewer-field AC1 a parent whose line has a path: split" run "$A" split rv-path rvslug
+check "bug-split-sh-reviewer-field AC1 ... the fix card has the parent's reviewer: field" reviewer_is "$A/$BOARD_REL/todo/rv-path.f1-rvslug.md" reviewer-design
+check "bug-split-sh-reviewer-field AC1 an accepted finding" run "$A" split --accept rv-accept rvacc
+check "bug-split-sh-reviewer-field AC1 ... the risk card has the parent's reviewer: field" reviewer_is "$(ls "$A/$BOARD_REL"/todo/risk-*-rvacc.md)" reviewer-design
+check "bug-split-sh-reviewer-field AC1 no reviewer: field: split" run "$A" split rv-nofield rvslug
+check "bug-split-sh-reviewer-field AC1 ... the first agent on the line, not the effort" reviewer_is "$A/$BOARD_REL/todo/rv-nofield.f1-rvslug.md" reviewer-plan
+check "bug-split-sh-reviewer-field AC1 no field and no agent on the line: split" run "$A" split rv-noline rvslug
+check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-noline.f1-rvslug.md" reviewer-code
 unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
