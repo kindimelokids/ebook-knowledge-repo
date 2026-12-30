@@ -28,7 +28,7 @@ authored at Sonnet 5.5 `medium`. Phase 1 starts after `f09-10`, the tail of ever
 
 | Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
 |---|---|---|---|---|---|---|---|
-| 1 | p6-f11-01-admin-gate | Only the admin opens the admin view: a visitor is sent to sign in, a user is refused, an admin action from anyone else changes nothing | implementer (medium) | high | src/app, m/admin, m/languages, m/ui-kit | f04-11, f01-03 | f11 AC1-AC4, A1; SPEC §Users and roles; map `admin`, `accounts`; B10, B11; f01 plan §Accounts interface; KI f11, f12 |
+| 1 | p6-f11-01-admin-gate | Only the admin opens the admin view: a visitor is sent to sign in, a user is refused, an admin action from anyone else changes nothing | implementer (medium) | high | src/app, m/admin, m/languages, m/ui-kit | f12-08, f01-03 | f11 AC1-AC4, A1; SPEC §Users and roles; map `admin`, `accounts`; B10, B11; f01 plan §Accounts interface; KI f11, f12 |
 | 1 | p6-f11-02-admin-refund-tests | Failing tests: the admin refunds a delivered book once, never while it runs, never twice, and the user is told | test-writer (high) | xhigh | tests/f11-refund | f02-15, f09-05 | card 05; §Admin interface; f09 §Billing interface; provider-calls §The rule, §The stop; f11 AC23-AC25, AC33, AC34; KI f11, f09 §4, arch §1, §8 |
 | 2 | p6-f11-03-tier-prices-and-limits | Set a tier's ₹ and $ price, maximum pages, image count T and chapter cap K together; Standard goes on sale once set | implementer (medium) | high | src/app, m/admin, m/catalog, m/languages | 01 | f11 AC5-AC7; f02 AC15-AC17; f02-06; B12; cost-model §Prices; f03 plan Risk 18; KI f11, f12, f09 §4, f03 §5-§7, adr §4, arch §3-§4 |
 | 3 | p6-f11-04-orders-and-order-page | List every accepted order and open one: its record, state, payment and refund, its version and check record, read-only | implementer (medium) | high | src/app, m/admin, m/orders, m/languages | 03 | f11 AC14, AC15; f02 AC29; f02-12; B14, B15; library `version`; KI f11, f12, f02 |
@@ -36,7 +36,7 @@ authored at Sonnet 5.5 `medium`. Phase 1 starts after `f09-10`, the tail of ever
 | 5 | p6-f11-06-owner-refund-calls | See every refund that needs the owner and issue it again, or close it as refunded outside, never paying twice | implementer (high) | xhigh | src/app, m/admin, m/languages | 05 | provider-calls §The stop (the owner's call); f09-05; f11 AC15; B16; KI f11, f09 §5, arch §1, §2, §8 |
 | 6 | p6-f11-07-overdue-orders | See every accepted order not ended 30 minutes after acceptance, with its user, book, start, time elapsed and attempt | implementer (medium) | high | src/app, m/admin, m/orders, m/languages | 06 | f11 AC17; SPEC N4; f03 plan §Generation interface (`status`); B18; KI f11, f12, f02, f03 §5 |
 | 7 | p6-f11-08-book-cost | See what a book cost to make, item by item and totalled, beside what its order paid | implementer (medium) | high | src/app, m/admin, m/metering, m/languages | 07 | f11 AC16, A7; SPEC N1, C8; map `metering`; B17; KI f11, f12, adr §4, arch §3-§4, f03 §6 |
-| 8 | p6-f11-09-admin-billing-country | Change a user's billing country from their order: later quotes in the new currency, quotes already held unchanged | implementer (high) | xhigh | src/app, m/admin, m/languages | 08, f12-08 | f09 AC2-AC4; f09-08 AC3; B14; ADR 0001 D2, D3; KI f11, f12, f09 §5 |
+| 8 | p6-f11-09-admin-billing-country | Change a user's billing country from their order: later quotes in the new currency, quotes already held unchanged | implementer (high) | xhigh | src/app, m/admin, m/languages | 08 | f09 AC2-AC4; f09-08 AC3; B14; ADR 0001 D2, D3; KI f11, f12, f09 §5 |
 | 9 | p6-f11-10-admin-e2e | End to end: the admin sets Standard, a user buys one, the admin sees it, its cost and refunds it; anyone else is refused | e2e-tester (medium) | high | tests/f11-e2e | 09 | f11 §AC (core part); SPEC N4; f09 KI §4 finding 3 |
 
 Test-first pair: 02 → 05 (the refund's invariants: once, never while a run may pay back, never twice, the order locked).
@@ -68,11 +68,11 @@ claimed). Money is `{minor, currency: 'INR' | 'USD'}`; every time is an ISO 8601
 
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
-| src/app | the open f02, f03, f05-11, f03-15, f01, f09 cards and f04-12, ending at f04-11 (on `languages`); 01, 03, 04, 05, 06, 07, 08; then f08-04 … -07, f12-05 … -08; 09 | —, 1-8 | No — 01 depends on f04-11 (→ f04-12 → f09-10), then one per phase to 08; f08-01 → 08 holds the library behind it; 09 depends on 08 and f12-08 (`p5-reorder-milestones-b-to-e`) |
+| src/app | every open A to D screen card, ending at f12-08; 01, 03, 04, 05, 06, 07, 08, 09; then f08-09, -10 | —, 1-8 | No — 01 depends on f12-08 (D's last), then one per phase (`p5-reorder-milestones-b-to-e` round 2) |
 | m/admin | 01, 03, 04, 05, 06, 07, 08, 09 | 1-8 | No — chain 09 → 08 → … → 01 |
-| m/languages | open cards ending at f04-11; 01, 03-08; then f08-04 … -07, f12-05 … -08; 09 | —, 1-8 | No — as `src/app` |
-| m/ui-kit | open cards ending at f04-12; 01; then f08-04 … -06, f12-05 … -07 | —, 1 | No — 01 reaches f04-12 through f04-11; the later ones follow 08 through f08-01 (`p5-reorder-milestones-b-to-e`) |
-| m/catalog | f02-06, f09-06; 03 | —, 2 | No — 03 reaches f09-06 through 01 → f09-10 → … → f09-07 |
+| m/languages | open cards ending at f12-08; 01, 03-09 | —, 1-8 | No — as `src/app` |
+| m/ui-kit | open cards ending at f12-07; 01 | —, 1 | No — 01 reaches f12-07 through f12-08 (`p5-reorder-milestones-b-to-e` round 2) |
+| m/catalog | f02-06, f09-06, f05-11, f12-05; 03 | —, 2 | No — 03 reaches f12-05, the card before it on `catalog`, through 01 → f12-08 (`p5-reorder-milestones-b-to-e` round 2) |
 | m/orders | 17 open cards ending at f09-10; 04, 05, 07 | —, 3, 4, 6 | No — each in the chain after 01 |
 | m/billing | f02-07, f09-03 … f09-10; 05 | —, 4 | No — 05 reaches f09-10 through 04 → 03 → 01 |
 | m/metering | f02-02; 08 | —, 7 | No — 08 reaches f02-02 through the chain |
