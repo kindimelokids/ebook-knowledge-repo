@@ -77,7 +77,38 @@ The concurrency of writes (`m3-parallel-writes`); the fit's first plan.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-31, 0 items fixed. The card changes no
+  code: AC1's decision keeps `rewrite()` as it is, and the diff is one test file (declared in `modules:`). Failing-first: the test was
+  run against a mutated `rewrite()` (`leftOf(partRef) <= 0` made `< 0`, so a check may write a part past its 2): `m4 AC1 AC2` failed
+  (1 pass, 1 fail), then passed with the mutation reverted (never committed). `tests/PENDING` names no m4; `pending-rule.sh` exits 0;
+  `npx tsc --noEmit` exits 0. Full suite: CI, see the handoff log.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-10-attempt-makes-book.m4-check-after-fit-spent at `6dbe588` (base `2c81cf0`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 5 file(s), 5 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/worker-entry.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | the card's §Decision (AC1) (feature-04 AC18 to AC20, A1; feature-03 AC11), pinned by `test/generation-rewrite.test.ts:355` m4 AC1 AC2: a chapter the fit wrote twice that the judge then fails ends the attempt: it is not written a 4th time (pass, e0dc5c6) | yes |
+  | AC2 | `test/generation-rewrite.test.ts:355` m4 AC1 AC2: a chapter the fit wrote twice that the judge then fails ends the attempt: it is not written a 4th time (pass, e0dc5c6); `test/generation-rewrite.test.ts:369` m4 AC2: on the same fit, a judge failure on the chapter the fit wrote once spends its last regeneration, and the book is kept (pass, e0dc5c6) | yes |
+
+  ```
+  pre-review p6-f03-10-attempt-makes-book.m4-check-after-fit-spent: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-39/p6-f03-10-attempt-makes-book.m4-check-after-fit-spent
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 5 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/orders-local-make.test.ts test/worker-entry.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/worker-entry.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f03-10-attempt-makes-book.m4-check-after-fit-spent: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -88,3 +119,10 @@ The concurrency of writes (`m3-parallel-writes`); the fit's first plan.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: filed from `p4-premium-attempt-time-measured` round 1 on the coordinator's instruction (owner-delegated 2026-12-30: recommended option). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: widened `modules:` before work (claim-protocol.md exit 0 row) with `ebook-app/test/generation-rewrite.test.ts`, the file whose fakes reach a check after the fit (AC2); no card in flight declares it.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `6dbe588`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: full suite in CI. Run 52848434583 on `e0dc5c6` failed 1 of 1251 tests:
+  `test/order-form-app.test.ts` hit ENOTEMPTY on a `/tmp/ebook-chrome-*` profile. That is `bug-chrome-profile-rm-enotempty`'s flake and not
+  in this diff. Merged origin/master (`2c81cf0`, which holds that fix) as `6dbe588`. Run
+  https://github.com/kindimelokids/ebook-app/actions/runs/52849855272 on `6dbe588`: **Success** (tests 1254, pass 1134, fail 0, skipped 120).
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review. Head `6dbe588`, tier light (effort medium). For the reviewer: AC1 is a
+  decision, not code (§Decision (AC1)). It keeps `rewrite()`, so the diff is one test file. Failing-first is the mutation run in Pre-flight.
