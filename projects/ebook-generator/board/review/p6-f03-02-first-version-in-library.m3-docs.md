@@ -99,7 +99,27 @@ module-map-surface.md 93, account-deletion.md 286.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | projects/ebook-generator/architecture/module-map-surface.md:66 (also account-deletion.md:49) | The docs say when `user_id` is null (a row recorded before migration 003 whose book was already gone). They do not say what follows: `eraseStrayFiles` selects `where user_id = $1`, so it never finds such a row. `deleteBook` will not find it either, because the book is already dropped. The m2 card's handoff (lines 140-141) records this gap, but the three documents do not. | Someone planning `eraseUser` from account-deletion.md would read "removes each row of the user ... dropped books' included" as complete. A pre-003 orphan row would keep its key and file after erasure, which breaks AC23/AC30. Nothing is expected to hit this, because milestone C is not deployed, so it is Low. |
+
+Notes:
+- e697d5fe and e6b8a306, checked against ebook-app 17a0a77. Module-map card; ADR, schema, cost-model and prototype checks n/a.
+- AC1 holds: `library.ts:160-183` matches the documented `eraseStrayFiles`.
+- AC2 holds: migration 003 adds nullable `user_id`, back-fills it and creates `library_stray_files_user`; `b6d3cc4` is an ancestor of `17a0a77`.
+- AC3 holds (library row at line 49, step 6 at 136-141); AC4 holds (merge sha and line numbers in Pre-flight). No accepted ADR touched; no stale text left in architecture/.
+- All three files have an INDEX and stay within 300 lines (module-map.md at 299).
+````
+
+- Low 1 folded (coordinator exception to rule 6, 2026-12-30): `architecture/account-deletion.md` step 6 names the pre-003
+  null-`user_id` row of a gone book as a known gap that `eraseStrayFiles` and `deleteBook` do not find, accepted as nothing was
+  deployed before 003.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Low 1 folded (coordinator exception to rule 6).
 
 ## Handoff log
 
@@ -109,3 +129,4 @@ module-map-surface.md 93, account-deletion.md 286.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (architect): three edits made against ebook-app `17a0a77` (Pre-flight); released to review/ (round 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). three doc edits against ebook-app 17a0a77
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS (1 Low); Low 1 folded into account-deletion.md step 6 (coordinator exception to rule 6).
