@@ -4,14 +4,14 @@ title: "An order can name a curriculum and a region; the book covers that syllab
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T23:44:32+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -97,3 +97,4 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
   `p2-q2` because both edit feature-03 and -04. Milestone `side` until the owner places it.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
