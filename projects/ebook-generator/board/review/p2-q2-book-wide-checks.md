@@ -4,7 +4,7 @@ title: "A book is checked as a whole: one set of conventions, no contradictions,
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T22:50:30+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p2-q2-book-wide-checks — A book is checked as a whole
@@ -134,3 +136,4 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
   asked: each took the recommended option, recorded "owner-delegated 2026-12-30: recommended option" (question 1 →
   D14 (a), question 2 → D15 (a)); D16 and feature-03 D8 likewise. §H split to `feature-04-validator-book-wide.md`
   (see Pre-flight). For the planner: `plans/feature-04-validator.md` and the built judge have no book-wide step.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). spec written
