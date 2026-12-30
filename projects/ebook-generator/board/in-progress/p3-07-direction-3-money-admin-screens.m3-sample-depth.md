@@ -4,14 +4,14 @@ title: "Direction 3: the sample sheet covers topics, versions, attempts, the ove
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 milestone: E
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-71328593
+claimed_at: 2026-12-30T15:17:51+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ The card `p3-07-direction-3-money-admin-screens.m2-sample-agreement` passed with
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens.m2-sample-agreement`'s round-1 PASS (6 Medium, 4 Low).
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: claimed.
