@@ -77,7 +77,23 @@ which is true only without `--write`. Factory document card; reviewer `reviewer-
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/INDEX.md:88 | The `merge-card.sh` row names `--result` and `--tested` but not `--ci <run-url>` or `--suite`. The script's usage line is `[--suite '<command>'] [--ci <run-url> \| --tested <commit>] [--result <file>]` (merge-card.sh:3). The row's "stands a narrower `--suite` in … when that commit's CI run passed" uses `--suite` without saying what it is. `--ci` now makes merge-card.sh read the run page itself, and it excludes `--tested`. | A closer who calls `merge-card.sh` directly with a narrower `--suite` and has only a CI run URL can't tell from the row that `--ci <run-url>` works. The row mentions only `--tested <commit>`, so they either guess or fall back to the full suite. |
+| 2 | Low | factory/standards/claim-protocol.md:58 | The row says the WARN covers paths "named in its Files to load or criteria". claim.sh:14-15 is narrower. It looks at app paths written in backticks in Files to load, and at test files in the acceptance criteria. | A card that names a non-test path only in its criteria is not warned, although the row suggests it would be. |
+
+Notes:
+- AC1, AC2, AC3 hold against pre-review.sh, merge-card.sh, release.sh and claim.sh argument parsing.
+- AC4: claim-protocol.md 273 lines, INDEX exact; Scripts table complete.
+- Not run: board-scripts.sh, any-tool.sh. The diff of 5b2fecf4 itself not read; current file contents judged against the scripts.
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31; M1 and L2 folded now (coordinator exception to rule 6, 2026-12-31): the `merge-card.sh` row names `--suite` and `--ci`, and claim row 0 names the WARN's two sources.
 
 ## Handoff log
 
