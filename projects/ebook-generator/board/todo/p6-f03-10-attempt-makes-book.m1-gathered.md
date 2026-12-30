@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
 repo: knowledge-repo
 severity: Medium
@@ -98,3 +98,4 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: AC4-AC5 added, round 2 finding 5 (Medium) and 6 (Low) of
   `p6-f03-10-attempt-makes-book` verbatim, by coordinator decision of 2026-12-30; `modules:` gains the app's `generation` and
   its test, and `depends_on` names the chain's open fix card. Not claimed.
+- 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold `generation` ahead of milestone A step 4.
