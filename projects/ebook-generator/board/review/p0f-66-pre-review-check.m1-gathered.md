@@ -4,7 +4,7 @@ title: "Pre-review check follow-ups: chain diff base, quoted-string test, lockfi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md]
 depends_on: [p0f-66-pre-review-check]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T01:05:45+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-66-pre-review-check.m1-gathered — Pre-review check follow-ups
@@ -112,3 +114,4 @@ Gathered from `p0f-66-pre-review-check` rounds 1 and 2 (round 1 FAIL on two High
   `package.json`, (b) names every line a hit starts on (once per line), (d) strips git's tab after a spaced
   path, and git runs with `--no-optional-locks` (header says so). `implementer.md` step 6's chain excuse line
   removed. Tests: `factory/scripts/tests/pre-review.sh` 361 ok, 0 failures (332 before this card; 18 of the new ones failed first) under /bin/bash 3.2.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). AC1-AC6 done: chain-tip diff base, every (b) hit, lockfile with its package.json, index untouched, odd paths; tests/pre-review.sh 361 ok, 0 failures
