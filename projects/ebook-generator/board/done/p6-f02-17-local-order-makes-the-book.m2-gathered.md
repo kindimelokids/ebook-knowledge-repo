@@ -4,7 +4,7 @@ title: "Local order: two live copies of composition.ts, AC2's short wait, rechec
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/rendered.ts]
 depends_on: [p6-f02-17-local-order-makes-the-book.m1-gathered]
 milestone: A
@@ -161,3 +161,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). ready for review round 1; head e3bfb63, CI run 52749641891 success
 - coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52749641891
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: merged as `3b47667` by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, empty AI keys, suite `npx tsc --noEmit` and `test/orders-local-make.test.ts` with the Chrome page-test skip pattern of m1: 36 of 36), exit 0.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to done/. round 1 PASS
