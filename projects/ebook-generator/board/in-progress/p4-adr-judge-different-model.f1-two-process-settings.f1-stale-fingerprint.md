@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint
 title: "Recompute ADR 0015's judge fingerprint whenever any of its inputs changes, a probe or live-call id included, so a re-pointed alias never keeps the old pass"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr-part2.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-adr-judge-different-model.f1-two-process-settings
 depth: 2
 source: review of p4-adr-judge-different-model.f1-two-process-settings round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T00:22:44+0530
+branch: 
 ---
 
 # p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint — fix surviving finding: stale-fingerprint
@@ -114,3 +114,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: created by split.sh from p4-adr-judge-different-model.f1-two-process-settings round 2 (depth 2).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
