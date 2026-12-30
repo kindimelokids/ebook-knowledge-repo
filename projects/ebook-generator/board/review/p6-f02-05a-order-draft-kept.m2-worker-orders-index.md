@@ -4,7 +4,7 @@ title: "The worker's start-up reaches orders through its .tsx-free server.ts, wh
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders/server.ts, ebook-app/src/modules/orders/index.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered, p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule, p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-31T02:41:05+0530
 branch: card/p6-f02-05a-order-draft-kept.m2-worker-orders-index
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-order-draft-kept.m2-worker-orders-index — The worker reaches orders through its public interface
@@ -126,3 +128,4 @@ the worker's run path, stop: record it in the handoff log and release to `todo/`
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `87a0d16`: OK, all checks passed; the card's tests 19 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): test-first: `e91921d` adds `test/worker-entry.test.ts:150`, which failed on origin/master's code with `the worker's start-up did not reach orders through its server.ts: ... orders/orders.ts ...`; `87a0d16` adds `src/modules/orders/server.ts`, makes `orders/index.ts` re-export it (`export *`) beside the screens, and points `NATIVE_FILE` at it. No other file under `src/modules/orders/` changed, no ui-kit change, no importer of `orders/index.ts` changed, no `.tsx` hook on the worker's path. Residual for the closer: module-map row 7 still says the server entry is "planned, not yet built, by" this card; `module-map.md` is outside this card's `modules:`, so it is left for the closure or a map pass.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). round 1: AC1-AC3 test-first; card tests 19/19 pass; CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52841515530 on 87a0d16; tier full (xhigh)
