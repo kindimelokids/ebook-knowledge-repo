@@ -4,7 +4,7 @@ title: "Lay out a reference / case book in its theme on A4: title bars, one page
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f02-17-local-order-makes-the-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -260,3 +260,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: Medium 2, Medium 3 and Lows 4-5 filed verbatim as `p6-f05-04-lay-out-case-book.m2-running-head-width`, `.m3-chapter-title-overflow-target`, `.m4-band-limit-and-cell-gap-tests`; Medium 3 also recorded in `p6-f05-09-attempt-makes-every-type` §Handoff log as a known input. Branch `card/p6-f05-04-lay-out-case-book` (head `ff25f06`) left unmerged for the chain (split-code-cards.md).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 FAIL; split to .f1; follow-ups filed
