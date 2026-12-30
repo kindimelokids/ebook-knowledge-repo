@@ -49,6 +49,13 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 - [ ] AC4 — Finding 4 (Low): the stage rule (`checking` covers render, free checks and judge; `files` covers the PDF put in the library;
   `ready` once succeeded) is written in the plan's `status` row, where `p6-f03-13` and `p6-f03-10` AC4 read it. It agrees with feature-03 AC1
   and p6-f03-11 AC5.
+- [ ] AC5 — Medium 1 of `p6-f03-17c-render-in-worker` round 1 (2026-12-30), verbatim:
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | `tests/f03-generation/startup.test.ts:59` (pending); board `todo/p6-f03-12-attempts-to-the-callers-policy.md` | The author's warning that the pending start-up suite will now stop at the render check is written only in this card's handoff log. `p6-f03-12` will un-pend that suite and owns its AC5/AC6, but its card does not mention the check. Its `modules:` also hold neither `tests/f03-generation/startup.test.ts` nor `test/helpers/worker-stub-entry.ts`, so it cannot make the fix itself. Nothing on `p6-f03-11` covers it either. The hand-off is not enough. | I spawned the real entry on the trial merge exactly as `startup.test.ts` does (cwd the repo root, `NODE_ENV=test`, no `RENDER_*`). It exits 1 with "The renderer cannot start: RENDER_TYPST_PATH is not set ... RENDER_FONT_DIR is not set". When `p6-f03-12` un-pends the suite, its AC5/AC6 test fails with "exited with 1 before it was ready", whatever `generation` does. Fixing it needs a test file outside that card's modules. The AC5 IMAGE_PROVIDER test still passes, because the images settings are read first. Route: a follow-up card, or a coordinator edit adding the test file and the stub entry to `p6-f03-12`'s `modules:` with a hand-off line. |
+
+  Coordinator decision (owner-delegated, 2026-12-30): the planner gives the un-pending card (p6-f03-12, or a new card after this one) both `ebook-app/tests/f03-generation/startup.test.ts` and `ebook-app/test/helpers/worker-stub-entry.ts`, with an AC that the suite starts the worker through the stub entry with stub `RENDER_*` settings.
 
 ## Files to load
 
@@ -78,3 +85,4 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer): filed from `p6-f03-08-attempt-policy-tests` round 2 findings 1-4. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (coordinator decision, owner-delegated): AC5 adds Medium 1 of the `p6-f03-17c-render-in-worker` round 1 verdict (PASS, 2026-12-30), routed here because this card holds `ebook-app/tests/f03-generation`; `p6-f03-12`'s `modules:` are unchanged.
