@@ -78,6 +78,19 @@ the field is tested on the form and the draft alone.
 
 ## Pre-flight
 
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (§Implementation card) on 2026-12-30, 1 item fixed
+  (below: the `KNOWN` entry). Walked: full suite run; one test per AC, named after it; tests committed first (65ffccf
+  before b3223ad); no bug fix, so no regression test; diff only in declared modules (pre-review (a)); `orders/index.ts`
+  exports unchanged, `asKept`/`fromStored` internal to `orders`; the form keeps its fields on a refusal (AC3 test); no
+  dead code (`withPagesIn09` replaced by `asKept`, `grep -rn withPagesIn09 src test tests` finds 0); no new dependency.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/order-form-app.test.ts:418` (field below the topic, `class="in"`, label "Author name"); `test/orders-form-complete.test.ts:224` (kept trimmed, `draftOf` shows it), `:235` (pre-card draft reads ''); `test/order-form-app.test.ts:334` (reopened order shows it, trimmed) | yes |
+  | AC2 | `test/orders-form.test.ts:40` (`emptyForm().author === ''`); `test/order-form-app.test.ts:418` (`value=""` on `/new`), `:349` (unknown order opens with it empty); nothing read from `accounts` (`git diff origin/master -- src` has no `accounts`) | yes |
+  | AC3 | `test/orders-form.test.ts:164` (`checkForm` names `author`), `:178` (`parseForm` refuses no author / not text); `test/orders-form-complete.test.ts:245` (`orders.draft` refuses '' and spaces, check not run, form kept); `test/order-form-app.test.ts:442` (en, hi: `goOn` refused, `[data-error=author]`, other fields kept, then goes on) | yes |
+  | AC4 | `test/languages.test.ts:56` and `test/order-form-app.test.ts:432` (words from `languages`, Hindi Devanagari); `test/order-form-app.test.ts:144` (360 px, en and hi, the topic step with the new field: no sideways scroll); `test/rendered-words.test.ts` (no English word on the Hindi form in any state, incl. the author error) | yes |
+
 - [x] 2026-12-30, `factory/scripts/pre-review.sh` on `card/p6-f02-18-author-name-on-the-form` at 7964f51 (base b15f7f7):
 
   ```
