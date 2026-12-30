@@ -4,7 +4,7 @@ title: "The map and ADR 0002 catch up with generation's own steps: generation_st
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/plans/feature-05-book-types.md, projects/ebook-generator/board/todo/p6-f05-09-attempt-makes-every-type.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker, p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: side
@@ -187,3 +187,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af (round 1 PASS, folds; coordinator exception to rule 6): Medium 2: the `jobs` row's responsibility sentence no longer says "resumable steps"; `p6-f05-09-attempt-makes-every-type.md` line 35 and `plans/feature-05-book-types.md` line 95 say the step is `generation`'s own. Medium 3: `modules:` gains `architecture/account-deletion.md` (AC3 edited lines 38, 51 and 111 of it; nothing else held it, as the reviewer checked), and the two files of Medium 2. Low 4: the new tests are named `AC4`-`AC8` after this card's criteria (`test/generation.test.ts`). Low 5: the `generation` row's two `9156ba0` statements re-cited to `a7e123f`, where both still hold. Medium 1 -> `p6-f03-10-attempt-makes-book.m2-long-chapter-cuts`. ADR 0002 not edited.
 - Closure: Passed (round 1 `VERDICT: PASS`, 3 Mediums and 2 Lows), 2026-12-30. Mediums 2-3 and Lows 4-5 folded (coordinator exception to rule 6); Medium 1 -> `p6-f03-10-attempt-makes-book.m2-long-chapter-cuts`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `fb9681f` on the app's master, branch head `ecb17a9`. coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52810391594
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS
