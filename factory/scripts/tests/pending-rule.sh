@@ -66,6 +66,10 @@ uncovered() {
   [ "$agent" = test-writer ] || return 0
   files="$(git -C "$app" diff --name-only --no-renames --diff-filter=A "$base...$head" -- tests 2>/dev/null)" \
     || { echo "$id: cannot read the diff $base...$head in $app"; return; }
+  if [ -z "$files" ] && git -C "$app" merge-base --is-ancestor "$head" "$base" 2>/dev/null; then
+    echo "$id: $head is already in $base, so the diff $base...$head is empty and checked nothing; for a merged card use --base <merge>^1 --head <merge>"
+    return
+  fi
   local pend; pend="$(git -C "$app" show "$head:tests/PENDING" 2>/dev/null | awk '!/^[[:space:]]*(#|$)/{print $1}' | sed 's|/$||')"
   printf '%s\n' "$files" | grep -E '\.test\.ts$' | while IFS= read -r f; do
     dir="$(dirname "$f")"
@@ -83,6 +87,11 @@ EOP
 }
 
 fail=0
+# app_fetch <app repo>: fetch origin without a prompt or a stall (no passphrase, no host-key question)
+app_fetch() {
+  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh} -o BatchMode=yes -o ConnectTimeout=20" \
+    git -C "$1" fetch -q origin
+}
 # expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
 # defect line matches the ERE, so a self-test passes only for the defect it plants.
 expect() {
@@ -206,6 +215,23 @@ git -C "$A" checkout -q master; git -C "$A" merge -q --no-ff -m merge nol 2>/dev
 expect "self-test (a): a merge commit is checked as <merge>^1 .. <merge>"     "$(uncovered "$A" master^1 master tf-1 "$T/kr")" \
   'only:^tf-1: the diff adds a suite under tests/s1 '
 
+git -C "$A" checkout -q -b ren base; mkdir -p "$A/tests/moved"; git -C "$A" mv tests/old/old.test.ts tests/moved/old.test.ts
+pend '' "$A/tests/PENDING"; git -C "$A" add -A; git -C "$A" commit -q -m ren
+expect "self-test (a): a suite moved into a new directory needs a line there"  "$(uncovered "$A" base ren tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/moved '
+expect "self-test (a): a card already merged into the base fails, not ok"      "$(uncovered "$A" master nol tf-1 "$T/kr")" \
+  'only:^tf-1: .*already in master'
+expect "self-test (a): a merged card with its merge range is still checked"    "$(uncovered "$A" master^1 master tf-1 "$T/kr")" \
+  'only:^tf-1: the diff adds a suite under tests/s1 '
+# app_fetch must not prompt: an ssh stub records what it is given
+printf '#!/bin/sh\necho "prompt=$GIT_TERMINAL_PROMPT args=$*" > "%s/ssh-seen"\nexit 1\n' "$T" > "$T/ssh-stub"; chmod +x "$T/ssh-stub"
+git -C "$A" remote add origin ssh://example.invalid/x.git
+GIT_SSH_COMMAND="$T/ssh-stub" app_fetch "$A" > /dev/null 2>&1
+seen="$(cat "$T/ssh-seen" 2>/dev/null)"
+want=no; case "$seen" in ("prompt=0 args="*BatchMode=yes*ConnectTimeout=*) want=yes ;; esac
+expect "self-test: the app fetch runs with prompts off and ssh in batch mode" \
+  "$([ "$want" = yes ] || echo "ssh saw: ${seen:-nothing}")" none
+
 # --- the real board and app --------------------------------------------------------
 expect "LEFTOVERS is empty: no tests/PENDING line is exempt from (b)"            "$LEFTOVERS" none
 # pending_at <ref>: tests/PENDING of the app at <ref> in $T/pending-real, or a defect line when it cannot be read
@@ -215,7 +241,7 @@ pending_at() {
 if ! git -C "$APP" rev-parse --git-dir > /dev/null 2>&1; then
   expect "the app repo is at $APP" "$APP: not a git repository (set FACTORY_APP_ROOT)" none
 else
-  git -C "$APP" fetch -q origin 2> /dev/null || echo "note: could not fetch the app's origin; using the origin/master already here"
+  app_fetch "$APP" 2> /dev/null || echo "note: could not fetch the app's origin; using the origin/master already here"
   out="$(pending_at origin/master)"
   [ -n "$out" ] || out="$(leftovers "origin/master:tests/PENDING" "$T/pending-real" "$ROOT" "$LEFTOVERS")"
   expect "app origin/master: no tests/PENDING line names a card in done/" "$out" none

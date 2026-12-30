@@ -33,10 +33,10 @@ Its Lows 3-6 are here, verbatim. It depends on the `.f1` card, which also holds 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 3, verbatim: "| 3 | Low | board/review/p0f-63-...m1-gathered.md AC6 and AC4 | AC6 says that in the same change as the check, no PENDING line names a done card. The card shipped a two-pair exemption instead. The ACs were not amended to match, and the owner delegation is only the author's log line. | A later reader taking AC6 literally sees two lines still naming done cards on a closed PASS card. The deviation is documented, and the real run is green with f1 filed. |" (Done: the card's closure notes AC6 and AC4 as met by the exemption, `.f1` and `.f2`. Nothing to change in `pending-rule.sh`; the reviewer confirms the closed card says so.)
-- [ ] AC2 — Finding 4, verbatim: "| 4 | Low | factory/scripts/tests/pending-rule.sh:66 and :221 | Two blind spots in (a). First, I removed `--no-renames` in a scratch copy and all 24 self-tests still passed (rc 0), so that flag is untested. A card that moves an existing suite into a new directory shows as R, not A, and is skipped. Second, `--card` run on an already-merged branch with the default base `origin/master` gives an empty diff and prints `ok`. | A test-first card that renames `tests/a/x.test.ts` to `tests/b/x.test.ts` with no `tests/b` line passes (a). A reviewer who runs `--card p6-f03-08-attempt-policy-tests` on a merged card without `--base <merge>^1 --head <merge>` sees a green line that checked nothing. The reviewer-code item does name the merged-card flags. |"
-- [ ] AC3 — Finding 5, verbatim: "| 5 | Low | factory/scripts/tests/pending-rule.sh:211 | The unconditional `git fetch -q origin` has no timeout or `GIT_TERMINAL_PROMPT=0`/ssh `BatchMode`. The app origin is an ssh URL. | A session without a loaded ssh key could stall for a passphrase while running the script suite. This is the same behaviour as `chain_fetch` in lib.sh, but the fetch here is on the default path of a script the README says to run every time. |"
-- [ ] AC4 — Finding 6, verbatim: "| 6 | Low | board/todo/...f2-done-id-rule-and-index-row.md (Out of scope), factory/agents/test-writer.md:70-71 | f2 rules out `test-writer.md`. That file says \"each implementer card removes its own id, and the one that leaves none deletes the line\", with no done-id clause. | After f2 lands, the three agent and standard files say one thing and `test-writer.md` another. A reader of `test-writer.md` alone keeps a done id on the line. |" `test-writer.md` gets the same done-id wording as `implementer.md` after `.f2` (an id whose card is in `done/` is removed by whichever implementer card next edits the line).
+- [x] AC1 — Finding 3, verbatim: "| 3 | Low | board/review/p0f-63-...m1-gathered.md AC6 and AC4 | AC6 says that in the same change as the check, no PENDING line names a done card. The card shipped a two-pair exemption instead. The ACs were not amended to match, and the owner delegation is only the author's log line. | A later reader taking AC6 literally sees two lines still naming done cards on a closed PASS card. The deviation is documented, and the real run is green with f1 filed. |" (Done: the card's closure notes AC6 and AC4 as met by the exemption, `.f1` and `.f2`. Nothing to change in `pending-rule.sh`; the reviewer confirms the closed card says so.)
+- [x] AC2 — Finding 4, verbatim: "| 4 | Low | factory/scripts/tests/pending-rule.sh:66 and :221 | Two blind spots in (a). First, I removed `--no-renames` in a scratch copy and all 24 self-tests still passed (rc 0), so that flag is untested. A card that moves an existing suite into a new directory shows as R, not A, and is skipped. Second, `--card` run on an already-merged branch with the default base `origin/master` gives an empty diff and prints `ok`. | A test-first card that renames `tests/a/x.test.ts` to `tests/b/x.test.ts` with no `tests/b` line passes (a). A reviewer who runs `--card p6-f03-08-attempt-policy-tests` on a merged card without `--base <merge>^1 --head <merge>` sees a green line that checked nothing. The reviewer-code item does name the merged-card flags. |"
+- [x] AC3 — Finding 5, verbatim: "| 5 | Low | factory/scripts/tests/pending-rule.sh:211 | The unconditional `git fetch -q origin` has no timeout or `GIT_TERMINAL_PROMPT=0`/ssh `BatchMode`. The app origin is an ssh URL. | A session without a loaded ssh key could stall for a passphrase while running the script suite. This is the same behaviour as `chain_fetch` in lib.sh, but the fetch here is on the default path of a script the README says to run every time. |"
+- [x] AC4 — Finding 6, verbatim: "| 6 | Low | board/todo/...f2-done-id-rule-and-index-row.md (Out of scope), factory/agents/test-writer.md:70-71 | f2 rules out `test-writer.md`. That file says \"each implementer card removes its own id, and the one that leaves none deletes the line\", with no done-id clause. | After f2 lands, the three agent and standard files say one thing and `test-writer.md` another. A reader of `test-writer.md` alone keeps a done id on the line. |" `test-writer.md` gets the same done-id wording as `implementer.md` after `.f2` (an id whose card is in `done/` is removed by whichever implementer card next edits the line).
 
 ## Files to load
 
@@ -52,7 +52,16 @@ Its Lows 3-6 are here, verbatim. It depends on the `.f1` card, which also holds 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on <date>, <n> items fixed.
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | nothing to change in `pending-rule.sh`; the closed `.m1-gathered` card is for the reviewer to check | yes |
+| AC2 | self-tests: a suite moved into a new dir fails without a line; `uncovered` on an already-merged branch (head an ancestor of base, empty diff) now fails, naming `--base <merge>^1 --head <merge>`; the merge range still checks | yes |
+| AC3 | `app_fetch`: `GIT_TERMINAL_PROMPT=0`, ssh `BatchMode=yes`, `ConnectTimeout=20`; self-test with an ssh stub | yes |
+| AC4 | `test-writer.md` §Never now carries the done-id clause, wording as `implementer.md` | yes |
+
+Tests (/bin/bash 3.2): `pending-rule.sh` rc 0 (new self-tests written first; the merged-card one failed first), `any-tool.sh` rc 0.
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on 2026-12-31, 0 items fixed.
 
 ## Review
 

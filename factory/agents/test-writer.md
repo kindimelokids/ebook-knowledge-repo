@@ -68,4 +68,5 @@ right reason, before any implementation exists.
 - Leave the suite out of `tests/PENDING`, or edit `package.json` or a shared helper to keep a failing suite
   from turning `npm test` red. Master must stay green by the `tests/PENDING` line alone.
 - Edit the `tests/PENDING` line after this card closes: each implementer card removes its own id, and the one that
-  leaves none deletes the line.
+  leaves none deletes the line; an id whose card is in `done/` is removed by whichever implementer card next edits
+  the line (`implementer.md` §Method 5).
