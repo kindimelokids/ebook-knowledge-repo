@@ -4,7 +4,7 @@ title: "The case plan counts the answer key at 0.14 a chapter for MCQs alone or 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts, projects/ebook-generator/prototypes/page-fit]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
@@ -123,3 +123,4 @@ Round 1 follow-ups (coordinator 2026-12-31): High 1 fixed; Medium 2 and Lows 3, 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m1-key-pages-by-kind` (base `ab55a0d`, head `157600a`; tests `2bdb02a`, code `157600a`); measured rows in knowledge repo `5751b22c`. The measuring script (`measure_key_kinds.py`, page-fit's `pf/` on `card/p4-03-page-fit.m2-gathered`) was run from a scratch copy and not committed (no code in this repo; the app's prototype folder is outside `modules:`); README §AC1 gives its recipe. Choices, owner-delegated 2026-12-31: recommended option: rows in a new `ac1_key_by_kind.csv`, not appended to round 1's `ac1_extras.csv` (its rows stay round 1's own, as §Re-run it says); per chapter rounded to the hundredth from 6 chapters, page-fit's convention (QnA only 0.1164 → 0.12; 38 chapters gave 0.1205, the same 5 pages at ceil). README held at 300 lines by joining header lines.
   **Residual risks:** the sample's answer key prints MCQ letters only, no explanation; the case writer requires each MCQ's explanation (parent's AC3), so if `layout` prints explanations in the key, an MCQ key is longer than measured and the plan short by up to its difference (not this card's: `layout`). English case page only, as page-fit (Hindi key unmeasured). Paid calls: none. Keys: none read.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book.m1-key-pages-by-kind head 157600a; CI run 52851628635 Success; rows in knowledge repo 5751b22c
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/. round 1 FAIL: fixing H1, folding M2, L3, L4
