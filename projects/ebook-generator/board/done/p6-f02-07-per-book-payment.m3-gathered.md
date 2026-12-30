@@ -4,7 +4,7 @@ title: "Per-book payment m3: a waiting entry's dead letter, billing before the p
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: side
@@ -105,3 +105,4 @@ Notes: Scope: c969741..2b9fc3b, 4 files, all in `modules:`. Not a chain card (`c
 ## Closure
 
 Passed round 1; round 1 Medium/Lows are `.m4-gathered` (a `depends_on` of `p6-f02-11`); merged at 56639cc
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. round 1 PASS; findings to .m4-gathered
