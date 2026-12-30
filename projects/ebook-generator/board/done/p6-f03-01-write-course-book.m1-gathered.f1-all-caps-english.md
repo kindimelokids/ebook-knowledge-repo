@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english
 title: "A text in ALL-CAPS English passes the writer language check: the ALL-CAPS rule leaves it no counted letters"
 phase: 6
 agent: implementer
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -178,3 +178,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 closed by split. Fix card `.f1-all-caps-code-only` filled in (finding verbatim, reproduction, the coordinator's owner-delegated AC). Mediums 2-4 gathered verbatim into `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered`; Medium 2 left as recorded (coordinator: same shape as the accepted `IF AND OR फ़ंक्शन`). AC1 and AC3 met (round 2 notes); AC2 carried by the fix card. Merge item unticked: not merged under split-code-cards rule 1, `chain.sh --may-merge` exit 2 (open: `.f2-code-in-extras`, `.f3-masking-test`, `.f1-all-caps-english.f1-all-caps-code-only`). Branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` pushed at 3ed7475. HANDOFF chain line updated.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to done/. round 2 split into 1 fix card(s)
