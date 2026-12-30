@@ -43,8 +43,10 @@ Do not load artifact bodies. You route work; you do not evaluate content.
    reviewer before assigning new work: a fresh session or agent of any tool (one way to do
    it, in Claude Code: a subagent, through the `Agent` tool).
 4. **Triage findings** — Critical/High go back to the author's session;
-   Medium/Low become new cards in `todo/` on code, and entries in the known-issues list on a
-   document ([review-loop.md](../standards/review-loop.md#follow-up-cards)). A round-2 FAIL **splits**: each
+   Medium/Low become entries in the known-issues list on a product document card (its gate is
+   Research, Spec, Design, Architecture, Plan, or Prototype before its code is planned), and new
+   cards in `todo/` on any other card: code, a factory script, and a factory document card too
+   ([review-loop.md](../standards/review-loop.md#follow-up-cards)). A round-2 FAIL **splits**: each
    surviving Critical/High becomes its own card via `split.sh`, and the parent
    closes with the scope that passed. At decomposition depth 2 the finding is
    accepted and recorded instead. Never start a round 3, and **never park a card
