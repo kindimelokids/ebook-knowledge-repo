@@ -3,6 +3,9 @@
 
     python3 attempt-summary.py [DIR] > attempt-summary.md        # DIR holds attempt-runs.csv and attempt-events.csv; default: this folder
 
+When DIR also holds parallel-runs.csv (p6-f03-10-attempt-makes-book.m3-parallel-writes: the attempt writing and drawing several at a
+time, its fake adapters waiting calls.csv's per-call times), a last section adds those runs up the same way.
+
 No measurement is made here. Every figure is a column of the two csv files, a figure of ../ai-cost/calls.csv (stage `premium-en`,
 book `course-workbook-premium-en`, the one measured English Premium Course book), or the spec's 30 minutes, and the arithmetic is
 printed beside it. A real adapter's time is a call count of the fake run times a per-call time from calls.csv; a real picture's time
@@ -170,3 +173,35 @@ for r in csv.DictReader(open(here.parent / 'ai-cost' / 'calls.csv')):
 hi_units = {r['unit'] for r in csv.DictReader(open(here.parent / 'ai-cost' / 'calls.csv')) if r['book'] == 'course-workbook-premium-hi' and r['step'] == 'write'}
 hi_first = statistics.mean(hi_by['outline']) + 46 * (len(hi_by['write']) / len(hi_units)) * statistics.mean(hi_by['write'])
 print(f'- Hindi (course-workbook-premium-hi, same calls.csv): outline {statistics.mean(hi_by["outline"]):.1f} s + 46 x {len(hi_by["write"]) / len(hi_units):.2f} x {statistics.mean(hi_by["write"]):.1f} s = {hi_first:.0f} s = {m(hi_first)} min of first writes, before any picture. Per call, not the app\'s writer: `UNVERIFIED` for the app.')
+
+# ---- p6-f03-10-attempt-makes-book.m3-parallel-writes: several at a time, the fakes waiting the real per-call times
+par = d / 'parallel-runs.csv'
+if par.exists():
+    prow = list(csv.DictReader(open(par)))
+    print('\n## Several at a time, with the real per-call times waited (`parallel-runs.csv`, card p6-f03-10-attempt-makes-book.m3-parallel-writes)\n')
+    print('The app writes its parts, makes its pictures and writes each run of rewrites `concurrency` at a time; the fake text AI waits')
+    print('`delay_*_ms` before each answer (calls.csv\'s means: outline, each write call, each judge call), the picture adapter `delay_picture_ms`')
+    print('on top of the placeholder\'s drawing. So `total` is the attempt\'s measured wall time with those per-call times; a wall time is a')
+    print('stage\'s first call start to its last call end, added over the gaps between renders. Seconds.\n')
+    print('| Case | k | Delays outline / write / judge / picture ms | Renders | Pages per render | Writes (first + later) | Text calls | Judge calls | First writes wall | Pictures wall | Rewrites wall | Judge wall | Renders s | Total s (min) | Outcome |')
+    print('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+    for r in prow:
+        ok = 'ok' if r['outcome'] == 'succeeded' else r['outcome'][:60]
+        print(f"| {r['case']} | {r['concurrency']} | {r['delay_outline_ms']} / {r['delay_write_ms']} / {r['delay_judge_ms']} / {r['delay_picture_ms']} | {r['renders']} | {r['render_pages'].replace(';', ', ')} | {int(r['chapters']) + 1} + {r['rewrite_calls']} | {r['text_adapter_calls']} | {r['judge_adapter_calls']} | {r['first_writes_wall_s']} | {r['pictures_wall_s']} | {r['rewrites_wall_s']} | {r['judge_wall_s']} | {r['render_sum_s']} | {r['total_s']} ({m(f(r, 'total_s'))}) | {ok} |")
+    print('\nCalls a part in these runs (text calls less the outline, over the writes): ' + ', '.join(
+        f"{r['case']} {(int(r['text_adapter_calls']) - 1) / (int(r['chapters']) + 1 + int(r['rewrite_calls'])):.2f}" for r in prow) + '; calls.csv\'s pipeline: ' + f'{PER_PART:.2f}.\n')
+    print('### N2 with the parts several at a time\n')
+    print('`p max` = the seconds a picture may take, k at a time, for the attempt to end within 30 minutes: (1800 - (total - pictures wall)) / ceil(46 / k);')
+    print('a run whose pictures waited `delay_picture_ms` shows what such a wave takes.\n')
+    print('| Case | k | Total less pictures s (min) | p max s |\n|---|---|---|---|')
+    for r in prow:
+        k = int(r['concurrency']) if r['concurrency'] not in ('-', '') else 6
+        rest = f(r, 'total_s') - f(r, 'pictures_wall_s')
+        print(f"| {r['case']} | {k} | {rest:.0f} ({m(rest)}) | {(N2_S - rest) / -(-46 // k):.1f} |")
+    k = 6
+    waves = -(-46 // k)
+    print(f'\nThe arithmetic at k = {k} ({waves} waves of parts), real per-call times, `UNVERIFIED` calls a part for the app\'s writer:\n')
+    for label, cpp in ((f'{PER_PART:.2f} calls a part (calls.csv\'s pipeline)', PER_PART), ('1.0 call a part', 1.0), ('3 calls a part in every wave (a bound: the writer asks at most 1 + MORE_CALLS = 3 times, `writer/index.ts`)', 3.0)):
+        fw = OUT_S + waves * cpp * WRITE_S
+        print(f'- First writes, {label}: {OUT_S:.1f} + {waves} x {cpp:.2f} x {WRITE_S:.1f} = {fw:.0f} s = {m(fw)} min (one at a time: {OUT_S + 46 * cpp * WRITE_S:.0f} s = {m(OUT_S + 46 * cpp * WRITE_S)} min).')
+    print(f'- The judge is still one chapter after another (`validator/judge.ts`, outside this card\'s modules): 45 x {JUDGE_S:.2f} = {45 * JUDGE_S:.0f} s a check round.')

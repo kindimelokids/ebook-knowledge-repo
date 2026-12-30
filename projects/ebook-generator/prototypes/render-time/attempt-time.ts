@@ -6,11 +6,20 @@
 // APP: a copy of ebook-app master (c036cb06, `git archive`) with node_modules; TYPST: the pinned 0.15.1 binary (its sha256 is
 // checked here and by the app's `checkEngine`); FONTS: the folder holding the course theme's font files; OUT: where runs.csv
 // and events.csv go.
-// CASE: NAME[:BIAS[:FAILCHAPTER[:PAGES[:CHAPTERS[:RUNS]]]]]
+// CASE: NAME[:BIAS[:FAILCHAPTER[:PAGES[:CHAPTERS[:RUNS[:CONCURRENCY]]]]]]
 //   BIAS         the fake writer writes BIAS x the words it is asked for (default 1); it drives how many fit renders the attempt needs.
 //   FAILCHAPTER  the fake judge fails this chapter (from 0) on its first call, so one check round runs (default none, "-").
 //   PAGES, CHAPTERS  the order: pages ordered (default 300) and the outline's chapters (default 45, Premium's cap K).
 //   RUNS         how many times to run the case (default 1).
+//   CONCURRENCY  `generation`'s concurrency, the parts written and pictures made at once (default "-": none passed, the app's own
+//                default; an app before p6-f03-10-attempt-makes-book.m3-parallel-writes ignores it and goes one at a time).
+//
+// Per-call delays (p6-f03-10-attempt-makes-book.m3-parallel-writes), in ms, each 0 by default: FAKE_OUTLINE_MS, FAKE_WRITE_MS (each
+// text call but the outline and the judge's: a first write, a rewrite, and the writer's own retries), FAKE_JUDGE_MS (each judge call
+// of a chapter), FAKE_PICTURE_MS (each picture, on top of the placeholder's drawing). The fake adapter waits that long before it
+// answers, so the stages' wall times show how the calls overlap. With any delay or a concurrency, rows go to parallel-runs.csv and
+// parallel-events.csv (the columns of attempt-runs.csv, then the concurrency, the delays and each stage's wall time); without,
+// to attempt-runs.csv and attempt-events.csv as before.
 //
 // What is real and what is fake. Real: `generation`'s attempt and queue handler (the one a worker runs), `writer` (its prompts,
 // schema checks and retries), `ai-text`'s `createAiText` (schema check, metering rows), `images` (its database rows, blob store and
@@ -32,7 +41,14 @@ import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 
 const [APP, TYPST, FONTS, OUT, ...CASES] = process.argv.slice(2);
-if (!CASES.length) throw new Error('usage: node attempt-time.ts APP TYPST FONTS OUT NAME[:BIAS[:FAILCHAPTER[:PAGES[:CHAPTERS[:RUNS]]]]]...');
+if (!CASES.length) throw new Error('usage: node attempt-time.ts APP TYPST FONTS OUT NAME[:BIAS[:FAILCHAPTER[:PAGES[:CHAPTERS[:RUNS[:CONCURRENCY]]]]]]...');
+const msOf = (name: string): number => {
+  const v = Number(process.env[name] ?? 0);
+  if (!Number.isFinite(v) || v < 0) throw new Error(`${name} must be milliseconds, 0 or more`);
+  return v;
+};
+const DELAYS = { outline: msOf('FAKE_OUTLINE_MS'), write: msOf('FAKE_WRITE_MS'), judge: msOf('FAKE_JUDGE_MS'), picture: msOf('FAKE_PICTURE_MS') };
+const wait = (ms: number) => (ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve());
 for (const key of ['DEEPSEEK_API_KEY', 'AI_API_KEY', 'AI_LIVE', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY']) {
   if (process.env[key]) throw new Error(`${key} must be empty: this run makes no AI call.`);
 }
@@ -121,6 +137,7 @@ function fakeText(opts: { bias: number; failChapter: number | null; chapters: nu
   return async (request: Json) => {
     const t0 = performance.now();
     try {
+      await wait(request.purpose === 'judge' ? DELAYS.judge : request.purpose === 'outline' ? DELAYS.outline : DELAYS.write);
       if (request.purpose === 'judge') {
         const r = await judge(request);
         timer.judge += performance.now() - t0;
@@ -147,15 +164,17 @@ const header = [
   'rewrite_calls', 'rewrite_s', 'free_checks_calls', 'free_checks_s', 'judge_calls', 'judge_s', 'save_and_other_s',
   'text_adapter_s', 'text_adapter_calls', 'judge_adapter_s', 'judge_adapter_calls', 'image_adapter_s', 'image_adapter_calls', 'outcome',
 ].join(',');
-const runsCsv = join(OUT, 'attempt-runs.csv');
-const eventsCsv = join(OUT, 'attempt-events.csv');
+const parallel = Object.values(DELAYS).some((ms) => ms > 0) || CASES.some((c) => !['', '-'].includes(c.split(':')[6] ?? ''));
+const parallelHeader = [header, 'concurrency', 'delay_outline_ms', 'delay_write_ms', 'delay_judge_ms', 'delay_picture_ms', 'first_writes_wall_s', 'pictures_wall_s', 'rewrites_wall_s', 'judge_wall_s'].join(',');
+const runsCsv = join(OUT, parallel ? 'parallel-runs.csv' : 'attempt-runs.csv');
+const eventsCsv = join(OUT, parallel ? 'parallel-events.csv' : 'attempt-events.csv');
 mkdirSync(OUT, { recursive: true });
-if (!existsSync(runsCsv)) writeFileSync(runsCsv, header + '\n');
+if (!existsSync(runsCsv)) writeFileSync(runsCsv, (parallel ? parallelHeader : header) + '\n');
 if (!existsSync(eventsCsv)) writeFileSync(eventsCsv, 'case,run,seq,kind,detail,start_s,dur_s,load1\n');
 
 const q = (v: unknown): string => `"${String(v).replaceAll('"', '""')}"`;
 
-async function once(name: string, run: number, o: { bias: number; failChapter: number | null; pages: number; chapters: number }) {
+async function once(name: string, run: number, o: { bias: number; failChapter: number | null; pages: number; chapters: number; concurrency: number | null }) {
   const testPg = await startTestPg();
   db.connect(testPg.url);
   const blobDir = mkdtempSync(join(tmpdir(), 'p4-30-blobs-'));
@@ -190,6 +209,7 @@ async function once(name: string, run: number, o: { bias: number; failChapter: n
       make: async (input: Json) => {
         const start = performance.now();
         try {
+          await wait(DELAYS.picture);
           return await place.make(input);
         } finally {
           timer.image += performance.now() - start;
@@ -210,6 +230,7 @@ async function once(name: string, run: number, o: { bias: number; failChapter: n
     enqueue: async (_n: string, payload: Json) => void enqueued.push(payload),
   };
   const gen = await generation.createGeneration({
+    ...(o.concurrency === null ? {} : { concurrency: o.concurrency }),
     now: Date.now,
     jobs,
     writer: {
@@ -262,6 +283,22 @@ async function once(name: string, run: number, o: { bias: number; failChapter: n
     later.length, s3(sum(later)), of('free-checks').length, s3(sum(of('free-checks'))), of('judge').length, s3(sum(of('judge'))), s3(total - accounted),
     s3(timer.text), timer.textCalls, s3(timer.judge), timer.judgeCalls, s3(timer.image), timer.imageCalls, q(outcome),
   ];
+  if (parallel) {
+    // A stage's wall time: from its first call's start to its last call's end, between two renders, added over the gaps between renders
+    const starts = renders.map((r) => r.start);
+    const gapOf = (e: { start: number }) => starts.filter((t) => t <= e.start).length;
+    const wall = (list: { start: number; dur: number }[]) => {
+      const gaps = new Map<number, { from: number; to: number }>();
+      for (const e of list) {
+        const g = gaps.get(gapOf(e)) ?? { from: Infinity, to: -Infinity };
+        gaps.set(gapOf(e), { from: Math.min(g.from, e.start), to: Math.max(g.to, e.start + e.dur) });
+      }
+      return [...gaps.values()].reduce((a, g) => a + g.to - g.from, 0);
+    };
+    const firstParts = [...first, ...of('back-cover').filter((e) => e.start < firstRender)];
+    const laterParts = [...later, ...of('back-cover').filter((e) => e.start >= firstRender)];
+    row.push(o.concurrency ?? '-', DELAYS.outline, DELAYS.write, DELAYS.judge, DELAYS.picture, s3(wall(firstParts)), s3(wall(of('picture'))), s3(wall(laterParts)), s3(wall(of('judge'))));
+  }
   appendFileSync(runsCsv, row.join(',') + '\n');
   appendFileSync(
     eventsCsv,
@@ -282,8 +319,9 @@ async function once(name: string, run: number, o: { bias: number; failChapter: n
 const enqueuedPictures = (status: Json | null): string => String(status?.images?.total ?? '?');
 
 for (const spec of CASES) {
-  const [name, bias = '1', fail = '-', pages = '300', chapters = '45', runs = '1'] = spec.split(':');
+  const [name, bias = '1', fail = '-', pages = '300', chapters = '45', runs = '1', concurrency = '-'] = spec.split(':');
   for (let run = 1; run <= Number(runs); run++) {
-    await once(name, run, { bias: Number(bias), failChapter: fail === '-' ? null : Number(fail), pages: Number(pages), chapters: Number(chapters) });
+    const at = concurrency === '-' || concurrency === '' ? null : Number(concurrency);
+    await once(name, run, { bias: Number(bias), failChapter: fail === '-' ? null : Number(fail), pages: Number(pages), chapters: Number(chapters), concurrency: at });
   }
 }

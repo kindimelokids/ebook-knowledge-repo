@@ -134,3 +134,38 @@ The judge calls of a check round are counted in `judge s`; a round that fails a 
 - Each rewrite takes 22.5 s of that, each further render 20.9 s (mean) to 41.9 s (highest): with 10 rewrites and 3 renders the picture budget is 9.2 s a picture (2 renders over the first, at the mean).
 - The picture budget is 0 at 31 rewrites with 1 render (no further renders counted).
 - Hindi (course-workbook-premium-hi, same calls.csv): outline 11.8 s + 46 x 1.56 x 23.1 s = 1669 s = 27.8 min of first writes, before any picture. Per call, not the app's writer: `UNVERIFIED` for the app.
+
+## Several at a time, with the real per-call times waited (`parallel-runs.csv`, card p6-f03-10-attempt-makes-book.m3-parallel-writes)
+
+The app writes its parts, makes its pictures and writes each run of rewrites `concurrency` at a time; the fake text AI waits
+`delay_*_ms` before each answer (calls.csv's means: outline, each write call, each judge call), the picture adapter `delay_picture_ms`
+on top of the placeholder's drawing. So `total` is the attempt's measured wall time with those per-call times; a wall time is a
+stage's first call start to its last call end, added over the gaps between renders. Seconds.
+
+| Case | k | Delays outline / write / judge / picture ms | Renders | Pages per render | Writes (first + later) | Text calls | Judge calls | First writes wall | Pictures wall | Rewrites wall | Judge wall | Renders s | Total s (min) | Outcome |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bias0.627 | 6 | 9200 / 15101 / 1184 / 0 | 1 | 301 | 46 + 0 | 137 | 45 | 363.316 | 12.001 | 0.000 | 53.355 | 19.216 | 458.350 (7.6) | ok |
+| bias1 | 6 | 9200 / 15101 / 1184 / 0 | 3 | 410, 275, 302 | 46 + 54 | 101 | 45 | 121.092 | 9.280 | 166.662 | 53.365 | 47.760 | 408.734 (6.8) | ok |
+| bias1-check3 | 6 | 9200 / 15101 / 1184 / 0 | 5 | 410, 275, 302, 304, 302 | 46 + 56 | 103 | 90 | 121.174 | 10.130 | 197.144 | 106.760 | 174.880 | 622.680 (10.4) | ok |
+| bias0.627-pic30 | 6 | 9200 / 15101 / 1184 / 30000 | 1 | 301 | 46 + 0 | 137 | 45 | 363.836 | 351.957 | 0.000 | 53.382 | 290.980 | 1073.017 (17.9) | ok |
+
+Calls a part in these runs (text calls less the outline, over the writes): bias0.627 2.96, bias1 1.00, bias1-check3 1.00, bias0.627-pic30 2.96; calls.csv's pipeline: 1.49.
+
+### N2 with the parts several at a time
+
+`p max` = the seconds a picture may take, k at a time, for the attempt to end within 30 minutes: (1800 - (total - pictures wall)) / ceil(46 / k);
+a run whose pictures waited `delay_picture_ms` shows what such a wave takes.
+
+| Case | k | Total less pictures s (min) | p max s |
+|---|---|---|---|
+| bias0.627 | 6 | 446 (7.4) | 169.2 |
+| bias1 | 6 | 399 (6.7) | 175.1 |
+| bias1-check3 | 6 | 613 (10.2) | 148.4 |
+| bias0.627-pic30 | 6 | 721 (12.0) | 134.9 |
+
+The arithmetic at k = 6 (8 waves of parts), real per-call times, `UNVERIFIED` calls a part for the app's writer:
+
+- First writes, 1.49 calls a part (calls.csv's pipeline): 9.2 + 8 x 1.49 x 15.1 = 189 s = 3.2 min (one at a time: 1043 s = 17.4 min).
+- First writes, 1.0 call a part: 9.2 + 8 x 1.00 x 15.1 = 130 s = 2.2 min (one at a time: 704 s = 11.7 min).
+- First writes, 3 calls a part in every wave (a bound: the writer asks at most 1 + MORE_CALLS = 3 times, `writer/index.ts`): 9.2 + 8 x 3.00 x 15.1 = 372 s = 6.2 min (one at a time: 2093 s = 34.9 min).
+- The judge is still one chapter after another (`validator/judge.ts`, outside this card's modules): 45 x 1.18 = 53 s a check round.

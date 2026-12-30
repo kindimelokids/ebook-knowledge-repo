@@ -6,6 +6,7 @@
 3. [Renders per attempt](#renders-per-attempt) — counted in the app's fit loop
 4. [Does a Premium book fit N2?](#does-a-premium-book-fit-n2) — the arithmetic, render only, before the speed fix
 5. [A whole Premium attempt, after the speed fix](#a-whole-premium-attempt-after-the-speed-fix) — card `p4-premium-attempt-time-measured`: every stage, the answer on N2
+   Several at a time (card `p6-f03-10-attempt-makes-book.m3-parallel-writes`, 2026-12-31): [parallel.md](parallel.md) — the attempt again, 6 at a time; N2 now holds if a real picture takes about 2 min or less
 6. [Files and how to run them](#files-and-how-to-run-them)
 7. [Not measured](#not-measured)
 
@@ -262,6 +263,7 @@ the section above), and a measured real picture time (`p4-09`).
 | `ablate.sh`, `trace.py` | The cause experiment, byte-identical check, layout iterations from `--timings`; `ablate.csv` |
 | `attempt-time.ts` | The whole Premium attempt through `generation`'s handler on fake adapters, each stage timed; `attempt-runs.csv`, `attempt-events.csv` |
 | `attempt-summary.py` | Adds up those two csv files and `../ai-cost/calls.csv` into `attempt-summary.md` (no measurement) |
+| `parallel-runs.csv`, `parallel-events.csv` | `attempt-time.ts` with a CASE's concurrency and the fakes' per-call waits (`FAKE_*_MS`): [parallel.md](parallel.md) |
 | `traces.jsonl` | `trace.py`'s reading of the 101-, 302-page and bench `--timings` traces (the hand-made variants before `ablate.sh`; their loads are those `uptime` printed then) |
 
 ```sh
