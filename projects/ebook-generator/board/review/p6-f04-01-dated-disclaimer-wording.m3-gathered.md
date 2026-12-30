@@ -82,7 +82,24 @@ OK pre-review p6-f04-01-dated-disclaimer-wording.m3-gathered: all checks passed
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical, High or Medium findings. | – |
+
+Notes:
+- Scope: one file, `test/instrumentation.test.ts` (+23 lines), the declared module. `npx tsc --noEmit` clean. The m3 test passed 5 of 5 runs; the whole file 3 of 3. Full suite not run.
+- Timing is deterministic: `register()` runs synchronously up to `await databaseUrl()`, the `await` yields to the microtask queue, and the test sets `APP_MODE=production` in the next synchronous statements. No timer, I/O or scheduler involved.
+- Mutant 1 (`mode: 'local'` hard-coded at the guard) and Mutant 2 (`.catch(() => {})` on the guard) each fail the test with "Missing expected rejection".
+- Unmutated: passes, rejects with /draft/, and asserts no draft warning was printed.
+- Cleanup: the `finally` block restores the `console.warn` mock, awaits `pg.stop()`, and restores or deletes `APP_MODE` and `DATABASE_URL` correctly. No env leaks between tests.
+- Not verified: the card's 35 full-suite failures, and the commit order (pre-review.sh reported passed).
+````
+
 
 ## Handoff log
 
