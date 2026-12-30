@@ -103,7 +103,27 @@ the worker start throws; the next start tries again.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/jobs/adapters/pg-boss/index.ts:98-105 | The repeated backfill still misses an entry that was enqueued in a transaction left open across the start. pg-boss's insert takes `COALESCE("deadLetter", q.dead_letter)` when the statement runs (node_modules/pg-boss/dist/plans.js:3294). An insert that is not yet committed does not block the UPDATE, and the check SELECT cannot see it. This is a different race from finding 3, and the card did not set out to fix it. | On the first start that changes a queue's dead letter, a caller's `db.tx` calls `jobs.enqueue` before `updateQueue` commits and commits after the backfill's last check. Its entry keeps `dead_letter` null. If its retries run out before the next start, it ends `failed` with no copy and no last step. I worked this out from the SQL and did not reproduce it. `billing.events` has retryLimit 5000, so the next start almost certainly repairs it first. |
+| 2 | Low | src/modules/billing/billing.ts:190-192 | The doc comment says that with no pool open when the call begins, `tx` throws before `apply` writes anything. That is untrue when a pool connects while `parseEvent` is waiting. | Probe: with no tx at entry and a pool opened during `parseEvent`, `apply` runs in an independent tx of the new pool and commits. The behaviour is correct, but a reader of the comment would expect a 500. This is wording only. |
+
+Notes:
+- Diff 8e93e16..137791c touches four declared modules; no new dependency. Tests-first order holds.
+- At head: `tsc` exits 0; billing + jobs tests 39/39. At bc683fd: 37 pass / 2 fail, each naming the missing behaviour.
+- AC1: five probes (pool closed or reopened before or during the call; publish failing or succeeding) found no case that answers 200 on a failure.
+- AC2: both reviewer mutants fail the new test.
+- AC3: the 5-pass cap has no normal-operation trip path; the race test is deterministic (5/5) and bounded at 25 s.
+- CI: run page shows Success on head 137791ce75c4…, job "test" in 6m54s.
+````
+
+- Low 2: fixed at close in `19d9c60` (the `inCallersTx` doc comment; wording only), coordinator exception to rule 6, 2026-12-30.
+- Low 1: filed as `todo/p6-f02-07-per-book-payment.m5-gathered`.
 
 ## Handoff log
 
