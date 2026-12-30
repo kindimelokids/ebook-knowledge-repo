@@ -94,7 +94,27 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras`
+- Round 1: FAIL (reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/program-code.ts:64 (`HEADER`), :78 (`withoutNames`), :85 (prose guard) | **English pseudocode that looks like a Python header is dropped whole.** This breaks the two-way rule and the direction's "never the English around it". Before the 3-words-in-a-row prose test runs on a header's body, `withoutNames` removes every word in `PROGRAM_NAMES`. That list includes common English words: `list`, `set`, `number`, `string`, `object`, `array`, `range`, `in`, `is`, `not`, `and`, `or`, `new`, `this`, `function`. One-letter words such as `a` and commas also break the run. As a result, a lowercase English clause that starts with a keyword and ends in `:` is judged code and all its letters are dropped. This is new in d2add99: 9cac5f9, the chain's tip, refused the same inputs. It goes beyond the author's recorded limit ("dropped … when they are short (`for example:` drops two words)"). The dropped clauses below are 4 to 7 words long. The AC2 test only covers header bodies that keep three or more non-keyword words (`if you are not sure, …`, `for each answer you give, …`). | Tested through the writer in a Hindi book (`script: Deva`). **(1) Worksheet:** title "छद्म कोड अभ्यास", instructions "हर पंक्ति को पायथन में लिखें।", English pseudocode items `for each number in the list:`, `if the number is not in the set:`, `if the value is not a number:`, `else:`, `while the list is not empty:`, `for each object in this array:`. Accepted in 1 call at d2add99; refused at 9cac5f9 ("extras.worksheet is not in Hindi"). **(2) MCQs:** 5 Hindi questions with English options such as `if the list is empty:`, `if the number is not in the list:`, `while the string is not a number:`, `with the new string:`, `for each new object:`. Accepted in 1 call at d2add99; refused at 9cac5f9. Single texts dropped from N letters to 0: `if the number is not in the list:` (25→0), `for each new object in this array:` (27→0), `if the string is not a number:` (23→0), `while the range is not set:` (21→0), `with a friend, discuss this:` (22→0), `if you can, try it yourself:` (21→0), `else if nothing matches:` (20→0), `if a and b are equal:` (15→0), `try again later:` (13→0). A Hindi book ships with an English worksheet or English MCQ options. That is the defect this chain exists to refuse. |
+| 2 | Low | src/modules/writer/program-code.ts:67 (`DOTTED_NAME`) | Sentences with no space after the full stop are dropped as property reads. | `Hello.World` (10→0), `Done.Next.Finish` (14→0), `I.e.Explain.Why` (12→0), `Step one.Step two` drops `one.Step`. Unlikely model output, and the English around such a token is still counted. |
+
+Notes:
+- Diff 9cac5f9..d2add99 touches only program-code.ts and writer.test.ts; tests (0df78c4, 146c320) before code (d2add99).
+- `tsc` exit 0 at 146c320 and head. `test/writer.test.ts`: 101/108 at 146c320 (7 new AC1 tests fail), 108/108 at head.
+- AC3: all five mutants killed.
+- AC1 and (a): every realistic Hindi Python/JS accept probe passes at head and was refused at 9cac5f9.
+- (b): 66 English refusal probes; all but findings 1 and 2 keep their English counted. Capitalised headers are not matched (`HEADER` is case-sensitive).
+- (c): checks.ts unchanged since 1fc032b except `CODE_GROUPS`.
+- Residual risks: "short header words are dropped" is understated (finding 1); `x = a == b` is in fact fully dropped; `if x[1:2]:` harmless.
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0; the chain does not merge this round.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
