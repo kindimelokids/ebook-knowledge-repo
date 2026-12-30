@@ -4,16 +4,16 @@ title: "Direction 3: the sample sheet covers topics, versions, attempts, the ove
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: todo
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 milestone: E
 repo: knowledge-repo
-claimed_by: s-Prashants-MacBook-Pro-71328593
-claimed_at: 2026-12-30T15:17:51+0530
+claimed_by: 
+claimed_at: 
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 0
 review_lines: 1
 ---
 
@@ -68,6 +68,11 @@ The card `p3-07-direction-3-money-admin-screens.m2-sample-agreement` passed with
 
 - Reviewer agent: `reviewer-design`
 - Round 1: pending
+
+VERDICT: BLOCKED
+
+Not graded: not run: direction 2 was picked 2026-12-24 (coordinator)
+A verdict that comes later is no round. Paste it below this line as input for the next one.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -77,3 +82,4 @@ The card `p3-07-direction-3-money-admin-screens.m2-sample-agreement` passed with
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: written by a ui-designer agent, for review. Ten findings closed and the class widened per AC2; agree.py 22/22 (631 tests). Residual: Asha's ledger does not sum to her stated 12 + 40 (the sheet says so); B16 rows, A11 progress rows and B09/B11/B17/A10 text edits were checked by script, not looked at one by one. Branch: none (design card, board only).
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). for review
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: not run: direction 2 was picked 2026-12-24 (coordinator)
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to todo/. not run: direction 2 was picked 2026-12-24 (coordinator)
