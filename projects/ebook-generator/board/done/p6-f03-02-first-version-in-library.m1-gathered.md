@@ -4,7 +4,7 @@ title: "library: test the saves that race dropUnmade; the swallowed cleanup erro
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
 depends_on: [p6-f03-02-first-version-in-library, p6-f08-12-download-the-pdf-locally]
 milestone: side
@@ -140,3 +140,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closer): round 1 PASS pasted; Medium 2 folded test first (coordinator exception to rule 6, commit 537abb0); Medium 1 filed as AC5 of `p6-f02-07-per-book-payment.m2-gathered` (module map held by that card).
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closer): Medium 1 resolved by p6-f02-07-per-book-payment.m2-gathered (9b06ff00). The AC5 added there before it closed was left as it was, per the coordinator.
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, narrow suite: tsc, library, library-download-local, generation-one-attempt, orders-local-make; 107 pass, 0 fail) as `b6d3cc48` on the app's master. Medium 2 folded (test first, coordinator exception to rule 6); Medium 1 resolved by `p6-f02-07-per-book-payment.m2-gathered` (9b06ff00).
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to done/. round 1 PASS; M2 folded; M1 resolved by f02-07.m2
