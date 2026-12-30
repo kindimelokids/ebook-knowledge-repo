@@ -32,6 +32,7 @@ figures as `depends_on` on every row (its longest, 54 today, 49 under ADR 0011, 
 | + `ui-kit` per component | 9, 11 | 7 | 26 | 30 | 42 | 72 |
 | + shared test files per feature | 9, 11 | 7 | 26 | 30 | 42 | 72 |
 | `-c`: ADR 0011 + 0013, composition per module, not `composition.ts` whole | 9, 11 | 7 | 26 | 30 | 42 | 72 |
+| `-s`: ADR 0011 + 0013, `p6-f12-08` holding `languages` whole (ADR 0011 Decision 4's rejected option) | 8, 9 | 7 | 26 | 30 | 43 | 72 |
 | Seed upper bound, ADR 0011 (5 edges dropped, nothing checked) | 5, 0 | 7 | 25 | 19 | 32 | — |
 | the same, with `claim.sh` holds | | 7 | 27 | 31 | 44 | — |
 | Seed upper bound, ADR 0011 + 0013 (15 edges dropped) | 15, 0 | 7 | 17 | 18 | 24 | — |
@@ -139,8 +140,9 @@ page is checked whichever lands first.
 ## What still serialises
 
 The 42-card chain (`measure.py -w`): B's layout and library cards (`layout`, `render`, `library`, `ui-kit`); `f08-06 → f02-09`
-(`orders`); C's form cards (`new`, `orders`, the f02 catalogue folder and the shared screen test files); five links on
-`composition.ts` and `src/worker` (`f02-11 → f03-09 → f03-12 → f02-14 → f09-03 → f02-15`, three of them `calls` ties too);
+(`orders`); C's form cards (`new`, `orders`, the f02 catalogue folder and the shared screen test files); the composition
+line `f02-11 → f03-09 → f03-12 → f02-14 → f09-03 → f02-15` (`composition.ts`, `src/worker` on the first four links, the last
+three `calls` ties too) and `f03-14 → f01-06 → f09-04` (`composition.ts` with `orders` and test files, then `src/worker`);
 f03's screens, f09's `billing` line; `f12-07 → f11-01` (`ui-kit`: `f12-07` changes the font stacks, so holds it whole); f11's
 `admin` line and E's end-to-end cards. **No link is a tie through a route folder alone**, so naming route files one by one
 cannot shorten it; nor can composition per module (`-c`), `ui-kit` per component or the shared test files per feature.

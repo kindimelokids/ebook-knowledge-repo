@@ -92,9 +92,9 @@ are not.
 milestone card waits on a later milestone (0, as today). E's admin cards stop waiting on D's word sweep (`f12-08 → f11-01`
 dropped; ADR 0011 Decision 4 keeps every admin word checked).
 
-**What still serialises** (README §What still serialises): `orders`, `billing`, `admin`, `library`, `layout`; five links on
-`composition.ts` and `src/worker` (three also `calls` ties); `f12-07 → f11-01` on `ui-kit`; E's end-to-end cards. No link
-of the 42-card chain is a tie through a route folder alone.
+**What still serialises** (README §What still serialises): `orders`, `billing`, `admin`, `library`, `layout`; seven links
+on `composition.ts`, each also on `src/worker`, `orders` or a test file, or a `calls` tie; `f12-07 → f11-01` on `ui-kit`;
+E's end-to-end cards. No link of the 42-card chain is a tie through a route folder alone.
 
 **Constraints this imposes**
 - No re-moduled card lists `ebook-app/src/app` whole, except under Decision 3. No card edits a root file or a route folder it
@@ -112,7 +112,7 @@ of the 42-card chain is a tie through a route folder alone.
 |---|---|---|
 | Keep `src/app` whole (ADR 0011 Decision 2) | E 46, C 29, D 33 against 42, 26, 30 (E1); five edges then exist only to keep cards off one folder | The re-module pass measures under 3 cards gained on E, or the stop-and-release limit in Revisit when is hit |
 | Name every file, not folders | No link of the 42-card chain is a tie through a route folder alone (E1 `-w`), so it gains nothing; a page and its `actions.ts` change together, so it multiplies stop-and-release | A re-run with a tie through one route folder only on the longest chain |
-| Composition per module (`src/app/composition/<module>.ts`, ADR 0011's rejected `_wiring`) | 42 either way (E1 `-c`): the five composition links also share `src/worker`, and three are `calls` ties; brings back the four open Mediums of the folder read | `src/worker` is split, or a tie through `composition.ts` alone is on the chain |
+| Composition per module (`src/app/composition/<module>.ts`, ADR 0011's rejected `_wiring`) | 42 either way (E1 `-c`): every composition link of the chain also shares `src/worker`, `orders` or a test file, or is a `calls` tie; a folder read brings back ADR 0011's four open Mediums | `src/worker` is split, or a tie through `composition.ts` alone is on the chain |
 | Route groups per feature (`src/app/(f08)/library`) | A code card to move every route, and routes are shared across features (`new`: f02, f05, f09; `orders`: f02, f03, f04, f09), so no feature group can own one; at best it equals the folder split | Most routes come to have one feature only |
 | `ui-kit` per component as well | 42 either way (E1): `f12-07` changes the font stacks, so holds `ui-kit` whole, and that is the one `ui-kit` link left (`f12-07 → f11-01`) | `f12-07`'s font stacks move to one `ui-kit` file, so it no longer holds `ui-kit` whole |
 | Shared screen test files per feature as well | 42 either way (E1); `explore.ts` and `rendered.ts` are code and cannot be split by feature | A re-run with a tie through those files alone on the chain |

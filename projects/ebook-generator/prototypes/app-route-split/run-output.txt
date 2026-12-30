@@ -1,89 +1,250 @@
-before: depends_on only, as the board stands (plans/milestones.md method): 52; claim-time model: 54
-  M1-M3 cards only: 28
-src/app split only: 52; claim-time model: 54; M1-M3 cards only: 28 (drop 0, add 0, whitelisted losses 0; M3 cards with an M4 card upstream: 22)
-  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-04-compose-course-book > f03-05-render-screen-pdf > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f01-04-email-link-sign-in > f01-05-limits-on-link-requests > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-11-characters-show > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-languages per feature, src/app whole (the decision): 47; claim-time model: 50; M1-M3 cards only: 25 (drop 3, add 1, whitelisted losses 133; M3 cards with an M4 card upstream: 20)
-  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-09-notify-by-email-and-in-app > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-languages per feature + src/app per route (round 2 ADR): 47; claim-time model: 50; M1-M3 cards only: 25 (drop 3, add 1, whitelisted losses 133; M3 cards with an M4 card upstream: 20)
-  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-09-notify-by-email-and-in-app > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-languages per feature + ui-kit per component: 47; claim-time model: 50; M1-M3 cards only: 25 (drop 3, add 1, whitelisted losses 133; M3 cards with an M4 card upstream: 20)
-  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-09-notify-by-email-and-in-app > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-all three split (round 2 ui-kit option; no closure proof): 45; claim-time model: 48; M1-M3 cards only: 25 (drop 4, add 4, whitelisted losses 181; M3 cards with an M4 card upstream: 20)
-  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-09-notify-by-email-and-in-app > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-README §Edge list is the derived list: True
-edge list:
-  drop p6-f02-12-order-record -> p6-f03-04-compose-course-book
-  drop p6-f03-15-library-being-made -> p6-f01-04-email-link-sign-in
-  drop p6-f11-09-admin-billing-country -> p6-f04-11-characters-show
-  add  p6-f11-09-admin-billing-country -> p6-f04-12-passed-and-disclaimer-shown
-edge list, as README §Edge list states it:
+# p4-a24-app-route-split-remeasured, 2026-12-30: measure.py (as committed at 78f3ffb2) on a copy of board/ at knowledge-repo 78f3ffb2 (git archive).
+# $ python3 ../prototypes/app-route-split/measure.py -v -w -d   (PYTHONHASHSEED=1; PYTHONHASHSEED=7 gives the same bytes)
+open cards 155; chain to finish each milestone (depth of its deepest card), depends_on | claim-time model
+today: B  9 C 33 D 38 E 51 | B  9 C 33 D 38 E 51; longest 51 | 54; milestone cards waiting on a later one: 0
+src/app per route alone: B  9 C 31 D 36 E 49 | B  9 C 31 D 36 E 49; longest 49 | 49; drop 3, add 3, whitelisted losses 18; waiting on a later milestone: 0; open cards starting earlier: 61
+  f04-02 > f05-02 > f05-04 > f05-06 > f05-07 > f03-15 > f08-04 > f08-05 > f08-06 > f02-09 > f02-10 > f02-11 > f03-09 > f03-12 > f02-14 > f09-03 > f02-15 > f03-13 > f03-14 > f01-04 > f01-05 > f01-06 > f09-04 > f09-05 > f09-07 > f09-08 > f09-09 > f09-10 > f08-07 > f04-12 > f05-11 > f04-11 > f12-05 > f12-06 > f12-07 > f12-08 > f11-01 > f11-03 > f11-04 > f11-05 > f11-06 > f11-07 > f11-08 > f11-09 > f11-10 > f08-09 > f08-10 > f08-11 > f12-09
+ADR 0011 alone (languages per feature): B  7 C 29 D 33 E 46 | B  7 C 29 D 33 E 46; longest 46 | 49; drop 4, add 4, whitelisted losses 95; waiting on a later milestone: 0; open cards starting earlier: 72
+  f04-02 > f05-02 > f05-04 > f03-15 > f08-04 > f08-05 > f08-06 > f02-09 > f02-10 > f02-11 > f02-12 > f03-09 > f03-12 > f02-14 > f09-03 > f02-15 > f03-13 > f03-14 > f01-06 > f01-07 > f09-04 > f09-05 > f09-07 > f09-08 > f09-09 > f09-10 > f08-07 > f04-12 > f04-11 > f12-05 > f12-06 > f12-07 > f12-08 > f11-01 > f11-03 > f11-04 > f11-05 > f11-06 > f11-07 > f11-08 > f11-09 > f11-10 > f08-09 > f08-10 > f08-11 > f12-09
+  upper bound (the seed table: 5 edges dropped, nothing checked): B  7 C 25 D 19 E 32 | with claim.sh holds B  7 C 27 D 31 E 44
+ADR 0011 + src/app per route (ADR 0013): B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  f04-02 > f05-02 > f05-04 > f03-15 > f08-04 > f08-05 > f08-06 > f02-09 > f02-10 > f02-11 > f03-09 > f03-12 > f02-14 > f09-03 > f02-15 > f03-13 > f03-14 > f01-06 > f09-04 > f09-05 > f09-07 > f09-08 > f09-09 > f09-10 > f04-12 > f04-11 > f12-05 > f12-06 > f12-07 > f11-01 > f11-03 > f11-04 > f11-05 > f11-06 > f11-07 > f11-08 > f11-09 > f11-10 > f08-09 > f08-10 > f08-11 > f12-09
+  upper bound (the seed table: 15 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 40
+ADR 0011 + 0013 + ui-kit per component: B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  f04-02 > f05-02 > f05-04 > f03-15 > f08-04 > f08-05 > f08-06 > f02-09 > f02-10 > f02-11 > f03-09 > f03-12 > f02-14 > f09-03 > f02-15 > f03-13 > f03-14 > f01-06 > f09-04 > f09-05 > f09-07 > f09-08 > f09-09 > f09-10 > f04-12 > f04-11 > f12-05 > f12-06 > f12-07 > f11-01 > f11-03 > f11-04 > f11-05 > f11-06 > f11-07 > f11-08 > f11-09 > f11-10 > f08-09 > f08-10 > f08-11 > f12-09
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 40
+ADR 0011 + 0013 + ui-kit + shared test files per feature: B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  f04-02 > f05-02 > f05-04 > f03-15 > f08-04 > f08-05 > f08-06 > f02-09 > f02-10 > f02-11 > f03-09 > f03-12 > f02-14 > f09-03 > f02-15 > f03-13 > f03-14 > f01-06 > f09-04 > f09-05 > f09-07 > f09-08 > f09-09 > f09-10 > f04-12 > f04-11 > f12-05 > f12-06 > f12-07 > f11-01 > f11-03 > f11-04 > f11-05 > f11-06 > f11-07 > f11-08 > f11-09 > f11-10 > f08-09 > f08-10 > f08-11 > f12-09
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 40
+README §Edge list is the derived list of "ADR 0011 alone (languages per feature)": True
+README §Edge list, ADR 0013 is the derived list of "ADR 0011 + src/app per route (ADR 0013)": True
+edge list, ADR 0011 alone (languages per feature):
 | Change | From | To |
 |---|---|---|
-| drop | `f02-12` | `f03-04` |
-| drop | `f03-15` | `f01-04` |
-| drop | `f11-09` | `f04-11` |
-| add | `f11-09` | `f04-12` |
-whitelist, as README §Whitelist states it:
+| drop | `f03-14` | `f01-04` |
+| drop | `f05-07` | `f03-15` |
+| drop | `f05-07` | `f08-04` |
+| drop | `f05-11` | `f04-11` |
+| add | `f03-14` | `f01-06` |
+| add | `f04-12` | `f04-11` |
+| add | `f05-04` | `f03-15` |
+| add | `f05-11` | `f12-05` |
+whitelist, ADR 0011 alone (languages per feature):
 | Card | Loses | Through the dropped edge | That card's Why, the only tie |
 |---|---|---|---|
-| `f03-04` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f03-05` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f03-10` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f03-11` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f03-worker-adapters` | f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f04-02` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f05-02` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` | `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; |
-| `f01-04` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` | `p6-f03-15-library-being-made` is the last open card on `languages`, where this card adds the email's words (plan Risk 1). |
-| `f01-05` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` | `p6-f03-15-library-being-made` is the last open card on `languages`, where this card adds the email's words (plan Risk 1). |
-| `f04-11` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` | `p6-f03-15-library-being-made` is the last open card on `languages`, where this card adds the email's words (plan Risk 1). |
-| `f12-01` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` | `p6-f03-15-library-being-made` is the last open card on `languages`, where this card adds the email's words (plan Risk 1). |
-| `f04-11` | f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09 | `f11-09` → `f04-11` | `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). |
-| `f12-01` | f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09 | `f11-09` → `f04-11` | `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). |
-whitelisted losses 133 each under one dropped edge 133
-    f02-05-top(M1)>f02-08-for(M1): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-08-for(M1)>f02-09-pri(M1): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-09-pri(M1)>f02-10-sen(M1): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-10-sen(M1)>f02-11-pay(M1): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-11-pay(M1)>f02-12-ord(M2): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-12-ord(M2)>f03-09-not(M2): edge src/app
-    f03-09-not(M2)>f03-12-att(M2): edge src/app
-    f03-12-att(M2)>f02-14-dea(M2): edge src/app
-    f02-14-dea(M2)>f09-03-ref(M3): edge src/app
-    f09-03-ref(M3)>f02-15-fai(M3): edge src/app
-    f02-15-fai(M3)>f03-13-pro(M3): edge src/app src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f03-13-pro(M3)>f03-14-rea(M3): edge src/app src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f03-14-rea(M3)>f03-15-lib(M3): edge src/app src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f03-15-lib(M3)>f03-16-eve(M3): edge 
-    f03-16-eve(M3)>f01-06-sig(M3): edge 
-    f01-06-sig(M3)>f01-07-ref(M3): edge src/app src/modules/accounts src/modules/languages/catalogue/f01 src/modules/ui-kit test/accounts.test.ts test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f01-07-ref(M3)>f09-04-ref(M3): edge src/app
-    f09-04-ref(M3)>f09-05-own(M3): edge src/modules/billing
-    f09-05-own(M3)>f09-07-rec(M3): edge src/modules/billing
-    f09-07-rec(M3)>f09-08-bil(M3): edge src/app src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-08-bil(M3)>f09-09-dup(M3): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-09-dup(M3)>f09-10-pen(M3): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-10-pen(M3)>f11-01-adm(M4): edge src/app
-    f11-01-adm(M4)>f11-03-tie(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-03-tie(M4)>f11-04-ord(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-04-ord(M4)>f11-05-adm(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11 src/modules/orders
-    f11-05-adm(M4)>f11-06-own(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-06-own(M4)>f11-07-ove(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-07-ove(M4)>f11-08-boo(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-08-boo(M4)>f11-09-adm(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f11
-    f11-09-adm(M4)>f04-12-pas(M3): added src/app
-    f04-12-pas(M3)>f05-11-cas(M3): edge src/app src/modules/orders
-    f05-11-cas(M3)>f05-04-lay(M3): edge src/modules/languages/catalogue/f05
-    f05-04-lay(M3)>f05-06-lay(M3): edge src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
-    f05-06-lay(M3)>f05-07-lay(M3): edge src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
-    f05-07-lay(M3)>f08-04-dow(M3): edge 
-    f08-04-dow(M3)>f08-05-boo(M3): edge src/app src/modules/languages/catalogue/f08 src/modules/library src/modules/ui-kit
-    f08-05-boo(M3)>f08-06-my-(M3): edge src/app src/modules/languages/catalogue/f08 src/modules/library src/modules/orders src/modules/ui-kit
-    f08-06-my-(M3)>f08-07-rem(M3): edge src/app src/modules/languages/catalogue/f08 src/modules/library
-    f08-07-rem(M3)>f08-09-adm(M4): edge src/app src/modules/languages/catalogue/f08
-    f08-09-adm(M4)>f08-10-adm(M4): edge src/app src/modules/admin src/modules/languages/catalogue/f08
-    f08-10-adm(M4)>f12-05-pub(M3): edge src/app
-    f12-05-pub(M3)>f12-06-cha(M3): edge src/app src/modules/accounts src/modules/languages/catalogue/f12 src/modules/languages/index.ts src/modules/ui-kit
-    f12-06-cha(M3)>f12-07-tit(M3): edge src/app src/modules/ui-kit
-    f12-07-tit(M3)>f12-08-eve(M3): edge src/app
-    f12-08-eve(M3)>f12-09-hin(M4): edge 
-app cards 42 start earlier 34 all open cards earlier 74 of 142
+| f01-04, f01-05 | f02-13, f02-14, f02-15, f03-11, f03-12, f03-13, f03-14, f05-03, f05-05, f05-06, f05-07, f05-08, f05-09, f09-01, f09-03 | `f03-14` → `f01-04` | `p6-f03-14-ready-notice` is the card before this one on `languages`, where this card adds the email's words (plan Risk 1 |
+| f01-01, f01-02, f01-03, f02-09, f02-10, f02-11, f02-12, f02-13, f03-09, f03-15, f03-worker-adapters, f08-04, f08-05, f08-06, f09-02 | f05-03, f05-05, f05-06, f05-07 | `f05-07` → `f03-15` | `p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) o |
+| f04-11, f04-13, f12-01, f12-02, f12-04 | f05-11 | `f05-11` → `f04-11` | `p6-f05-11-case-and-picture-off-sale` (C) is the card before this one on `languages`: |
+whitelisted losses 95 each under one dropped edge 95
+edge list, ADR 0011 + src/app per route (ADR 0013):
+| Change | From | To |
+|---|---|---|
+| drop | `f01-07` | `f09-04` |
+| drop | `f02-12` | `f03-09` |
+| drop | `f03-14` | `f01-04` |
+| drop | `f05-07` | `f03-15` |
+| drop | `f05-07` | `f08-04` |
+| drop | `f05-11` | `f04-11` |
+| drop | `f09-04` | `f09-06` |
+| drop | `f09-10` | `f08-07` |
+| drop | `f12-08` | `f11-01` |
+| add | `f01-06` | `f09-04` |
+| add | `f01-07` | `f09-06` |
+| add | `f02-11` | `f03-09` |
+| add | `f03-14` | `f01-06` |
+| add | `f04-12` | `f04-11` |
+| add | `f05-04` | `f03-15` |
+| add | `f05-11` | `f12-05` |
+| add | `f09-04` | `f08-07` |
+| add | `f09-10` | `f04-12` |
+| add | `f12-07` | `f11-01` |
+| add | `f12-08` | `f08-09` |
+whitelist, ADR 0011 + src/app per route (ADR 0013):
+| Card | Loses | Through the dropped edge | That card's Why, the only tie |
+|---|---|---|---|
+| f08-07, f08-08, f09-04, f09-05, f11-02 | f01-07 | `f01-07` → `f09-04` | `p6-f01-07-refusals-and-sign-out`: this card edits `src/app` and `src/worker` (the worker entry registers the schedules) |
+| f01-01, f01-02, f01-03, f01-04, f01-05, f03-09 | f02-12, f05-03, f05-05, f05-06, f05-07 | `f02-12` → `f03-09` | `p6-f02-12-order-record` is the f02 chain's last card on `src/app` before `p6-f02-14`, which needs this card (plan Risk  |
+| f03-12, f04-03, f04-04, f04-05, f04-06, f04-07, f04-08, f04-09, f04-10, f08-03 | f02-12 | `f02-12` → `f03-09` | `p6-f02-12-order-record` is the f02 chain's last card on `src/app` before `p6-f02-14`, which needs this card (plan Risk  |
+| f01-04, f01-05 | f02-13, f02-14, f02-15, f03-11, f03-12, f03-13, f03-14, f05-08, f05-09, f09-01, f09-03 | `f03-14` → `f01-04` | `p6-f03-14-ready-notice` is the card before this one on `languages`, where this card adds the email's words (plan Risk 1 |
+| f02-09, f02-10, f02-11, f02-12, f02-13, f03-15, f03-worker-adapters, f08-04, f08-05, f08-06, f09-02 | f05-03, f05-05, f05-06, f05-07 | `f05-07` → `f03-15` | `p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) o |
+| f04-11, f04-13, f12-01, f12-02, f12-04 | f05-11 | `f05-11` → `f04-11` | `p6-f05-11-case-and-picture-off-sale` (C) is the card before this one on `languages`: |
+| f09-06 | f09-04 | `f09-04` → `f09-06` | `p6-f09-04-refund-sweep-and-stop`: both edit `src/app`, and 04 is the card before this one on it; through it this card f |
+| f08-07, f08-08 | f09-02, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10 | `f09-10` → `f08-07` | `p6-f09-10` is the card before this one on `src/app` and `languages`, at C's tail; its closure holds `p6-f03-09`, which  |
+| f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10 | f12-04, f12-08 | `f12-08` → `f11-01` | `p6-f12-08-every-word-in-english-and-hindi` (D) is the card before this one on `src/app` and `languages`; through it eve |
+whitelisted losses 149 each under one dropped edge 149
+the seed's upper-bound edges (languages or src/app their only shared modules), each judged for ADR 0011 + 0013:
+| Edge | Verdict | Why |
+|---|---|---|
+| `f03-14` → `f01-04` | dropped | only an ordering on split modules |
+| `f09-03` → `f02-15` | kept | calls what it builds |
+| `f02-12` → `f03-09` | dropped | only an ordering on split modules |
+| `f03-12` → `f03-13` | kept | named in Why |
+| `f05-07` → `f03-15` | dropped | only an ordering on split modules |
+| `f05-11` → `f04-11` | dropped | only an ordering on split modules |
+| `f05-07` → `f08-04` | dropped | only an ordering on split modules |
+| `f09-10` → `f08-07` | dropped | only an ordering on split modules |
+| `f08-07` → `f08-09` | kept | named |
+| `f01-07` → `f09-04` | dropped | only an ordering on split modules |
+| `f09-04` → `f09-06` | dropped | only an ordering on split modules |
+| `f09-06` → `f09-07` | kept | named in Why |
+| `f12-08` → `f11-01` | dropped | only an ordering on split modules |
+| `f04-11` → `f12-05` | kept | still shares modules/languages/index.ts |
+| `f12-07` → `f12-08` | kept | every screen |
+links of the longest chain, ADR 0011 alone (languages per feature):
+    f04-02(B)>f05-02(B): edge src/modules/layout src/modules/render
+    f05-02(B)>f05-04(B): edge src/modules/layout src/modules/render
+    f05-04(B)>f03-15(B): added 
+    f03-15(B)>f08-04(B): edge src/app src/modules/library src/modules/ui-kit
+    f08-04(B)>f08-05(B): edge src/app src/modules/languages/catalogue/f08 src/modules/library src/modules/ui-kit
+    f08-05(B)>f08-06(B): edge src/app src/modules/languages/catalogue/f08 src/modules/library src/modules/orders src/modules/ui-kit
+    f08-06(B)>f02-09(C): edge src/app src/modules/orders
+    f02-09(C)>f02-10(C): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-10(C)>f02-11(C): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-11(C)>f02-12(C): edge src/app src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-12(C)>f03-09(C): edge src/app
+    f03-09(C)>f03-12(C): edge src/app src/worker
+    f03-12(C)>f02-14(C): edge src/app src/worker
+    f02-14(C)>f09-03(C): edge src/app src/worker
+    f09-03(C)>f02-15(C): edge src/app
+    f02-15(C)>f03-13(C): edge src/app src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f03-13(C)>f03-14(C): edge src/app src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f03-14(C)>f01-06(C): added src/app src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f01-06(C)>f01-07(C): edge src/app src/modules/accounts src/modules/languages/catalogue/f01 src/modules/ui-kit test/accounts.test.ts test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f01-07(C)>f09-04(C): edge src/app
+    f09-04(C)>f09-05(C): edge src/modules/billing
+    f09-05(C)>f09-07(C): edge src/modules/billing
+    f09-07(C)>f09-08(C): edge src/app src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-08(C)>f09-09(C): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-09(C)>f09-10(C): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-10(C)>f08-07(C): edge src/app
+    f08-07(C)>f04-12(C): edge src/app src/modules/notifications
+    f04-12(C)>f04-11(D): added src/modules/languages/catalogue/f04
+    f04-11(D)>f12-05(D): edge src/modules/languages/index.ts
+    f12-05(D)>f12-06(D): edge src/app src/modules/accounts src/modules/languages/catalogue/f12 src/modules/languages/index.ts src/modules/ui-kit
+    f12-06(D)>f12-07(D): edge src/app src/modules/ui-kit
+    f12-07(D)>f12-08(D): edge src/app
+    f12-08(D)>f11-01(E): edge src/app
+    f11-01(E)>f11-03(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-03(E)>f11-04(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-04(E)>f11-05(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11 src/modules/orders
+    f11-05(E)>f11-06(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-06(E)>f11-07(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-07(E)>f11-08(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-08(E)>f11-09(E): edge src/app src/modules/admin src/modules/languages/catalogue/f11
+    f11-09(E)>f11-10(E): edge 
+    f11-10(E)>f08-09(E): edge 
+    f08-09(E)>f08-10(E): edge src/app src/modules/admin src/modules/languages/catalogue/f08
+    f08-10(E)>f08-11(E): edge 
+    f08-11(E)>f12-09(E): edge 
+links of the longest chain, ADR 0011 + src/app per route (ADR 0013):
+    f04-02(B)>f05-02(B): edge src/modules/layout src/modules/render
+    f05-02(B)>f05-04(B): edge src/modules/layout src/modules/render
+    f05-04(B)>f03-15(B): added 
+    f03-15(B)>f08-04(B): edge src/modules/library src/modules/ui-kit
+    f08-04(B)>f08-05(B): edge src/modules/languages/catalogue/f08 src/modules/library src/modules/ui-kit
+    f08-05(B)>f08-06(B): edge src/app/library src/modules/languages/catalogue/f08 src/modules/library src/modules/orders src/modules/ui-kit
+    f08-06(B)>f02-09(C): edge src/modules/orders
+    f02-09(C)>f02-10(C): edge src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-10(C)>f02-11(C): edge src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-11(C)>f03-09(C): added src/app/composition.ts src/worker
+    f03-09(C)>f03-12(C): edge src/app/composition.ts src/worker
+    f03-12(C)>f02-14(C): edge src/app/composition.ts src/worker
+    f02-14(C)>f09-03(C): edge src/app/composition.ts src/worker
+    f09-03(C)>f02-15(C): edge src/app/composition.ts
+    f02-15(C)>f03-13(C): edge src/app/orders src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f03-13(C)>f03-14(C): edge src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f03-14(C)>f01-06(C): added src/app/composition.ts src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f01-06(C)>f09-04(C): added src/app/composition.ts src/worker
+    f09-04(C)>f09-05(C): edge src/modules/billing
+    f09-05(C)>f09-07(C): edge src/modules/billing
+    f09-07(C)>f09-08(C): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-08(C)>f09-09(C): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-09(C)>f09-10(C): edge src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-10(C)>f04-12(C): added src/app/orders src/modules/orders
+    f04-12(C)>f04-11(D): added src/modules/languages/catalogue/f04
+    f04-11(D)>f12-05(D): edge src/modules/languages/index.ts
+    f12-05(D)>f12-06(D): edge src/app/api/lang src/modules/accounts src/modules/languages/catalogue/f12 src/modules/languages/index.ts src/modules/ui-kit
+    f12-06(D)>f12-07(D): edge src/app/account src/app/api/lang src/modules/ui-kit
+    f12-07(D)>f11-01(E): added src/modules/ui-kit
+    f11-01(E)>f11-03(E): edge src/app/admin src/app/api/admin src/modules/admin src/modules/languages/catalogue/f11
+    f11-03(E)>f11-04(E): edge src/modules/admin src/modules/languages/catalogue/f11
+    f11-04(E)>f11-05(E): edge src/app/admin/orders src/modules/admin src/modules/languages/catalogue/f11 src/modules/orders
+    f11-05(E)>f11-06(E): edge src/modules/admin src/modules/languages/catalogue/f11
+    f11-06(E)>f11-07(E): edge src/modules/admin src/modules/languages/catalogue/f11
+    f11-07(E)>f11-08(E): edge src/modules/admin src/modules/languages/catalogue/f11
+    f11-08(E)>f11-09(E): edge src/modules/admin src/modules/languages/catalogue/f11
+    f11-09(E)>f11-10(E): edge 
+    f11-10(E)>f08-09(E): edge 
+    f08-09(E)>f08-10(E): edge src/modules/admin src/modules/languages/catalogue/f08
+    f08-10(E)>f08-11(E): edge 
+    f08-11(E)>f12-09(E): edge 
+src/app cards 41 start earlier 39 all open cards earlier 72 of 155
+  route account 4 f01-07 f12-06 f12-07 f12-08
+  route admin 1 f11-01
+  route admin/costs 1 f11-08
+  route admin/orders 4 f08-09 f11-04 f11-05 f11-09
+  route admin/overdue 2 f08-10 f11-07
+  route admin/payments 1 f11-06
+  route admin/prices 1 f11-03
+  route ai.ts 1 f02-05.m1
+  route api/admin 1 f11-01
+  route api/admin/library 1 f08-09
+  route api/admin/orders 1 f11-05
+  route api/admin/payments 1 f11-06
+  route api/admin/prices 1 f11-03
+  route api/auth 4 f01-06 f01-07 f12-07 f12-08
+  route api/lang 4 f12-05 f12-06 f12-07 f12-08
+  route api/library 3 f08-04 f12-07 f12-08
+  route api/payments 5 f02-11 f09-03 f09-10 f12-07 f12-08
+  route billing 3 f09-08 f12-07 f12-08
+  route blob 3 f08-04 f12-07 f12-08
+  route composition.ts 14 f01-06 f02-05.m1 f02-11 f02-14 f02-15 f02-17.m1 f03-09 f03-12 f03-14 f08-04 f08-07 f08-12.m1 f09-03 f09-04
+  route d 3 f08-04 f12-07 f12-08
+  route layout.tsx 3 f12-05 f12-07 f12-08
+  route library 6 f03-15 f08-05 f08-06 f08-07 f12-07 f12-08
+  route library/versions 1 f08-12.m1
+  route link-refused 3 f08-04 f12-07 f12-08
+  route local-ai.ts 1 f02-05.m1
+  route new 8 f02-01.m2 f02-09 f02-10 f02-11 f05-11 f09-08 f12-07 f12-08
+  route new/actions.ts 1 f02-05.m1
+  route new/page.tsx 1 f02-08.m1
+  route notices 3 f03-14 f12-07 f12-08
+  route orders 8 f02-12 f02-15 f02-17.m1 f03-13 f04-12 f09-10 f12-07 f12-08
+  route page-context.ts 3 f12-05 f12-07 f12-08
+  route page.tsx 3 f12-05 f12-07 f12-08
+  route pay 5 f02-11 f09-07 f09-10 f12-07 f12-08
+  route prices 4 f09-06 f09-08 f12-07 f12-08
+  route receipts 3 f09-07 f12-07 f12-08
+  route sign-in 5 f01-06 f01-07 f02-01.m2 f12-07 f12-08
+  route sign-up 3 f01-06 f12-07 f12-08
+  route terms 3 f08-06 f12-07 f12-08
+
+# $ python3 -I ../prototypes/app-route-split/measure.py -c   (composition per module; summary lines)
+open cards 155; chain to finish each milestone (depth of its deepest card), depends_on | claim-time model
+today: B  9 C 33 D 38 E 51 | B  9 C 33 D 38 E 51; longest 51 | 54; milestone cards waiting on a later one: 0
+src/app per route alone: B  9 C 31 D 36 E 49 | B  9 C 31 D 36 E 49; longest 49 | 49; drop 3, add 3, whitelisted losses 18; waiting on a later milestone: 0; open cards starting earlier: 61
+ADR 0011 alone (languages per feature): B  7 C 29 D 33 E 46 | B  7 C 29 D 33 E 46; longest 46 | 49; drop 4, add 4, whitelisted losses 95; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 5 edges dropped, nothing checked): B  7 C 25 D 19 E 32 | with claim.sh holds B  7 C 27 D 31 E 44
+ADR 0011 + src/app per route (ADR 0013): B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 15 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 23 D 27 E 39
+ADR 0011 + 0013 + ui-kit per component: B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 23 D 27 E 39
+ADR 0011 + 0013 + ui-kit + shared test files per feature: B  7 C 26 D 30 E 42 | B  7 C 26 D 30 E 42; longest 42 | 42; drop 9, add 11, whitelisted losses 149; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 23 D 27 E 39
+README §Edge list is the derived list of "ADR 0011 alone (languages per feature)": True
+README §Edge list, ADR 0013 is the derived list of "ADR 0011 + src/app per route (ADR 0013)": True
+
+# $ python3 -I ../prototypes/app-route-split/measure.py -s   (f12-08 keeps languages whole; summary lines)
+open cards 155; chain to finish each milestone (depth of its deepest card), depends_on | claim-time model
+today: B  9 C 33 D 38 E 51 | B  9 C 33 D 38 E 51; longest 51 | 54; milestone cards waiting on a later one: 0
+src/app per route alone: B  9 C 31 D 36 E 49 | B  9 C 31 D 36 E 49; longest 49 | 49; drop 3, add 3, whitelisted losses 18; waiting on a later milestone: 0; open cards starting earlier: 61
+ADR 0011 alone (languages per feature): B  7 C 29 D 33 E 46 | B  7 C 29 D 33 E 46; longest 46 | 49; drop 4, add 4, whitelisted losses 95; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 5 edges dropped, nothing checked): B  7 C 25 D 19 E 32 | with claim.sh holds B  7 C 27 D 31 E 44
+ADR 0011 + src/app per route (ADR 0013): B  7 C 26 D 30 E 43 | B  7 C 26 D 30 E 43; longest 43 | 43; drop 8, add 9, whitelisted losses 131; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 15 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 41
+ADR 0011 + 0013 + ui-kit per component: B  7 C 26 D 30 E 43 | B  7 C 26 D 30 E 43; longest 43 | 43; drop 8, add 9, whitelisted losses 131; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 41
+ADR 0011 + 0013 + ui-kit + shared test files per feature: B  7 C 26 D 30 E 43 | B  7 C 26 D 30 E 43; longest 43 | 43; drop 8, add 9, whitelisted losses 131; waiting on a later milestone: 0; open cards starting earlier: 72
+  upper bound (the seed table: 16 edges dropped, nothing checked): B  7 C 17 D 18 E 24 | with claim.sh holds B  7 C 24 D 28 E 41
+README §Edge list is the derived list of "ADR 0011 alone (languages per feature)": True
+README §Edge list, ADR 0013 is the derived list of "ADR 0011 + src/app per route (ADR 0013)": False
