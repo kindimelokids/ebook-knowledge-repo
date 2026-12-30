@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and rewrite parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T01:39:25+0530
 branch: card/p6-f03-10-attempt-makes-book.m3-parallel-writes
-review_round: 0
+review_round: 1
 review_lines: 1
 ---
 
@@ -127,3 +127,4 @@ The worker passing `settingsFromEnv(env)` to `createGeneration`, and the module 
 - 2026-12-31 planner (re-cut, owner-delegated 2026-12-31: recommended option): AC1 narrowed to the first writes, the pictures and the rewrites, AC4 to `generation`'s own setting (`GenerationDeps.concurrency`, `settingsFromEnv`); `modules:` unchanged. The judge went to `p6-f03-10-attempt-makes-book.m5-parallel-judge`, the worker's wiring and the module-map row to `p6-f03-10-attempt-makes-book.m6-worker-concurrency`, both in `todo/`, both depending on this card. By the 2026-12-31 discovery and pre-review at `5471d85`, the branch meets AC1-AC5 as now written; the AC table above predates the re-cut, so re-run `pre-review.sh --write` before `release.sh ... review`. **Whoever resumes: in ebook-app run `git branch card/p6-f03-10-attempt-makes-book.m3-parallel-writes origin/card/p6-f03-10-attempt-makes-book.m3-parallel-writes` before `worktree.sh create`**, so the worktree starts at `5471d85`, not a fresh branch off master.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `7a788af`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
