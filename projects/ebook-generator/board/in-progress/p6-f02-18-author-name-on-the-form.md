@@ -78,7 +78,21 @@ the field is tested on the form and the draft alone.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] 2026-12-30, `factory/scripts/pre-review.sh` on `card/p6-f02-18-author-name-on-the-form` at 7964f51 (base b15f7f7):
+
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f02-18-author-name-on-the-form: all checks passed
+  ```
+
+  Full `npm test` 667 tests, 648 pass, 0 fail, 19 skipped (master's real-Typst render tests, an environment skip);
+  `tsc --noEmit` 0; `next build` 0. Tests first: 65ffccf (11 unit/draft and 4 browser tests seen failing), then code
+  b3223ad. 1 item fixed before release: a new `props.hint` entry in `KNOWN` broke `test/conditionals.test.ts` (KNOWN
+  lists each conditional once), so the author hint joined the topic hint's entry (7964f51).
 
 ## Review
 
@@ -104,3 +118,11 @@ the field is tested on the form and the draft alone.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to todo/. modules miss test/orders-not-offered-yet.test.ts and test/orders-topic-refusal.test.ts; planner re-cut
 - 2026-12-30 coordinator (re-cut after the first claim stopped; owner-delegated: recommended option): `modules:` adds `test/orders-not-offered-yet.test.ts` (no other open card holds it) and `test/orders-topic-refusal.test.ts` (also held by `p6-f02-17`, which depends on this card, and `p6-f02-05…m1`, which depends on `f02-17`, so ordered). Update both to fill an author where a complete form is meant; do not weaken what they assert.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer, re-claimed after the re-cut, board 1f2f3a76): built on
+  `card/p6-f02-18-author-name-on-the-form` (pushed), released to `review/`. `FormState.author` (string), `emptyForm`
+  starts it empty; `checkForm` names `author` after `topic`; `parseForm` refuses a body with no author string as no
+  form; `orders.draft` keeps it trimmed (`asKept`, which replaces `withPagesIn09`); `draftOf` reads a draft stored
+  without one as '' (`fromStored`, no migration). Field below the topic, `className="in"`, label/hint/error from
+  `languages` (en + hi). The p6-f02-05 and p6-f02-16 suites fill an author wherever they meant a complete form;
+  nothing they assert was weakened (the `parseForm` bad list gained two cases). `tests/f02-quote` and `tests/f02-pay`
+  left as they are, per the coordinator.
