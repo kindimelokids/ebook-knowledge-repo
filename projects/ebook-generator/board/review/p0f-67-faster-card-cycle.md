@@ -4,7 +4,7 @@ title: Cut a simple code card's claim-to-done time from ~45 min to 15-20 min, wi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/pre-review.sh, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/, factory/standards/definition-of-done.md, factory/standards/review-loop.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/templates/task-card.md]
 depends_on: []
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-30T20:05:08+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -196,6 +196,8 @@ Notes:
   Mediums 4 and 5 and Low 6 are follow-up cards (review-loop.md §Follow-up cards), each with its finding word for word:
   `p0f-67-faster-card-cycle.m2-light-tier-module-map`, `.m3-measure-the-cycle`, `.m4-merge-refusal-tests`.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator, owner's word "Seed the card"): seeded from the card
@@ -213,3 +215,4 @@ Notes:
   `p0f-67-faster-card-cycle.m1-index-and-claim-rows` (Medium) for the INDEX and claim-protocol rows.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). pre-flight filled; every factory/scripts/tests file exits 0; AC6 target missed, why recorded
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL: fixing Highs 1-3; Mediums 4-5 and Low 6 filed as cards
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). round 1 Highs 1-3 fixed (tests first 7fe5ea98); Mediums 4-5 and Low 6 filed as .m2-.m4; every factory/scripts/tests file exits 0
