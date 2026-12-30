@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 status: todo
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh]
-depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered]
+depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered, p0f-26-merge-policy-for-split-code-cards.m5-gathered]
 milestone: side
 repo: knowledge-repo
 severity: Low
@@ -42,6 +42,7 @@ card; reviewer `reviewer-code` (factory script checklist).
 - [ ] AC2 — `factory/scripts/tests/chain.sh` checks both causes appear in the refusal of a closed, unmerged chain, in the module refusal and in the dependency refusal; the existing AC6 checks (`reconcile card`, `leave the chain held`) still pass; the whole script passes.
 - [ ] AC3 — No other file changes besides AC4's header comment; the claim.sh header and `claim-protocol.md` are already right (m3-gathered).
 - [ ] AC4 — Finding 4 of `m3-gathered` round 1, header half (a comment-only change to `factory/scripts/chain.sh` lines 25-28): the header puts "a closed card with no branch on origin, branches that diverge" under exit 1 for every option, while `--check-base` exits 2 with `missing origin/card/<id>` for a closed card with no branch, does not examine divergence, and exits 1 only for no git checkout or main not found (when the root's branch is on origin). State exit 1 and exit 2 per option as `split-code-cards.md` §The chain and its tip does. No behaviour changes; `factory/scripts/tests/chain.sh` passes unchanged. Finding verbatim: "The exit-code list says 'the script's header is the reference'. The header puts 'a closed card with no branch on origin, branches that diverge' under exit 1 for every option. The new text, correctly, says `--check-base` exits 2 with `missing origin/card/<id>` and does not examine divergence. The reference it names says the opposite for that option." (the standards side is `.m5-gathered` AC4)
+- [ ] AC5 — Added by `.m5-gathered` AC3 (2026-12-30; it is now a dependency): rule 5 of `split-code-cards.md` no longer has two causes but a table by `merge-card.sh` exit (a reconcile card for a conflict, or a suite that fails only on the merge; a bug card for an install or suite failure that is not the chain's; no card, a HANDOFF note and a word to the owner for exit 4 "git could not make the merge commit", exit 6, exit 7 and exit 1). AC1's two-cause split is widened to follow that table, wording taken from it, and AC2's checks cover each branch of it that the refusal text names. The refusal cannot tell the causes apart before a merge is tried, so it may name the table ("which card to file depends on what `merge-card.sh` stopped on: split-code-cards.md rule 5") instead of listing them.
 
 ## Files to load
 

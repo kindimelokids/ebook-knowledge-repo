@@ -77,7 +77,19 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m3-gather
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (Factory document card) on 2026-12-30, 3 items fixed while checking (rule-2 wording on the undone re-point, rule 6's trigger, the table's exit-5 row).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `reviewer-code.md` §Chain card: the base-check item says a board fault gives exit 1 for both commands, that item governs (no PASS, no finding, bug card made sure of, re-run after it closes); the may-merge item covers exit 2, and exit 1 only after a passed base check. The gate line is restated (`chain.sh <id>` exits 0, or exits 1 on a board fault and the card has a `parent:` or is named as one). `split-code-cards.md` §The base check "A board fault" and rule 1's parenthesis say the same. Read against `chain.sh:50-52` (shared preamble). | yes |
+| AC2 | Held-scope item dropped from the reviewer's list (names rule 2 instead). Rule 2 now names who checks: the closer's handoff log (the `chain.sh` output, step 1 only) and the closer of the bug card, before steps 2-3. | yes |
+| AC3 | Rule 5 has a table by `merge-card.sh` exit (4 conflict, 5 suite/install, 4 merge commit, 6, 7, 1), each with reconcile card, bug card or none, and who resolves it; checked against the header of `merge-card.sh` and `keep`/`after_merge`. `claim-protocol.md` §Claiming a card first step and the exit-3 row carry the split. `chain_merge_advice` change added to the m4 card as AC5, and `.m5` is now m4's dependency. | yes |
+| AC4 | `split-code-cards.md` §The chain and its tip: "This list governs", the header is named as wrong for `--check-base` and as corrected by the m4 card. `chain.sh` not edited. | yes |
+| AC5 | Held scope's last paragraph and `reviewer-code.md` now cite rule 2. `grep -n "rule 1)"` finds neither file. | yes |
+| AC6 | Rule 4's exit 1 says to file the bug card when none exists; rules 2 and 4 describe one HANDOFF line carrying both phrases, each rule appending to it, and the bug card's closer acts on each and deletes it. | yes |
+| AC7 | `--merged` exit-1 list names no git checkout, and that main-not-found arises only while the root's branch is on origin (else exit 0), matching `chain.sh` `merged)`. | yes |
+| AC8 | Rule 3 sends only divergence or a failed ancestry check to rule 6; no checkout or fetch, an unreadable board, and a closed card with no branch on origin each say what to do. Rule 6's trigger lists the ancestry check. | yes |
+| AC9 | Search `grep -rn "split-code-cards\|reviewer-code\|re-point and claim pending\|merge waits\|cannot finish"` over `factory/` and `HANDOFF.md`: no file quotes the changed text; anchors unchanged, so the links in `definition-of-done.md`, `review-loop.md`, `claim-protocol.md` hold. Files edited: the three modules, this card, and the m4 card (AC5 and its `depends_on`, as AC3 directs). Lengths: split-code-cards.md 268, claim-protocol.md 273, reviewer-code.md 136 lines; INDEX entries match the headings. `tests/any-tool.sh` ok. `standards/INDEX.md` not touched; no count drift. | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -91,3 +103,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m3-gather
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m3-gathered round 1 (coordinator's instruction). `depends_on` the m3 card so the text it changed has landed; modules overlap other `todo/` cards on `claim-protocol.md`, none in flight, and `claim.sh` serializes them.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done under owner-delegated 2026-12-30: recommended option (board fault: the base check governs; held-scope checker: the closer's log and the bug card's closer; exit 5 split by whose tests fail; the lost-branch case of rule 3 restores from the local branch or files a bug card). Released to review.

@@ -85,19 +85,24 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] No new dependency without an ADR.
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
-### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0)
+### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0, or exits 1 on a board fault and the card has a `parent:` line or another card names it as `parent:`)
 
 Walk these as well as the card's own section above.
 
 - [ ] **Base check:** from the card's app worktree, `chain.sh --check-base <id>`. Exit 2 is a High
       finding, `missing origin/card/<id>` (a closed card's branch gone from origin) included; exit 1
-      or a fetch warning means it has not run, so no PASS until it exits 0.
+      or a fetch warning means it has not run, so no PASS until it exits 0. Exit 1 from a board fault
+      (a `parent:` naming a card on no column, or links that loop) is also the exit of `--may-merge`
+      below, and this item governs: record the output in Notes, make sure a bug card for the fault
+      exists (file it if not), give no PASS and no finding, and re-run once the bug card has closed
+      (`split-code-cards.md` §The base check, "A board fault").
 - [ ] **May merge:** `chain.sh --may-merge <id>`, after `git pull --rebase` in the knowledge repo. Record
-      its exit and output in the verdict's Notes. Exit 2 (another chain card is open) or 1 (the board
-      cannot be read) means the author closes it unmerged (`split-code-cards.md` §Closing a chain
-      card, rule 1, which covers both); that is not a finding. A `parent:` fault behind an exit 1 is a bug card.
-      Then `chain.sh <id>` fails too and names no open card: check that the author did only the HANDOFF
-      line (held-scope step 1), marked `re-point and claim pending`, and invented no re-point (rule 1).
+      its exit and output in the verdict's Notes. Exit 2 (another chain card is open) means the author
+      closes it unmerged (`split-code-cards.md` §Closing a chain card, rule 1); that is not a finding.
+      Exit 1 here, with the base check at exit 0, is a board fault that came after it: the same
+      rule 1 applies and is not a finding either, and a bug card for it is the author's to file.
+      The held-scope steps (`split-code-cards.md` rule 2) happen at close, after the PASS, so there is
+      nothing to tick for them here; rule 2 names who checks them.
 
 ### End-to-end card (the real app, after the code exists)
 
