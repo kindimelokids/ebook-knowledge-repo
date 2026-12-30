@@ -100,11 +100,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   the rollout order's steps 2 and 3 stated as interleavable (`layout` and `validator` call `diagrams`, so a strict
   "readers, then `diagrams`" could not be built); the writer's line range re-checked at `c6cbc2b` (44-53).
 
+- [x] Round 1 High fixed on 2026-12-30 (owner-delegated 2026-12-30: recommended option): the schema card's strip covers
+  every writer schema that clones a book-schema place at its base (`chapterSchema`, `howToSchema` named, plus the grep
+  rule); how-to row added to the readers table; the strip is no longer handed to the how-to card; prototype extended to
+  how-to steps, tests first (`490e27b8`), 8 pass; the general rule "no writer schema, in JSON or strict mode, contains
+  `diagram`" stated as the schema card's test.
+
 | AC | Evidence | Met |
 |---|---|---|
-| AC1 | ADR 0014 §The diagram data, readers table, row `writer/schemas.ts:44-53`: strip `diagram` and the section's `if`/`then` in the schema card itself, until the writer's own card | yes |
-| AC2 | Same section, **Rollout order** (schema with strip, readers, `diagrams`, writer last; guarantee: 1 first, 4 last) and **The same leak elsewhere** (`caseSchema`, `extrasSchema` by reference: would leak, 1.2 adds nothing there; outline, case outline, back cover: no leak; no how-to writer schema yet, its card must strip; `judge.ts:41` is data) | yes |
-| AC3 | **Strict mode is safe** paragraph and E14; `prototypes/drawn-diagrams/writer-strip.test.mjs`, committed before `writer-strip.mjs` (tests first), 4 pass; with `STRIP_TODAY` the check `assertNoDiagram` throws in JSON and strict mode | yes |
+| AC1 | ADR 0014 §The diagram data, readers table, rows `writer/schemas.ts:44-53` (`chapterSchema`) and `:146-152` (`howToSchema`, how-to branch `95d10b1`): strip `diagram` and its `if`/`then` in the schema card itself, until the writer's own card; the strip covers every writer schema that clones a place, with a grep rule | yes |
+| AC2 | Same section, **Rollout order** (schema with strip, readers, `diagrams`, writer last; guarantee: 1 first, 4 last) and **The same leak elsewhere** (`caseSchema`, `extrasSchema` by reference: would leak, 1.2 adds nothing there; outline, case outline, back cover: no leak; `howToSchema` now stripped by the schema card; picture book: caught by the grep rule; `judge.ts:41` is data) | yes |
+| AC3 | **Strict mode is safe** paragraph and E14; `prototypes/drawn-diagrams/writer-strip.test.mjs`, committed before `writer-strip.mjs` (tests first; how-to tests first in `490e27b8`), 8 pass; with a figure-only strip `assertNoDiagramAnywhere` throws for both writer schemas in JSON and strict mode | yes |
 | AC4 | ADR shape uses `if`/`then`, with the reason and a pointer to `known-issues-adr.md` §ADR 0014 round 2, finding 2; the prototype's first test asserts no `dependentSchemas` | yes |
 
 ## Review
@@ -136,3 +142,5 @@ Notes:
   call `diagrams`; steps 1 and 4 stay first and last. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). AC1-AC4 met; ADR 0014 edited in place
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL: how-to writer strip
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 FAIL (1 High: the how-to writer) recorded; fixed as above; ADR 285
+  lines; how-to writer read read-only at `origin/card/p6-f05-03-write-how-to-book` `95d10b1`. Released to review for round 2.
