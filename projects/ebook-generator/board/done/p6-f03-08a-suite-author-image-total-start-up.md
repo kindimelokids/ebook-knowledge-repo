@@ -4,7 +4,7 @@ title: "Make the f03 suite's image-total check real, give its jobs an author, an
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f03-generation, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: C
@@ -113,3 +113,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906 (test-writer; owner-delegated 2026-12-30: recommended options): branch `card/p6-f03-08a-suite-author-image-total-start-up` at `04b6644`, pushed, not merged. Hand-run command: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f03-generation/**/*.test.ts'`. Expected today: 42 tests, 40 fail (39 on `generation does not export stop(...)`, 1 on `generation.events` not defined by the worker), 2 pass (pre-existing: web start-up tables; unset `IMAGE_PROVIDER` named). Choices taken as recommended: AC1 is a test of its own (a failure names T = 2 → 4, apart from the D2 status test); the worker is spawned as `test/worker-entry.test.ts` does, plain `node <stub entry>` in an empty temp folder (no repo `.env`, no blob folder in the repo), `test/helpers/worker-stub-entry.ts` unchanged; `support.ts`'s world build now lets go of its Postgres and connections when it fails part-way (without it, `attempts.test.ts` hung for good on today's master, since `generation` exists but lacks `stop`, and left a temp folder behind); AC4's "fails on missing `generation` tables" is now "fails on the missing `generation.events` queue", as `p6-f03-17` put the tables on master. Residual risks: the AC1 and AC2 assertions are not reached until `generation` has `stop` and `on` (`p6-f03-11`/`-12`), so they are proved by reading, not by a run that reaches them; CI does not run this suite (`tests/PENDING` skips it); CI run 52751810935 (Success) is the full-suite evidence.
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-b1f31906'. tests on card/p6-f03-08a-suite-author-image-total-start-up 04b6644; CI run 52751810935 Success
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: round 1 PASS; Low 1 folded in `de965a6` (coordinator exception to rule 6), Low 2 no change; merged as app master `a6a01cf`; released to done and cleaned up. `tests/PENDING` still lists `tests/f03-generation` for `p6-f03-11` and `p6-f03-12`.
+- 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: released to done/. round 1 PASS
