@@ -4,7 +4,7 @@ title: "Measure what the stricter judge, book-wide checks and coverage check add
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/quality-check-cost, projects/ebook-generator/architecture/cost-model.md, projects/ebook-generator/architecture/cost-model-quality-checks.md]
 depends_on: [p2-q1-judge-lists-every-error, p2-q2-book-wide-checks, p2-q3-curriculum-and-region]
 milestone: side
@@ -166,3 +166,4 @@ Notes:
   in `todo/`. Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2). round 2 fixes
 - 2026-12-31 architect, round 2 PASS: verdict recorded, findings folded, HANDOFF line added, closed to done.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 2 PASS
