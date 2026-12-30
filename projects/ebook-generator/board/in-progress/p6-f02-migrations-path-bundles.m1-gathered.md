@@ -51,7 +51,14 @@ Source: `p6-f02-migrations-path-bundles` round 1 (PASS), finding 1 (Low), verbat
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `src/instrumentation.ts` `register` doc comment (commit 14a7f9f, +2/-4, comment only): the `new URL('./migrations', import.meta.url)` bundler reason is gone; the true reason (a bundled copy would hold its own `db`) and the "nothing here is relied on from a route" line stay. `grep new URL src` finds none in metering, catalog or content-policy. No code line changed. | Yes |
+
+- Branch `card/p6-f02-migrations-path-bundles.m1-gathered`, head 14a7f9f, cut from origin/master c969741 (no fast-forward needed).
+- `npm test`: 887 tests, 764 pass, 103 skipped (env), 18 fail, 2 cancelled in the full run on a machine at load average 600-900 (timeouts: dev-server start 120 s, test-app starts, SIGINT/SIGTERM timing). All 18 failures were in test/agents-md-untouched, orders-not-offered-yet, orders-topic-refusal, pg-shared, render, worker-entry. Re-run of those six files alone: 115 tests, 96 pass, 0 fail, 0 cancelled, 19 skipped. A comment edit cannot change them.
+- `tsc --noEmit`: exit 0. `npm run build`: exit 0, 0 "Can't resolve".
+- `pre-review.sh`: PASS (a), (b), (d), (e). FAIL (c) "no tests-only commit before the src commit": expected, the card is a comment-only change with no behaviour to test; there is no test to write first.
 
 ## Review
 
