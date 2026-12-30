@@ -4,13 +4,13 @@ title: "Direction 1: the sample sheet covers every screen, and the agreement scr
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 milestone: E
 repo: knowledge-repo
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
+claimed_at: 2026-12-30T20:14:37+0530
 branch: 
 created: 2026-12-23
 ---
@@ -66,3 +66,4 @@ The card `p3-05-direction-1-money-admin-screens.m3-sample-sheet` passed with 8 M
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: not run: direction 2 was picked 2026-12-24 (coordinator)
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to todo/. not run: direction 2 was picked 2026-12-24 (coordinator)
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
