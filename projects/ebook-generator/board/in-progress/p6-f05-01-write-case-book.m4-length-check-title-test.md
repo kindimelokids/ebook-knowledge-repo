@@ -53,7 +53,29 @@ Source: review of `p6-f05-01-write-case-book.m2-case-titles-held` round 1, 2026-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-01-write-case-book.m4-length-check-title-test at `ce501aa` (base `2ff128b`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 1 file(s), 1 pass, 0 fail: `test/writer-case.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-case.test.ts:444` m4 AC1: an existing case's length is checked with its outline title's words, not the title the answer gave (pass, ce501aa) | yes |
+
+  ```
+  pre-review p6-f05-01-write-case-book.m4-length-check-title-test: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-27/p6-f05-01-write-case-book.m4-length-check-title-test
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 1 test file(s) are this card's: test/writer-case.test.ts
+  PASS (t) test/writer-case.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-01-write-case-book.m4-length-check-title-test: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -64,3 +86,5 @@ Source: review of `p6-f05-01-write-case-book.m2-case-titles-held` round 1, 2026-
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Low 2 of `p6-f05-01-write-case-book.m2-case-titles-held` round 1 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: pre-review at `ce501aa`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: AC1 mutant M8 shown killed. With `writeCase`'s judge changed to `lengthVerdict({ title: answer.title, parts: part.parts }, targetWords)` (src/modules/writer/index.ts:194, reverted, not committed), `node --test test/writer-case.test.ts` gave 38 pass, 1 fail: `m4 AC1: an existing case's length is checked with its outline title's words...`; unmutated: 39 pass, 0 fail. The test answers with a 60-word title against a 2-word outline title, once with the target at the outline-title count (one call expected) and once at the answer-title count (asked again, prompt names both counts). GitHub CI for head `ce501aa`: Success, https://github.com/kindimelokids/ebook-app/actions/runs/52830869594
