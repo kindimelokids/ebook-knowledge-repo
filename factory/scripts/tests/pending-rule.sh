@@ -141,6 +141,11 @@ expect "self-test (b): a leftover does not cover another id on its dir"       "$
   'only:^x:3: tests/s1 names done-1, a card in done/ '
 printf 'tests/s1  open-1\n  # indented comment done-1\n\n   \ntests/s2  open-2\n' > "$T/p-b4"
 expect "self-test (b): comments and blank lines are not read"                 "$(leftovers "x" "$T/p-b4" "$T/kr" "")" none
+printf '# header\r\ntests/s1  open-1 done-1\r\ntests/s2  done-2\r\n' > "$T/p-crlf"
+expect "self-test (b): CRLF line endings do not hide a done id in last position" "$(leftovers "x" "$T/p-crlf" "$T/kr" "")" \
+  'only:^x:[23]: tests/s[12] names done-[12], a card in done/ '
+got="$(leftovers "x" "$T/p-crlf" "$T/kr" "" | wc -l | tr -d ' ')"
+expect "self-test (b): CRLF endings give one defect per done id"                "$([ "$got" = 2 ] || echo "got $got defect lines, not 2")" none
 expect "self-test (b): a missing PENDING file fails"                         "$(leftovers "x" "$T/none" "$T/kr" "")" \
   'only:^x: .*no such file'
 
