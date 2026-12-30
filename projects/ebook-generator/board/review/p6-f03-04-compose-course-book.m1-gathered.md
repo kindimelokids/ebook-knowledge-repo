@@ -37,7 +37,7 @@ card: the render card and `p6-f03-10` carry the `compose` signature in their han
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 1 finding 5 (Medium), word for word, below. A **module-map row change**, owned by the architect (the knowledge
+- [ ] AC1 — moved to p6-f03-04-compose-course-book.m2-module-map-row (coordinator 2026-12-30). Round 1 finding 5 (Medium), word for word, below. A **module-map row change**, owned by the architect (the knowledge
   repo's `architecture/module-map.md`, not this card's app code; the coordinator routes it): the `layout` row's interface reads
   `compose(content, format, pictures?) → RenderInput`, where `pictures` is a map of picture bytes by asset id (ADR 0003 Decision 2:
   pictures as bytes, and neither `layout` nor `render` calls `blob-store`), and a place whose picture is not given is drawn as an
@@ -121,7 +121,22 @@ Why Course now composes more (recorded per the brief): the contents need a row f
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/layout/templates/course.ts:150 (ContentsEntry.extras.target); src/modules/render/adapters/typst/book.typ:210-211, 217-218 | Render already draws the contents' extras row itself. It builds the text from `chapter.extras` and links to its own label `<chapter-N-extras>`, which it attaches to the first extra's heading. The new entry field `extras: {text, target}` carries a different target, `chapter-N-extras-<kind>`, that render never labels. The field is redundant today, and its target is not a label render creates. | No failure now, because render does not read the field. A follow-up that draws the row from `entry.extras.target` and does not also label each extra by `id` gets a link to a missing label. Typst's `locate(label)` then errors. AC2 itself is met (the target is "an id the chapter's extras carry"). Fix this in the render follow-up, not here. |
+
+Notes:
+- AC1 graded as moved to `todo/p6-f03-04-compose-course-book.m2-module-map-row`.
+- At 921b4df: `tsc` clean; `layout.test.ts` 49/49. At 004bb71: 3 failures on missing `id` and `extras`. `render.test.ts` at head 30 pass, 26 skipped (no Typst). CI run 52785969995: Success, 1014 tests, 903 pass, 0 fail, 111 skipped.
+- Extras row on the chapter's contents entry is sound against render's contents loop (`book.typ:214-233`); render output unchanged.
+- AC3 alternative reasonable. Mutants for AC2, AC4, AC5 and AC6 each killed.
+- Diff touches only `layout` and `test/layout.test.ts`.
+````
 
 ## Handoff log
 
