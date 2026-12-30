@@ -4,7 +4,7 @@ title: "Re-measure the real render time of 100- to 300-page Course books, find w
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 severity: High
 modules: [projects/ebook-generator/prototypes/render-time, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
@@ -14,7 +14,7 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T19:23:01+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -110,6 +110,8 @@ Notes:
 - `known-issues-adr.md` INDEX matches its 9 headings; `known-issues-rule.sh` passes; files within 300 lines.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: filed from `p6-f05-02-shared-front-pages` round 1, Medium 2 (coordinator's instruction, severity High). `modules:` is the prototype folder the coordinator named. If the card writes AC3's `adr/known-issues-adr.md` or a new ADR file, that file must be added to `modules:` before the card is claimed. Not claimed.
@@ -144,3 +146,4 @@ Notes:
   `:207`) now means §8. L5 "under 2 s" became 1.7-3.1 s. L6 correction to my handoff note above: dropping `typst eval`
   for a single Typst run would change ADR 0003 Decision 5 (accepted), so it needs a superseding ADR, not only a code card.
   The 14.7 min upper band in the note above is replaced by 13.1 min.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 2). round 1 fixes done: High 1 fixed; M2, M3, L4-L6 folded (coordinator exception); awaiting round 2
