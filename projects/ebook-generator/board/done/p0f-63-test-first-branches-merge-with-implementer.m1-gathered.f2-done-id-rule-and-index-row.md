@@ -4,7 +4,7 @@ title: "implementer.md and definition-of-done.md: a done card's id, and every ca
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/agents/implementer.md, factory/standards/definition-of-done.md, factory/INDEX.md]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered]
 milestone: side
@@ -97,3 +97,4 @@ Closure: Passed. L3 folded into this card by the coordinator as an exception to 
 - 2026-12-30: owner-delegated 2026-12-30: recommended option for the wording of Never (own id on close, done id on an edited line, open id on a deleted line). Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). AC1-3 done
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS. L3 folded (coordinator exception to rule 6); M1 and L2 filed as `.m1-gathered`. Closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; L3 folded; M1/L2 to .m1-gathered
