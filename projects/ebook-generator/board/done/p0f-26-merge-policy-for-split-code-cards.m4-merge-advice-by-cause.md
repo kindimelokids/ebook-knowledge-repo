@@ -98,7 +98,7 @@ Notes:
 - Scope: only the three declared modules; claim.sh exit codes unchanged.
 ````
 
-Lows folded (coordinator exception to rule 6, 2026-12-31), test-first: tests c4ffb4bf (8 failed), fix 101bbb59. L1: the advice now names the failing tests for the reconcile card, "file both" when both kinds fail, "fix the cause, then run it again" for exit 1, and the table's exact HANDOFF phrases for exit 7 and exit 1. L2: the dependency refusal now asserts the retained clause too. After the fix: tests/chain.sh 216 ok, 0 failures; tests/merge-card.sh 270 ok, 0 failures (/bin/bash 3.2).
+Lows folded (coordinator exception to rule 6, 2026-12-31), test-first: tests c683abd6 (8 failed), fix c100fb88. L1: the advice now names the failing tests for the reconcile card, "file both" when both kinds fail, "fix the cause, then run it again" for exit 1, and the table's exact HANDOFF phrases for exit 7 and exit 1. L2: the dependency refusal now asserts the retained clause too. After the fix: tests/chain.sh 216 ok, 0 failures; tests/merge-card.sh 270 ok, 0 failures (/bin/bash 3.2).
 
 Closure: Passed. Lows 1-2 folded on this card (coordinator exception, 2026-12-31); no follow-up cards.
 
@@ -110,6 +110,6 @@ Closure: Passed. Lows 1-2 folded on this card (coordinator exception, 2026-12-31
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: `depends_on` gains `.m6-gathered` (finding 4 of its round 1): AC5 reads the table as `.m6-gathered` leaves it, so m6 must be done first. AC5's "a suite that fails only on the merge" is now "tests that fail only on the merge, whichever module" in the table: copy the table, not that phrase. Before correction, AC5 grouped exit 7 and exit 1 with the no-card causes ("no card, a HANDOFF note and a word to the owner for exit 4 ..., exit 6, exit 7 and exit 1"); now exit 7 and exit 1 are "run it again", the note only after the same stop twice.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests bb2a51e2 (16 fail), fix 386412e2; all five test scripts green; released to review/.
-- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded, Lows folded (c4ffb4bf, 101bbb59), closure line.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded, Lows folded (c683abd6, c100fb88), closure line.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; Lows folded
