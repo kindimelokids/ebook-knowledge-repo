@@ -4,15 +4,15 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: High
 modules: [factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T04:21:32+0530
 branch: 
 ---
 
@@ -82,3 +82,4 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
   Proposed modules: those above, plus `factory/scripts/release.sh`. Its release.sh tests already live in `tests/merge-card.sh`.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to todo/. stopped by scope discipline: the ACs need factory/scripts/release.sh, which the card does not declare; re-cut notes are in the handoff log
 - coordinator 2026-12-31: re-cut per the implementer's stop. Added `factory/scripts/release.sh` to modules (findings 1-2: release.sh writes the run URL and its closure line). The throwaway branch is now `ci-scratch/merge-<card-id>`, so the existing workflow runs on it. Removing the `--suite`-needs-`--ci` refusal in both scripts is in scope.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
