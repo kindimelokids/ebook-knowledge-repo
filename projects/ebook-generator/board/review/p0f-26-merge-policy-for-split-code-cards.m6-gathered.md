@@ -5,7 +5,7 @@ phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
 status: review
-modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
+modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m5-gathered]
 milestone: side
 repo: knowledge-repo
@@ -101,7 +101,7 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m5-gather
 | AC9 | Marks added: rule 2 "Who checks", §The base check, rule 3 lost-branch clause (mark moved to its start); HANDOFF §Decisions row 2026-12-30 (HANDOFF is 297 lines) | yes |
 | AC10 | `split-code-cards.md` §Known gaps, listed in its INDEX (283 lines) | yes |
 
-No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no script changed).
+Citer search (finding 7): `git grep -n 'board fault\|passed alone\|suite that fails only\|fails only on the merge\|no review round is spent\|still says' -- factory projects/ebook-generator/board/HANDOFF.md` outside done/ and review/ found the citers `reviewer-code.md` and `claim-protocol.md`, both edited here, and the HANDOFF row. No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no script changed).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -109,7 +109,41 @@ No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no scr
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: PASS, 2026-12-30. Verdict word for word:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/split-code-cards.md:157, :171-173 | The exit-5 reconcile row sends a failing test of any module to a reconcile card. Rule 6 gives that card only "the chain's modules". Its author starts from the tip and merges main in, and that does not say where a fix for another module's test goes. The reviewer-code "Critical by default" list names a diff outside the declared modules. | A test in module X, outside the chain, fails only on the merge. The reconcile card declares only the chain's modules, so fixing X or its test is an undeclared-module diff. Either it fails review, or the card is re-cut and the chain stays held. |
+| 2 | Medium | factory/standards/split-code-cards.md:158 | The exit-5 bug-card row says "main or the install is at fault, not the chain" for three causes. Only "also fails on main alone" supports that. A chain-added test that writes files or moves HEAD makes merge-card.sh exit 5 (merge-card.sh:175-184). So does an install that fails only on the merged tree, such as a lockfile interaction. In both cases the chain is at fault. This is the same flaw as m5 finding 1, for other causes. | A chain adds a test that rewrites a snapshot. The merge exits 5 on "tree changed". The session files a bug card against main, which has nothing to fix. The chain stays held and nobody is assigned. |
+| 3 | Medium | factory/standards/split-code-cards.md:86-88, :232-240; factory/standards/claim-protocol.md:59 | On a board fault the text sends the bug card to be filed, and the chain waits on "the session that closes the bug card". But claim.sh exits 1 for every card that declares a module or a dependency while any `parent:` link is broken (lib.sh:1052-1053 `chain_roots`, claim.sh:56). Nothing says the bug card must declare no modules and no `depends_on`, or that anyone may fix the `parent:` line directly. claim-protocol.md:59 mentions fixing the line only for a refused claim. | The author files the bug card with `modules: [...]`. claim.sh refuses it with exit 1 and the fault is the cause. The reviewed card stays BLOCKED and the chain line says `merge waits on bug card <id>` forever. |
+| 4 | Low | projects/ebook-generator/board/todo/p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause.md:8, :45 | m4 AC5 defines its wording by the table "as .m5-gathered and .m6-gathered left it". Its `depends_on` lists m3 and m5 but not m6. AC5 also still says "a suite that fails only on the merge", where the table now says "tests ... whichever module". | m4 is claimed while m6 is still in review. It copies the table before a round-1 FAIL fix changes it, or copies the older "suite" wording. |
+| 5 | Low | factory/standards/split-code-cards.md:129-130, :140-142 | Rule 4 says the tip is "its own branch" because the card is closed. `--tip` prints the most recently closed card, which may be another one (chain.sh:108-113). Rules 4 and 5 say to merge "the branch/tip `--tip` prints", while merge-card.sh takes a card id and merges the local `card/<id>`. Nothing says to strip `origin/card/`. | A closer whose re-check runs after a later card closed merges "its own branch" and misses the later card's commits. Or it passes `origin/card/<id>` to merge-card.sh as the id and gets exit 1. |
+| 6 | Low | factory/agents/reviewer-code.md:106-107; factory/standards/split-code-cards.md:95-104, :258-271 | reviewer-code says the held-scope steps happen after the PASS and that "rule 2 names who checks them". Rule 2's "Who checks" covers only the exit-1 case (no guessed re-point). Nobody is named for steps 1-3 on the normal exit-2 path. | A closer skips the HANDOFF line or the re-point and no step catches it. claim.sh still holds the scope. Only the "re-point to an open card" bookkeeping is lost. |
+| 7 | Low | projects/ebook-generator/board/review/p0f-26-merge-policy-for-split-code-cards.m6-gathered.md:8, :118, :89-102 | The handoff log says modules "gained" HANDOFF.md and the m4 card file. The frontmatter `modules:` lists only the four original files. The Pre-flight and AC table name no citer search, which definition-of-done.md:147 requires ("The card names the search used"). | A concurrent card on HANDOFF.md or the m4 card is not seen by module exclusivity. A later reader cannot tell which citing files were checked. |
+| 8 | Low | factory/standards/split-code-cards.md:278-283; factory/standards/review-loop.md:259-263; factory/standards/definition-of-done.md:25-26; factory/agents/reviewer-spec.md:64-65 | The Known-gaps exception (AC10) is written only in split-code-cards.md, the card and the HANDOFF row. The four citing files still say a factory document card's Mediums and Lows become cards. | A closer of this card follows definition-of-done.md:25-26, finds no cards filed, and either leaves the item unticked or files the cards anyway. |
+| 9 | Low | projects/ebook-generator/board/todo/p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause.md:74 | The dated correction of m4 AC5 says "not as AC5 first named it" and does not say what AC5 said before. definition-of-done.md:151 asks that a corrected record say what it used to say. | A reader of the m4 log cannot see what was corrected or why. Only the m5 review has the old grouping. |
+| 10 | Low | factory/standards/split-code-cards.md:280-281 | A case the rules do not cover is to be noted "on the HANDOFF chain line". That line exists only while a chain is open (removed after the merge, :181-182). | A session meets a gap in a path with no open chain. No line exists, so the note has no place and the gap is lost. |
+
+Notes:
+- Result: no Critical or High, so PASS. Under AC10 the Mediums and Lows above go into split-code-cards.md §Known gaps (one line each), not into new cards.
+- AC1-AC10: all met. Rule 5's exit-5 split, rule 6's trigger and claim-protocol.md:27 agree, and so does the HANDOFF row item (1). Rule 5's table, claim-protocol.md:61 and definition-of-done.md:56-61 agree with each other.
+- Verified against the scripts:
+  - the `chain.sh` exit lists for `--tip`, `--check-base` and `--merged`, including `--merged` exit 0 without looking for main once the branch is gone from origin and `--check-base` exit 2 for a missing branch;
+  - `merge-card.sh` exits 0, 1, 4, 5, 6 and 7, with the "directory in the way" and "no such branch" causes;
+  - claim.sh exit 1 and 3 for the chain guard in lib.sh;
+  - release.sh:237, where BLOCKED does `rounds-1`.
+- Sizes and indexes:
+  - Line counts: split-code-cards.md 283, claim-protocol.md 273, reviewer-code.md 138, standards/INDEX.md 31, HANDOFF.md 297. All are at most 300.
+  - standards/INDEX.md ~285 and ~270 are within 10% of the real counts.
+  - The INDEX of split-code-cards.md lists all 7 sections with live anchors.
+- Delegated marks: present at rule 2 "Who checks", the base-check board-fault rule, the rule 3 lost-branch clause and rule 5. One 2026-12-30 HANDOFF row covers all five, owner-delegated.
+- Not done: I ran no script tests (read-only role, and no script changed). `chain.sh`'s header still carries the old exit-1 wording until m4 lands, which is out of scope.
+````
+
+Closure: Passed. Findings 1-10 to `factory/standards/split-code-cards.md` §Known gaps (AC10), no new card; no finding is Critical or High. Findings 4 and 7 are also fixed now, a recorded exception, because they make the board itself wrong.
 
 ## Handoff log
 
@@ -117,3 +151,4 @@ No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no scr
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gained `projects/ebook-generator/board/HANDOFF.md` (AC9 row) and the m4 card file (AC8), as the coordinator's brief said; both edited with this log line. Owner-delegated 2026-12-30: recommended option: exit-5 split by "passes on tip alone and on main alone" with the module immaterial; board fault records BLOCKED; exit 1 row gets a remedy and a note after the same stop twice. Known gaps note added (AC10).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: round 1 PASS recorded; findings 1-10 to split-code-cards.md §Known gaps (AC10). Finding 7 fixed: `modules:` now lists HANDOFF.md and the m4 card, and the Pre-flight names the citer search. Finding 4 fixed: m4 `depends_on` gains this card. (Coordinator's instruction; a recorded exception.)

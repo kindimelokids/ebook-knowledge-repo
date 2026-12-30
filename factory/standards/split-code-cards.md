@@ -277,7 +277,16 @@ an ordinary sequence of dependencies and is not one.
 
 Each round of review on this standard found fresh edge cases in rare failure paths, and the returns
 fell. So the review of `p0f-26-merge-policy-for-split-code-cards.m6-gathered` records its Medium and
-Low findings here, one line each, in place of a further card; a High is a card as usual. A session
-that meets a case the rules do not cover stops, notes it on the HANDOFF chain line, and tells the owner.
+Low findings here, one line each (finding numbers are those of that card's round 1), in place of a further card; a High is a card as usual. A session
+that meets a case the rules do not cover stops, notes it on the HANDOFF chain line (finding 10 below), and tells the owner.
 
-- None recorded yet.
+- 1. Medium: a failing test of a module outside the chain goes to a reconcile card whose `modules:` are the chain's, so a fix in that module is an undeclared-module diff; the card is re-cut by the planner.
+- 2. Medium: the bug-card row blames main or the install for every cause, but a chain-added test that rewrites files or moves `HEAD`, or an install that fails only on the merged tree, is the chain's fault; no card owns that.
+- 3. Medium: on a board fault the bug card must declare no `modules:` and no `depends_on`, or `claim.sh` refuses it with exit 1; the text does not say so, nor that the `parent:` line may be fixed directly.
+- 4. Low: `.m4` AC5 named `.m6` without depending on it. Fixed at closing: `depends_on` now lists it.
+- 5. Low: rules 4 and 5 say to merge the branch `--tip` prints, but `merge-card.sh` takes a card id (the local `card/<id>`, no `origin/` prefix), and `--tip` may name a later card than the closer's own.
+- 6. Low: nobody is named to check held-scope steps 1-3 on the normal exit-2 path; `claim.sh` still holds the scope, so only the re-point bookkeeping is at risk.
+- 7. Low: this card's `modules:` omitted HANDOFF.md and the `.m4` card, and its Pre-flight named no citer search. Fixed at closing.
+- 8. Low: `review-loop.md` (follow-up cards), `definition-of-done.md` and `reviewer-spec.md` still say a factory document card's Mediums and Lows become cards; this section is the one exception.
+- 9. Low: the `.m4` log did not say what AC5 said before the correction. Fixed at closing: the log line now says.
+- 10. Low: a case the rules do not cover is to be noted on the HANDOFF chain line, which exists only while a chain is open; with none open, tell the owner and note it in HANDOFF Known gaps.
