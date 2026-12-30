@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-30 by the coordinator session (milestone A code complete: app master `c969741`)
+> Last updated: 2026-12-30 by the coordinator session (milestone A code complete: app master `c969741`); §Next action and §Speed rules by `p0f-65…m2-gathered`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -49,10 +49,9 @@ questions: see §Decisions made since KICKOFF.
 ## Next action
 
 **2026-12-30 (s-…312bee73): `p5-reorder-milestones-b-to-e` done as split.** No `todo/` card waits on a later milestone
-(35 → 0); chains B 10 (was 42), C 33, D 38 (was 47), E 51 (was 48); `plans/milestones.md` has the moves. Round 2 FAIL →
-**next: `.f1-f03-15-waits-on-failed-order`, then `.f2-f08-07-needs-notifications`** (B's `f03-15` and `f08-07` still
-need C's work; planner, reviewer-plan high; fresh reviewers each round). `p5-a22`, `p0f-65…m2`, `p0f-55…m2` now wait on
-`.f2` (shared plans files). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
+(35 → 0); chains B 9 (was 42), C 33, D 38 (was 47), E 51 (was 48), re-measured 2026-12-30 by `p0f-65…m2`; `plans/milestones.md` has
+the moves. Its fix cards `.f1-f03-15-waits-on-failed-order` and `.f2-f08-07-needs-notifications` are done. `p5-a22` and
+`p0f-55…m2` still hold plans files (`depends_on` done; `claim.sh` exit 3 if one is in flight). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
 visitor (lever L2). Owner to decide: accept ADR 0011; split `src/app` per screen (not yet written up). Seeded
 `p0f-67-faster-card-cycle` (owner: a simple card in 15-20 min, every check kept). Coordinator slip to avoid: round-2
 fixes made in `review/` leave `review_round: 1`; release the card back first, and never send round 2 to round 1's reviewer.
@@ -64,7 +63,8 @@ no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Cha
 (and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
 **In flight, not A:** `p6-f03-08` (C): finish its review round, then stop; the `p6-f03-01…m1-gathered` chain (D): `.f1`
 in review, then `.f3`, `.f2` in side slots. Side cards only when nothing on A's path is claimable.
-`claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder holds every path under it; name test files by path.
+`claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on whole path
+segments, and a trailing `/` changes nothing. A card names the narrowest paths it edits, test files by path, never `ebook-app/test`.
 
 **2026-12-29 (s-…747442ec): Phase 5 gate passed** — `p5-11-planning-gate` done (`b7883d90`; round 1 FAIL, 4 Highs fixed; round 2 PASS at xhigh). Packet [plans/phase-5-gate.md](../plans/phase-5-gate.md): 103 `p6-` cards, 0 overlapping pairs with a `p6-` card, 0 cycles, 0 suite-walk violations, every Files to load path valid at claim time. **Owner bulk review answered 2026-12-29: "Accept all"** (items 1-33 and the p5-10 choices; see §Decisions). **Next: Phase 6, claim `p6-f02-01-order-form`** (only root; implementer Sonnet high, reviewer-code Opus high; xhigh for payment/refund/deletion cards). Factory: `p0f-61` done (claim guard for split chains); `p0f-26` fixes f1, f3 done, `.f2` in round 2 (author in knowledge-repo-p4-08); then `.m1-gathered` (incl. a DoD §Closing order pointer to split-code-cards rules 4-5). **Owner, not blocking:** printer question (G7); spend for ADR 0004 B1-B4 (≈ $0.25) and two Premium Hindi books; calibration run (≈ ₹116-464 UNVERIFIED vs $0.43 balance).
 **2026-12-29 coordinator (s-…312bee73), state for a fresh coordinator:** Phase 4 done: p4-01..06, p4-08, p4-10, p4-11, p4-14, p4-15 (p4-07, p4-09 deferred by owner). In flight: `p4-13-adr-render-engine` round 1 (reviewer-architecture, checkout knowledge-repo-p4-16; decision: Typst for every PDF, CMYK print); `p0f-55-lean-review.f1-load-every-list` being written (checkout knowledge-repo-p4-18). p0f-55 closed as split; p0f-56 done; the 155 `p2-` cards folded (13 commits ending fae070f). Next: close p4-13, then `p4-12` gate packet listing deferred items (p4-07, p4-09, printer question in prototypes/print-files README, free fit_bias runs, ADR 0004 B1-B4 rerun ≈$0.25) and every owner-delegated choice (p4-11 OQ1-OQ3: free credits 0, Basic 5 images, one price per tier; Basic misses N1 at peak; ₹20 loses money hosted at 100 books/month). DeepSeek balance $0.43.
@@ -290,7 +290,7 @@ parallel session, clone the remote beside `ebook-app` first — see
 `README.md` §Running two sessions at once.
 
 **Speed rules in force (2026-12-30), for every session:**
-- Claims are prefix-aware (`p0f-65`). A card names exact test files, never `ebook-app/test` whole. The rule is in `module-map.md` §Files no module owns.
+- Claims are prefix-aware (`p0f-65`, landed): a folder entry holds every path under it (whole path segments; a trailing `/` changes nothing), so two cards on `a/b` and `a/b/c.ts` cannot run together. A card names the narrowest paths it edits, test files by path, never `ebook-app/test` whole (`claim-protocol.md` §Module exclusivity; `module-map.md` §Files no module owns).
 - Run `pre-review.sh` before every release (`implementer.md` step 6).
 - Merge with `FACTORY_MERGE_INSTALL='npm ci --offline'`.
 - Use one board checkout per agent (`knowledge-repo-p4-NN`).

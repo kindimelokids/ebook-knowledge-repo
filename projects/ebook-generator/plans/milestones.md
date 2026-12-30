@@ -25,17 +25,17 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 1 (`f02-17` in review) | **1** | 1 |
-| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library (English, local) | 17 | **9** (42 before the re-order) | 9 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 0 (`f02-17` merged) | **0** | 0 |
+| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library (English, local) | 16 | **9** (42 before the re-order) | 9 |
 | C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries; case and picture off sale; version rules; remake a missing file | 45 | **33** (33) | 24 |
-| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 14 | **38** (47) | 5 |
-| E | Admin screens, every end-to-end suite, monitoring | 22 | **51** (48) | 13 |
+| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 13 | **38** (47) | 5 |
+| E | Admin screens, every end-to-end suite, monitoring | 21 | **51** (48) | 13 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
-| side | Factory cards and non-customer hardening | 53 | — | — |
-| | | **154** | | |
+| side | Factory cards and non-customer hardening | 50 | — | — |
+| | | **147** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
-excluded), measured on 2026-12-30 before and after `p5-reorder-milestones-b-to-e` round 2 ([§Decisions and accounting](#decisions-and-accounting)).
+excluded), measured on 2026-12-30 before and after `p5-reorder-milestones-b-to-e` round 2, and the open counts and chains again by `p0f-65…m2-gathered` ([§Decisions and accounting](#decisions-and-accounting)).
 Every screen card holds `src/app` whole, so B to E share one line of about 45 cards: the re-order puts each
 milestone's cards on it in order, B first, and cannot shorten the whole ([§Next speed lever](#next-speed-lever)).
 
@@ -44,8 +44,8 @@ milestone's cards on it in order, B first, and cannot shorten the whole ([§Next
 - Take a card on A's path whenever one is claimable; then a card beside A's path; then the next milestone's.
 - Side cards run only when nothing on A's path is claimable. Eleven side cards touch a module A uses, and each
   `depends_on` the last A card on it, so `claim.sh` keeps them behind A ([§Side track](#side-track)).
-- `claim.sh` compares module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on
-  whole path segments, and a trailing `/` changes nothing. A card names its test files by path, never `ebook-app/test`.
+- `claim.sh` compares module entries by prefix (`p0f-65`, landed; `claim-protocol.md` §Module exclusivity): a folder entry
+  holds every path under it, compared on whole path segments, and a trailing `/` changes nothing. A card names its test files by path, never `ebook-app/test`.
 - A split-code chain's scope is held until it merges (`claim.sh` exit 3): see [§In-flight cards](#in-flight-cards).
 
 ## A My first book, locally
@@ -69,11 +69,11 @@ refused if called; on the no-network fake AI it is refused outside tests.
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |
 | 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere and on the fake AI; the order's page | 3-4 |
 
-**Beside the path** (each done or in review): `f03-17a` (worker entry, `npm run dev`), `f02-16` (the form refuses
+**Beside the path** (each done): `f03-17a` (worker entry, `npm run dev`), `f02-16` (the form refuses
 what A cannot make), `f08-12` (local download), `f03-17c` (real Typst in the worker), `f03-17b` (rewrite a failing part),
 `f03-05b` (the approved course layout), `f02-18` (the author name, feature-02 D4).
 
-Steps 1-4 are done (2026-12-30; `f03-17b` too); step 5, `f02-17`, is in review.
+All five steps are done and merged (2026-12-30, app master `c969741`; `f03-17b` too).
 **ETA:** one step, 3-4 hours with its review. No card on the path exceeds a day.
 
 **The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
@@ -140,7 +140,7 @@ order is refunded; a receipt is in the mail log; delete a stored file and see it
 
 **Path after the re-order:** B's `f08-06` → `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` →
 `f02-15` → `f03-13` → `f03-14` → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10` →
-`f08-07` → `f04-12` → `f05-11`. **Chain 33** (33 before), 24 of them C's. **Beside:** `f03-11` (after B's `f05-09`), `f04-03` …
+`f08-07` → `f04-12` → `f05-11`. **Chain 33** (33 before), 24 of them C's. **Beside:** `f03-11` (after B's `f05-09`), `f03-08a` (the f03 suite's three fixes, after `f03-08…m1`), `f04-03` …
 `-10`, `f04-07`, `f08-03` → `f08-08` (C since the re-order), `f09-01`, `-02`, `-06`, `f02-13`, `f01-01` … `-03`,
 `f03-worker-adapters`, `f08-02` (after `f03-14`).
 
@@ -148,9 +148,9 @@ order is refunded; a receipt is in the mail log; delete a stored file and see it
 
 **Delivers:** the writer keeps the book language (`f12-03`), the language checks (`f12-01`, `-02`, `f04-11`), theme fonts
 that draw every character (`f12-04`), public pages and the app in the user's language (`f12-05` to `-08`), the
-`f03-01…m1-gathered` fix chain (`.f1` in review, `.f3`, `.f2`) and its `.m2`, and the Indian-language samples' index
+`f03-01…m1-gathered` fix chain (`.f1` in progress, `.f3`, `.f2`) and its `.m2`, and the Indian-language samples' index
 (`p3-12…m4`). **Demo:** switch the app to Hindi, order a Hindi course book locally, open its PDF: Devanagari joined, ₹
-drawn, the language check passed. **Path after the re-order:** the `f03-01…m1` chain (`.f1` in review, `.f3`, `.f2`,
+drawn, the language check passed. **Path after the re-order:** the `f03-01…m1` chain (`.f1` in progress, `.f3`, `.f2`,
 `.m2`; beside A) · `f03-05a` (step 6, after B's `f05-07`) · C's `f05-11` → `f04-11` → `f12-04`, `f12-01` · `f12-05` →
 `-06` → `-07` → `-08`. **Chain 38** (47 before), 5 of them D's. `f12-02` is E since the re-order (its AC5 re-runs E's
 `f04-13` suite). **Owed:** the lift of A's English-only form refusal has no card ([§A](#a-my-first-book-locally)).
@@ -215,7 +215,7 @@ pairs 468 → 468 at its claim, 467 → 467 at its round-1 fix (another session'
 
 ## In-flight cards
 
-`f02-17` (A) and the `f03-01…m1` chain's `.f1` (D) are in review: finish each. Run `.f3`, `.f2` in side slots: the open
+A has no open card (`f02-17` merged). The `f03-01…m1` chain's `.f1` (D) is in progress: finish it. Run `.f3`, `.f2` in side slots: the open
 chain holds `writer`, which B's `f05-01`, `-03`, `-05` and D's `f12-03` need (`claim.sh` exit 3, not `depends_on`).
 
 ## Next speed lever
@@ -260,8 +260,8 @@ B first (B 9, C 33, D 38, E 51). Left to shorten the whole:
 - **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
   re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
 - **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as `measure.py` E1 counts it. On
-  2026-12-30, after `p5-reorder-milestones-b-to-e` round 2 (no A card edited): 154 open cards (A 1, B 19, C 43, D 14,
-  E 22, F 2, side 53); chains A 1, B 10, C 33, D 38, E 51 (before: B 42, C 33, D 47, E 48).
+  2026-12-30, re-measured from the board (`depends_on` only; todo, in-progress and review) by `p0f-65…m2-gathered`: 147 open
+  cards (A 0, B 16, C 45 with `f03-08a`, D 13, E 21, F 2, side 50); chains B 9, C 33, D 38, E 51 (before the re-order: B 42, C 33, D 47, E 48).
 
 ## Known-issues accounting
 
