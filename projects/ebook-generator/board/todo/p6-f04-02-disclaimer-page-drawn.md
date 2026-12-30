@@ -4,13 +4,13 @@ title: "Show a book's disclaimer page as its own page after the copyright page, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 modules: [ebook-app/src/modules/layout]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: B
 repo: ebook-app
-claimed_by: s-Prashants-MacBook-Pro-747442ec
-claimed_at: 2026-12-30T14:31:33+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f04-02-disclaimer-page-drawn
 created: 2026-12-29
 ---
@@ -86,3 +86,4 @@ Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two section
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): milestone C → B: `p6-f05-02` (B) waits on it, and `p6-f12-04` (D, outside this card's `modules:`) waits only on `p6-f05-07` and shares `layout`, so this card can only come before B's layout cards. depends_on and criteria unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): round 2: stays B. Every B type card draws or tests the disclaimer page this card draws (`p6-f05-02` AC1, AC4; `p6-f05-04`, `-06`, `-07` AC1 match it), so it is B's scope; moving the waiting cards to C would leave B with no book type.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to todo/. SCOPE STOP, no code written: drawing the page needs ebook-app/src/modules/render, which modules: does not declare. layout.compose only emits RenderInput parts; the Typst element library that draws each part kind is render's (ADR 0003 Decision 2; src/modules/render/adapters/typst/book.typ, the draw dictionary dispatches on part.kind, so a new 'disclaimer' part throws in render and AC5, which needs a real render, cannot pass). No existing part kind fits a heading-plus-paragraphs page without misusing it. Sibling cards that draw the same page (p6-f05-02, -04) declare layout + render. Planner: re-cut modules to [layout, render]; note p6-f03-05b-match-the-approved-course-layout.m1-gathered (todo, layout + render) will then contend for the same modules. Worktree and branch removed.
