@@ -41,19 +41,19 @@ deletion's build cards come with the deletion plan (`plans/feature-01-accounts.m
 
 The three gaps, verbatim from that card's handoff log (AC2):
 
-- [ ] AC1 — (1) `architecture/module-map.md` row `library`: its call list lacks `eraseStrayFiles(userId) → {removed: number}`
+- [x] AC1 — (1) `architecture/module-map.md` row `library`: its call list lacks `eraseStrayFiles(userId) → {removed: number}`
   (outside any `db.tx`; throws, keeping the rows, when the store refuses a removal), and its `library_stray_files` text says the
   stray is "erased with the book"; it is now found by its user, also after the book is dropped.
-- [ ] AC2 — (2) `architecture/module-map-surface.md` §Table and queue shapes, row `library_stray_files`: the shape gains
+- [x] AC2 — (2) `architecture/module-map-surface.md` §Table and queue shapes, row `library_stray_files`: the shape gains
   `user_id` text (nullable; null only for a row recorded before migration 003 whose book was already gone) with index
   `library_stray_files_user`, and the rule "eraseUser and deleteBook remove each row whose key starts with one of the books'
   `<bookId>/` ... the row has no book or user column" is no longer the whole rule: the user's erasure removes the user's rows
   through `eraseStrayFiles(userId)`; `deleteBook`'s prefix rule still stands for one book. Its "branch head `537abb0`, in review"
   is also stale (merged to master as `b6d3cc4`).
-- [ ] AC3 — (3) `architecture/account-deletion.md:49`, the library row: erasure takes "each row whose key starts with one of the
+- [x] AC3 — (3) `architecture/account-deletion.md:49`, the library row: erasure takes "each row whose key starts with one of the
   user's ... `<bookId>/`"; as built, `library.eraseUser` (feature 08's card, not built yet) should call `eraseStrayFiles(userId)`
   so dropped books' strays go too; step 4's list of `bookIds` from `library.books` alone no longer has to find them.
-- [ ] AC4 — Each edit is read against ebook-app master after the merge of the m2 card (`src/modules/library/library.ts`,
+- [x] AC4 — Each edit is read against ebook-app master after the merge of the m2 card (`src/modules/library/library.ts`,
   `migrations/003-stray-files-user.sql`), naming the merge sha; line numbers are re-found first.
 
 ## Files to load
@@ -73,7 +73,26 @@ The three gaps, verbatim from that card's handoff log (AC2):
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map card; ADR, schema, cost model, prototype
+  n/a) on 2026-12-30, 1 item fixed (step 6's rewrap had joined two lines; re-split).
+
+Read against ebook-app master `17a0a77` (the m2 card's merge; parents `abfd60c`/`9d17511`), files
+`src/modules/library/library.ts` (`eraseStrayFiles` lines 160-183, `removeOrRecord` 126-142, `addVersion`'s pre-put user read
+line 87), `src/modules/library/index.ts` (exports `eraseStrayFiles`) and `src/modules/library/migrations/003-stray-files-user.sql`
+(the card named `migrations/003-...`; it lives under the module). `b6d3cc4` (the m1 merge) is an ancestor of `17a0a77`
+(`git merge-base --is-ancestor`). Line numbers re-found: map row `library` line 56; surface row `library_stray_files` line 66;
+account-deletion library row line 49, step 6 lines 136-144. No accepted ADR touched. Lines: module-map.md 299,
+module-map-surface.md 93, account-deletion.md 286.
+
+- AC1: map row `library` gains `eraseStrayFiles(userId) → {removed: number}` (outside any `db.tx`, refused in one; keeps a refused
+  row and throws after trying every row); the `library_stray_files` text now says the row keeps the book's user and is found by it
+  after the book is dropped; stale `537abb0, in review` replaced by `b6d3cc4`.
+- AC2: surface row gains `user_id` text nullable (null only for a pre-003 row whose book was gone), index
+  `library_stray_files_user`; the erasure rule is `eraseStrayFiles(userId)` (called by `library.eraseUser`), `deleteBook` keeps
+  the `<bookId>/` prefix for one book; "the row has no book or user column" removed; source names `b6d3cc4` and `17a0a77`.
+- AC3: account-deletion row 49 says `library.eraseUser` calls `library.eraseStrayFiles(userId)`, so step 4's `bookIds` need not
+  find dropped books' strays; step 6 names the call and that it throws, so the step re-runs.
+- AC4: this note.
 
 ## Review
 
@@ -86,3 +105,4 @@ The three gaps, verbatim from that card's handoff log (AC2):
   (coordinator decision, owner-delegated 2026-12-30: recommended option). No todo card builds `library.eraseUser`, so the AC the
   coordinator asked for on that card could not be appended; this card's AC3 carries it into the document that card will be planned from. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (architect): three edits made against ebook-app `17a0a77` (Pre-flight); released to review/ (round 1).

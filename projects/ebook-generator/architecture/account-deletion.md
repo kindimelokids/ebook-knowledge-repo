@@ -46,7 +46,7 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `billing_plans`, `billing_country` | erased | AC23 |
 | `images_assets`, `images_guides`, storage `images/` | erased | AC23 (uploads and generated images are the book's files) |
 | `validator_reports` | erased | AC30: no sensitive finding of the book left for the admin (R36) |
-| `library_books`, `library_versions`, `library_files` (with the remake columns: state, round, times, attempts; no content), `library_stray_files` (a file put and not kept, by its key `<bookId>/<uuid>.pdf`: each row whose key starts with one of the user's or the deleted book's `<bookId>/` goes, with its file if still there; added by `p6-f02-07-per-book-payment.m2-gathered`, 2026-12-30), storage `library/` | erased | AC23; AC29: a download fails |
+| `library_books`, `library_versions`, `library_files` (with the remake columns: state, round, times, attempts; no content), `library_stray_files` (a file put and not kept, its key `<bookId>/<uuid>.pdf`, its row keeping the book's user: `library.eraseUser` calls `library.eraseStrayFiles(userId)`, which removes each row of the user, with its file if still there, dropped books' included, so step 4's `bookIds` need not find them; `deleteBook` takes the deleted book's rows by `<bookId>/`; added by `p6-f02-07-per-book-payment.m2-gathered`, user column by `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`, ebook-app `17a0a77`, 2026-12-30), storage `library/` | erased | AC23; AC29: a download fails |
 | `library_links` | deleted with the user's books and with a book's versions (`library.eraseUser`, `deleteBook`), whoever requested the link (`requester_id` a user or an admin id; the token is kept only as its hash), so an open link of an erased book answers `refused` at once | AC29; f08 plan Risks 3, 16 |
 | `generation_jobs`, `generation_attempts`, `generation_steps` (each step's result and a picture's or render's bytes; deleted with its attempt row) | erased | AC30: they hold topics and instructions, and the steps a book's content and files |
 | `orders_orders`, `orders_previews`, `edits_requests`, `fixes_requests` | erased | AC30: they hold topics, instructions and complaints |
@@ -137,9 +137,10 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    `billing`, `catalog`, `notifications`, `admin`, `accounts`. `library.eraseUser` first deletes the book rows in one
    `db.tx`, so a queued remake finds no book and ends and a new download fails (f08 AC24); it then waits until no
    remake step of those books is in flight (each checks the book before it renders and before it stores, so at
-   most one render per remake step), and only then erases files. So a remake's render and its `metering` record
-   land before `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its
-   download lost (author's choice: the account is being erased). **No write lands after its module's `eraseUser`**:
+   most one render per remake step), and only then erases files, its stray files through `eraseStrayFiles(userId)`
+   (it throws while the store refuses one, so this step runs again). So a remake's render and its `metering` record land
+   before `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its download lost
+   (author's choice: the account is being erased). **No write lands after its module's `eraseUser`**:
    running work ended in step 3, admin actions are refused from step 4, and a remake ends inside `library.eraseUser`.
 7. `messaging.send(contact, lang, "accountDeleted", facts, {key: "final:<closureId>", pool, ref: userId})` (AC28, with AC22 and
    AC22a's text from the stored facts). `jobs` keeps at most one entry per key, so a retry after a crash does not
