@@ -3,7 +3,7 @@ id: p0f-50-any-tool-doc-leftovers
 title: Three small gaps in the any-tool documents
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: [factory/agents/researcher.md, factory/INDEX.md, factory/standards/review-loop.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 milestone: side
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T15:32:26+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-50 — Three small gaps in the any-tool documents
@@ -73,3 +75,4 @@ Three Low findings from `p0f-47`'s round 1, each in a document a tool other than
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/agents/researcher.md`, `factory/INDEX.md`, `factory/standards/review-loop.md`, `projects/ebook-generator/board/HANDOFF.md`, because AC1 edits researcher.md or factory/INDEX.md, AC2 review-loop.md, AC3 HANDOFF.md §How to start a session. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: three edits done, any-tool.sh passes; released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
