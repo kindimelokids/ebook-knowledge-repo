@@ -4,7 +4,7 @@ title: "Re-order the shared-module chains so no B-E card waits on a card of a la
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-05-book-types.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/board/todo/p6-f08-01-download-link-tests.md, projects/ebook-generator/board/todo/p6-f05-09-attempt-makes-every-type.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f08-03-version-rules-tests.md, projects/ebook-generator/board/todo/p6-f04-12-passed-and-disclaimer-shown.md, projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md, projects/ebook-generator/board/todo/p6-f05-02-shared-front-pages.md, projects/ebook-generator/board/todo/p6-f12-02-book-text-in-its-language.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md, projects/ebook-generator/board/todo/p6-f05-04-lay-out-case-book.md, projects/ebook-generator/board/todo/p6-f12-08-every-word-in-english-and-hindi.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md, projects/ebook-generator/board/todo/p6-f04-02-disclaimer-page-drawn.md, projects/ebook-generator/board/todo/p6-f04-07-version-validation-record.md, projects/ebook-generator/board/todo/p6-f03-14-ready-notice.md, projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md, projects/ebook-generator/board/todo/p6-f11-09-admin-billing-country.md, projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md, projects/ebook-generator/board/todo/p6-f08-10-admin-files-not-made.md]
 depends_on: [p5-replan-milestones-a-f]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-30T13:05:03+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p5-reorder-milestones-b-to-e — B before C before D before E on the shared-module chains
@@ -118,3 +120,4 @@ re-module seed. It runs beside A: it edits only the board.
   (`f08-01` AC4), listed there as levers L1-L3 with measured chains. E is 3 longer (48 → 51): D's screens now precede
   E's last admin screens (edge 11 replaced); keeping that edge instead gives B 43, C 28, D 48, E 49. The English-only
   lift (log line above) has no card: no criterion may change here; named as owed in `milestones.md` §A.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
