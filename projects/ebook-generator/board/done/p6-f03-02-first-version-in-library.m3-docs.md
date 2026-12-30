@@ -4,7 +4,7 @@ title: "The map, its surface and account deletion name eraseStrayFiles and the s
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books]
 milestone: side
@@ -130,3 +130,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (architect): three edits made against ebook-app `17a0a77` (Pre-flight); released to review/ (round 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). three doc edits against ebook-app 17a0a77
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS (1 Low); Low 1 folded into account-deletion.md step 6 (coordinator exception to rule 6).
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; Low folded
