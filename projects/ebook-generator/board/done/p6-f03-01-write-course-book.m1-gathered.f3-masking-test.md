@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f3-masking-test
 title: "The per-text masking test passes under the joined-masking mutant"
 phase: 6
 agent: implementer
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english]
 reviewer: reviewer-code
@@ -126,3 +126,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: finding confirmed real (the reproduction's mutant passes the old test). Five tests added, each a group of several texts with a “ in its first text, a ” in its last and Hindi outside, so only joined masking hides the English: chapter titles (AC1, the card's exact titles), section headings, running text, tips, back cover (AC2). Mutants checked by applying each and reverting: the `lettersOf` join (5 fail), `found` only joined (5 fail), and a join where each group is built (1 fail each, the matching test). node_modules cloned from p4-28's worktree: its lock adds `sharp` over this branch's (no identical lock exists; superset, unused here). Released to review/; not merged (chain card; f2 still open). Owner-delegated 2026-12-30: recommended options taken (rename the old test rather than delete it; one extra stands for all extras).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). test-only: five per-text masking tests kill the joined-masking mutant; 431 tests green locally, check-base ok
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 PASS, no findings. Closed unmerged (`--may-merge` exit 2, `.f2` open). Held scope: step 1, Known gaps line added to HANDOFF; step 2, no re-point: the only card naming this one in `depends_on` is `.f2-code-in-extras`, the chain's own last open card (no other open card to point it at); step 3, this session claims `.f2` next. Medium/Low follow-ups: none.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; closed unmerged (chain open)
