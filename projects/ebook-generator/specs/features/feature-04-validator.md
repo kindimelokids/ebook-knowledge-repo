@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29)
+7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29, D11–D12 2026-12-30)
 8. [Traceability](#traceability)
 
 ## User story
@@ -103,8 +103,26 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 ### C. AI judge
 
 - **AC16** — Given a generated or AI-rewritten chapter with its extras, in any of the nine languages, when the AI
-  judge runs, then it scores the chapter from 1 to 5 on simplicity at the reader level, accuracy, repetition and
-  fit to the topic. The chapter passes only with 4 or more on each of the four; a lower score fails it.
+  judge runs, then it scores the chapter from 1 to 5 on simplicity at the reader level, repetition and fit to the
+  topic, and lists every *error* it finds in the chapter and its extras (D12). An entry gives its place (the section,
+  by its heading, or the extra and its item, such as "MCQ 3"), the statement as written, its kind, what is wrong, and
+  the correct statement; the statement and its correction are in the book's language. The kinds are: a factual error
+  (a statement that is false, or false in a case the chapter itself covers, such as a focus defined only as where
+  reflected rays meet, which a convex mirror's never do; or a reason that does not lead to what it is said to show);
+  a formula error; a unit error; a sign error; and a question error (AC16a). The chapter passes only with 4 or more on
+  each of the three scores and no entry: one entry fails it, whatever its scores. An entry that lacks any of the five
+  makes the judge's answer invalid, and a judge that gives no valid answer has not finished (AC21).
+- **AC16a** — Given a chapter's MCQs, QnA questions and worksheet tasks, when the AI judge runs, then it reads each
+  as a student at the reader level would and answers it. A question a student could read two ways with different
+  answers (such as "two 6 ohm and 3 ohm resistors in parallel": two of 6 ohm and one of 3, or one of each), one that
+  lacks a value or condition it needs to be answered, and an MCQ whose options hold no correct answer or more than
+  one, are each a question error, its correct statement the question reworded to have one answer. A marked MCQ
+  answer or a QnA model answer that is wrong is an entry of its own kind (factual, formula, unit or sign) at that item.
+- **AC16b** — Given a part the AI judge judges, when it runs, then the judge's model is from a different provider
+  (the company whose model it is) from the model that wrote or last rewrote that part (D11), and the validation record
+  names both models. A local or test book, made where one provider only is set up (ADR 0004 Decision 1), is judged
+  by that provider, and its record marks the judging *same provider*; no paying tier opens while its judge and writer
+  share a provider (ADR 0004 Decision 5, and the ADR that `p4-adr-judge-other-provider` writes).
 - **AC17** — Given a version the AI judge checks, when it runs, then it records whether the content is medical,
   legal or financial, naming each kind it finds.
 
@@ -113,7 +131,9 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 - **AC18** — Given a part that fails a free check or the AI judge (except as AC2, AC3 and AC7 say), when the
   attempt continues, then that part is
   regenerated, up to 2 times within the attempt, without asking the user, and the checks run again on the version
-  as changed. The pass is recorded only for content that passed every check as it is delivered.
+  as changed. The pass is recorded only for content that passed every check as it is delivered. A chapter the AI
+  judge failed is regenerated with the judge's entries (each place, statement as written, what is wrong and correct
+  statement) and each score under 4, as what to fix; the judge then judges the new chapter afresh (D12).
 - **AC19** — Given a version outside N to N+2 pages, when it is validated, then parts are lengthened or
   shortened (never the previewed parts of an order's version, AC7; only the rewritten part of a rewrite, AC2;
   only the fixed chapter of a one-chapter fix, AC3);
@@ -145,7 +165,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 ### F. Success and record
 
 - **AC28** — Given a version that passes, when it is delivered, then the pass is recorded with the version: each
-  check's result, the AI judge's four scores per chapter, the regenerations used, and any kind found; the user sees
+  check's result, the AI judge's three scores per chapter, the regenerations used with the judge's entries that
+  caused each, the judge's and writer's models (AC16b), and any kind found; the user sees
   on the version, in the library and on the progress page, that it passed the validator.
 - **AC29** — Given an admin viewing a book (F11), when they open a version, then they see its validation record.
 
@@ -192,7 +213,8 @@ Points with one real answer, stated by this file's author; not owner answers.
 **In:** a version's content and files; the order's book type, reader level (or the type's default), language,
 N pages ordered, extras ordered, tick, topic check result and the user's recorded confirmation; the admin's
 disclaimer wordings; the readability limits for the pair (Phase 4).
-**Out:** pass or fail per check and per part; the AI judge's four scores per chapter; the regenerations used; the
+**Out:** pass or fail per check and per part; the AI judge's three scores and its entries per chapter, and the
+judge's and writer's models; the regenerations used; the
 kinds found; whether a disclaimer page was added and why.
 **Persisted:** the validation record, with the version it belongs to, for as long as the version exists (C2);
 a confirmed-not finding, listed for the admin.
@@ -212,7 +234,7 @@ a confirmed-not finding, listed for the admin.
 
 | # | Question | Blocks | Asked of Amit on | Answer |
 |---|---|---|---|---|
-| Q1 | Pass mark for accuracy, repetition and topic fit | AC16 | 2026-12-22 | 4 or more out of 5 each, per chapter, as simplicity |
+| Q1 | Pass mark for accuracy, repetition and topic fit | AC16 | 2026-12-22 | 4 or more out of 5 each, per chapter, as simplicity. Narrowed by D12 (2026-12-30): accuracy is no longer a score but the judge's list of errors, and one error fails the chapter |
 | Q2 | Is the free preview validated, and may the paid book regenerate it? | AC6, AC7 | 2026-12-22 | Validated before it is shown; never regenerated in the paid book (D5: the version made for the order only, in all its attempts); a failed preview is not shown and not counted. Narrowed by the owner on 2026-12-23 (SIGN-OFF.md X9): a previewed part that fails its own check is regenerated |
 | Q3 | Which wording(s) a disclaimer page carries | AC12, AC26 | 2026-12-22 | Each kind the topic check or AI judge found; a ticked book with none found carries all three |
 | Q4 | A stop and a record for R43's "written until 5 do" (card AC6) | AC30 | 2026-12-22 | At most 20 per kind per pair; rates recorded; a pair at 20 without 5 has no free readability check, AI judge only |
@@ -221,7 +243,8 @@ Decided after round 1 by delegation: the owner told the coordinating session on 
 recommended option for each open choice. Each counts as the owner's decision, made by delegation, and is listed
 for the owner's review at the Phase 2 sign-off.
 D6–D10 were added on 2026-12-29 by `p5-03-plan-f04-validator` under the owner's standing instruction (HANDOFF §Decisions
-2026-12-28), with the options weighed, for the owner's next bulk review.
+2026-12-28), with the options weighed, for the owner's next bulk review. D11–D12 were added on 2026-12-30 by
+`p2-q1-judge-lists-every-error`, from the blind review in `prototypes/book-quality-review/README.md` (I2, I12), the same way.
 
 | # | Question | Blocks | Decided | Answer |
 |---|---|---|---|---|
@@ -235,6 +258,8 @@ D6–D10 were added on 2026-12-29 by `p5-03-plan-f04-validator` under the owner'
 | D8 | How are a chapter's sentence and word length measured for AC11? | AC11 | owner-delegated 2026-12-28: recommended option (`p5-03`) | Over the chapter's running text (intro, section paragraphs, callouts, summary, tips, QnA model answers; not headings, MCQ options, worksheet labels or checklist lines): mean words per sentence and mean letters per word, letters counted as user-perceived characters (grapheme clusters), so a Devanagari vowel sign or virama is not a letter of its own; sentences end at `.` `?` `!` and, in Hindi, `।` `॥`. The pair's limits are a maximum of each. Weighed: (a) means over running text — **recommended**: two numbers per pair, stable on short chapters; (b) the longest sentence — one quotation fails a chapter; (c) a readability formula (Flesch and the like) — none is set for Hindi |
 | D9 | How are a pair's limits derived from AC30's chapters? | AC11, AC30 | owner-delegated 2026-12-28: recommended option (`p5-03`) | Each limit is the 90th percentile of the at-level chapters that scored 4 or more, so 90% of them pass; the pair keeps the limits only if 90% of the harder chapters that scored 2 or less exceed at least one of them, else it has no limits (not checked, AC11) and the record says why. Weighed: (a) percentile, then test — **recommended**: SPEC's two 90% targets, checked in that order; (b) the limit that best separates the two sets — may pass fewer than 90% at level; (c) hand-set — not from the measured chapters R43 asks for |
 | D10 | What does a page that differs from its template (AC14) do in an attempt? | AC14, AC18 | owner-delegated 2026-12-28: recommended option (`p5-03`) | It is not regenerated: fonts, colours and spacing come from the template (C3), so new words cannot change them; the attempt fails (AC20) and the record names the page. Weighed: (a) fail the attempt — **recommended**: the next attempt renders again; (b) regenerate the part on the page — spends 2 regenerations on a fault no text causes; (c) a warning — breaks N5's 0 pages |
+| D11 | Which model judges? | AC16b, AC28 | owner-delegated 2026-12-30: recommended option (`p2-q1`) | A model from a different provider from the writer's, so it does not share the writer's blind spots. Departs from ADR 0004 Decision 6 ("a different model" for a paying tier): `p4-adr-judge-other-provider` writes the ADR that supersedes that decision; the extra cost is measured by `p4-measure-quality-check-cost`. Weighed: (a) another provider — **recommended**: KICKOFF §3's "independent LLM judge"; ADR 0004 B5 found the same-model judge passing 97–98%; (b) the writer's model with a stricter prompt — no second key, but the same blind spots that passed I2 |
+| D12 | What fails a chapter? | AC16, AC16a, AC18 | owner-delegated 2026-12-30: recommended option (`p2-q1`) | Any factual, formula, unit or sign error, or any question a reader could take two ways (AC16a's question error), each listed with its place and correct statement; one fails the chapter, and the list is the regeneration's feedback (AC18). Simplicity, repetition and topic fit stay scores. Weighed: (a) those five kinds — **recommended**: catches I2's loose statements and I12's garbled question; (b) factual errors only — I12 passes, and a wrong unit or sign may be argued as not factual |
 
 ## Traceability
 
@@ -256,9 +281,11 @@ D6–D10 were added on 2026-12-29 by `p5-03-plan-f04-validator` under the owner'
 | AC13 | SPEC N3; R18; KICKOFF §3 Page count; print interior PDF: feature-08 Q1 (known-issues-spec p2-20.m2) |
 | AC14 | SPEC N5; `book-design` C7.2 (PARTIAL: KDP's font-colour rule is a "should"; N5 is stricter, which `verification-book-design` says rejects nothing KDP needs); owner-delegated 2026-12-28 (D10) |
 | AC15 | SPEC F12 failure mode; R4; the exception to feature-12 AC21 (known-issues-f04 f1.m1) |
-| AC16 | SPEC F4 steps, N6; R31; owner 2026-12-22 (Q1); A7 |
+| AC16 | SPEC F4 steps, N6; R31; owner 2026-12-22 (Q1, narrowed by D12); A7; owner-delegated 2026-12-30 (D12); `prototypes/book-quality-review` I2 |
+| AC16a | SPEC F4 steps; R33; owner-delegated 2026-12-30 (D12); `prototypes/book-quality-review` I12 |
+| AC16b | KICKOFF §3 Content validator ("independent LLM judge"); ADR 0004 Decisions 1, 5, 6; owner-delegated 2026-12-30 (D11) |
 | AC17 | SPEC F4 steps; R36 |
-| AC18 | SPEC F4 steps; R49; N4; A2 |
+| AC18 | SPEC F4 steps; R49; N4; A2; owner-delegated 2026-12-30 (D12: the judge's entries are the feedback) |
 | AC19 | SPEC F5 failure modes; R18, R49; KICKOFF §3 Page count; AC2, AC7; AC3 (known-issues-f04 f1.f1.m2) |
 | AC20 | SPEC F3, F4, F7, F10 failure modes; R32, R38, R39, R49; A1 |
 | AC21 | SPEC F3 failure modes; R32; A3 |
@@ -268,6 +295,6 @@ D6–D10 were added on 2026-12-29 by `p5-03-plan-f04-validator` under the owner'
 | AC25 | SPEC F4 failure modes, F11; R36 |
 | AC26 | owner 2026-12-22 (Q3); R13, R24, R36; SPEC "Left to Phase 4" (wordings drafted from common practice, `book-design` C5.5); owner-delegated 2026-12-28 (D7) |
 | AC27 | SPEC Users and roles (cannot remove a disclaimer page); A6 |
-| AC28 | SPEC F4 success; C2 |
+| AC28 | SPEC F4 success; C2; owner-delegated 2026-12-30 (D11, D12) |
 | AC29 | SPEC F11 (sees every book); R23 |
 | AC30 | SPEC "Left to Phase 4" (readability limits); R43; owner 2026-12-22 (Q4); owner-delegated 2026-12-28 (D9) |
