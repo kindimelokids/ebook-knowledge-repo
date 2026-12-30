@@ -110,7 +110,24 @@ Residual risks:
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `src/modules/layout/front-matter.ts:68-83` (`KIND_STYLES`) | The check is deliberately conservative, and the code comment and Pre-flight say so. A `chapter` part must carry `contentsSection`, `calloutLabel` and `calloutText`. `book.typ` reads them only when a chapter has extras, callouts or entries (lines 218, 330, 343, 427-428). | A later type with `chapter` parts and no extras or callouts, whose theme leaves out `calloutText`, throws at compose although Typst would never read it. This is the delegated choice 2, and the card's AC1 names these styles. It is not a defect today; type cards `-04`, `-06` and `-07` should know it. |
+
+Notes:
+- Diff 61cab36..349e452, three declared files; `types.ts` untouched; tests (4064923) before code.
+- Style list vs `src/modules/render/adapters/typst/book.typ`: every fixed read is a front style or is covered (`folio` by `FOLIO_STYLES`; `contentsSection`, `calloutLabel`, `calloutText` by chapter kind). No missed read.
+- AC1: `checkStyles` runs before the `RenderInput` is built; removing `calloutText` from `KIND_STYLES` fails the chapter test. AC2: wrong place and bare `Kit` both fail tsc (TS2345). AC3: 7 books with and without picture, byte-identical JSON at 61cab36 and 349e452.
+- At 4064923: tsc exit 2 (4 errors), layout 42/45. At 349e452: tsc exit 0, layout 45/45. `pending-rule.sh --card` exit 0. CI run 52770188033 Success.
+- Full local suite inconclusive (scratch copy had no `.git`); CI is the full-suite evidence.
+````
+
+- Low 1: folded as a coordinator exception to rule 6 (2026-12-30): a handoff-log line on `todo/p6-f05-04-lay-out-case-book.md`, `todo/p6-f05-06-lay-out-how-to-book.md` and `todo/p6-f05-07-lay-out-picture-book.md`.
 
 ## Handoff log
 
