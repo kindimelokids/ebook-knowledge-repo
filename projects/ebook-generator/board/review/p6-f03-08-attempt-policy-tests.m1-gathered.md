@@ -4,7 +4,7 @@ title: "Plan f03: timers' concurrency, event times as ISO strings, the stage rul
 phase: 6
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/feature-03-generation.md, ebook-app/tests/f03-generation]
 depends_on: []
 milestone: C
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-30T15:32:56+0530
 branch: card/p6-f03-08-attempt-policy-tests.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-08-attempt-policy-tests.m1-gathered — Plan f03: timers' concurrency, event times, the stage rule, image-total check
@@ -101,3 +103,4 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 11: the plan's module path gains the `projects/ebook-generator/` prefix, so `claim.sh`'s prefix compare sees it. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner; owner-delegated 2026-12-30: recommended option): AC1-AC5 done; AC3's test edit and AC5's start-up fix go to the new card `p6-f03-08a-suite-author-image-total-start-up` (a planner writes no test code; AC5 allowed a new card after this one). Also edited: phase-table rows 6 (new 08a), 7 and 8 (depends on 08a; row 8 names `src/worker`), 11 (`f01-04` dropped from its Depends on: the card depends on `p6-f03-13` only; known-issues-plans §17 finding 3), the exclusivity map's `tests/f03-generation` row, and the known-issues accounting. `depends_on` gains this card on `p6-f03-10...m1-gathered`, `p6-f02-13-deadline-tests`, and 08a on `p6-f03-11`, `p6-f03-12`. App branch `card/p6-f03-08-attempt-policy-tests.m1-gathered` (commit `2cdc955`, VERIFY.md only) is pushed and waits for the merge.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). 
