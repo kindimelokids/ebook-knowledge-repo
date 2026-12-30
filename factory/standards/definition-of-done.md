@@ -10,11 +10,9 @@
 7. [Per-card-kind gates](#per-card-kind-gates)
 8. [Not done](#not-done) — common false positives
 
-A card may move to `done/` only when the universal gate **and** the gate for its
-kind are both fully satisfied. The only allowance is for
-[a finding that survived round 2](#the-three-closures). Where a card goes that is not
-done depends on why; every case is in the table of
-[claim-protocol.md](claim-protocol.md#releasing-a-card).
+A card may move to `done/` only when the universal gate **and** the gate for its kind are both fully satisfied. The
+only allowance is for [a finding that survived round 2](#the-three-closures). Where a card goes that is not done
+depends on why; every case is in the table of [claim-protocol.md](claim-protocol.md#releasing-a-card).
 
 ## Universal gate
 
@@ -39,7 +37,8 @@ instead at step 2, and its rules 4-5 can merge the chain after step 4.
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
 2. Code card: [merge `card/<id>` in your own worktree](#merging-in-your-own-worktree) and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
 3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
-4. `factory/scripts/release.sh <id> done -m '<closure>'`
+4. `factory/scripts/release.sh <id> done -m '<closure>'`. A code card that passed, of no chain: `release.sh <id> done --merge`
+   merges (step 2, the card's one full-suite run), writes the closure line with the merge commit, and releases, in one commit.
 5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
    worktree and deletes the merged local branch. Run it once more without `--apply`: stop
    only when that says `findings: 0`.
@@ -50,14 +49,15 @@ removes nothing. A card in `done/` whose worktree still exists is an unfinished 
 ### Merging in your own worktree
 
 Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a
-tree they did not make. Run `factory/scripts/merge-card.sh <id> [--suite '<cmd>']` (default suite `npm test`
+tree they did not make. Run `factory/scripts/merge-card.sh <id> [--suite '<cmd>']`, or `release.sh <id> done --merge
+[--suite '<cmd>']`, which runs it and exits with its code, releasing nothing on a failure (default suite `npm test`
 after `npm ci`; the script's header has the rest). It tests in its own worktree and pushes only a passed
 commit. Exit **0** merged, or already merged; **1** nothing done, nothing left behind (a directory is in the
 way: look, remove, rerun); **4** the merge failed (a conflict, or git could not commit: it says which); **5**
 install or suite failed, or changed the tree; **6** origin declined the push 3 times (its message is printed);
 **7** stopped for a reason that is not the card's (origin moved on every try, a fetch kept failing). Losing a
 race to another closer is normal: it re-merges and retests itself. On 4-7 nothing is pushed and the worktree
-is kept: remove it as printed, rerun (fix `card/<id>` first if the message says so). Never take step 3 after a nonzero exit.
+is kept: remove it as printed, rerun (fix `card/<id>` first if the message says so). Never release after a nonzero exit.
 
 ## The three closures
 
@@ -218,9 +218,8 @@ A themed-document card produces no screens: by rule 2, the screen-card items abo
 - [ ] Risky assumptions have a prototype, or are listed as open risks.
 - [ ] No accepted ADR is silently contradicted.
 
-An ADR card is **never** gated on the module map. If the decision changes a
-boundary and this card also updates the map, the module-map gate below applies to
-that part as well, by rule 3 — otherwise the map update is a follow-up card.
+An ADR card is **never** gated on the module map. If the decision changes a boundary and this card also updates the
+map, the module-map gate below applies to that part as well, by rule 3 — otherwise the map update is a follow-up card.
 
 **Architecture — a module map card**
 - [ ] Each module has one responsibility sentence and one public interface.
@@ -261,7 +260,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] Full test suite passes locally, except the directories listed in `tests/PENDING`.
+- [ ] The card's tests pass (`pre-review.sh <id> <app-worktree> --tests`), and the full suite passes on the merge result
+      (`merge-card.sh`, [Closing order](#closing-order)), except the directories listed in `tests/PENDING`.
 - [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
       usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by

@@ -68,7 +68,9 @@ never a whole-file dump of a file over 100 lines.
 - [ ] Checked against `factory/agents/reviewer-<kind>.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 `release.sh <id> review` refuses without this. A review round is expensive and
-there are only two — see `standards/review-loop.md#pre-flight`.
+there are only two — see `standards/review-loop.md#pre-flight`. A code card: run
+`factory/scripts/pre-review.sh <id> <app-worktree> --write`. It runs the card's tests and writes
+the AC table, the review tier and its output here, and a handoff line; fill every `?` it leaves.
 
 ## Review
 
@@ -81,7 +83,8 @@ there are only two — see `standards/review-loop.md#pre-flight`.
 - Round 2: <only after a round-1 FAIL: the same again, from a fresh reviewer>
 
 If Critical/High survive round 2 the card **splits** rather than blocking:
-`factory/scripts/split.sh <id> <slug-per-finding>`.
+`factory/scripts/split.sh <id> <slug-per-finding>`. A code card that passed closes with
+`release.sh <id> done --merge`, which adds its `- Closure:` line here, naming the merge commit.
 
 ## Handoff log
 

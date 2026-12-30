@@ -40,8 +40,10 @@ Load nothing else. The card's `Files to load` is the whole budget.
    `factory/standards/split-code-cards.md` §Starting a chain card.
 2. If tests do not exist yet, write them first and watch them fail.
 3. Implement against the module's public interface. Keep vendor types in adapters.
-4. Run the full suite, not just your tests. A chain card: from its worktree, `chain.sh
-   --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
+4. Run the card's tests, not the full suite: `factory/scripts/pre-review.sh <card-id> <app-worktree> --tests`
+   runs the tests the diff changed, those under the card's modules and those that import them. The full
+   suite runs once per card, on the merge result, when it closes (step 7). A chain card: from its worktree,
+   `chain.sh --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message. If your card is named on a line of
    `ebook-app/tests/PENDING` (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
    usual one), also if it closes by split or accepted limitation: in your closing diff your own id leaves the
@@ -51,13 +53,16 @@ Load nothing else. The card's `Files to load` is the whole budget.
    so no line names a card in `done/`; a line left with only done ids is cleaned by whichever card next touches
    `tests/PENDING`; until then the reviewer of any card fails it
    while `pending-rule.sh` is red on origin/master (no script enforces this).
-6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
-   it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
-   not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output
-   into the card's Pre-flight. It does not replace the review.
+6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree> --write`. Fix every
+   `FAIL` it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
+   not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree, a failing test of the card) and run
+   it again. It writes into the card's Pre-flight its output, the review tier and the AC table from the
+   test run, and a handoff line. Fill only what it could not derive (each `?`), walk the checklist, tick
+   its line, commit. It does not replace the review.
    On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed.
 7. Release to `review/`. After PASS or a split, follow
-   `factory/standards/definition-of-done.md` §Closing order. A chain card merges only when
+   `factory/standards/definition-of-done.md` §Closing order: after a PASS, `release.sh <id> done --merge`
+   merges (the full suite), records the closure and releases in one command. A chain card merges only when
    `chain.sh --may-merge` exits 0; otherwise it pushes unmerged, and after its release re-checks and
    may merge the chain then (`split-code-cards.md` §Closing a chain card, rules 1, 3-5).
 
@@ -75,10 +80,10 @@ process violation, not a judgement call.
 ## Done
 
 Per `factory/standards/definition-of-done.md`, gate "Code — an implementation card",
-also when this card wrote its own tests: tests written first and failed first, full suite
-green, regression test for any bug fixed, public interfaces matching the module map, no dead
-or commented-out code, no `TODO` without a card id. That is when you release to `review/`.
-Merging and cleaning up come after the PASS: Method, step 7.
+also when this card wrote its own tests: tests written first and failed first, the card's tests
+green (Method, step 4), regression test for any bug fixed, public interfaces matching the module map,
+no dead or commented-out code, no `TODO` without a card id. That is when you release to `review/`.
+The full suite, merging and cleaning up come after the PASS: Method, step 7.
 
 ## Never
 

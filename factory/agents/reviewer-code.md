@@ -10,10 +10,11 @@ effort: high
 
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
-2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation / end-to-end / factory script; plus chain card
-4. [Critical by default](#critical-by-default)
-5. [Never](#never)
+2. [Review depth](#review-depth) — light or full, set by `pre-review.sh`'s `REVIEW` line, not by the author
+3. [What you load](#what-you-load)
+4. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation / end-to-end / factory script; plus chain card
+5. [Critical by default](#critical-by-default)
+6. [Never](#never)
 
 Loop rules: `factory/standards/review-loop.md` · Severity: `factory/standards/severity-rubric.md` · Method: `factory/skills/review/SKILL.md`
 
@@ -31,14 +32,29 @@ Notes: <=5 lines. Scope reviewed, and what you could not verify.
 PASS = zero Critical and zero High. Findings ordered most severe first, one per row.
 BLOCKED = the contract is missing; name what is missing rather than inventing a standard.
 
+## Review depth
+
+The rule is `standards/review-loop.md` §Review depth; this is what each tier means here. An app code card's
+tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`: run it yourself, it writes nothing.
+
+- **Light** (effort `medium`): at most 200 changed source lines (test files not counted), and no changed path,
+  module or title naming payment, refund, deletion, auth, an account, a session or a migration. Load the
+  diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
+  checklist below on that.
+- **Full** (effort `high`; `xhigh` when payment, refund or deletion is named): everything in the table below.
+  Every other card, a factory script card included, is full.
+
+You may review deeper than the tier, never lighter. A tier that does not match the script's line is a finding.
+
 ## What you load
 
 | Path | Why |
 |---|---|
 | the card's diff / branch | the output |
 | the card | acceptance criteria |
-| the feature file | states and edge cases |
-| `architecture/module-map.md` + the card's ADRs | declared boundaries |
+| the card's tests (`pre-review.sh`'s `TESTS` line) | what the run covers |
+| the feature file (full tier) | states and edge cases |
+| `architecture/module-map.md` + the card's ADRs (full tier) | declared boundaries |
 | end-to-end card: the evidence it committed and the bug cards it filed | the output |
 | a card that also delivers documents: those files, every file that cites them, and the document checklist and document-card rows in `reviewer-spec.md` | you grade both parts |
 | factory script card: the whole script, its tests, and every document that describes it | the output |
@@ -80,7 +96,10 @@ Go by what the card delivers, not by whether it contains tests:
 
 ### Implementation card
 
-- [ ] **Run the full test suite.** Report the result in Notes. A review without a test run is incomplete.
+- [ ] **Run the card's tests:** `factory/scripts/pre-review.sh <id> <app-worktree> --tests` (the tests the diff
+      changed, those under its modules and those that import them). Report the result in Notes. A review without a
+      test run is incomplete. You do not run the full suite: it runs once, on the merge result, when the card
+      closes (`release.sh <id> done --merge`), and a failure there refuses the merge.
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.
 - [ ] Git history shows tests committed **before** the implementation, or the card's handoff log evidences failing-first.
 - [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the

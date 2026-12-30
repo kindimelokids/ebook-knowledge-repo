@@ -5,17 +5,17 @@
 2. [Why failure splits instead of blocking](#why-failure-splits-instead-of-blocking) — read before changing anything here
 3. [Pre-flight](#pre-flight) — what the author does before asking for a review
 4. [Reviewer constraints](#reviewer-constraints) — independence rules, scoped follow-up reviews
-5. [The verdict](#the-verdict) — required output shape
-6. [What the author may fix](#what-the-author-may-fix) — and the evidence required
-7. [The split](#the-split) — what happens when round 2 fails
-8. [Depth guard](#depth-guard) — what happens when decomposition runs out
-9. [Disagreeing with a finding](#disagreeing-with-a-finding)
-10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a known-issues list on a product document card, a card on any other; [Finding every list](#finding-every-list), the one rule a planner follows
+5. [Review depth](#review-depth) — light or full, by a rule `pre-review.sh` checks; one full-suite run, at the merge
+6. [The verdict](#the-verdict) — required output shape
+7. [What the author may fix](#what-the-author-may-fix) — and the evidence required
+8. [The split](#the-split) — what happens when round 2 fails
+9. [Depth guard](#depth-guard) — what happens when decomposition runs out
+10. [Disagreeing with a finding](#disagreeing-with-a-finding)
+11. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a known-issues list on a product document card, a card on any other; [Finding every list](#finding-every-list), the one rule a planner follows
 
-Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's decision of 2026-12-19,
-and §5 step 4's "new follow-up cards in `todo/`" for product document cards, by the owner's decision of
-2026-12-27 ([Follow-up cards](#follow-up-cards)). Rounds are still capped at two **per card**; what changed
-is where a failure goes.
+Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's decision of 2026-12-19, and §5 step
+4's "new follow-up cards in `todo/`" for product document cards, by the owner's decision of 2026-12-27 ([Follow-up
+cards](#follow-up-cards)). Rounds are still capped at two **per card**; what changed is where a failure goes.
 
 ## The loop
 
@@ -36,34 +36,30 @@ is where a failure goes.
    document card they go into a known-issues list and no card is filed; on any other card they
    become new cards in `todo/` ([Follow-up cards](#follow-up-cards)).
 
-There is no round 3 on a card. A third attempt happens on a *new, narrower card*
-with its own fresh pair of rounds.
+There is no round 3 on a card. A third attempt happens on a *new, narrower card* with its own fresh pair of rounds.
 
-`release.sh` counts the rounds in the card's `review_round` field and refuses a third.
-On the way in it gives the card a `- Round <n>:` line for the round, if there is no empty one.
+`release.sh` counts the rounds in the card's `review_round` field and refuses a third. On the way in it gives the
+card a `- Round <n>:` line for the round, if there is no empty one.
 
-A card leaves `review/` with a verdict under that line, whatever column it goes to. PASS and
-FAIL spend the round. BLOCKED gives it back, and the next round has the same number and a new
-line. If nobody graded the card, `release.sh <id> <column> --ungraded -m '<why>'` writes the
-BLOCKED for you. Never use it because a verdict is missing: ask the reviewer for it. If that
-verdict comes after all, it is no round: paste it below the BLOCKED, and treat its findings as
-input for the next round. Not under the new line of that next round, where it would count.
+A card leaves `review/` with a verdict under that line, whatever column it goes to. PASS and FAIL spend the round.
+BLOCKED gives it back, and the next round has the same number and a new line. If nobody graded the card, `release.sh
+<id> <column> --ungraded -m '<why>'` writes the BLOCKED for you. Never use it because a verdict is missing: ask the
+reviewer for it. If that verdict comes after all, it is no round: paste it below the BLOCKED, and treat its findings
+as input for the next round. Not under the new line of that next round, where it would count.
 
 ## Why failure splits instead of blocking
 
-The two-round cap exists to stop a review becoming an unbounded negotiation. The
-cap needs somewhere for a persistent failure to go. Parking the card in `blocked/`
-was that place, and it was wrong in practice: it stopped the 90% of the card that
-had passed, it made a review failure look like an external dependency, and it
-required a human for something the factory can decompose by itself.
+The two-round cap exists to stop a review becoming an unbounded negotiation. The cap needs somewhere for a
+persistent failure to go. Parking the card in `blocked/` was that place, and it was wrong in practice: it stopped
+the 90% of the card that had passed, it made a review failure look like an external dependency, and it required a
+human for something the factory can decompose by itself.
 
-So a surviving Critical/High now becomes **its own card**: narrower, with the
-finding verbatim, a reproduction, and a fresh loop. The parent closes with the
-scope that passed. Work keeps moving, the cap holds, and the finding is not lost —
-it is now the whole subject of a card instead of a footnote on one.
+So a surviving Critical/High now becomes **its own card**: narrower, with the finding verbatim, a reproduction, and
+a fresh loop. The parent closes with the scope that passed. Work keeps moving, the cap holds, and the finding is not
+lost — it is now the whole subject of a card instead of a footnote on one.
 
-**A review outcome never puts a card in `blocked/`.** If you are reaching for
-`blocked/` because a review failed, you want [the split](#the-split).
+**A review outcome never puts a card in `blocked/`.** If you are reaching for `blocked/` because a review failed,
+you want [the split](#the-split).
 
 ## Pre-flight
 
@@ -76,13 +72,13 @@ Before releasing to `review/`, the author:
 - [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist
       was walked, the date, and how many items were fixed;
 - [ ] writes, beside that line, a short AC-to-evidence table (`| AC | Evidence (file:line or command) | Met? |`),
-      one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it;
+      one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it. On an app
+      code card `pre-review.sh <id> <app-worktree> --write` writes it from the card's test run; fill each `?`;
 - [ ] re-runs every number the output states (a README figure, a count, a test total) and
       corrects any that no longer match.
 
-This is not a self-review and does not substitute for one. It exists so a review
-round is never spent on something the author could have caught by reading the
-grading criteria — a round is expensive and there are only two.
+This is not a self-review and does not substitute for one. It exists so a review round is never spent on something
+the author could have caught by reading the grading criteria — a round is expensive and there are only two.
 
 ## Reviewer constraints
 
@@ -100,14 +96,27 @@ A reviewer:
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
 
-**A follow-up card's review is scoped.** On a `.mN` or `.fN` card the reviewer reads the card, the
-findings it answers, the diff, and the sections the diff touches, not the whole documents. The INDEX
-and 300-line checks still run on every touched file. A first-pass card keeps the full review; so does a
-follow-up whose diff changes a document's structure (sections added, removed or reordered).
+**A follow-up card's review is scoped.** On a `.mN` or `.fN` card the reviewer reads the card, the findings it
+answers, the diff, and the sections the diff touches, not the whole documents. The INDEX and 300-line checks still
+run on every touched file. A first-pass card keeps the full review; so does a follow-up whose diff changes a
+document's structure (sections added, removed or reordered).
 
-If a reviewer cannot evaluate the output because a required input is missing
-(no card, no acceptance criteria), the verdict is **BLOCKED**, not FAIL — that is
-a verdict value, and it means "I cannot grade this", not "park the card".
+If a reviewer cannot evaluate the output because a required input is missing (no card, no acceptance criteria), the
+verdict is **BLOCKED**, not FAIL — that is a verdict value, and it means "I cannot grade this", not "park the card".
+
+## Review depth
+
+Owner's decision of 2026-12-30 (`p0f-67-faster-card-cycle`): the depth is set by risk, by a rule a script checks,
+never by the author's say-so. On an app code card `pre-review.sh <id> <app-worktree>` prints it as `REVIEW`:
+
+| Tier | When | The review | Effort |
+|---|---|---|---|
+| light | at most 200 changed source lines (test files not counted), and no changed path, module or card title names payment, refund, deletion, auth, an account, a session or a migration | the diff, the card's tests (`pre-review.sh --tests`) and its criteria | `medium` |
+| full | any other card, a factory script card included | all that `reviewer-<kind>.md` loads | `high`; `xhigh` for payment, refund, deletion |
+
+Whoever starts the reviewer gives it that effort; it may go deeper, never lighter. Both tiers keep the independent
+reviewer, two rounds and a test run. The full suite runs once, on the merge result, and a failure refuses the merge
+([Closing order](definition-of-done.md#closing-order): `release.sh <id> done --merge`).
 
 ## The verdict
 
@@ -127,20 +136,18 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
-**Recording it on the card.** Paste the block whole into the card's `## Review` section, under
-the **last** `- Round <n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone
-on its line. `release.sh` has put that line there: fill it in, and do not add another. Only the
-first such line there counts. What follows it is the reviewer's text, and what stands above the
-first round line is evidence; both may quote another card. A verdict anywhere else, in bold, or
-with more on its line means nothing to the scripts, and they refuse the card instead of
-guessing. So paste the review in a fence: without one, a round line that it quotes looks like a
-line of this card, and the scripts refuse that too. If the review itself contains a code fence,
-paste it inside a longer one (four backticks); a fence left open hides everything below it.
+**Recording it on the card.** Paste the block whole into the card's `## Review` section, under the **last** `- Round
+<n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone on its line. `release.sh` has put that
+line there: fill it in, and do not add another. Only the first such line there counts. What follows it is the
+reviewer's text, and what stands above the first round line is evidence; both may quote another card. A verdict
+anywhere else, in bold, or with more on its line means nothing to the scripts, and they refuse the card instead of
+guessing. So paste the review in a fence: without one, a round line that it quotes looks like a line of this card,
+and the scripts refuse that too. If the review itself contains a code fence, paste it inside a longer one (four
+backticks); a fence left open hides everything below it.
 
-`release.sh` allows `done/` when the current round has a PASS, or after one of the two markers
-that `split.sh` writes. All three are listed in
-[definition-of-done.md](definition-of-done.md#the-three-closures). Keep the round line
-as it is and write after its colon: if it is missing, every move and the split are refused.
+`release.sh` allows `done/` when the current round has a PASS, or after one of the two markers that `split.sh`
+writes. All three are listed in [definition-of-done.md](definition-of-done.md#the-three-closures). Keep the round
+line as it is and write after its colon: if it is missing, every move and the split are refused.
 
 ## What the author may fix
 
@@ -152,13 +159,12 @@ For each one, record on the card, before round 2:
 |---|---|---|---|
 | 1 | the command/input that showed it | what was changed | the command/output showing it gone |
 
-**Reproduce before fixing and verify after.** A fix recorded but never applied has
-already happened once in this factory and survived a review round by being
-believed. Round 2 checks the file, not this table — but the table is what lets a
-round-2 reviewer find the fix quickly.
+**Reproduce before fixing and verify after.** A fix recorded but never applied has already happened once in this
+factory and survived a review round by being believed. Round 2 checks the file, not this table — but the table is
+what lets a round-2 reviewer find the fix quickly.
 
-Using the fix step to refactor, rename, or extend scope invalidates the review:
-round 2 would be grading something round 1 never saw.
+Using the fix step to refactor, rename, or extend scope invalidates the review: round 2 would be grading something
+round 1 never saw.
 
 ## The split
 
@@ -178,31 +184,30 @@ It:
    findings (the known-issues list on a product document card, cards on any other: [Follow-up cards](#follow-up-cards)),
    then release the parent to `done/`.
 
-The script copies the reviewer from the parent. Name the one for what the finding is about
-([which gate applies](definition-of-done.md#which-gate-applies)), in both places of the new
-card: the Pre-flight line and `Reviewer agent:`.
+The script copies the reviewer from the parent. Name the one for what the finding is about ([which gate
+applies](definition-of-done.md#which-gate-applies)), in both places of the new card: the Pre-flight line and
+`Reviewer agent:`.
 
-The parent closes with the scope that passed; the surviving findings are no longer in it.
-On a code card the parent's branch is **not merged**. Every fix card starts from the chain's tip,
-the branch `chain.sh --tip <card-id>` prints, and the chain merges as one when its last
-card passes (`chain.sh --may-merge` exits 0); the reviewer runs the base check. All of it: [split-code-cards.md](split-code-cards.md).
+The parent closes with the scope that passed; the surviving findings are no longer in it. On a code card the
+parent's branch is **not merged**. Every fix card starts from the chain's tip, the branch `chain.sh --tip <card-id>`
+prints, and the chain merges as one when its last card passes (`chain.sh --may-merge` exits 0); the reviewer runs
+the base check. All of it: [split-code-cards.md](split-code-cards.md).
 
-Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
-round of the parent. The author fills in the finding verbatim, its reproduction,
-and acceptance criteria that are satisfied only when the finding is gone.
+Each fix card gets its own **fresh** two rounds, with reviewers who graded neither round of the parent. The author
+fills in the finding verbatim, its reproduction, and acceptance criteria that are satisfied only when the finding is
+gone.
 
-A split is a normal outcome, not a failure of the session. It is the factory
-narrowing a problem it did not solve in one pass.
+A split is a normal outcome, not a failure of the session. It is the factory narrowing a problem it did not solve in
+one pass.
 
 ## Depth guard
 
-A fix card carries `depth`. Decomposition stops at **depth 2**: three bounded
-loops on progressively narrower statements of one problem means further splitting
-will not help.
+A fix card carries `depth`. Decomposition stops at **depth 2**: three bounded loops on progressively narrower
+statements of one problem means further splitting will not help.
 
-At that point the work still does **not** park. `split.sh --accept <card-id> <slug>`
-files a `risk-<nnn>-<slug>` card in `todo/`, writes the `ACCEPTED LIMITATION` record onto
-the parent, and prints the steps that are yours, in order:
+At that point the work still does **not** park. `split.sh --accept <card-id> <slug>` files a `risk-<nnn>-<slug>`
+card in `todo/`, writes the `ACCEPTED LIMITATION` record onto the parent, and prints the steps that are yours, in
+order:
 
 1. fill in the `risk-` card: the finding word for word, its severity, its reproduction, and
    what it costs to live with. Anyone may claim it later;
@@ -212,37 +217,33 @@ the parent, and prints the steps that are yours, in order:
 3. record the Medium and Low findings ([Follow-up cards](#follow-up-cards)), then release the
    parent to `done/`.
 
-On a code card the branch still does not merge. The `risk-` card starts from the chain's tip
-(`chain.sh --tip <card-id>`), which here is the accepted card itself. When it passes it merges the
-chain only if `chain.sh --may-merge` exits 0, else it closes unmerged ([split-code-cards.md](split-code-cards.md#closing-a-chain-card),
+On a code card the branch still does not merge. The `risk-` card starts from the chain's tip (`chain.sh --tip
+<card-id>`), which here is the accepted card itself. When it passes it merges the chain only if `chain.sh
+--may-merge` exits 0, else it closes unmerged ([split-code-cards.md](split-code-cards.md#closing-a-chain-card),
 rules 1, 3-5); the `risk-` card `split.sh` writes says so itself: it gates the chain.
 
-An accepted limitation is a deliberate, recorded decision to proceed with a known
-defect. It is not the finding being dismissed: it keeps its severity, it keeps its
-reproduction, and it is listed where nobody can miss it. The next session may pick
-up the `risk-` card at any time.
+An accepted limitation is a deliberate, recorded decision to proceed with a known defect. It is not the finding
+being dismissed: it keeps its severity, it keeps its reproduction, and it is listed where nobody can miss it. The
+next session may pick up the `risk-` card at any time.
 
 **No review outcome, at any depth, puts a card in `blocked/`.** That column is
-only for a dependency outside the factory's reach — credentials that do not exist
-yet, a vendor decision, an owner choice that genuinely has no default. Even then,
-prefer proceeding under a stated assumption and recording it.
+only for a dependency outside the factory's reach — credentials that do not exist yet, a vendor decision, an owner
+choice that genuinely has no default. Even then, prefer proceeding under a stated assumption and recording it.
 
 ## Disagreeing with a finding
 
-An author who believes a finding is wrong does not silently ignore it. They record
-the disagreement on the card with evidence, and round 2 judges the artifact as it
-stands.
+An author who believes a finding is wrong does not silently ignore it. They record the disagreement on the card with
+evidence, and round 2 judges the artifact as it stands.
 
-If round 2 upholds a disputed finding, it still splits. The fix card's **first**
-acceptance criterion is then "determine whether the finding is real, with
-evidence" — a legitimate outcome of which is "it was not; here is why", closing
-the card without a code change. Disagreement is resolved by investigation on its
-own card, never by a standoff that parks the work.
+If round 2 upholds a disputed finding, it still splits. The fix card's **first** acceptance criterion is then
+"determine whether the finding is real, with evidence" — a legitimate outcome of which is "it was not; here is why",
+closing the card without a code change. Disagreement is resolved by investigation on its own card, never by a
+standoff that parks the work.
 
 ## Follow-up cards
 
-Where a Medium or Low finding goes depends on the kind of card it was found on (owner's
-decision of 2026-12-27, `p0f-55-lean-review`):
+Where a Medium or Low finding goes depends on the kind of card it was found on (owner's decision of 2026-12-27,
+`p0f-55-lean-review`):
 
 - **A product document card** files **no card**: a Phase 1-5 card whose gate ([which gate applies](definition-of-done.md#which-gate-applies))
   is Research, Spec / feature file, Design, Architecture, Plan or Prototype (from Phase 6 on, once code is planned,
@@ -262,13 +263,13 @@ decision of 2026-12-27, `p0f-55-lean-review`):
   cluster (`.m<n>-gathered`), citing `Source: review of <card-id> round <n>`, so the trail survives. A bare
   "document card" in [split-code-cards.md](split-code-cards.md) and `chain.sh` means one with no app branch.
 
-Why: on paper follow-up chains did not converge (`risk-001`: parent, `.f1`, `.m1`, `.m2`; 163 of 181 `todo/`
-cards were follow-ups, retrospective of 2026-12-27), and a paper finding costs little to carry until its code is planned.
+Why: on paper follow-up chains did not converge (`risk-001`: parent, `.f1`, `.m1`, `.m2`; 163 of 181 `todo/` cards
+were follow-ups, retrospective of 2026-12-27), and a paper finding costs little to carry until its code is planned.
 
 ### Finding every list
 
-The one rule for finding the known-issues lists (`p0f-55-lean-review.f1-load-every-list`). Every
-other factory file points here instead of naming list paths, so they cannot drift apart:
+The one rule for finding the known-issues lists (`p0f-55-lean-review.f1-load-every-list`). Every other factory file
+points here instead of naming list paths, so they cannot drift apart:
 
 1. **Find.** At the start of the planning session, take every file under `projects/<project>/`
    named `known-issues-*.md`, `-part2` files included, in any directory:
@@ -291,10 +292,9 @@ other factory file points here instead of naming list paths, so they cannot drif
    `§<n>, §<m>` (the sections loaded) or `skipped: names only features and modules this plan does
    not touch`, and then accounts for every entry it loaded (§[Follow-up cards](#follow-up-cards), second bullet).
 
-So that step 3 works, whoever adds a section to a list gives it a `Module:` or `Modules:` paragraph
-naming every module it is about, in backticks, and repeats exactly those names on its INDEX line
-(unless the list's header names them for the whole file).
-Who checks: `factory/scripts/tests/known-issues-rule.sh` (this section and its find command exist,
-every list is one the find returns and has an INDEX, each section's INDEX line names the same
-modules as its tag, the four planning files point here and name no fixed list path);
-`reviewer-plan` checks step 4 on every plan, reading the tags of every list the plan skipped.
+So that step 3 works, whoever adds a section to a list gives it a `Module:` or `Modules:` paragraph naming every
+module it is about, in backticks, and repeats exactly those names on its INDEX line (unless the list's header names
+them for the whole file). Who checks: `factory/scripts/tests/known-issues-rule.sh` (this section and its find
+command exist, every list is one the find returns and has an INDEX, each section's INDEX line names the same modules
+as its tag, the four planning files point here and name no fixed list path); `reviewer-plan` checks step 4 on every
+plan, reading the tags of every list the plan skipped.
