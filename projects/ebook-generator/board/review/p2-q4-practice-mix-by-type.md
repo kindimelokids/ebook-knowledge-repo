@@ -4,7 +4,7 @@ title: "A book's practice follows its type, curriculum and length: the right que
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q3-curriculum-and-region]
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:32:36+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -133,6 +133,8 @@ Notes:
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
@@ -144,3 +146,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. round 1 FAIL: fixing Highs 1-2, folding 3-11
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 FAIL recorded; Highs 1-2 fixed, Mediums 3-7 and Lows 8-11 folded
   (coordinator's exception to rule 6). Released to review for round 2.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2). round 1 fix: Highs 1-2 fixed, M3-M7 and L8-L11 folded
