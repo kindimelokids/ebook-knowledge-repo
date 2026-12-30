@@ -130,7 +130,25 @@ change and is not declared here, stop and release to `todo/` for the planner (im
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Opus 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/render/adapters/typst/book.typ:493 (`answer-key`: `let room = text-height(theme) - measure(block(width: 100%, head)).height - step(theme, 3)`) | Regression this card introduced. With no width given, `measure` lays out `block(width: 100%)` at almost zero width, so every word goes on a line of its own. The base measured only the two-word title that way. Now `head` also holds the new 18-word note, so the measured head is 314pt where the real head is 69.7pt, and `room` drops from about 657pt (base) to 380.43pt (about 625pt if measured at the text width). The key's "balanced when the chapters fit on one page" rule therefore switches off for any key whose best split lies between 380pt and about 625pt. The English sample only just passes (split 360.95pt), and no test covers balancing: setting `room = 0pt` fails none of the 16 p6-f03-05b tests. Only the byte-hash test would notice. | Input: the English sample with one sentence ("Keep a short note of it on the fridge door.") added to the first model answer of chapters 1 and 2. Group heights are 208/180/180/180pt and the split is 388.95pt, over 380.43. Page 25 is set 3+1: chapters 1-3 in the left column, chapter 4 alone at the top of the right one, which is about three-quarters empty. At base c036cb0 the same content is balanced 2+2 (room 657pt, after: 2), and with `head` measured at the text width it is 2+2 again. The sample's `.key2` is balanced (`column-count: 2`). A 3-chapter book whose groups are 190-213pt each gets all three chapters in the left column and an empty right one. |
+| 2 | Low | book.typ:520-522 (`back-cover` title) | The same kind of gap as finding 8, on a page its concrete failure did not name: the back-cover title is not balanced, and the sample's `.back .btitle` has `text-wrap: balance`. | Page 26 shows "Organise Your Home in Small / Steps" where `sample-screen.pdf` page 26 breaks "Organise Your / Home in Small Steps". |
+
+Notes:
+- Real engine Typst 0.15.1; render, layout and languages-catalogue 124/124 (hash test included); generation real-engine 83/83; pre-review all PASS, full tier. Clean trial merge with c6cbc2b; tsc clean.
+- Tests first (f6fcef1 fails 10 layout tests on behaviour). Boundaries respected.
+- AC1-AC6 match the approved sample page by page (pages rasterised side by side).
+- Changes to existing tests are legitimate (hash re-pins, quiz lookups, short names, subtitle helper, fixture notes).
+- Mutants: 15 tried, 14 killed; survivors: `ruled` inset, the note's key ground (byte-hash only), room = 0pt (finding 1).
+- Hindi wording needs a Hindi speaker's review.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
