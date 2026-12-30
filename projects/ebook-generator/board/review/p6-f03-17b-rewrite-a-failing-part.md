@@ -121,7 +121,29 @@ Choices the reviewer should know:
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/generation/attempt.ts:203 | The comment "Only the render that fits is read back, so only its PDF is kept" is no longer true. Each render that fits is stored as a step with its PDF bytes in `generation_steps`, and that now includes renders whose book then fails a check and is written again. | A book the judge fails twice keeps 3 screen PDFs in `generation_steps` for one attempt, not 1. The next reader of the comment will think only one is kept. This is storage growth only: no wrong output and no lost work. |
+| 2 | Low | src/modules/generation/attempt.ts:183 | The "no regeneration left" check is `leftOf(partRef) === 0`, not `<= 0`. The loop only stops because no verdict names the same part twice. | No failure scenario found. `validator.judge` reports each chapter once, and `freeVerdict` removes repeated parts. Only a verdict that named one chapter twice in a round could take `left` below 0, and the bound would then be lost. |
+
+Notes:
+- Scope: I reviewed the 4 commits on `card/p6-f03-17b-rewrite-a-failing-part`, from `96856c6` to `395d5e6`, against origin/master `b75b469`. origin/master had not moved. The trial merge with `--no-commit` reported "Already up to date" and was aborted. I graded the 3 acceptance criteria and the coordinator's handoff-log decision: the writer gets only `{targetWords}`, and the judge's reason is not passed to it. The writer is unchanged, as decided.
+- Full suite (`npm test`) at `395d5e6`: 853 tests, 749 pass, 0 fail, 104 skipped, exit 0. That is one more skip than the author's 103. The extra one is the book-schema copy test, which needs a knowledge repo next to the checkout and so skips in a scratch worktree. It is not a regression. `npx tsc --noEmit -p .` exit 0.
+- Real Typst 0.15.1 (the verified binary and fonts): `test/generation.test.ts`, `test/generation-one-attempt.test.ts` and `test/generation-rewrite.test.ts` together ran 183 of 183, none skipped. `generation-one-attempt.test.ts` and `generation.test.ts` are unchanged by the diff and pass.
+- Tests first: `96856c6` and `0653566` change only the test file. Running `generation-rewrite.test.ts` at `0653566` gave 14 fail and 7 pass, as the card says. Every failure is a missing rewrite, not an import error. The 7 that pass are the cases that must never be rewritten.
+- Termination: every rewrite round lowers at least one part's budget or ends the attempt, and the fit shares that budget (2 per part). Each round has its own `MAX_RENDERS`. So both write rounds and render loops are bounded.
+- Boundaries: only `src/modules/generation/*` and the new test file change, which matches `modules:`.
+- Crash retry and db.tx: step names are unique per round and per revision (`free-checks:N`, `judge:N`, `render:N`, `chapter:c:rev`, `back-cover:N`), and a replay rebuilds the same run from the stored steps. No AI call or render runs inside a db.tx.
+- What I could not check: real metering rows. The tests prove only that the fakes receive the attempt's `costRef`.
+- Cleanup: both scratch worktrees under `/private/tmp/claude-501/s/911132847170/scratchpad/p317br1/` and the folder itself are removed, and `git worktree prune` was run. I made no edits or commits in either repo.
+````
+
+- Follow-up: Lows 1-2 appended, verbatim, as AC7 and AC8 of `p6-f03-17-one-attempt-in-the-worker.m1-gathered` (`todo/`, holds `generation`, depends on this card).
 
 ## Handoff log
 
