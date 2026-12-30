@@ -4,7 +4,7 @@ title: "Key the Theme contract on the shared front matter's places and styles on
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [ebook-app/src/modules/layout/front-matter.ts, ebook-app/src/modules/layout/themes, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-02-shared-front-pages]
@@ -137,3 +137,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: implemented on `card/p6-f05-02-shared-front-pages.m1-theme-contract` (head `2679c57`, tests first `0528308`); CI run 52764979529 Success; pre-review all PASS; four choices recorded in Pre-flight (owner-delegated 2026-12-30: recommended option). Released to review, not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/. round 1 PASS
