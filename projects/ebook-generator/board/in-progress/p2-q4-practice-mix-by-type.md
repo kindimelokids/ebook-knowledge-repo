@@ -81,11 +81,20 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 | AC | Evidence | Met |
 |---|---|---|
-| AC1 | feature-05 AC19 rewritten → feature-05-practice AC32 (counts, s = floor(N / c), floors and ceilings), AC33 to AC35 (CBSE formats with marks, numericals); D13, D14 | yes |
+| AC1 | (round 1 fix: numerical its own format with its marks, short answer at 2 and 3 marks, A8 re-read in the paper) feature-05 AC19 rewritten → feature-05-practice AC32 (counts, s = floor(N / c), floors and ceilings), AC33 to AC35 (CBSE formats with marks, numericals); D13, D14 | yes |
 | AC2 | feature-05-practice AC36: Given, Formula, Substitution, Answer, Check, named for feature-04-book-wide AC34's solver; D15 | yes |
-| AC3 | AC37 (worksheet only where something to fill in or draw, no name/date fields), AC38 and feature-05 AC20 (every item's answer in the key); D16 | yes |
+| AC3 | AC37 (round 1 fix: exactly 1 worksheet a chapter when ordered, 0 when not, 2-6 tasks of five kinds, no name/date fields), AC38 and feature-05 AC20 (every item's answer in the key); D19 superseding D16 | yes |
 | AC4 | AC39, AC40: L1 to L8 from `ebook-app/demo/src/html.js` (app `dc41b31`), each kept or dropped; D17 | yes |
 | AC5 | D18: case and how-to take D13, D15, D16; picture book keeps D4's numbers once per book, D16 applies; feature-05 D4 row marked superseded | yes |
+
+Round 1 fix (2026-12-31): High 1 (numerical a format of its own, six formats each with marks, AC33-AC35, D14, the
+feature-02 AC41 row; must-hold with marks, 40 a chapter); High 2 (D19 supersedes D16: exactly 1 worksheet a chapter
+when ordered, AC37, the AC8 row); Medium 3 (A8 corrected from the paper itself: three sections by subject, physics
+Q30-39; 3-mark short answers added); Medium 4 (Modules paragraph); Medium 5 (L9-L12 in AC40); Medium 6 (feature-04
+AC10, AC16a rows, AC41 routes answers to AC10); Medium 7 (A9, and a sizing card in known-issues-f05 item 9); Lows 8-11
+(index count, AC40 heading and L2, AC34 numericals no longer drawn from short/long items, AC8 wording). Folded by the
+coordinator's exception to rule 6 (2026-12-31); nothing overflowed 300 lines. Lines: feature-05-practice.md 243,
+feature-05-book-types.md 299, known-issues-f05.md 210.
 
 What changed: `specs/features/feature-05-book-types.md` 298 → 299 lines (INDEX, AC1, AC18, AC19, AC20, D4, traces);
 `specs/features/feature-05-practice.md` new, 217 lines (AC32 to AC41, D13 to D18, A8 to A10); `known-issues-f05.md`
@@ -133,3 +142,5 @@ Notes:
   recommended options, owner-delegated 2026-12-31 (D13-D18). Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). spec written: feature-05-practice.md AC32-AC41, D13-D18 owner-delegated 2026-12-31; feature-05 AC19/AC20 rewritten
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. round 1 FAIL: fixing Highs 1-2, folding 3-11
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 FAIL recorded; Highs 1-2 fixed, Mediums 3-7 and Lows 8-11 folded
+  (coordinator's exception to rule 6). Released to review for round 2.

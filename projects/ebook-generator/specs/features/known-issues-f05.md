@@ -11,7 +11,7 @@
 4. [p5-04-plan-f05-book-types round 1, findings 3-10](#p5-04-plan-f05-book-types-round-1-findings-3-10) — `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`: C quoted as a floor, the free bias runs on no card, card 08's Course test against its AC5, two Course-only image-count texts, the heading set with no ordering; Lows: a test suite on the generation row, f08 m1 unaccounted, the render line left out of the make cost
 5. [p5-04-plan-f05-book-types round 2, findings 2-5](#p5-04-plan-f05-book-types-round-2-findings-2-5) — `generation`, `app`, `orders`, `catalog`, `billing`, `ai-text`: known-issues-f04 §4 unaccounted, the pay-again path and books with no quote unrouted, card 11's earlier groups, its tests against DoD; Low: the topic check spent on an off-sale type
 6. [p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2](#p5-04-plan-f05-book-typesf1-off-sale-card-payment-depth-round-1-findings-1-2) — `orders`, `billing`, `catalog`: the Phase-table preamble still says no payment code and Sonnet `medium`; card 11 cites a parallel card's AC5 and pins its `todo/` path
-7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `writer`, `generation`, `layout`, `admin`, `edits`: feature-05's practice rules (D13 to D18) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
+7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`: feature-05's practice rules (D13 to D18) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
 
 ## How to use this list
 
@@ -176,16 +176,35 @@ Modules: `orders`, `billing`, `catalog`
 
 ## p2-q4-practice-mix-by-type: changes other files need
 
-Source: `p2-q4-practice-mix-by-type` (2026-12-31), which rewrote feature-05 AC19 and AC20 and added
-[feature-05-practice.md](feature-05-practice.md) (AC32 to AC41, D13 to D18). Its modules held no other feature file, so
-the changes below are recorded here for the feature-05 planner and for each file's next spec edit; the full table is
-feature-05-practice.md §Changes other files need. Not a review finding; no severity.
+Source: `p2-q4-practice-mix-by-type` (2026-12-31; round 1 fix the same day), which rewrote feature-05 AC19 and AC20 and
+added [feature-05-practice.md](feature-05-practice.md) (AC32 to AC41, D13 to D19). Its modules held no other feature
+file, so the changes below are recorded here for the planners and for each file's next spec edit; the full table is
+feature-05-practice.md §Changes other files need. Not review findings; no severity, except the sizing card (round 1
+finding 7, Medium), folded here by the coordinator's exception to rule 6 (2026-12-31).
+Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`
+(`module-map.md`; bullets 1-4 `validator`, 4 also `ai-text`; 5 `admin`; 6 `writer`, `generation`; 7 `orders`; 8 `edits`;
+9 `writer`, `layout`, `generation`).
 
-- feature-04 AC8 still checks D4's fixed counts; it is to check AC32 to AC35's numbers and AC37's 0-or-1 worksheet.
-- feature-04 AC9 is to check AC36's worked examples and AC39's dropped layout text.
-- feature-04-book-wide AC34's solver is to compute each worked example's and numerical key's Substitution (AC36).
-- feature-02-order-curriculum AC41's syllabus list is to record its board's exam formats and marks, with a source.
-- feature-03's writer is to be given s, the exam formats and AC36's five parts.
-- SPEC.md F2 step 2 and feature-02 AC6 still state D4's numbers and a worksheet after each chapter; they are to point to
-  feature-05 AC19 and AC37. feature-07, R47 and GLOSSARY "Part": a curriculum book's exam formats are its QnA part;
-  GLOSSARY is to gain feature-05-practice.md's terms.
+1. feature-04 AC8 defers to "the number its type's template sets (feature-05)", so its words need no new number; its
+   check needs s (from N and c), the exam formats with their marks, and AC37's exactly 1 worksheet a chapter when
+   ordered, 0 when not.
+2. feature-04 AC9 is to check AC36's worked examples and their five parts, and AC39's dropped layout text.
+3. feature-04 AC10 is to check an answer for each new format: an assertion-reason item has exactly one of its four
+   letters marked; a short- or long-answer item a model answer that is not empty; a numerical a number (with its unit
+   if any) set out in AC36's five parts; a case-based item an answer to each of its questions; a worksheet task an
+   answer. feature-04 AC16a's judge is to read assertion-reason, short-answer, numerical, case-based and long-answer
+   items as it reads MCQs, QnA and worksheet tasks.
+4. feature-04-book-wide AC34's solver is to compute each worked example's and numerical's Substitution (AC36).
+5. feature-02-order-curriculum AC41's syllabus list is to record its board's exam formats, of feature-05-practice's six,
+   each with its marks (short answer at one or two values), citing a source, the board's sample paper first.
+6. feature-03's writer is to be given s, the exam formats with marks and AC36's five parts.
+7. SPEC.md F2 step 2 and feature-02 AC6 still state D4's numbers; they are to point to feature-05 AC19. A worksheet
+   stays after each chapter when ordered (D19), as they say.
+8. feature-07, R47 and GLOSSARY "Part": a curriculum book's exam formats are its QnA part; GLOSSARY is to gain
+   feature-05-practice.md's terms.
+9. **Sizing card the planner needs (round 1 finding 7, Medium).** Before the writer cards, measure whether a small
+   curriculum book fits N to N+2 (feature-05 AC27) with AC32 to AC37's practice and AC36's worked examples: N = 24,
+   c = 7 (s = 3), each chapter 5 MCQs (2 assertion-reason), 3 short answers, 2 numericals, 1 case-based, 1 long answer,
+   a worksheet, and a worked example in every formula section. Concrete failure if skipped: the book overruns N+2,
+   fails AC27, and the order is refunded, with nothing on the board to see it before launch. If it does not fit, the
+   floors (D13) or feature-02 D9's page figures change, by a spec edit with the owner.
