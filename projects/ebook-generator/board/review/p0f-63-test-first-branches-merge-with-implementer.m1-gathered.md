@@ -81,7 +81,31 @@ Other scripts: `any-tool.sh`, `known-issues-rule.sh`, `gate-records.sh` exit 0. 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/pending-rule.sh:44-52 | Check (b) splits each line with `set -- $line`, so a CR stays on the last token. The app's `npm test` splits on `/\r?\n/` and trims, so it accepts a CRLF `tests/PENDING`. The script then never matches a done card whose id comes last on the line. | I ran `leftovers` on a PENDING with CRLF endings and the line `tests/zz  p6-f02-06-catalog-quote`. It printed nothing. The same text with LF endings printed the defect. A CRLF edit therefore adds a stale line that the script passes and `npm test` skips, with no LEFTOVERS entry involved. |
+| 2 | Medium | board/todo/p6-f02-11-pay-accepts-order.md (AC1 :44, no PENDING note); pending-rule.sh:35 | The live `tests/f02-pay` leftover, `p6-f02-07-per-book-payment`, was found by this card. Only p6-f02-09 got the coordinator's close-time note (:95, the `tests/f02-quote` line). p6-f02-11 has no PENDING mention in its criteria or log. Neither f1 nor f2 is ordered before p6-f02-09 or p6-f02-11. Until f1 lands, LEFTOVERS keeps the check green. | The implementer of p6-f02-11 follows AC1 and removes only its own id. `tests/f02-pay p6-f02-07-per-book-payment` stays, because the DoD "no id left" clause reads either way and f2's wording is not written yet. `pending-rule.sh` stays green through the exemption, the new reviewer-code item cannot tell, and `npm test` keeps skipping a suite that now passes. This is round-2 finding 1 again, for the second line. |
+| 3 | Low | board/review/p0f-63-...m1-gathered.md AC6 and AC4 | AC6 says that in the same change as the check, no PENDING line names a done card. The card shipped a two-pair exemption instead. The ACs were not amended to match, and the owner delegation is only the author's log line. | A later reader taking AC6 literally sees two lines still naming done cards on a closed PASS card. The deviation is documented, and the real run is green with f1 filed. |
+| 4 | Low | factory/scripts/tests/pending-rule.sh:66 and :221 | Two blind spots in (a). First, I removed `--no-renames` in a scratch copy and all 24 self-tests still passed (rc 0), so that flag is untested. A card that moves an existing suite into a new directory shows as R, not A, and is skipped. Second, `--card` run on an already-merged branch with the default base `origin/master` gives an empty diff and prints `ok`. | A test-first card that renames `tests/a/x.test.ts` to `tests/b/x.test.ts` with no `tests/b` line passes (a). A reviewer who runs `--card p6-f03-08-attempt-policy-tests` on a merged card without `--base <merge>^1 --head <merge>` sees a green line that checked nothing. The reviewer-code item does name the merged-card flags. |
+| 5 | Low | factory/scripts/tests/pending-rule.sh:211 | The unconditional `git fetch -q origin` has no timeout or `GIT_TERMINAL_PROMPT=0`/ssh `BatchMode`. The app origin is an ssh URL. | A session without a loaded ssh key could stall for a passphrase while running the script suite. This is the same behaviour as `chain_fetch` in lib.sh, but the fetch here is on the default path of a script the README says to run every time. |
+| 6 | Low | board/todo/...f2-done-id-rule-and-index-row.md (Out of scope), factory/agents/test-writer.md:70-71 | f2 rules out `test-writer.md`. That file says "each implementer card removes its own id, and the one that leaves none deletes the line", with no done-id clause. | After f2 lands, the three agent and standard files say one thing and `test-writer.md` another. A reader of `test-writer.md` alone keeps a done id on the line. |
+
+Notes:
+- Run: `pending-rule.sh` gives 25 ok, 0 FAIL, exit 0. `any-tool.sh`, `known-issues-rule.sh` and `gate-records.sh` also exit 0.
+- Tests first: the script as of a5cb53a1 gives 14 FAIL and 10 ok, matching the card.
+- Mutants: 17 run against a clone of the real app origin/master. All but two turned a test or the real run red. The survivors are the `--no-renames` removal (finding 4) and the `${1%/}` strip in `leftovers`, which is fail-closed.
+- LEFTOVERS is matched on the exact `dir:id` pair and cannot hide a new stale line except through the CRLF gap (finding 1).
+- The fetch only updates `refs/remotes/origin/*`, with no `--prune`, and changes no working tree; `chain.sh` already fetches the same way.
+- f1 and f2 are well formed and their modules do not overlap. f2's AC3 asks that `reviewer-code.md` agree with its files, but `reviewer-code.md` is not in f2's modules.
+- AC4: filing f2 is acceptable, because the card's modules exclude `implementer.md` and `definition-of-done.md`.
+````
+
+Closure: Passed. Mediums 1 and 2 folded by the coordinator (exception to rule 6): 1 by stripping CR from each PENDING line in `pending-rule.sh` with a CRLF self-test shown red first, 2 by a log line on `p6-f02-11-pay-accepts-order`. Lows 3-6 to `p0f-63-test-first-branches-merge-with-implementer.m2-gathered`. (AC4 and AC6 are met by the two-pair exemption plus `.f1` and `.f2`, as the verdict notes.)
 
 ## Handoff log
 
@@ -90,3 +114,4 @@ Other scripts: `any-tool.sh`, `known-issues-rule.sh`, `gate-records.sh` exit 0. 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: self-tests first, then the checks; `reviewer-code.md` items added. Found: app master has TWO lines naming a done card, not one (`tests/f02-pay` names `p6-f02-07-per-book-payment` too). Both are in `LEFTOVERS` (owner-delegated 2026-12-30: recommended option: ship the check green with an explicit two-pair exemption, not edit the app, since the card's modules exclude `tests/PENDING`), and card `...f1-clean-pending-leftovers` is filed. Card `...f2-done-id-rule-and-index-row` is filed for `implementer.md`, `definition-of-done.md` and `factory/INDEX.md`, which AC4/AC5's fix text names and this card's modules do not include. Releasing to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). pending-rule.sh + reviewer-code.md items; f1/f2 filed
+- 2026-12-30 coordinator: round 1 PASS recorded; M1 and M2 folded; Lows to `.m2-gathered`.
