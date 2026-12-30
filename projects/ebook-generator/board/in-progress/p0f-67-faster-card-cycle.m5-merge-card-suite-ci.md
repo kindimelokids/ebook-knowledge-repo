@@ -43,13 +43,13 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
 
 ## Acceptance criteria
 
-- [ ] AC1 — `merge-card.sh <id> --suite '<cmd>'` is refused (nothing fetched, merged or pushed) unless it also gets the
+- [x] AC1 — `merge-card.sh <id> --suite '<cmd>'` is refused (nothing fetched, merged or pushed) unless it also gets the
   branch head's CI run (`--ci <run-url>`, checked as `release.sh` checks it: Success, that exact commit, the head contains
   main) or `--tested <commit>` from a caller that checked it; the check is shared, not copied (one function in `lib.sh`
   or one script both call), or the card says why not.
-- [ ] AC2 — Self-tests: `merge-card.sh --suite` with no CI refused; with a run of another commit refused; with the
+- [x] AC2 — Self-tests: `merge-card.sh --suite` with no CI refused; with a run of another commit refused; with the
   head's passing run it merges; each fails without the change.
-- [ ] AC3 — `definition-of-done.md` §Merging in your own worktree describes the same rule for both commands, at most 300
+- [x] AC3 — `definition-of-done.md` §Merging in your own worktree describes the same rule for both commands, at most 300
   lines with an exact INDEX; every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 
 ## Files to load
@@ -66,7 +66,8 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-31, 1 item fixed
+  (the header's exit 1 and exit 5 lines did not name the new refusals).
 
 ## Review
 
@@ -78,3 +79,15 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, at its round-2 split; owner-delegated 2026-12-30:
   recommended option): filed from the round 2 review. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: done, to review. Tests first (ce0fcec2: on the old script 18 new
+  checks fail, the 252 others pass), then the fix. `merge-card.sh` takes `--ci <run-url>` and checks it after the fetch
+  as `release.sh` does (Success, that exact commit, a head that contains main); with `--suite` it then holds the head
+  as `--tested` does. A `--suite` with neither `--ci` nor `--tested` is refused before the fetch (exit 1), except a card
+  that origin's main already holds as last fetched: it ends "already merged" with nothing run, which keeps
+  `release.sh --merge --ci --suite` on an already merged card working (it passes no `--tested` then; a check covers it).
+  `--ci` with `--tested` is refused. AC1, why the check is copied, not shared: `lib.sh` and `release.sh` are outside
+  this card's modules, so `release.sh` keeps its copy; filed `p0f-67-faster-card-cycle.m7-one-ci-check` (release.sh
+  passes `--ci` through and drops its copy). The older checks about the merge itself now run `merge-card.sh` with its
+  full suite, `npm test`, through an npm whose `test` runs the command they name (a wrapper in the test file). DoD
+  §Merging in your own worktree states the rule for both commands, 300 lines, INDEX unchanged. `tests/merge-card.sh`:
+  270 ok, 0 failures under /bin/bash 3.2; the full `factory/scripts/tests/` run is in the release note.

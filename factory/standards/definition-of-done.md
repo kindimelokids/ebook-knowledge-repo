@@ -49,15 +49,15 @@ nothing. A card in `done/` whose worktree still exists is an unfinished step 5; 
 
 Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a tree they did
 not make. Run `factory/scripts/merge-card.sh <id>`, or `release.sh <id> done --merge`, which runs it and exits with its
-code, releasing nothing on a failure (suite `npm test` after `npm ci`; the script's header has the rest). A narrower
-suite, `--suite '<cmd>'`, needs `--ci <run-url>`: the branch head's full-suite CI run, which must show Success for that
-very commit, a head that contains main; the closure line names the suite and the run. It tests in its own worktree and
-pushes only a passed commit. Exit **0** merged, or already merged; **1** nothing done, nothing left behind; **4** the
-merge failed (a conflict, or git could not commit); **5** install or suite failed, changed the tree, or is not the tree
-CI passed; **6** origin declined the push 3 times; **7** not the card's fault (origin moved on every try, a fetch kept
-failing). On 4-7 nothing is pushed and the worktree is kept: remove it as printed and rerun. A fix to `card/<id>` after
-a PASS goes back to review as a new round (`release.sh <id> in-progress`), never merged unreviewed; after a round-2 PASS
-it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
+code, releasing nothing on a failure (`npm test` after `npm ci`; the script's header has the rest). For both, a narrower
+`--suite '<cmd>'` needs `--ci <run-url>`, the head's full-suite CI run, showing Success for that very commit, a head
+that contains main (`merge-card.sh` also takes a checked `--tested <commit>`); else nothing is fetched. The closure line
+names the suite and the run. It pushes only a passed commit. Exit **0** merged, or already merged; **1** nothing done,
+nothing left behind; **4** the merge failed (a conflict, or git could not commit); **5** install or suite failed,
+changed the tree, or is not the tree CI passed; **6** origin declined the push 3 times; **7** not the card's fault
+(origin moved on every try, a fetch kept failing). On 4-7 nothing is pushed, the worktree kept: remove it as printed and
+rerun. A fix to `card/<id>` after a PASS goes back to review as a new round (`release.sh <id> in-progress`), never
+merged unreviewed; after a round-2 PASS it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
 
 ## The three closures
 

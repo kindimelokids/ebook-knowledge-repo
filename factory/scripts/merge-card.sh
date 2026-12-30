@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge a card's branch into the app's main branch from a throwaway worktree of its own.
-# Usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]
+# Usage: merge-card.sh <card-id> [--suite '<command>'] [--ci <run-url> | --tested <commit>] [--result <file>]
 #
 # Why: two closers merging in the one shared app checkout publish each other's merge and
 # test a tree they did not make. This script never touches that checkout, its index, its
@@ -35,8 +35,18 @@
 # master that origin has; if it has both and its HEAD does not say, it stops (exit 1).
 # The implementer and the reviewer run only the card's own tests (pre-review.sh --tests); the full
 # suite runs in CI on the branch head before review, and here again on the merge result, so a test
-# the merge breaks is caught before anything is pushed (p0f-67). release.sh --merge allows a narrower
-# --suite only with that CI run, and then passes --tested.
+# the merge breaks is caught before anything is pushed (p0f-67). A narrower --suite stands in for the
+# full one only with that CI run: --ci <run-url>, or --tested <commit> from a caller that checked it
+# (release.sh --merge --ci). Without either it is refused at once, nothing fetched, merged or pushed;
+# only a card that the app's origin/<main> already holds, as last fetched, gets past, to "already
+# merged" with nothing run, and if the fetch shows it is not merged after all, it stops before the
+# merge. This is the same rule on both ways to merge (definition-of-done.md, Merging in your own worktree).
+# --ci <run-url>: the GitHub Actions run of the full suite on card/<id>'s head. After the fetch, and
+# before anything is merged, it reads the run's page (curl, no login) and refuses unless it shows
+# Success for that exact commit and the head contains origin's main. With --suite, the head is then
+# held as --tested holds it. Not with --tested. The check is release.sh's, made here too: release.sh
+# and lib.sh were outside the modules of the card that added it, so release.sh keeps its own copy
+# until it passes --ci through instead (card p0f-67-faster-card-cycle.m7-one-ci-check).
 # --result <file>: on exit 0 the file gets "<merge commit> <main> merged" for the commit pushed, or,
 # when the card was already merged and no suite ran, "<commit> <main> already": the oldest merge
 # commit on main that has card/<id> in it (its tip, if it came in with no merge commit).
@@ -49,12 +59,13 @@
 # Exit codes
 #   0  merged and pushed, or already merged
 #   1  nothing done and nothing left behind: bad usage, no such card branch, no usable main,
-#      the first fetch failed, the worktree could not be made, or a directory is in the way
+#      a --suite with no CI run, a --ci run that is not a Success of the head or a head without
+#      main, the first fetch failed, the worktree could not be made, or a directory is in the way
 #      (refused; it is left alone)
 #   4  the merge failed, nothing pushed, worktree kept: a conflict, or git could not make the
 #      merge commit (signing, a hook); the message says which, with git's own words
-#   5  install or suite failed, or left the tree changed, or (--tested) the merge is not the tree
-#      CI tested; nothing pushed; worktree kept
+#   5  install or suite failed, or left the tree changed, or (--tested, or --ci with --suite) the
+#      merge is not the tree CI tested; nothing pushed; worktree kept
 #   6  origin declined the push 3 times while it had not moved (a hook, or protection on
 #      main); its message is printed; worktree kept
 #   7  stopped without pushing for a reason that is not the card's: origin moved on every
@@ -66,18 +77,25 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-ID=""; SUITE="npm test"; RESULT=""; TESTED=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+ID=""; SUITE="npm test"; SUITE_SET=0; RESULT=""; TESTED=""; CI=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+USAGE="merge-card.sh <card-id> [--suite '<command>'] [--ci <run-url> | --tested <commit>] [--result <file>]"
 RACES="$(env_int FACTORY_MERGE_RACES 8 1)"; JITTER="$(env_int FACTORY_MERGE_JITTER 3 0)"
 while [ $# -gt 0 ]; do
   case "$1" in
-    --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; shift 2 ;;
+    --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; SUITE_SET=1; shift 2 ;;
     --result) [ $# -ge 2 ] && [ -n "$2" ] || die "--result needs a file"; RESULT="$2"; shift 2 ;;
     --tested) [ $# -ge 2 ] && [ -n "$2" ] || die "--tested needs a commit"; TESTED="$2"; shift 2 ;;
-    -*) die "unknown option '$1'. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]" ;;
-    *) [ -z "$ID" ] || die "one card id only. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]"; ID="$1"; shift ;;
+    --ci) [ $# -ge 2 ] && [ -n "$2" ] || die "--ci needs the URL of the branch head's CI run"; CI="$2"; shift 2 ;;
+    -*) die "unknown option '$1'. usage: $USAGE" ;;
+    *) [ -z "$ID" ] || die "one card id only. usage: $USAGE"; ID="$1"; shift ;;
   esac
 done
-[ -n "$ID" ] || die "usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]"
+[ -n "$ID" ] || die "usage: $USAGE"
+[ -z "$CI" ] || [ -z "$TESTED" ] || die "--ci and --tested exclude each other: --ci is the run to check, --tested a commit a caller checked"
+case "$CI" in ""|https://github.com/*/*/actions/runs/[0-9]*) ;;
+  *) die "--ci takes a GitHub Actions run URL, https://github.com/<owner>/<repo>/actions/runs/<id>, not '$CI'" ;; esac
+# NARROW: a --suite that no CI run backs, allowed only for a card already in main (below).
+NARROW=0; [ "$SUITE_SET" -eq 0 ] || [ -n "$CI" ] || [ -n "$TESTED" ] || NARROW=1
 INSTALL="${FACTORY_MERGE_INSTALL-npm ci}"; [ -n "$INSTALL" ] || INSTALL="npm ci"
 BRANCH="card/$ID"
 M="$WT_ROOT/merge/$ID"
@@ -105,23 +123,63 @@ fetch_origin() {
 [ -d "$APP_ROOT/.git" ] || die "app repo not found at $APP_ROOT"
 app_git show-ref --verify --quiet "refs/heads/$BRANCH" || die "no branch $BRANCH in $APP_ROOT; nothing to merge"
 app_git remote get-url origin >/dev/null 2>&1 || die "$APP_ROOT has no origin; nothing to push to"
-fetch_origin || die "cannot fetch origin in $APP_ROOT (tried $FETCH_TRIES times): $FETCH_ERR"
+# resolve_main: sets MAIN from origin's refs as last fetched, or returns 1 with MAIN_ERR set.
+MAIN=""; MAIN_ERR=""
+resolve_main() {
+  local have n
+  MAIN=""
+  if [ -n "${FACTORY_APP_MAIN:-}" ]; then MAIN="$FACTORY_APP_MAIN"
+  else
+    MAIN="$(app_git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null || true)"; MAIN="${MAIN#refs/remotes/origin/}"
+    if [ -z "$MAIN" ]; then
+      have=""
+      for n in main master; do
+        if app_git rev-parse -q --verify "refs/remotes/origin/$n^{commit}" >/dev/null; then have="$have $n"; fi
+      done
+      case "$have" in
+        " main"|" master") MAIN="${have# }" ;;
+        " main master") MAIN_ERR="origin of $APP_ROOT has both main and master, and its HEAD does not say which is main. Set FACTORY_APP_MAIN to its name."; return 1 ;;
+      esac
+    fi
+  fi
+  [ -n "$MAIN" ] || { MAIN_ERR="cannot tell which branch of $APP_ROOT is main. Set FACTORY_APP_MAIN to its name."; return 1; }
+}
+# A --suite with no CI run behind it narrows nothing that matters only when the card is in main
+# already: nothing is merged or run then. Anything else is refused before the fetch.
+NARROW_MSG="--suite runs less than the full suite on the merge result, so it needs the branch head's CI run:
+  --ci <run-url>, the GitHub Actions run whose full suite passed on $BRANCH's head, or --tested <commit>
+  from a caller that checked one (release.sh --merge --ci). Without either, leave out --suite: the full
+  suite runs on the merge result (definition-of-done.md, Merging in your own worktree)."
+in_main() { app_git merge-base --is-ancestor "$1" "refs/remotes/origin/$MAIN" 2>/dev/null; }
+if [ "$NARROW" -eq 1 ]; then
+  { resolve_main && in_main "$BRANCH"; } || die "$NARROW_MSG
+  Nothing fetched, merged or pushed."
+fi
 
-if [ -n "${FACTORY_APP_MAIN:-}" ]; then MAIN="$FACTORY_APP_MAIN"
-else
-  MAIN="$(app_git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null || true)"; MAIN="${MAIN#refs/remotes/origin/}"
-  if [ -z "$MAIN" ]; then
-    have=""
-    for n in main master; do
-      if app_git rev-parse -q --verify "refs/remotes/origin/$n^{commit}" >/dev/null; then have="$have $n"; fi
-    done
-    case "$have" in
-      " main"|" master") MAIN="${have# }" ;;
-      " main master") die "origin of $APP_ROOT has both main and master, and its HEAD does not say which is main. Set FACTORY_APP_MAIN to its name." ;;
-    esac
+fetch_origin || die "cannot fetch origin in $APP_ROOT (tried $FETCH_TRIES times): $FETCH_ERR"
+resolve_main || die "$MAIN_ERR"
+[ "$NARROW" -eq 0 ] || in_main "$BRANCH" || die "$NARROW_MSG
+  origin's $MAIN, fetched now, does not hold $BRANCH after all. Nothing merged or pushed."
+
+# --ci: the run must be of the very commit to merge and show Success, and that commit must contain
+# origin's main, so that the merge result is the tree CI passed (--tested then holds it so through
+# any re-merge). A card already in main merges nothing and runs nothing: no check. The same check
+# as release.sh --ci, which keeps its own copy for now (see the header).
+if [ -n "$CI" ]; then
+  CI_HEAD="$(app_git rev-parse -q --verify "$BRANCH^{commit}")" || die "--ci: no branch $BRANCH in $APP_ROOT"
+  if ! in_main "$CI_HEAD"; then
+    app_git merge-base --is-ancestor "refs/remotes/origin/$MAIN" "$CI_HEAD" || die "$BRANCH ($CI_HEAD) does not contain $MAIN: CI tested it without main's latest commits; nothing merged.
+  Merge origin/$MAIN into $BRANCH, push, wait for that head's CI run to show Success, then run this again with its URL."
+    page="$(curl -fsSL --max-time 60 "$CI" 2>/dev/null)" || die "--ci: cannot read $CI (curl failed); nothing merged. Check the URL, or try again."
+    shas="$(printf '%s\n' "$page" | grep -oE '/commit/[0-9a-f]{40}' | sed 's|^/commit/||' | sort -u | tr '\n' ' ' || true)"
+    [ "$shas" = "$CI_HEAD " ] || die "the CI run $CI is of commit ${shas:-(none on its page)}, not $BRANCH's head $CI_HEAD; nothing merged.
+  Give the run of that head: https://github.com/<owner>/<repo>/actions?query=branch%3Acard%2F$ID"
+    printf '%s\n' "$page" | tr '\n\t' '  ' | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep 'Status Success' >/dev/null \
+      || die "the CI run $CI does not show Status Success: it is still running, or did not pass; nothing merged.
+  Wait for it to pass, or fix $BRANCH, push, and give the new run."
+    if [ "$SUITE_SET" -eq 1 ]; then TESTED="$CI_HEAD"; TESTED_TREE="$(app_git rev-parse "$CI_HEAD^{tree}")"; fi
   fi
 fi
-[ -n "$MAIN" ] || die "cannot tell which branch of $APP_ROOT is main. Set FACTORY_APP_MAIN to its name."
 
 # A registered worktree whose directory is gone is forgotten. A directory that is there is
 # never reused: it may hold an old merge or edits that the suite would then test unseen.
