@@ -11,7 +11,7 @@ make_card in-progress c1 repo=ebook-app </dev/null
 # p0f-67 AC3: cards in review/ that release.sh --merge closes, or refuses to
 NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
 graded() { printf '## Review\n\n- Round 1: %s\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1" "$1"; }
-for c in rc1 rc-again rc-ci rc-ci-merged rc-m7; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
+for c in rc1 rc-again rc-ci rc-ci-merged rc-m7 rc-pre rc-red; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
 graded FAIL | make_card review rc-fail repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 graded PASS | make_card review rc-kr repo=knowledge-repo claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 make_card done rc-root repo=ebook-app </dev/null
@@ -19,43 +19,99 @@ graded PASS | make_card review rc-chain repo=ebook-app parent=rc-root claimed_by
 build_sandbox
 MCR="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
 [ -x "$MCR" ] || abort "no executable merge-card.sh at $MCR"
-# m5: a narrower --suite needs the branch head's CI run. Most checks below are about the merge,
-# not CI, so they call $MC: merge-card.sh run with its own full suite, `npm test`, and an npm whose
-# `test` runs the command they give as --suite. $MCR is merge-card.sh itself, called as it is.
-MC="$TMP/mc"; mkdir -p "$TMP/suitebin"
-printf '#!/bin/sh\n[ "$1" = test ] && exec bash -c "$MC_SUITE"\nexit 0\n' > "$TMP/suitebin/npm"
+# $MC is merge-card.sh as most checks below call it: with a fake `sleep` and a fake `curl` first on
+# its PATH, so that the CI gate (p0f-68) waits no real time and never reaches the network.
+# $MCR is merge-card.sh itself; the checks that call it (gor, rel) put all of fakebin first.
+MC="$TMP/mc"; mkdir -p "$TMP/gatebin"
 { echo '#!/usr/bin/env bash'
-  echo 'args=()'
-  echo 'while [ $# -gt 0 ]; do'
-  echo '  if [ "$1" = --suite ] && [ $# -ge 2 ]; then export MC_SUITE="$2"; shift 2; else args+=("$1"); shift; fi'
-  echo 'done'
-  echo "[ -z \"\${MC_SUITE:-}\" ] || PATH='$TMP/suitebin':\$PATH"
-  echo "exec '$MCR' \${args[@]+\"\${args[@]}\"}"; } > "$MC"
-chmod +x "$TMP/suitebin/npm" "$MC"
+  echo "PATH='$TMP/gatebin':\$PATH"
+  echo "exec '$MCR' \"\$@\""; } > "$MC"
+chmod +x "$MC"
 M="$TMP/ebook-app-wt/a/merge/c1"          # WT_ROOT/merge/<card-id>
 ORIGIN="$TMP/aorigin.git"; RIVAL="$TMP/rival"; DECOY="$TMP/decoy"
 export FACTORY_MERGE_INSTALL=: FACTORY_MERGE_JITTER=0
+unset FACTORY_CI_TIMEOUT
 # A sleep that does not wait: it logs its argument, and removes the lock file named in $TMP/unlock.
 mkdir -p "$TMP/fakebin"
 printf '#!/bin/sh\necho "$1" >> "%s/slept"\n[ -f "%s/unlock" ] && rm -f "$(cat "%s/unlock")"\nexit 0\n' "$TMP" "$TMP" "$TMP" > "$TMP/fakebin/sleep"
 chmod +x "$TMP/fakebin/sleep"      # go() puts it first on the PATH of the script under test only
-# round 1 High 2: a curl that serves $TMP/ci-page.html as the CI run's page, and an npm whose test passes
-printf '#!/bin/sh\necho "$@" >> "%s/curled"\n[ -f "%s/ci-page.html" ] || exit 22\ncat "%s/ci-page.html"\n' "$TMP" "$TMP" "$TMP" > "$TMP/fakebin/curl"
+# A curl that never reaches the network. A github.com URL gets $TMP/ci-page.html, the CI run's page
+# (round 1 High 2). An api.github.com URL (p0f-68) gets the next answer in $TMP/api-queue/ (1, 2, ...,
+# each used once), else $TMP/api-default: its HTTP code on line 1, its headers, a blank line, its body,
+# where @SHA@ stands for the head_sha the URL asks about. No answer file, or "down" as its code: curl
+# cannot connect (exit 7, code 000). Each call is logged in $TMP/curled, an API URL also in $TMP/api-calls.
+{ printf '#!/usr/bin/env bash\nT=%q\n' "$TMP"; cat <<'EOF'
+echo "$@" >> "$T/curled"
+url=""; hdr=/dev/null; out=/dev/stdout; fmt=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -D) hdr="$2"; shift 2 ;; -o) out="$2"; shift 2 ;; -w) fmt="$2"; shift 2 ;;
+    --max-time|-H|--header|-u|--user) shift 2 ;; -*) shift ;; *) url="$1"; shift ;;
+  esac
+done
+case "$url" in
+  https://api.github.com/*)
+    echo "$url" >> "$T/api-calls"
+    n="$(ls "$T/api-queue" 2>/dev/null | sort -n | head -n 1)"
+    if [ -n "$n" ]; then a="$T/api-queue/$n"; else a="$T/api-default"; fi
+    code=down; [ ! -f "$a" ] || code="$(sed -n 1p "$a")"
+    if [ "$code" = down ]; then [ -z "$n" ] || rm -f "$a"; [ -z "$fmt" ] || printf 000; exit 7; fi
+    sha="$(printf '%s' "$url" | sed -n 's/.*head_sha=\([0-9a-f]*\).*/\1/p')"
+    awk 'NR == 1 { next } /^$/ { exit } { print }' "$a" > "$hdr"
+    awk 'b { print } /^$/ { b = 1 }' "$a" | sed "s/@SHA@/$sha/g" > "$out"
+    [ -z "$n" ] || rm -f "$a"
+    [ -z "$fmt" ] || printf '%s' "$code"
+    exit 0 ;;
+esac
+[ -f "$T/ci-page.html" ] || exit 22
+cat "$T/ci-page.html"
+EOF
+} > "$TMP/fakebin/curl"
 printf '#!/bin/sh\necho "npm $*" >> "%s/ran"\nexit 0\n' "$TMP" > "$TMP/fakebin/npm"
-chmod +x "$TMP/fakebin/curl" "$TMP/fakebin/npm"
+printf '#!/bin/sh\necho "npx $*" >> "%s/ran"\nexit 0\n' "$TMP" > "$TMP/fakebin/npx"
+chmod +x "$TMP/fakebin/curl" "$TMP/fakebin/npm" "$TMP/fakebin/npx"
+ln -s "$TMP/fakebin/curl" "$TMP/gatebin/curl"; ln -s "$TMP/fakebin/sleep" "$TMP/gatebin/sleep"
 CIURL="https://github.com/o/app/actions/runs/123"
 # ci_page <sha> <Success|Failure>: the run page, shaped like GitHub's, for a run of <sha>
 ci_page() { printf '<html><a href="/o/app/commit/%s">x</a> master\n<span class="t">Status</span>\n  <span class="h4">%s</span> Total duration\n</html>\n' "$1" "$2" > "$TMP/ci-page.html"; }
+# The Actions API, as the CI gate reads it (p0f-68). RUNURL is the run every answer names.
+RUNURL="https://github.com/o/app/actions/runs/777"
+# run_json <status> <conclusion|null> [head_sha]: a list of the test workflow's runs, shaped like
+# GitHub's: one run, with nested objects that have an html_url of their own.
+run_json() {
+  local c="\"$2\""; [ "$2" != null ] || c=null
+  printf '{"total_count":1,"workflow_runs":[{"id":777,"name":"test","head_branch":"ci-scratch/merge-c1","head_sha":"%s","path":".github/workflows/test.yml","event":"push","status":"%s","conclusion":%s,"url":"https://api.github.com/repos/o/app/actions/runs/777","html_url":"%s","jobs_url":"https://api.github.com/repos/o/app/actions/runs/777/jobs","actor":{"login":"x","html_url":"https://github.com/x"},"repository":{"html_url":"https://github.com/o/app"}}]}\n' "${3:-@SHA@}" "$1" "$c" "$RUNURL"
+}
+no_runs() { printf '{"total_count":0,"workflow_runs":[]}\n'; }
+# api_answer <file> <code> [header...] < body
+api_answer() { local f="$1" code="$2"; shift 2; { echo "$code"; [ $# -eq 0 ] || printf '%s\n' "$@"; echo; cat; } > "$f"; }
+api_default() { run_json "$1" "$2" | api_answer "$TMP/api-default" 200 "x-ratelimit-remaining: 50" "x-ratelimit-reset: $(( $(date +%s) + 3000 ))"; }
+# api_next <code> [header...] < body: the next answer in the queue
+api_next() { local n; mkdir -p "$TMP/api-queue"; n=$(( $(ls "$TMP/api-queue" | wc -l) + 1 )); api_answer "$TMP/api-queue/$n" "$@"; }
+api_calls() { [ -f "$TMP/api-calls" ] && wc -l < "$TMP/api-calls" | tr -d ' ' || echo 0; }
+polls()     { [ -f "$TMP/slept" ] && awk '$1 >= 60' "$TMP/slept" | wc -l | tr -d ' ' || echo 0; }
+jitters()   { [ -f "$TMP/slept" ] && awk '$1 < 60' "$TMP/slept" | wc -l | tr -d ' ' || echo 0; }
+ci_branch_gone() { ! git --git-dir="$ORIGIN" rev-parse -q --verify "refs/heads/ci-scratch/merge-$1" >/dev/null; }
+# ci_pushed <commit> <card>: origin got <commit> on ci-scratch/merge-<card> (its post-receive log)
+ci_pushed() { grep -q "^[0-9a-f]* $1 refs/heads/ci-scratch/merge-$2\$" "$TMP/received"; }
+# hook_master '<sh>': a pre-receive hook on origin that runs <sh> for each pushed ref but the CI
+# gate's ci-scratch/ branches; <sh> exits 1 to decline.
+hook_master() { printf '#!/bin/sh\nwhile read o n r; do case "$r" in refs/heads/ci-scratch/*) ;; *) %s ;; esac; done\nexit 0\n' "$1" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"; }
 
 g() { git -C "$APP" "$@"; }
+GHURL="git@github.com:o/app.git"
 # mkapp: a fresh app repo with an origin, a rival clone, card branch card/c1 (adds c1.txt;
 # with $1=conflict it also edits shared.txt), and a decoy repo standing for the closer's cwd.
 mkapp() {
   chmod -R u+w "$TMP/ebook-app-wt" 2>/dev/null
-  rm -rf "$APP" "$ORIGIN" "$RIVAL" "$TMP/ebook-app-wt" "$DECOY" "$TMP/decoy-origin.git" "$TMP/n" "$TMP/ran" "$TMP/slept" "$TMP/unlock"
+  rm -rf "$APP" "$ORIGIN" "$RIVAL" "$TMP/ebook-app-wt" "$DECOY" "$TMP/decoy-origin.git" "$TMP/n" "$TMP/ran" "$TMP/slept" "$TMP/unlock" \
+    "$TMP/api-queue" "$TMP/api-calls" "$TMP/received" "$TMP/curled"
+  # origin's URL is GitHub's, as the CI gate needs (p0f-68); git reaches the local $ORIGIN through insteadOf.
   git init -q -b master "$APP" && echo base > "$APP/shared.txt" && g add -A && g commit -qm base \
-    && git clone -q --bare "$APP" "$ORIGIN" && g remote add origin "$ORIGIN" && g fetch -q origin \
-    && g branch -q -u origin/master master && git clone -q "$ORIGIN" "$RIVAL" || abort "mkapp"
+    && git clone -q --bare "$APP" "$ORIGIN" && g remote add origin "$GHURL" && g config "url.$ORIGIN.insteadOf" "$GHURL" \
+    && g fetch -q origin && g branch -q -u origin/master master && git clone -q "$ORIGIN" "$RIVAL" || abort "mkapp"
+  printf '#!/bin/sh\ncat >> "%s/received"\n' "$TMP" > "$ORIGIN/hooks/post-receive" && chmod +x "$ORIGIN/hooks/post-receive"
+  api_default completed success
   git -C "$RIVAL" checkout -q -b card/c1 && echo c1 > "$RIVAL/c1.txt"
   [ "${1:-}" = conflict ] && echo card > "$RIVAL/shared.txt"
   git -C "$RIVAL" add -A && git -C "$RIVAL" commit -qm c1 && git -C "$RIVAL" push -q origin card/c1 \
@@ -126,10 +182,11 @@ check "install runs in the worktree before the suite" bash -c "
 check "  and the card is on origin"               origin_has c1.txt
 
 mkapp; mkdir -p "$TMP/bin"
-printf '#!/bin/sh\necho "$*" >> "%s/npm.log"\n' "$TMP" > "$TMP/bin/npm"; chmod +x "$TMP/bin/npm"; rm -f "$TMP/npm.log"
-check "default: npm ci, then npm test"            bash -c "
+printf '#!/bin/sh\necho "npm $*" >> "%s/npm.log"\n' "$TMP" > "$TMP/bin/npm"
+printf '#!/bin/sh\necho "npx $*" >> "%s/npm.log"\n' "$TMP" > "$TMP/bin/npx"; chmod +x "$TMP/bin/npm" "$TMP/bin/npx"; rm -f "$TMP/npm.log"
+check "p0f-68 AC1 default: npm ci, then the pre-check npx tsc --noEmit" bash -c "
   cd '$DECOY'; PATH='$TMP/bin':\$PATH FACTORY_MERGE_INSTALL= '$MC' c1 >/dev/null 2>&1"
-check "  the log reads ci then test"              equal "$(tr '\n' ' ' < "$TMP/npm.log")" "ci test "
+check "  the log reads npm ci then npx tsc --noEmit, and never npm test" equal "$(tr '\n' '|' < "$TMP/npm.log")" "npm ci|npx tsc --noEmit|"
 
 # --- merge conflicts --------------------------------------------------------------
 mkapp conflict; mksuite 0; rival_push shared.txt rival; ORIGIN0="$(origin_master)"
@@ -160,9 +217,10 @@ check "suite fails on the re-run: exit 5, only the rival's commit on origin" bas
 
 # --- a push that is declined -----------------------------------------------------------
 mkapp; mksuite 0
-printf '#!/bin/sh\necho x >> "%s/hook"\nexit 1\n' "$TMP" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"; rm -f "$TMP/hook"
+hook_master "echo x >> '$TMP/hook'; exit 1"; rm -f "$TMP/hook"
 check "a hook declines every push: exit 6 within 60 s" within 60 bash -c "cd '$DECOY'; '$MC' c1 --suite '$SUITE' >'$TMP/out' 2>&1; [ \$? -eq 6 ]"
 check "  it tried exactly 3 times"                equal "$(wc -l < "$TMP/hook" | tr -d ' ')" 3
+check "  p0f-68: one CI run gated all 3 tries of the one merge commit" equal "$(api_calls)" 1
 check "  nothing pushed, worktree kept"           test -d "$M" && nothing_pushed
 check "  the app and caller are untouched"        untouched
 
@@ -185,7 +243,7 @@ check "  nothing pushed"                          nothing_pushed
 mkapp; printf '*.tmp\nnode_modules\n' >> "$APP/.git/info/exclude"
 printf '#!/usr/bin/env bash\n[ -e cache.tmp ] && echo stale >> "%s/stale"\ntouch cache.tmp\n[ -e node_modules/k ] && echo kept >> "%s/kept"\nmkdir -p node_modules && touch node_modules/k\nexit 0\n' "$TMP" "$TMP" > "$TMP/suite3.sh"; chmod +x "$TMP/suite3.sh"
 rm -f "$TMP/stale" "$TMP/kept" "$TMP/hook"
-printf '#!/bin/sh\nn=0; [ -f "%s/hook" ] && n=$(wc -l < "%s/hook")\necho x >> "%s/hook"\n[ "$n" -ge 1 ]\n' "$TMP" "$TMP" "$TMP" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+hook_master "n=0; [ -f '$TMP/hook' ] && n=\$(wc -l < '$TMP/hook'); echo x >> '$TMP/hook'; [ \"\$n\" -ge 1 ] || exit 1"
 check "first push declined, origin unmoved: the re-run succeeds, exit 0" code 0 c1 --suite "$TMP/suite3.sh"
 check "  the card is on origin"                   origin_has c1.txt
 check "  the re-run did not see the first run's ignored file" test ! -e "$TMP/stale"
@@ -238,7 +296,7 @@ check "  the app and caller are untouched"        untouched
 # p0f-64.m1-gathered. Each block names the criterion it holds.
 idle()    { [ "$(runs)" = 0 ] && nothing_pushed; }              # the suite never ran and nothing was pushed
 lacks()   { ! origin_has "$1"; }
-slept()   { [ -f "$TMP/slept" ] && wc -l < "$TMP/slept" | tr -d ' ' || echo 0; }
+slept()   { jitters; }                                          # the retries' sleeps, not the CI gate's waits
 on_branch() { git --git-dir="$ORIGIN" cat-file -e "$1:$2" 2>/dev/null; }     # on_branch <branch> <file>
 branch_at() { git --git-dir="$ORIGIN" rev-parse "$1"; }
 LOCK="$APP/.git/refs/remotes/origin/master.lock"                 # what a concurrent fetch holds
@@ -257,7 +315,7 @@ mkmain() { # origin also holds a stale main beside master; the app has no origin
 
 # --- AC1: the reason is shown, and the advice does not blame the card ---------------------
 mkapp; mksuite 0
-printf '#!/bin/sh\necho "protected branch: master requires review" >&2\nexit 1\n' > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+hook_master 'echo "protected branch: master requires review" >&2; exit 1'
 check "AC1 a hook declines with a message: exit 6"   code 6 c1 --suite "$SUITE"
 check "  the hook's message is shown"                says "protected branch: master requires review"
 check "  the advice does not say to fix the card"    silent "fix card/c1"
@@ -280,7 +338,8 @@ FACTORY_MERGE_JITTER=2 check "AC2 4 lost races in a row: exit 0" code 0 c1 --sui
 check "  the suite ran again after each: 5 runs"     equal "$(runs)" 5
 check "  the card and the last rival commit are on origin" bash -c "git --git-dir='$ORIGIN' cat-file -e master:c1.txt && git --git-dir='$ORIGIN' cat-file -e master:race4.txt"
 check "  it slept before each of the 4 retries, 0.1 s to 2.1 s each" bash -c "
-  [ \$(wc -l < '$TMP/slept') -eq 4 ] && awk '\$1 < 0.1 || \$1 > 2.1 { bad = 1 } END { exit bad }' '$TMP/slept'"
+  [ \$(awk '\$1 < 60' '$TMP/slept' | wc -l) -eq 4 ] && awk '\$1 < 60 && (\$1 < 0.1 || \$1 > 2.1) { bad = 1 } END { exit bad }' '$TMP/slept'"
+check "  p0f-68: each of the 5 merge commits had its own CI run" bash -c '[ "$(sed -n "s/.*head_sha=\([0-9a-f]*\).*/\1/p" "$1" | sort -u | wc -l | tr -d " ")" = 5 ]' _ "$TMP/api-calls"
 check "  the app and caller are untouched"           untouched
 
 mkapp; mkracesuite 9
@@ -361,7 +420,7 @@ check "  nothing pushed"                              nothing_pushed
 
 mkapp; echo dist/ >> "$APP/.git/info/exclude"; rm -f "$TMP/stale" "$TMP/hook"
 printf '#!/usr/bin/env bash\n[ -e dist/fx/marker ] && echo stale >> "%s/stale"\nmkdir -p dist/fx && git -C dist/fx init -q && touch dist/fx/marker\nexit 0\n' "$TMP" > "$TMP/suite6.sh"; chmod +x "$TMP/suite6.sh"
-printf '#!/bin/sh\nn=0; [ -f "%s/hook" ] && n=$(wc -l < "%s/hook")\necho x >> "%s/hook"\n[ "$n" -ge 1 ]\n' "$TMP" "$TMP" "$TMP" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+hook_master "n=0; [ -f '$TMP/hook' ] && n=\$(wc -l < '$TMP/hook'); echo x >> '$TMP/hook'; [ \"\$n\" -ge 1 ] || exit 1"
 check "AC10 first push declined: the re-run succeeds, exit 0" code 0 c1 --suite "$TMP/suite6.sh"
 check "  the re-run did not see a nested repo from the first run" test ! -e "$TMP/stale"
 
@@ -388,7 +447,7 @@ check "p0f-67 AC1 without the breaking test the same suite passes: exit 0" code 
 # --- p0f-67 AC3: merge, record and release in one command ---------------------------------------
 mkapp; mksuite 0; rm -f "$TMP/result"
 check "p0f-67 AC3 --result <file>: exit 0"            code 0 c1 --suite "$SUITE" --result "$TMP/result"
-check "  it holds the merge commit pushed, main, and that it merged" equal "$(cat "$TMP/result" 2>/dev/null)" "$(origin_master) master merged"
+check "  it holds the merge commit pushed, main, that it merged, and the merge's CI run" equal "$(cat "$TMP/result" 2>/dev/null)" "$(origin_master) master merged $RUNURL"
 MERGED="$(origin_master)"; rm -f "$TMP/result"
 check "  already merged: exit 0"                      code 0 c1 --suite "$SUITE" --result "$TMP/result"
 check "  it holds the merge commit that brought it in, and that nothing ran" equal "$(cat "$TMP/result" 2>/dev/null)" "$MERGED master already"
@@ -408,19 +467,15 @@ check "  nothing pushed"                              nothing_pushed
 mkapp
 check "round 1 High 2 --tested with no commit: exit 1" code 1 c1 --tested nosuch
 
-# --- m5: merge-card.sh --suite narrows the merge suite only with the branch head's CI run ------------
+# --- m5: the branch head's CI run (--ci); p0f-68: a --suite needs none, it is only a pre-check ------------
 # gor <args>: merge-card.sh itself ($MCR), with the fake curl and npm, from the decoy repo
 gor() { local got=0; (cd "$DECOY" && PATH="$TMP/fakebin:$PATH" "$MCR" "$@") >"$TMP/out" 2>&1 || got=$?; return $got; }
 gorcode() { local want="$1" got=0; shift; gor "$@" || got=$?; [ "$got" -eq "$want" ]; }
 no_merge_wt() { test ! -e "$M"; }
-mkapp; mksuite 0; rival_push other.txt x; ORIGIN0="$(origin_master)"; OM0="$(g rev-parse refs/remotes/origin/master)"
-check "m5 AC2 --suite with no CI run: refused, exit 1"   gorcode 1 c1 --suite "$SUITE"
-check "  it says --suite needs --ci or --tested"         bash -c 'grep -qF -- "--ci <run-url>" "$1" && grep -qF -- "--tested" "$1"' _ "$TMP/out"
-check "  nothing fetched"                                equal "$OM0" "$(g rev-parse refs/remotes/origin/master)"
-check "  no merge worktree made"                         no_merge_wt
-check "  nothing ran"                                    equal "$(runs)" 0
-check "  nothing pushed"                                 nothing_pushed
-check "  the app and the caller are untouched"           untouched
+mkapp; mksuite 0; rival_push other.txt x; ORIGIN0="$(origin_master)"
+check "p0f-68 AC1 --suite with no CI run of the head: a pre-check, merged, exit 0" gorcode 0 c1 --suite "$SUITE"
+check "  the pre-check ran once, and the CI gate passed the merge commit" bash -c '[ "$1" = 1 ] && grep -qF "head_sha=$2" "$3"' _ "$(runs)" "$(origin_master)" "$TMP/api-calls"
+check "  merged"                                         origin_has c1.txt
 mkapp; mksuite 0; HEAD1="$(g rev-parse card/c1)"; ci_page "$(origin_master)" Success; rm -f "$TMP/curled"
 check "m5 AC2 --suite with a CI run of another commit: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL"
 check "  it read the run's page"                         grep -qF "$CIURL" "$TMP/curled"
@@ -452,9 +507,9 @@ check "m5 AC2 --suite with the head's passing CI run: merged, exit 0" gorcode 0 
 check "  merged"                                         origin_has c1.txt
 check "  the narrower suite ran once, and no npm"        bash -c '[ "$(cat "$1")" = x ]' _ "$TMP/ran"
 mkapp; mksuite 0 race.txt x; HEAD1="$(g rev-parse card/c1)"; ci_page "$HEAD1" Success
-check "m5 AC1 with --ci, main moved during the suite: the re-merge is another tree, exit 5" gorcode 5 c1 --suite "$SUITE" --ci "$CIURL"
-check "  it says why"                                    says "not the tree CI tested"
-check "  the card is not on origin"                      bash -c '! git --git-dir="$1" cat-file -e master:c1.txt 2>/dev/null' _ "$ORIGIN"
+check "p0f-68 AC1 with --ci, main moved during the suite: re-merged, and CI gates the new merge, exit 0" gorcode 0 c1 --suite "$SUITE" --ci "$CIURL"
+check "  the card and the rival's commit are on origin"  bash -c 'git --git-dir="$1" cat-file -e master:c1.txt && git --git-dir="$1" cat-file -e master:race.txt' _ "$ORIGIN"
+check "  two merge commits, two CI runs"                 equal "$(sed -n 's/.*head_sha=\([0-9a-f]*\).*/\1/p' "$TMP/api-calls" | sort -u | wc -l | tr -d ' ')" 2
 mkapp; mksuite 0; go c1 --suite "$SUITE"; g fetch -q origin; rm -f "$TMP/ran"; ORIGIN0="$(origin_master)"; rm -f "$TMP/result"
 check "m5 AC1 --suite with no CI run on a card already merged: exit 0, nothing ran" gorcode 0 c1 --suite "$SUITE" --result "$TMP/result"
 check "  it says so, and nothing ran or was pushed"      bash -c 'grep -q "already merged" "$1" && [ "$2" = 0 ] && [ "$3" = "$4" ]' _ "$TMP/out" "$(runs)" "$ORIGIN0" "$(origin_master)"
@@ -505,7 +560,10 @@ check "  the closure line names the round's verdict and the merge commit" \
 check "  in the Review section, below the verdict"    bash -c 'awk "/^VERDICT: PASS/{v=NR} /^- Closure:/{c=NR} /^## Handoff log/{h=NR} END{exit !(v && c > v && h > c)}" "$1"' _ "$RC"
 check "  the handoff log names the merge"             bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "merged card/rc1 as"' _ "$RC"
 check "  ... in one sentence, with one full stop"     bash -c '! grep -q "^- Closure:.*\.\.$" "$1"' _ "$RC"
-check "  it ran the full suite, and the closure says so" bash -c 'grep -q "^npm test" "$1/ran" && grep -q "^- Closure:.*the full suite (\`npm test\`)" "$2"' _ "$TMP" "$RC"
+check "  p0f-68: it ran the pre-check, never npm test, and the closure says so" bash -c 'grep -q "^npx tsc --noEmit" "$1/ran" && ! grep -q "^npm test" "$1/ran" && grep -q "^- Closure:.*ran \`npx tsc --noEmit\` on the merge commit" "$2"' _ "$TMP" "$RC"
+check "  p0f-68 AC1: the closure names the merge commit's CI run" bash -c 'grep "^- Closure:" "$1" | grep -qF "the full suite passed in CI on it ($2)"' _ "$RC" "$RUNURL"
+check "  p0f-68 AC1: the handoff log line names it too" bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep "merged card/rc1 as" | grep -qF "$2"' _ "$RC" "$RUNURL"
+check "  p0f-68 AC1: the CI branch is gone"           ci_branch_gone rc1
 check "  the merge worktree is gone"                  test ! -e "$TMP/ebook-app-wt/a/merge/rc1"
 check "  the board checkout is clean"                 test -z "$(git -C "$A" status --porcelain)"
 check "  and says what comes next"                    says "cleanup.sh --card rc1"
@@ -516,14 +574,22 @@ check "  the closure names the merge that brought it in" grep -q "\`$(git --git-
 check "  in one knowledge-repo commit"                equal "$(git --git-dir="$REMOTE" rev-list --count "$KR0..master")" 1
 check "  the closure says no suite ran, not the full suite" bash -c 'grep "^- Closure:" "$1" | grep -q "no suite ran" && ! grep -q "the full suite" "$1"' _ "$A/$BOARD_REL/done/rc-again.md"
 
-# --- round 1 High 2: a narrowed merge suite needs the branch head's CI run ----------------------
-RCI="$A/$BOARD_REL/done/rc-ci.md"
-mkapp; mksuite 0; mkcard rc-ci; KR0="$(kr_origin)"; HEADCI="$(g rev-parse card/rc-ci)"; ci_page "$HEADCI" Success; rm -f "$TMP/curled"
-check "round 1 High 2 --suite without --ci: refused, exit 1" relcode 1 rc-ci done --merge --suite "$SUITE"
-check "  it says --suite needs --ci"                  says "--ci"
-check "  nothing ran, nothing pushed, the board unmoved" equal "$(runs)" 0
+# --- p0f-68: a --suite needs no CI run of the head, the merge's own CI run gates it ----------------
+mkapp; mksuite 0; mkcard rc-pre; KR0="$(kr_origin)"
+check "p0f-68 AC1 release.sh --merge --suite without --ci: merged, exit 0" relcode 0 rc-pre done --merge --suite "$SUITE"
+check "  merged, the card in done/"                   bash -c 'git --git-dir="$1" cat-file -e master:rc-pre.txt && [ -f "$2" ]' _ "$ORIGIN" "$A/$BOARD_REL/done/rc-pre.md"
+check "  the closure names the pre-check and the merge's CI run" bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`$2\` on the merge commit, and the full suite passed in CI on it ($3)"' _ "$A/$BOARD_REL/done/rc-pre.md" "$SUITE" "$RUNURL"
+mkapp; mksuite 0; mkcard rc-red; KR0="$(kr_origin)"; api_default completed failure
+check "p0f-68 AC1 release.sh --merge, the merge's CI run fails: merge-card's exit 5" relcode 5 rc-red done --merge
+check "  it names the run"                            says "$RUNURL"
+check "  the card stays in review/, nothing pushed, the board unmoved" in_col "$A" review rc-red
 check "  ..."                                         nothing_pushed
 check "  ..."                                         board_still
+g worktree remove --force "$TMP/ebook-app-wt/a/merge/rc-red" 2>/dev/null
+
+# --- round 1 High 2: the branch head's CI run, when one is given ----------------------------------
+RCI="$A/$BOARD_REL/done/rc-ci.md"
+mkapp; mksuite 0; mkcard rc-ci; KR0="$(kr_origin)"; HEADCI="$(g rev-parse card/rc-ci)"; ci_page "$HEADCI" Success; rm -f "$TMP/curled"
 check "round 1 High 2 --ci without --merge: refused"  relcode 1 rc-ci done --ci "$CIURL"
 check "round 1 High 2 --ci that is no Actions run: refused" relcode 1 rc-ci done --merge --suite "$SUITE" --ci "https://example.com/runs/1"
 ci_page "$(git --git-dir="$ORIGIN" rev-parse master)" Success
@@ -547,9 +613,10 @@ check "  ..."                                         board_still
 mkapp; mksuite 0; mkcard rc-ci; KR0="$(kr_origin)"; HEADCI="$(g rev-parse card/rc-ci)"; ci_page "$HEADCI" Success
 check "round 1 High 2 a narrowed suite with the head's passing CI run: exit 0" relcode 0 rc-ci done --merge --suite "$SUITE" --ci "$CIURL"
 check "  merged"                                      origin_has rc-ci.txt
-check "  the closure names the suite that ran"        bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`$2\` on the merge result"' _ "$RCI" "$SUITE"
+check "  the closure names the suite that ran"        bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`$2\` on the merge commit"' _ "$RCI" "$SUITE"
 check "  ... and the CI run"                          bash -c 'grep "^- Closure:" "$1" | grep -qF "$2"' _ "$RCI" "$CIURL"
-check "  ... and never says the full suite ran on the merge" bash -c '! grep -q "the full suite on the merge result" "$1" && ! grep -q "the full suite (" "$1"' _ "$RCI"
+check "  ... and p0f-68: the merge commit's CI run"   bash -c 'grep "^- Closure:" "$1" | grep -qF "the full suite passed in CI on it ($2)"' _ "$RCI" "$RUNURL"
+check "  ... and never that npm test ran on the Mac"  bash -c '! grep -q "npm test" "$1"' _ "$RCI"
 
 mkapp; mksuite 0; mkcard rc-ci-merged; HEADCI="$(g rev-parse card/rc-ci-merged)"; go rc-ci-merged --suite "$SUITE"; rm -f "$TMP/ran"
 ci_page "$HEADCI" Success; ORIGIN0="$(origin_master)"
@@ -569,9 +636,113 @@ check "  nothing pushed, the board unmoved"              nothing_pushed
 check "  ..."                                            board_still
 ci_page "$(g rev-parse card/rc-m7)" Success; rm -f "$TMP/curled"
 check "m7 AC1 --ci without --suite, the head's passing run: exit 0" relcode 0 rc-m7 done --merge --ci "$CIURL"
-check "  the page was read once"                         equal "$(wc -l < "$TMP/curled" | tr -d ' ')" 1
-check "  the full suite ran, and the closure names it and the run" bash -c 'grep "^- Closure:" "$1" | grep -qF "the full suite (\`npm test\`)" && grep "^- Closure:" "$1" | grep -qF "$2"' _ "$A/$BOARD_REL/done/rc-m7.md" "$CIURL"
+check "  the page was read once"                         equal "$(grep -vc api.github.com "$TMP/curled")" 1
+check "  the closure names the pre-check, the head's run and the merge's" bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`npx tsc --noEmit\` on the merge commit" && grep "^- Closure:" "$1" | grep -qF "$2" && grep "^- Closure:" "$1" | grep -qF "$3"' _ "$A/$BOARD_REL/done/rc-m7.md" "$CIURL" "$RUNURL"
 check "m7 AC3 the merge-card.sh header no longer says release.sh keeps a copy" bash -c '! grep -qiE "keeps (its own|a) copy" "$1"' _ "$MCR"
+
+# --- p0f-68: the CI gate. The merge commit goes to ci-scratch/merge-<id>, its run in CI must pass ---
+mkapp; mksuite 0; rm -f "$TMP/result"
+check "p0f-68 AC1 the merge commit's CI run succeeds: merged, exit 0" code 0 c1 --suite "$SUITE" --result "$TMP/result"
+MC1="$(origin_master)"
+check "  the merge commit went to ci-scratch/merge-c1 first" ci_pushed "$MC1" c1
+check "  ... and the branch is deleted afterwards"     ci_branch_gone c1
+check "  it asked the API about the test workflow's run of that very commit" \
+  grep -qF "https://api.github.com/repos/o/app/actions/workflows/test.yml/runs?head_sha=$MC1" "$TMP/api-calls"
+check "  the run URL is printed"                       says "$RUNURL"
+check "  ... and in the --result file"                 equal "$(cut -d' ' -f4 "$TMP/result")" "$RUNURL"
+check "  it waited 180 s before its one API call"      equal "$(polls)|$(api_calls)|$(awk '$1 >= 60' "$TMP/slept")" "1|1|180"
+check "  no token, no login: curl gets no header or user" bash -c '! grep -qiE -- "(^| )(-H|--header|-u|--user|--oauth2-bearer)( |$)|authorization|token" "$1"' _ "$TMP/curled"
+check "  the script has no token and never force-pushes" bash -c '! grep -qiE "authorization|GITHUB_TOKEN|GH_TOKEN" "$1" && ! grep -E "wt push|git push" "$1" | grep -qE -- "--force|push -f|[\" ]\+[^ ]*:"' _ "$MCR"
+
+mkapp; mksuite 0; api_default in_progress null
+run_json queued null | api_next 200; run_json in_progress null | api_next 200; run_json completed success | api_next 200
+check "p0f-68 AC1 queued, then in progress, then success: merged, exit 0" code 0 c1 --suite "$SUITE"
+check "  3 API calls, each after 180 s"                equal "$(api_calls)|$(awk '$1 >= 60' "$TMP/slept" | sort -u)" "3|180"
+check "  merged"                                        origin_has c1.txt
+mkapp; mksuite 0; no_runs | api_next 200; run_json completed success | api_next 200
+check "p0f-68 AC1 no run yet on the first look, then success: exit 0" code 0 c1 --suite "$SUITE"
+check "  2 API calls"                                  equal "$(api_calls)" 2
+
+for concl in failure cancelled timed_out; do
+  mkapp; mksuite 0; api_default completed "$concl"
+  check "p0f-68 AC1 the merge commit's CI run ends $concl: exit 5" code 5 c1 --suite "$SUITE"
+  check "  it names the run URL and how it ended"       bash -c 'grep -qF "$2" "$1" && grep -qF "$3" "$1"' _ "$TMP/out" "$RUNURL" "$concl"
+  check "  nothing pushed, the merge worktree kept"     bash -c 'test -d "$1" && [ "$2" = "$3" ]' _ "$M" "$ORIGIN0" "$(origin_master)"
+  check "  the CI branch is deleted"                    ci_branch_gone c1
+  check "  the app and caller are untouched"            untouched
+done
+
+mkapp; mksuite 0; api_default in_progress null
+check "p0f-68 AC2 a run that never ends: exit 5 after the default 30 min" code 5 c1 --suite "$SUITE"
+check "  10 API calls, 180 s apart, 1800 s in all"      equal "$(api_calls)|$(awk '$1 >= 60 { t += $1 } END { print t }' "$TMP/slept")" "10|1800"
+check "  it names the run URL and the timeout"          bash -c 'grep -qF "$2" "$1" && grep -qF FACTORY_CI_TIMEOUT "$1"' _ "$TMP/out" "$RUNURL"
+check "  nothing pushed, the CI branch deleted"         bash -c '[ "$1" = "$2" ] && ! git --git-dir="$3" rev-parse -q --verify refs/heads/ci-scratch/merge-c1' _ "$ORIGIN0" "$(origin_master)" "$ORIGIN"
+mkapp; mksuite 0; api_default in_progress null
+FACTORY_CI_TIMEOUT=9 check "p0f-68 AC2 FACTORY_CI_TIMEOUT=9: exit 5 after 9 min, 3 API calls" code 5 c1 --suite "$SUITE"
+check "  3 calls, 540 s"                                equal "$(api_calls)|$(awk '$1 >= 60 { t += $1 } END { print t }' "$TMP/slept")" "3|540"
+mkapp; mksuite 0; no_runs | api_answer "$TMP/api-default" 200
+FACTORY_CI_TIMEOUT=6 check "p0f-68 AC2 no run of the commit ever shows: exit 5" code 5 c1 --suite "$SUITE"
+check "  it says no run was found"                      says "no run"
+mkapp; mksuite 0; run_json completed success 0000000000000000000000000000000000000000 | api_answer "$TMP/api-default" 200
+FACTORY_CI_TIMEOUT=6 check "p0f-68 AC1 a run of another commit is not taken: exit 5, nothing pushed" code 5 c1 --suite "$SUITE"
+check "  nothing pushed"                                nothing_pushed
+for bad in 0 abc; do
+  mkapp; mksuite 0
+  FACTORY_CI_TIMEOUT=$bad check "p0f-68 AC2 FACTORY_CI_TIMEOUT=$bad: refused, exit 1, nothing ran" code 1 c1 --suite "$SUITE"
+  check "  nothing ran or was pushed"                    bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(runs)" "$ORIGIN0" "$(origin_master)"
+done
+
+mkapp; mksuite 0; rm -f "$TMP/api-default"
+check "p0f-68 AC2 the API cannot be reached: refused, exit 7, never pushed untested" code 7 c1 --suite "$SUITE"
+check "  3 tries, 180 s apart"                          equal "$(api_calls)|$(awk '$1 >= 60' "$TMP/slept" | sort -u)" "3|180"
+check "  it says the API did not answer"                says "Actions API"
+check "  nothing pushed, the CI branch deleted"         bash -c '[ "$1" = "$2" ] && ! git --git-dir="$3" rev-parse -q --verify refs/heads/ci-scratch/merge-c1' _ "$ORIGIN0" "$(origin_master)" "$ORIGIN"
+mkapp; mksuite 0; echo '{"message":"Not Found"}' | api_answer "$TMP/api-default" 404
+check "p0f-68 AC2 the API answers 404 each time: refused, exit 7" code 7 c1 --suite "$SUITE"
+check "  it names the HTTP code"                        says "404"
+check "  nothing pushed"                                nothing_pushed
+mkapp; mksuite 0; echo | api_next down; echo | api_next down
+check "p0f-68 AC2 the API is down twice, then answers success: exit 0" code 0 c1 --suite "$SUITE"
+check "  merged after 3 calls"                          bash -c '[ "$1" = 3 ] && git --git-dir="$2" cat-file -e master:c1.txt' _ "$(api_calls)" "$ORIGIN"
+
+mkapp; mksuite 0; RESET=$(( $(date +%s) + 600 ))
+echo '{"message":"API rate limit exceeded for 1.2.3.4."}' | api_next 403 "X-RateLimit-Limit: 60" "X-RateLimit-Remaining: 0" "X-RateLimit-Reset: $RESET"
+check "p0f-68 AC6 a 403 rate-limit answer: it waits for X-RateLimit-Reset, then merges, exit 0" code 0 c1 --suite "$SUITE"
+check "  the wait after the 403 lasts until the reset (600 s, give or take)" bash -c 'awk "\$1 >= 60" "$1" | sed -n 2p | awk "{ exit !(\$1 >= 590 && \$1 <= 610) }"' _ "$TMP/slept"
+check "  2 API calls in all"                            equal "$(api_calls)" 2
+check "  it says it waits for the rate limit"           says "rate limit"
+check "  merged"                                        origin_has c1.txt
+mkapp; mksuite 0; RESET=$(( $(date +%s) + 3000 ))
+echo '{"message":"API rate limit exceeded"}' | api_next 403 "x-ratelimit-remaining: 0" "x-ratelimit-reset: $RESET"
+FACTORY_CI_TIMEOUT=10 check "p0f-68 AC6 a reset past the timeout: exit 5, nothing pushed" code 5 c1 --suite "$SUITE"
+check "  it names the rate limit and the timeout"       bash -c 'grep -qF "rate limit" "$1" && grep -qF FACTORY_CI_TIMEOUT "$1"' _ "$TMP/out"
+check "  1 API call: it did not poll into the limit"     equal "$(api_calls)" 1
+mkapp; mksuite 0; RESET=$(( $(date +%s) + 400 ))
+run_json in_progress null | api_next 200 "x-ratelimit-remaining: 0" "x-ratelimit-reset: $RESET"
+check "p0f-68 AC6 the last call of the hour (remaining 0): the next waits for the reset, exit 0" code 0 c1 --suite "$SUITE"
+check "  the second wait lasts until the reset"         bash -c 'awk "\$1 >= 60" "$1" | sed -n 2p | awk "{ exit !(\$1 >= 390 && \$1 <= 410) }"' _ "$TMP/slept"
+check "p0f-68 AC6 the poll interval is 180 s, fixed"    grep -qE '^CI_POLL=180( |$)' "$MCR"
+
+mkapp; mksuite 0; git -C "$RIVAL" push -q origin "master:refs/heads/ci-scratch/merge-c1"
+check "p0f-68 AC1 a ci-scratch/merge-c1 left by an earlier run: replaced, merged, exit 0" code 0 c1 --suite "$SUITE"
+check "  the branch is gone"                            ci_branch_gone c1
+mkapp; mksuite 0
+printf '#!/bin/sh\nwhile read o n r; do case "$r" in refs/heads/ci-scratch/*) echo "no ci-scratch here" >&2; exit 1 ;; esac; done\nexit 0\n' > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+check "p0f-68 AC1 origin refuses the CI branch: exit 7, nothing pushed" code 7 c1 --suite "$SUITE"
+check "  git's words are shown"                         says "no ci-scratch here"
+check "  nothing pushed, no API call"                   bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(api_calls)" "$ORIGIN0" "$(origin_master)"
+mkapp; mksuite 1
+check "p0f-68 AC1 the local pre-check fails: exit 5, no CI branch, no API call" code 5 c1 --suite "$SUITE"
+check "  nothing went to ci-scratch, no API call"       bash -c '{ [ ! -s "$1" ] || ! grep -q ci-scratch "$1"; } && [ "$2" = 0 ]' _ "$TMP/received" "$(api_calls)"
+mkapp; mksuite 0; g remote set-url origin "$ORIGIN"; g config --unset "url.$ORIGIN.insteadOf"; APP0="$(app_state)"
+check "p0f-68 AC1 an origin that is not on GitHub: refused, exit 1, nothing done" code 1 c1 --suite "$SUITE"
+check "  it says so"                                    says "not a GitHub repository"
+check "  nothing ran or was pushed, no worktree"        bash -c '[ "$1" = 0 ] && [ ! -e "$2" ] && [ "$3" = "$4" ]' _ "$(runs)" "$M" "$ORIGIN0" "$(origin_master)"
+for u in https://github.com/o/app.git https://github.com/o/app ssh://git@github.com/o/app.git; do
+  mkapp; mksuite 0; g remote set-url origin "$u"; g config "url.$ORIGIN.insteadOf" "$u"
+  check "p0f-68 AC1 origin $u: the API URL names o/app, exit 0" code 0 c1 --suite "$SUITE"
+  check "  ..."                                         grep -qF "https://api.github.com/repos/o/app/actions/workflows/test.yml/runs?" "$TMP/api-calls"
+done
 
 # --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
 CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
