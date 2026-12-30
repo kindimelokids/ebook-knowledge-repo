@@ -120,7 +120,28 @@ file on disk, so a Finder `.DS_Store` in `src/app` (git-ignored) fails it locall
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app/test/app-root-files.test.ts:22-25; ebook-app/test/languages-catalogue.test.ts:34-37 | Both tests compare every name on disk. The git-ignored `.DS_Store` is not filtered out. The card's residual risk (2) names only the app-root-files test. The catalogue folder-shape test does the same thing: the files in `catalogue/` must be exactly `['index.ts']`, and each folder must be exactly `['en.ts','hi.ts']`. | Opening `src/app/` or `src/modules/languages/catalogue/` in Finder on the owner's Mac creates `.DS_Store`. Local `npm test` then fails these tests. The app-root failure names the file, so the cause is easy to see. CI never sees the file, so CI is not affected. |
+| 2 | Low | knowledge-repo board/todo/p6-f03-05b-match-the-approved-course-layout.m1-gathered.md:71 | This card deletes `catalogue/en.ts` and `hi.ts`. An open todo card still lists them in its Files to load ("the `book.*` keys only"). Those keys now live in `catalogue/f03/`. | The session that takes that card loads two paths that no longer exist. It has to find `f03/` on its own. |
+
+Notes:
+- Diff 17a0a77..e0d78c2, 32 files, all inside `modules:`. Not a chain card. Tests (1f5bf33) before move (4adebbf).
+- Byte-identical move: sorted line diff of old en.ts/hi.ts against the 13 folders shows nothing missing or changed; all 151 keys present, each in its first commit's feature folder.
+- `Key` union has 151 members; TS2578 and TS2741 break tests work. Duplicate-key and app-root break tests fail as they should.
+- `.default` change acceptable.
+- At e0d78c2: `tsc` exit 0; affected files 45/45. CI run 52762779936 green on Node 24: 983 tests, 876 pass, 0 fail, 107 skipped.
+- Earlier red run 52759988536 (Node 26, at 4adebbf): UNVERIFIED cause; flake or Node-26-only. Not a finding.
+````
+
+  Lows 1 and 2 folded (coordinator exception to rule 6, 2026-12-30): L1 at ebook-app `6d0387d` (both shape tests leave out
+  names starting with `.`; a `.DS_Store` test each, shown failing with the filter removed, then passing); L2 in
+  `todo/p6-f03-05b-match-the-approved-course-layout.m1-gathered.md` Files to load (`catalogue/f03/en.ts`, `hi.ts`).
 
 ## Handoff log
 

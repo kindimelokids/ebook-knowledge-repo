@@ -68,7 +68,7 @@ line, a short extras label); finding 6 needs styles of its own (`layout`'s style
 | `projects/ebook-generator/board/done/p6-f03-05b-match-the-approved-course-layout.md` §Review, §Handoff log | the findings, and what was left for `layout` |
 | `projects/ebook-generator/design/book-themes/course-workbook/sample-screen.pdf`, `sample-screen.html`, `theme.css`, `style-spec.md` | the approved notes, labels, line heights and weights |
 | `ebook-app/src/modules/layout/types.ts`, `ebook-app/src/modules/layout/templates/course.ts`, `ebook-app/src/modules/layout/themes/course.ts` | what `RenderInput` carries |
-| `ebook-app/src/modules/languages/catalogue/en.ts`, `hi.ts` (the `book.*` keys only) | fixed text in each language |
+| `ebook-app/src/modules/languages/catalogue/f03/en.ts`, `hi.ts` (the `book.*` keys only) | fixed text in each language |
 | `ebook-app/src/modules/render/adapters/typst/book.typ`, `ebook-app/test/render.test.ts`, `ebook-app/test/layout.test.ts` | the library and its tests |
 
 The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the owner's step): `RENDER_TYPST_PATH` and
