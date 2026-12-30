@@ -4,7 +4,7 @@ title: "Hindi and Urdu samples: INDEX names the gap method"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/indian-languages/INDEX.md]
 depends_on: [p3-12-indian-language-samples.m3-p5-gap]
 milestone: D
@@ -88,3 +88,4 @@ Notes:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m3-p5-gap` round 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS, no findings
