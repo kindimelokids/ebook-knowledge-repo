@@ -4,7 +4,7 @@ title: "A test-first suite merges at closure; npm test skips the directories in 
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
 milestone: side
@@ -176,3 +176,4 @@ Closure: Passed. Findings 1-3 to `p0f-63-test-first-branches-merge-with-implemen
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: M2 (test-writer.md Output now names a directory under `ebook-app/tests/`) and L5 (reviewer is `reviewer-spec`) are folded into this card as a recorded exception to rule 6, on the coordinator's instruction. M3 and M4 are seeded as `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (depends on `p0f-26-merge-policy-for-split-code-cards.m2-gathered`, which holds reviewer-code.md). Follow-up for an app card (not edited here, the app repo is out of scope): the header of `ebook-app/tests/PENDING`, line 6, says "The last implementer card to make the suite pass removes its line". It should say each implementer card removes its own id and the one that leaves none deletes the line; as written it agrees with the new rule only for the last card. It is not filed as a card by me; the coordinator may add it to an app card on `ebook-app/tests/PENDING`.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 2). round 2 ready
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: round 2 PASS. Findings 1-3 carried verbatim into `.m1-gathered` as AC4-AC6, on the coordinator's instruction (no new card); the coordinator's clean-up note for the live `tests/f02-quote` line is in `p6-f02-09-price-shown-and-held`'s log. Not merged: a factory document card has no branch.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to done/. round 2 PASS; findings to .m1-gathered
