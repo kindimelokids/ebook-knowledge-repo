@@ -130,10 +130,10 @@ Found, and not added, with why:
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: factory script, and the implementation
       items that apply: tests before the change, only declared modules) on 2026-12-31, 1 item fixed (the card's class
       table named an `actions.ts` payment start that is not there; reworded to the local-mode no-payment path).
-- Tests first: `a07a0c43` (self-tests only) before `eaae8e27` (the script and the two documents).
-  Red, at `a07a0c43` with the old script: `/bin/bash factory/scripts/tests/pre-review.sh` → 234 ok, **86 failure(s)**, every
-  one a new `f1` check (AC1 2, AC2 72: 24 words in a title, a module and a path; AC3/AC4 12). The AC5 document checks, run by hand on the documents at `a07a0c43`, print `missing: orders` and exit 1.
-  Green, at `eaae8e27`: 320 ok, **0 failure(s)**, exit 0.
+- Tests first: `c7c29bf8` (self-tests only) before `0ad842f5` (the script and the two documents).
+  Red, at `c7c29bf8` with the old script: `/bin/bash factory/scripts/tests/pre-review.sh` → 234 ok, **86 failure(s)**, every
+  one a new `f1` check (AC1 2, AC2 72: 24 words in a title, a module and a path; AC3/AC4 12). The AC5 document checks, run by hand on the documents at `c7c29bf8`, print `missing: orders` and exit 1.
+  Green, at `0ad842f5`: 320 ok, **0 failure(s)**, exit 0.
 - AC1 on the real cards, a scratch clone of ebook-app `master` with a 6-line change to `src/modules/orders/orders.ts` and
   `src/app/new/actions.ts`: `pre-review.sh p6-f02-09-price-shown-and-held` → `REVIEW full (effort xhigh): money or
   deletion: test/orders-price.test.ts`; `p6-f02-10-sensitive-tick-or-confirm` → `REVIEW full (effort xhigh): money or deletion:
@@ -141,7 +141,7 @@ Found, and not added, with why:
 - A fix found while testing: git printed a path holding `₹` quoted (`"src/mod/\342\202\271-x.ts"`), so no word in it
   could match; `g()` now runs git with `core.quotepath=off` (the `'₹' in a changed path` check).
 - AC5: `review-loop.md` 300 lines, `reviewer-code.md` 175, headings unchanged so both INDEXes stay exact.
-  Every file in `factory/scripts/tests/` under `/bin/bash` 3.2 at `eaae8e27`, exit 0 each: any-tool, board-scripts (0 failures),
+  Every file in `factory/scripts/tests/` under `/bin/bash` 3.2 at `0ad842f5`, exit 0 each: any-tool, board-scripts (0 failures),
   chain (0), dry-run (0 unexpected), fold-scope (0), gate-records, known-issues-rule, merge-card (0), pending-rule,
   pre-review (320 ok, 0 failures), session-identity (0), worktree-base (0).
 
@@ -155,5 +155,5 @@ Found, and not added, with why:
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: created by split.sh from p0f-67-faster-card-cycle round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
-- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: self-tests first (`a07a0c43`, 86 red), then the money words, `XHIGH_MODULES_RE` and the two documents (`eaae8e27`, 320 green); class search recorded; to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: self-tests first (`c7c29bf8`, 86 red), then the money words, `XHIGH_MODULES_RE` and the two documents (`0ad842f5`, 320 green); class search recorded; to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). money words and money/deletion modules give full xhigh; 320 self-tests green
