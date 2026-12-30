@@ -56,7 +56,35 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 2, ver
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-31, 0 items fixed.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-01-write-case-book.m2-case-titles-held at `ce264a2` (base `dc41b31`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 16 changed source lines (at most 200), no payment, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 5 file(s), 5 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-case.test.ts:430` m2 AC1: an existing case answered with a new title comes back with its outline title, in one call, its words counted with that title (pass, 4d55961); `test/writer-case.test.ts:442` m2 AC1: a Hindi case answered with an English title comes back with its Hindi outline title, not refused (pass, 4d55961) | yes |
+  | AC2 | `test/writer-case.test.ts:451` m2 AC2: the reviewer's sequence (case 0 answered "Zebra", then one more case answered "Zebra") ends with no two cases sharing a title (pass, 4d55961); `test/writer-case.test.ts:464` m2 AC2: one more case is checked against the cases written before it, once each is added to the outline, in any chapter (pass, 4d55961) | yes |
+
+  ```
+  pre-review p6-f05-01-write-case-book.m2-case-titles-held: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-01-write-case-book.m2-case-titles-held
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (4d55961) precedes the first commit that touches src/ (ce264a2)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 5 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 16 changed source lines (at most 200), no payment, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-01-write-case-book.m2-case-titles-held: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -67,3 +95,5 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 2, ver
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 2 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `ce264a2`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m2-case-titles-held` (tests `4d55961`, code `ce264a2`). Choices, each owner-delegated 2026-12-30: recommended option: (1) AC1: an existing case's answer title is **set to the outline's title**, not refused: the outline judge already held that title to the book's language and to no other case's; the prompt names it ("Write the case titled ..."), so a different answer title is a cosmetic slip, and refusing it would spend up to two more paid calls and could fail a case whose seven parts are valid. The words are counted with the outline title. (2) AC2: with (1), every existing case's written title is its outline title, so the outline is the book's written titles once generation keeps one more case in it. **Shape for `p6-f05-09`:** after writing one more case (`case` equal to the chapter's count), generation pushes `{title: written.part.title}` onto `spec.outline.chapters[chapter].cases` before writing the next part; that case is then an existing one, held to its title by (1). No `generation` code changed; the contract is in `writeCase`'s JSDoc. (3) Two existing tests change with (1): "an existing case ... may not take another case's" now expects the outline title in one call, not a second call; "a case title in English for a Hindi book is refused" now writes one more case (`case: 2`), where the answer's title is still language-checked. Residual risk: if `p6-f05-09` does not add one more case to the outline, two one-more cases could share a title (the writer is stateless). Paid calls: none. Keys: none read.
