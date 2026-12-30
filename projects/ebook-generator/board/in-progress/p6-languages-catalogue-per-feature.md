@@ -4,14 +4,14 @@ title: "Words live in one catalogue folder per feature, merged in one place, and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/languages, ebook-app/test/languages.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/languages-catalogue.test.ts, ebook-app/test/app-root-files.test.ts]
 depends_on: []
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T18:54:43+0530
+branch: card/p6-languages-catalogue-per-feature
 created: 2026-12-30
 ---
 
@@ -101,3 +101,4 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
   cards (ADR 0011 Follow-ups; ADR 0013 Follow-ups, accepted 2026-12-30). Milestone B: B's first re-moduled cards
   (`p6-f05-04`, `p6-f03-15`, `p6-f08-04`) wait on it; it waits on nothing, so it adds no depth to B's chain. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` round 1 Medium 3; coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option): `p6-f02-01-order-form.m2-gathered` AC5 now puts its `src/app` `KNOWN` list in route folders (`src/app/<route>/conditionals.known.ts`), not at `src/app`'s root, so AC4's root-files list needs no entry for it and the two cards need no order. No criterion of this card changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
