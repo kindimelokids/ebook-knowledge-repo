@@ -4,7 +4,7 @@ title: "Start-up that does not depend on the working folder or orders' internals
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/instrumentation.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/server.ts, ebook-app/test/server-helper.test.ts, ebook-app/test/start-up-database-app.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-17-local-order-makes-the-book]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T23:19:12+0530
 branch: card/p6-f02-05a-order-draft-kept.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-order-draft-kept.m1-gathered — Start-up robustness gathered from round 1
@@ -115,3 +117,4 @@ that card's §Review, plus the edge-runtime warnings that `p6-f02-migrations-pat
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `f17640b`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): AC1-AC4 done on `card/p6-f02-05a-order-draft-kept.m1-gathered` (app repo, head `f17640b`, base `c6cbc2b`), tests first (`78ca769`). `register` imports `db` and each setup module through its `index.ts` (`orders` included), so Next bundles them together with one `db`, and no path depends on the working folder; `LOCAL_PG_DIR` (default or relative) resolves against the app's folder. `SETUP_MODULES` now holds module names; `setUpModules` gives the worker's loader each module's file. `startApp` takes `{cwd}` and exposes `log()`. Found and not fixed (outside `modules:`): the worker (`src/worker/index.ts`, Node with no `.tsx` hook) still loads `orders/orders.ts` through `setUpModules`, because `orders/index.ts` re-exports `.tsx` screens that import `ui-kit`'s `.tsx`; the root cause (map rule 1 for the worker) needs a card on `src/worker` or the screens' exports. `tests/f03-generation/startup.test.ts` (PENDING): the worker-entry test fails the same way on master; this diff does not change it. No paid call, no SIGKILL of a Postgres, no `ipcrm`.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-8ed7bbeb'. AC1-AC4 done test-first; card tests 16/16 pass; CI full suite Success https://github.com/kindimelokids/ebook-app/actions/runs/52811095590 on f17640b
