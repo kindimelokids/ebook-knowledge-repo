@@ -4,7 +4,7 @@ title: "tsconfig guard test: list every suite by glob and assert every .ts file 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/tsconfig-include.test.ts]
 depends_on: [p6-f02-tsconfig-tests]
 milestone: side
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review of p6-f02-tsconfig-tests round 1, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-30T15:31:14+0530
+branch: card/p6-f02-tsconfig-tests.m1-gathered
 ---
 
 # p6-f02-tsconfig-tests.m1-gathered — the guard checks every file of every suite
@@ -72,3 +72,4 @@ Findings 1-3, verbatim:
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded from `p6-f02-tsconfig-tests` round 1. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
