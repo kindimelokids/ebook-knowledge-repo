@@ -207,15 +207,18 @@ names() {
   local esc; esc="$(printf '%s' "$2" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
   grep -qE "(^|[^A-Za-z0-9_./-])(\./)?$esc${3:-(\$|[^A-Za-z0-9_-])}" <(sed -E 's/\[[^]]*\]\(/(/g' "$1")
 }
-# line_counts <INDEX.md> -> for each row (its document any text file, not only .md) with something in a Lines column, "<count>
-# <document>", or "? <line>" if the count is no number or the row names no document.
-# The document is the first cell that holds nothing but a link or a file name; failing
-# that, the first link in the row.
+# line_counts <INDEX.md> -> for each row with something in a Lines column, "<count> <document>"
+# (the document may be any text file, not only .md), or "? <line>" if the count is no number
+# or the row names no document.
+# The document is the first cell, from the left, that holds nothing but a link or a file
+# name; so a bare name in an earlier cell beats a link in a later one. Failing that, the
+# first link in the row. A link's title (`[a](a.md "t")`) is not part of its target.
 line_counts() {
-  awk '
+  awk -v ext='md|html|css|js|json|txt|py|sh|swift|yml|yaml|csv|svg' '
     function cell(s) { gsub(/^[ \t*`]+|[ \t*`]+$/, "", s); return s }
     function target(s) {
-      if (!match(s, /\]\(<?[^)#>]+\.(md|html|css|js|json|txt|py|sh|swift|yml|yaml|csv|svg)[>#)]/)) return ""
+      sub(/[ \t]+("[^"]*"|\047[^\047]*\047)[ \t]*\)/, ")", s)
+      if (!match(s, "\\]\\(<?[^)#>]+\\.(" ext ")[>#)]")) return ""
       s = substr(s, RSTART, RLENGTH - 1)
       s = substr(s, 3); sub(/^</, "", s); return s }
     /^[ \t]*(```|~~~)/ { fence = !fence }
@@ -229,7 +232,7 @@ line_counts() {
       if (count == "" || count == "-" || count == "—" || count == "n/a") next
       for (i = 2; i < n && doc == ""; i++) {
         s = cell(c[i])
-        if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ /^[^ \t]+\.(md|html|css|js|json|txt|py|sh|swift|yml|yaml|csv|svg)$/) doc = s
+        if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ ("^[^ \t]+\\.(" ext ")$")) doc = s
       }
       if (doc == "") doc = target(row)
       if (doc ~ /^[a-z]+:\/\// || row ~ /\]\([a-z]+:\/\// && doc == "") next   # a web page
