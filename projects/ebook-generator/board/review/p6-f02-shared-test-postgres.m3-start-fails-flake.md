@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'Medium 2: a start that fails removes the
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m2-gathered]
@@ -14,6 +14,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T22:27:04+0530
 branch: card/p6-f02-shared-test-postgres.m3-start-fails-flake
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-shared-test-postgres.m3-start-fails-flake — a flaky test in `pg-shared.test.ts`
@@ -98,3 +100,4 @@ A test that fails by chance costs every later card a re-run.
 - 2026-12-30: filed while closing `p6-f02-shared-test-postgres.m2-gathered` (coordinator instruction).
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: branch `card/p6-f02-shared-test-postgres.m3-start-fails-flake`, head 5ea4b92, pushed; implemented and released to review/. Choices: atomic write of `lock/error` (tmp + rename) over a retry in the waiter, and the whole-file 10 of 10 as the run count (owner-delegated 2026-12-30: recommended option).
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). implemented, head 5ea4b92, CI run 52799571677 Success
