@@ -3,11 +3,13 @@
 > The continuation of [known-issues-f04.md](known-issues-f04.md), which stands at 297 lines. Same rule: Medium and Low
 > review findings on feature 04's files, kept here instead of as cards (`factory/standards/review-loop.md` §Follow-up
 > cards). Read it when you plan (Phase 5) or build (Phase 6) feature 04, beside
-> [feature-04-validator.md](feature-04-validator.md) and [feature-04-validator-book-wide.md](feature-04-validator-book-wide.md).
+> [feature-04-validator.md](feature-04-validator.md), [feature-04-validator-book-wide.md](feature-04-validator-book-wide.md) and
+> [feature-04-validator-curriculum.md](feature-04-validator-curriculum.md).
 
 ## INDEX
 1. [p2-q2-book-wide-checks round 1, finding 8](#p2-q2-book-wide-checks-round-1-finding-8) — `validator`, `writer`: SPEC F4 and GLOSSARY do not name the book-wide checks, *contents* with its section lines, *conventions* or *numerical*
 2. [p2-q2 round 2, findings 2-10](#p2-q2-round-2-findings-2-10) — `validator`, `writer`: open: a preview's forward references, a rewrite against later chapters, AC32's claims-list path unbarred, AC13's "has"; folded by the `.f1` card: the run order, re-solving, a regenerated previewed part, calls per item, the paid check's AC33 count
+3. [p2-q3 round 2](#p2-q3-round-2) — `validator`, `writer`: open: no recall bar for AC46, a curriculum value judged a factual error, AC46 with no "reader's own" limit, the paid check outside AC45's fail-closed
 
 ## p2-q2-book-wide-checks round 1, finding 8
 
@@ -47,3 +49,19 @@ Status (2026-12-30): findings 2, 3 and 4 **folded** into feature-04-validator-bo
 recomputed; a chapter's regeneration re-solves nothing; a regenerated previewed part is previewed no longer). Lows 9
 and 10 are **fixed** by the same card, as part of its one counting rule (AC34: one call per chapter, all its items;
 the paid check: one call per check per unit with a changed part it watches). Findings 5, 6, 7 and 8 stay open.
+
+## p2-q3 round 2
+
+Source: review of `p2-q3-curriculum-and-region` round 2 (2026-12-31, a fresh `reviewer-spec`, PASS), verbatim on
+`board/*/p2-q3-curriculum-and-region.md` §Review. Findings 1, 2, 3 and 5 copied word for word (`review-loop.md`
+§Follow-up cards); findings 4 and 6-10 were folded by that card (coordinator exception to rule 6, 2026-12-31). Line
+numbers are those of round 2.
+
+Modules: `validator`, `writer` (the judge's region and curriculum checks; the conventions the writer records).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-04-validator-curriculum.md:85-96 (AC42); feature-04-validator-book-wide.md:106-113 (AC36) | AC46, the new region check on the conventions inside AC31's call, has no recall bar. AC36 measures only "each half of AC31" (overlaps, wrong conventions). AC42 plants region errors in chapters only. | A judge that never flags a 230 V convention passes every gate. If the writer also ignores AC22, the convention keeps 230 V. Then round 1's High 1 deadlock comes back: AC43 fails the chapter, AC32 fails the 220 V regeneration. Worst with a preview, whose conventions are kept for all 4 attempts. Same shape as round 1's Medium 4. |
+| 2 | Medium | feature-04-validator-curriculum.md:97-106 (AC43), :120-123 (AC46); feature-04-validator.md:108-113 (AC16); feature-04-validator-book-wide.md:64-65 (AC31) | "The curriculum value wins" is stated only against the region sheet. Nothing says a curriculum value cannot be a factual or unit error under AC16, or under AC31's factual check on the conventions. | On the example list, the judge is given India's sheet value of 230 V. It may list NCERT's "220 V" as a factual error. AC46 requires 220 V, so the contents page fails both ways. After 2 regenerations the attempt fails; after 4 attempts the order is refunded. This depends on the judge's knowledge, so it is not graded High; the orchestrator may judge. |
+| 3 | Medium | feature-04-validator-curriculum.md:120-123 (AC46); feature-03-generation.md:149 (AC22) | AC46 lists every convention that "differs ... from the region sheet". It has no "given as the reader's own" limit, which AC43 has. AC22 also copies every sheet value the book uses into the conventions. | Suppose a US sheet gives the measurement system as US customary. A US physics course book's conventions in newtons and metres then become region entries. The contents page is regenerated toward imperial units, or fails. This needs a non-India sheet, which no AC requires yet. |
+| 5 | Low | feature-04-validator-curriculum.md:113-116 (AC45) | Fail-closed covers an order, a free preview, a rewrite and a fix. It does not cover a paid "check with AI" (AC5), which runs AC43. A failed preview's path is F3/F7/F10's, not AC6's. | A paid check on a book whose sheet version cannot be read could report "no region entries" without the sheet. |

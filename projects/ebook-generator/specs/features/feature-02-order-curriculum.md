@@ -51,8 +51,8 @@ value is "mains supply: AC 220 V, 50 Hz" (NCERT §12.4: "AC electric power of 22
 - **AC30** — Given a course / workbook order, when the user fills the form, then they may choose a curriculum: board
   (CBSE, the only one at first), class (9, 10, 11 or 12), a subject of that class with a published syllabus list, and
   one or more of its units, every unit chosen until the user unticks some; or no curriculum, the default. With a
-  curriculum chosen the form shows the list's academic year and a link to its syllabus source. Must pass: the example
-  list, Units III and IV, with no notice (AC34). Must pass: a course order with no curriculum.
+  curriculum chosen the form shows the list's academic year and a link to its syllabus source. Must pass, on any date
+  from 2026-04-01 to 2027-03-31: the example list, Units III and IV, with no notice (AC34). Must pass: a course order with no curriculum.
 - **AC31** — Given a reference / case book, a how-to / guide or a children's picture book, when the user fills the form,
   then no curriculum is offered; and given a curriculum was chosen and the user switches the type to one of these, then
   the curriculum and its units are no longer on the order and the form says so, as AC7 does for the checklist. Must
@@ -193,7 +193,7 @@ Points with one real answer, stated here rather than asked:
 
 - The admin screens for lists and sheets, and how a list is entered → the planner, after review (card §Out of scope).
 - Question formats per curriculum → `p2-q4-practice-mix-by-type`. Boards other than CBSE, and classes outside 9 to 12.
-- The outline from the syllabus → feature-03 AC21; the coverage and region checks → feature-04 AC39 to AC45 (§I).
+- The outline from the syllabus → feature-03 AC21; the coverage and region checks, and the conventions' values → feature-04 AC39 to AC46, D19 to D24 (§I).
 - Hindi and the other languages: feature-12 applies unchanged; a list's topic names are in the source's language.
 - How a billing country is chosen or changed → feature-09, feature-11.
 

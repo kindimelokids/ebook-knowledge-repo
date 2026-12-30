@@ -5,15 +5,15 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 276 |
-| 2 | [GLOSSARY.md](GLOSSARY.md) | You need the exact meaning of a term SPEC.md or a feature file uses | 43 |
-| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23, or Phase 5's delegated decisions for the next bulk review (§6) | 194 |
-| 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 89 |
+| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 284 |
+| 2 | [GLOSSARY.md](GLOSSARY.md) | You need the exact meaning of a term SPEC.md or a feature file uses | 53 |
+| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23, or Phase 5's delegated decisions for the next bulk review (§6) | 196 |
+| 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 94 |
 | 5 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) | You need an owner answer of feature files 01 to 06, and what it changes in SPEC.md | 154 |
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |
 | 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 185 |
 
-`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria (feature 04 in two files):
+`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria (feature 04 in three files):
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
@@ -42,7 +42,7 @@ from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §F
 | 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 160 |
 | 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 280 |
 | 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 297 |
-| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks; `p2-q2` round 2 findings 5-8 open, 2-4, 9-10 folded) | 49 |
+| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks; `p2-q2` round 2 findings 5-8 open, 2-4, 9-10 folded) | 67 |
 | 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 174 |
 | 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 162 |
 | 07 | [features/known-issues-f07.md](features/known-issues-f07.md) | You plan or build flow F7 | 123 |

@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
 status: review
-modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/GLOSSARY.md]
+modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/GLOSSARY.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
 repo: knowledge-repo
@@ -92,7 +92,7 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
   concrete (Standard's maximum is Phase 4's), AC44's must-fail made AC44's own, feature-03's new D9 and trace rows put
   in order. GLOSSARY.md, at first outside the modules, now holds the new terms (round 1, Medium 7).
 - Correction to the card's AC5 example: 230 V is not by itself wrong for India (India's nominal value under IS 12360,
-  230 V or 240 V, is UNVERIFIED here); the review's 220 V is NCERT's (UNVERIFIED, no NCERT page fetched). So 230 V is a
+  230 V or 240 V, is UNVERIFIED here); the review's 220 V is NCERT's (verified 2026-12-31 by round 1's fix: https://ncert.nic.in/textbook/pdf/jesc112.pdf §12.4). So 230 V is a
   region entry only against a list's curriculum value of 220 V (feature-04 AC43, D20); the 13 A plug fuse is the plain
   India must-fail.
 
@@ -127,7 +127,48 @@ Notes:
 - Not verified: whether the CBSE 086 2025-26 PDF states 220 V (if it does, #2 drops to Low).
 ````
 
-- Round 2: pending
+- Round 1 fixes (review-loop §What the author may fix; recorded after the fact, round 2 finding 9):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | The reviewer's case: example list 220 V, conventions 230 V; feature-04 AC31 had no region kind | feature-03 AC22 builds the conventions from list and sheet values; feature-04 AC46 and D21 check them in AC31's call; book-wide AC31 points to it | AC46's must-pass walk-through (230 V → contents regenerated → 220 V → AC32 and AC43 pass) |
+| 2 | The CBSE 086 2025-26 and 2026-27 PDFs, read as text: no mains value | feature-02 AC41, AC42: one or more sources, each curriculum value citing its own; D22; 220 V cited to https://ncert.nic.in/textbook/pdf/jesc112.pdf §12.4; AC42's I5 planting context | jesc112 read 2026-12-31: "AC electric power of 220 V with a frequency of 50 Hz"; round 2 notes High 2 resolved |
+| 3 | AC16's "field missing or empty" against AC41's missing-topic entry | Three *syllabus* placeholder strings (D23); feature-04 AC16 and book-wide AC37 edited in place; AC41's outcome: regenerated | Round 2 notes High 3 resolved |
+
+- Round 2: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-04-validator-curriculum.md:85-96 (AC42); feature-04-validator-book-wide.md:106-113 (AC36) | AC46, the new region check on the conventions inside AC31's call, has no recall bar. AC36 measures only "each half of AC31" (overlaps, wrong conventions). AC42 plants region errors in chapters only. | A judge that never flags a 230 V convention passes every gate. If the writer also ignores AC22, the convention keeps 230 V. Then round 1's High 1 deadlock comes back: AC43 fails the chapter, AC32 fails the 220 V regeneration. Worst with a preview, whose conventions are kept for all 4 attempts. Same shape as round 1's Medium 4. |
+| 2 | Medium | feature-04-validator-curriculum.md:97-106 (AC43), :120-123 (AC46); feature-04-validator.md:108-113 (AC16); feature-04-validator-book-wide.md:64-65 (AC31) | "The curriculum value wins" is stated only against the region sheet. Nothing says a curriculum value cannot be a factual or unit error under AC16, or under AC31's factual check on the conventions. | On the example list, the judge is given India's sheet value of 230 V. It may list NCERT's "220 V" as a factual error. AC46 requires 220 V, so the contents page fails both ways. After 2 regenerations the attempt fails; after 4 attempts the order is refunded. This depends on the judge's knowledge, so it is not graded High; the orchestrator may judge. |
+| 3 | Medium | feature-04-validator-curriculum.md:120-123 (AC46); feature-03-generation.md:149 (AC22) | AC46 lists every convention that "differs ... from the region sheet". It has no "given as the reader's own" limit, which AC43 has. AC22 also copies every sheet value the book uses into the conventions. | Suppose a US sheet gives the measurement system as US customary. A US physics course book's conventions in newtons and metres then become region entries. The contents page is regenerated toward imperial units, or fails. This needs a non-India sheet, which no AC requires yet. |
+| 4 | Medium | feature-04-validator.md:22 and :183; feature-02-order-curriculum.md:196 | These pointers still say §I is "AC39 to AC45, D19, D20". AC46 and D21-D24 are missing. | A planner who scopes §I from feature-04's INDEX leaves out AC46, the High 1 fix, and the deadlock comes back. |
+| 5 | Low | feature-04-validator-curriculum.md:113-116 (AC45) | Fail-closed covers an order, a free preview, a rewrite and a fix. It does not cover a paid "check with AI" (AC5), which runs AC43. A failed preview's path is F3/F7/F10's, not AC6's. | A paid check on a book whose sheet version cannot be read could report "no region entries" without the sheet. |
+| 6 | Low | specs/INDEX.md:8, 9, 11, 16 | Line counts are stale: SPEC is 276 in the index, 284 now; GLOSSARY 43, now 53; TRACEABILITY 89, now 94. The index also says "feature 04 in two files"; it is now three. | A reader budgeting context is misled. |
+| 7 | Low | feature-04-validator-curriculum.md:52-54; feature-04-validator.md:113; D23 (:178) | The text says "two placeholders" but names three strings: "(not stated)", "topic missing" and "(drop the section)". | An implementer may allow only two of them as placeholders. |
+| 8 | Low | feature-04-validator-curriculum.md:176-179 (D21-D24); TRACEABILITY.md:67 (R51) | D21-D24 are dated "owner-delegated 2026-12-30", but they were made on 2026-12-31. R51 cites curriculum_2026.html; feature-02 cites curriculum_2027.html. | The trail shows the wrong decision date and two different sources for one claim. |
+| 9 | Low | board/review/p2-q3-curriculum-and-region.md:94-96, :144-153; board/HANDOFF.md:235 | Three problems with the records. The card has no per-finding fix table (review-loop §What the author may fix), only a handoff narrative. The Pre-flight still says 220 V is "UNVERIFIED, no NCERT page fetched". HANDOFF's D7 row still says "the official source URL", in the singular. | A reader of the card or the HANDOFF sees a superseded claim. |
+| 10 | Low | feature-02-order-curriculum.md:54-55 (AC30) | The "no notice" must-pass depends on the date and states none; AC34 and AC44 do state one. | From 2027-04-01 the example list shows AC34's notice, and the test breaks. |
+
+Notes:
+- Round 1 High 1 resolved (conventions built from list and sheet values; AC46 inside AC31's call; walk-through holds; judge recall left, #1, #2). High 2 resolved (multiple sources, D22; 220 V cited to NCERT jesc112 §12.4; I5 planted in both contexts). High 3 resolved (syllabus-kind placeholders only; other empty fields still void the answer).
+- Mediums 4-8 and Lows 9-12 present in the files.
+- AC38's caps unchanged; no new calls. Every file has an INDEX and is at most 300 lines. No TBD. Decisions not re-argued.
+- Not verified (no web access): NCERT jesc112 §12.4 wording; CBSE 2026-27 "assessed only formatively" text.
+````
+
+- Round 2 folds (coordinator exception to rule 6, 2026-12-31): #4 §I pointers name AC46 and D21-D24 (feature-04 INDEX
+  and §H/§I heading, feature-02-order-curriculum out of scope); #6 `specs/INDEX.md` counts and "three files"; #7 "three
+  placeholder strings"; #8 D21-D24 dated 2026-12-31, R51 and HANDOFF on curriculum_2027.html; #9 this table, the
+  Pre-flight 220 V line, HANDOFF's D7 row; #10 AC30's example dated. #1, #2, #3, #5 verbatim in
+  `specs/features/known-issues-f04-part2.md` §p2-q3 round 2.
+- Closure: Passed (round 2 `VERDICT: PASS`; round 1 FAIL's three Highs fixed; round 2's #4 and #6-#10 folded, #1-#3 and
+  #5 in known-issues-f04-part2.md), 2026-12-31. Lines: feature-02-order-curriculum.md 233,
+  feature-04-validator-curriculum.md 192, feature-04-validator.md 300, feature-03-generation.md 262, feature-02-order.md
+  269, SPEC.md 284, known-issues-f04-part2.md 67, HANDOFF.md 299.
 
 ## Handoff log
 
@@ -152,3 +193,5 @@ Notes:
   induction and generator "assessed only formatively", so they are optional topics on the example list; I4's
   off-syllabus case now uses the 2025-26 list, which names none of them.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 2). round 1 fix: Highs 1-3 fixed (feature-04 AC46, D21-D23), M4-M8 and L9-L12 folded; ready for round 2
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (spec-writer): round 2 PASS recorded verbatim; #4, #6-#10 folded; #1-#3, #5 to
+  known-issues-f04-part2.md; closure line.
