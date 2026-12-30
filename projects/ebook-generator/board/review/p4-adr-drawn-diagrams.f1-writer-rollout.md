@@ -110,7 +110,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p4-adr-drawn-diagrams`
+- Round 1: FAIL, 2026-12-30 (`reviewer-architecture`, Opus 5.5 high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/adr/0014-drawn-diagrams.md:111-112, :92, :94-97 (against ebook-app `origin/card/p6-f05-03-write-how-to-book` at 95d10b1, `src/modules/writer/schemas.ts:146-152`) | The ADR says no how-to writer schema exists yet, and hands the job of stripping a step's `diagram` to "the how-to writer card". That card (`p6-f05-03-write-how-to-book`) is in `board/in-progress/` now, with its code pushed. `howToSchema` there clones `HowToBody` chapter items with `structuredClone` and strips only `figure`, which is the same leak this card fixes for courses. That card is built against schema 1.1, where `diagram` does not exist, and ADR 0014 is not in its Files to load, so it cannot strip `diagram` and will not. It will merge long before schema 1.2, which is not even carded yet. The schema card's strip, as the readers table row and rollout step (1) specify it, covers only `chapterSchema`'s course section. So "(1) ... no writer ever offers `diagram`" and "No stored document holds a `diagram` before (4)" are false for how-to books. The AC2 list of leaks was right at `c6cbc2b`, but it assigns the fix to a card that has already been written without it. | Order: p6-f05-03 merges, then schema 1.2 adds `diagram` and its `if`/`then` to `steps` items. I reproduced this in a scratch copy: the prototype's `schema12` plus the same `diagram`/`if`/`then` on `HowToBody` steps, then the branch's clone and strip. **JSON mode:** the how-to step schema offers `diagram`, and the `if`/`then` survives. A step can come back holding a `diagram`, and nothing validates it: readers that are not yet upgraded ignore it, or the figure-must-be-null rule refuses the version. **Strict mode:** `strictSchema` gives step `required` as `['title','text','diagram','figureDescription']`, so every step of every how-to book must carry a free-form `diagram`. This is the original High, moved to the how-to writer. |
+
+Notes:
+- AC1-AC4 met for the course writer; the 2/3 interleave accepted (schema first, writer last holds for `chapterSchema`). `schema-check.ts` supports `if`/`then` and refuses `dependentSchemas`.
+- Prototype copies match the app at c6cbc2b; book-schema.json byte-identical. 4/4 pass; the strip test fails with a figure-only strip. Tests came first.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
