@@ -100,12 +100,16 @@ worker; the web keeps its old settings.
   setting is the old one, and the probe recorded for it still matches, so it holds; (b) the judge's model is not the
   (old) writer's: holds; (c) the pass is unchanged: holds; (d) vision: holds. Result: **Premium keeps quoting** and
   starting payments while the worker writes with the judge's model. The finding is real.
-- **Fixed C4** (this card's commit, C4 "The check" and case (a)). The restarted worker writes its run record with a new
-  settings hash before it registers a job handler; the web compares its own hash with every live run's at the quote and
-  the payment start: (o) fails, so Premium answers `settings-mismatch` and quotes nothing. When the web is given the same
-  setting, (o) holds, the run's probe reports the judge's id for the write row (`identity-unknown` until it does), and
-  (b) fails: `same-model`. Result: **closed** throughout; "No order is quoted or started in between" holds as written.
-  The one residual window (an unclean worker stop, ≤ 2 minutes, an order marked by C3) is recorded in C4.
+- **Fixed C4** (round 2 text, C4 "The check" and case (a)). The restarted worker (an H2 process, or the next H3 drain)
+  beats under a new settings hash before it takes a job; the web compares its own hash with every live key's at the
+  quote and the payment start: (o) fails, so Premium answers `settings-mismatch` and quotes nothing. When the web is
+  given the same setting, (o) holds, the new hash's probe reports the judge's id for the write row (`identity-unknown`
+  until it does), and (b) fails: `same-model`. Result: **closed** throughout, except the stop-to-start window (≤ two
+  beat periods, the order marked by C3), to which case (a) now points.
+- **H3 walk** (round 1 High 1). One drain a minute, `JOBS_BEAT_SECONDS` 60: each drain beats, so a key is always live
+  (120 s window); probes are keyed by (hash, row) with a 24 h TTL, so 1 of 1,440 drains a day probes (≤ ₹0.015 a day,
+  not ≈ ₹21) and the tier is not `identity-unknown` between drains. A worker-run-keyed probe (round 1 text) gave
+  closed-most-of-the-time; now rejected alternative (m).
 
 ## Files to load
 
@@ -127,6 +131,8 @@ worker; the web keeps its old settings.
 
 ## Pre-flight
 
+- [x] Round 2 (2026-12-31): re-checked the same list; "no accepted ADR silently contradicted" now walks ADR 0002 H2 and
+      H3 (choice 3) explicitly, Revisit names `p4-07`.
 - [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (one kind: ADR card; module map n/a, no
       map edit) on 2026-12-31, 2 items fixed: an `UNVERIFIED` probe cost and run-liveness numbers had no Revisit
       trigger (added); the settings hash's schema mode had no source (ADR 0009 cited).
@@ -166,3 +172,9 @@ Notes:
   and 5 marked folded in `known-issues-adr.md`. Sent to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. ADR 0015 C4 rewritten for web and worker: state in the shared database, settings-hash match, probe retry and admin notice; AC1-AC5 addressed; walks on the card
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 1 FAIL: High 1 (H3 hosting); Lows 2-4 folded by coordinator exception
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 fix. High 1: C4 decoupled from process lifetime for ADR 0002's
+  H2 and H3 (beats keyed by settings hash and build id, live within two `JOBS_BEAT_SECONDS`; probes keyed by hash and
+  row, fresh for `AI_PROBE_TTL_HOURS` 24; cost per hash change and per TTL; H3 walked at one drain a minute); rejected
+  (m); E11, E12; Revisit names `p4-07`; INDEX row names hosting. Lows 2-4 folded (coordinator exception to rule 6):
+  database `now()`, case (a) points to the stop-to-start window, a judge call before its fingerprint is `untested
+  judge`. ADR at 300 lines. Sent to review round 2.
