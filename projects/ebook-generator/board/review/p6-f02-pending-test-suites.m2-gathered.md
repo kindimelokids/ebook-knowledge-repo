@@ -94,6 +94,7 @@ Notes:
 - AC3 and AC4 met. Full suite not run; no other test file reads the `test` script or `tests/PENDING`.
 ````
 
+Closure: Passed. No findings; merged at f96ba0a
 
 ## Handoff log
 
@@ -101,3 +102,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f03-17-one-attempt-in-the-worker`, the A card on `ebook-app/package.json` and `test/package-scripts.test.ts`, so this hardening runs after it (collision check, `plans/milestones.md` §A). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f4b27b02: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f4b27b02: released to review/ (round 1). AC1-4 done on branch card/p6-f02-pending-test-suites.m2-gathered (ef06061), pushed, not merged
+- 2026-12-30 coordinator: merged with a narrow suite (`npx tsc --noEmit` and `test/package-scripts.test.ts`, 33/33) instead of the full `npm test`, under host load. "coordinator 2026-12-30: narrow merge suite under host load".
