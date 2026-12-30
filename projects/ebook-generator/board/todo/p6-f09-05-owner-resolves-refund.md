@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/billing]
-depends_on: [p6-f09-04-refund-sweep-and-stop]
+depends_on: [p6-f09-04-refund-sweep-and-stop, p6-f09-01-refund-tests.m1-gathered]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -87,3 +87,4 @@ module (`billing`).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: `depends_on` gains `p6-f09-01-refund-tests.m1-gathered` (coordinator's instruction): its findings 6 and 7 touch the double-refund window (a close committed between a refund entry's read and its POST), so the suite must settle them before this card starts. Not claimed.
