@@ -68,7 +68,21 @@ Tests (/bin/bash 3.2): `pending-rule.sh` rc 0 (new self-tests written first; the
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/pending-rule.sh:92 (used at :244) | `app_fetch` always sets `GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh} -o BatchMode=yes -o ConnectTimeout=20"`. Git gives `GIT_SSH_COMMAND` priority over `core.sshCommand`, so the repo's own ssh command is dropped. The real app repo sets one in `.git/config`: `ssh -i ~/.ssh/id_ed25519_github -o IdentitiesOnly=yes`. Without that key, GitHub refuses the connection. | On the owner's machine, `GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=20" git ls-remote origin` in ebook-app fails with "Permission denied (publickey)". The same command run with `core.sshCommand` (the old behaviour) returns HEAD 4b2f181b. Running the card's script against the real app prints `note: could not fetch the app's origin; using the origin/master already here`, then `ok   app origin/master: ...`, and exits 0. Before this change the fetch worked. Now it fails on every run, so check (b) quietly runs on a possibly stale origin/master. That stale run can give the green "pending-rule.sh is red on origin/master" check that reviewers rely on (reviewer-code.md, implementer.md §5). The ssh-stub self-test passes because it sets `GIT_SSH_COMMAND` itself and never tests a repo with `core.sshCommand`. |
+| 2 | Low | factory/scripts/tests/pending-rule.sh:244 | No test covers the call site. In mutant M6, I put the plain `git -C "$APP" fetch -q origin` back at :244. All self-tests still pass (rc 0), because the ssh-stub test only calls the function. | A later edit that bypasses `app_fetch` on the real path brings back the possible passphrase stall from finding 5, and nothing turns red. |
+
+Notes:
+- Scope: commit 256820bb; full factory-script review. pending-rule.sh rc 0 (printed the fetch-failure note); any-tool.sh 156 ok; tests/pre-review.sh 361 ok, 0 failures.
+- Mutants M1-M5 killed (AC2 parts 1 and 2, and AC3's three options verified); M6 survived (finding 2).
+- AC1 and AC4 verified.
+````
 
 ## Handoff log
 
