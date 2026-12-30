@@ -59,7 +59,7 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 ## Out of scope
 
 - Running the schema-copy check on CI by checking out the knowledge repo (a separate card if wanted).
-- Real Typst or fonts on the runner. Any repository secret. Changing `package.json`'s test script (not this card's module).
+- Real Typst or fonts on the runner. Any repository secret.
 
 ## Pre-flight
 
