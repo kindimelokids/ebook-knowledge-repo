@@ -224,3 +224,17 @@ Notes:
   recommended, C rejected for findings 1-4; m11 rewritten as `m11-merge-up-during-review` (file renamed), m12 filed for the
   re-measure, citation fixed. Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| merge-up-vs-reviewer | `p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer` |
+| chain-cards-merge-up | `p0f-67-faster-card-cycle.m10-post-review-merge-wait.f2-chain-cards-merge-up` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
