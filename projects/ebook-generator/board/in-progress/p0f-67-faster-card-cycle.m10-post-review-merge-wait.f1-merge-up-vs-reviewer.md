@@ -56,15 +56,15 @@ Observed 2026-12-31: m11, as filed, moves the reviewed head and the reviewer's w
 
 ## Acceptance criteria
 
-- [ ] AC1 — m11's design no longer lets a merge-up change the head or worktree a reviewer is grading. Recommended option
+- [x] AC1 — m11's design no longer lets a merge-up change the head or worktree a reviewer is grading. Recommended option
   (owner-delegated 2026-12-31: recommended option): the reviewer grades a pinned head (the head sent to review, named in
   Pre-flight) in its own checkout, not in `WT_ROOT/<id>`; `merge-up.sh` pushes only between rounds (card not in
   `review/`, or the round's verdict recorded), or m11 names the head whose CI run the reviewer reads. m11's ACs say which,
   with a test case for it, and it states the gain that remains.
-- [ ] AC2 — The class: every place that tells a reviewer which head and CI run to read (`reviewer-code.md` 107-111,
+- [x] AC2 — The class: every place that tells a reviewer which head and CI run to read (`reviewer-code.md` 107-111,
   `review-loop.md` 116-117, `pre-review.sh`'s app-worktree argument) is listed in m11, and m11's modules and `depends_on`
   cover each one it must change, or m11 says why it need not.
-- [ ] AC3 — Re-running the reproduction's three steps on the updated m11 shows no case in which a merge-up during a round
+- [x] AC3 — Re-running the reproduction's three steps on the updated m11 shows no case in which a merge-up during a round
   cancels the CI run of, or changes the files under, the head being graded.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -85,7 +85,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-31, 2 items fixed: m11's `Files to load`
+  had a `board/*/` glob, now the exact `done/` path; the `release.sh` line range was off, now 355-370 (re-read with grep).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | m11 §Design "Chosen": during review `merge-up.sh` pushes only `ci-scratch/<id>`, made in a scratch worktree; `card/<id>` moves only in `--land`, which exits 1 unless lib.sh `this_round` reads PASS (m11 AC1 (g)). Every AC1 case checks `card/<id>` and `WT_ROOT/<id>` unchanged (m11 AC1 intro, (a), (c), (f)). Why this, not "push only between rounds": §Design (one-round cards would gain about 0). Gain stated: §Design "Gain, restated" | Met |
+| AC2 | m11 §Design table: `reviewer-code.md:107-111`, `review-loop.md:116-117` (edited, m11 AC4, both added to `modules:`), `pre-review.sh`'s `<app-worktree>` and the `release.sh:367`/`merge-card.sh:176` hints (no change, with the reason). Open holders, from `grep -H "^modules:" board/{todo,in-progress,review}/*`: `review-loop.md` by p0f-54.m1, p0f-55.m3, f2-round2-merge-path and p0f-68; `reviewer-code.md` by p0f-68 and p0f-54.m1 (`factory/agents`). All are in m11's `depends_on` | Met |
+| AC3 | Reproduction re-run 2026-12-31. Step 1: `test.yml:10-13`, concurrency `test-${{ github.ref }}`, so it is per ref, and `ci-scratch/<id>` is a different ref from `card/<id>`. Step 2: the reviewer reads `card/<id>`'s run of the head sent to review (m11 AC4 pins it). Step 3: in m11 the only write to `card/<id>`/`WT_ROOT/<id>` is `--land`, after a PASS (AC1 (g), AC2 "writes `card/<id>` only in `--land`"). So no merge-up during a round cancels the graded head's run, or changes its files | Met |
 
 ## Review
 
@@ -98,3 +105,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: created by split.sh from p0f-67-faster-card-cycle.m10-post-review-merge-wait round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: filled in (finding verbatim, reproduction, ACs); reviewer-plan in all three places. m11 depends on this card. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: m11 redesigned. This is the cleaner variant the coordinator allowed in place of
+  "push only between rounds", and §Design says why. The merge-up goes to `ci-scratch/<id>` during review, and `--land`
+  fast-forwards `card/<id>` after a PASS. AC4 is added, with its two modules. The gain stays as m10 option A, with its
+  limits stated. The chain-card finding is left to `.f2`. Released to review.
