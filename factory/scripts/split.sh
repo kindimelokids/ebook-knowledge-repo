@@ -43,7 +43,8 @@ agent="$(fm_get "$src" agent)";  [ -n "$agent" ] || agent=implementer
 # The defect is in what the parent changed, so the new card holds the same modules.
 modules="$(fm_list "$src" modules | tr -s ' \n' '  ' | sed -e 's/^ *//' -e 's/ *$//' -e 's/  */, /g')"
 # The reviewer is the parent's frontmatter 'reviewer:' field. A card without one
-# falls back to the first backticked word of its 'Reviewer agent:' line (the line
+# falls back to the first backticked word of the '- Reviewer agent:' line in its
+# '## Review' section, never a line elsewhere that quotes it (the line
 # can go on with an effort, "Opus 5.5 at `high`", which is never the agent), and
 # then to reviewer-code. A path or '.md' is cut to the agent's name; anything that
 # is still not a reviewer-<kind> name is not used.
@@ -51,7 +52,8 @@ modules="$(fm_list "$src" modules | tr -s ' \n' '  ' | sed -e 's/^ *//' -e 's/ *
 # the script without a word.
 reviewer_name() { sed -e 's|.*/||' -e 's/\.md$//' | grep -E '^reviewer-[a-z0-9-]+$' || true; }
 reviewer="$(fm_get "$src" reviewer | tr -d "\"'" | reviewer_name)"
-[ -n "$reviewer" ] || reviewer="$({ grep -m1 'Reviewer agent:' "$src" || true; } | sed -n -e 's/^[^`]*`\([^`]*\)`.*/\1/p' | reviewer_name)"
+review_agent_line() { awk '/^## /{r = ($0 ~ /^## Review([^A-Za-z]|$)/)} r && /^- Reviewer agent:/{print; exit}' "$1"; }
+[ -n "$reviewer" ] || reviewer="$(review_agent_line "$src" | sed -n -e 's/^[^`]*`\([^`]*\)`.*/\1/p' | reviewer_name)"
 [ -n "$reviewer" ] || reviewer=reviewer-code
 
 # What is left to do by hand, in the order that keeps the parent honest.

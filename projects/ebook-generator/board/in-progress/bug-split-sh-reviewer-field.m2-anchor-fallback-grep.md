@@ -37,12 +37,12 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 
 ## Acceptance criteria
 
-- [ ] AC1 — When the parent has no valid frontmatter `reviewer:`, `split.sh`'s fallback reads only the
+- [x] AC1 — When the parent has no valid frontmatter `reviewer:`, `split.sh`'s fallback reads only the
   `- Reviewer agent:` line in the card's `## Review` section, never a line that quotes it elsewhere in the body.
-- [ ] AC2 — A self-test in `board-scripts.sh` covers a parent with no `reviewer:` field whose body quotes a
+- [x] AC2 — A self-test in `board-scripts.sh` covers a parent with no `reviewer:` field whose body quotes a
   `Reviewer agent:` line above its `## Review` section; the new card gets the Review section's agent in all three
   places. It fails on the current script (committed before the fix).
-- [ ] AC3 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
+- [x] AC3 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 
 ## Files to load
 
@@ -53,7 +53,14 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-31, 1 item fixed
+  (the fallback's section end: `## Reviewers` must not count as `## Review`, so the heading match is `^## Review([^A-Za-z]|$)`).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `split.sh` `review_agent_line`: awk reads the first `- Reviewer agent:` line inside the `## Review` section only | yes |
+| AC2 | `rv-quoted` in `board-scripts.sh`; test commit before the fix commit. On the old script the lookup gave `reviewer-design` (the quoted line), not `reviewer-plan`; after the fix both new checks are `ok` | yes |
+| AC3 | `/bin/bash` 3.2: board-scripts 951 ok, 0 failure(s); any-tool 158; chain 216; fold-scope 34; gate-records 1 (796 files agree); known-issues-rule 24; merge-card 281; pending-rule 35; pre-review 502; session-identity 67; worktree-base 26; dry-run 0 unexpected step(s); sandbox exit 0 (prints nothing). All exit 0 | yes |
 
 ## Review
 
@@ -65,3 +72,5 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer of `bug-split-sh-reviewer-field`, at its round-1 PASS; on the
   coordinator's word): filed from the round-1 Low. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): self-test first (rv-quoted), then the fix: the fallback is an
+  awk over the `## Review` section. Released to review.
