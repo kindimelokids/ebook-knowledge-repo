@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [factory/scripts/merge-up.sh, factory/scripts/tests/merge-up.sh, factory/standards/definition-of-done.md, factory/INDEX.md, factory/agents/reviewer-code.md, factory/standards/review-loop.md]
+modules: [factory/scripts/merge-up.sh, factory/scripts/tests/merge-up.sh, factory/standards/definition-of-done.md, factory/INDEX.md, factory/agents/reviewer-code.md, factory/standards/review-loop.md, factory/agents/implementer.md]
 depends_on: [p0f-54-cost-levers.m1-gathered, p0f-55-lean-review.m3-gathered, p0f-64-closers-merge-in-own-worktree.m2-gathered, p0f-67-faster-card-cycle.f2-round2-merge-path, p0f-67-faster-card-cycle.m9-tested-and-refetch, p0f-68-merge-and-review-use-ci, p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer, p0f-67-faster-card-cycle.m10-post-review-merge-wait.f2-chain-cards-merge-up]
 milestone: side
 repo: knowledge-repo
@@ -52,7 +52,7 @@ the overlap and still never moves the head under review:
 - **Its own ref.** `test.yml:8` already runs on `ci-scratch/**`. Its concurrency group is per ref (`test.yml:10-13`,
   `test-${{ github.ref }}`), so a push to `ci-scratch/<id>` never cancels `card/<id>`'s run of the head sent to review.
 - **Its own commit and files.** The merge is made in a scratch worktree that the script makes and removes in the same
-  run, never in `WT_ROOT/<id>`. The reviewer's `pre-review.sh <id> <app-worktree> --tests` reads unchanged files, and
+  run, never in the card's worktree. The reviewer's `pre-review.sh <id> <app-worktree> --tests` reads unchanged files, and
   `card/<id>`'s head stays the head sent to review.
 - **The merge check holds unchanged.** `release.sh:355-370` and `merge-card.sh:168-178` match the run page by commit
   (`/commit/<sha>` must be `card/<id>`'s head), not by branch. Once `--land` has fast-forwarded `card/<id>` to the scratch
@@ -70,7 +70,7 @@ the overlap and still never moves the head under review:
 |---|---|---|
 | `factory/agents/reviewer-code.md:107-111` | run `pre-review.sh <id> <app-worktree> --tests`; CI "Success on the head under review"; missing or failed is a High | **edits** (AC4): names the head and the branch whose run to read |
 | `factory/standards/review-loop.md:116-117` | "Success on the head sent to review (the reviewer reads its page)" | **edits** (AC4): the same, one sentence |
-| `factory/scripts/pre-review.sh` usage (line 5), `<app-worktree>` | grades `<base>...HEAD` of the worktree it is given | **no change**: nothing writes `WT_ROOT/<id>` or `card/<id>` during a round (AC1 (a), (f)), so the worktree the reviewer passes still holds the head sent to review |
+| `factory/scripts/pre-review.sh` usage (line 5), `<app-worktree>` | grades `<base>...HEAD` of the worktree it is given | **no change**: nothing writes the card's worktree or `card/<id>` during a round (AC1 (a), (f)), so the worktree the reviewer passes still holds the head sent to review |
 | `release.sh:367`, `merge-card.sh:176` hint "Give the run of that head: `actions?query=branch%3Acard%2F<id>`" | a closer's hint after a refusal, not a reviewer's instruction | **no change**: the check is by commit; `--land` prints the URL to give |
 | `factory/standards/definition-of-done.md` §Closing order | the closer's steps | **edits** (AC3) |
 
@@ -84,39 +84,51 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Test first. `factory/scripts/tests/merge-up.sh` runs against a scratch app, origin and card worktree, in the
-  style of `tests/merge-card.sh`. It is committed and failing before `merge-up.sh` exists. In every case, the test
-  records `card/<id>` (local and origin) and `WT_ROOT/<id>` (HEAD, index, `git status --porcelain`, a file checksum)
-  before the run, and checks them after. For a card in `review/`:
-  - (a) origin's main has a commit that `ci-scratch/<id>` (or, if it is absent, `card/<id>`'s head) lacks, and the merge
-    is clean. A merge commit U is pushed to `origin ci-scratch/<id>`. It contains `card/<id>`'s head and origin's main.
-    `card/<id>` and `WT_ROOT/<id>` are unchanged, and no scratch worktree is left. It exits 0 and prints U and
-    `actions?query=branch%3Aci-scratch%2F<id>`.
+- [ ] AC1 — Test first. `factory/scripts/tests/merge-up.sh` runs against a scratch app, origin, knowledge-repo origin
+  and card worktree, in the style of `tests/merge-card.sh` (its `kr_origin`). It is committed and failing before
+  `merge-up.sh` exists. "The card's worktree" is the one `git worktree list` shows with `card/<id>` checked out, made
+  by whichever knowledge-repo checkout (`WT_ROOT` differs per checkout, lib.sh:15). In every case, the test records
+  `card/<id>` (local and origin) and the card's worktree (HEAD, index, `git status --porcelain`, a file checksum) before
+  the run, and checks them after. For a card in `review/`:
+  - (a) `ci-scratch/<id>` (or, if it is absent, `card/<id>`'s head) lacks a commit of origin's main or of `card/<id>`'s
+    head, and the merge is clean. A merge commit U is pushed to `origin ci-scratch/<id>`. It contains `card/<id>`'s
+    head and origin's main. `card/<id>` and the card's worktree are unchanged, and no scratch worktree is left. It
+    exits 0 and prints U and `actions?query=branch%3Aci-scratch%2F<id>`.
+  - (a2) Round 2 (m10.f1 round 1 M2): after a round-1 FAIL the author's new head H2 is on `card/<id>`, and main has not
+    moved since U1 (H1 plus main). The merge-up merges H2 into `ci-scratch/<id>`, so the new U2 contains H2 and main;
+    the push is a fast-forward; exit 0. Its tree equals the tree of merging main into H2, so (g)'s fast-forward applies.
   - (b) `ci-scratch/<id>` already contains `card/<id>`'s head and origin's main: nothing is pushed; exit 0, `current`.
-  - (c) A conflict: nothing is pushed or left behind, `card/<id>` and `WT_ROOT/<id>` are unchanged, and the card stays in
-    `review/`. It exits 4.
+  - (c) A conflict: nothing is pushed or left behind, `card/<id>` and the card's worktree are unchanged, and the card
+    stays in `review/`. It exits 4.
   - (d) Bad usage, or a card not in `review/`: exit 1, nothing done.
   - (e) Main moves twice: the second push fast-forwards `ci-scratch/<id>`. If origin's `ci-scratch/<id>` moved under it,
     nothing is pushed and it exits 7.
   - (f) `--watch` (poll interval `FACTORY_MERGE_UP_POLL`, which the test sets short): two moves of main during one watch
-    give two pushes to `ci-scratch/<id>`, and `card/<id>` never moves. The loop ends with 0 when the card leaves
-    `review/`, or with the code of a failed merge-up.
+    give two pushes to `ci-scratch/<id>`, and `card/<id>` never moves. Each poll fetches the knowledge repo and reads the
+    card's column on origin/master's board, not the local checkout's (m10.f1 round 1 M3). The loop ends with 0 when the
+    card has left `review/` there, or with the code of a failed merge-up. Test: another checkout releases the card and
+    pushes, the watcher's checkout is not pulled; the watch ends within two polls, and after `--clean` no
+    `ci-scratch/<id>` comes back.
   - (g) `--land` exits 1 with nothing done when the card is not in `review/`, when its current round has no recorded
-    PASS (lib.sh `this_round`, the reader `release.sh` uses: no verdict yet, FAIL or BLOCKED), or when `WT_ROOT/<id>` is
-    dirty. After a PASS:
+    PASS (lib.sh `this_round`, the reader `release.sh` uses: no verdict yet, FAIL or BLOCKED), or when the card's
+    worktree is dirty. It works in the card's worktree, found with `git worktree list` (m10.f1 round 1 M1). If there is
+    none, it works in a fresh scratch worktree of `card/<id>` that it makes and removes in the same run. After a PASS:
     - if U is current and its tree equals the tree of merging origin's main into `card/<id>`'s head, `card/<id>` is
-      fast-forwarded to U in `WT_ROOT/<id>` and pushed; it exits 0 and prints U and the `ci-scratch/<id>` run URL query;
-    - otherwise (no `ci-scratch/<id>`, a stale one, or a tree that differs) it merges origin's main into `card/<id>` in
-      `WT_ROOT/<id>`, as today's closer does, pushes, and prints the `card/<id>` query; a conflict aborts it, exit 4.
+      fast-forwarded to U and pushed. It exits 0 and prints U and the `ci-scratch/<id>` run URL query;
+    - otherwise (no `ci-scratch/<id>`, a stale one, or a tree that differs) it merges origin's main into `card/<id>`,
+      as today's closer does, pushes, and prints the `card/<id>` query; a conflict aborts it, exit 4.
+    - Tests: the card's worktree lies under another checkout's `WT_ROOT` (it is found and used); there is no card
+      worktree (the scratch one is used and none is left).
   - (h) `--clean` deletes `origin ci-scratch/<id>` once `card/<id>` is in origin's main (exit 0, also when it is already
     gone), and refuses with exit 1 before that.
   - (i) After (g)'s fast-forward, `merge-card.sh <id> --ci <url>` (unedited, with the fake curl of
     `tests/merge-card.sh:42-45` serving a page whose commit is U) passes its commit check.
 - [ ] AC2 — No check moves. `merge-card.sh` is not edited, and its `--ci`/`--tested` refusals in `tests/merge-card.sh`
   pass unchanged. The merge still needs the full CI run (`tsc --noEmit`, `npm test`, `next build`, `test.yml`) showing
-  Success on a head that contains main, before anything is pushed to app master. `merge-up.sh` has no `--force` and no
-  `+` refspec (the test greps for both), and it writes `card/<id>` only in `--land`. Every file in
-  `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
+  Success on a head that contains main, before anything is pushed to app master. No `git push` line in `merge-up.sh`
+  has `--force`, `-f`, `--force-with-lease` or a `+` refspec. The test greps only lines that contain `push`, so
+  `git worktree remove --force`, used for cleanup, is allowed. `merge-up.sh` writes `card/<id>` only in `--land`. Every
+  file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 - [ ] AC3 — `definition-of-done.md` §Closing order says:
   - while the card is in review, the closer session (the session that will merge the card, normally the coordinator)
     runs `merge-up.sh <id> --watch` in the background. It writes only `ci-scratch/<id>`. If no session is watching,
@@ -127,7 +139,9 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   - a conflict (exit 4) goes back to the author as a new round, never resolved by the closer;
   - after step 5, run `merge-up.sh <id> --clean`.
 
-  `factory/INDEX.md` lists `merge-up.sh` and its test. `merge-up.sh`'s header has its modes and exit codes (0, 1, 4, 7).
+  `implementer.md`'s closing summary (step 7, "after a PASS, `release.sh <id> done --merge` ...", lines 63-66) names
+  `merge-up.sh <id> --land` before it and points to DoD for the rest (m10.f1 round 1 L5). `factory/INDEX.md` lists
+  `merge-up.sh` and its test. `merge-up.sh`'s header has its modes and exit codes (0, 1, 4, 7).
 - [ ] AC4 — The review side names the head. `reviewer-code.md`'s "Run the card's tests" item and `review-loop.md` §Review
   depth's CI sentence each say, in one or two sentences:
   - the head under review is `card/<id>`'s head as sent to review, and nothing moves it while a round is open
@@ -150,6 +164,7 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
 | `../ebook-app/.github/workflows/test.yml` lines 1-13 | the `ci-scratch/**` trigger and the per-ref concurrency; read only |
 | `factory/standards/definition-of-done.md` §Closing order | where the steps go |
 | `factory/agents/reviewer-code.md` lines 105-112 | AC4's sentence |
+| `factory/agents/implementer.md` lines 60-68 | AC3's closing-summary line |
 | `factory/standards/review-loop.md` lines 114-119 | AC4's sentence |
 | `factory/INDEX.md` §scripts table (the `merge-card.sh` rows) | where the new script's rows go |
 
@@ -186,3 +201,8 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   During review it pushes `ci-scratch/<id>`; after a PASS, `--land` fast-forwards `card/<id>` (§Design says why this, not "push only
   between rounds"). Added `reviewer-code.md` and `review-loop.md` to modules (AC4). Their open holders, p0f-68, p0f-54.m1 (`factory/agents`),
   p0f-55.m3 and f2-round2-merge-path, were already in `depends_on`. Gain restated. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: `.f1` round 1 PASS; its 3 Medium and 2 Low folded here (coordinator exception to rule 6,
+  2026-12-31: cheap text edits to a todo card not yet built). M1: `--land` finds the card's worktree with `git worktree list`, or uses a
+  scratch one (AC1 (g), tests). M2: the round-2 case (a2). M3: `--watch` reads origin/master's board on each poll (AC1 (f), test). L4: the
+  force grep is narrowed to push lines (AC2). L5: `implementer.md` added to modules (AC3 line); its open holders, p0f-54.m1
+  (`factory/agents`), f2-round2-merge-path and p0f-68, are already in `depends_on`. Not claimed.

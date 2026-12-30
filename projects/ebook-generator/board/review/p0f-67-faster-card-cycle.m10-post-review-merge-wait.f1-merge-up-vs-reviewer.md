@@ -99,8 +99,31 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-67-faster-card-cycle.m10-post-review-merge-wait`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+Round 1 finds no Critical or High. Finding 1 is gone: during a round, nothing writes `card/<id>` or `WT_ROOT/<id>`, so nothing cancels the CI run of the head under review.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md:104-110 (AC1 (g)), :121 (AC3 "normally the coordinator"); factory/scripts/lib.sh:15 | `--land` fast-forwards `card/<id>` "in `WT_ROOT/<id>`", and its fallback merges there too. But `WT_ROOT` is set per knowledge-repo checkout (`ebook-app-wt/<basename KR_ROOT>`). When the closer is the coordinator, its `WT_ROOT/<id>` is not the author's worktree, and git will not check out `card/<id>` in a second worktree. (g) says what happens when the worktree is dirty, not when it is missing or belongs to another checkout. | The coordinator runs `merge-up.sh <id> --land` from `knowledge-repo`. `ebook-app-wt/knowledge-repo/<id>` does not exist, so both the fast-forward and the fallback fail. The closer then merges by hand as today, and the gain is zero on the path AC3 calls normal. The AC1 test uses one `WT_ROOT` and still passes. No check is lost. |
+| 2 | Medium | todo/...m11-merge-up-during-review.md:91-95 (AC1 (a), (b)) | In round 2, after a round-1 FAIL, `card/<id>` has a new head H2 but main may not have moved. (a) fires only when main has a commit that `ci-scratch/<id>` lacks. (b) is "current" only when the branch already contains both H2 and main. So this case is in neither, and no test covers it. | Round 1 FAILs, the author pushes H2, and master stays still during round 2. The merge-up does nothing or does something the card does not define, `ci-scratch/<id>` still holds U1 (H1 plus main), and `--land` falls back to a direct merge after the PASS. The gain is zero for every two-round card. That is safe, thanks to the tree-equality check, but untested. |
+| 3 | Medium | todo/...m11-merge-up-during-review.md:101-103 (AC1 (f)) | `--watch` stops "when the card leaves `review/`", but the card does not say that it refreshes the board on each poll. `card_column` reads the local checkout. | The verdict and release are pushed from another checkout. The watcher's checkout still shows the card in `review/`, so the loop never ends and keeps merging into `ci-scratch/<id>`. After `--clean`, it can create `ci-scratch/<id>` again, against README-ci.md:37 ("deleted after"). It also leaves a background process behind (rule 7). |
+| 4 | Low | todo/...m11-merge-up-during-review.md:117 (AC2 grep for `--force`) | The grep that rules out force pushes also catches `git worktree remove --force`. merge-card.sh uses that command to clean up, and a scratch worktree killed mid-merge needs it. | The implementer either drops cleanup on that path or rewrites around the grep. This is a wording problem, not a defect. |
+| 5 | Low | factory/agents/implementer.md:63-66 | The implementer's short summary of closing ("after a PASS, `release.sh <id> done --merge` ...") does not mention `--land`. It points to DoD, which m11 edits, so the rule itself is fine. | An author who closes from this summary skips `--land`. `release.sh --ci` refuses, because the card lacks main, and the author merges by hand. Only the gain is lost. |
+
+Notes:
+- Finding 1 gone: scratch-worktree merge; `ci-scratch/<id>` and `card/<id>` are in separate concurrency groups (test.yml:8, :11-13); AC4 tells the reviewer to read `card/<id>`'s run.
+- No check before the push lost: release.sh:355-370 and merge-card.sh:168-178 match by commit; merge-card.sh unchanged.
+- No force push possible: fast-forward pushes only; `--clean` deletes only once `card/<id>` is in main.
+- Gain stated honestly; findings 1 and 2 name two more zero-gain cases.
+- `this_round` (lib.sh:476) is release.sh's reader; returns "0 ?" for an unreadable verdict.
+- Card form fine: 6 real modules, 4 ACs, AC1 test-first, depends_on complete, no cycle.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, 3 Medium and 2 Low, all folded into m11), 2026-12-31. Coordinator exception to rule 6 (2026-12-31): cheap text edits to a todo card not yet built. Knowledge-repo card: no app merge.
 
 ## Handoff log
 
@@ -112,3 +135,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   fast-forwards `card/<id>` after a PASS. AC4 is added, with its two modules. The gain stays as m10 option A, with its
   limits stated. The chain-card finding is left to `.f2`. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 redesigned: merge-up on ci-scratch/<id> during review, --land after PASS; AC4 pins the reviewer's head and run
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 1 PASS pasted; its 3 Medium and 2 Low folded into m11 (coordinator exception to rule 6,
+  2026-12-31). Closure line written; released to done/.
