@@ -4,7 +4,7 @@ title: "Show a book's disclaimer page as its own page after the copyright page, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: B
@@ -132,3 +132,4 @@ Notes:
 - 2026-12-30 coordinator: modules re-cut to add `render` and the layout and render test files: drawing a page kind is `book.typ`'s `draw` table in render (ADR 0003 Decision 2), as p6-f05-02 and p6-f05-04 already declare. `p6-f03-05b…m1-gathered` (side, same modules) now waits on this card.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). branch card/p6-f04-02-disclaimer-page-drawn at 63c938d; full suite green bar environmental Postgres shm and load timeouts (rerun green); real Typst layout+render 83/83, generation passed
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to done/. round 1 PASS
