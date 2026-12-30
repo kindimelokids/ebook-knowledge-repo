@@ -45,25 +45,25 @@ round 1 (FAIL), findings 2-5, verbatim on its card's §Review. Finding 1 (High) 
 
 Each AC gets a test named after it that fails before the change and passes after it.
 
-- [ ] AC1 — Finding 2 (Medium), verbatim:
+- [x] AC1 — Finding 2 (Medium), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 2 | Medium | src/app/composition.ts:25-37 (comment: "One copy of this file is live at a time (the app's routes share it)") | That premise is false in the built app. `next build` (Turbopack) gives the PDF route its own runtime, `.next/server/chunks/[turbopack]_runtime.js`, with its own copy of composition.ts (module 5079). Pages and the server actions (`server-reference-manifest.json`, worker `app/new/page`) use `chunks/ssr/[turbopack]_runtime.js`, with module 10844. `globalThis` is shared between them. | In `npm run start:local` (I expect `next dev` too; not run): render /new so the pages copy composes, then make the first download from `/library/versions/<id>/screen.pdf`. Loading the route's copy stops the pages' live web `jobs` instance, and /new's "Make my book" goes on using it. I found no user-visible failure today. On a scratch copy, `generation.start` on a stopped web `jobs` still enqueued: a job row was created, because pg-boss `send` uses the caller's db and its cached queue. This is latent: if pg-boss refuses `send` after `stop`, or the web's `jobs` takes on a periodic duty, every "Make my book" after the first download would fail until restart. |
 
-- [ ] AC2 — Finding 3 (Medium), verbatim:
+- [x] AC2 — Finding 3 (Medium), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 3 | Medium | test/orders-local-make.test.ts (`m1 AC2`, the 1.5 s wait) and src/modules/jobs/adapters/pg-boss/index.ts:108 | The half of the test claiming "no web process runs an attempt" waits 1.5 s. The adapter polls every `pollingIntervalSeconds ?? 2` seconds. | If `jobs` later ran handlers for the `web` role, the job could still be `running` with no attempt after 1.5 s, so the guard would miss the very regression finding 2 describes. The `Object.keys(web.generation)` half is sound, and the card's AC2 explicitly allows the narrower fix. |
 
-- [ ] AC3 — Finding 4 (Low), verbatim:
+- [x] AC3 — Finding 4 (Low), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Low | src/modules/orders/orders.ts:233-236 (`recheckOnce`) | The re-read reuses the kept outcome only when `state === 'open'`. | Request B reads the row before A keeps its outcome. B's `decide`/`tiers()` then finishes after A's run has settled and A's tx has accepted the order. B starts a new run, sees `accepted`, and makes a second paid `checkTopic` before its tx answers `{orderId}`. The window is a few milliseconds and the cost is the same as the original Low. |
 
-- [ ] AC4 — Finding 5 (Low), verbatim:
+- [x] AC4 — Finding 5 (Low), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -86,7 +86,33 @@ Each AC gets a test named after it that fails before the change and passes after
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 1 item fixed (AC2's
+  first signals, a failed attempt and the job's status, missed an attempt that crashes on the web's throwing parts: the mutant passed;
+  the test now reads the queue entry's state).
+
+Branch `card/p6-f02-17-local-order-makes-the-book.m2-gathered`, head `e3bfb63`, on origin/master `8e93e16`. Line numbers are of
+that head. Each "before" run is the test's own commit (tests first), or a mutant run in the worktree and restored with `git checkout`.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 (finding 2) | `src/app/composition.ts:26-39,119,123`: kept compositions are a `WeakMap` on `globalThis` keyed by the copy's `db` `connect`; a copy stops only the one kept for its own `db` (a dev reload shares it), never a live copy on another `db` (the PDF route's runtime beside the pages'). Test `m2 AC1` (`test/orders-local-make.test.ts:923`) loads `composition.ts?runtime=pages` and `?runtime=route`, each a full copy of `src/` with its own `db` (resolve hook at `:904`, packages shared), then a dev reload of each. Before (`e05ac5c`): `loading the PDF route's copy stopped the pages' composition`, 1 !== 0. After: ✔ (3.1 s). `m1 AC5` still ✔ (9.3 s) | Yes |
+| AC2 (finding 3) | `test/orders-local-make.test.ts:774-816` (`m1 AC2, m2 AC2`): waits `RUNNER_WAIT_MS` = 3 polls of 2 s, asserts the queue entry is still `created`, then a `worker` `jobs` on the same throwing parts takes the same entry up within the same wait (the wait proves itself). Mutant `role: 'worker'` in `composeFor`: the m1 test passed (✔ 6.0 s, it missed it); the new one fails `the web took up the queue entry: it ran an attempt`. Real code ✔ (12.3 s) | Yes |
+| AC3 (finding 4) | `src/modules/orders/orders.ts:237,275`: `recheckOnce`'s re-read answers null for an order no longer open, or gone, and checks nothing; `makeLocally`'s transaction answers it (`{orderId}` or not-found). Test `m2 AC3` (`:975`) holds the late request in `decide`'s first catalog read, lets the other accept, then lets it go. Before (`fdad0f9`): `a second paid check was made for an order already accepted` (two checks). After: ✔; `m1 AC4` both ✔ | Yes |
+| AC4 (finding 5) | `test/helpers/rendered.ts:24-28,46`: `TYPED_NAME` (a setting `name=value`, a capitals name with `_`, a path from `/`, `./`, `../`, `~/`, a dotfile) and `COLLECT_SEEN` uses it. Test `m2 AC4` (`:1011`): `and/or`, `yes/no`, `either_or`, `Un_marked` are words; `AI_LIVE=on`, `.env.local`, `/sign-in`, `DATABASE_URL` are names; the page check embeds the rule. Before (`49af68f`): no rule exported; mutant with the old regex as `TYPED_NAME`: fails on `"and/or" is words`. After: ✔. `rendered-words.test.ts` Chrome self-test (`the check collects every way...`): ✔ (28.3 s) | Yes |
+
+- `npx tsc --noEmit`: exit 0.
+- In-process, empty AI keys: `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 --test-skip-pattern "on the local app|page shows the stage|a ready order.s page links|order answers as not found|at 360 px" test/orders-local-make.test.ts test/library-download-local.test.ts`: 44 of 44 pass.
+- Full suite, `tsc` and build on GitHub Actions: run https://github.com/kindimelokids/ebook-app/actions/runs/52749641891 (job 163263082967), head `e3bfb63`, `completed success`: steps Type check, Test (the full `npm test`, empty AI keys) and Build all `success`, 12:26-12:33Z. Pass and fail counts are in the log only, which needs a login (`.github/README-ci.md`); the runner skips what that README lists (real Typst, the schema copy, `tests/PENDING` suites). `npm test` was not run on this Mac.
+- `factory/scripts/pre-review.sh`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f02-17-local-order-makes-the-book.m2-gathered: all checks passed
+```
 
 ## Review
 
@@ -97,3 +123,16 @@ Each AC gets a test named after it that fails before the change and passes after
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (fixer of `p6-f02-17-local-order-makes-the-book.m1-gathered` round 1,
   coordinator's word): seeded from round 1's findings 2-5. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer), decisions and residue:
+  - AC1: the kept composition is keyed by the identity of `db`'s `connect`, so "the same copy, reloaded" means "the same `db`". A
+    bundler runtime has its own copy of every app module, `db` included (`composition.ts`'s comment on `composition()` said so
+    already), and a dev reload of a file `db` does not import shares it. A dev reload that also loads `db` again (an edit under
+    `src/modules/db`) leaves the old composition running, as it already left the old `db`'s pool: `db` is not this card's. The
+    test's separate runtime is a resolve hook in the test file (`?runtime=<name>` on every `src/` file a copy imports); the hook
+    lives there, not in `test/helpers`, since only `rendered.ts` of the helpers is this card's. `next build`/`next start` were not
+    run by hand for this: the test stands for the two runtimes the review found in `.next/server`.
+  - AC2: `generation.start` records attempt 1 itself (`generation/job.ts:18`), and an attempt that crashes on a throwing part
+    keeps no failure, so neither an attempt row nor `failure is not null` shows a web run: the queue entry's state does.
+  - AC4: the test lives in `test/orders-local-make.test.ts` (the card's test file); `rendered-words.test.ts` is not this card's
+    and is unchanged, its self-test passes on the new rule. A plain relative path (`src/app`) is now read as words; nothing in
+    `src` marks one.
