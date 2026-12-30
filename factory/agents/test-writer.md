@@ -52,7 +52,8 @@ right reason, before any implementation exists.
 
 ## Output
 
-- Test files beside the module, following its existing conventions
+- Test files in a directory under `ebook-app/tests/` (the runner rejects any other path), following the
+  module's existing conventions
 - `<module>/VERIFY.md` — fixtures, invariants, output contract, in that order
 - One line in `ebook-app/tests/PENDING`, in the same diff as the tests
 - In the card's handoff log: the exact command to run (the hand-run command from the `tests/PENDING`
@@ -66,4 +67,5 @@ right reason, before any implementation exists.
 - Mock the thing under test.
 - Leave the suite out of `tests/PENDING`, or edit `package.json` or a shared helper to keep a failing suite
   from turning `npm test` red. Master must stay green by the `tests/PENDING` line alone.
-- Remove or edit the `tests/PENDING` line later: the implementer cards do that.
+- Edit the `tests/PENDING` line after this card closes: each implementer card removes its own id, and the one that
+  leaves none deletes the line.

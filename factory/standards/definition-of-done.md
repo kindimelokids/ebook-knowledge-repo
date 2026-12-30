@@ -266,8 +266,9 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
 - [ ] Full test suite passes locally, except the directories listed in `tests/PENDING`.
-- [ ] Criteria saying "the tests of `<test card>` pass unchanged": that suite, run by hand, passes, and this card's id is
-      removed from its `tests/PENDING` line (the line too, if last), in the same diff.
+- [ ] Criteria saying "the tests of `<test card>` pass unchanged": in the same diff this card's id leaves the suite's `tests/PENDING`
+      line, and the line goes if no id is left (a done card's id never stays). The last card shows the suite, run by hand, passing
+      unchanged; an earlier one logs its pass and fail counts and shows its own criteria's tests pass.
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
 - [ ] Public interfaces match what the module map declares.
@@ -296,5 +297,4 @@ Its checks are written after the code and are expected to pass, so neither Code 
 - "Works on my machine, tests not run." / "Reviewed by me." Self-review is not review.
 - "Tests pass but I wrote them after the code." That is a check, not a test-first slice.
 - "Cost looks about right." Unmeasured numbers are `UNVERIFIED`.
-- Branch merged, but the card is still in `in-progress/` or `review/`.
-- Card in `done/`, but its worktree is still on disk ([step 5](#closing-order)).
+- Branch merged but the card still in `in-progress/` or `review/`; or card in `done/` with its worktree still on disk ([step 5](#closing-order)).

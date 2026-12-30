@@ -3,7 +3,7 @@ id: p0f-63-test-first-branches-merge-with-implementer
 title: "A test-first suite merges at closure; npm test skips the directories in tests/PENDING"
 phase: 0
 agent: implementer
-reviewer: reviewer-code
+reviewer: reviewer-spec
 status: in-progress
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
@@ -65,7 +65,7 @@ line. Master stays green. This card writes the rule into the three factory docum
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (document card) on 2026-12-30, 2 items fixed (definition-of-done.md went to 306 lines, trimmed back to 300; test-writer Never now bars removing the line).
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (document card, round 2: High 1 fixed, M2 and L5 folded) on 2026-12-30, 2 items fixed (definition-of-done.md went to 306 lines, trimmed back to 300; test-writer Never now bars removing the line).
 
 | AC | Evidence | Met? |
 |---|---|---|
@@ -73,13 +73,13 @@ line. Master stays green. This card writes the rule into the three factory docum
 | AC2 | test-writer.md Method 8, Output (line in the same diff, exact hand-run command and expected failures in the handoff log), Never (no omitting the line, no `package.json`/helper edits) | yes |
 | AC3 | implementer.md Method 5 and Never; implementation gate item "tests of `<test card>` pass unchanged": id removed, line too if last, same diff | yes |
 | AC4 | `git diff --stat`: only the 3 declared files. Search `grep -rniE "test-first.*(not merge|unmerged)|test branch"` over AGENTS.md, factory, plans: no live text states the superseded rule (only HANDOFF's superseded decision row, history). split-code-cards, AGENTS.md, claim.sh, lib.sh untouched | yes |
-| AC5 | Script follow-up named in the handoff log | yes |
+| AC5 | No script changed. The script check is filed as `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (in `todo/`, with the reviewer-code.md checklist update) | yes |
 
 `factory/scripts/tests/any-tool.sh` ok; definition-of-done.md is 300 lines (limit 300).
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus at `high`
+- Reviewer agent: `reviewer-spec`, Opus at `high` (corrected from `reviewer-code`, round 1 L5: definition-of-done.md §Which gate applies)
 - Round 1: FAIL, 2026-12-30
 
 ````
@@ -136,3 +136,5 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: wrote the rule into definition-of-done.md, test-writer.md and implementer.md; scripts untouched (AC4). AC5 script follow-up, not filed as a card here: no check in `factory/scripts/tests/` yet fails when a test-first card's diff lacks its `tests/PENDING` line, or when an implementer card's suite passes while its id is still on the line. The coordinator should file it if wanted (modules would be a `factory/scripts/tests/` check, not `claim.sh`/`cleanup.sh`). Residual: two implementer cards named on one line that merge close together edit the same line; the later one resolves the conflict by removing its own id.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to in-progress/. round 1 FAIL: fixing High 1
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: round 1 FAIL (verdict pasted under Round 1). Fixing it, with the coordinator's decision (owner-delegated 2026-12-30: recommended option): every implementer card named on a `tests/PENDING` line removes its own id when it closes; the card whose removal leaves no id deletes the line; the DoD "passes unchanged" item applies to that last card only, an earlier card logs the suite's pass and fail counts and shows its own criteria's tests pass; a done card's id is never left on a line. Stated the same way in definition-of-done.md (implementation gate), implementer.md (Method 5, Never) and test-writer.md (Never).
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: M2 (test-writer.md Output now names a directory under `ebook-app/tests/`) and L5 (reviewer is `reviewer-spec`) are folded into this card as a recorded exception to rule 6, on the coordinator's instruction. M3 and M4 are seeded as `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (depends on `p0f-26-merge-policy-for-split-code-cards.m2-gathered`, which holds reviewer-code.md). Follow-up for an app card (not edited here, the app repo is out of scope): the header of `ebook-app/tests/PENDING`, line 6, says "The last implementer card to make the suite pass removes its line". It should say each implementer card removes its own id and the one that leaves none deletes the line; as written it agrees with the new rule only for the last card. It is not filed as a card by me; the coordinator may add it to an app card on `ebook-app/tests/PENDING`.

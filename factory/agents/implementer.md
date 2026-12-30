@@ -43,9 +43,10 @@ Load nothing else. The card's `Files to load` is the whole budget.
 4. Run the full suite, not just your tests. A chain card: from its worktree, `chain.sh
    --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message. If the card's criteria say "the tests of
-   `<test card>` pass unchanged", the suite is listed in `ebook-app/tests/PENDING`: remove your card id from
-   that line, and the whole line if yours was the last id on it, in the same diff that makes the suite pass.
-   Never edit the tests to make them pass.
+   `<test card>` pass unchanged", the suite is listed in `ebook-app/tests/PENDING`. In your closing diff,
+   remove your card id from that line, and delete the whole line if that leaves no id (owner-delegated
+   2026-12-30: recommended option). The last card's suite passes unchanged, run by hand. An earlier card
+   logs the suite's pass and fail counts and shows that its own criteria's tests pass. Never edit the tests.
 6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
    it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
    not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output
@@ -80,7 +81,6 @@ Merging and cleaning up come after the PASS: Method, step 7.
 - Refactor code the card did not name.
 - Add a dependency without an ADR.
 - Commit a skipped or `.only` test.
-- Leave your card id on a `tests/PENDING` line once its suite passes, or remove the line while another card
-  named on it is still open.
+- Leave a done card's id on a `tests/PENDING` line, or delete the line while another card's id is still on it.
 - Fix an unrelated bug you noticed — file a bug card instead.
 - Work on `master` in the app repo, or in another card's worktree.
