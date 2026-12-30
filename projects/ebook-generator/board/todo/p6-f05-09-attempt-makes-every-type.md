@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book, p6-f04-07-version-validation-record]
+depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book, p6-f04-05-disclaimer-page-added]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -37,9 +37,7 @@ policy path (`p6-f03-11`, `-12`).
 
 ## Why these dependencies
 
-`p6-f05-08` (its failing tests). `p6-f05-07` (the last type card: every type's outline, template and `imagePlaces`).
-`p6-f04-07-version-validation-record` is the last open card on `generation` (`p5-03`'s; it follows `p6-f04-05` and
-`p6-f03-12`): every other card on it leads to it, so the disclaimer page is already added in an attempt here.
+`p6-f05-08` (its failing tests). `p6-f05-07` (the last type card: every type's outline, template and `imagePlaces`). `p6-f04-05-disclaimer-page-added` sets the disclaimer fields in an attempt, so the disclaimer page is already added here; it is the card before this one on `generation` (it follows `p6-f03-12` and `p6-f03-11`). `p6-f04-07`, the version's record, now follows this card on `generation` (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -105,3 +103,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f04-07` → `p6-f04-05` (the disclaimer fields, and the card before it on `generation`); `p6-f04-07` now follows this card. Why rewritten; no criterion changed.

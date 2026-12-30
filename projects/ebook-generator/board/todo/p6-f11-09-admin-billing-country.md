@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages]
-depends_on: [p6-f11-08-book-cost]
+depends_on: [p6-f11-08-book-cost, p6-f12-08-every-word-in-english-and-hindi]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -37,8 +37,7 @@ users list (later), the admin reaches a user through their order.
 
 ## Why these dependencies
 
-`p6-f11-08-book-cost`: the card before this one on `src/app`, `admin` and `languages`; through it this card follows
-`p6-f09-08` (`setBillingCountry` with `by: 'admin'`) and `p6-f11-04` (the order page).
+`p6-f11-08-book-cost`: the card before this one on `admin`; through it this card follows `p6-f09-08` (`setBillingCountry` with `by: 'admin'`) and `p6-f11-04` (the order page). `p6-f12-08-every-word-in-english-and-hindi` (D) is the card before this one on `src/app` and `languages` (`p5-reorder-milestones-b-to-e`: D before E).
 
 ## Acceptance criteria
 
@@ -92,3 +91,4 @@ users list (later), the admin reaches a user through their order.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f09-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f12-08` (D's last card on `src/app`, `languages`); `p6-f04-11` no longer waits on this card. Why rewritten; no criterion changed.

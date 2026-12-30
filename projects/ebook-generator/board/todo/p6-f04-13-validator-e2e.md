@@ -6,8 +6,8 @@ agent: e2e-tester
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f04-e2e]
-depends_on: [p6-f04-12-passed-and-disclaimer-shown]
-milestone: E
+depends_on: [p6-f04-11-characters-show, p6-f03-05a-render-hindi]
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -33,7 +33,7 @@ Walk the app on this Mac, on the text-AI fake and placeholder pictures (no paid 
 
 ## Why these dependencies
 
-`p6-f04-12` is this plan's last card and reaches every other one.
+`p6-f04-11` follows `p6-f04-12`, this plan's last card in the new order, and so reaches every other one; AC4's chapter with U+1F600 is its check. `p6-f03-05a-render-hindi`: AC1's Hindi order needs Hindi book PDFs. Milestone D: `p6-f12-02` (D) re-runs this suite (its AC5), and every card this one waits on is D or earlier (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -78,3 +78,4 @@ Known-issues lists by the rule: the suite edits no module; the feature's list ab
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains known-issues-f04 §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2 (tagged `validator`, `languages`): a loading edit the coordinator delegated; no criterion changed. Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC4's test letter: "a Tamil letter" → U+1F600 (`plans/feature-12-languages.md` Risk 16). No other criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-16`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): milestone E → D (`p6-f12-02`, D, needs this suite: a real test need); depends_on `p6-f04-12` → `p6-f04-11` (AC4) and `p6-f03-05a` (AC1's Hindi order; it was missing). Why rewritten; no criterion changed.

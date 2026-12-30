@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-download]
-depends_on: [p6-f11-01-admin-gate]
+depends_on: [p6-f11-01-admin-gate, p6-f11-08-book-cost]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ Tests, written before the code, for the download link of plan §Library interfac
 
 ## Why these dependencies
 
-`p6-f11-01-admin-gate` is the first card whose tests make a visitor while the test runner keeps `p6-f02-01`'s stand-in user (known-issues-f11 §4 finding 2); its closure holds `p6-f03-02` (`library.addVersion`, `blob-store`), `p6-f03-15` and `p6-f01-07` (sessions and sign-in), which the suite drives.
+`p6-f11-01-admin-gate` is the first card whose tests make a visitor while the test runner keeps `p6-f02-01`'s stand-in user (known-issues-f11 §4 finding 2), and AC4 makes one that way: a real test need, kept (`plans/milestones.md` §Dependency conflicts). Its closure holds `p6-f03-02` (`library.addVersion`, `blob-store`), `p6-f03-15` and `p6-f01-07` (sessions and sign-in), which the suite drives. `p6-f11-08-book-cost` is here for `p6-f08-04`, which this suite leads to: `p6-f11-03` to `-08` hold `src/app` and wait only on `p6-f11-01`, so a card on `src/app` after `p6-f11-01` must follow `p6-f11-08` (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -88,3 +88,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-02`, `p6-f11-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f11-01-admin-gate` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f11-08` (keeps `p6-f08-04` behind the f11 cards on `src/app`); the edge to `p6-f11-01` is kept as a real test need (AC4). Why rewritten; no criterion changed.

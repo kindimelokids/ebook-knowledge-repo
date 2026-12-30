@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f04-07-version-validation-record, p6-f04-11-characters-show]
+depends_on: [p6-f04-07-version-validation-record, p6-f09-10-pending-and-extra-payment-failed]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ On the progress page of a delivered order the user sees "Passed our quality chec
 
 ## Why these dependencies
 
-`p6-f04-07` keeps the record read here. `p6-f04-11` is the card before this one on `languages`, after `p6-f11-09`, the last open card on `src/app`, `orders`, `ui-kit` and `languages` (through `p6-f11-01` on `ui-kit`, `p6-f11-07` on `orders`; `p6-f03-14` is the last on `notifications`).
+`p6-f04-07` keeps the record read here; through it and `p6-f05-09`, B's type cards on `languages` are upstream. `p6-f09-10` is the card before this one on `src/app`, `orders` and `languages`: it follows every f01, f02, f03 and f09 screen card, `p6-f01-07` on `ui-kit` and `p6-f03-14`, the card before this one on `notifications`. `p6-f04-11` (D) and the f11 cards (E) now follow this card (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `app`, `orders`, `notifications`, `languages`
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains the plan's round 1 known-issues section (`p5-03` round 1 fix); id kept (`p6-f05-04` depends on it). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains known-issues-f04 §p5-03-plan-f04-validator.f1-suite-walk-upstream-only round 1 (tagged `languages`): a loading edit the coordinator delegated; no criterion changed. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-13`, `p6-f03-14`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f04-11` (D) → `p6-f09-10` (C's card before it on `src/app`, `orders`, `languages`); `p6-f04-11` now follows this card. Why rewritten; no criterion changed.

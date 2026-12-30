@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/notifications-ready.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f03-13-progress-page]
+depends_on: [p6-f03-13-progress-page, p6-f01-04-email-link-sign-in]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ When an order's book is delivered, the user gets one ready notice, by email (the
 
 ## Why these dependencies
 
-`p6-f03-13`, the card before this one on `src/app`, `orders`, `languages`, `ui-kit`; it follows `p6-f03-09` (`notify`, `notices`) and `p6-f02-14` (the `JobSucceeded` handler) in the chain.
+`p6-f03-13`, the card before this one in the f03 chain; it follows `p6-f03-09` (`notify`, `notices`) and `p6-f02-14` (the `JobSucceeded` handler). `p6-f01-04-email-link-sign-in` is the card before this one on `languages`: it follows `p6-f03-15` (B), which follows B's type cards on `src/app`, `orders`, `languages` and `ui-kit` (`p5-reorder-milestones-b-to-e`: B before C).
 
 ## Acceptance criteria
 
@@ -81,3 +81,4 @@ Known-issues lists by the rule for `orders`, `notifications`, `languages`, `ui-k
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-14`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/notifications-ready.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f01-04` (the card before it on `languages`, after B's `p6-f03-15`). Why rewritten; no criterion changed.

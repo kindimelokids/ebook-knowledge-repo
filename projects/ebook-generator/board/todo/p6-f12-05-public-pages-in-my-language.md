@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/catalog]
-depends_on: [p6-f08-10-admin-files-not-made]
+depends_on: [p6-f08-07-remake-a-missing-file]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -38,8 +38,7 @@ switcher on every public page lists English and हिन्दी, and the one 
 
 ## Why these dependencies
 
-`p6-f08-10-admin-files-not-made` is the tail of every open card on `src/app`, `languages`, `ui-kit`, `accounts`, `orders`,
-`catalog` and `messaging` (plan Risk 12; f08 plan Risk 14): every public page this card reaches is built before it.
+`p6-f08-07-remake-a-missing-file` is the card before this one on `src/app` and `languages`: through it every open screen card of A, B and C, `p6-f04-11` (D), and the admin screens `p6-f11-01` to `-08`, which the library follows, are built before it, with the last cards on `ui-kit`, `accounts`, `orders` and `catalog` (plan Risk 12; f08 plan Risk 14). `p6-f11-09`, `p6-f08-09` and `p6-f08-10` (E: admin pages, none public) now follow `p6-f12-08` (`p5-reorder-milestones-b-to-e`: D before E).
 
 ## Acceptance criteria
 
@@ -110,3 +109,4 @@ eleven above.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-06`, `p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f08-10-admin-files-not-made` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f08-10` (E) → `p6-f08-07` (B's last card on `src/app` and `languages`). Why rewritten; no criterion changed.

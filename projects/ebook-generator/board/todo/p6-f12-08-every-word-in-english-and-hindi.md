@@ -38,9 +38,7 @@ wording in both languages (AC26a's core half, plan Risk 9).
 
 ## Why these dependencies
 
-`p6-f12-07-titles-in-their-own-script` is the last card on `src/app` (after `p6-f12-06` on `languages`, and through
-`p6-f12-05` every open screen card: plan Risk 12). `p6-f12-04-theme-fonts-draw-every-character` is the card before this
-one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its closure.
+`p6-f12-07-titles-in-their-own-script` is the card before this one on `src/app` (after `p6-f12-06` on `languages`, and through `p6-f12-05` every open screen card of A to D and the admin screens `p6-f11-01` to `-08`: plan Risk 12). E's `p6-f11-09`, `p6-f08-09` and `p6-f08-10` now follow this card: their words are checked when they re-run the shared `test/rendered-words.test.ts`, which every `src/app` card holds; not an upstream test need (`known-issues-plans.md` §7). `p6-f12-04-theme-fonts-draw-every-character` is the card before this one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its closure.
 
 ## Acceptance criteria
 
@@ -108,3 +106,4 @@ Known-issues lists by the rule for `languages`, `app`, `tests/f12-catalogue`, `p
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-09`, `p6-f04-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): Why: E's three admin screens now follow this card (`known-issues-plans.md` §7 applied); depends_on unchanged; no criterion changed.

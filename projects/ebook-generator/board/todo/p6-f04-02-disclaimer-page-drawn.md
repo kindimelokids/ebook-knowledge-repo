@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout]
 depends_on: [p6-f03-05-render-screen-pdf]
-milestone: C
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -83,3 +83,4 @@ Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two section
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-04`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): milestone C → B: `p6-f05-02` (B) waits on it, and `p6-f12-04` (D, outside this card's `modules:`) waits only on `p6-f05-07` and shares `layout`, so this card can only come before B's layout cards. depends_on and criteria unchanged.

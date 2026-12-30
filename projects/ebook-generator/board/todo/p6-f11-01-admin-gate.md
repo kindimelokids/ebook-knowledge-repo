@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f09-10-pending-and-extra-payment-failed, p6-f01-03-owner-is-admin]
+depends_on: [p6-f04-11-characters-show, p6-f01-03-owner-is-admin]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -38,8 +38,7 @@ Every later admin card's route sits under the two folders this card's test walks
 
 ## Why these dependencies
 
-`p6-f09-10-pending-and-extra-payment-failed`: the last open card on `src/app` and `languages`; through it this card follows
-`p6-f01-07` (`ui-kit`, sign-in screens) and every f02, f03, f09 screen card. `p6-f01-03-owner-is-admin`: `accounts.isAdmin`.
+`p6-f04-11-characters-show` (D) is the card before this one on `languages`; through `p6-f04-12` it follows the last card before E on `src/app` and `ui-kit`, and through `p6-f09-10` `p6-f01-07` (`ui-kit`, sign-in screens) and every f02, f03 and f09 screen card. `p6-f01-03-owner-is-admin`: `accounts.isAdmin` (`p5-reorder-milestones-b-to-e`: D before E).
 
 ## Acceptance criteria
 
@@ -96,3 +95,4 @@ Every later admin card's route sits under the two folders this card's test walks
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f09-10` → `p6-f04-11` (D's card before it on `languages`; `p6-f09-10` stays upstream). Why rewritten; no criterion changed.

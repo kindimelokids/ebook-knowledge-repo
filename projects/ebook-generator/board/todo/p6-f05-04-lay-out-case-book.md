@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
-depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f05-11-case-and-picture-off-sale]
+depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f05-11-case-and-picture-off-sale, p6-f04-10-readability-calibration]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -38,10 +38,7 @@ fixed words go into `languages` in English and Hindi.
 
 ## Why these dependencies
 
-`p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on
-`layout` and `render`. `p6-f05-11-case-and-picture-off-sale` is the last open card on `languages`: every other open
-card on it leads to it, through `p6-f04-12`, `p6-f04-11`, `p6-f11-09` and `p6-f09-10` (plan Risk 3), and case books
-are held off sale before their template exists (feature-05 D10).
+`p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on `layout` and `render`. `p6-f05-11-case-and-picture-off-sale` is the card before this one on `languages`, and case books are held off sale before their template exists (feature-05 D10). `p6-f04-10-readability-calibration` is here only for `p6-f12-04-theme-fonts-draw-every-character`, which waits on `p6-f05-07` alone and edits `ebook-app/package.json`: through this card it follows every card before it on that file (`p6-f04-09`, `-10`, and through them `p6-f01-02`) (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -115,3 +112,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f04-10` (keeps `p6-f12-04` behind every card on `package.json`, now that `p6-f05-11` no longer waits on `p6-f04-12`). Why rewritten; no criterion changed.

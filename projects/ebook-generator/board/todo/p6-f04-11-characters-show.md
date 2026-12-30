@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages, ebook-app/package.json]
-depends_on: [p6-f04-10-readability-calibration, p6-f04-07-version-validation-record, p6-f11-09-admin-billing-country]
+depends_on: [p6-f04-10-readability-calibration, p6-f04-07-version-validation-record, p6-f04-12-passed-and-disclaimer-shown, p6-f12-04-theme-fonts-draw-every-character]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ The `characters` free check fails the part holding a character the book cannot s
 
 ## Why these dependencies
 
-`p6-f04-10` is the card before this one on `validator` and on `ebook-app/package.json` (a font-reading library may be added). `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). `layout.compose` and the theme's font files exist from `p6-f03-04` and `-05`, upstream through `p6-f04-09`. `p6-f04-07` is here so that every suite AC3 runs is upstream (`p6-f04-05` and `-02` come with it, through `p6-f04-09`).
+`p6-f04-10` is the card before this one on `validator` and on `ebook-app/package.json` (a font-reading library may be added). `p6-f04-12` is the card before this one on `languages`: C's last, after `p6-f09-10` and every other C card that edits it. `p6-f12-04-theme-fonts-draw-every-character` (D) is the card before this one on `package.json`; it waits only on `p6-f05-07`. `layout.compose` and the theme's font files exist from `p6-f03-04` and `-05`, upstream through `p6-f04-09`. `p6-f04-07` is here so that every suite AC3 runs is upstream (`p6-f04-05` and `-02` come with it, through `p6-f04-09`). The f11 cards (E) now follow this card (`p5-reorder-milestones-b-to-e`: D before E).
 
 ## Acceptance criteria
 
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-05`, `p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f11-09-admin-billing-country` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f11-09` (E) → `p6-f04-12` (C's last card on `languages`) and `p6-f12-04` (the card before it on `package.json`). Why rewritten; no criterion changed.

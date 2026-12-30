@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-versions]
-depends_on: [p6-f04-12-passed-and-disclaimer-shown]
+depends_on: [p6-f04-07-version-validation-record]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ Tests before code for module-map rule 6 as `library.addVersion` keeps it over ev
 
 ## Why these dependencies
 
-`p6-f04-12` follows the last `validator` card (`p6-f04-11`) and `p6-f04-07` (the `ValidationRecord`), so every free check the raced page runs exists when the suite is written; its closure holds `p6-f03-15` (`library`), `p6-f04-01` (`content-policy.disclaimer`), `p6-f04-02` (the page drawn) and `p6-f03-05` (`render`).
+`p6-f04-07-version-validation-record` keeps the `ValidationRecord` the suite expects results on, and through `p6-f04-09` (AC5's `template` `not-checked`), `-08`, `-06` and `-04` every free check the raced page runs exists when the suite is written; its closure holds `p6-f04-02` (the page drawn), `p6-f04-01` (`content-policy.disclaimer`) and `p6-f03-05` (`render`). `p6-f04-11` (D, characters show) is not upstream: it adds a check after this suite is written, as `p6-f04-12` no longer follows it (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -83,3 +83,4 @@ Known-issues lists by the rule for `library` (re-run 2026-12-29): the 4 above; n
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f04-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`), and every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f04-12` (C) → `p6-f04-07` (the record and the checks the suite drives; a real need, so still a C card: `plans/milestones.md` §Dependency conflicts). Why rewritten; no criterion changed.
