@@ -4,7 +4,7 @@ title: "Per-book payment m4: billing's error handling inside a caller's transact
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m3-gathered]
 milestone: C
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-30T17:45:43+0530
 branch: card/p6-f02-07-per-book-payment.m4-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment.m4-gathered — The Medium and Lows of `p6-f02-07-per-book-payment.m3-gathered` round 1
@@ -108,3 +110,4 @@ the worker start throws; the next start tries again.
 - 2026-12-30 coordinator: seeded by the closer of `p6-f02-07-per-book-payment.m3-gathered` (round 1 PASS), rows 1-3 verbatim. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: done: tests first (bc683fd), AC1 fix (4281f99), AC3 fix (137791c), AC2 by tests and mutants; CI run 52749583141 green; next: reviewer-code round 1, do not merge before PASS.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). author work complete; CI green on 137791c
