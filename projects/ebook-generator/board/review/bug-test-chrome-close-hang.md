@@ -91,7 +91,25 @@ Locally: `test/chrome-close.test.ts` and `test/chrome-finder.test.ts`, 6 of 6 pa
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings | — |
+
+Notes:
+- AC1 met: `stopChild` calls only `proc.kill(...)` on its own child's handle, checks `exitCode`/`signalCode` first; Node clears the handle on exit, so a reused pid cannot be signalled. The AC3 test checks a helper of the fake Chrome survives `close()`.
+- AC2 met: 3 real headless Chrome runs; each `close()` took 69-165 ms and the process exited by itself; no `ebook-chrome-` process left. SIGKILL only after a 3 s SIGTERM grace.
+- AC3 met: `proc.stderr.destroy()` runs only inside `close()`; a failing fake Chrome's stderr is reported 5/5.
+- Widening `modules:` to add `test/chrome-close.test.ts`: acceptable (new file, held by no other card, reason logged).
+- At 259da0a: `tsc` clean; chrome-close + chrome-finder 6/6. At 7f1879b: the 3 new tests fail on the hang itself. Removing `stderr.destroy()` or the `clearTimeout` fails the AC3 test.
+- CI run 52751634873: Success on 259da0a. Not a chain card.
+- Not checkable: the give-up path where a child survives SIGKILL.
+````
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
