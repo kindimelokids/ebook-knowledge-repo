@@ -163,7 +163,27 @@ Not in this card, for the map and follow-ups: the map's `generation` row (`creat
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS — 2026-12-30, reviewer-code (Opus 5.5, high), on cd91325 (base origin/master f5f8e38)
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/generation/index.ts:37-42 (`refuse`) | `start` checks only that the author is a non-blank string. The book schema's `Text` (book-schema.json:31-34) refuses line breaks, so an author name `start` accepts can still be one the schema rejects. | An order whose author is "Asha\nRao" is accepted. The whole book is then written, illustrated and rendered (paid AI calls). The `schema` free check fails on `cover.author`, and the job ends `attempts-failed`. `start` could have refused it with nothing recorded. |
+| 2 | Low | src/modules/generation/run.ts:110-117 (`giveUp`), job.ts:49-58 | A check failure (free check, judge, sensitive) is only written to the attempt inside `end`'s transaction. If `end` itself crashes on every retry, `giveUp` cannot find it and records a `crash`. | A database blip during `end` on all 3 runs of a book with an overflow on chapter 2. `status` then says "crash at checking … crash retries are used" instead of "the overflow check failed on chapter 2", and the user sees the wrong reason. |
+| 3 | Low | src/modules/generation/job.ts:73 (`statusOf`) | `failure` is shown while `state` is still `running`. That happens when the attempt has recorded its own failure but `end` has not committed yet, or keeps crashing. | Between the attempt's `fail()` and `end()` (or for up to 3 crashing runs), a progress screen polling `status` gets `{state: 'running', failure: {...}}`. A screen that branches on `state` shows "still making"; one that branches on `failure` shows "failed" before the job has ended. |
+| 4 | Low | card AC4 vs src/modules/generation/index.ts:49-52 | AC4 says `generation.setup()` defines `generation.attempts`. The code defines it in `createGeneration`, which is what plan §Generation interface's `createGeneration` row says; `setup()` stays the migrations only. The test at test/generation-one-attempt.test.ts:459 is named for `createGeneration`. | No failure scenario identified. The queue is defined before `jobs.start()` in the worker, as the plan requires. The card text and the plan disagree, and a later reader may look for the queue in `setup()`. |
+
+Notes:
+- Tests: full `npm test` in a scratch worktree at cd91325 ran 832 tests: 728 pass, 0 fail, 104 skipped, exit 0. The one skip more than the author's run is the schema-copy test: it needs the knowledge repo next to the app checkout, and the scratch worktree is elsewhere. Real Typst 0.15.1 (the verified binary and fonts): `test/generation.test.ts` 138 of 138 pass. `npx tsc --noEmit -p .` exit 0. `pre-review.sh` passes all 5 checks. A trial merge onto origin/master was clean (12 files) and was aborted. `chain.sh` exits 3: this is not a split-code chain card.
+- Tests first: at 3666cce the new suite fails 23 of 24, for missing behaviour (18 × "gen.start is not a function", 3 × "relation generation_jobs does not exist"), not import errors. Mutation check on a scratch copy: removing the seal-`kept` branch in `end` fails the AC4 "crash after the version commits" test, and removing the sensitive check fails all 3 AC5 tests.
+- Crash retries and locks are safe: only `end` holds both the job lock and the book lock, taking the job lock first, so there is no deadlock. A second run of the same attempt gets one outcome and at most one version, and `addVersion` removes the extra file of a duplicate save. Only declared modules are touched.
+- Not a finding, already recorded in the card's own notes, but it still needs a follow-up card: `generation_jobs` stores `user_id` and the author's name, yet has no row in account-deletion.md and `generation` has no `eraseUser`. That breaks module map rule 8.
+- Not built (the code was read only): build-time `next build`, and a live worker run on the real Typst. The worker tests use the stub Typst. All scratch worktrees are removed, and both repos are clean.
+````
+
+- Follow-up: findings 1-4 (one Medium, three Low) are `p6-f03-17-one-attempt-in-the-worker.m1-gathered` (`todo/`), with the account-deletion gap of the notes.
 
 ## Handoff log
 
