@@ -69,7 +69,31 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered at `51ecf7b` (base `a58ea91`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 1 file(s), 1 pass, 0 fail: `test/render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/render.test.ts:5` imports node's own `test`; the wrapper is gone, and the 31 stand-in tests pass `bounded` (`:56`) as options, the real-engine ones their own. A failing test's location is now its own line (checked on a probe: a wrapper gave the wrapper's line, node's own `test` gave the test's line). | yes |
+  | AC2 | `test/render.test.ts:76-99` `removeMade` runs in `after`, in the parent-gone check and on SIGTERM/SIGINT. Run with the real engine and a private TMPDIR, killed with SIGKILL after 25 s: 79 folders became 1; SIGTERM: 79 became 1. The one left is the render module's own work folder (`render-*`, made by src, not by this file), mid-render. | yes |
+  CI: https://github.com/kindimelokids/ebook-app/actions/runs/52836339219 Success at `51ecf7b` (tsc, npm test, build). Local: 66 tests, 64 pass, 0 fail, 2 skipped (real engine at Typst 0.15.1, AI keys emptied).
+
+  ```
+  pre-review p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-37/p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 1 test file(s) are this card's: test/render.test.ts
+  PASS (t) test/render.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -82,3 +106,4 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: seeded from `p6-f03-05-render-screen-pdf.m1-gathered` round 1, Lows 1 and 2, by
   the coordinator's instruction (milestone side). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: pre-review at `51ecf7b`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
