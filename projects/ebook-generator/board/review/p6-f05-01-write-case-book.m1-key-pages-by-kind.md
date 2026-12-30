@@ -4,7 +4,7 @@ title: "The case plan counts the answer key at 0.14 a chapter for MCQs alone or 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts, projects/ebook-generator/prototypes/page-fit]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-31T03:44:22+0530
 branch: card/p6-f05-01-write-case-book.m1-key-pages-by-kind
 created: 2026-12-30
 milestone: B
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-01-write-case-book.m1-key-pages-by-kind — The case plan counts the answer key at 0.14 a chapter for MCQs alone or QnA alone, measured only for both
@@ -100,3 +102,4 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `157600a`: OK, all checks passed; the card's tests 6 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m1-key-pages-by-kind` (base `ab55a0d`, head `157600a`; tests `2bdb02a`, code `157600a`); measured rows in knowledge repo `5751b22c`. The measuring script (`measure_key_kinds.py`, page-fit's `pf/` on `card/p4-03-page-fit.m2-gathered`) was run from a scratch copy and not committed (no code in this repo; the app's prototype folder is outside `modules:`); README §AC1 gives its recipe. Choices, owner-delegated 2026-12-31: recommended option: rows in a new `ac1_key_by_kind.csv`, not appended to round 1's `ac1_extras.csv` (its rows stay round 1's own, as §Re-run it says); per chapter rounded to the hundredth from 6 chapters, page-fit's convention (QnA only 0.1164 → 0.12; 38 chapters gave 0.1205, the same 5 pages at ceil). README held at 300 lines by joining header lines.
   **Residual risks:** the sample's answer key prints MCQ letters only, no explanation; the case writer requires each MCQ's explanation (parent's AC3), so if `layout` prints explanations in the key, an MCQ key is longer than measured and the plan short by up to its difference (not this card's: `layout`). English case page only, as page-fit (Hindi key unmeasured). Paid calls: none. Keys: none read.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book.m1-key-pages-by-kind head 157600a; CI run 52851628635 Success; rows in knowledge repo 5751b22c
