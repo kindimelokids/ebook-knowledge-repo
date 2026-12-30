@@ -4,7 +4,7 @@ title: "The start-up test's temporary-folder check proves the app's folder is in
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/start-up-database-app.test.ts, ebook-app/test/helpers/server.ts]
 depends_on: [p6-f02-05a-start-up-test-tmpdir-race]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-4979b207
 claimed_at: 2026-12-30T15:15:33+0530
 branch: card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-start-up-test-tmpdir-race.m1-gathered — findings gathered from round 1
@@ -69,3 +71,4 @@ Commands, in `/Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4
 - 2026-12-30: written from `p6-f02-05a-start-up-test-tmpdir-race` round 1, findings 1 and 2. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: branch `card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered` at d298025 pushed; pre-flight filled; released to review. A first full `npm test` run was void (the machine's 32 shared-memory segments ran out, and two browser test files hung); the second, on a quiet machine, passed.
+- 2026-12-30 s-Prashants-MacBook-Pro-4979b207: released to review/ (round 1). 
