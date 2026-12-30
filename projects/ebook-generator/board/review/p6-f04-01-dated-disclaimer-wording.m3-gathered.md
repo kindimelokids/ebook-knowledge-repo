@@ -4,7 +4,7 @@ title: "A register test that refuses a non-local mode with a draft in force"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m2-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T15:22:00+0530
 branch: card/p6-f04-01-dated-disclaimer-wording.m3-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f04-01-dated-disclaimer-wording.m3-gathered — `register` refuses a non-local mode while a draft wording is in force
@@ -87,3 +89,4 @@ OK pre-review p6-f04-01-dated-disclaimer-wording.m3-gathered: all checks passed
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded from `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1, finding 1. Not claimed. Coordinator decision 2026-12-29 (owner-delegated): added to `p6-f01-06`'s `depends_on`, so it merges before f01-06.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): added one test to `test/instrumentation.test.ts`, commit 2e4834d on `card/p6-f04-01-dated-disclaimer-wording.m3-gathered`. It passes against the current `register` and fails under both named mutants (checked by scratch edits to `src/instrumentation.ts`, reverted). The card is a test over code that already behaves, so there was no failing-first run on the real code; the mutants stand in for it. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). 
