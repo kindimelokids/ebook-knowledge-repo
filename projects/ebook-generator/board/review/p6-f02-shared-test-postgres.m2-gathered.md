@@ -4,7 +4,7 @@ title: "Shared test Postgres: the owner's cleanup keeps its lock until the folde
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m1-gathered]
@@ -14,7 +14,7 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T21:21:27+0530
 branch: card/p6-f02-shared-test-postgres.m2-gathered
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -102,6 +102,8 @@ Notes:
 - AC2 test sound: 5/5 idle, 4/4 under 36 busy loops on 12 cores (33-41 s). Its failure direction is a false red, never a false green.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: filed from `p6-f02-shared-test-postgres.m1-gathered` round 1 findings 2 and 3.
@@ -110,3 +112,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926 (implementer): round 1 FAIL fixed (the AC1 guard now tests the removal order); head `f8a0707`, CI Success. Needs reviewer-code round 2. Not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2). 
