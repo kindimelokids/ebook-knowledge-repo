@@ -4,7 +4,7 @@ title: "Module map names the per-module conditionals.known.ts lists, not test/he
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-77b1158a
 claimed_at: 2026-12-31T02:42:06+0530
 branch: 
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-01-order-form.m4-map-names-known-lists — The map names where the conditionals are listed
@@ -73,3 +75,4 @@ or route folder's list.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): seeded at that card's closure from its reviewer's out-of-scope note. `modules:` names the map only; the known-issues note is the rule-6 record of the ADR's superseded line. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). 
