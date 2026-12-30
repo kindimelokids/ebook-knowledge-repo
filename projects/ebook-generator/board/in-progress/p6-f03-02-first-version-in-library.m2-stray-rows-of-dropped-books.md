@@ -4,16 +4,16 @@ title: "A dropped book's stray files go with it, so no erasure leaves a user's b
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
 depends_on: [p6-f03-02-first-version-in-library.m1-gathered]
 milestone: C
 repo: ebook-app
 severity: Medium
 source: review of p6-f02-07-per-book-payment.m2-gathered round 1, finding 2, 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-30T18:28:01+0530
+branch: card/p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books
 created: 2026-12-30
 ---
 
@@ -72,3 +72,4 @@ with it, or erasure can still find them. Then no user's book file is left behind
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: seeded by the closer of `p6-f02-07-per-book-payment.m2-gathered` (round 1 PASS, finding 2 verbatim, coordinator decision 2026-12-30). The code is on `card/p6-f03-02-first-version-in-library.m1-gathered` (head `537abb0`), merged by that card's closer before this card can be claimed. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
