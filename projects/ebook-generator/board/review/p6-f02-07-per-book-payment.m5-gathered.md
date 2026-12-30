@@ -4,7 +4,7 @@ title: "Per-book payment m5: the dead-letter backfill and an enqueue left open a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/jobs/adapters/pg-boss/index.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m4-gathered]
 milestone: C
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-30T18:27:40+0530
 branch: card/p6-f02-07-per-book-payment.m5-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment.m5-gathered — The Low 1 of `p6-f02-07-per-book-payment.m4-gathered` round 1
@@ -110,3 +112,4 @@ OK pre-review p6-f02-07-per-book-payment.m5-gathered: all checks passed
 - 2026-12-30 coordinator: seeded by the closer of `p6-f02-07-per-book-payment.m4-gathered` (round 1 PASS), row 1 verbatim. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: done: test first (b947a70), fix (acb9494, owner-delegated 2026-12-30: recommended option, a lock on the queue's job table); CI run 52755833109 green; next: reviewer-code round 1, do not merge before PASS.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). author work complete; CI green on acb9494; do not merge before PASS
