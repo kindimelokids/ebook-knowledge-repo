@@ -3,16 +3,16 @@ id: p0f-26-merge-policy-for-split-code-cards.m3-gathered
 title: "Split code cards, text gaps after the m2 review: the fallback card, exit-1 procedures, exit lists, the claim path"
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m2-gathered round 1, 2026-12-30 (findings 1-3, 5-7)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0425fc14
+claimed_at: 2026-12-30T15:33:49+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -88,3 +88,4 @@ Findings 1-3 and 5-7, verbatim (review of p0f-26-merge-policy-for-split-code-car
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m2-gathered round 1 (coordinator's instruction).
   Modules overlap `p0f-46…m2-gathered` (`claim-protocol.md`, `standards/INDEX.md`), `p0f-56…m1-gathered` and
   `p0f-61…m1-gathered` (`claim-protocol.md`), all in `todo/` and none in flight, so `depends_on` is empty; `claim.sh` serializes them at claim time.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
