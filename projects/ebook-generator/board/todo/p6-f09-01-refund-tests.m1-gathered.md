@@ -45,6 +45,7 @@ depends on it. A test-first card: the suite still fails at the end, for the righ
 - [ ] AC8 — Finding 10 (Low), decide.test.ts:78, :93; sweep-and-stop.test.ts:134. Finding: Some titles promise more than the bodies run: decide.test promises an "empty" id but the list has none, and sweep-and-stop.test promises "and timeouts" but only runs a refusal. Concrete failure: `refund('')` and a timeout counted toward the failure bound are never run. Met when the suite (or `VERIFY.md`) no longer allows that failure, and the tests still fail before the implementer cards for the right reason.
 - [ ] AC9 — Finding 11 (Low), sweep-and-stop.test.ts:264; owner.test.ts:240; VERIFY.md:74-75. Finding: The close-note alert must carry the close time, a fifth param. The output contract lists only four params. Concrete failure: An implementer who keeps to the four params fails two tests. Met when the suite (or `VERIFY.md`) no longer allows that failure, and the tests still fail before the implementer cards for the right reason.
 - [ ] AC10 — Finding 12 (Low), answers.test.ts:59; support.ts:168-178. Finding: The own-fault row's two idempotency-key format 400s are missing, since provider-calls gives no text for them. The pre-flight says 38 rows, but ROWS has 43. 05 AC2/AC3 "with the owner's id" has no readable interface and no test. Concrete failure: Those 400s fall to `owner-fix` instead of the stop. Losing the owner's id goes unnoticed. Met when the suite (or `VERIFY.md`) no longer allows that failure, and the tests still fail before the implementer cards for the right reason.
+- [ ] AC11 — Finding 3 of round 2 (Low), tests/f09-refund/owner.test.ts:154, :220; VERIFY.md:98. Finding: VERIFY does not say which reason comes first when both `state` and `in-flight` apply. Both tests allow only `state` on a `closing` row right after `drainFor(...).catch(() => {})`, while a close step may still be retrying. Concrete failure: Suppose 05 marks any `billing.refunds` step as in flight and checks that before the row state. Both tests then fail with "refused for in-flight, expected state" even though the refusal is correct. 05 would have to reorder its checks to pass the tests unchanged. (Source: review of `p6-f09-01-refund-tests` round 2, added by the coordinator 2026-12-30.)
 
 ## Files to load
 
@@ -59,7 +60,7 @@ depends on it. A test-first card: the suite still fails at the end, for the righ
 ## Out of scope
 
 - Making the tests pass (`p6-f09-03`, `-04`, `-05`). A design answer the provider-calls text does not give (finding 5's
-  trigger key, finding 6's in-flight rule): ask the coordinator, do not invent it.
+  trigger key): ask the coordinator, do not invent it. Finding 6's `in-flight` is settled (handoff log, 2026-12-30).
 
 ## Pre-flight
 
@@ -73,3 +74,4 @@ depends on it. A test-first card: the suite still fails at the end, for the righ
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: seeded from `p6-f09-01-refund-tests` round 1, findings 3-12 (coordinator's instruction). Not claimed.
+- 2026-12-30 coordinator (via s-Prashants-MacBook-Pro-f266b915): the refusal reason `in-flight` (a refund entry of the row is past its read and its answer not yet recorded) is now settled, in `ebook-app/tests/f09-refund/VERIFY.md` §Settled interfaces and HANDOFF §Decisions made since KICKOFF (2026-12-30); finding 6 (AC4) defines its window against that name, not a new one. AC11 added: round 2's Low 3, word for word. Not claimed.

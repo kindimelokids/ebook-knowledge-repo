@@ -65,7 +65,7 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
   `alert:<provider key>:<reason>`, so the local log holds one email per key; this card adds to `languages` the words of
   every reason 03-05 raise (first failure, first refusal, `owner-fix`, `stopped`, `owed` 24 hours, `closing` 24 hours,
   close note found); the worker registers `billing.refunds`, its settings read back equal to ADR 0002's row (adr KI
-  §ADR 0002 round 1, finding 8); two entries for one row at once send one refund (finding 3).
+  §ADR 0002 round 1, finding 8); ~~two entries for one row at once send one refund (finding 3)~~ (moved to `p6-f09-04` AC6, coordinator 2026-12-30).
 
 ## Files to load
 
@@ -108,3 +108,4 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): see `architecture/known-issues-architecture.md` §p6-f02-map-sync round 2, finding 1: the owner alert gains the reason `capture-mismatch` (a capture of another amount or currency, held `captured`), which needs its words and a key of its own, as a held capture has no refund attempt for `alert:<provider key>:<reason>`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `billing.refunds` there, so `ebook-app/src/worker` is added to `modules:`; §Why corrected. No criterion's behaviour changed.
+- 2026-12-30 coordinator (via s-Prashants-MacBook-Pro-f266b915): AC5's clause "two entries for one row at once send one refund (finding 3)" moves to `p6-f09-04` (its AC6): its test in `tests/f09-refund/invariants.test.ts` is named for `p6-f09-04` and needs the sweep's second entry, so it cannot pass at this card's end (`p6-f09-01-refund-tests` round 2, Medium 1). Not claimed.
