@@ -36,7 +36,7 @@ Source: review of `p6-f03-03-placeholder-pictures.m2-gathered` round 1 (PASS), L
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 (Low), verbatim below. Done when white space between the drawn words is not checked (only the words themselves are), with a test that `'a\u000Bb'` and `'a\u000Cb'` are drawn; the m1 test that expects `description: 'a\u000Cb'` to be refused is then changed with the owner's agreement recorded on this card, or the card records why the refusal stays.
+- [ ] AC1 — Finding 1 (Low), verbatim below. Done when white space between the drawn words is not checked (only the words themselves are), with a test that `'a\u000Bb'` and `'a\u000Cb'` are drawn; the m1 test that expects `description: 'a\u000Cb'` to be refused is then changed (owner-delegated 2026-12-30: recommended option, accept separators that are never drawn; coordinator).
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
