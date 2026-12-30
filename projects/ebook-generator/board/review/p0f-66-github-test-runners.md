@@ -125,6 +125,8 @@ Notes:
 - Findings 1-6 are Medium/Low on a code card, so they become new cards.
 ````
 
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Findings 1, 5 and 6 and the README part of 2 and 3 folded on this card (coordinator exception to rule 6); findings 2, 3 and 4 gathered on `p0f-66-github-test-runners.m1-gathered`. Merged by `merge-card.sh` as `dd30879` on the app's master.
+
 ## Handoff log
 
 - 2026-12-30 coordinator: filed at the owner's request ("set up GitHub test runners for the tests").
@@ -139,3 +141,11 @@ Notes:
   - Repository visibility: public (unauthenticated API 200), so `curl` on the Actions API reads results; logs need a login.
   - Not merged; released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). workflow green on GitHub, run 52744632622
+- 2026-12-30 implementer, round 1 folds (coordinator exception to rule 6), commit `f8cd030`:
+  - M1: the `.env` guard is now `compgen -G '.env*'`. Proved in a scratch dir: no file exits 0; a lone `.env.local`, a lone `.env`, a lone `.env.example` each exit 1. The old `ls` guard exited 0 on a lone `.env.local`.
+  - L5: step `Node version` writes a notice; run 52746702494 recorded **Node v26.15.0** (the Mac has v24).
+  - L6: `pull_request` trigger dropped; `cancel-in-progress` is false on `master`.
+  - M2/M3 README part: README-ci (33 lines) says a failed test's name and first error need the owner's browser, and lists what a green run skips (schema-copy check, real Typst, `tests/PENDING` suites).
+  - Run https://github.com/kindimelokids/ebook-app/actions/runs/52746702494 on `f8cd030`: success in 7 min 51 s (Test 7 min 18 s).
+  - M2, M3 and L4 filed as `todo/p0f-66-github-test-runners.m1-gathered.md`.
+- coordinator 2026-12-30: merge suite is tsc only; the full suite ran green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52746702494
