@@ -4,7 +4,7 @@ title: "Render a 300-page book in well under a minute: pass Typst's element func
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: High
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
@@ -148,3 +148,4 @@ Notes:
   (`80edd16`, CI run 79 Success), merged to app master `c036cb06`. Added one line to `adr/known-issues-adr.md` §ADR 0003 time
   per book (the faster render merged, 8-12%): that file is in `p4-render-time-remeasured`'s scope, one line only, on the
   coordinator's instruction.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; Medium folded
