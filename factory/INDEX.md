@@ -97,12 +97,13 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 | `scripts/tests/known-issues-rule.sh` | every `known-issues-*.md` is one that `review-loop.md` §Finding every list finds, with an INDEX whose lines name the same modules as their sections' `Modules:` tags, and plan-feature, planner, reviewer-plan and orchestrator point to that rule and name no fixed list path; run after adding a list or editing those files |
 | `scripts/tests/pending-rule.sh` | the `ebook-app/tests/PENDING` rule holds: a test-first card's added suite has a line for its directory (with `--card <id>`), and no line names a card in `done/`; run it when a test-first or an implementer card closes, and after editing `tests/PENDING` |
 | `scripts/tests/fold-scope.sh` | which follow-up cards `release.sh --folded` refuses (code, factory, phase 6-8) and folds (product document), and `split.sh`'s Medium/Low step; run after changing either |
+| `scripts/tests/worktree-base.sh` | where `worktree.sh create` starts a new branch (origin's main after a fetch) and that it reuses an existing one; run after changing `worktree.sh` or `lib.sh`'s `chain_main` |
 | `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
 `FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`, `FACTORY_APP_MAIN` (the app repo's
-main branch, for `chain.sh` and `merge-card.sh`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
+main branch, for `chain.sh`, `merge-card.sh` and `worktree.sh`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
 command; default `npm ci`), `FACTORY_MERGE_RACES` (races it may lose to other closers before exit 7; default 8),
 `FACTORY_MERGE_JITTER` (most seconds of random wait before a retry; default 3).
 

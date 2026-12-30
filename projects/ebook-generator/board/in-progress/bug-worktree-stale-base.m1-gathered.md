@@ -43,9 +43,9 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 2: `factory/standards/split-code-cards.md` §Starting a chain card says `worktree.sh create` reuses an existing `card/<id>`, and otherwise branches from origin's main after a fetch (not the app checkout's current branch). The procedure below it is unchanged.
-- [ ] AC2 — Finding 3: `factory/INDEX.md`'s scripts table lists `scripts/tests/worktree-base.sh` (run it after changing `worktree.sh` or `lib.sh`'s `chain_main`), and its `FACTORY_APP_MAIN` entry names `worktree.sh` among its readers.
-- [ ] AC3 — `factory/scripts/tests/any-tool.sh` exits 0.
+- [x] AC1 — Finding 2: `factory/standards/split-code-cards.md` §Starting a chain card says `worktree.sh create` reuses an existing `card/<id>`, and otherwise branches from origin's main after a fetch (not the app checkout's current branch). The procedure below it is unchanged.
+- [x] AC2 — Finding 3: `factory/INDEX.md`'s scripts table lists `scripts/tests/worktree-base.sh` (run it after changing `worktree.sh` or `lib.sh`'s `chain_main`), and its `FACTORY_APP_MAIN` entry names `worktree.sh` among its readers.
+- [x] AC3 — `factory/scripts/tests/any-tool.sh` exits 0.
 
 ## Files to load
 
@@ -55,7 +55,13 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `split-code-cards.md` §Starting a chain card now says create reuses `card/<id>`, else branches from origin's main after a fetch; procedure untouched | yes |
+| AC2 | `factory/INDEX.md` lists `scripts/tests/worktree-base.sh` (run after changing `worktree.sh` or `chain_main`); `FACTORY_APP_MAIN` names `worktree.sh` | yes |
+| AC3 | `factory/scripts/tests/any-tool.sh` exit 0; files 117 and 292 lines | yes |
 
 ## Review
 
@@ -67,3 +73,4 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from `bug-worktree-stale-base` round 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: doc edits done, any-tool.sh green, released to review.
