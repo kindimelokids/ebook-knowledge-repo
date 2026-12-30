@@ -4,7 +4,7 @@ title: "Cut the post-review merge wait: master merged into the branch and CI re-
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: []
 depends_on: [p0f-67-faster-card-cycle.m3-measure-the-cycle]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: measurement in p0f-67-faster-card-cycle.m3-measure-the-cycle §Measured, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
+claimed_at: 2026-12-31T02:14:48+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m10-post-review-merge-wait — Cut the post-review merge wait
@@ -72,3 +72,4 @@ Find what forces the second CI wait, and cut it where the safety check stays.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef (implementer of `p0f-67-faster-card-cycle.m3-measure-the-cycle`): filed from AC3 of m3. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
