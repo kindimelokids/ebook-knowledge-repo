@@ -4,7 +4,7 @@ title: "Worker entry follow-ups: settings read before the database, the runner's
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T21:20:32+0530
 branch: card/p6-f03-17a-worker-entry-and-dev.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-17a-worker-entry-and-dev.m1-gathered — Worker entry follow-ups
@@ -116,3 +118,4 @@ claims (a child that imported `embedded-postgres` and has its own SIGTERM handle
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-30 implementer: tests in `8ff9757`, comment fix `84ada3e`; CI run 52786257047 Success; pre-review passed; released to review. No merge.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). worker-entry follow-ups: tests for AC1-AC5, comment fix; CI Success
