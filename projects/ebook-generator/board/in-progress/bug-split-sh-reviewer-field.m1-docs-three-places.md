@@ -52,7 +52,10 @@ still name two places, so an author can fix two and leave the field wrong.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 0 items fixed.
+- AC1 met: `review-loop.md` §The split names the `reviewer:` field, the Pre-flight line and `Reviewer agent:`, and says the script copies the parent's `reviewer:` field. File stays 300 lines, INDEX unchanged.
+- AC2 met: `fix-card.md` intro says the same; its template frontmatter has `reviewer:` after `agent:`, as `split.sh` writes it.
+- AC3 met: `any-tool.sh`, `fold-scope.sh`, `known-issues-rule.sh`, `pre-review.sh` (the four self-tests that grep these words) exit 0 under /bin/bash 3.2. `board-scripts.sh` not run (does not grep these docs).
 
 ## Review
 

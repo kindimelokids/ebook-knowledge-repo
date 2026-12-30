@@ -13,8 +13,8 @@ passed; this card carries the one finding that did not.
 
 It is not written from scratch — the script stamps the frontmatter and the
 skeleton. The author fills in the finding verbatim, its reproduction, and the
-acceptance criteria. The reviewer is copied from the parent: name the one for what the finding
-is about, in the Pre-flight line and at `Reviewer agent:`.
+acceptance criteria. The script copies the parent's `reviewer:` field: name the one for what the
+finding is about, in all three places: the `reviewer:` field, the Pre-flight line and `Reviewer agent:`.
 
 ## The template
 
@@ -24,6 +24,7 @@ id: <parent-id>.f<n>-<slug>
 title: <the finding, as the thing to fix>
 phase: <parent's phase>
 agent: <agent>
+reviewer: <reviewer-kind, copied from the parent's reviewer: field>
 status: todo
 modules: <the parent's>
 depends_on: []

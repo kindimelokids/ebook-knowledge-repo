@@ -184,9 +184,9 @@ It:
    findings (the known-issues list on a product document card, cards on any other: [Follow-up cards](#follow-up-cards)),
    then release the parent to `done/`.
 
-The script copies the reviewer from the parent. Name the one for what the finding is about ([which gate
-applies](definition-of-done.md#which-gate-applies)), in both places of the new card: the Pre-flight line and
-`Reviewer agent:`.
+The script copies the parent's `reviewer:` field into the new card. Name the one for what the finding is about
+([which gate applies](definition-of-done.md#which-gate-applies)), in all three places of the new card: the `reviewer:`
+field, the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it. On a code card the
 parent's branch is **not merged**. Every fix card starts from the chain's tip, the branch `chain.sh --tip <card-id>`
