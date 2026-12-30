@@ -4,7 +4,7 @@ title: "Measure what the stricter judge, book-wide checks and coverage check add
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/quality-check-cost, projects/ebook-generator/architecture/cost-model.md]
 depends_on: [p2-q1-judge-lists-every-error, p2-q2-book-wide-checks, p2-q3-curriculum-and-region]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:32:48+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-measure-quality-check-cost — What the new checks cost
@@ -89,3 +91,4 @@ rewrites they cause, and how many of the review's issues they catch.
 - 2026-12-31 architect (Opus 5.5, `high`): no paid call (coordinator). Built `prototypes/quality-check-cost/` (offline
   model from `p4-08`'s calls and the demo physics run; prompts and answers written to feature-04's shapes; AC35 run);
   `cost-model.md` §13, OQ4, Answers and UNVERIFIED rows (300 lines); `prototypes/INDEX.md` row 11. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). modelled offline, no paid call; live runs L1-L3 need ≈ $0.61
