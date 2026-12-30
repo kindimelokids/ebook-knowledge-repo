@@ -4,15 +4,15 @@ title: "versionTime leftovers, round 1: the year range, the fraction test, the s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/src/modules/book-model, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-book-model-version-time]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-30T14:33:16+0530
+branch: card/p6-f03-book-model-version-time.m1-gathered
 created: 2026-12-29
 ---
 
@@ -80,3 +80,4 @@ Effort: implementer Sonnet at `medium`; reviewer `reviewer-code`, Opus at `mediu
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filed from round 1 of `p6-f03-book-model-version-time` (findings 1 to 3, verbatim), on the coordinator's instruction. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: claimed.
