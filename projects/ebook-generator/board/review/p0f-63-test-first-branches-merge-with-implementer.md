@@ -4,7 +4,7 @@ title: "A test-first suite merges at closure; npm test skips the directories in 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T15:14:53+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer — A test-first suite merges at closure; tests/PENDING
@@ -113,3 +115,4 @@ line. Master stays green. This card writes the rule into the three factory docum
   > - [ ] AC6 — *(coordinator edit 2026-12-29, m1 round 2 finding 5)* One test-first branch made to pass by several implementer cards. Finding 5, word for word: "The decision assumes each test-first branch has one implementer card. f02-03's suite is made to pass by two cards: f02-06 (the quote) and f02-09 ("the orders-level hold tests", f02-09 card line 37). AC2 only covers several test cards feeding one implementer ("merge the others in first")." Concrete failure, word for word: "f02-06 starts from `card/p6-f02-03-quote-tests` and merges the whole branch, as the rule says. Master is then red on the hold tests until f02-09 lands, which is round 1's Medium 5 failure again." Rule to write into `definition-of-done.md` and `test-writer.md`: when one test-first branch is made to pass by several implementer cards, the branch merges with the **last** of them; the earlier ones branch from it and do **not** merge it (they close pushed and unmerged, like a chain card); the planner names the last card in the test card's handoff log. The f02-03 case: f02-06 and f02-09 both branch from `card/p6-f02-03-quote-tests`; f02-06 closes unmerged; f02-09 merges the branch with both.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: wrote the rule into definition-of-done.md, test-writer.md and implementer.md; scripts untouched (AC4). AC5 script follow-up, not filed as a card here: no check in `factory/scripts/tests/` yet fails when a test-first card's diff lacks its `tests/PENDING` line, or when an implementer card's suite passes while its id is still on the line. The coordinator should file it if wanted (modules would be a `factory/scripts/tests/` check, not `claim.sh`/`cleanup.sh`). Residual: two implementer cards named on one line that merge close together edit the same line; the later one resolves the conflict by removing its own id.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review
