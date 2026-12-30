@@ -46,7 +46,7 @@ console.log(c.stdout.toString());
 // Previews for the README (PNG, 150 ppi) from the same documents.
 mkdirSync(here + 'results/png', { recursive: true });
 for (const d of ['concave-mirror-native', 'series-parallel-native', 'solenoid-native', 'object-at-focus-native',
-  'object-inside-focus-native', 'hindi-labels-native', 'hindi-labels-svg']) {
+  'object-inside-focus-native', 'object-at-infinity-native', 'hindi-labels-native', 'hindi-labels-svg']) {
   const r = spawnSync(TYPST, ['compile', '--root', here, ...fontArgs, '--ppi', '150', `${here}out/${d}.typ`, `${here}results/png/${d}.png`]);
   if (r.status !== 0) { console.error(d, r.stderr.toString()); process.exit(1); }
 }

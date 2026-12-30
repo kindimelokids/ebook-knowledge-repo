@@ -32,6 +32,10 @@ function mirrorRays(p) {
   const kind = p.mirror ?? 'concave';
   if (!['concave', 'convex'].includes(kind)) return { error: `mirror must be concave or convex, got ${kind}` };
   const fAbs = p.focalLengthCm, uAbs = p.objectDistanceCm, h = p.objectHeightCm ?? 2;
+  if (uAbs === 'infinity') {
+    if (!(typeof fAbs === 'number' && fAbs > 0 && fAbs <= 500)) return { error: `focalLengthCm must be a number in (0, 500], got ${fAbs}` };
+    return mirrorFromInfinity(kind, fAbs, p.labels);
+  }
   for (const [k, v] of Object.entries({ focalLengthCm: fAbs, objectDistanceCm: uAbs, objectHeightCm: h }))
     if (!(typeof v === 'number' && v > 0 && v <= 500)) return { error: `${k} must be a number in (0, 500], got ${v}` };
   const f = kind === 'concave' ? -fAbs : fAbs;
@@ -43,7 +47,7 @@ function mirrorRays(p) {
     mirror: kind, focalLengthCm: f, objectDistanceCm: u, objectHeightCm: h,
     imageDistanceCm: atInfinity ? 'infinity' : round(v), magnification: atInfinity ? 'infinity' : round(m),
     imageHeightCm: atInfinity ? 'infinity' : round(m * h),
-    nature: atInfinity ? ['at infinity', 'highly enlarged'] : [
+    nature: atInfinity ? ['real', 'inverted', 'highly enlarged'] : [
       v < 0 ? 'real' : 'virtual', m < 0 ? 'inverted' : 'erect',
       Math.abs(Math.abs(m) - 1) < 1e-9 ? 'same size' : Math.abs(m) > 1 ? 'enlarged' : 'diminished'],
     position: atInfinity ? 'at infinity' : v > 0 ? 'behind the mirror' : (() => {
@@ -134,6 +138,43 @@ function mirrorRays(p) {
     const below = m * h < 0;
     items.push({ t: 'text', at: [P(v, m * h)[0], P(v, m * h)[1] + (below ? 1.5 : -1.2)], s: p.labels?.imageTop ?? 'A′', anchor: below ? 'n' : 's', paint: 'ink' });
     items.push({ t: 'text', at: [P(v, 0)[0], P(v, 0)[1] + (below ? -1.2 : 1.5)], s: p.labels?.imageFoot ?? 'B′', anchor: below ? 's' : 'n', paint: 'ink' });
+  }
+  return { facts, drawing: { width: W, height: H, items } };
+}
+
+// An object at infinity on the axis: rays arrive parallel to it and reflect through F (concave) or as if from F (convex).
+function mirrorFromInfinity(kind, fAbs, labels) {
+  const concave = kind === 'concave', f = concave ? -fAbs : fAbs;
+  const facts = { mirror: kind, focalLengthCm: f, objectDistanceCm: 'infinity', imageDistanceCm: f,
+    magnification: 0, nature: concave ? ['real', 'inverted', 'highly diminished'] : ['virtual', 'erect', 'highly diminished'],
+    position: concave ? 'at F' : 'at F, behind the mirror' };
+  const H = 64, aperture = 0.45 * fAbs, R = 2 * fAbs, sgn = concave ? -1 : 1;
+  const xmin = -2 * fAbs * 1.3, xmax = concave ? 0.12 * 2.6 * fAbs : fAbs * 1.3;
+  const sx = W / (xmax - xmin), sy = (H / 2 - 4) / aperture;
+  const P = (x, y) => [round((x - xmin) * sx), round(H / 2 - y * sy)];
+  const sagAt = (y) => sgn * (R - Math.sqrt(Math.max(R * R - y * y, 0)));
+  const items = [{ t: 'line', pts: [P(xmin, 0), P(xmax, 0)], w: 0.25, paint: 'muted' }];
+  const arc = Array.from({ length: 41 }, (_, i) => { const y = -aperture + (2 * aperture * i) / 40; return P(sagAt(y), y); });
+  items.push({ t: 'line', pts: arc, w: 0.7, paint: 'ink' });
+  for (let i = 0; i < 40; i += 4) items.push({ t: 'line', pts: [arc[i], [round(arc[i][0] + (concave ? 2 : -2)), round(arc[i][1] + 2)]], w: 0.2, paint: 'muted' });
+  for (const [x, s] of [[f, labels?.focus ?? 'F'], [2 * f, labels?.centre ?? 'C']]) {
+    items.push({ t: 'circle', c: P(x, 0), r: 0.6, paint: 'ink', fill: true });
+    items.push({ t: 'text', at: [P(x, 0)[0], P(x, 0)[1] + 1.5], s, anchor: 'n', paint: 'ink' });
+  }
+  items.push({ t: 'circle', c: P(0, 0), r: 0.6, paint: 'ink', fill: true });
+  items.push({ t: 'text', at: [P(0, 0)[0] + 1.2, P(0, 0)[1] + 1.5], s: labels?.pole ?? 'P', anchor: 'nw', paint: 'ink' });
+  for (const k of [0.8, 0.45, -0.45, -0.8]) {
+    const y = k * aperture, hit = [sagAt(y), y], start = [xmin, y];
+    items.push({ t: 'line', pts: [P(...start), P(...hit)], w: 0.35, paint: 'ink' });
+    items.push(midArrow(P(...start), P(...hit)));
+    const dir = concave ? [f - hit[0], -hit[1]] : [hit[0] - f, hit[1]]; // through F, or away from the F behind
+    let t = (xmin - hit[0]) / dir[0];
+    const lim = aperture * 1.25;
+    if (Math.abs(hit[1] + dir[1] * t) > lim) t = (Math.sign(dir[1]) * lim - hit[1]) / dir[1];
+    const end = [hit[0] + dir[0] * t, hit[1] + dir[1] * t];
+    items.push({ t: 'line', pts: [P(...hit), P(...end)], w: 0.35, paint: 'ink' });
+    items.push(midArrow(P(...hit), P(...end), 'ink', 0.3));
+    if (!concave) items.push({ t: 'line', pts: [P(...hit), P(f, 0)], w: 0.3, paint: 'muted', dash: true });
   }
   return { facts, drawing: { width: W, height: H, items } };
 }
@@ -285,9 +326,18 @@ export function draw(diagram) {
   return r.error ? { ...r, fallback: 'empty-place' } : r;
 }
 
-// The free check (no model): every number with a unit in a caption or in the sentence that cites the figure must be
-// one the diagram's data or facts hold. Returns the numbers it could not find. The model check is the judge's (ADR 0014).
-export function numbersNotInFacts(text, diagram, facts) {
+// The free check (no model): every number with a unit in a caption must be one the diagram's data or facts hold.
+// Unit words are per language: in the app the table comes from `languages` (ADR 0014); here, English and Hindi.
+// Each word maps to a canonical unit and a factor (0.3 m = 30 cm). Devanagari digits are read as digits.
+export const UNITS = {
+  en: { cm: ['cm', 1], m: ['cm', 100], 'Ω': ['Ω', 1], ohm: ['Ω', 1], ohms: ['Ω', 1], V: ['V', 1], volt: ['V', 1], volts: ['V', 1], A: ['A', 1], ampere: ['A', 1], amperes: ['A', 1] },
+  hi: { 'सेमी': ['cm', 1], 'से.मी.': ['cm', 1], 'सेंटीमीटर': ['cm', 1], 'मी': ['cm', 100], 'मीटर': ['cm', 100], 'Ω': ['Ω', 1], 'ओम': ['Ω', 1],
+    'वोल्ट': ['V', 1], 'एम्पियर': ['A', 1], 'ऐम्पियर': ['A', 1], cm: ['cm', 1], V: ['V', 1], A: ['A', 1] },
+};
+const DEVANAGARI_DIGITS = /[०-९]/g;
+const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function numbersNotInFacts(text, diagram, facts, units = UNITS.en) {
   const vals = { cm: [], 'Ω': [], V: [], A: [] };
   const p = diagram.params, f = facts;
   if (diagram.kind === 'mirror-rays') {
@@ -298,10 +348,14 @@ export function numbersNotInFacts(text, diagram, facts) {
     vals.V.push(p.cellVolts, ...f.perResistor.map((r) => r.volts));
     vals.A.push(f.currentA, ...f.perResistor.map((r) => r.amps));
   }
+  const plain = text.replace(DEVANAGARI_DIGITS, (d) => String(d.charCodeAt(0) - 0x0966));
+  const words = Object.keys(units).sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+  // a unit word ends at a space, punctuation (the danda included) or the end, never inside a longer word
+  const re = new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${words})(?=$|[\\s.,;:!?)\\u0964])`, 'g');
   const missing = [];
-  for (const m of text.matchAll(/(\d+(?:\.\d+)?)\s*(cm|Ω|ohms?|V|A)\b/g)) {
-    const unit = m[2].startsWith('ohm') ? 'Ω' : m[2];
-    const n = Number(m[1]);
+  for (const m of plain.matchAll(re)) {
+    const [unit, factor] = units[m[2]];
+    const n = Number(m[1]) * factor;
     if (!vals[unit].some((x) => Math.abs(x - n) <= 0.01 * Math.max(1, Math.abs(x)))) missing.push(m[0]);
   }
   return missing;

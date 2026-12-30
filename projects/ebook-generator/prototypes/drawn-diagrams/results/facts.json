@@ -55,12 +55,29 @@
       "magnification": "infinity",
       "imageHeightCm": "infinity",
       "nature": [
-        "at infinity",
+        "real",
+        "inverted",
         "highly enlarged"
       ],
       "position": "at infinity"
     },
     "items": 29
+  },
+  "object-at-infinity": {
+    "facts": {
+      "mirror": "concave",
+      "focalLengthCm": -10,
+      "objectDistanceCm": "infinity",
+      "imageDistanceCm": -10,
+      "magnification": 0,
+      "nature": [
+        "real",
+        "inverted",
+        "highly diminished"
+      ],
+      "position": "at F"
+    },
+    "items": 34
   },
   "object-inside-focus": {
     "facts": {

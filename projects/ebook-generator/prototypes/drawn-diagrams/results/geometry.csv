@@ -2,3 +2,6 @@ stamp,sample,median_ms,items,load1
 2026-12-30T17:31:58.594Z,concave-mirror,0.075,38,10.19
 2026-12-30T17:31:58.594Z,series-parallel,0.037,28,10.19
 2026-12-30T17:31:58.594Z,solenoid,88.591,68,9.86
+2026-12-30T17:49:16.653Z,concave-mirror,0.056,38,11.07
+2026-12-30T17:49:16.653Z,series-parallel,0.034,28,11.07
+2026-12-30T17:49:16.653Z,solenoid,93.856,68,11.07

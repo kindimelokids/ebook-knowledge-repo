@@ -12,8 +12,19 @@ def streams(data):
         except zlib.error:
             yield raw
 
+def icc_profiles(data):
+    """Each distinct object an /ICCBased array points to, counted by its /N (1 gray, 3 RGB, 4 CMYK)."""
+    refs = set(re.findall(rb'/ICCBased\s+(\d+)\s+0\s+R', data))
+    n = {1: 0, 3: 0, 4: 0}
+    for r in refs:
+        m = re.search(rb'(?<!\d)' + r + rb'\s+0\s+obj\s*<<(.*?)>>', data, re.S)
+        k = re.search(rb'/N\s*(\d)', m.group(1)) if m else None
+        if k and int(k.group(1)) in n:
+            n[int(k.group(1))] += 1
+    return n[1], n[3], n[4]
+
 OPS = [b'k', b'K', b'rg', b'RG', b'g', b'G', b'scn', b'SCN', b'sc', b'SC', b'cs', b'CS']
-print('file,pages,cmyk_k_K,rgb_rg_RG,gray_g_G,sc_scn,named_cs_CS,DeviceCMYK,DeviceRGB,ICCBased,icc_rgb_N3,font_files,form_xobjects')
+print('file,pages,cmyk_k_K,rgb_rg_RG,gray_g_G,sc_scn,named_cs_CS,DeviceCMYK,DeviceRGB,ICCBased,icc_profiles_gray_N1,icc_profiles_rgb_N3,icc_profiles_cmyk_N4,font_files,form_xobjects')
 for path in sys.argv[1:]:
     data = open(path, 'rb').read()
     whole = data + b'\n'.join(streams(data))
@@ -27,6 +38,6 @@ for path in sys.argv[1:]:
     row = [path.split('/')[-1], pages, c[b'k'] + c[b'K'], c[b'rg'] + c[b'RG'], c[b'g'] + c[b'G'],
            c[b'sc'] + c[b'SC'] + c[b'scn'] + c[b'SCN'], c[b'cs'] + c[b'CS'],
            len(re.findall(rb'/DeviceCMYK', whole)), len(re.findall(rb'/DeviceRGB', whole)),
-           len(re.findall(rb'/ICCBased', whole)), len(re.findall(rb'/N\s*3\b', whole)), len(re.findall(rb'/FontFile[23]?', whole)),
+           len(re.findall(rb'/ICCBased', whole)), *icc_profiles(data), len(re.findall(rb'/FontFile[23]?', whole)),
            len(re.findall(rb'/Subtype\s*/Form', whole))]
     print(','.join(str(x) for x in row))

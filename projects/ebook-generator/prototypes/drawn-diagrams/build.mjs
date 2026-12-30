@@ -43,6 +43,17 @@ for (let i = 0; i < 69; i++) {
   writeFileSync(out + `svg/b${i}.svg`, toSvg(r.drawing, SCREEN_HEX));
 }
 writeFileSync(out + 'book-drawings.json', JSON.stringify(book));
+// Memory a kept drawing takes, as JSON bytes (the bound for a per-job keep, ADR 0014): per sample and over the book.
+const bytes = (d) => Buffer.byteLength(JSON.stringify(d));
+const rowsB = ['drawing,items,json_bytes'];
+for (const f of readdirSync(out).filter((n) => n.endsWith('.drawing.json')).sort()) {
+  const d = JSON.parse(readFileSync(out + f, 'utf8'));
+  rowsB.push([f.replace('.drawing.json', ''), d.items.length, bytes(d)].join(','));
+}
+const bb = book.map(bytes);
+rowsB.push(['book-69-max', Math.max(...book.map((d) => d.items.length)), Math.max(...bb)].join(','));
+rowsB.push(['book-69-total', book.reduce((a, d) => a + d.items.length, 0), bb.reduce((a, x) => a + x, 0)].join(','));
+writeFileSync(here + 'results/drawing-bytes.csv', rowsB.join('\n') + '\n');
 const bookPage = 'width: 170mm, height: 240mm, margin: 18mm';
 const para = '#lorem(160)\n\n';
 const body = (fig) => Array.from({ length: 69 }, (_, i) => para + fig(i)).join('\n') + '\n';

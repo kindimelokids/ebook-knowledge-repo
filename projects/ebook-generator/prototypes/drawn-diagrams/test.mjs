@@ -7,7 +7,7 @@ import { draw, numbersNotInFacts, UNITS } from './diagrams.mjs';
 const load = (n) => JSON.parse(readFileSync(new URL(`data/${n}.json`, import.meta.url), 'utf8'));
 const mirror = (u, f = 10, kind = 'concave') => draw({ kind: 'mirror-rays', params: { mirror: kind, focalLengthCm: f, objectDistanceCm: u, objectHeightCm: 2 } }).facts;
 
-test('concave mirror: the six object positions give the textbook image table (NCERT Class 10, Table 9.1)', () => {
+test('concave mirror: the six object positions give the textbook image table (from the mirror formula)', () => {
   // 1. at infinity: image at F, real, inverted, highly diminished (point-sized)
   assert.equal(mirror('infinity').position, 'at F');
   assert.deepEqual(mirror('infinity').nature, ['real', 'inverted', 'highly diminished']);

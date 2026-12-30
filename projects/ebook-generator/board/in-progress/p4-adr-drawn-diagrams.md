@@ -69,10 +69,17 @@ with measured evidence and rejected alternatives.
   an unsourced sentence removed from the README; colour counts restricted to content streams (a stray RGB match came from
   font data); label collisions in the mirror figure (object on F; P on the mirror).
 
+- [x] Round 1 findings fixed on 2026-12-30 (each direction owner-delegated 2026-12-30: recommended option): H1 schema 1.2 is
+  a sibling optional `diagram` (minor by §Versioning), the six app readers of `figure` listed with their upgrades; H2
+  `diagrams` (rank 1) owns the catalogue, `book-model` generic, `writer → diagrams` named, kinds versioned in `diagrams`;
+  M3 AC18's outcome in the spec line, `generation` and `images` under Code; M4 per-language unit words from `languages`,
+  Hindi listed and tested; M5 tests first (`cff11a18`), then the infinity case and the at-F drawing; L6 memo in
+  `diagrams`, LRU 256, 14,546 bytes largest drawing measured; L7 ICC wording and per-`/N` columns.
+
 | AC | Evidence | Met |
 |---|---|---|
-| AC1 | `adr/0014-drawn-diagrams.md`: INDEX first, `status: proposed`, 220 lines. §Alternatives rejected weighs CeTZ (sources E7, E8: not run, no download allowed), SVG made in code (measured E2, E4, E5), the image model (ADR 0005, vendor's limits E9), and four more | yes |
-| AC2 | `prototypes/drawn-diagrams/README.md` §The data, the output, the time: concave mirror (f 10, u 30), series-parallel circuit (2 + 6‖3 Ω, 6 V), solenoid (10 turns) drawn from `data/*.json`; PNGs in `results/png/`; times from `results/timings.csv` (stamp `2026-12-30T17:31:58.594Z`), `results/geometry.csv`; `node --test test.mjs` 6 pass | yes |
+| AC1 | `adr/0014-drawn-diagrams.md`: INDEX first, `status: proposed`, 253 lines. §Alternatives rejected weighs CeTZ (sources E7, E8: not run, no download allowed), SVG made in code (measured E2, E4, E5), the image model (ADR 0005, vendor's limits E9), and four more | yes |
+| AC2 | `prototypes/drawn-diagrams/README.md` §The data, the output, the time: concave mirror (f 10, u 30), series-parallel circuit (2 + 6‖3 Ω, 6 V), solenoid (10 turns) drawn from `data/*.json`; PNGs in `results/png/`; times from `results/timings.csv` (stamp `2026-12-30T17:31:58.594Z`), `results/geometry.csv`; `node --test test.mjs` 9 pass | yes |
 | AC3 | ADR §The diagram data (schema 1.2 shape for `architecture/book-schema.md`), §How the judge checks a diagram (two free checks, facts to the judge as text), §Fallback (refused → regenerated → empty place, never the image model) | yes |
 | AC4 | ADR §Consequences, What follows: the spec card (feature-06 with 04, 05, 07), schema, module map, and the `diagrams`, `layout`, `render`, `writer`, `validator` code named, none seeded | yes |
 
@@ -114,3 +121,5 @@ Notes:
   Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). ADR 0014 proposed; prototype in prototypes/drawn-diagrams; Pre-flight filled
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL: fixing Highs 1-2, Mediums 3-5, Lows 6-7
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 FAIL (2 High, 3 Medium, 2 Low) recorded; all seven fixed (Pre-flight
+  second line); 9 prototype tests pass; colour re-checked (unchanged). Released to review for round 2.

@@ -4,7 +4,7 @@ title: Draw a book's technical diagrams in code from typed data, with Typst's ow
 status: proposed
 date: 2026-12-30
 deciders: s-Prashants-MacBook-Pro-0e0fb9a0, amit (owner-delegated 2026-12-30: recommended option)
-modules: [book-model, diagrams (proposed, new), writer, layout, render, validator]
+modules: [diagrams (proposed, new), book-model, writer, layout, render, validator, generation, images, languages]
 supersedes:
 ---
 
@@ -12,9 +12,9 @@ supersedes:
 
 ## INDEX
 1. [Decision](#decision) — read this alone if you only need the outcome
-2. [The diagram data](#the-diagram-data) — AC3: the proposed addition to the book schema
+2. [The diagram data](#the-diagram-data) — AC3: the proposed addition to the book schema, its readers, who owns the kinds
 3. [How the judge checks a diagram](#how-the-judge-checks-a-diagram) — AC3
-4. [Fallback](#fallback) — AC3: an unsupported kind or impossible data
+4. [Fallback](#fallback) — AC3: an unsupported kind or impossible data (changes feature-04 AC18's outcome)
 5. [Alternatives rejected](#alternatives-rejected) — CeTZ, SVG made in code, the image model, and four more
 6. [Consequences](#consequences) — costs, constraints, and what follows (AC4)
 7. [Context](#context) — the forces
@@ -26,14 +26,16 @@ supersedes:
 
 1. **A technical diagram is data, not a picture.** For a ray diagram, a circuit, a field-line figure or a graph the
    writer emits a `Diagram`: a `kind` from a fixed catalogue, its numeric `params`, and optional `labels` in the book
-   language. It fills an optional place (a course section, a how-to step) as a `Figure` holding `diagram` where it
-   would hold `image` ([The diagram data](#the-diagram-data)). The image model (ADR 0005) never makes one.
-2. **Our code draws it, exactly.** A pure, vendor-neutral module (proposed name `diagrams`, rank 0, no I/O) owns the
-   catalogue. Per kind it checks the params, computes the **facts** (the mirror formula's image distance, the circuit's
-   current, the solenoid's north end) and returns an engine-neutral **drawing**: millimetres, four primitives (`line`,
-   `poly`, `circle`, `text`), each with a paint token (`ink`, `accent`, `muted`). Its interface:
-   `kinds()`, `draw(diagram, {widthMm}) → {facts, drawing} | {error}`, `numbersNotInFacts(text, diagram, facts)`.
-   A new kind is one function plus its physics tests: a fixed switch over kinds, no registry or plugin.
+   language. It sits beside a course section's or a how-to step's `figure`, in a new optional field `diagram`, with
+   that place's `figure` then `null` ([The diagram data](#the-diagram-data)). The image model (ADR 0005) never makes one.
+2. **Our code draws it, exactly, and one module owns the kinds.** A pure, vendor-neutral module (proposed name
+   `diagrams`, **rank 1**, no I/O) holds the whole catalogue. Per kind it checks the params, computes the **facts**
+   (the mirror formula's image distance, the circuit's current, the solenoid's north end) and returns an engine-neutral
+   **drawing**: millimetres, four primitives (`line`, `poly`, `circle`, `text`), each with a paint token (`ink`,
+   `accent`, `muted`). Its interface: `catalogue()` (each kind's name, description, label keys and params as a JSON
+   Schema fragment, as data), `validate(diagram)`, `draw(diagram, {widthMm}) → {facts, drawing} | {error}`,
+   `numbersNotInFacts(text, diagram, facts, unitWords)`. `book-model` checks only the generic shape. A new kind is one
+   function, its params fragment and its physics tests, in `diagrams` alone: a fixed switch, no registry or plugin.
 3. **`layout` places it, `render` draws it with Typst's own shapes.** `layout` puts the drawing into `RenderInput` as a
    `drawing` element at the place's frame width, each paint token resolved to the theme's RGB **and** CMYK value and
    each label a text run in the book's language and font (ADR 0003 Decision 2's rules for every element). `render`'s
@@ -48,69 +50,84 @@ supersedes:
 
 ## The diagram data
 
-A proposed addition to `architecture/book-schema.md` / `book-schema.json`, schema **1.2** (additive: every 1.1 book
-stays valid). For the schema card to write and validate; this ADR fixes its shape, not its final text.
+A proposed addition to `architecture/book-schema.md` / `book-schema.json`, schema **1.2**, **minor by that file's
+§Versioning**: it only adds an optional field. No field is renamed, retyped or loosened into a `oneOf`; `Figure` and
+`image` keep their required status; no enum gains a value (`kind` is a string); so every 1.x document stays valid and
+every 1.x reader's guarantees hold. For the schema card to write and validate; this ADR fixes its shape.
 
 ```json
-"Figure": {
-  "type": "object", "additionalProperties": false, "required": ["caption"],
-  "oneOf": [{"required": ["image"]}, {"required": ["diagram"]}],
-  "properties": {"image": {"$ref": "#/$defs/Image"}, "diagram": {"$ref": "#/$defs/Diagram"},
-                 "caption": {"$ref": "#/$defs/Text"}}
-},
-"Diagram": {"oneOf": [{"$ref": "#/$defs/MirrorRaysDiagram"}, {"$ref": "#/$defs/CircuitSeriesParallelDiagram"},
-                      {"$ref": "#/$defs/FieldLinesSolenoidDiagram"}]},
-"MirrorRaysDiagram": {
-  "type": "object", "additionalProperties": false, "required": ["kind", "params"],
-  "properties": {
-    "kind": {"const": "mirror-rays"},
-    "params": {"type": "object", "additionalProperties": false,
-               "required": ["mirror", "focalLengthCm", "objectDistanceCm", "objectHeightCm"],
-               "properties": {"mirror": {"enum": ["concave", "convex"]},
-                              "focalLengthCm": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
-                              "objectDistanceCm": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
-                              "objectHeightCm": {"type": "number", "exclusiveMinimum": 0, "maximum": 500}}},
-    "labels": {"type": "object", "additionalProperties": false,
-               "properties": {"objectTop": {"$ref": "#/$defs/Text"}, "objectFoot": {"$ref": "#/$defs/Text"},
-                              "imageTop": {"$ref": "#/$defs/Text"}, "imageFoot": {"$ref": "#/$defs/Text"},
-                              "pole": {"$ref": "#/$defs/Text"}, "focus": {"$ref": "#/$defs/Text"},
-                              "centre": {"$ref": "#/$defs/Text"}}}
-  }
-}
+"DiagramFigure": {"type": "object", "additionalProperties": false, "required": ["diagram", "caption"],
+  "properties": {"diagram": {"$ref": "#/$defs/Diagram"}, "caption": {"$ref": "#/$defs/Text"}}},
+"Diagram": {"type": "object", "additionalProperties": false, "required": ["kind", "params"],
+  "properties": {"kind": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,47}$"},
+                 "params": {"type": "object"},
+                 "labels": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Text"}}}}
 ```
 
-| Kind (`kind` const) | `params` (all required unless marked) | Labels (optional, book language) |
-|---|---|---|
-| `mirror-rays` | as above: magnitudes in cm; signs are the code's (New Cartesian) | object, image, P, F, C |
-| `circuit-series-parallel` | `cellVolts` (0, 1000]; `series` 0-3 and `parallel` 0 or 2-4 of `{label: Text, ohms > 0}`, at least one resistor; `ammeter` boolean, optional | resistor labels are the items' `label` |
-| `field-lines-solenoid` | `turns` integer 3-20; `lengthToRadius` 1-10; `currentSeenFromRightEnd` `anticlockwise` or `clockwise` | `north`, `south` |
+Course `sections` items and how-to `steps` items each gain `"diagram": {"$ref": "#/$defs/DiagramFigure"}`, optional,
+and `"dependentSchemas": {"diagram": {"properties": {"figure": {"type": "null"}}}}`: one figure a place (O1). A 1.1
+document has no `diagram`, so the rule never touches it. `kind` and `params` are checked by `diagrams.validate`, not
+by the book schema ([Who owns the kinds](#who-owns-the-kinds)).
 
-Rules the schema cannot hold, `diagrams.draw` checks (a parallel group of one is refused, `test.mjs`). The facts are
-never stored: they are a pure function of the data, recomputed by whoever needs them. Magnitudes, not signed values,
-because the sign convention is the code's to apply and a writer that gets a sign wrong would draw a wrong rule.
+| Kind | `params` (the catalogue's fragment, owned by `diagrams`) | Label keys |
+|---|---|---|
+| `mirror-rays` | `mirror` `concave`/`convex`; `focalLengthCm` (0, 500]; `objectDistanceCm` (0, 500] or `"infinity"`; `objectHeightCm` (0, 500], unused at infinity. Magnitudes: signs are the code's (New Cartesian), as a sign a writer gets wrong would draw a wrong rule | `objectTop`, `objectFoot`, `imageTop`, `imageFoot`, `pole`, `focus`, `centre` |
+| `circuit-series-parallel` | `cellVolts` (0, 1000]; `series` 0-3 and `parallel` 0 or 2-4 of `{label, ohms > 0}`, at least one; `ammeter` optional | the items' `label` |
+| `field-lines-solenoid` | `turns` integer 3-20; `lengthToRadius` 1-10; `currentSeenFromRightEnd` `anticlockwise`/`clockwise` | `north`, `south` |
+
+The facts are never stored: a pure function of the data, recomputed by whoever needs them.
+
+**Readers of a section's figure today** (app `origin/master` at `f8c2f1e`, read-only grep). None breaks on 1.2,
+because `figure` keeps its shape; each must learn `diagram` before any writer emits one:
+
+| Reader | What it does now | Upgrade it needs |
+|---|---|---|
+| `src/modules/layout/templates/course.ts:36`, `layout/types.ts:68` | maps `section.figure.image` to the `RenderInput` figure | map `section.diagram` to a `drawing` element (type added) |
+| `src/modules/render/adapters/typst/book.typ:284-288` | draws `s.figure.image` and its caption | draw a `drawing`'s four primitives and its caption |
+| `src/modules/validator/index.ts:99-100` | a non-null figure without a made picture is `image-missing` | unchanged for `figure`; add the two diagram free checks |
+| `src/modules/validator/judge.ts:41` | strips `figure` from the judge's view | also strip `diagram`, and add its facts as text |
+| `src/modules/generation/places.ts:28-29`, `generation/attempt.ts:54-55` | lists every section as a `section-figure` place and fills it with a picture | skip a section holding a `diagram`; keep the writer's diagram; the drop (Fallback) |
+| `src/modules/writer/schemas.ts:51-52` | removes `figure` from the writer's section schema | offer `diagram`, built from `diagrams.catalogue()` |
+
+Rollout order: those readers first, the writer last, so no stored 1.2 document meets a reader that ignores it.
+
+### Who owns the kinds
+
+`diagrams` is rank 1, above `book-model` (rank 0), so it may `import type` the `Diagram` shape from it; `book-model`
+names no kind. Calls into it all point down, as the module map requires: `writer` (3) → `diagrams.catalogue()` for the
+prompt and its structured-output schema, `layout` (3) → `draw`, `validator` (4) → `validate`, `draw`,
+`numbersNotInFacts`. **Adding a kind** changes `diagrams` alone: the writer reads the catalogue as data, the book
+schema accepts any `kind` string, and `validator` refuses what `diagrams.validate` refuses. **Versioning:** the
+catalogue carries its own version; a kind's params may only gain an optional field or loosen a range; any other change
+is a new kind name (`mirror-rays-2`). A retired kind leaves the writer's catalogue but stays drawable for ever, so a
+stored version never changes meaning (F07 AC2) and no book schema version moves.
 
 ## How the judge checks a diagram
 
 | Check | Where | Fails when | On failure |
 |---|---|---|---|
-| **Free, no model**: the data draws | `validator` calls `diagrams.draw` | it returns `{error}` (an unsupported kind, impossible data) | as any failed free check: the part is regenerated (feature-04 AC18, up to 2 times within the attempt) |
-| **Free, no model**: the caption's numbers | `validator` calls `diagrams.numbersNotInFacts(caption, …)` | a number with a unit (cm, Ω, V, A) in the caption is not in the data or the facts, to 1% (prototype: "25 cm" against an image at 15 cm is caught, E3) | the same |
+| **Free, no model**: the data draws | `validator` calls `diagrams.validate` and `draw` | it returns `{error}` (an unsupported kind, impossible data) | as any failed free check: the part is regenerated (feature-04 AC18, up to 2 times within the attempt) |
+| **Free, no model**: the caption's numbers | `validator` calls `diagrams.numbersNotInFacts(caption, …, unitWords)` with the book language's unit words from `languages` | a number with a unit word in the caption is not in the data or the facts, to 1% ("25 cm", "25 सेमी" against an image at 15 cm are caught, E3) | the same |
 | **Judge (model)**: the words agree with the figure | the judge's accuracy check, per chapter | the section's text or caption contradicts a fact ("the image is virtual" beside facts `real, inverted`) | an accuracy failure, as today |
 
 For the judge, `validator` writes each diagram's kind, params and facts into the chapter's prompt as a short
 "Figure n shows" block of text. No picture is sent, so the judge needs no vision model and ADR 0005 Decision 7's
-`standIn` rule never applies: a diagram is not an image. How often the judge catches a contradiction is `UNVERIFIED`
+`standIn` rule never applies: a diagram is not an image. **Unit words are per language**, owned by `languages` beside
+its other words, each mapped to a canonical unit and factor. Hindi, from the prototype's table: सेमी, से.मी.,
+सेंटीमीटर (cm); मी, मीटर (× 100 cm); ओम, Ω; वोल्ट (V); एम्पियर, ऐम्पियर (A); Devanagari digits read as digits (E3).
+A language with no table yet gets only the symbols (cm, Ω, V, A), and its captions lean on the judge alone. How often the judge catches a contradiction is `UNVERIFIED`
 until the judge's evaluation measures it ([Revisit when](#revisit-when)). That the drawing matches its facts is not the
-judge's to see: `diagrams`' tests prove each kind against textbook results (the prototype's six, E3), as code.
+judge's to see: `diagrams`' tests prove each kind against textbook results (the prototype's nine, E3), as code.
 
 ## Fallback
 
-- **An unsupported kind** cannot be emitted: `kind` is an enum in the writer's schema. If a provider's schema mode
-  lets one through, `book-model.validate` refuses it, and `diagrams.draw` returns
+- **An unsupported kind** is not offered: the writer's schema lists only `diagrams.catalogue()`'s kinds. If a
+  provider's schema mode lets another through, `book-model` accepts the string but `diagrams.validate` and `draw` return
   `{error: "unsupported kind: …", fallback: "empty-place"}` (E3).
 - **Impossible data** (out of range, a parallel group of one) fails the first free check and the part is regenerated
-  (feature-04 AC18). If the last regeneration still fails only on its diagram, the place is set to `null` (feature-05 AC22: the text closes
-  up) and the report records `diagram-dropped` with the reason. The book is not failed for a figure.
+  (feature-04 AC18). If the last regeneration still fails only on its diagram, `generation` removes the `diagram`
+  (the place closes up, as feature-05 AC22's unfilled place), records `diagram-dropped` with the reason in the
+  version's report, and the part passes on its other checks. The book is not failed for a figure: a change to AC18.
 - **A diagram the catalogue lacks** (a prism today): the writer's prompt lists the catalogue and forbids asking the
   image model for a ray diagram, circuit, field or graph; the place stays empty and the text carries the content. The
   image model stays for illustrations that claim no exactness (a scene, an object), under ADR 0005.
@@ -120,19 +137,21 @@ judge's to see: `diagrams`' tests prove each kind against textbook results (the 
 | Alternative | Why rejected | What would change our mind |
 |---|---|---|
 | **CeTZ**, the Typst drawing package (0.5.3, Typst ≥ 0.15.0, LGPL-3.0-or-later, E7) | Not run: Typst fetches it from the network on first use (E8) and none was cached here. On the design: the physics would be written in Typst inside `render`'s adapter, so the facts the judge and the caption check need would be computed twice (JS and Typst) or not at all; and a second pin beside ADR 0003 Decision 8's, whose upgrade must re-run with every Typst upgrade. Its gain is drawing comfort (anchors, arcs), which four primitives did without for three kinds | A kind needs what the four primitives lack (plot axes with ticks, 3D projection), **and** CeTZ's per-figure time in the app's template is measured within [Revisit when](#revisit-when)'s bound; it would then draw from `diagrams`' facts, not compute them |
-| **SVG made in code**, embedded with Typst's `image()` | Measured: faster (2.1 against 7.1 ms a figure, E4), but every figure's colour lands as ICC-based sRGB (3,996 operators, an RGB profile, no CMYK in the 69-figure book, E2), which breaks ADR 0003 Decision 4's print rule (CMYK, no ICC). A Hindi label, `प्रतिरोध`, is mis-shaped (E5); Typst's own `text` shapes it | A printer accepts RGB with an ICC profile (`p4-10`'s question) **and** SVG text shapes Indic scripts. EPUB (ADR 0003 Decision 7) may still emit SVG from the same drawing: `emit-svg.mjs` is 21 lines |
+| **SVG made in code**, embedded with Typst's `image()` | Measured: faster (2.1 against 7.1 ms a figure, E4), but every figure's colour lands in ICC-based spaces, sRGB and ICC Gray (3,996 operators, one RGB and one Gray profile, no CMYK in the 69-figure book, E2), which breaks ADR 0003 Decision 4's print rule (CMYK, no ICC). A Hindi label, `प्रतिरोध`, is mis-shaped (E5); Typst's own `text` shapes it | A printer accepts RGB with an ICC profile (`p4-10`'s question) **and** SVG text shapes Indic scripts. EPUB (ADR 0003 Decision 7) may still emit SVG from the same drawing: `emit-svg.mjs` is 21 lines |
 | **The image model** (ADR 0005) | No provider is chosen; only the placeholder exists (ADR 0005 Decision 5). The vendor's own limits: it "may have difficulty placing elements precisely … in structured or layout-sensitive compositions" and "can still struggle with precise text placement" (E9). A raster figure gives the judge nothing to check but pixels, and a wrong diagram teaches a wrong rule (I11's reason, E1) | A model that draws to a given geometry **and** whose output can be checked against the data without a human; none is known |
 | **Geometry written in Typst** (a Typst function per kind in the element library, params in) | The physics would live in `render`'s adapter, outside the app's TypeScript tests; `validator` and the writer's caption need the facts before any render; and it repeats `known-issues-adr.md` §ADR 0003 round 1, finding 3 (values only Typst knows are invisible to `validator`) | Never while `validator` needs the facts |
 | **Fixed drawings**: a bundled library of stock diagrams | A stock figure cannot follow the text's numbers (an object at 30 cm with f = 10 cm), so figure and text disagree, the error class this ADR exists to stop; licences per figure | A curriculum's figure that has no parameters at all (a labelled eye), which could join the catalogue as a kind with none |
 | **Another drawing engine** (TikZ with LaTeX, matplotlib, Graphviz) | A second toolchain on the host beside ADR 0003's one engine; its fonts, CMYK and Hindi shaping untested (`UNVERIFIED`); not tried | Typst cannot draw a kind that one of them can, measured |
 | **The kinds inside `layout`**, not a module of their own | `validator` may already call `layout`, so no new call would be needed; but physics is not page composition, the writer's catalogue and the judge's facts are not `layout`'s, and a change to a kind's physics would touch the busiest module | The module-map card judges one more module dearer than the mix; nothing else in this ADR changes |
+| **Each kind in the book schema** (a `oneOf` of `const`-tagged kinds in `book-model`) | Two owners of one catalogue: a kind added to `diagrams` alone is refused by `book-model`, a new `kind` value is a major version under §Versioning, and `diagrams` and `book-model` could not share it across one rank | The text AI's schema mode needs the full shape in the book schema itself; then `diagrams` would generate that fragment, still the one owner |
+| **`Figure` holding `image` or `diagram`** (a `oneOf` in `Figure`) | Changes `image` from required to one branch: a major version, and today's readers (`course.ts:36`, `validator/index.ts:100`) would throw or report a missing picture on the first diagram (round 1, High 1) | A 2.0 schema for other reasons, with its `book-model` upgrade |
 | **Fallback to a placeholder or an image** | A placeholder in a shipped book; an image model's guess at a circuit is the wrong-rule risk itself | Never for technical diagrams |
 
 ## Consequences
 
 **Accepted costs**
-- Each kind is code with tests: the prototype's three took 308 lines of JS together (`diagrams.mjs`, the free check
-  included). Lenses, a glass slab, a prism, a bar magnet, a straight wire and graphs remain; their effort is `UNVERIFIED`.
+- Each kind is code with tests: the prototype's three took 362 lines of JS together (`diagrams.mjs`, the free check
+  and unit tables included). Lenses, a glass slab, a prism, a bar magnet, a straight wire and graphs remain; their effort is `UNVERIFIED`.
 - The writer is held to the catalogue: a figure it lacks is left out, not improvised.
 - 7.1 ms of compile a figure (E4): 69 figures add about 0.49 s to a render, against today's 83-131 s for 300 pages
   (E10); `UNVERIFIED` inside the app's template until the `render` card measures it.
@@ -140,29 +159,38 @@ judge's to see: `diagrams`' tests prove each kind against textbook results (the 
   image (E6), but angles are not to scale.
 
 **Constraints this imposes**
-- No module but `diagrams` computes a diagram's geometry or facts; no module but `render` names Typst. `layout` and
-  `validator` call `diagrams`; nobody calls the image model for a kind in the catalogue.
+- No module but `diagrams` computes a diagram's geometry or facts or lists the kinds; no module but `render` names
+  Typst. `writer`, `layout` and `validator` call `diagrams`; nobody calls the image model for a kind in the catalogue.
 - **Draw once per version.** The solenoid's geometry took 88.6 ms (E6); a fit cycle renders up to 2 (n + 1) + 1 times
-  (E10). Recomputed per render, 69 such figures would cost 69 × 88.6 ms = 6.1 s a render. `layout` keeps each
-  drawing per diagram data for the job; the fit loop changes words, not diagram data.
-- The writer's diagram schema must pass `book-model.strictSchema` for the text AI's schema mode (ADR 0009). Whether that
-  mode accepts `oneOf` of `const`-tagged objects is `UNVERIFIED`; if not, the writer's copy is flattened and
-  `book-model.validate` holds the full shape.
+  (E10). Recomputed per render, 69 such figures would cost 69 × 88.6 ms = 6.1 s a render. So `diagrams.draw`
+  memoizes, inside `diagrams`, keyed by the canonical JSON of `(diagram, widthMm)`: a pure function, so a hit is
+  always right, needs no job id in `layout.compose`, and is shared safely within a process. Bound: least recently used,
+  **256 entries**; the largest drawing measured is 14,546 bytes as JSON (E12), so about 3.7 MB of JSON a process; the
+  in-memory size is larger by a factor not measured (`UNVERIFIED`). The fit loop changes words, not diagram data.
+- The writer's diagram schema, built from the catalogue, must pass `book-model.strictSchema` for the text AI's schema
+  mode (ADR 0009). Whether that mode accepts an `anyOf` of `const`-tagged kinds is `UNVERIFIED`; if not, the writer's
+  copy is flattened and `diagrams.validate` holds the full shape.
 - Labels stay text in the theme's font and the book's language, never drawn as shapes.
 
 **What follows (AC4). Named here, not seeded: the planner seeds code cards after acceptance.**
 - **Spec change**, one card, not yet carded (proposed `p2-f06-drawn-diagrams`): feature-06, technical diagrams are not
   images (never made by the image model, outside the tier's image count, not swapped); feature-05, an optional place
-  may hold a diagram figure whose caption states its numbers, and AC22's fill order counts images only; feature-04,
-  the two free checks and the facts in the judge's accuracy check; feature-07, the caption is editable, the diagram's
-  data is not (v1).
-- **Schema**: book-schema 1.2 as [The diagram data](#the-diagram-data), with fixtures; not yet carded.
-- **Module map**: a `diagrams` row (rank 0); `layout → diagrams` and `validator → diagrams` allowed; `RenderInput`
-  gains the `drawing` element; `render`'s element library draws four primitives. To the next module-map card.
-- **Code, after acceptance**: `diagrams` (the three kinds, the solenoid's lines closed, `widthMm` for narrow frames),
-  `layout` (the `drawing` element, tokens, the per-job keep), `render` (the Typst primitives; per-figure time measured
-  in the app's template), `writer` (catalogue and schema; whether a regeneration's prompt carries the facts is its plan's), `validator`
-  (free checks, facts to the judge).
+  may hold a diagram figure whose caption states its numbers, and AC22's fill order counts images only and skips a
+  place a diagram fills; feature-04, the two free checks, the facts in the judge's accuracy check, and **AC18's
+  outcome**: a part whose only failure after its last regeneration is its diagram passes with the diagram dropped and
+  `diagram-dropped` recorded; feature-07, the caption is editable, the diagram's data is not (v1).
+- **Schema**: book-schema 1.2 (minor) as [The diagram data](#the-diagram-data), with fixtures, and `DiagramFigure.caption`
+  in book-schema.md's editable-fields table; not yet carded.
+- **Module map**: a `diagrams` row (rank 1, may `import type` from `book-model`); `writer → diagrams`, `layout →
+  diagrams`, `validator → diagrams` allowed; `RenderInput` gains the `drawing` element; `render`'s element library
+  draws four primitives; `languages` gains unit words. To the next module-map card.
+- **Code, after acceptance**, each reader in the table above upgraded first: `diagrams` (the catalogue and its
+  version, the three kinds, the memo, the solenoid's lines closed, `widthMm` for narrow frames), `layout` (the
+  `drawing` element, tokens), `render` (the Typst primitives; per-figure time in the app's template), `validator`
+  (free checks, facts to the judge), `generation` (skip a section with a diagram when placing pictures; the drop and
+  its `diagram-dropped` record), `images` (nothing if `generation` passes it only the places left; else skip the
+  places a diagram fills), `languages` (unit words, English and Hindi first), and last `writer` (catalogue and schema;
+  whether a regeneration's prompt carries the facts is its plan's).
 - Which kinds come next is the curriculum's (`p2-q3`).
 
 ## Context
@@ -190,17 +218,19 @@ Owner autopilot: each is "owner-delegated 2026-12-30: recommended option", for t
 | O3 | Editing | Caption editable; data changed only by a rewrite (v1) | An editor for each kind's params |
 | O4 | First catalogue | The three prototyped kinds; next by curriculum | Launch with lenses, prism and graphs too |
 | O5 | Refused data | Rewrite, then leave the place empty and record it | Fail the book; or ask the image model |
+| O6 | Round 1 directions (schema shape, catalogue owner, AC18, unit words, memo) | As [The diagram data](#the-diagram-data), [Who owns the kinds](#who-owns-the-kinds), the memo above | 2.0 schema; `diagrams` below `book-model`; a cache passed by `generation` |
 
 ## Evidence
 
-Measurements: `prototypes/drawn-diagrams/` (README §Results), Typst 0.15.1, binary sha256 `a6fb5786…6b46`, stamp
-`2026-12-30T17:31:58.594Z`, 7 runs per document, load 9.9-10.8.
+Measurements: `prototypes/drawn-diagrams/` (README §Results), Typst 0.15.1, binary sha256 `a6fb5786…6b46`, timing
+stamp `2026-12-30T17:31:58.594Z`, 7 runs per document, load 9.9-10.8; colour, PNGs and sizes re-made at stamp
+`2026-12-30T17:49:16.653Z` (round 1 fixes; colour counts unchanged).
 
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
 | E1 | The demo book has no diagrams; the reference had 69; no check caught it | `prototypes/book-quality-review/README.md` I11 and §Goal of this card | 2026-12-30 |
-| E2 | Native shapes write DeviceCMYK only (40/31/68 `k`/`K`, 0 RGB, 0 ICC); SVG writes ICC-based sRGB only (40/59/68 `sc`/`scn`, `/N 3` profile, 0 CMYK); 69-figure book: 4,272 CMYK / 0 RGB against 3,996 sRGB | `results/colour.csv` by `check-pdf.py` via `bench.mjs` | 2026-12-30 |
-| E3 | Physics and fallbacks: six-position mirror table, convex mirror, 4 Ω / 1.5 A, solenoid north end both senses, centre/end field 1.895; unsupported kind and impossible data refused; caption check catches "25 cm" | `node --test test.mjs`: 6 pass; `results/facts.json` | 2026-12-30 |
+| E2 | Native shapes write DeviceCMYK only (40/31/68 `k`/`K`, 0 RGB, 0 ICC); SVG writes only ICC-based colour (40/59/68 `sc`/`scn`; one RGB `/N 3` and one Gray `/N 1` profile; 0 CMYK); 69-figure book: 4,272 CMYK / 0 RGB against 3,996 ICC-based | `results/colour.csv` by `check-pdf.py` via `bench.mjs` | 2026-12-30 |
+| E3 | Physics and fallbacks: the concave mirror's six positions (infinity, beyond C, at C, between C and F, at F, inside F), at F and at infinity also as drawn rays (parallel out; all through F), convex mirror, 4 Ω / 1.5 A, solenoid north end both senses, centre/end field 1.895; unsupported kind and impossible data refused; caption check catches "25 cm" and "25 सेमी", reads Devanagari digits and metres | `node --test test.mjs`: 9 pass; `results/facts.json`. The table is derived from the mirror formula; its match with the NCERT textbook's table is `UNVERIFIED` (official PDF not fetched) | 2026-12-30 |
 | E4 | Per figure in a 69-figure book: native 7.1 ms (0.631 s vs 0.141 s), SVG 2.1 ms (0.289 s); one-figure documents 0.029-0.041 s, an empty one 0.026 s | `results/timings.csv`, `results/summary.txt` by `summarise.mjs` | 2026-12-30 |
 | E5 | `प्रतिरोध R1` shaped by native `text`, mis-shaped inside SVG (Kohinoor Devanagari, by eye) | `results/png/hindi-labels-native.png`, `results/png/hindi-labels-svg.png` | 2026-12-30 |
 | E6 | Geometry medians: mirror 0.075 ms, circuit 0.037 ms, solenoid 88.6 ms; affine height scale | `results/geometry.csv`; `diagrams.mjs` `mirrorRays` | 2026-12-30 |
@@ -209,6 +239,8 @@ Measurements: `prototypes/drawn-diagrams/` (README §Results), Typst 0.15.1, bin
 | E9 | Image model limits: "may have difficulty placing elements precisely … in structured or layout-sensitive compositions"; "can still struggle with precise text placement" | https://developers.openai.com/api/docs/guides/image-generation §Limitations | 2026-12-30 |
 | E10 | App render of 300 pages 83-131 s; up to 2 (n + 1) + 1 renders an attempt; cause: whole input passed to every function | `adr/known-issues-adr.md` §ADR 0003 time per book, re-measured | 2026-12-30 |
 | E11 | Typst draws curves from `curve.move`, `curve.line` and Bézier segments | https://typst.app/docs/reference/visualize/curve/ | 2026-12-30 |
+| E12 | Drawing sizes as JSON: 2,023-13,605 bytes for the samples; largest of the 69 book figures 14,546, all 69 together 430,035 | `results/drawing-bytes.csv` by `build.mjs` | 2026-12-30 |
+| E13 | Today's readers of a section's `figure` | `git grep` on `ebook-app` `origin/master` `f8c2f1e`, the files and lines in the readers' table | 2026-12-30 |
 
 ## Revisit when
 
@@ -218,3 +250,4 @@ Measurements: `prototypes/drawn-diagrams/` (README §Results), Typst 0.15.1, bin
 - `p4-10`'s printers accept RGB, or the EPUB ADR wants vector figures: emit SVG from the same drawing for that file.
 - The curriculum (`p2-q3`) needs more than one figure a section, or figures in questions (O1).
 - A Typst upgrade (ADR 0003 Decision 8): re-run `bench.mjs` for colour and shaping before it merges.
+- The memo's hit rate or memory, measured in the worker, says 256 entries is wrong.

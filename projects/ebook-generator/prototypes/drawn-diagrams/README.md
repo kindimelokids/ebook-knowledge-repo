@@ -20,12 +20,13 @@ Typst 0.15.1 (`typst --version` = `typst 0.15.1 (9dfd3a08)`, binary sha256 `a6fb
 
 | # | Question | Typst's own shapes (chosen) | SVG made in code, embedded with `image()` | Source |
 |---|---|---|---|---|
-| R1 | Print colour (ADR 0003 D4: CMYK, no ICC) | **DeviceCMYK only**: 40, 31 and 68 `k`/`K` operators in the three figures, 0 RGB, 0 ICC profiles | **sRGB only**: 40, 59 and 68 `sc`/`scn` operators in an ICC-based space, 2 ICC profiles (one `/N 3`, RGB), 0 CMYK | `results/colour.csv` |
-| R2 | The same in a 69-figure book (text set in CMYK ink) | 4,272 CMYK operators, 0 RGB, 0 ICC | 1,104 CMYK (the text) and 3,996 sRGB (the figures), 2 ICC | `results/colour.csv`, rows `book-*` |
+| R1 | Print colour (ADR 0003 D4: CMYK, no ICC) | **DeviceCMYK only**: 40, 31 and 68 `k`/`K` operators in the three figures, 0 RGB, 0 ICC profiles | **ICC-based only**: 40, 59 and 68 `sc`/`scn` operators in ICC-based spaces, sRGB and ICC Gray (one RGB `/N 3` and one Gray `/N 1` profile), 0 CMYK | `results/colour.csv` |
+| R2 | The same in a 69-figure book (text set in CMYK ink) | 4,272 CMYK operators, 0 RGB, 0 ICC | 1,104 CMYK (the text) and 3,996 ICC-based (the figures), 2 ICC profiles (RGB, Gray) | `results/colour.csv`, rows `book-*` |
 | R3 | A Hindi label, `प्रतिरोध R1` (Kohinoor Devanagari) | Shaped: the conjunct and the vowel sign right | **Mis-shaped**: the halant shows and the `ो` sign breaks | `results/png/hindi-labels-native.png`, `results/png/hindi-labels-svg.png` (by eye) |
 | R4 | Time per figure inside a book (69 figures, the reviewed reference book's count) | **7.1 ms** a figure: 0.631 s against 0.141 s for the same text without figures | 2.1 ms a figure (0.289 s) | `results/summary.txt` (from `summarise.mjs`) |
 | R5 | Geometry in JS (`draw()`), median of 20 | mirror 0.075 ms, circuit 0.037 ms, solenoid **88.6 ms** (Biot-Savart, numerically) | the same code | `results/geometry.csv` |
-| R6 | Physics right | 6 of 6 tests pass: the concave mirror's six-position image table, the convex mirror, 2 + (6 ‖ 3) = 4 Ω at 6 V = 1.5 A, the solenoid's north end both ways and its centre/end field ratio 1.895 (ideal 2) | the same code | `node --test test.mjs` |
+| R6 | Physics right | 9 of 9 tests pass: the concave mirror's six positions (infinity, beyond C, at C, between C and F, at F, inside F), at F and at infinity also as drawn rays, the convex mirror, 2 + (6 ‖ 3) = 4 Ω at 6 V = 1.5 A, the solenoid's north end both ways and its centre/end field ratio 1.895 (ideal 2), the caption check in English and Hindi | the same code | `node --test test.mjs` |
+| R7 | Memory a kept drawing takes (JSON) | 2,023-13,605 bytes per sample; largest book figure 14,546; all 69 together 430,035 | the same drawings | `results/drawing-bytes.csv` (from `build.mjs`) |
 
 R4 in context: one app render of a 300-page Course book takes 83-131 s today (`adr/known-issues-adr.md` §ADR 0003 time
 per book, re-measured); 69 drawn figures add 69 × 7.1 ms = 0.49 s to a render (`UNVERIFIED` inside the app's template,
@@ -50,9 +51,11 @@ nature `real, inverted, diminished`, position `between F and C`. Three rays: par
 pole then reflected symmetrically; through F then parallel. They cross at A′, which the code places from the mirror
 formula. Output: ![concave mirror](results/png/concave-mirror-native.png)
 
-Time: one-figure document 0.033 s (native) / 0.029 s (SVG); geometry 0.075 ms. Two more positions are drawn by the same
-kind: object at F (rays leave parallel, `B, F` one label; `results/png/object-at-focus-native.png`) and inside F (virtual,
-erect image behind the mirror, dashed rays back to it; `results/png/object-inside-focus-native.png`).
+Time: one-figure document 0.033 s (native) / 0.029 s (SVG); geometry 0.075 ms. Three more positions are drawn by the
+same kind: object at infinity (`"objectDistanceCm": "infinity"`, `data/object-at-infinity.json`: four rays parallel to
+the axis, all reflected through F; `results/png/object-at-infinity-native.png`), at F (rays leave parallel, `B, F` one
+label; `results/png/object-at-focus-native.png`) and inside F (virtual, erect image behind the mirror, dashed rays back
+to it; `results/png/object-inside-focus-native.png`). Tests check the at-F and at-infinity drawings, not only their facts.
 
 ### 2. Series-parallel circuit (`data/series-parallel.json`)
 
@@ -97,7 +100,7 @@ drawn and no image is asked for.
 | `draw.typ` | Draws a drawing with Typst's own `curve`, `polygon`, `circle` and `text`, colours from a palette (`cmyk()` for print) |
 | `emit-svg.mjs` | The same drawing as SVG, for the comparison only |
 | `build.mjs` | Writes `out/` (git-ignored): facts, drawings, SVGs, one-figure documents, three 69-figure books |
-| `bench.mjs`, `summarise.mjs`, `check-pdf.py` | Time the compiles and the geometry, count colour operators and ICC profiles, write `results/` and the PNGs |
+| `bench.mjs`, `summarise.mjs`, `check-pdf.py` | Time the compiles and the geometry, count colour operators and ICC profiles by their component count (`/N` 1, 3, 4), write `results/` and the PNGs |
 | `test.mjs` | The physics and the fallbacks, against textbook results |
 
 A drawing is engine-neutral: millimetres, origin top-left, and four primitives, `line` (a polyline: width, dash),
@@ -110,8 +113,10 @@ Ray diagrams are drawn to scale along the axis; heights get their own scale so a
 affine, which keeps every line straight and every crossing where it is: the rays meet at A′ in the drawing because they
 meet there in the formula.
 
-**The free check** (`numbersNotInFacts`): every number with a unit (cm, Ω, V, A) in a caption or the sentence that cites
-the figure must be one the data or the facts hold, to 1%. "An object 30 cm from a concave mirror of focal length 10 cm
+**The free check** (`numbersNotInFacts(text, diagram, facts, unitWords)`): every number with a unit word in a caption
+must be one the data or the facts hold, to 1%. Unit words come from a per-language table (`UNITS.en`, `UNITS.hi`; in
+the app, `languages`), each mapped to a canonical unit and a factor; Devanagari digits are read as digits. "प्रतिबिंब 25
+सेमी पर बनता है" returns `["25 सेमी"]`; "फोकस दूरी १० सेमी है" and "0.3 मी" (30 cm) pass. "An object 30 cm from a concave mirror of focal length 10 cm
 forms an image 15 cm in front of it" passes; "The image forms 25 cm in front of the mirror" returns `["25 cm"]`
 (`test.mjs`, last test). It is a sketch of the check ADR 0014 gives `validator`, not that check.
 
@@ -124,7 +129,7 @@ Computer Modern, so `--ignore-system-fonts` holds.
 
 ```sh
 cd projects/ebook-generator/prototypes/drawn-diagrams
-node --test test.mjs                                    # physics and fallbacks: 6 pass
+node --test test.mjs                                    # physics, fallbacks, caption check: 9 pass
 node build.mjs                                          # out/ and results/facts.json
 mkdir -p /tmp/dd-fonts && ln -sf /System/Library/Fonts/Kohinoor.ttc /tmp/dd-fonts/
 TYPST=/path/to/typst FONT_DIR=/tmp/dd-fonts REPEATS=7 node bench.mjs   # appends timings, rewrites colour.csv, PNGs
@@ -132,6 +137,8 @@ node summarise.mjs 2026-12-30T17:31:58.594Z             # medians and per-figure
 ```
 
 `bench.mjs` appends a new stamp to `results/timings.csv` and `results/geometry.csv`; pass that stamp to `summarise.mjs`.
+The figures above are stamp `2026-12-30T17:31:58.594Z` (7 runs). Stamp `2026-12-30T17:49:16.653Z` (3 runs, after the
+round 1 fixes) re-made `colour.csv` (unchanged counts, new ICC columns) and the PNGs; its times are in the same CSVs.
 Times move with load: the colour counts, the shaping and the physics do not.
 
 ## Limits
@@ -144,6 +151,8 @@ Times move with load: the colour counts, the shaping and the physics do not.
 - Shaping (R3) is judged by eye on one label and one font; no native reader. Urdu labels were not tried.
 - The solenoid's outer lines leave the frame open rather than closing round; no arrow on the outer return. A textbook
   closes them; the `diagrams` module card should.
+- The textbook table the six positions are checked against is derived from the mirror formula; that it matches NCERT's
+  printed table is `UNVERIFIED` (the official PDF could not be fetched).
 - Three kinds only. Lenses, a glass slab, a prism, a bar magnet, a straight wire and graphs are not drawn here; how long
   each takes to write is `UNVERIFIED`.
 - Timings are on a loaded laptop (load 10); the server figure is `UNVERIFIED` (no `p4-07` run).
