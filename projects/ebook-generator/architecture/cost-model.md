@@ -17,8 +17,8 @@
 9. [Basic's image count and text budget](#basics-image-count-and-text-budget) — for ADR 0004's release bar
 10. [What the Phase 5 plans added](#what-the-phase-5-plans-added) — the picture rule per type, `p4-09`'s ceiling per type, downloads, regeneration, calibration
 11. [UNVERIFIED, and what settles each](#unverified-and-what-settles-each) (AC2)
-12. [Owner questions](#owner-questions) — delegated answers, for the `p4-12` bulk review; OQ4 flagged, not answered
-13. [What the quality checks add](#what-the-quality-checks-add) — feature-04's judge and book-wide checks per Course book: they break both prices
+12. [Owner questions](#owner-questions) — delegated answers, for the owner's next gate; OQ4 flagged, not answered
+13. [Quality checks](cost-model-quality-checks.md) — in a file of its own: feature-04's checks break N1, C8 and both prices; OQ4's options
 
 ## Answers
 
@@ -27,10 +27,10 @@
 | Basic (50 pages), text, at peak price | Measured **₹0.58-11.35**, mean ₹5.79. All chapters written: mean **₹7.45** (max ₹15.34). Planning figure C, with page fit at the measured writer bias and Hindi's word count: mean **₹10.98**, ₹0.58-17.27 ([§3](#text-per-book-per-tier-and-type)). **C is `UNVERIFIED` and not a ceiling**: 4 of 8 Basic books overshoot beyond the tested +25%, and fixing the chapters kept failing is not costed. Off-peak is half |
 | Premium (300 pages), text, at peak | Measured en ₹3.35-50.82, hi ₹6.01 and ₹62.00. All chapters: mean **₹40.85** (2 of 8 projected). Planning figure C: mean **₹58.11**, ₹3.35-89.70, `UNVERIFIED` as for Basic |
 | Standard | **Not priced**: its maximum length is not set (SPEC §Left to Phase 4). Text runs ₹0.14-0.22 a page in both measured tiers (B and C), so Standard at L pages ≈ L × that, `UNVERIFIED` |
-| Does N1 hold (≤ ₹10 to make a Basic book, text, images and rendering)? | **At peak, no**: the planning mean (₹10.98) is over ₹10 on text alone, and so are 5 of 8 types (both case books, both how-to, Hindi course). Off-peak, the mean is ₹5.49, and every type leaves room for at least 1 of the cheapest images |
-| Does the ₹20 Basic price hold? | **Locally, at the mean, yes**: ₹10.98 + ₹0.47 Razorpay fee leaves a 43% margin. **Hosted at 100 books a month, no**: the database's $25 a month alone is ₹23.4 a book ([§5](#per-book-per-tier)) |
+| Does N1 hold (≤ ₹10 to make a Basic book, text, images and rendering)? | **At peak, no**: the planning mean (₹10.98) is over ₹10 on text alone, and so are 5 of 8 types (both case books, both how-to, Hindi course). Off-peak, the mean is ₹5.49, and every type leaves room for at least 1 of the cheapest images. **With feature-04's quality checks, a paying Basic Course book misses N1 and C8 at peak and off-peak**: English ₹34.18 / ₹17.09, Hindi ₹64.29 / ₹32.15 on text and checks alone ([quality checks](cost-model-quality-checks.md)) |
+| Does the ₹20 Basic price hold? | **Locally, at the mean, yes**: ₹10.98 + ₹0.47 Razorpay fee leaves a 43% margin. **Hosted at 100 books a month, no**: the database's $25 a month alone is ₹23.4 a book ([§5](#per-book-per-tier)). **With the quality checks, no, even locally**: a paying Basic English Course book costs ₹34.18 to make at peak, a loss of ₹11.72 at ₹23 |
 | Prices the owner could set | Basic ₹23 at 50% margin on the planning mean, local, or ₹35 hosted at 1,000 a month. Premium ₹122 local, or ₹135 hosted at 1,000. Every option is in [§8](#prices-the-owner-could-set) |
-| Quality checks (feature-04 AC16, AC31-AC34, §I) | Add ₹29.77 (Basic en) to ₹557.86 (Premium hi) a Course book on D11's `v4-pro` judge, planning, `UNVERIFIED`: **neither ₹23 nor ₹122 is met**; flagged as OQ4 ([§13](#what-the-quality-checks-add)) |
+| Quality checks (feature-04 AC16, AC31-AC34, §I) | Add ₹29.77 (Basic en) to ₹557.86 (Premium hi) a Course book on D11's `v4-pro` judge, planning, `UNVERIFIED`: **N1, C8, ₹23 and ₹122 are all missed**, and OQ4's option (a) alone does not fix them. Closest without dropping a check: (a) with another company's cheap judge, Basic English ₹7.77 ([quality checks](cost-model-quality-checks.md), OQ4) |
 | Sign-up credit loop (f01 AC29) | Each loop is a free book: ≈ ₹11.28 at peak (Basic mean + one India code). Phone sign-ups are capped by L4 at ≈ ₹27,000 a day. **Google and email-link sign-ups have no cap.** A guard is needed. Recommended until one exists: sign-up credits set to 0 (OQ1, delegated) |
 
 ## Inputs
@@ -262,11 +262,11 @@ known-issues-architecture §4 finding 1); pictures at I14's ₹0.658 (cheap) and
 | Failure rate per book | no whole-book validator run on a cleared model | Phase 6/7 metering (F11 admin costs) |
 | GST on the sale | for an accountant | ADR 0001 AQ; owner |
 | Standard | maximum length not set | SPEC §Left to Phase 4; then L × the per-page figure, then one run |
-| Quality checks (§13) | modelled: answer sizes, entries, rewrites and catches not run | `quality-check-cost` L1-L3 ≈ $0.61 off-peak, ≈ $0.20 over the balance |
+| Quality checks (§13) | modelled: answer sizes, entries, rewrites and catches not run | `p4-measure-quality-check-cost.m1-live-runs` (L1-L3 ≈ $0.61 off-peak), after an owner top-up of ≈ $0.30 |
 
 ## Owner questions
 
-OQ1-OQ3 answered on the owner's autopilot, each **owner-delegated 2026-12-29: recommended option**, for `p4-12`.
+OQ1-OQ3 answered on the owner's autopilot, each **owner-delegated 2026-12-29: recommended option**, for the owner's next gate.
 
 - **OQ1 (AC4; F9 and F1).** "Each sign-up credit grant can be had again by deleting the account and signing up anew
   (f01 AC29). Phone sign-ups are capped by L4 at about ₹27,000 a day; Google and email are not capped. Do sign-up
@@ -283,18 +283,12 @@ OQ1-OQ3 answered on the owner's autopilot, each **owner-delegated 2026-12-29: re
   with the admin's per-book cost (F11) watched for the dear types (recommended)**; (b) per type and language; (c) per
   tier on the dearest type. (a) keeps the SPEC's three tiers and "about ₹20" for Basic. (b) adds price lines the SPEC
   does not have. (c) prices Basic at ₹36, against C8.
-- **OQ4 (flagged 2026-12-31, `p4-measure-quality-check-cost` AC3; not answered: each option changes a spec or a price).**
-  "The checks break both prices (§13). Which way?" **(a) Keep every check; a spec card makes AC32 linear (section
-  titles, one claims register) and puts AC33 in AC16's call; L1-L3 then measure (recommended)**; (b) raise the prices; (c) checks on `flash` locally, no paid tier until (a).
+- **OQ4 (flagged 2026-12-31, `p4-measure-quality-check-cost`; not answered: each option changes a spec, a price or a
+  target).** "The quality checks break N1, C8 and both prices. Which way?" Seven options, each with its effect on N1,
+  C8, ₹23 and ₹122, and the recommendation ((a) with another company's cheap judge; no paying tier until then), are
+  in [cost-model-quality-checks.md §4](cost-model-quality-checks.md#oq4-the-owners-question).
 
-## What the quality checks add
+## Quality checks
 
-`p4-measure-quality-check-cost`, 2026-12-31, Course books, modelled from measured inputs, no paid call, `UNVERIFIED`
-([README](../prototypes/quality-check-cost/README.md)). ₹ peak; writer `deepseek-flash`; judge `deepseek-v4-pro` (D11),
-`flash` in brackets (local only); planning rewrites (7 chapters and the contents per 8 chapters). **Flagged (AC3), not
-dropped:** AC32 alone breaks Premium (its input grows with chapters squared); the `v4-pro` judge breaks Basic. OQ4.
-
-| Course book | C | + checks, v4-pro (flash) | of which AC32, first pass | Make cost | ₹23 / ₹122 met? (₹22.46 / ₹119.12 after fee) | Minutes added |
-|---|---|---|---|---|---|---|
-| Basic en / hi | 4.41 / 16.14 | 29.77 (8.28) / 48.15 (13.80) | 7.22 / 11.87 | 34.18 / 64.29 | **No / No** (flash: 12.69 yes, 42% margin / 29.94 no) | 1.8 / 2.8 |
-| Premium en / hi | 48.82 / 75.70 | 363.38 (92.78) / 557.86 (144.35) | 149.23 / 237.26 | 412.20 / 633.56 | **No / No** (flash: no / no); off-peak halves and still misses | 7.5 / 11.0 |
+Moved to [cost-model-quality-checks.md](cost-model-quality-checks.md) (2026-12-31) so that both files stay within 300
+lines.

@@ -3,7 +3,7 @@
 No API call. Throwaway (card Out of scope). Every input is either measured in a committed run (p4-08 `ai-cost`,
 the demo physics book) or a token count of a file in this folder; see README §Method.
 
-  python3 model.py                 # writes results.csv, regens.csv, ac35-repeats.csv; prints the tables
+  python3 model.py                 # writes results.csv, regens.csv, levers.csv, ac35-repeats.csv
   python3 model.py calibrate DIR   # re-derives chars per token from p4-08's results/ (app branch card/p4-08-ai-cost)
 """
 import csv, json, math, os, re, sys, time
@@ -11,9 +11,12 @@ import csv, json, math, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 RS = 93.50  # ₹ per $: ECB 2026-12-28 via api.frankfurter.dev (cost-model I16)
 # $ per 1M tokens, peak (https://api-docs.deepseek.com/quick_start/pricing, read 2026-12-31): hit, miss, out
-PRICE = {"flash": (0.006, 0.30, 1.20), "pro": (0.044, 1.32, 3.96)}
+PRICE = {"flash": (0.006, 0.30, 1.20), "pro": (0.044, 1.32, 3.96),
+         # another company's cheap model, standard paid tier, no peak hours: https://aistudio.google.com/docs/pricing
+         # (read 2026-12-31): gemini-2.5-flash-lite, cached input 0.01, input 0.10, output 0.40
+         "lite": (0.01, 0.10, 0.40)}
 # seconds = a + b * output tokens, least squares over p4-08's calls.csv, thinking off (flash 1,021 calls; pro 3)
-SPEED = {"flash": (1.11, 0.00401), "pro": (0.93, 0.00969)}
+SPEED = {"flash": (1.11, 0.00401), "pro": (0.93, 0.00969), "lite": (1.11, 0.00401)}  # lite: flash's, UNVERIFIED
 # characters per token, measured in p4-08 (calibrate): English book JSON (write answers), judge answers (JSON)
 CPT = {"en_text": 4.538, "en_json": 3.816}
 HI_OVER_EN_JUDGE_OUT = 313 / 163  # p4-08 old judge: mean output tokens, Basic course hi / en (same prompt)
@@ -109,30 +112,49 @@ def secs(model, tout):
 ENT = {"J": 7 / 8, "C31": 2, "C32": 1 / 8, "C33": 3 / 8}
 
 
-def checks(bk, model, ent=ENT):
+TITLES_PER_CH = 57  # the physics contents page's text, 2,101 characters / 4.538 / 8 chapters
+NO_OPT = {"titles": False, "register": None, "merge33": False}
+# option (a) of cost-model OQ4: AC32 on section titles and one claims register of at most REGISTER tokens (UNVERIFIED
+# size), AC33 asked inside AC16's call
+REGISTER = 2000
+OPT_A = {"titles": True, "register": REGISTER, "merge33": True}
+
+
+def checks(bk, model, ent=ENT, opt=NO_OPT):
     """First pass, no failure. Returns {check: dict}."""
     n, ch, hi = bk["n"], bk["chapter"], bk["lang"] == "hi"
-    ef = E * (HI_OVER_EN_JUDGE_OUT if hi else 1)
     L = min(L_CAP, CLAIMS * (HI_OVER_EN_JUDGE_OUT if hi else 1))
+    contents32 = (n * TITLES_PER_CH * (HI_OVER_EN_JUDGE_OUT if hi else 1)) if opt["titles"] else bk["contents"]
+    lists = (lambda k: min(k * L, opt["register"])) if opt["register"] else (lambda k: k * L)
+    ef = E * (HI_OVER_EN_JUDGE_OUT if hi else 1)
     nums = bk["num"] if isinstance(bk["num"], list) else [bk["num"]] * n
     sm, sn = solver_tokens()
     fixed_j = P["judge"] + REGION + CONV + SYLLABUS / 2 + 60  # chapter's topics + unit topic names ~ half the list
     res = {}
-    j_in = [fixed_j + c for c in ch]; j_out = [CLEAN + ent["J"] * ef] * n
+    places = n * 14 * 6  # per chapter ~14 numbered places (5 sections, 5 MCQs, 3 QnA, worksheet) x ~6 tokens
+    m33 = (P["promise"] + places) if opt["merge33"] else 0
+    j_in = [fixed_j + m33 + c for c in ch]
+    j_out = [CLEAN + (ent["J"] + (ent["C33"] if opt["merge33"] else 0)) * ef] * n
     res["AC16 judge (new)"] = (j_in, j_out, "parallel", P["judge"] + REGION + CONV)
     res["AC31 contents"] = ([P["contents"] + CONV + SYLLABUS + REGION + bk["contents"]], [CLEAN + ent["C31"] * ef], "one", 0)
-    c_in = [P["contradiction"] + CONV + bk["contents"] + k * L + ch[k] for k in range(n)]
+    c_in = [P["contradiction"] + CONV + contents32 + lists(k) + ch[k] for k in range(n)]
     res["AC32 contradiction"] = (c_in, [L + 20 + ent["C32"] * ef] * n, "sequential",
-                                 P["contradiction"] + CONV + bk["contents"])
-    places = n * 14 * 6  # per chapter ~14 numbered places (5 sections, 5 MCQs, 3 QnA, worksheet) x ~6 tokens
-    res["AC33 promise"] = ([P["promise"] + places + c for c in ch], [CLEAN + ent["C33"] * ef] * n, "parallel",
+                                 P["contradiction"] + CONV + contents32)
+    if not opt["merge33"]:
+        res["AC33 promise"] = ([P["promise"] + places + c for c in ch], [CLEAN + ent["C33"] * ef] * n, "parallel",
                            P["promise"] + places)
     s_in = [P["solver"] + CONV + c * 0.9 + 40 for c in ch]  # chapter without its key (~10%), items by id
     s_out = [20 + bk["mcq"] * sm + nums[i] * sn for i in range(n)]
     res["AC34 solver"] = (s_in, s_out, "parallel", P["solver"] + CONV)
     out = {}
     # UNVERIFIED lever: the prefix every call of a check shares (prompt, conventions, ...), a cache hit after call 1
+    if opt["merge33"]:
+        res["AC33 promise"] = ([], [], "parallel", 0)
     for k, (tin, tout, how, pre) in res.items():
+        if not tin:
+            out[k] = {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "usd_cached": 0.0, "sec": 0.0, "per_call_in": 0,
+                      "per_call_out": 0}
+            continue
         t = [secs(model, o) for o in tout]
         wall = sum(t) if how == "sequential" else (t[0] if how == "one" else math.ceil(len(t) / WORKERS) * max(t))
         out[k] = {"calls": len(tin), "in": sum(tin), "out": sum(tout), "usd": sum(usd(model, a, b) for a, b in zip(tin, tout)),
@@ -147,7 +169,7 @@ def checks(bk, model, ent=ENT):
     return out
 
 
-def regen_cost(bk, model, c, regens):
+def regen_cost(bk, model, c, regens, opt=NO_OPT):
     """regens: {"J": k, "C32": k, "C33": k, "C34": k, "contents": k}. Writer on flash; re-checks per AC38/D18."""
     n = bk["n"]
     w = usd("flash", bk["writer_in"] + 3 * E, bk["writer_out"])
@@ -156,7 +178,10 @@ def regen_cost(bk, model, c, regens):
     sec = {k: secs(model, c[k]["per_call_out"]) if c[k]["calls"] else 0 for k in c}
     J, C32, C33, C34 = "AC16 judge (new)", "AC32 contradiction", "AC33 promise", "AC34 solver"
     # a chapter re-checked by AC32 after the check ran is compared with every other chapter's list (AC32)
-    c32_full = usd(model, P["contradiction"] + CONV + bk["contents"] + (n - 1) * min(L_CAP, CLAIMS) +
+    hi = HI_OVER_EN_JUDGE_OUT if bk["lang"] == "hi" else 1
+    cont = n * TITLES_PER_CH * hi if opt["titles"] else bk["contents"]
+    others = (n - 1) * min(L_CAP, CLAIMS)  # English list size, Hindi too: understates Hindi rewrites by <= 1.4%
+    c32_full = usd(model, P["contradiction"] + CONV + cont + (min(others, opt["register"]) if opt["register"] else others) +
                    sum(bk["chapter"]) / n, c[C32]["per_call_out"])
     cost = {"J": w + per[J], "C32": w + per[J] + c32_full, "C33": w + per[J] + c32_full + per[C33],
             "C34": usd("flash", bk["writer_in"] / 4, bk["writer_out"] / 4) + per[J] + per[C34],
@@ -181,6 +206,43 @@ def scenarios(bk):
         # AC18's cap: every chapter regenerated twice and the contents twice, the dearest way (after AC33)
         "cap": {"J": 0, "C32": 0, "C33": 2 * n, "C34": 0, "contents": 2},
     }
+
+
+# ---- OQ4: option (a) and the further levers, planning scenario ---------------------------------------------------
+C_TEXT = {"course-workbook-basic-en": 4.41, "course-workbook-basic-hi": 16.14, "course-workbook-premium-en": 48.82,
+          "course-workbook-premium-hi": 75.70}  # cost-model §3, C at peak
+
+
+def added(bk, model, opt, sample=1.0):
+    """₹ added at peak, planning: first pass + rewrites; AC32 and AC34 (and their rewrites) on a share `sample`."""
+    c = checks(bk, model, opt=opt)
+    rg = dict(scenarios(bk)["planning"])
+    if opt["merge33"]:  # AC33's failures surface in AC16's call: a rewrite there costs as one after AC16
+        rg["J"] += rg["C33"]; rg["C33"] = 0
+    rg["C32"] *= sample
+    u, _, _ = regen_cost(bk, model, c, rg, opt)
+    first = sum(v["usd"] * (sample if k in ("AC32 contradiction", "AC34 solver") else 1) for k, v in c.items())
+    return (first + u) * RS
+
+
+def levers():
+    rows = []
+    for bk in finance_books() + [physics_book(60)]:
+        v = [("spec as written, v4-pro", added(bk, "pro", NO_OPT)),
+             ("(a), v4-pro", added(bk, "pro", OPT_A)),
+             ("(a), v4-pro, AC32 and AC34 on half the chapters", added(bk, "pro", OPT_A, 0.5)),
+             ("(a), flash (the writer's model)", added(bk, "flash", OPT_A)),
+             ("(a), flash + v4-pro re-run of 25% of the calls", added(bk, "flash", OPT_A) +
+              0.25 * sum(x["usd"] for x in checks(bk, "pro", opt=OPT_A).values()) * RS),
+             ("(a), gemini-2.5-flash-lite (another company)", added(bk, "lite", OPT_A))]
+        for name, rs in v:
+            off = rs if "lite" in name else rs / 2  # lite has no off-peak price; overstated slightly (its rewrites)
+            ct = C_TEXT.get(bk["book"])
+            rows.append({"book": bk["book"], "variant": name, "rs_added_peak": round(rs, 2), "rs_added_offpeak": round(off, 2),
+                         "make_text_peak": round(ct + rs, 2) if ct else "", "make_text_offpeak": round(ct / 2 + off, 2) if ct else ""})
+    with open(os.path.join(HERE, "levers.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    return rows
 
 
 # ---- AC35, the free check, run for real on the demo physics book ------------------------------------------------
@@ -228,6 +290,7 @@ def main():
         with open(os.path.join(HERE, name), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rs[0]))
             w.writeheader(); w.writerows(rs)
+    levers()
     rep, dt = ac35()
     with open(os.path.join(HERE, "ac35-repeats.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["sentence_normalised", "chapters"])

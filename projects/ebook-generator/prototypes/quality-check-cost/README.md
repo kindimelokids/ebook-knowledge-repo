@@ -11,7 +11,7 @@
 1. [Answers](#answers) — read first
 2. [Per check, per book (AC1)](#per-check-per-book-ac1)
 3. [Rewrites caused, and the total per book](#rewrites-caused-and-the-total-per-book)
-4. [Against the tier prices (AC3)](#against-the-tier-prices-ac3)
+4. [Against N1, C8 and the tier prices (AC3)](#against-n1-c8-and-the-tier-prices-ac3)
 5. [Which of I1-I12 each check catches (AC2)](#which-of-i1-i12-each-check-catches-ac2)
 6. [Method and the arithmetic](#method-and-the-arithmetic)
 7. [Levers, not tested](#levers-not-tested)
@@ -32,7 +32,8 @@ tier when the writer is `deepseek-flash`. "`flash`" = the checks on the writer's
 | Which check costs most? | **AC32, the contradiction check**: each chapter's call carries the whole contents and every earlier chapter's claims list, so its input grows with chapters squared. On Premium English it is 1.16 million input tokens, **₹149 of the first pass's ₹238** |
 | Minutes added? | Basic **1.3-2.8**, Premium **5.8-11.0** (planning), most of it AC32, which runs chapter after chapter. The demo physics book took 63 s to write and render (`inputs/physics-demo-run.json`). Long-input prefill is not in these figures |
 | Rewrites caused? | Planning: **7 chapter rewrites and 1 contents rewrite per 8 chapters** (AC16 4, AC32 1, AC33 2, AC34 0). `p4-08`'s old judge caused 8 in 305 |
-| Do the tiers still meet ₹23 and ₹122? | **No, with the `v4-pro` judge, on any scenario: flagged for the owner** ([§4](#against-the-tier-prices-ac3)). Basic English Course costs ₹34.18 to make against ₹22.46 left after the fee; Premium English ₹412 against ₹119. Even on `flash`, Premium loses and Basic Hindi loses |
+| Do N1, C8 and the prices still hold? | **No, with the `v4-pro` judge, on any scenario: flagged for the owner** ([§4](#against-n1-c8-and-the-tier-prices-ac3)). A paying Basic Course book misses N1 and C8 (≤ ₹10 to make) at peak and off-peak: English ₹34.18 / ₹17.09, Hindi ₹64.29 / ₹32.15, before any picture. It also misses ₹23 (₹22.46 after the fee); Premium English costs ₹412 against ₹119. Even on `flash`, Premium loses and Basic Hindi loses |
+| Does OQ4's option (a) fix it? | **No**: Basic English ₹27.18 / ₹13.59, Premium English ₹243.55 / ₹121.78. Closest to N1 without dropping a check: (a) with another company's cheap judge, Basic English ₹7.77 / ₹5.57 ([cost-model-quality-checks.md §3](../../architecture/cost-model-quality-checks.md#option-a-and-the-further-levers), `levers.csv`) |
 | Which issues does each check catch? | **By design** I1, I2, I3, I4, I5, I6, I8, I12 each have a check that names them in its must-fail cases; I7 and I11 have none; I9 is listed by AC35 (run here: found in all 8 chapters) but fails nothing; I10 has nothing to catch. **Caught on a model: not run, `UNVERIFIED`** |
 | Spend for this card | **$0.00**. Settling the live-only numbers on the three physics books costs ≈ **$0.61 off-peak** with the `v4-pro` judge, more than the $0.43 balance ([§9](#live-runs-that-settle-each-number)) |
 
@@ -101,7 +102,7 @@ One rewrite costs, `v4-pro`: ₹0.80 (physics 60) to ₹1.82 (Premium hindi) aft
 difference being AC32's re-check against the whole book. The planning rate is one book's issues scaled by chapters:
 `UNVERIFIED`.
 
-## Against the tier prices (AC3)
+## Against N1, C8 and the tier prices (AC3)
 
 Make cost = `cost-model.md` C (text, peak, the old judge in it) + the checks added (planning, peak). After Razorpay's
 2.36% fee, ₹23 leaves **₹22.46** (₹10.96 at the 50% margin G5 priced on) and ₹122 leaves **₹119.12** (₹58.12).
@@ -115,10 +116,12 @@ Make cost = `cost-model.md` C (text, peak, the old judge in it) + the checks add
 
 - **Low scenario** (almost no rewrites), `v4-pro`: Basic English ₹23.28 (−₹0.82), Premium English ₹288 (−₹169): still no.
 - **Off-peak** halves every figure: Basic English ₹17.09, a 23% margin; Premium English ₹206: still a loss.
+- **N1 and C8** (a Basic book costs at most ₹10 to make, text, images and rendering; the owner kept N1 on 2026-12-29,
+  HANDOFF G3): **missed at peak and off-peak** by every paying Basic Course book above, on text and checks alone.
 - **The checks that break a price, flagged for the owner (AC3), not dropped:** AC32 breaks Premium on its own
   (₹149 English, ₹237 Hindi on `v4-pro`, first pass, against ₹122); D11's `v4-pro` judge breaks Basic (AC16, AC33,
-  AC34 and AC32 together ₹18.68 on the English book, first pass). Owner question OQ4 in cost-model §12,
-  figures in [§13](../../architecture/cost-model.md#what-the-quality-checks-add).
+  AC34 and AC32 together ₹18.68 on the English book, first pass). Owner question OQ4, its seven
+  options against N1, C8 and both prices, and option (a)'s figures: [cost-model-quality-checks.md](../../architecture/cost-model-quality-checks.md).
 - Only Course books were modelled. The checks run on every type (AC16, AC31-AC34; AC43 and AC46 on every book):
   the other types' figures are not modelled.
 
@@ -168,7 +171,9 @@ tokens, contents 348, contradiction 311, promise 210, solver 192); `samples/`: t
 sheet 173, a syllabus list of Units III and IV written as a stand-in of the official one's shape 703, one error entry
 125 (mean over 4 written answers holding 8 entries, for I1, I2, I3, I6, I8), a judge answer with no entry 26, chapter 1's claims list **306** (AC32
 caps it at 400), a solver answer 8 per MCQ and 19 per numerical. Assumed, not counted: AC33's list of numbered places,
-14 a chapter × 6 tokens; AC34's chapter without its key, 90% of the chapter.
+14 a chapter × 6 tokens; AC34's chapter without its key, 90% of the chapter. **The finance books reuse the physics
+conventions, the India region sheet and the physics syllabus stand-in** (about 1,400 tokens a call): their AC16, AC31
+and AC34 inputs are not like for like with a live finance run.
 
 **Per call**: $ = (miss × miss price + out × output price) / 10⁶, no cache hit (`p4-08`'s 43 judge calls of one book,
 sharing a 215-token prompt, had 0 hits). AC16's input = prompt + region + conventions + half the syllabus list + 60 +
@@ -191,9 +196,12 @@ Each is `UNVERIFIED`; none was run. Figures are Premium English, `v4-pro`, first
 | AC32 given the contents' section titles only, not their lines (the contents page is 57 tokens a chapter, not 335) | AC32 ₹149 → ≈ ₹80 | spec change to AC32 |
 | AC32 compares each chapter with the conventions and one book-wide claims register of fixed size, not every earlier list | removes the k × 306 term (−₹37), adds 45 × the register's size | spec change; the conventions already hold most sign rules, units and formulas |
 | AC33 asked inside AC16's call (as §I did for AC40-43) | saves AC33's chapter input: ≈ −₹18 | spec change |
-| Each check's shared prefix a cache hit after call 1 | ₹238 → ₹125 (`results.csv` column) | DeepSeek caches a prefix "fully matched" to a stored unit (https://api-docs.deepseek.com/guides/kv_cache, read 2026-12-31); `p4-08` saw no hit on its judge's shared prompt |
+| Each check's shared prefix a cache hit after call 1 | ₹238 → ₹123.65 (`results.csv`, `rs_peak_prefix_cached`, summed) | DeepSeek caches a prefix "fully matched" to a stored unit (https://api-docs.deepseek.com/guides/kv_cache, read 2026-12-31); `p4-08` saw no hit on its judge's shared prompt |
 | Off-peak only | × 0.5 | peak is 35 of 168 hours (cost-model I4) |
-| Another company's cheaper judge | unknown | no other provider's key yet (owner, 2026-12-28) |
+| Another company's cheaper judge | with (a), planning: Premium English ₹25.93 added (`levers.csv`) | `gemini-2.5-flash-lite` list price; no key yet (owner, 2026-12-28); whether it passes AC16c is unknown |
+
+OQ4's option (a) is the first three rows together (claims register at most 2,000 tokens, `UNVERIFIED`); `levers.csv`
+computes it and the further levers per book, planning scenario, with their rewrites.
 
 ## Spend (AC4)
 
@@ -208,7 +216,7 @@ Costs below are this model's planning figures, off-peak (billed), `v4-pro` judge
 | **L1**: every check on the demo physics book as it is (8 chapters), with the rewrites they cause | AC2 for every AI check (which of I1-I12 each catches); AC1 at 60 pages: real answer sizes, entries, rewrites, seconds | ≈ **$0.15** (₹27.54 peak; $0.09 if stopped before rewrites) |
 | **L2**: write a 24-page physics book with every check and its rewrites | AC1 at 24 pages | ≈ $0.06 |
 | **L3**: the same at 120 pages | AC1 at 120 pages; AC32's growth with chapters; prefill time on long inputs | ≈ $0.40 |
-| L1-L3 together | AC1-AC3 measured | ≈ **$0.61**: more than the $0.43 balance. **Owner: ≈ $0.20 more is needed, $0.30 with margin** (AC4). On `flash` alone the three cost ≈ $0.21, but measure the local judge, not D11's |
+| L1-L3 together, card `p4-measure-quality-check-cost.m1-live-runs` | AC1-AC3 measured | ≈ **$0.61**: more than the $0.43 balance. **Owner: ≈ $0.20 more is needed, $0.30 with margin** (AC4). On `flash` alone the three cost ≈ $0.21, but measure the local judge, not D11's |
 | L4: one Premium English book, 45 chapters | the Premium row | ≈ $2.10: not before AC32 is changed |
 | L5: AC16c and AC36's planted-error samples | each check's recall and false alarms | the owner's spend before a tier opens (cost-model §10 row 12) |
 
@@ -218,8 +226,9 @@ Costs below are this model's planning figures, off-peak (billed), `v4-pro` judge
 
 | File | Holds |
 |---|---|
-| `model.py` | The model and AC35; `python3 model.py` rewrites the three CSVs; no API call |
+| `model.py` | The model and AC35; `python3 model.py` rewrites the four CSVs; no API call |
 | `results.csv` | Per book, per judge model, per check: calls, tokens in and out, ₹ peak, ₹ with prefix cached, wall seconds |
+| `levers.csv` | Per book: OQ4's option (a) and each further lever, ₹ added and make cost, peak and off-peak |
 | `regens.csv` | Per book, judge model and scenario: rewrites, ₹ for them, ₹ and minutes added in total |
 | `ac35-repeats.csv` | AC35 run on the physics book: each repeated sentence of 6+ words and its chapters |
 | `prompts/` | The five checks' prompts, written from feature-04 AC16, AC31-AC34 and §I |
