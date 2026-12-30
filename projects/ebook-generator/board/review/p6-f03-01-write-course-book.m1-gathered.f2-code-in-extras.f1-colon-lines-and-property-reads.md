@@ -123,7 +123,22 @@ Notes:
 - `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0; the chain does not merge this round.
 ````
 
-- Round 2: pending — fresh
+- Round 2: FAIL (fresh reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/program-code.ts:118-123 (`isCodeHeader`: no function word plus `STRONG_MARK` makes the whole head code), :89-90 (`STRONG_MARK`), :153 (the whole head is replaced by `literalsIn(body)`) | **Round 1 High 1 is still open in another form: English pseudocode with an operator in it is dropped whole.** If a head has no word from the 20-word function-word list and contains any strong mark (`< > = !`, `name(`, `_`, CamelCase, `x-1`), every word in it is dropped. That includes the English words around the code token. The direction says "Each piece is dropped only as the code token, never the English around it", and these lines are not Python. Some of this is a regression from the head round 1 graded: the 3-words-in-a-row guard at d2add99 was replaced by the function-word test. | I tested a Hindi book (`script: Deva`) through the writer, using `chapterCalls`/`withExtras`. **(1) Worksheet:** title "छद्म कोड अभ्यास", instructions "हर पंक्ति को पायथन में लिखें।", items `if marks >= 33, print pass:`, `if marks < 33, print fail:`, `while count < 10, keep adding numbers:`, `if age >= 18, allow vote:`, `if temperature > 40, show warning:`, `else:`. At 9c37d57 it is accepted in 1 call; at 9cac5f9 (the chain tip) it is refused ("extras.worksheet is not in Hindi"). **(2) MCQs:** 5 Hindi questions (e.g. "पास होने की शर्त कौन सी है?") whose options are those lines, plus `if password != saved password, show error:`. Accepted in 1 call at head, refused at 9cac5f9. Single texts that lose every letter at head: `while count < 10, keep adding numbers:` 27→0 (d2add99 kept 22), `while balance > 0, keep spending money:` 29→0 (d2add99 kept 22), `if score is less than 0, print error():` 27→0 (d2add99 kept 22), `if age > 18 then print adult:` 19→0, `if possible, use print():` 18→0, `with YouTube videos:` 17→0, `if PowerPoint is open:` 18→0, `for class-10 students:` 16→0. The result is a Hindi book that ships an English pseudocode worksheet or English MCQ options, which is the defect this chain exists to refuse. |
+
+Notes:
+- `tsc` exit 0 at bc5650d and 9c37d57. `test/writer.test.ts` 109/113 at bc5650d (4 new tests fail), 113/113 at head. Diff 9cac5f9..head touches only program-code.ts and writer.test.ts; tests (f07a052, e780beb, bc5650d) before code (9c37d57).
+- High 1 as written is fixed: 62 new lowercase English heads with no operator are counted whole, except the recorded "exactly a Python shape" class. Realistic extras still accepted (`else:`, `for i in range(3):`, `except ValueError:`, `if x > 5:`, `arr.length`, `Math.PI`, `a === b`, `a || b`, `x == 5`). Low 2 holds. Titles, headings, running text unchanged; checks.ts unchanged apart from the `CODE_GROUPS` hook.
+- Residual risks (not findings): the shape limit is wider (`if time in hand:`, `while mother in kitchen:`, `for fun in summer:`, `class Monitor:` lose 10-20 letters each); 5 MCQs of only short markless heads (`while items:`, `if done:`) are refused, as at 9cac5f9, and repeated refusal ends in `WriterError invalid-answer` (Medium at most).
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0.
+- Depth 2: this FAIL goes to `split.sh --accept`.
+````
 
 ## Handoff log
 
