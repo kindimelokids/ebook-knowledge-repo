@@ -4,13 +4,16 @@ title: "A script check for the tests/PENDING rule, and reviewer-code.md's two ch
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [factory/scripts/tests/pending-rule.sh, factory/agents/reviewer-code.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m2-gathered]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T16:14:48+0530
+branch: 
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer.m1-gathered — the tests/PENDING check and reviewer-code.md
@@ -71,3 +74,4 @@ gates, does not ask for it. This card closes both. `reviewer-code.md` is held by
 
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: seeded from round 1 findings 3 and 4 of `p0f-63-test-first-branches-merge-with-implementer` (the script check AC5 asked for, and the reviewer-code.md checklists). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: AC4-AC6 added from round 2 findings 1-3 of `p0f-63-test-first-branches-merge-with-implementer` (PASS), on the coordinator's instruction.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
