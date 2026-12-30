@@ -4,7 +4,7 @@ title: "Refund suite: alert-once checks, the nudge count, the reissue trigger, t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests]
 milestone: C
@@ -162,3 +162,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run https://github.com/kindimelokids/ebook-app/actions/runs/52753573912 (`1b98650`): success (type check, `npm test`, build). Released to review/ for round 2; not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 2). round 2: High 1 fixed, Medium 2 folded; CI run 52753573912 success
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52753573912. `merge-card.sh p6-f09-01-refund-tests.m1-gathered` with `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied and `--suite 'npx tsc --noEmit'`: exit 0, merged and pushed as app master `9744ac047da205a95cf24cc2c3780688e5c75f0e`; the `tests/f09-refund` line of `tests/PENDING` in place. HANDOFF Decisions refund-suite row gains "oldest refused row = earliest refund-row `created_at`" (owner-delegated).
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to done/. round 2 PASS
