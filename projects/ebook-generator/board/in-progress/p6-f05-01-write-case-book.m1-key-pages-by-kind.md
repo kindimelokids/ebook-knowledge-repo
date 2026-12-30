@@ -36,8 +36,8 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 
 ## Acceptance criteria
 
-- [ ] AC1 — The answer key of a case book with MCQs only, and with QnA only, is measured by page-fit's method (`prototypes/page-fit/README.md` §How it was measured, §AC1: the key's extent read from probes, in pages of the text area, per chapter), and the rows are committed beside page-fit's other case-book rows.
-- [ ] AC2 — `writer/case-plan.ts` plans the key from the measured row for the extras ordered (MCQs only, QnA only, both), and a test in `test/writer-case.test.ts` shows the plan within N to N+2 for N = 24, 50 and 300 with MCQs only and with QnA only, by the test's own count from the committed rows.
+- [x] AC1 — The answer key of a case book with MCQs only, and with QnA only, is measured by page-fit's method (`prototypes/page-fit/README.md` §How it was measured, §AC1: the key's extent read from probes, in pages of the text area, per chapter), and the rows are committed beside page-fit's other case-book rows.
+- [x] AC2 — `writer/case-plan.ts` plans the key from the measured row for the extras ordered (MCQs only, QnA only, both), and a test in `test/writer-case.test.ts` shows the plan within N to N+2 for N = 24, 50 and 300 with MCQs only and with QnA only, by the test's own count from the committed rows.
 
 ## Files to load
 
@@ -56,7 +56,36 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-31, 0 items fixed. Full suite: GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52851628635 on `157600a`, Success (tsc, `npm test`, build). `test/book-schema-copy.test.ts` fails locally only (knowledge repo's schema 2.0 against the app's 1.1; fixed by `p6-f05-12`; not this card's, not run, not touched). `pending-rule.sh` exits 0; this card is on no `tests/PENDING` line.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-01-write-case-book.m1-key-pages-by-kind at `157600a` (base `ab55a0d`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 12 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 6 file(s), 6 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | knowledge repo `5751b22c`: `projects/ebook-generator/prototypes/page-fit/ac1_key_by_kind.csv` (6 rows) beside `ac1_extras.csv`, README §AC1 (case-book row and its paragraph, header, §Files). Page-fit's own method: `measure_ac1.py` section C's case book (6 chapters of 4 cases), each chapter's key cut to the sample's `<h3>` + `.mc` row (MCQs only) or `<h3>` + `<p>` answers (QnA only), extent between the `key` probes in pages of the text area, Chrome 159.0.8154.113 headless on this machine, 2026-12-31, no AI. MCQs only 0.431 pages (0.07 a chapter), QnA only 0.698 (0.12), both 0.86 (0.14, repeats `ac1_extras.csv` exactly); at 38 chapters 2.716, 4.578, 5.506: 0.07, 0.12, 0.14 again | yes |
+  | AC2 | `test/writer-case.test.ts:330-349` `AC2: <N> pages with MCQs only` and `with QnA only`, N = 24, 50, 300 (medical and general), each `within N to N+2` and N or N+1 by the test's own `pagesOf` with `KEY_PAGES` from the committed rows (`:308-314`, `:321-324`); 3 of them failed at the base (`2bdb02a`, 300 pages: 298 planned). Code `src/modules/writer/case-plan.ts:11-12, 35-39` (`157600a`). Sweep (scratch, not committed): N 12-300 × K 1-45 × 32 extras sets × tick, 832,320 plans, never null, every one N or N+1 by the test's count. And `test/writer-case.test.ts:352` m1 AC2: the answer key is planned by the extras it answers: 300 pages in 38 chapters keep 3 key pages for MCQs only, 5 for QnA only (pass, 2bdb02a) | yes |
+
+  ```
+  pre-review p6-f05-01-write-case-book.m1-key-pages-by-kind: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-01-write-case-book.m1-key-pages-by-kind
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (2bdb02a) precedes the first commit that touches src/ (157600a)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 6 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 12 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-01-write-case-book.m1-key-pages-by-kind: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -68,3 +97,6 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: AC1 commits measured rows under `projects/ebook-generator/prototypes/page-fit/` (knowledge repo), which `modules:` (as the coordinator set it) does not name; the coordinator may add that path before a claim.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `157600a`: OK, all checks passed; the card's tests 6 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m1-key-pages-by-kind` (base `ab55a0d`, head `157600a`; tests `2bdb02a`, code `157600a`); measured rows in knowledge repo `5751b22c`. The measuring script (`measure_key_kinds.py`, page-fit's `pf/` on `card/p4-03-page-fit.m2-gathered`) was run from a scratch copy and not committed (no code in this repo; the app's prototype folder is outside `modules:`); README §AC1 gives its recipe. Choices, owner-delegated 2026-12-31: recommended option: rows in a new `ac1_key_by_kind.csv`, not appended to round 1's `ac1_extras.csv` (its rows stay round 1's own, as §Re-run it says); per chapter rounded to the hundredth from 6 chapters, page-fit's convention (QnA only 0.1164 → 0.12; 38 chapters gave 0.1205, the same 5 pages at ceil). README held at 300 lines by joining header lines.
+  **Residual risks:** the sample's answer key prints MCQ letters only, no explanation; the case writer requires each MCQ's explanation (parent's AC3), so if `layout` prints explanations in the key, an MCQ key is longer than measured and the plan short by up to its difference (not this card's: `layout`). English case page only, as page-fit (Hindi key unmeasured). Paid calls: none. Keys: none read.
