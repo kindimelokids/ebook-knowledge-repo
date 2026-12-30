@@ -4,14 +4,14 @@ title: Cut a simple code card's claim-to-done time from ~45 min to 15-20 min, wi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/pre-review.sh, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/, factory/standards/definition-of-done.md, factory/standards/review-loop.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/templates/task-card.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-30T20:05:08+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -107,3 +107,4 @@ refund and deletion cards keep `xhigh` review.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator, owner's word "Seed the card"): seeded from the card
   timeline measured in chat. Large for one card: if the author finds it over `task-sizing.md`'s limit, split AC1-AC3
   (scripts) from AC4-AC5 (review tiers, claim check) before starting. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
