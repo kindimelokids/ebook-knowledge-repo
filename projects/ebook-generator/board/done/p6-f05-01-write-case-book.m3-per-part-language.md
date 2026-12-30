@@ -4,7 +4,7 @@ title: "A case's seven parts are language-checked as one group, so one part whol
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
@@ -125,3 +125,4 @@ Round 1 follow-up (coordinator 2026-12-31): Medium 1 filed verbatim as `todo/p6-
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `3aa57c5`: OK, all checks passed; the card's tests 6 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m3-per-part-language` (tests `f5ea35a`, code `3aa57c5`). `caseGroups` judges the title and each of the seven parts as its own group, `<slot> part`, so the re-ask reads "the treatment part is not in Hindi: write all of it in the Devanagari script"; the slot names are those the case prompt already uses. The per-text rules (code-like tokens, short bracketed Latin after Devanagari, quotes) are Course's, unchanged. Residual risks: a part that is short (Diagnosis or Follow-up, 2 lines) is now judged alone, so a short Hindi part holding a long Latin drug name not in brackets could be refused where it passed before; each re-ask is metered and bounded (3 answers). Paid calls: none. Keys: none read. CI run 52862859302 Success.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book.m3-per-part-language head 3aa57c5; CI run 52862859302 Success
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; 1 follow-up
