@@ -4,7 +4,7 @@ title: "Render a 300-page book in well under a minute: pass Typst's element func
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: High
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
@@ -14,7 +14,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T21:19:07+0530
 branch: card/p4-render-speed-theme-dict
-review_round: 0
+review_round: 1
 review_lines: 1
 ---
 
@@ -117,3 +117,4 @@ option, the coordinator asked for the baselines as tests). `typst eval` is now a
   pinned to this Mac's fonts (owner-delegated 2026-12-30: recommended option). Next: review; after a PASS, merge with
   `merge-card.sh`. Not done here (other modules or documents): `known-issues-adr.md` §ADR 0003 time per book still says the
   faster render is a follow-up; the flaky `test/pg-shared.test.ts` Medium 2 (CI run 63): no new card, as `p6-f02-shared-test-postgres.m2-gathered` (in progress) owns that file; reported to the coordinator.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). app 452312a; CI run 69 Success; 16/16 PDFs byte-identical; 302 pages 8-12% of parent
