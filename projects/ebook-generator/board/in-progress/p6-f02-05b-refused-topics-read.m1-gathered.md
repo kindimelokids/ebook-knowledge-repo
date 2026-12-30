@@ -51,7 +51,18 @@ Source: `p6-f02-05b-refused-topics-read` round 1 (PASS), finding 1 (Low), verbat
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/content-policy-refused-topics.test.ts` "AC3: a row added..." now reads the table (`select ... order by category`) and asserts `en` and `hi` each `deepEqual` every row (all categories, in order, each reason), not only `[0]`. Mutant `(await categories()).slice(0, 4).map(...)` in `src/modules/content-policy/index.ts:43` (temporary, reverted, `git status` clean): 5 of 6 pass, 1 fails with "en: the whole list equals the table, not only the first entry". Without the mutant, 6/6 pass. `git diff origin/master...HEAD --stat`: one file, test only, no `src/` change. | Yes |
+
+Pre-review (`factory/scripts/pre-review.sh`): PASS (a)-(e); OK, all checks passed.
+
+Full `npm test` (head 3a6dbae): 889 tests, 716 pass, 69 fail, 103 skipped, 1 cancelled. All 69 failures are outside this card's file and
+are environmental: 64 print `FATAL: could not create shared memory segment: No space left on device` (the host's `kern.sysv.shmmni` is 32,
+shared by about 12 parallel agents' Postgres starts) and the rest are tests that need that Postgres (billing, catalog, order form, ai-text-metering).
+`content-policy-refused-topics.test.ts` passes 6/6 in the full run and alone. `npx tsc --noEmit` exit 0. `npm run build` not run: the card changes one test file.
 
 ## Review
 
@@ -62,3 +73,4 @@ Source: `p6-f02-05b-refused-topics-read` round 1 (PASS), finding 1 (Low), verbat
 
 - 2026-12-29 implementer: filed from `p6-f02-05b-refused-topics-read` round 1 finding 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: claimed.
+- 2026-12-30 implementer: test-only change on `card/p6-f02-05b-refused-topics-read.m1-gathered` (3a6dbae, one commit; the failing-first proof is the slice(0, 4) mutant, which the old test passed per round 1). Two earlier full runs hung on Chrome-driven tests (explore, order-form-app) under host load; I stopped those test processes with SIGTERM.
