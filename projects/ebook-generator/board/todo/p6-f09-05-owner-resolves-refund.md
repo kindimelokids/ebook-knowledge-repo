@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/billing]
-depends_on: [p6-f09-04-refund-sweep-and-stop, p6-f09-01-refund-tests.m1-gathered]
+depends_on: [p6-f09-04-refund-sweep-and-stop, p6-f09-01-refund-tests.m1-gathered, p6-f09-01-refund-tests.m2-gathered]
 milestone: C
 repo: ebook-app
 claimed_by:
