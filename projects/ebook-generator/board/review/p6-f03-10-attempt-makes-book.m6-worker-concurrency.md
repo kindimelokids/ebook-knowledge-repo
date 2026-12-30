@@ -4,7 +4,7 @@ title: "The worker reads GENERATION_CONCURRENCY at start-up and makes generation
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker/index.ts, ebook-app/test/worker-concurrency.test.ts, projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-31T04:42:04+0530
 branch: card/p6-f03-10-attempt-makes-book.m6-worker-concurrency
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.m6-worker-concurrency — The worker reads the generation concurrency at start-up
@@ -108,3 +110,4 @@ like `images` and `render` settings, and the module map's `generation` row says 
 - 2026-12-31 planner: filed by the re-cut of `p6-f03-10-attempt-makes-book.m3-parallel-writes` (owner-delegated 2026-12-31: recommended option). Not claimed. `modules:` names `src/worker/index.ts`, not `src/worker`, and a new test file, not `test/worker-entry.test.ts`; the open cards that declare `ebook-app/src/worker` (none in flight, none claimable on 2026-12-31) can still not be in flight with it together, which `claim.sh` refuses (exit 3).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `9dfa8a3`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). CI https://github.com/kindimelokids/ebook-app/actions/runs/52860890554 Success on 9dfa8a3; tier light
