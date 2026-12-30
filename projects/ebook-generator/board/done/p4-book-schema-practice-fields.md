@@ -4,7 +4,7 @@ title: "Book schema: practice counts per book, exam formats with marks, worked e
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema-notes.md]
 depends_on: [p2-q4-practice-mix-by-type.f1-book-schema-practice]
 repo: knowledge-repo
@@ -166,3 +166,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). schema 2.0 written and validated; awaiting reviewer-architecture round 1
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to in-progress/. round 1 FAIL
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 2). round 1 fixes: High 1 rewritten against writer/schemas.ts; M2, M3 to known-issues; L4, L5 folded
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 2 PASS
