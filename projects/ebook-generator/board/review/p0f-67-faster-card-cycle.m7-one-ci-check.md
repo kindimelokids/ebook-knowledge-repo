@@ -4,7 +4,7 @@ title: "One CI-run check for both merge paths: release.sh --merge --ci passes --
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/release.sh, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: [p0f-67-faster-card-cycle.m5-merge-card-suite-ci]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T02:02:11+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m7-one-ci-check — one CI-run check for both merge paths
@@ -69,3 +71,4 @@ the two can drift.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer of m5): filed. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). release.sh --merge --ci passes --ci to merge-card.sh; one CI check. Tests: merge-card 281/0, chain 195/0, any-tool 158 exit 0, board-scripts 942/0
