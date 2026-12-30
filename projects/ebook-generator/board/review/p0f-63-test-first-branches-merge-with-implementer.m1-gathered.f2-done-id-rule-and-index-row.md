@@ -70,7 +70,25 @@ not written there (on 2026-12-30 neither file says it). `reviewer-code.md` now a
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-30. The reviewer had no shell and graded the p4-37 copy. Verdict word for word:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/agents/implementer.md:48-49, 86-87; factory/standards/definition-of-done.md:270-271 | "A done card's id is removed by whichever implementer card next edits the line" names no one for two cases. (a) A line whose only ids are done cards has no open implementer card, so no "next" card exists. (b) A card that closes by SPLIT or ACCEPTED LIMITATION lands in done/ with its id still on the line, and its fix or `risk-` card is not named on that line, so Method 5 does not tell it to edit the line. | Implementer card A splits with `tests/x  A` on its line. `pending-rule.sh` (run on origin/master's PENDING) reports "A, a card in done/" until someone edits the line. The rule gives nobody that job. The same happens if the last card closes and forgets its id. Recovery then needs an ad hoc card, as the LEFTOVERS list in `pending-rule.sh` and the `f1-clean-pending-leftovers` card show. |
+| 2 | Low | factory/standards/definition-of-done.md:269-271 vs factory/agents/reviewer-code.md:86-90 and implementer.md:49-51 | The three files do not word the rule identically. Implementer says "no open id" and "`pending-rule.sh` must pass". Reviewer-code says "no id is left", "tests > 0", "tests unedited" and "`pending-rule.sh` is green". The DoD gate item has none of those four, and shortens "its own criteria's tests" to "its own tests". | A card closes against the DoD gate alone. It never runs `pending-rule.sh` and never reads "tests unedited". Only the reviewer-code walk catches either. |
+| 3 | Low | factory/agents/implementer.md:48 | The "(owner-delegated 2026-12-30: recommended option)" tag sits after the delete-the-line clause and names no decision. It does not say whether it covers the line deletion, the "next editor removes a done id" rule, or the Never wording. | A later reader cannot tell which part is a locked owner decision and which is the author's. |
+
+Notes:
+- The reviewer had no shell and graded the p4-37 copy, which carries the content with the card in review/.
+- AC1 met: Method 5 and Never cover every card named on a `tests/PENDING` line, and no longer collide. AC2 met: the `pending-rule.sh` row is at INDEX.md:98. AC3 not run by the reviewer (no shell); the card's Pre-flight claims exit 0 for each.
+- Line counts: implementer.md 89, definition-of-done.md exactly 300, factory/INDEX.md 115. DoD has no headroom left.
+- DoD dropped lines: only the implementation-gate item (269-271) changed. No rule was removed beyond the wording loss in #2.
+````
+
+Closure: Passed. L3 folded into this card by the coordinator as an exception to rule 6 (the owner-delegated tag in `implementer.md` now sits on the Never wording it covers). M1 and L2 to `p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row.m1-gathered`.
 
 ## Handoff log
 
@@ -78,3 +96,4 @@ not written there (on 2026-12-30 neither file says it). `reviewer-code.md` now a
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30: owner-delegated 2026-12-30: recommended option for the wording of Never (own id on close, done id on an edited line, open id on a deleted line). Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). AC1-3 done
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS. L3 folded (coordinator exception to rule 6); M1 and L2 filed as `.m1-gathered`. Closed.

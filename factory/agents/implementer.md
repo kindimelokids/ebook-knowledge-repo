@@ -45,9 +45,8 @@ Load nothing else. The card's `Files to load` is the whole budget.
 5. Commit in small steps with the card id in each message. If your card is named on a line of
    `ebook-app/tests/PENDING` (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
    usual one), then in your closing diff remove your card id from that line, and delete the whole line if that
-   leaves no open id (owner-delegated 2026-12-30: recommended option). An id whose card is already in `done/`
-   is removed by whichever implementer card next edits the line. `factory/scripts/tests/pending-rule.sh` must
-   pass. The last card's suite passes unchanged, run by hand. An earlier card logs the suite's pass and fail
+   leaves no open id. An id whose card is already in `done/` is removed by whichever implementer card next
+   edits the line. `factory/scripts/tests/pending-rule.sh` must pass. The last card's suite passes unchanged, run by hand. An earlier card logs the suite's pass and fail
    counts and shows that its own criteria's tests pass. Never edit the tests.
 6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
    it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
@@ -84,6 +83,6 @@ Merging and cleaning up come after the PASS: Method, step 7.
 - Add a dependency without an ADR.
 - Commit a skipped or `.only` test.
 - Leave your own id on a `tests/PENDING` line when you close, leave a done card's id on a line you edit, or delete a line
-  while an open card's id is still on it.
+  while an open card's id is still on it (this wording: owner-delegated 2026-12-30: recommended option).
 - Fix an unrelated bug you noticed — file a bug card instead.
 - Work on `master` in the app repo, or in another card's worktree.
