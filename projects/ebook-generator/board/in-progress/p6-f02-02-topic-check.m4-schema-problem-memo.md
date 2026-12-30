@@ -56,7 +56,53 @@ Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+- Fail-first: at `0daa299` (tests only, old code) `node --test test/schema-check.test.ts` gave 31 pass, 1 fail: the m4 timing test, `schemaProblem took 2811 ms` (3998 ms on another run). With the fix: 32 pass, the chain in about 1 ms.
+- Mutant: the memo key without the mode (`const key = path`) fails the second m4 test (an alternative's first answer reused where every problem is collected); restored.
+- The second m4 test pins `schemaProblems`/`schemaProblem` answers that the old code gives (it passed at `0daa299`); every pre-existing test in `test/schema-check.test.ts` passes unedited.
+- Full suite (tsc, npm test, build): GitHub Actions https://github.com/kindimelokids/ebook-app/actions/runs/52820388837 , Success on head `9d4fb1b`.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f02-02-topic-check.m4-schema-problem-memo at `9d4fb1b` (base `f9a2b3e`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 18 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 20 file(s), 20 pass, 0 fail: `test/ai-text-strict-schema.test.ts` pass, `test/ai-text.test.ts` pass, `test/book-model.test.ts` pass, `test/book-schema-copy.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/languages.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/render.test.ts` pass, `test/schema-check.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/schema-check.test.ts:408` m4 AC1: schemaProblem on 20 chained $defs that each point twice at the next finishes in under 100 ms (pass, 0daa299); `test/schema-check.test.ts:421` m4 AC1: schemaProblems gives the same answers when one shape judges one value twice, once as an alternative and once in full (pass, 0daa299) | yes |
+
+  ```
+  pre-review p6-f02-02-topic-check.m4-schema-problem-memo: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-37/p6-f02-02-topic-check.m4-schema-problem-memo
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (0daa299) precedes the first commit that touches src/ (9d4fb1b)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 20 test file(s) are this card's: test/ai-text-strict-schema.test.ts test/ai-text.test.ts test/book-model.test.ts test/book-schema-copy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/languages.test.ts test/layout.test.ts test/library-download-local.test.ts test/library.test.ts test/orders-local-make.test.ts test/render.test.ts test/schema-check.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/ai-text-strict-schema.test.ts
+  PASS (t) test/ai-text.test.ts
+  PASS (t) test/book-model.test.ts
+  PASS (t) test/book-schema-copy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/schema-check.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 18 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f02-02-topic-check.m4-schema-problem-memo: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -67,3 +113,5 @@ Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at
 
 - 2026-12-30: filed from `p6-f02-02-topic-check.m3-gathered` round 1 finding 3. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: pre-review at `9d4fb1b`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: memo in `problemsOf` keyed by shape, value, place and whether problems are collected; CI run 52820388837 Success on `9d4fb1b`; released to review.
