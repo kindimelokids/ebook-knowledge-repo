@@ -4,7 +4,7 @@ title: Cut a simple code card's claim-to-done time from ~45 min to 15-20 min, wi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/pre-review.sh, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/, factory/standards/definition-of-done.md, factory/standards/review-loop.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/templates/task-card.md]
 depends_on: []
 milestone: side
@@ -250,3 +250,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851 (owner-delegated 2026-12-30: recommended option): round 2 split by one `split.sh` call with both slugs (a second call is refused once the marker is written); fix cards filled with their findings verbatim, reviewer set to `reviewer-code` (split.sh copied `reviewer-spec.md` from the last backticked span of this card's `Reviewer agent:` line), modules narrowed to what each touches. Round 2 Mediums 3 and 4 filed as `p0f-67-faster-card-cycle.m5-merge-card-suite-ci` and `.m6-reach-through-source`. AC4 and AC7 unticked with the fix card beside each. Next: the fix cards, then the follow-ups.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 2 split into 2 fix card(s)
