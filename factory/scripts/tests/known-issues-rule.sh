@@ -121,6 +121,15 @@ expect "self-test: a sound repo passes"                              "$(defects 
 got="$(modules "$T/ok/projects/p/architecture/module-map.md" | tr '\n' ' ')"
 expect "self-test: modules() reads the module map's §Allowed calls" \
   "$([ "$got" = 'generation images jobs ' ] || echo "modules() returned '$got', not 'generation images jobs '")" none
+# expect itself (round 2 Medium 1): a malformed only: pattern must fail the self-test, not pass it
+# (grep exits 2 on a bad ERE); a well-formed one must still pass. Run in a subshell so the probe's
+# failure does not fail the real run.
+probe="$( fail=0; expect 'probe' 'anything' 'only:abc(' 2>&1; echo "rc=$fail" )"
+expect "self-test: expect fails a malformed only: pattern" \
+  "$([[ $probe == *FAIL*rc=1 ]] || echo "expect did not fail a malformed pattern: $probe")" none
+probe="$( fail=0; expect 'probe' 'a' 'only:^a$' 2>&1; echo "rc=$fail" )"
+expect "self-test: expect passes a well-formed only: pattern" \
+  "$([[ $probe == *rc=0 ]] || echo "expect failed a well-formed pattern: $probe")" none
 # Each self-test below plants exactly one defect and accepts only the message of the one check it
 # targets, anchored at both ends, so disabling that check alone turns it red.
 mk "$T/a"; printf 'Lists: [the rule](../standards/%s). Load `specs/known-issues-spec.md`.\n' "$LINK" > "$T/a/factory/agents/planner.md"
@@ -166,6 +175,8 @@ expect "self-test: an INDEX line naming more modules than its section fails"  "$
   "only:^projects/p/adr/known-issues-adr\.md: INDEX line 2 and its section ## b disagree: the section's Modules line lacks \`images\`\$"
 mk "$T/i"; adr_list "$T/i" '`generation`, `jobs`: a (order does not matter; `p4-07` is no module)' 'b'
 expect "self-test: the same modules in another order, with a non-module name, pass" "$(defects "$T/i")" none
+mk "$T/j"; printf 'see the list\n' > "$T/j/projects/p/board/done/p0f-x.known-issues-gathered.md"
+expect "self-test: a board card named like a list is not a list"      "$(defects "$T/j")" none
 
 # --- the real repo -----------------------------------------------------------------
 expect "$ROOT: the rule, every list and the four planning files agree" "$(defects "$ROOT")" none
