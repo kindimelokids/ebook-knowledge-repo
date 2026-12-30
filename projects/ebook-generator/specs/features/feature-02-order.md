@@ -34,10 +34,11 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 
 - **AC1** — Given a signed-in user, when they start a new book, then the order form offers: topic, book type (course /
   workbook, reference / case book, how-to / guide, children's picture book), book language (one of the nine), tier
-  (Basic, Standard, Premium) and pages; and the optional extras of AC6.
+  (Basic, Standard, Premium), pages and the author name, which starts as the account's name (D4); and the optional
+  extras of AC6.
 - **AC2 (error)** — Given a visitor who is not signed in, when they try to start a new book, then no order form is
   shown; they are asked to sign up or sign in (F1), and nothing is generated or charged.
-- **AC3 (error)** — Given an order with an empty topic, or with no book type, language, tier or page count chosen,
+- **AC3 (error)** — Given an order with an empty topic or author name, or with no book type, language, tier or page count chosen,
   when the user asks for the price, a preview or to pay, then the request is refused, the missing field is named,
   and nothing is generated or charged.
 
@@ -136,7 +137,7 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 - **AC28 (error)** — Given a payment that fails or is cancelled, when the user returns to the order, then nothing is
   charged, no order is accepted, the order's fields are kept as entered, and the user may try again.
 - **AC29** — Given an accepted order, when the user or the admin looks at it, then it records the topic, type,
-  language, tier, pages, every extra, the reader level (chosen or default), the sensitive tick or the user's
+  language, tier, pages, the author name, every extra, the reader level (chosen or default), the sensitive tick or the user's
   confirmation, whether it was previewed and kept the preview, and the price paid and whether in credits or money.
 
 ## User story
@@ -166,7 +167,8 @@ and first chapter free, so that I pay only for a book I know I want, at a price 
 ## Data in / data out
 
 **In:** topic (required, free text); book type (required, one of four); book language (required, one of nine);
-tier (required, one of three); pages (required, whole number, 24 to the tier's maximum); optional: reader level
+tier (required, one of three); pages (required, whole number, 24 to the tier's maximum); author name (required,
+free text, starting as the account's name, D4); optional: reader level
 (one of four), MCQs, QnA, checklist (not for picture books), tips, worksheets (each on or off), uploaded images,
 sensitive tick; and, when AC11 applies, the user's tick or confirmation.
 **Out:** the price shown in credits and per book; a free preview (contents page and chapter 1); an accepted order
@@ -207,8 +209,8 @@ Points with one real answer, stated here rather than asked:
 **Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
 
 Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were delegated by the owner; D3 was taken at
-Phase 5 planning (`p5-01-plan-f02-order`) under the owner's standing delegation, for the owner's next bulk review;
-none is open.
+Phase 5 planning (`p5-01-plan-f02-order`) and D4 by `p5-author-name-on-the-book` under the owner's standing delegation,
+for the owner's next bulk review; none is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
@@ -224,12 +226,13 @@ none is open.
 | D1 | Does the sensitive tick, or AC11's confirmation, after a preview drop the preview? (round 1, finding 1) | AC24 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: neither drops it |
 | D2 | When does a preview count toward the 3? (round 1, finding 2) | AC18, AC19, AC21 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: from when it is asked for; a failed one is given back |
 | D3 | What happens when the topic check cannot run? (known-issues-f02 m3) | AC10a | delegated 2026-12-28 (HANDOFF §Decisions) | owner-delegated 2026-12-28: recommended option: refuse with "try again", form kept, nothing charged. Weighed: letting the order through to check later breaks R16's "before any charge"; an admin review queue adds an owner task per failure that SPEC does not have |
+| D4 | Whose name is on the book? (`p6-f03-10` round 1, finding 6) | AC1, AC3, AC29; feature-05 AC4-AC6, D8 | delegated 2026-12-30 (HANDOFF §Decisions) | owner-delegated 2026-12-30: recommended option: an "Author name" field on the form, required, starting as the account's name (the name Google gives at sign-in; none for an email-link account or the local stand-in, so it starts empty); the order passes it to generation, which puts it on the cover, title page, copyright page (as holder) and back cover. Its length is not capped at the form until `layout` gives the cover's author cap (feature-07 Q7, capped to what fits). Weighed: always the account's name (no pen name, and an email-link account has none); a name field on the account (one more F1 screen, and still no pen name) |
 
 ## Traceability
 
 | AC | Source |
 |---|---|
-| AC1 | SPEC F2 trigger and step 1; R1, R2, R3, R4, R27 |
+| AC1 | SPEC F2 trigger and step 1; R1, R2, R3, R4, R27; owner-delegated 2026-12-30 (D4) |
 | AC2 | SPEC Users and roles (a visitor cannot generate anything); R1 |
 | AC3 | SPEC F2 step 1; R2; assumption A1 |
 | AC4 | SPEC F2 step 1; R6, R11 |

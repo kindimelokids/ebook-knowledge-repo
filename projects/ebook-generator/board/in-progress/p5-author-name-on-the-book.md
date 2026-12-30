@@ -5,7 +5,7 @@ phase: 5
 agent: planner
 reviewer: reviewer-plan
 status: in-progress
-modules: [projects/ebook-generator/plans/milestones.md]
+modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/INDEX.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f02-18-author-name-on-the-form.md, projects/ebook-generator/board/todo/p6-f02-17-local-order-makes-the-book.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-12-order-record.md, projects/ebook-generator/board/todo/p6-f01-02-google-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f08-12-download-the-pdf-locally.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered.md]
 depends_on: []
 milestone: A
 repo: knowledge-repo
@@ -23,10 +23,11 @@ branch:
 1. [Goal](#goal)
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
-4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+4. [Plan](#plan) — where each piece goes
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -38,13 +39,13 @@ form gets an "Author name" field, defaulting to the account's name; `orders` pas
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 6 (Medium), verbatim, below. Done when the plan states whose name is on the book (the recommended option
+- [x] AC1 — Finding 6 (Medium), verbatim, below. Done when the plan states whose name is on the book (the recommended option
   above, or the owner's answer if one is given), and the spec edit it needs is made or routed (feature-05 AC5, AC6, D8; the
   order form's fields in feature-02).
-- [ ] AC2 — Done when each existing milestone-A card that carries it (the order form, `orders`' `jobSpec`, `generation`'s
+- [x] AC2 — Done when each existing milestone-A card that carries it (the order form, `orders`' `jobSpec`, `generation`'s
   `cover.author`, the account's name if `accounts` holds none) has a criterion for it, or a new card is seeded, with
   `depends_on` that keeps A's path free of cycles, and the map's `generation` `jobSpec` shape is routed to the map-sync owner.
-- [ ] AC3 — Done when the choice is in `board/HANDOFF.md` §Decisions as owner-delegated, for the owner's bulk review.
+- [x] AC3 — Done when the choice is in `board/HANDOFF.md` §Decisions as owner-delegated, for the owner's bulk review.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -61,13 +62,33 @@ form gets an "Author name" field, defaulting to the account's name; `orders` pas
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`jobSpec`) | the shape that carries it |
 | `projects/ebook-generator/architecture/module-map.md` rows `orders`, `accounts`, `generation` | who may hold and pass it |
 
+## Plan
+
+Whose name: the recommended option, owner-delegated 2026-12-30 (feature-02 D4; HANDOFF §Decisions). Where each piece goes:
+
+| Piece | Card (milestone) | Criterion | Module |
+|---|---|---|---|
+| the form's "Author name": kept with the draft, refused blank, starts empty in A | `p6-f02-18-author-name-on-the-form` (A, new, beside step 4) | AC1-AC4 | `orders`, `src/app/new`, `languages` |
+| `orders` passes it as `jobSpec.author` (local accept) | `p6-f02-17` (A, step 5) | AC1 | `orders` |
+| `start` requires it; the attempt sets `cover.author` | `p6-f03-17` (A, step 4) | AC1 | `generation` |
+| the paid accept passes it; the record shows it | `p6-f02-11`, `p6-f02-12` (C) | AC2, AC1 | `orders` |
+| the account's name (`profile.name`, Google's) and the form's default | `p6-f01-02`, `p6-f01-06` (C) | AC5, AC3 | `accounts`, `orders` |
+| the C suite's `jobSpec` | `p6-f03-08…m1-gathered` (C) | AC3 | `tests/f03-generation` |
+
+Why not `p6-f03-10` (review) or `-17b`: 10 is in review and could not carry it (finding 6); `f02-17` depends on 17, not
+17b, so the `jobSpec` type must change on 17. Why a new card for the form: `f02-17` already has 5 ACs and is A's last
+step; `f02-18` runs beside step 4, so A stays 5 steps. Edges: `f02-17` → `f02-18`; `f02-16…m1`, `f08-12…m1` →
+`f02-17`. Spec edits made: feature-02 AC1, AC3, Data in, AC29, D4; feature-05 AC4; the f03 plan's `jobSpec`. Map rows
+routed to `known-issues-plans.md` §9 rows 7-9 (the map-sync owner). Left open: the cover-fit cap (feature-07 Q7, not carded).
+
 ## Out of scope
 
 - App code. The cards this plan cuts or edits do it.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 2 items fixed (a test file named that
+  does not exist in `p6-f03-08…m1` AC3; two side cards on `f02-18`'s modules not behind A, found by the collision script).
 
 ## Review
 
@@ -79,3 +100,8 @@ form gets an "Author name" field, defaulting to the account's name; `orders` pas
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: seeded by the implementer of `p6-f03-10-attempt-makes-book` after its round 1
   (FAIL), finding 6 verbatim, by coordinator decision of 2026-12-30. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, Opus 5.5 at `high`): claimed and done. Seeded `p6-f02-18`;
+  criteria on `p6-f02-17`, `p6-f03-17` (A) and five C cards; spec edits feature-02 (D4), feature-05 AC4, f03 plan `jobSpec`;
+  map rows routed (`known-issues-plans.md` §9 rows 7-9); `milestones.md`, INDEX counts and HANDOFF §Decisions updated.
+  `known-issues-rule.sh` and the cleanup INDEX drift check pass. Seen, not fixed (outside this card): side cards
+  `p6-f03-17a…m1` and `p6-f03-17c…m1` hold `src/worker` and do not wait behind `p6-f03-17`, A's step 4.

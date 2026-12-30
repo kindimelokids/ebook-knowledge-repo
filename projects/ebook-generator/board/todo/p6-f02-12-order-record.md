@@ -39,7 +39,7 @@ stored on the order when it is accepted, so it never changes with later prices. 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an accepted order, when its owner opens it, then it shows topic, type, language, tier, pages, every
+- [ ] AC1 — Given an accepted order, when its owner opens it, then it shows topic, type, language, tier, pages, the author name, every
   extra, the reader level and whether it was chosen or the default, the sensitive tick or the confirmation, "not
   previewed", and the price paid and that it was paid in money (f02 AC29, core part; A10 record, F2.29).
 - [ ] AC2 — Given another user's order id, when a user opens it, then it is refused as not found and nothing of it is
@@ -89,3 +89,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-record.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 9): milestone A's `p6-f02-17-local-order-makes-the-book` (done before this card) already builds a local order's page: the stage and counts from `generation.status`, refreshed while it runs, ready with a link, could-not-be-made with the failure, not found for another user's order, the form for an open one. Extend that page and its tests rather than creating a second one; the criteria here are unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1 shows the author name (feature-02 AC29, D4).

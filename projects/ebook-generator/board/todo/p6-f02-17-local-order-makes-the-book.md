@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally]
+depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally, p6-f02-18-author-name-on-the-form]
 milestone: A
 repo: ebook-app
 claimed_by:
@@ -38,7 +38,8 @@ production can never skip payment. This is the last card of milestone A.
 
 `p6-f03-17-one-attempt-in-the-worker` gives `generation.start` and `status`. `p6-f08-12-download-the-pdf-locally` gives
 the download this page links to, and is the card before this one on `src/app` and the shared screen test files (after
-`p6-f02-16` on `orders` and `languages`). `library.createBook` and `catalog.tier` exist (done).
+`p6-f02-16` on `orders` and `languages`). `p6-f02-18-author-name-on-the-form` keeps the author name this card passes,
+and is the card before this one on `orders`. `library.createBook` and `catalog.tier` exist (done).
 
 ## Acceptance criteria
 
@@ -46,7 +47,7 @@ the download this page links to, and is the card before this one on `src/app` an
   `p6-f02-16`), when the user chooses "Make my book" (shown where the price step will be), then in one `db.tx` `orders`
   accepts the order as made locally and not paid, `library.createBook(userId, profile)` makes its book, and
   `generation.start(jobSpec, {maxAttempts: 1, lateAt: +30 min, endAt: +24 h})` starts it, `imageCount` and
-  `chapterCap` read from `catalog.tier(id)`; the user lands on the order's page. Asking again for the same order starts
+  `chapterCap` read from `catalog.tier(id)` and `author` the draft's author name (`p6-f02-18`; feature-02 D4); the user lands on the order's page. Asking again for the same order starts
   nothing more. On a draft `p6-f02-16` refused and kept (a ticked box, a sensitive kind, another type or language),
   "Make my book" starts nothing and shows that refusal; `orders` checks it, so a crafted request is refused too.
 - [ ] AC2 — Given any `APP_MODE` but `local` (`production`, unset), then no page offers "Make my book", and the action
@@ -114,3 +115,4 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 1, 4, 6; coordinator decision, owner-delegated: recommended option): AC2 refuses to make a book on the fake AI outside tests (the simpler of the two options); `modules:` adds `orders-topic-refusal.test.ts`, `orders-form-complete.test.ts` (rule (c)) and `start-up-database.test.ts` (rule (d): this card's `orders` migration, whose count assertion it updates). Files to load add `known-issues-f02.md` whole, f03 §2-§3, f04 §4, arch-part2 §16-§17. `p6-f03-17` now depends on `p6-f03-17a`; `p6-f03-17b` runs beside this card.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC1 refuses "Make my book" on a draft `p6-f02-16` refused and kept (round 2, Low 6).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): AC2 gains "an outcome the fake AI computed is refused or re-checked before the book is started", from `p6-f02-16-form-refuses-what-a-cannot-make` round 1, Medium 1 (routed here by its reviewer). Merged into AC2, as the card already has 5 ACs.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1's `jobSpec` carries `author`, the draft's author name; depends on `p6-f02-18-author-name-on-the-form` (the field, beside the path). Merged into AC1, as the card already has 5 ACs.

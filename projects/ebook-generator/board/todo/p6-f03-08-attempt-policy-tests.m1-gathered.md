@@ -45,7 +45,8 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 - [ ] AC3 — Finding 3 (Low): in `ebook-app/tests/f03-generation/attempts.test.ts:145` (with `support.ts:147-148`, 3 chapters, T = 5) the check
   "images.total is m = max(T, 1 + chapters)" cannot fail for a model that uses T alone, because max(5, 4) = 5. One
   `startJob(w, {imageCount: 2})` makes it real. This is a note for `p6-f03-10`, whose AC1 and AC4 own m; the test change is made there or here,
-  not both.
+  not both. And `support.ts:405`'s `spec` carries `author` (a non-empty name), which `generation.start` requires from
+  `p6-f03-17` AC1 on (`p5-author-name-on-the-book`); `save.test.ts` reads it back once, as the kept version's `cover.author`.
 - [ ] AC4 — Finding 4 (Low): the stage rule (`checking` covers render, free checks and judge; `files` covers the PDF put in the library;
   `ready` once succeeded) is written in the plan's `status` row, where `p6-f03-13` and `p6-f03-10` AC4 read it. It agrees with feature-03 AC1
   and p6-f03-11 AC5.
@@ -86,3 +87,4 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer): filed from `p6-f03-08-attempt-policy-tests` round 2 findings 1-4. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (coordinator decision, owner-delegated): AC5 adds Medium 1 of the `p6-f03-17c-render-in-worker` round 1 verdict (PASS, 2026-12-30), routed here because this card holds `ebook-app/tests/f03-generation`; `p6-f03-12`'s `modules:` are unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3 adds `author` to the suite's `jobSpec`, as `start` requires it from `p6-f03-17` on. Merged into AC3, as the card already has 5 ACs.

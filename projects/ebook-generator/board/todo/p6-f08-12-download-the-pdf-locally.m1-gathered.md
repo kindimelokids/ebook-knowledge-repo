@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/test/library-download-local.test.ts]
-depends_on: [p6-f03-17a-worker-entry-and-dev]
+depends_on: [p6-f03-17a-worker-entry-and-dev, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -68,3 +68,4 @@ Depends on 17a so that finding 2 can pin the web and the worker to one shared de
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): seeded from `p6-f08-12-download-the-pdf-locally` round 1, findings 1, 2 (Medium) and 4 (Low), verbatim. `milestone: side`. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `src/app`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.

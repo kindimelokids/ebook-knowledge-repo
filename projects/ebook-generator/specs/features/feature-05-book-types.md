@@ -57,7 +57,8 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 - **AC3** — Given any chapter (or a picture book's part, or a case book's first case page of a chapter), when the
   version is laid out, then it starts at the top of a new page, whichever side that page falls on (Q10).
 - **AC4** — Given a version, when its front cover is opened, then it shows the title, the subtitle when there is
-  one, the author's name and one cover image (a required image place), in the type's cover layout (A7).
+  one, the author's name (the one given on the order: feature-02 AC1, D4) and one cover image (a required image
+  place), in the type's cover layout (A7).
 - **AC5** — Given a version, when its title page is opened, then it shows the title, the subtitle when there
   is one, and the author; and its copyright page shows "©", the year the version was made and the author's name as the holder, the book's
   title, and no name, logo or link of the app (D8; R21).
@@ -270,7 +271,7 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 |---|---|
 | AC1 | SPEC F5 steps; KICKOFF §6 Book contains; R3; owner 2026-12-22 (Q6–Q9); `book-design` C5.1, C5.3 |
 | AC2, AC3 | N3; R18; owner 2026-12-22 (Q10); `book-design` C5.4 (not followed: Q10) |
-| AC4 | SPEC F5 steps; C5 (KICKOFF §3 Editable); feature-07 AC9; owner 2026-12-22 (Q11); A7 |
+| AC4 | SPEC F5 steps; C5 (KICKOFF §3 Editable); feature-07 AC9; owner 2026-12-22 (Q11); A7; owner-delegated 2026-12-30: the author's name is the order's (feature-02 D4) |
 | AC5 | owner 2026-12-22 (Q8); R21; owner-delegated 2026-12-22: recommended option (D8); `book-design` C5.3 |
 | AC6 | SPEC F5 steps; owner-delegated 2026-12-22: recommended option (D1, the source of 3 or 4 paragraphs; `book-design` C5.7's safe form says four); owner 2026-12-23 (character cap), 2026-12-24 (1 to 4 paragraphs once edited) |
 | AC7 | SPEC F5 steps; KICKOFF §6; owner-delegated 2026-12-22: recommended option (D9); A1, A3 |

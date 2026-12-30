@@ -49,7 +49,10 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
   interface's shapes, then the job and its attempt 1 are recorded and the attempt enqueued on `generation.attempts` only
   if the transaction commits; `start` refuses, recording nothing, a missing or invalid time, `lateAt >= endAt` and
   `maxAttempts < 1` (D2); the worker runs that one attempt, no second attempt starts whatever `maxAttempts` says, and
-  `lateAt` and `endAt` are kept with nothing acting on them.
+  `lateAt` and `endAt` are kept with nothing acting on them. `jobSpec.author` (the order's author name, feature-02 D4)
+  is required: `start` refuses, recording nothing, a missing or blank one; the attempt sets `cover.author` to it, in
+  place of `p6-f03-10`'s `''`, so the cover, title page, copyright holder and back cover name it (feature-05 AC4-AC6,
+  D8); a test reads it back from the kept version's `cover.author`.
 - [ ] AC2 — Given a rendered attempt, then `freeChecks` (its `ctx.createdAt` the version time from
   `book-model.versionTime`) and then `judge` (with each picture's `standIn` mark) run; a passing book is saved by
   `library.addVersion` outside any `db.tx` (origin `order`, the check record, `originRef` job and attempt, the same
@@ -78,6 +81,7 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` AC4-AC6, D8 | where `cover.author` shows (AC1) |
 | `projects/ebook-generator/plans/milestones.md` §A My first book, locally | what A leaves to C |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | `start`, `status`, `createGeneration`, the queues |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `jobs`, `library`, `validator`, `app`), §Rules every module keeps, §Files no module owns | interfaces, rule 9, test files |
@@ -120,3 +124,4 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
   `known-issues-f03.md` §9 finding 3; AC5 refuses a judged sensitive kind. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): `depends_on` adds `p6-f03-17c-render-in-worker`, so the worker this card runs in has the real `render`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC4 adds handing the worker's exposed `render` (`p6-f03-17c`) to `generation`; 17c no longer does it, as `generation` is not there at its step.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1 gains `jobSpec.author`, required by `start` and put in `cover.author` (`p6-f03-10` round 1, finding 6). Merged into AC1, as the card already has 5 ACs; `p6-f03-08…m1-gathered` AC3 adds `author` to the C suite's spec.

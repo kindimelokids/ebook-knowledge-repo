@@ -13,7 +13,7 @@
 6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
 7. [p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1](#p5-speedup-milestones-f1-reorder-files-complete-round-2-finding-1) — no module: f12-08's Why after the reorder
 8. [p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)](#p6-f04-01-dated-disclaimer-wording-m2-gathered-round-1-finding-2-feature-11-plan) — no module: the B20 await-then-refuse case, for the card cut from the feature-11 plan
-9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`, `app`, `render`: the map rows A's new cards change, for the next card that holds the map
+9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`, `app`, `render`, `accounts`: the map rows A's new cards change (and the author name's, rows 7-9), for the next card that holds the map
 10. [p5-milestone-reorder, folded](#p5-milestone-reorder-folded) — no module: the M3-before-M4 re-order card, superseded by milestones A-F; carried by `p5-reorder-milestones-b-to-e`
 11. [p5-replan-milestones-a-f round 2, findings 4-5](#p5-replan-milestones-a-f-round-2-findings-4-5) — no module: a stale `f03-04a` in milestones, the demo's test file
 12. [p5-replan-milestones-a-f.f2-english-only-in-a round 1, findings 1-2](#p5-replan-milestones-a-ff2-english-only-in-a-round-1-findings-1-2) — `orders`: who lifts A's English-only refusal; f02-16's title and AC3 example
@@ -130,7 +130,8 @@ saving behaviour is written. Modules: none (the plan).
 Source: `board/*/p5-replan-milestones-a-f.md` (2026-12-30, planner), not a review finding: A's four new cards change
 module interfaces (four new cards at first; round 1 split `p6-f03-17` three ways), and that card may not edit `architecture/module-map.md`. Whoever next holds the map applies these
 (with `known-issues-architecture-part2.md` §11 and §14, the same rows), from the interfaces the cards' handoff logs
-record. Modules: `generation`, `orders`, `library`, `app`, `render`.
+record. Rows 7-9 were added by `p5-author-name-on-the-book` (2026-12-30, feature-02 D4). Modules: `generation`, `orders`,
+`library`, `app`, `render`, `accounts`.
 
 | # | Row | What changes | Card |
 |---|---|---|---|
@@ -140,6 +141,9 @@ record. Modules: `generation`, `orders`, `library`, `app`, `render`.
 | 4 | `library` (and the surface's §Routes) | an owner-checked read of a version's screen PDF and the route `GET /library/versions/<versionId>/screen.pdf`, local mode only, removed by `p6-f08-04` (B) | `p6-f08-12-download-the-pdf-locally` |
 | 5 | `app` (and the surface's §Settings) | the worker entry `src/worker/index.ts` reads `.env.local` and chooses the AI by `makeAi` as the web does; `AI_LIVE` gets its §Settings row (`known-issues-architecture-part2.md` §11, finding 8); one `setup()` list for both roles; `npm run dev` starts both | `p6-f03-17a-worker-entry-and-dev` |
 | 6 | `render` (and the surface's §Settings) | the Typst binary's path and the theme font folder come from settings; start-up names a missing binary or font file | `p6-f03-05-render-screen-pdf` |
+| 7 | `generation` | `start`'s `jobSpec` gains `author` (required, non-blank; `start` refuses a missing one), put in `cover.author`, as `plans/feature-03-generation.md` §Generation interface now says | `p6-f03-17-one-attempt-in-the-worker` |
+| 8 | `orders` (and §Boundary test's "order form's fields") | the form's author name, kept with the draft, refused when blank, passed as `jobSpec.author` by the local accept and, in C, the paid one | `p6-f02-18-author-name-on-the-form`, `p6-f02-17-local-order-makes-the-book`, `p6-f02-11-pay-accepts-order` |
+| 9 | `accounts` | `profile(userId)` gains `name`, the name Google gives at sign-up, null for none (C) | `p6-f01-02-google-sign-in` |
 
 ## p5-milestone-reorder, folded
 

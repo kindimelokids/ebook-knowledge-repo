@@ -62,8 +62,8 @@ open card on `ebook-app/package.json`, where `better-auth` is added. `accounts` 
   local, tested; no Google key or secret is read in local mode.
 - [ ] AC5 — Given a request with a valid database session, then `session(request)` returns `{userId, lang}` of that
   user; without one, it answers exactly as `p6-f02-01` left it (its stand-in user, which this card does not switch off:
-  plan Risk 3, card `p6-f01-06`); `profile(userId)` returns a real user's verified address and the language kept on
-  `accounts_users` (known-issues-f02 §4 round 2 finding 1); the full suite, every earlier card's tests included,
+  plan Risk 3, card `p6-f01-06`); `profile(userId)` returns a real user's verified address, the language kept on
+  `accounts_users` and the name Google gave at sign-up as `name` (null for an account with none: feature-02 D4) (known-issues-f02 §4 round 2 finding 1); the full suite, every earlier card's tests included,
   passes with no change to them.
 
 ## Files to load
@@ -106,3 +106,4 @@ Known-issues lists by the rule for `accounts` and `package.json` (re-run 2026-12
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-01`, `p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC5's `profile` returns `name`, the name Google gives (null for none), the order form's default author name (feature-02 D4).

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/languages, ebook-app/test/languages.test.ts]
-depends_on: [p6-f02-16-form-refuses-what-a-cannot-make]
+depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -62,3 +62,4 @@ went to `p6-f02-17-local-order-makes-the-book` AC2, as the reviewer routed it.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): seeded from `p6-f02-16-form-refuses-what-a-cannot-make` round 1, Low 2, verbatim. `milestone: side`. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `languages`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.

@@ -1,0 +1,92 @@
+---
+id: p6-f02-18-author-name-on-the-form
+title: "Ask for the author name on the order form, keep it with the draft, and refuse an order without one"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app/new, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f08-12-download-the-pdf-locally]
+milestone: A
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p6-f02-18-author-name-on-the-form — The author name, asked on the order form
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Whose name is on the book (feature-02 D4, owner-delegated 2026-12-30: recommended option): the order form asks for an
+"Author name", starting with the account's name, and the order keeps it. `p6-f02-17` passes it to `generation` as
+`jobSpec.author`; `p6-f03-17` puts it in `cover.author`, which the cover, title page, copyright page (as holder) and
+back cover show (feature-05 AC4-AC6, D8). Milestone A, beside the path: without it A's book has blank author lines and
+"© 2027" with no holder (`p6-f03-10` round 1, finding 6).
+
+## Why these dependencies
+
+`p6-f02-16` and `p6-f08-12` (both done) are the last cards before this one on `orders`, `languages` and `src/app`.
+`p6-f02-17` follows this card on the same modules and reads the author name it keeps. Nothing waits on `generation`:
+the field is tested on the form and the draft alone.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given the order form (`/new`), then it offers an "Author name" text field below the topic, in the topic
+  field's style (design `a07` has no author field), its label from `languages` in English and Hindi; the draft keeps
+  it as entered, trimmed of spaces at both ends, in the form `orders.draft` already stores (no migration), and the
+  reopened order shows it. A draft stored before this card, with no author, reads as an empty author name.
+- [ ] AC2 — Given a new order, then the field starts with the account's name when `accounts` gives one and empty when
+  it gives none; A's local stand-in user gives none, so in A it starts empty, and a test shows it. Reading a kept
+  account name is `p6-f01-06`'s (C), from the name `p6-f01-02` keeps; this card adds no `accounts` function.
+- [ ] AC3 (error) — Given an author name that is empty or only spaces, when the user goes on (to "Make my book" now,
+  to the price later), then the form is refused and names the author field, as feature-02 AC3 names a missing topic,
+  and the form keeps its fields; `orders` checks it, so a crafted request without an author is refused too.
+- [ ] AC4 — Given English or Hindi as the page's language and a 360 px window, then the new field's words come from
+  `languages` in both and the form's phone view has no sideways scroll, as `p6-f02-01` AC5.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC1, AC3), §Data in / data out, §Open questions (D4) | the field and its refusal |
+| `projects/ebook-generator/board/done/p6-f02-08-form-complete-and-pages.md` §Acceptance criteria | how the form names a missing field and keeps a draft |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `orders`), §Boundary test (row "The order form's fields") | which module holds it |
+| `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-shape`) | the topic field's style |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | the feature's list; this card carries none of its entries |
+
+## Out of scope
+
+- Passing it in `jobSpec` → `p6-f02-17` AC1; putting it in `cover.author` → `p6-f03-17` AC1.
+- The account's name: kept by `p6-f01-02` AC5, filled into the form by `p6-f01-06` AC3 (C).
+- A length cap that fits the cover's author place (feature-07 Q7, "capped to what fits"; the number is `layout`'s, and
+  no card gives it yet): not in A (`plans/milestones.md` §A, what A leaves out).
+- The order record showing it → `p6-f02-12` AC1 (C).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30:
+  recommended option): seeded for milestone A, beside the path, so `p6-f02-17` (step 5) stays the size it was. Not claimed.

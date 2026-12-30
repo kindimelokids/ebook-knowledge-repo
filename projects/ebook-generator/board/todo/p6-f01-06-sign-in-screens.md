@@ -57,7 +57,8 @@ card switches that user off in local development (plan Risk 3).
   account's language is the one the screen was shown in, picked or not (feature-01 AC3, D4); tested end to end through
   the running app.
 - [ ] AC3 — Given a visitor sent to sign in from "new book" (`p6-f02-01` AC3, A01 `#s-recov`), when they sign in, then
-  they are back on the order form; any other sign-in lands on My Library in the account's saved language, even when the
+  they are back on the order form, its author name starting with `accounts.profile`'s `name` (`p6-f01-02` AC5),
+  empty when it is null (feature-02 D4); any other sign-in lands on My Library in the account's saved language, even when the
   browser's differs (feature-01 AC1, AC11); a return address outside the app's own paths is ignored, tested.
 - [ ] AC4 — Given the app starts, then `src/app/api/auth/[...all]/route.ts` serves `accounts.handle`, `accounts`'
   migration runs, Better Auth, the Google fake, the bot-check stand-in and the local email log are chosen by setting,
@@ -119,3 +120,4 @@ Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/accounts-sign-in-screens.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (coordinator decision 2026-12-29, owner-delegated): `p6-f04-01-dated-disclaimer-wording.m3-gathered` added to `depends_on`, so it merges before this card. It adds the test that `register` refuses a non-local mode while a draft wording is in force; AC5 here stops the stand-in refusal outside local mode, which that refusal then stands in for. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `messaging.signin` and `accounts.links` there, so `ebook-app/src/worker` is added to `modules:`; Goal and AC4 name the path. No criterion's behaviour changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3's order form starts the author name with the account's name.

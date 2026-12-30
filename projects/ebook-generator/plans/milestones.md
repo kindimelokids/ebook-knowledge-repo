@@ -25,18 +25,20 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 12 (10 code, 2 planning fix cards) | **5** (`f02-08` closed 2026-12-30; `f03-04` in progress) | 5 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 8 (7 code, 1 planning) | **3** (`f03-10`, `f03-17c` in review → `f03-17` → `f02-17`) | 3 |
 | B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 42 | 37 | 22 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
 | D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
 | E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
-| side | Factory cards and non-customer hardening | 43 | — | — |
-| | | **155** | | |
+| side | Factory cards and non-customer hardening | 51 | — | — |
+| | | **158** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
 excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
 [§Dependency conflicts](#dependency-conflicts); `p5-reorder-milestones-b-to-e` re-orders them and measures again.
+Open cards and A's chain recounted on 2026-12-30 by `p5-author-name-on-the-book` (A adds `f02-18`); B-E's chains are
+round 2's measure.
 
 ## Picking cards
 
@@ -73,18 +75,19 @@ refused if called; on the no-network fake AI it is refused outside tests.
 before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` on `languages`),
 `f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17c-render-in-worker` (new; the real Typst
 in the worker and its start-up check, after `f03-05` and `f03-17a`, before `f03-17`), `f03-17b-rewrite-a-failing-part`
-(new; after `f03-17`, beside `f02-17`), `f03-05b-match-the-approved-course-layout` (new; after `f03-05` on `render`, the approved sample's arrangement and 26 pages).
+(new; after `f03-17`, beside `f02-17`), `f03-05b-match-the-approved-course-layout` (new; after `f03-05` on `render`, the approved sample's arrangement and 26 pages),
+`f02-18-author-name-on-the-form` (new; after `f08-12` on `src/app`, before `f02-17`: the author name, feature-02 D4).
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
 | 1 | `f03-04` (in progress), `f03-17a` (in progress) |
 | 2 | `f03-05`, `f02-16` |
 | 3 | `f03-10`, `f08-12`, `f03-17c` |
-| 4 | `f03-17` |
+| 4 | `f03-17`, `f02-18` |
 | 5 | `f02-17`, `f03-17b` |
 
 **ETA:** 5 serial steps of 3-4 hours: **about 15-20 hours** if each card passes its first review, about 20-25 with a
-second round on a few; 10 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
+second round on a few; 11 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
 `f03-17` was split three ways (round 1 of this card, finding 3) and its render wiring cut to `f03-17c` (round 2).
 
 **The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
@@ -118,9 +121,10 @@ One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); 
 | one attempt, no deadline acts, no events (`f03-17`, `-17b`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
 | the run command stops when the worker exits (`f03-17a` AC4) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
 | no price and no payment in local mode (`f02-17`) | `f02-09` to `-11` (C); the local accept stays local-only |
+| the author name starts empty (the stand-in has no name) and has no cover-fit cap at the form (`f02-18`) | `f01-02` AC5, `f01-06` AC3 (C) for the name; the cap is not carded: feature-07 Q7, `layout`'s number |
 
-The map syncs the new cards owe (rows `generation`, `orders`, `library`, `app`) are in `known-issues-plans.md`
-§p5-replan-milestones-a-f.
+The map syncs the new cards owe (rows `generation`, `orders`, `library`, `app`; the author name's in rows 7-9, with
+`accounts`) are in `known-issues-plans.md` §p5-replan-milestones-a-f.
 
 ## B My book types
 
@@ -183,7 +187,7 @@ code. None changes what A shows, so no demo depends on them; they run only when 
 
 | Rule | Cards |
 |---|---|
-| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17` (and so `f03-17a`); `f03-02…m1` after `f08-12` |
+| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1`, `f02-16…m1`, `f08-12…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17` (and so `f03-17a`); `f03-02…m1` after `f08-12` |
 | after B's first card on a plans file | `p0f-55…m2` (`known-issues-plans.md`), `p0f-65…m2` (`milestones.md`) after `p5-reorder-milestones-b-to-e` |
 | needed by a later milestone's card first | `f02-07…m2` before `f02-11` (C); `f04-01…m3` before `f01-06` (C) |
 | any time | every `p0f-`, `demo-01…m1`, `p3-13…m1` and `…m2`, `f02-02…m3`, `f02-03…m1`, `f02-04…m1`, `f02-05a-start-up-test-tmpdir-race…m1`, `f02-05b…m1`, `f02-06…m1`, `f02-07…m3`, `f02-shared-test-postgres…m1`, `f02-tsconfig-tests…m1`, `f03-03…m1`, `f03-06…m1`, `f03-07…m1`, `f03-book-model-version-time…m1` |
@@ -220,7 +224,7 @@ each; A has none.
 
 `src/app` (map choice A22) and `languages` put most screen cards of B to E on one line. ADR 0011 (proposed) narrows
 `languages` per feature; once the owner accepts it, `p5-a22-remodule-screens` (seeded by `p5-reorder-milestones-b-to-e`
-AC5) re-modules the cards. A is on that line once: `f02-17` (step 5) holds `src/app` after `f02-16` and `f08-12`,
+AC5) re-modules the cards. A is on that line once: `f02-17` (step 5) holds `src/app` after `f02-16`, `f08-12` and `f02-18`,
 which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
 
 ## Decisions and accounting
@@ -246,6 +250,11 @@ which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
 - **`p6-f03-08`'s suite is C's.** Its tests for `f03-11` and `f03-12` drive `generation.start(spec, policy)`,
   `JobSucceeded`, the `endAt` timer and the seal (`tests/f03-generation/support.ts` `startJob`; `save.test.ts`), so
   neither card can close on one attempt without the policy. `f03-17`, `-17a`, `-17b` were seeded instead; C builds on them.
+- **Whose name is on the book** (`p5-author-name-on-the-book`, owner-delegated 2026-12-30: recommended option, feature-02
+  D4): `f02-18` (new, beside step 4) asks for it on the form; `f02-17` AC1 passes it as `jobSpec.author`; `f03-17` AC1
+  requires it in `start` and sets `cover.author`. C: `f02-11` AC2, `f02-12` AC1, `f01-02` AC5 (`profile.name`), `f01-06`
+  AC3 (the form's default), `f03-08…m1` AC3 (the suite's spec). Edges added: `f02-17` → `f02-18`; `f02-16…m1`, `f08-12…m1`
+  → `f02-17` (collision check, script run 2026-12-30: 0 pairs left on `f02-18`'s modules). A's path stays 5 steps.
 - **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
   re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
 - **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
@@ -281,3 +290,7 @@ what their own plans gave them.
 | `specs/features/known-issues-f11.md` | §4 | all dropped: admin (E); f2's stand-in user: `f02-17` AC4's test makes the other user's order itself |
 | `specs/features/known-issues-f12.md` | §4 | all dropped: language checks, Urdu, app language (D) |
 | `specs/known-issues-spec.md` | whole (read at every planning card) | all 18 dropped: SPEC and feature-file record edits for `p2-15` and `p2-20`, print page counts and covers (B, F); none changes an A criterion |
+
+`p5-author-name-on-the-book` (2026-12-30) ran the find again for `orders`, `generation` and `accounts`: 20 lists, the rule
+passes; the lists above stand for A's cards, and `f01-02`, `f01-06` keep feature-01's plan's accounting. The one entry
+on an author name, `known-issues-f12.md` m5 (an author name in another script), is dropped: D's language checks.

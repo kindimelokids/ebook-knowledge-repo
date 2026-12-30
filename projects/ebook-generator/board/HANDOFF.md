@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-30 by session `s-Prashants-MacBook-Pro-a20c58c3` (`p5-replan-milestones-a-f` round 1 fixes: A's 9 cards, the owner's one-time setup, in-flight cards)
+> Last updated: 2026-12-30 by session `s-Prashants-MacBook-Pro-b497c1a2` (`p5-author-name-on-the-book`: whose name is on the book, `p6-f02-18` seeded)
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -35,8 +35,7 @@ questions: see §Decisions made since KICKOFF.
 
 **Phase 3 gate passed 2026-12-24; Phase 4 gate passed 2026-12-29: the owner answered the gate packet "Accept all".** [architecture/phase-4-gate.md](../architecture/phase-4-gate.md) lists what each card decided; ADRs 0001-0008 are `accepted` (local first: every outside service behind its port on a local stand-in); the module map, book schema 1.1 and cost model stand; the 14 answers are in §Decisions (2026-12-29). Deferred until before launch: `p4-07` (hosting), `p4-09` (image AI). Planning prices: Basic ₹23, Premium ₹122 (G5); N1 kept, B1-B4 measured first (G3).
 
-Superseded by Phase 4's measurement (`architecture/cost-model.md`): The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
-a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
+Superseded by Phase 4's measurement (`architecture/cost-model.md`): The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 **Coordinator state 2026-12-29 (late, s-…747442ec):** Phase 5 in flight.
 - Done: `p5-01` f02 (15 cards), `p5-02` f03 (16; fixes done), `p5-05` f09 (11), `p5-07` f01 (7; both fixes done), `p5-09` f11 (10), `p5-04` f05 (11 incl. `p6-f05-11` off-sale, payment-graded; fix done), `p5-03` f04 (13; both fixes done), `p5-06` f08 (11).
@@ -51,7 +50,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 ## Next action
 
 **Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in progress) → `p6-f03-05` →
-`-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (in progress), `p6-f03-17c`, `p6-f02-16` → `p6-f08-12`, `-17b`.
+`-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (in progress), `p6-f03-17c`, `p6-f02-16` → `p6-f08-12` → `p6-f02-18`, `-17b`.
 **Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
 no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
 (and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
@@ -236,6 +235,7 @@ On 2026-12-29, Phase 6 started (`ls board/<column>/` for the live state).
 | 2026-12-29 | **Split `src/app` per route to shorten the 53-card screen chain** (map choice A22 lists it whole; with `languages` and `ui-kit` it puts 53 todo cards on one serial line). An architect card writes ADR 0011 and the map change, no code; the screen cards are re-moduled only after the ADR is accepted. Coordinator decision 2026-12-29, owner-delegated: recommended option, for the owner's bulk review (weighed: keep A22 and accept the serial chain) | The owner asked for faster delivery without lowering quality; this is the largest speed lever left (`p5-speedup-milestones` round 1 Medium 4) | `plans/milestones.md` §Next speed lever; `p4-a22-app-route-split`; `p5-milestone-reorder` AC5 |
 | 2026-12-29 | **ADR 0011 (proposed) narrowed to `languages` per feature; route split, `_wiring` and ui-kit split rejected with measurements** (`p4-a22-languages-only`, round 1 PASS; it supersedes the 2026-12-29 route-split row above as the plan). Longest open chain 52 → 47 on `depends_on`, 28 → 25 among M1-M3 cards; the route split changed no number. Owner-delegated 2026-12-29: recommended option; accept at bulk review | The f1 card's round 1 finding 1: all of the gain comes from `languages` | `adr/0011-app-route-split.md`, `prototypes/app-route-split/README.md`, `architecture/known-issues-architecture-part2.md` §p4-a22-languages-only |
 | 2026-12-30 | **Milestones A-F replace M1-M5.** A: my first book, locally (English course book, local mode with no payment step, DeepSeek and placeholder pictures, free checks and the AI judge, saved and downloaded, sensitive topics refused, one attempt; English only to start: Hindi PDFs move to `p6-f03-05a`, D). B: my book types. C: ready to sell. D: Hindi and other languages. E: admin and launch-ready. F: live. Side: factory and non-customer hardening, only when nothing on A's path is claimable | The owner, in chat: "Yes, re-plan to milestones A–F"; runs the product end to end locally first, deploys later; English-only to start | `plans/milestones.md`; `p5-replan-milestones-a-f` |
+| 2026-12-30 | **Whose name is on the book: an "Author name" field on the order form, required, starting as the account's name; `orders` passes it as `jobSpec.author`; `generation` puts it in `cover.author` (cover, title page, copyright holder, back cover).** Owner-delegated: recommended option (coordinator), for the owner's bulk review. A's stand-in user has no name, so in A it starts empty; Google's name fills it in C. No cover-fit length cap at the form yet (feature-07 Q7; `layout`'s number, not carded) | `p6-f03-10` round 1, finding 6: A's PDF had blank author lines and "© 2027" with no holder. Weighed: always the account's name (no pen name; an email-link account has none); a name on the account (one more F1 screen) | feature-02 D4; `plans/milestones.md` §Decisions; cards `p6-f02-18` (new), `p6-f02-17` AC1, `p6-f03-17` AC1; C: `p6-f02-11`, `-12`, `p6-f01-02`, `-06`, `p6-f03-08…m1` |
 
 ## Open risks / blocked
 
