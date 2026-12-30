@@ -140,3 +140,16 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 FAIL (2 High, 3 Medium, 2 Low) recorded; all seven fixed (Pre-flight
   second line); 9 prototype tests pass; colour re-checked (unchanged). Released to review for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 2). round 1 findings fixed; ready for round 2
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| writer-rollout | `p4-adr-drawn-diagrams.f1-writer-rollout` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
