@@ -104,7 +104,23 @@ Notes:
 - AC4, AC6 and AC7 met. The diff touches only the declared modules; tests first. Not a chain card.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No Critical or High findings | — |
+
+Notes:
+- Round 1 High 1 (AC3) fixed: `job.ts:75` reads `failure && job.state === 'ended'`. The only `status` caller in `src` (`orders.order()`) and `order-screen.tsx:54` read `failure` only once ended; no spec needs `failure` while a job runs. Restoring `!== 'succeeded'` fails `m1 AC2` and `m1 AC3`.
+- Round 1 High 2 (AC5) fixed: removing the `delete from generation_attempts` line fails `m1 AC5` with "generation_attempts still holds a row of an erased job".
+- At fe2b446: `tsc` exit 0; `generation-one-attempt.test.ts` 36/36; `generation.test.ts` 138/138, 0 skipped (real Typst 0.15.1).
+- Scope: only `generation/job.ts`, `generation/types.ts` and the two test files; tests (94fe197) before code (fe2b446). Not a chain card.
+````
+
+- Closure: passed (`VERDICT: PASS`, round 2).
 
 ## Handoff log
 
