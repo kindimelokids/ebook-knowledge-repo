@@ -3,7 +3,7 @@ id: p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order
 title: "B's `f03-15` needs C's `f02-15` failed-order handler, which now follows it"
 phase: 5
 agent: planner
-status: review
+status: in-progress
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-04-download-a-version.md, projects/ebook-generator/board/todo/p6-f08-05-book-page.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md]
 depends_on: []
 repo: knowledge-repo
@@ -211,3 +211,4 @@ p6-f02-15-failed-order-refund.md:10:milestone: C
 7:  calls `library.dropUnmade(bookId)` (`p6-f03-02`, done), and My Library (`p6-f03-15`) holds no book, version or file
 ```
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). done: f03-15 AC3, AC4 moved to f02-15 AC2; class fixed in f08-04/-05/-06; next: fresh reviewer-plan round 1
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to in-progress/. round 1 FAIL (High 1 refunded-by-admin); fixing High 1 with coordinator decision, M2, M3, L4
