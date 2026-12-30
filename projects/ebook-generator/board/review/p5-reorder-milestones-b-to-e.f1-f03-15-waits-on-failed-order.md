@@ -3,7 +3,7 @@ id: p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order
 title: "B's `f03-15` needs C's `f02-15` failed-order handler, which now follows it"
 phase: 5
 agent: planner
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-04-download-a-version.md, projects/ebook-generator/board/todo/p6-f08-05-book-page.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f11-05-admin-refunds-a-book.md]
 depends_on: []
 repo: knowledge-repo
@@ -17,7 +17,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-30T14:30:26+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -235,3 +235,4 @@ p6-f02-15-failed-order-refund.md:10:milestone: C
   cycle, pairs 467 → 467 (0 added, 0 removed by `comm`), chains B 10, C 33, D 38, E 51, 155 open. The claim-time 468 is
   467 since another session's `c370db5c` (`f03-05b…m1-gathered` × `f04-02` ordered); this card's own diffs add and
   remove none.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). round 1 High 1 fixed (refunded-by-admin -> f11-05 AC2); M2, M3, L4 folded; next: fresh reviewer-plan round 2
