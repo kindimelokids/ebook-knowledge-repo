@@ -68,7 +68,17 @@ Effort: implementer Sonnet at `medium`; reviewer `reviewer-code`, Opus at `mediu
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+`factory/scripts/pre-review.sh` final output: `OK pre-review p6-f03-book-model-version-time.m1-gathered: all checks passed` (a to e all PASS).
+Failing first: commit 6e44c7a, the year-range test failed ("Missing expected exception (RangeError): ms 1000000000000000"). The pins for AC2 and AC3 passed on the old code, which is correct: they pin behaviour the old code already had, and the mutants below show they bite.
+Full run: `npm test` 891 tests, 787 pass, 103 skipped, 1 fail on the first run. The fail was `test/orders-local-make.test.ts` (30 s page timeouts while the machine's load average was about 600). That file does not touch book-model or `versionTime`, and it passes alone (31 of 31). `tsc --noEmit` clean, `npm run build` ok.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `src/modules/book-model/version-time.ts` throws `RangeError` when the local year is under 0 or over 9999. Test `AC1: versionTime throws a RangeError for a time whose local year is outside 0000-9999` (1e15, 9999-12-31T18:30:00Z, -62198755200000, `Date.now() * 1000`, one ms before 0000-01-01 at +05:30). Test `...writes the first and last local instants of years 0000 and 9999` pins both edges. Mutant with the check line deleted: 1 test fails | Yes |
+| AC2 | Test `AC2: versionTime keeps a fraction under 100 ms as three digits, the same instant` (`.005`, `.050`, `.099`, `.001`, each also read back by `Date.parse`). Mutant `padStart(2, '0')` on the fraction: 1 test fails | Yes |
+| AC3 | Docstring states the flooring and the `RangeError`. Test `AC3: versionTime floors a sub-millisecond part...` (`0.5`, `1767205800000.7`, `-0.5`). Code uses `Math.floor(ms)`. Mutant `Math.round(ms)`: 1 test fails | Yes |
 
 ## Review
 
@@ -81,3 +91,4 @@ Effort: implementer Sonnet at `medium`; reviewer `reviewer-code`, Opus at `mediu
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filed from round 1 of `p6-f03-book-model-version-time` (findings 1 to 3, verbatim), on the coordinator's instruction. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: tests first (6e44c7a), then code (94b7df7); pre-review all PASS; released to review.
