@@ -4,7 +4,7 @@ title: "The worker's start-up reaches orders through its .tsx-free server.ts, wh
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/orders/server.ts, ebook-app/src/modules/orders/index.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered, p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule, p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -148,3 +148,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): test-first: `e91921d` adds `test/worker-entry.test.ts:150`, which failed on origin/master's code with `the worker's start-up did not reach orders through its server.ts: ... orders/orders.ts ...`; `87a0d16` adds `src/modules/orders/server.ts`, makes `orders/index.ts` re-export it (`export *`) beside the screens, and points `NATIVE_FILE` at it. No other file under `src/modules/orders/` changed, no ui-kit change, no importer of `orders/index.ts` changed, no `.tsx` hook on the worker's path. Residual for the closer: module-map row 7 still says the server entry is "planned, not yet built, by" this card; `module-map.md` is outside this card's `modules:`, so it is left for the closure or a map pass.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). round 1: AC1-AC3 test-first; card tests 19/19 pass; CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52841515530 on 87a0d16; tier full (xhigh)
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): closure stopped after 4 merge attempts (the coordinator's limit); card stays in review/ with round 1 PASS, M1 and L2 folded, not merged. Attempts 1-3 (CI Success on `08e860f` run 52848808389, `f9184e7` run 52851318619, `8d310b4` run 52853852219): `merge-card.sh --ci` exit 5 each time, master moved during the narrow suite ("not the tree CI tested"), nothing pushed. Attempt 4: branch head `d7713356` (origin/master `0ec8de6` merged in), CI https://github.com/kindimelokids/ebook-app/actions/runs/52856190998 Failure, 1304 tests, 1 fail: `test/pg-shared.test.ts` "Low 1 (flake): a peer that read no error just before the owner wrote it and exited still gets the start's error" (a file this card does not touch); no merge-card run. Master has since moved to `169d1f0`. Next closer: merge origin/master into the branch, push, CI Success, merge-card at once.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; M1 and L2 folded
