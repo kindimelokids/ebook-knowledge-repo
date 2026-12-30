@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m2-split-code-cards-text
 title: "split-code-cards.md: --tip and --check-base now fail on a failed fetch; --merged and a mistyped FACTORY_APP_MAIN"
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md]
 depends_on: [p0f-61-claim-respects-open-chains.m1-gathered]
 milestone: side
@@ -14,6 +14,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T01:42:17+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-61-claim-respects-open-chains.m2-split-code-cards-text — the standard follows chain.sh
@@ -77,3 +79,4 @@ now does.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: filed from `p0f-61-claim-respects-open-chains.m1-gathered`: its script changes (AC1, AC7, AC11) left this standard's text behind, and the file is outside that card's modules.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: AC1-AC5 done in `split-code-cards.md` only; also corrected rule 3 and the base-check section, which still called a failed fetch a warning.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
