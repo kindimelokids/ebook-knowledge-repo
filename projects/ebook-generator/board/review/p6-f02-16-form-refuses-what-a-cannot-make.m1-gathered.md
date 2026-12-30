@@ -4,7 +4,7 @@ title: "Not offered yet: the Hindi note says priced, not decided"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/languages, ebook-app/test/languages.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T14:40:02+0530
 branch: card/p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered
 created: 2026-12-30
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered — Not offered yet: the Hindi note says priced, not decided
@@ -72,3 +74,4 @@ pre-review.sh: PASS (a)-(e), "OK ... all checks passed".
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): seeded from `p6-f02-16-form-refuses-what-a-cannot-make` round 1, Low 2, verbatim. `milestone: side`. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `languages`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
