@@ -11,6 +11,7 @@
 4. [p5-04-plan-f05-book-types round 1, findings 3-10](#p5-04-plan-f05-book-types-round-1-findings-3-10) — `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`: C quoted as a floor, the free bias runs on no card, card 08's Course test against its AC5, two Course-only image-count texts, the heading set with no ordering; Lows: a test suite on the generation row, f08 m1 unaccounted, the render line left out of the make cost
 5. [p5-04-plan-f05-book-types round 2, findings 2-5](#p5-04-plan-f05-book-types-round-2-findings-2-5) — `generation`, `app`, `orders`, `catalog`, `billing`, `ai-text`: known-issues-f04 §4 unaccounted, the pay-again path and books with no quote unrouted, card 11's earlier groups, its tests against DoD; Low: the topic check spent on an off-sale type
 6. [p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2](#p5-04-plan-f05-book-typesf1-off-sale-card-payment-depth-round-1-findings-1-2) — `orders`, `billing`, `catalog`: the Phase-table preamble still says no payment code and Sonnet `medium`; card 11 cites a parallel card's AC5 and pins its `todo/` path
+7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `writer`, `generation`, `layout`, `admin`, `edits`: feature-05's practice rules (D13 to D18) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
 
 ## How to use this list
 
@@ -172,3 +173,19 @@ Modules: `orders`, `billing`, `catalog`
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | projects/ebook-generator/plans/feature-05-book-types.md:27-29 ("`reviewer-code` at Opus 5.5 `high` (no payment, refund or deletion code here); authors Sonnet 5.5 `medium`, `high` for page fit (08, 09)") vs :36 (row 11 "implementer (high) \| xhigh (payment code …)") | The fix regraded row 11 but left the Phase-table preamble unchanged. That preamble still says the plan has no payment code and that authors run at Sonnet `medium`. The plan now contradicts itself on the exact point the High was about. | A coordinator or next planner reads the preamble as the plan's grading rule ("no payment … code here") and takes row 11's `xhigh` for a typo, or copies the preamble into a later plan. Card 11's own §Review (line 106) is correct and is what governs the claim, so the fix still holds. This will confuse the next session but breaks nothing. |
 | 2 | Low | projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md:58-59 ("… refund-owed (`p6-f09-11` AC5) …"), :85 (Files to load `board/todo/p6-f09-11-pay-and-refund-e2e.md`) | `p6-f09-11` is not in card 11's transitive depends_on (closure walked: 70 cards, f09-11 absent; it hangs off f09-10). It runs in parallel with card 11. AC3 cites it only as the source of the rule, and the test itself is defined without it. But the Files-to-load path pins `board/todo/`, while every other upstream card is cited at `board/done/`. This is the same class as known-issues-f05 §5 finding 4(a). | When card 11 is claimed, f09-11 may already be in `in-progress/`, `review/` or `done/`, and the path fails to resolve. An `xhigh` reviewer could also read "always ends delivered, refunded or refund-owed (f09-11 AC5)" as asking for f09-11's end-of-run count, which card 11 cannot run. That costs one round of dispute. It is not a money-loss path. |
+
+## p2-q4-practice-mix-by-type: changes other files need
+
+Source: `p2-q4-practice-mix-by-type` (2026-12-31), which rewrote feature-05 AC19 and AC20 and added
+[feature-05-practice.md](feature-05-practice.md) (AC32 to AC41, D13 to D18). Its modules held no other feature file, so
+the changes below are recorded here for the feature-05 planner and for each file's next spec edit; the full table is
+feature-05-practice.md §Changes other files need. Not a review finding; no severity.
+
+- feature-04 AC8 still checks D4's fixed counts; it is to check AC32 to AC35's numbers and AC37's 0-or-1 worksheet.
+- feature-04 AC9 is to check AC36's worked examples and AC39's dropped layout text.
+- feature-04-book-wide AC34's solver is to compute each worked example's and numerical key's Substitution (AC36).
+- feature-02-order-curriculum AC41's syllabus list is to record its board's exam formats and marks, with a source.
+- feature-03's writer is to be given s, the exam formats and AC36's five parts.
+- SPEC.md F2 step 2 and feature-02 AC6 still state D4's numbers and a worksheet after each chapter; they are to point to
+  feature-05 AC19 and AC37. feature-07, R47 and GLOSSARY "Part": a curriculum book's exam formats are its QnA part;
+  GLOSSARY is to gain feature-05-practice.md's terms.

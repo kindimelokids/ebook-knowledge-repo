@@ -13,7 +13,7 @@
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |
 | 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 185 |
 
-`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria (feature 04 in three files):
+`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria (feature 04 in three files, 02 and 05 in two):
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
@@ -24,7 +24,8 @@
 | 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 300 |
 | 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition; D18 counts their AI calls | 199 |
 | 04c | [features/feature-04-validator-curriculum.md](features/feature-04-validator-curriculum.md) | You build or test F4's syllabus coverage and region checks (§I, AC39 to AC46, D19 to D24) | 192 |
-| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 298 |
+| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 299 |
+| 05b | [features/feature-05-practice.md](features/feature-05-practice.md) | You build or test F5's practice: counts and exam formats by type, curriculum and pages, worked examples, worksheets, the layout text kept or dropped (AC32 to AC41, D13 to D18) | 217 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |
 | 08 | [features/feature-08-library.md](features/feature-08-library.md) | You build or test flow F8 | 268 |

@@ -19,6 +19,7 @@ created: 2026-12-23
 6. [Open questions](#open-questions) — owner answers (Q1–Q12) and delegated choices (D1–D9; D10–D12 added 2026-12-29 by `p5-04`)
 7. [Assumptions](#assumptions) — points with one real answer
 8. [Traceability](#traceability)
+9. [Practice](feature-05-practice.md) — counts and formats by type, curriculum and pages; worked examples; worksheets; layout text (AC32 to AC41, D13 to D18)
 
 ## User story
 
@@ -50,7 +51,7 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 - **AC1** — Given a version of any type, when its screen PDF is opened, then its pages come in this order: front
   cover; title page; copyright page; the disclaimer page when the book has one (Q9); the contents page; the
   chapters in the type's order, each followed by its extras (section F; a picture book's extras come once, AC17);
-  the answer key when the book has MCQs or QnA (AC20); the back cover. Nothing else is in the book (Q8).
+  the answer key when the book has practice items (AC20); the back cover. Nothing else is in the book (Q8).
 - **AC2** — Given a version, when its pages are counted, then every page in AC1, covers and disclaimer page
   included, counts toward the N to N+2 (N3, R18), and no blank page is anywhere in the book (Q10), except the
   print interior's last page, which feature-08 AC15 leaves blank (AC25).
@@ -121,12 +122,14 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 
 - **AC18** — Given a chapter of a course, case book or how-to book with extras ordered, when it is laid out, then
   they follow the chapter in this order, each under its own heading, and only those ordered: tips, worksheet,
-  MCQs, QnA, the "how much did you learn" checklist (Q7).
-- **AC19** — Given extras ordered, when they are counted per chapter (per book for a picture book), then there
-  are exactly 3 tips, 1 worksheet, 5 MCQs, 3 QnA questions and 4 checklist statements (D4). These are the
-  numbers feature-04 AC8 checks.
+  MCQs, QnA, the "how much did you learn" checklist (Q7); a worksheet only where feature-05-practice AC37 puts one,
+  and a curriculum book's QnA place holds its exam formats (feature-05-practice AC33).
+- **AC19** — Given extras ordered, when they are counted, then a course, case or how-to chapter holds 3 tips, 4
+  checklist statements and the MCQs, QnA or exam formats that scale with its share of the pages (feature-05-practice
+  AC32 to AC35, D13, D14); a picture book holds, once, 3 tips, 5 MCQs and 3 QnA (D4, kept for it: D18); a worksheet
+  is feature-05-practice AC37's. These are the numbers feature-04 AC8 checks.
 - **AC20** — Given a book with MCQs or QnA, when it is laid out, then no answer is printed with its question;
-  every chapter's MCQ answers and QnA model answers are in one answer key after the last chapter (after "Let's
+  every practice item's answer (feature-05-practice AC38, worksheet tasks included) is in one answer key after the last chapter (after "Let's
   talk and play" in a picture book), grouped under each chapter's title, a picture book's under "Let's talk and
   play" (Q7; `book-design` C3.4).
 
@@ -210,9 +213,7 @@ fit (AC27–AC31).
 ## Open questions
 
 **Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below, D1 to D9 included, as their own: each is now "owner
-2026-12-23" ([SIGN-OFF.md](../SIGN-OFF.md) §1).
-
-All asked of the owner with `AskUserQuestion` on 2026-12-22; none is open.
+2026-12-23" ([SIGN-OFF.md](../SIGN-OFF.md) §1). All asked of the owner with `AskUserQuestion` on 2026-12-22; none is open.
 
 | # | Question | Blocks | Answer |
 |---|---|---|---|
@@ -238,7 +239,7 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 | D1 | Back cover | Title, 3–4 paragraph description (1–4 once edited, owner 2026-12-24), author; barcode area clear in print | Also an author bio (a new F2 field); title and author only (sells less well) |
 | D2 | Case grouping | Chapters by category, title bar on the first case page, extras after each chapter | One A to Z run, extras once at the end (`book-design` C3.2) |
 | D3 | How a user's edit that overflows a fixed-size place is laid out when saved anyway (R28 makes it a warning; corrected in round 1, see the card) | The place grows: a taller box, or the case or picture-book page continues onto the next page; type unchanged, nothing cut | Text set smaller to fit (breaks N5's type sizes); overflowing text cut from the files (loses the user's words, against feature-07 AC10) |
-| D4 | Extras per chapter | Fixed: 3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements | Scaled to chapter length (harder to check); set by tier (more for higher tiers, one more tier rule) |
+| D4 | Extras per chapter | Fixed: 3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements. **Superseded 2026-12-31** by D13 to D16 (feature-05-practice) for course, case and how-to books; kept for the picture book (D18) | Scaled to chapter length (harder to check); set by tier (more for higher tiers, one more tier rule) |
 | D5 | Page size per type | A4 course and case book (`book-design` C4.2), 6×9 in how-to (C6.1), 8.5×8.5 in picture book (C4.2) | One size for all (A4: picture books lose their square shape); letter size (C4.1: North America only) |
 | D6 | Which case headings a book gets | Set by the order-time topic check (medical or not), kept for every version | By the AI judge's finding (may change between versions); a choice on the order form (one more field) |
 | D7 | Which images carry captions | Section and step images; not cover, opener, case photo or picture-book pictures | Every image (picture books already have text); none (feature-06 O9 puts words only in captions) |
@@ -285,8 +286,8 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 | AC15 | owner 2026-12-22 (Q4); R25 (child level default) |
 | AC16, AC17 | R46; owner 2026-12-22 (Q6) |
 | AC18 | R2, R33, R46; SPEC F2 step 2 ("after each chapter"); owner 2026-12-22 (Q7) |
-| AC19 | owner-delegated 2026-12-22: recommended option (D4); feature-04 AC8 |
-| AC20 | owner 2026-12-22 (Q7); R33; `book-design` C3.4 |
+| AC19 | owner-delegated 2026-12-22: recommended option (D4, picture book); owner-delegated 2026-12-31: recommended option (D13, D14, D16, D18); feature-04 AC8 |
+| AC20 | owner 2026-12-22 (Q7); R33; `book-design` C3.4; owner-delegated 2026-12-31 (D16: worksheet answers) |
 | AC21, AC22 | R6; SPEC F6 success; owner 2026-12-22 (Q11); feature-06 AC7, AC8; A5; owner-delegated 2026-12-28 (D10) |
 | AC23 | owner-delegated 2026-12-22: recommended option (D7); feature-06 O9 |
 | AC24 | owner-delegated 2026-12-22: recommended option (D5, the source of 8.5×8.5 in; `book-design` C4.2 names colouring and art books); C4.1, C6.1; feature-08 AC18, AC19; A2, A6 |
