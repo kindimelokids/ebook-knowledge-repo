@@ -2,8 +2,9 @@
 # Run before release.sh: catches, mechanically, the defects that most often fail a code
 # card's round 1, runs the card's own tests, and writes the Pre-flight's AC table from them.
 # The review stays as strict as before; this only spares it the easy ones.
-# Usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write]
+# Usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write] [--runner '<command>']
 #   --tests  also run the card's tests (t), one file at a time, and print the AC table
+#   --runner the command that runs one test file, its path appended (default below)
 #   --write  --tests, then write the result into the card's Pre-flight section, between
 #            "<!-- pre-review.sh: begin" and "<!-- pre-review.sh: end -->" (a block written
 #            earlier is replaced), and add a handoff line. Only a card in in-progress/. It
@@ -27,9 +28,9 @@
 #       ("*.test.*", "*.spec.*") at HEAD that the diff changed, that lie under a module in
 #       `modules:`, or that name such a module's path in test/ or tests/ (lib.sh's
 #       app_tests_reaching: an import of src/modules/orders/x.ts reaches src/modules/orders),
-#       less any under a directory tests/PENDING lists. They run with FACTORY_CARD_TESTS (default
-#       the app's runner, `node --import ./test/helpers/tsx-register.ts --test
-#       --test-concurrency=1`) and the file's path after it, from the worktree's root. The full
+#       less any under a directory tests/PENDING lists. They run with --runner (default the
+#       app's runner, `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1`)
+#       and the file's path after it, from the worktree's root. The full
 #       suite runs once, on the merge, in merge-card.sh (definition-of-done.md, Closing order).
 # Always printed, never a failure: the card's tests (TESTS) and the review tier (REVIEW), by the
 # rule of review-loop.md, Review depth: "full" if a changed path, a module or the card's title
@@ -48,13 +49,15 @@
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 LIGHT_MAX_LINES=200     # review-loop.md, Review depth: "200 changed source lines"
-usage() { printf 'usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write]\n' >&2; exit 2; }
+usage() { printf "usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write] [--runner '<command>']\n" >&2; exit 2; }
 bad() { printf 'ERROR %s\n' "$*" >&2; exit 2; }
 id=""; wt=""; RUN=0; WRITE=0
+CARD_TESTS="node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1"
 while [ $# -gt 0 ]; do
   case "$1" in
     --tests) RUN=1 ;;
     --write) RUN=1; WRITE=1 ;;
+    --runner) [ $# -ge 2 ] && [ -n "$2" ] || bad "--runner needs a command: --runner '<command>'"; CARD_TESTS="$2"; shift ;;
     -*) usage ;;
     *) if [ -z "$id" ]; then id="$1"; elif [ -z "$wt" ]; then wt="$1"; else usage; fi ;;
   esac
@@ -73,7 +76,6 @@ g() { git -C "$wt" "$@"; }
 CHAIN_REPO="$wt"
 base="$(chain_main)" || bad "no main branch found in '$wt': set FACTORY_APP_MAIN"
 chain_has_ref "$base" || bad "'$base' does not exist in '$wt'"
-CARD_TESTS="${FACTORY_CARD_TESTS:-node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1}"
 
 TMPD="$(mktemp -d)" || bad "cannot make a temp directory"
 trap 'rm -rf "$TMPD"' EXIT

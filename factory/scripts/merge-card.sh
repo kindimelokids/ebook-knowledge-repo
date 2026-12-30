@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge a card's branch into the app's main branch from a throwaway worktree of its own.
-# Usage: merge-card.sh <card-id> [--suite '<command>']
+# Usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]
 #
 # Why: two closers merging in the one shared app checkout publish each other's merge and
 # test a tree they did not make. This script never touches that checkout, its index, its
@@ -36,9 +36,9 @@
 # This suite run is the card's one full-suite run: the implementer and the reviewer run only
 # the card's own tests (pre-review.sh --tests), so a test of a module the card never touched
 # that the merge breaks is caught here, and nothing is pushed (p0f-67).
-# FACTORY_MERGE_RESULT, if set, names a file that gets "<merge commit> <main>" on exit 0: the
-# commit pushed, or, when the card was already merged, the oldest merge commit on main that has
-# card/<id> in it (its tip, if it came in with no merge commit). release.sh --merge reads it.
+# --result <file>: on exit 0 the file gets "<merge commit> <main>": the commit pushed, or, when the
+# card was already merged, the oldest merge commit on main that has card/<id> in it (its tip, if it
+# came in with no merge commit). release.sh --merge reads it.
 #
 # Exit codes
 #   0  merged and pushed, or already merged
@@ -59,16 +59,17 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-ID=""; SUITE="npm test"; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+ID=""; SUITE="npm test"; RESULT=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
 RACES="$(env_int FACTORY_MERGE_RACES 8 1)"; JITTER="$(env_int FACTORY_MERGE_JITTER 3 0)"
 while [ $# -gt 0 ]; do
   case "$1" in
     --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; shift 2 ;;
-    -*) die "unknown option '$1'. usage: merge-card.sh <card-id> [--suite '<command>']" ;;
-    *) [ -z "$ID" ] || die "one card id only. usage: merge-card.sh <card-id> [--suite '<command>']"; ID="$1"; shift ;;
+    --result) [ $# -ge 2 ] && [ -n "$2" ] || die "--result needs a file"; RESULT="$2"; shift 2 ;;
+    -*) die "unknown option '$1'. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]" ;;
+    *) [ -z "$ID" ] || die "one card id only. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]"; ID="$1"; shift ;;
   esac
 done
-[ -n "$ID" ] || die "usage: merge-card.sh <card-id> [--suite '<command>']"
+[ -n "$ID" ] || die "usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]"
 INSTALL="${FACTORY_MERGE_INSTALL-npm ci}"; [ -n "$INSTALL" ] || INSTALL="npm ci"
 BRANCH="card/$ID"
 M="$WT_ROOT/merge/$ID"
@@ -199,10 +200,10 @@ test_head() {
 done_merged() { # done_merged <message> [<merge commit>]
   local at="${2:-}"
   SETTLED=1
-  if [ -n "${FACTORY_MERGE_RESULT:-}" ]; then
+  if [ -n "$RESULT" ]; then
     [ -n "$at" ] || at="$(wt rev-list --merges --ancestry-path --reverse "$BRANCH..HEAD" | sed -n 1p)"
     [ -n "$at" ] || at="$(wt rev-parse "$BRANCH")"
-    printf '%s %s\n' "$at" "$MAIN" > "$FACTORY_MERGE_RESULT" || warn "could not write $FACTORY_MERGE_RESULT"
+    printf '%s %s\n' "$at" "$MAIN" > "$RESULT" || warn "could not write $RESULT"
   fi
   app_git worktree remove --force "$M" || warn "could not remove $M"
   rmdir "$(dirname "$M")" 2>/dev/null || true

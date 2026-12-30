@@ -338,8 +338,8 @@ if [ "$MERGE" -eq 1 ]; then
   rfile="$(mktemp)"
   say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"
   rc=0
-  if [ -n "$SUITE" ]; then FACTORY_MERGE_RESULT="$rfile" "$LIB_DIR/merge-card.sh" "$ID" --suite "$SUITE" || rc=$?
-  else FACTORY_MERGE_RESULT="$rfile" "$LIB_DIR/merge-card.sh" "$ID" || rc=$?; fi
+  if [ -n "$SUITE" ]; then "$LIB_DIR/merge-card.sh" "$ID" --suite "$SUITE" --result "$rfile" || rc=$?
+  else "$LIB_DIR/merge-card.sh" "$ID" --result "$rfile" || rc=$?; fi
   MERGED="$(cat "$rfile")"; rm -f "$rfile"
   if [ "$rc" -ne 0 ] || [ -z "$MERGED" ]; then
     printf 'FAIL %s\n' "merge-card.sh exited $rc, so card '$ID' was not released and stays in $col/.
