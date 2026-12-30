@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
 status: in-progress
-modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/known-issues-f05.md]
+modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q3-curriculum-and-region]
 milestone: side
 repo: knowledge-repo
