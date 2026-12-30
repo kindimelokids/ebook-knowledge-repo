@@ -1,0 +1,7 @@
+theme,chapters,part,pages,pages_per_chapter
+case-en,6,answer_key_both,0.86,0.1433
+case-en,6,answer_key_mcq_only,0.431,0.0718
+case-en,6,answer_key_qna_only,0.698,0.1164
+case-en,38,answer_key_both,5.506,0.1449
+case-en,38,answer_key_mcq_only,2.716,0.0715
+case-en,38,answer_key_qna_only,4.578,0.1205

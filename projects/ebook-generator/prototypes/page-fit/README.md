@@ -1,9 +1,8 @@
 # Prototype: page fit — words per page, and renders to hit the ordered page count
 
-> Cards `p4-03-page-fit` (rows 4, 5, 6, P4-g), `.m1-round-1-findings` (biased writer, round-1 Lows), `.m2-gathered`.
+> Cards `p4-03-page-fit` (rows 4, 5, 6, P4-g), `.m1-round-1-findings` (biased writer, round-1 Lows), `.m2-gathered`; `p6-f05-01-write-case-book.m1-key-pages-by-kind` (the case book's answer key by extras answered, 2026-12-31).
 > **Every number below was measured on this machine**: Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
-> Google Chrome 159.0.8154.113 headless, Python 3.10.6 (`machine.json`), on 2026-12-24, and the biased writer on
-> 2026-12-25 (same machine and versions, in `ac2_bias_summary.json`). Nothing is projected to Vercel or another renderer.
+> Google Chrome 159.0.8154.113 headless, Python 3.10.6 (`machine.json`), on 2026-12-24, the biased writer on 2026-12-25 (same machine and versions, in `ac2_bias_summary.json`), and the case key by kind on 2026-12-31 (same). Nothing is projected to Vercel or another renderer.
 > This informs ADRs; it decides nothing. The code is thrown away after Phase 4.
 
 ## INDEX
@@ -201,11 +200,12 @@ and bottom, in pages of the text area):
 | Workbook, English | **269** (266–272) | opener 1 (own page), summary 0.18 | 0.23 | 0.45 | 0.48 | 0.53 | 0.28 | 0.15 | 0.38 (8 sections) |
 | Workbook, Hindi | **296** (294–297) | opener 1, summary 0.15 | 0.23 | 0.46 | 0.47 | 0.48 | 0.30 | 0.16 | 0.38 |
 | How-to, English | **126** (124–128) | band and "need" 0.41, mistakes and check 0.40 | 0.83 | 0.80 | 0.95 | 0.60 | 0.30 | 0.46 | 0.06 |
-| Case book, English | one case per page (AC3) | extras start a new page: 2 PDF pages | 0.17 | 0.46 | 0.47 | 0.25 | 0.14 | 0.14 | 0.15 (4 cases) |
+| Case book, English | one case per page (AC3) | extras start a new page: 2 PDF pages | 0.17 | 0.46 | 0.47 | 0.25 | 0.14 | 0.14; MCQs only 0.07, QnA only 0.12 | 0.15 (4 cases) |
 
 All five extras together: workbook 1.96 pages a chapter (Hindi 1.94), how-to 3.48, case book 1.49 (2 whole pages, since
 they follow a full case page). Workbook body pages assume 150-word sections with an image place on two of every three;
 how-to, 35-word steps with an image on three of every four. Both are this prototype's choices, close to the samples.
+**Case answer key by the extras it answers** (`ac1_key_by_kind.csv`, 2026-12-31, same machine and Chrome): section C's case book of `measure_ac1.py`, each chapter's key cut to the sample's `<h3>` and `.mc` letters row (MCQs only) or `<h3>` and `<p>` answers (QnA only), extent between the `key` probes: 6 chapters 0.431 and 0.698 pages (both: 0.86, as above), so **0.07** and **0.12** a chapter; 38 chapters 2.716, 4.578 and 5.506 (both), 0.07, 0.12 and 0.14 a chapter again. The sample's key prints no MCQ explanation.
 
 **Picture books** (`ac1_story_lines.csv`, `ac1_summary.json`): one story page per text of 1 to 40 words (Urdu 1 to 30),
 three seeds, lines counted from probes before the first and after the last word.
@@ -291,7 +291,7 @@ run; its bias list and part-rewrite rule were in `fit_bias.py` before its first 
 |---|---|---|
 | `machine.json`, `baseline_empty_page.csv` | 5 | the machine; five empty-page renders |
 | `ac1_body_words.csv` | 190 | words on every page of the plain-text renders |
-| `ac1_extras.csv`, `ac1_summary.json` | 232 | extent of every body part and extra; summaries |
+| `ac1_extras.csv`, `ac1_summary.json`, `ac1_key_by_kind.csv` | 232, 6 | extent of every body part and extra; summaries; case key by kind |
 | `ac1_story_lines.csv` | 210 | lines per picture-book text, English and Urdu |
 | `ac1_calibration.csv` | 4 | sample pages against re-flowed pages |
 | `ac2_books.csv`, `ac2_renders.csv` | 45, 69 | the fit loop, per book and per render |
