@@ -47,6 +47,8 @@ numbers refer to the map at that review; re-find each one first. The code is on 
 - [ ] AC4 — Given the three rows are changed, when the map is checked against the architecture gates (`reviewer-architecture.md`),
   then every other row, ADR or file that cites a changed signature agrees, the map stays within 300 lines per file with an
   exact INDEX, and the module map's own rules (the `jobs` and `db` ranks, rule 9) are unchanged.
+- [ ] AC5 — Finding 1 (Medium) of `p6-f03-02-first-version-in-library.m1-gathered` round 1 (PASS), verbatim: `knowledge-repo/projects/ebook-generator/architecture/module-map.md:56` (library row, tables column) and `module-map-surface.md` §Table and queue shapes; code at `ebook-app/src/modules/library/migrations/002-stray-files.sql:4` — The new table `library_stray_files` is missing from the map's list of library's tables. The author already flagged this as a follow-up for the planner. *Concrete failure:* A later card plans `deleteBook`/`eraseUser` from the map's table list. Neither the stray rows nor the files they name (`<bookId>/<uuid>.pdf`, which hold a user's book) would be in its scope, so erasing a user would leave a row naming that user's book file.
+  Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop. (`modules:` must also name `module-map-surface.md` when this is claimed; the planner adds it.)
 
 ## Files to load
 
@@ -74,3 +76,4 @@ numbers refer to the map at that review; re-find each one first. The code is on 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: seeded by the closer of `p6-f02-07-per-book-payment.m1-gathered` (round 1 PASS), rows 2-4 verbatim, coordinator decision 2026-12-30. Not claimed. Interfaces as built: `db.inTx(): boolean` (true inside a `tx`, also one that joined another); `db.connect(url, {poolMax?})` (default 50, a whole number at least 1, else it throws); `createJobs({..., alertOwner?(alert: LastStepAlert): Promise<void>})` with `LastStepAlert {key, queue, owner, entryId, reason}` (keys `jobs:giveup:<copy id>` and `jobs:lost:<job id>`; once per key per process; a rejection is logged and tried again at the next failure; no hook: logged only); `billing.handleProviderEvent` throws, instead of answering 500, when called inside a caller's `db.tx`.
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closing `p6-f03-02-first-version-in-library.m1-gathered`): AC5 added, finding 1 (Medium) of that card's round 1 verbatim, because it touches the module map, which this card holds. Code is on branch `card/p6-f03-02-first-version-in-library.m1-gathered`, merged by its closer. The map was not edited.

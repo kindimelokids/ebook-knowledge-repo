@@ -93,7 +93,41 @@ Suite: `npm test` 894 tests, 790 pass, 103 skipped, 1 fail: `test/worker-entry.t
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `knowledge-repo/projects/ebook-generator/architecture/module-map.md:56` (library row, tables column) and `module-map-surface.md` §Table and queue shapes; code at `ebook-app/src/modules/library/migrations/002-stray-files.sql:4` | The new table `library_stray_files` is missing from the map's list of library's tables. The author already flagged this as a follow-up for the planner. | A later card plans `deleteBook`/`eraseUser` from the map's table list. Neither the stray rows nor the files they name (`<bookId>/<uuid>.pdf`, which hold a user's book) would be in its scope, so erasing a user would leave a row naming that user's book file. |
+| 2 | Medium | `ebook-app/src/modules/library/library.ts:135-137` | No test covers the last-resort branch, where the record insert also fails and the error goes to `console.error`. | Mutant: delete the inner try/catch so a failed record insert throws out of `finally`. If the store will not remove the file and the database insert also fails, a race loser rejects instead of answering the kept version. That breaks the AC2 rule ("never turns a kept version into an error"), and all 35 library tests still pass. It can be recovered, because the generation job retries and `keptFor` then finds the version. |
+
+Notes:
+- Scope reviewed: the diff `origin/master..1bcf41e` (3 commits). It touches only `src/modules/library/**` and `test/library.test.ts`, which are the declared modules. Tests were committed first (`9872904`), then the code (`1bcf41e`). This is not a split-code chain (`chain.sh` exit 3).
+- Tests: I trial-merged the card onto `origin/master` (`c969741`) and ran `tsc --noEmit`: clean. I started the full `npm test` but stopped it myself partway: the machine had a load average of about 900 and was swapping about 9 GB. The suites that had failed by then (agents-md-untouched, ai-text-metering, billing) failed on timeouts at 90-120 s starting Postgres or next dev, in modules this card does not touch. I ran every test file that uses library instead:
+  - `library.test.ts` plus `library-download-local`: 43/43 pass.
+  - `generation-one-attempt`, `generation-rewrite`, `generation`, `orders-local-make` and `start-up-database`: 141 pass, 0 fail, 83 skipped (they need the real Typst engine).
+  - `worker-entry`: 18/18 pass.
+  - I skipped the build because `src/app` did not change.
+- Mutants, run in a scratch copy: each was killed by exactly the test the card names, and no other test failed.
+  - M6 (delete the locked step's `if (!book)`): killed by AC1 "save queued…".
+  - M30 (drop `for update` in `dropUnmade`): killed by AC1 "dropUnmade takes the book's row lock".
+  - M4 (`kept = true` before the inserts): killed by AC4.
+  - M7 (the old `first && …` version-1 check): killed by AC3.
+  - M8 (the old `.catch(() => {})`): killed by both AC2 tests that check a failed cleanup.
+- Points you asked me to check:
+  - Migration 002: it follows the per-module numbered migration pattern, has a `library_` prefix (the existing prefix test passes) and a primary key on `blob_key`. It has no time column, which is consistent with A24.
+  - Race tests: they wait on `pg_locks` rather than sleeping, so they do not depend on timing.
+  - Recording a failed cleanup instead of throwing: this is one of the two options AC2 allows, and the card records why it chose it.
+  - Profile check on version 1: no realistic false refusal. `orders.ts:261` passes the same `profile` to `createBook` and to `generation.start`, and `attempt.ts:44` sets `content.profile = job.spec.profile`. The generation and orders tests above pass with the check in place.
+- The `worker-entry` AC4 "SIGTERM to the dev runner" failure: I could not reproduce it. Run alone, it passed twice on clean `origin/master` (`8be3cac`, which had moved; the only new commits change `test/worker-render.test.ts`) and once on the merge; the full file passed 18/18 on the merge. The test sends SIGTERM after a fixed 1 s, so the failure the author saw is most likely a flake under load. It is not caused by this card, which touches no worker or dev-runner code.
+- Cleanup: I removed both scratch worktrees, and none of my processes are still running.
+````
+
+- Medium 2: folded in by the coordinator, test first, as a recorded exception to rule 6 (`review-loop.md`): `test/library.test.ts` "the store will not remove the file and the record cannot be written either" (commit `537abb0`). It passes on the real code (36/36) and fails on the mutant with `removeOrRecord`'s inner try/catch deleted (35/36; the loser rejects with `the record was refused`).
+- Medium 1: touches the module map, held by an in-progress architecture card; added as AC5 of `p6-f02-07-per-book-payment.m2-gathered`, not edited here.
+- Merge suite: coordinator 2026-12-30: narrow merge suite under host load (load average about 900, so the full suite cannot run): `tsc --noEmit` and `library`, `library-download-local`, `generation-one-attempt`, `orders-local-make`.
 
 ## Handoff log
 
@@ -103,3 +137,4 @@ Suite: `npm test` 894 tests, 790 pass, 103 skipped, 1 fail: `test/worker-entry.t
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: done AC1-AC4 test first (3 commits on the branch, head 1bcf41e); next a fresh `reviewer-code` round 1. Follow-up for the planner: map-sync of `library_stray_files` into `module-map-surface.md`.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closer): round 1 PASS pasted; Medium 2 folded test first (coordinator exception to rule 6, commit 537abb0); Medium 1 filed as AC5 of `p6-f02-07-per-book-payment.m2-gathered` (module map held by that card).
