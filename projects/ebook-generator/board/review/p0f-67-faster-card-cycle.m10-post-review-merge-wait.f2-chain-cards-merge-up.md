@@ -4,7 +4,7 @@ title: Fix surviving finding — chain-cards-merge-up
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-31T02:49:52+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m10-post-review-merge-wait.f2-chain-cards-merge-up — fix surviving finding: chain-cards-merge-up
@@ -103,3 +105,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: done the recommended option in m11 (§Design chain paragraph, AC1 (d2), AC3 lines,
   table row, Goal, Out of scope, Files to load); Pre-flight filled; any-tool.sh exit 0 under /bin/bash 3.2. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 refuses split-code chain cards; AC1 (d2); AC3 scoped
