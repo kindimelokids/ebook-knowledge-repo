@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
+modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-book-model-version-time]
 milestone: B
 repo: ebook-app
@@ -109,3 +109,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 2 finding 4, coordinator-sanctioned): now depends on `p6-f03-book-model-version-time`, which also holds `ebook-app/src/modules/book-model`, so the small `versionTime` card goes first and the f03 chain (`p6-f03-10`) is not held behind this one (claim-protocol §Module exclusivity). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: `modules:` gains `ebook-app/test/writer-case.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; claim.sh's scope warning). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
