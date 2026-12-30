@@ -4,7 +4,7 @@ title: "Run the app's tests on GitHub's test runners"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: High
 modules: [ebook-app/.github]
 depends_on: []
@@ -149,3 +149,4 @@ Notes:
   - Run https://github.com/kindimelokids/ebook-app/actions/runs/52746702494 on `f8cd030`: success in 7 min 51 s (Test 7 min 18 s).
   - M2, M3 and L4 filed as `todo/p0f-66-github-test-runners.m1-gathered.md`.
 - coordinator 2026-12-30: merge suite is tsc only; the full suite ran green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52746702494
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; M1, L5, L6 and README folded; rest to .m1
