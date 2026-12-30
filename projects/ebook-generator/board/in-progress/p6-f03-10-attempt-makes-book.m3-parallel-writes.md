@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and rewrite parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -12,8 +12,8 @@ repo: ebook-app
 severity: Medium
 source: p4-premium-attempt-time-measured round 1, 2026-12-30
 created: 2026-12-30
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-31T01:39:25+0530
 branch: card/p6-f03-10-attempt-makes-book.m3-parallel-writes
 review_round: 0
 review_lines: 1
@@ -125,3 +125,4 @@ The worker passing `settingsFromEnv(env)` to `createGeneration`, and the module 
   Proposed re-cut: this card's AC1 narrowed to the writes, pictures and rewrites and AC4 to `generation`'s own setting, then to review as it stands; the judge and the worker's wiring as cards of their own.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to todo/. discovery: AC1's judge needs validator, AC4's reading the worker; re-cut by the planner (handoff log)
 - 2026-12-31 planner (re-cut, owner-delegated 2026-12-31: recommended option): AC1 narrowed to the first writes, the pictures and the rewrites, AC4 to `generation`'s own setting (`GenerationDeps.concurrency`, `settingsFromEnv`); `modules:` unchanged. The judge went to `p6-f03-10-attempt-makes-book.m5-parallel-judge`, the worker's wiring and the module-map row to `p6-f03-10-attempt-makes-book.m6-worker-concurrency`, both in `todo/`, both depending on this card. By the 2026-12-31 discovery and pre-review at `5471d85`, the branch meets AC1-AC5 as now written; the AC table above predates the re-cut, so re-run `pre-review.sh --write` before `release.sh ... review`. **Whoever resumes: in ebook-app run `git branch card/p6-f03-10-attempt-makes-book.m3-parallel-writes origin/card/p6-f03-10-attempt-makes-book.m3-parallel-writes` before `worktree.sh create`**, so the worktree starts at `5471d85`, not a fresh branch off master.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
