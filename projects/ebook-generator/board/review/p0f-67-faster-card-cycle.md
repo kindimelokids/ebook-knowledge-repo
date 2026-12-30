@@ -65,18 +65,20 @@ refund and deletion cards keep `xhigh` review.
 - [x] AC3 — **Closure in one command.** One command does merge (AC1), records the verdict and the merge commit on the
   card, and releases to `done` in a single knowledge-repo commit, where today it takes three or more. `release.sh`'s
   verdict check still reads the same line.
-- [x] AC4 — **Review depth by risk, written down.** `review-loop.md` and `reviewer-code.md` give two tiers: *light* for
+- [ ] AC4 — **Review depth by risk, written down.** `review-loop.md` and `reviewer-code.md` give two tiers: *light* for
   a card with no payment, refund, deletion, auth or migration path and a diff under a stated size (diff + touched
   tests + ACs only; effort `medium`); *full* for the rest (today's review; `high`, or `xhigh` for payment, refund and
   deletion). The tier is set by a rule the script can check (paths and diff size), not by the author's say-so.
+  — Broken by round 2 High 1 (money words): `p0f-67-faster-card-cycle.f1-money-words`.
 - [x] AC5 — **Modules checked at claim.** `claim.sh` warns (exit code documented) when a card's `Files to load` or its
   named test files fall outside `modules:`, so the claim, release and claim again seen on `p6-f02-18` does not recur.
 - [ ] AC6 — **Measured.** After the change, run three simple `p6-` cards (or replay three done ones on a scratch
   branch) and record claim-to-done per step in the table above's shape on this card. Target ≤ 20 min each. If a card
   misses the target, record why; do not remove a check to hit it. — Partly; see
   `p0f-67-faster-card-cycle.m3-measure-the-cycle` (round 1, Medium 5).
-- [x] AC7 — `definition-of-done.md` §Closing order, `implementer.md` and `task-card.md` describe the new flow;
+- [ ] AC7 — `definition-of-done.md` §Closing order, `implementer.md` and `task-card.md` describe the new flow;
   `factory/scripts/tests/` passes, including new self-tests for AC1, AC3, AC4 and AC5.
+  — Broken by round 2 High 2 (no legal path after a round-2 PASS whose merge fails): `p0f-67-faster-card-cycle.f2-round2-merge-path`.
 
 ## Files to load
 
@@ -247,3 +249,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851 (owner-delegated 2026-12-30: recommended option): round 2 split by one `split.sh` call with both slugs (a second call is refused once the marker is written); fix cards filled with their findings verbatim, reviewer set to `reviewer-code` (split.sh copied `reviewer-spec.md` from the last backticked span of this card's `Reviewer agent:` line), modules narrowed to what each touches. Round 2 Mediums 3 and 4 filed as `p0f-67-faster-card-cycle.m5-merge-card-suite-ci` and `.m6-reach-through-source`. AC4 and AC7 unticked with the fix card beside each. Next: the fix cards, then the follow-ups.
