@@ -48,6 +48,15 @@ questions: see §Decisions made since KICKOFF.
 
 ## Next action
 
+**2026-12-30 (s-…312bee73): `p5-reorder-milestones-b-to-e` done as split.** No `todo/` card waits on a later milestone
+(35 → 0); chains B 10 (was 42), C 33, D 38 (was 47), E 51 (was 48); `plans/milestones.md` has the moves. Round 2 FAIL →
+**next: `.f1-f03-15-waits-on-failed-order`, then `.f2-f08-07-needs-notifications`** (B's `f03-15` and `f08-07` still
+need C's work; planner, reviewer-plan high; fresh reviewers each round). `p5-a22`, `p0f-65…m2`, `p0f-55…m2` now wait on
+`.f2` (shared plans files). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
+visitor (lever L2). Owner to decide: accept ADR 0011; split `src/app` per screen (not yet written up). Seeded
+`p0f-67-faster-card-cycle` (owner: a simple card in 15-20 min, every check kept). Coordinator slip to avoid: round-2
+fixes made in `review/` leave `review_round: 1`; release the card back first, and never send round 2 to round 1's reviewer.
+
 **Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in progress) → `p6-f03-05` →
 `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (in progress), `p6-f03-17c`, `p6-f02-16` → `p6-f08-12` → `p6-f02-18`, `-17b`.
 **Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
