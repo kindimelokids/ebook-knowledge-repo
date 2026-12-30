@@ -41,6 +41,7 @@ leftovers() {
   [ -f "$file" ] || { echo "$label: $file: no such file"; return; }
   while IFS= read -r line || [ -n "$line" ]; do
     n=$((n+1))
+    line="${line%$'\r'}"   # npm test splits on \r?\n, so a CRLF file is a valid PENDING
     set -f; set -- $line; set +f
     [ $# -gt 0 ] || continue
     case "$1" in "#"*) continue ;; esac
