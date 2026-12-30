@@ -15,6 +15,7 @@
 7. [ADR 0003 time per book, re-measured](#adr-0003-time-per-book-re-measured) — `render`, `generation`: **read before planning anything on render time or N2.** A 300-page Course render takes 83-131 s on this Mac, not 1.35 s: the element library passes the whole book to every function (80-92% of it, PDFs byte-identical without it), and each render compiles twice; at the fit loop's 6 renders a Premium book spends 10.6-13.1 min of N2's 30 rendering; 2.2 GB per render. Since this entry, a plan's "§7" written before it means §8
 8. [ADR 0002 §Queues, the generation timer queue](#adr-0002-queues-the-generation-timer-queue) — `generation`, `jobs`: `generation.timers` (map row `generation`) has no settings in §Queues
 9. [ADR 0013 round 1, findings 1-7](#adr-0013-round-1-findings-1-7) — `src/app`, `languages`: route list misses `api/library` for f08-07; admin home link in f11-03/-04/-06/-07; ADR 0011 Decision 4 also superseded; sweep cards miss unheld screens; `NEEDW` verbs; map wording; README D figure. **`p5-a22` reads this before re-moduling**
+10. [ADR 0002 Decision 4, `jobs.step` not built](#adr-0002-decision-4-jobsstep-not-built) — `jobs`, `generation`, `account-closure`: steps are kept by their owner; `generation_steps`; no `jobs_steps`
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -217,3 +218,18 @@ Source: `board/*/p4-a24-app-route-split-remeasured.md` §Review, round 1 (2026-1
 | 5 | Low | prototypes/app-route-split/measure.py:97 (`NEEDW`) | `ordering()` treats a span as order-only when it has an ordering phrase and none of the `NEEDW` verbs. `NEEDW` lacks "creates", "adds", "holds" and "exists", so a span like "the card before this one on `x`, which creates `y`" would count as order only. No failure scenario identified: none of the 9 drops depends on it (all checked), and `diff_up.py` shows every loss. | A future re-derivation could drop an edge that carries a real need, phrased with one of those verbs. |
 | 6 | Low | architecture/module-map.md:77 | "never one file in it" was removed from the current `src/app` rule while ADR 0013 is still pending. | This loosens A22 before acceptance. Prefix compare still holds the entries apart, so it is wording drift only. |
 | 7 | Low | prototypes/app-route-split/README.md:42 | "(33 → 32 since `.f2`)" explains E only. D also moved, 20 → 19. | A reader comparing against the seed table cannot account for D. |
+
+## ADR 0002 Decision 4, `jobs.step` not built
+
+Source: `p6-f03-10-attempt-makes-book` round 1, finding 5 (Medium, 2026-12-30, `reviewer-code`), gathered into
+`p6-f03-10-attempt-makes-book.m1-gathered` (owner-delegated 2026-12-30: recommended option). Modules: `jobs`, `generation`
+(`module-map.md`), `account-closure` (`architecture/account-deletion.md`). ADR 0002 is accepted and is not edited; this note
+qualifies Decision 4.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `adr/0002-hosting-and-jobs.md` Decision 4 (`jobs.step(name, fn)` records each finished step in `jobs_steps`, owned by `jobs`); ebook-app `a7e123f` `src/modules/jobs`, `src/modules/generation/migrations/001-attempts.sql` | Decision 4's `jobs.step` and `jobs_steps` are **not built**, and no card builds them. `generation` keeps its own steps in `generation_steps` (job, attempt, step name, JSON result, bytes; deleted with its attempt row): a step's result, and a picture's or a render's bytes, are its owner's to keep, and the map allows `jobs_steps` to hold only ids, never a result. The behaviour Decision 4 asks for holds: a retried attempt skips the steps it finished, and every step is safe to repeat. The ADR's text and the follow-up at :236 (`jobs` owns `jobs_steps`) say otherwise. | A card planned from the ADR builds against `jobs.step`, which `jobs` does not export, or looks for a `jobs_steps` table, which no migration makes. The map's `jobs` row, `account-deletion.md` and this note say what is built; the account-closure design's "each later step is its own `jobs.step`" reads as a step of its own, whose state is the row's. |
+
+What becomes of `generation_steps` rows: erased with their attempt (foreign key, `on delete cascade`) by
+`generation.eraseUser(userId, bookIds)` (`account-deletion.md` AC30 row). A change of Decision 4 itself, such as a shared `jobs.step`
+for more than one owner, is a new ADR that supersedes it.

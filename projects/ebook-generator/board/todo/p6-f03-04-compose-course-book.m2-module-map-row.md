@@ -66,3 +66,4 @@ Any row but `layout`, `jobs` and `app`.
 
 - 2026-12-30 coordinator: filed from `p6-f03-04-compose-course-book.m1-gathered` AC1 (owner-delegated 2026-12-30: recommended option).
 - 2026-12-30 coordinator: AC2 added from p6-f02-17...m3-gathered round 1 Low 1 (map drift, same file).
+- coordinator 2026-12-30: folded into p6-f03-10-attempt-makes-book.m1-gathered (AC1 and AC2 done there, read against app master: `layout.compose(content, format, pictures?)`, `jobs` `DEFAULT_POLLING_SECONDS`, `app` compositions kept on `globalThis`, a dev reload stops every other kept one). The coordinator will close this card.
