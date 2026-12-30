@@ -62,7 +62,36 @@ Commands: `node --import ./test/helpers/tsx-register.ts --test --test-concurrenc
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | tests/f02-quote/catalog-quote.test.ts:171-180 | The AC1 type check reads `at` only from `quoteById`. The `at` that `quote()` returns is not asserted anywhere in the suite (grep for `.at` finds only lines 178-179). The card did not ask for it, and it is not a new gap. | A catalog whose `quote()` returned `at: undefined`, or a different instant from the stored one, would pass the suite as long as `quoteById` was right. Nothing blocks the card. |
+
+Notes:
+- Scope: the diff is `tests/f02-quote/catalog-quote.test.ts` and `tests/f02-quote/VERIFY.md` only, which matches `modules: [ebook-app/tests/f02-quote]`. No source file was touched.
+- Run on a trial merge of the branch onto origin/master (no commit):
+  - `tsc --noEmit` exited 0.
+  - `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/catalog-quote.test.ts` gave 19 pass, 0 fail.
+  - I did not run the full `npm test`, as you instructed. `tests/PENDING` skips `tests/f02-quote`, so `npm test` would not run this file anyway.
+  - `npm run build` is not needed, because no `src` file changed.
+- Mutants, each applied to `src/modules/catalog/index.ts` on the scratch copy. Each run is the same single-file command as above:
+  - (a) INR rounded to 10 paise in `quote` (only INR changed): 18 pass, 1 fail. Only the new test fails ("the INR quote is not the price the admin set"). The existing suite alone would not catch this.
+  - (a') Both currencies rounded to 10: 5 fail, including the new test.
+  - (b) `Math.floor(x/100*100)`: 1 fail, the new test ("the USD quote is not the price the admin set"). USD 115 comes back as 114.
+  - Both mutants pass the old suite 19 of 19, as the card claims. The new test kills both.
+- AC1 leniency, tested with `quoteById` returning a different `at`:
+  - A `Date` of the same instant passes (19 of 19).
+  - An ISO string fails ("must be a number of milliseconds or a Date, got string").
+  - A `Date` one second off fails.
+  - So the test pins the contract tightly enough. The module map row for `catalog` gives `at` no type, so accepting a number or a `Date` of the same instant is the card's allowed "test accepts either" option. The `typeof` check rules out strings, null and undefined. The instant comparison rules out wrong units and wrong times.
+- AC2 is met: the new test sets INR 2399 and USD 115, then reads `tierTerms`, the `quote` and `quoteById` for each currency. The VERIFY.md edits match the tests.
+- Not checked: the full-suite state, which the card itself says it could not evidence under load. The files `test/orders-not-offered-yet.test.ts` and later were not run by me or evidenced green by the author. This card cannot affect them.
+- Cleanup: my scratch worktree and its `node_modules` clone are removed, and the source edits were reverted before removal. The other `p6-f02-17` and `p6-f03-02` scratch worktrees belong to other reviewers and were left alone.
+````
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -73,3 +102,4 @@ Commands: `node --import ./test/helpers/tsx-register.ts --test --test-concurrenc
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: test-writer. Branch `card/p6-f02-03-quote-tests.m1-gathered`, commit 6238f5e (tests/f02-quote: catalog-quote.test.ts, VERIFY.md). Run the command above: expected 19 pass against the present catalog; the new test fails on the two mutants described. Did not edit the module map: AC1 took the test-side option. The coordinator's note on `author` in `formOf` is not in this card's ACs and was not touched.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: released to review/ (round 1). 
+- 2026-12-30 coordinator: exception to rule 6, one assertion: the Low (round 1 finding 1) is folded in this card, not filed as a card. The test also asserts that `quote()`'s returned `at` is the same instant as the stored one.
