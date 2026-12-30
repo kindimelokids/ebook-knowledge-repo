@@ -112,7 +112,18 @@ the field is tested on the form and the draft alone.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (a fresh `reviewer-code`, Opus 5.5 high). No findings.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No findings | - |
+
+Notes: Reviewed card/p6-f02-18-author-name-on-the-form at 7964f51 (base b15f7f7). Diff: 5 src files and 8 test files, all inside the declared modules; nothing in accounts, generation, tests/f02-quote or tests/f02-pay. Trial merge onto origin/master b15f7f7: already up to date. npm test 667 tests, 647 pass, 0 fail, 20 skip; tsc 0; next build 0. Tests first: 65ffccf before b3223ad; 11 assertion failures on the old code. Mutants: 14 written, 14 killed. An old draft reads as ''; no migration. A blank or spaces-only author is refused in orders.draft and at goOn (en and hi), with the form kept; parseForm refuses a missing or non-string author. orders-not-offered-yet and orders-topic-refusal only gained an author fill, and nothing was loosened. The KNOWN merge is honest: the author field is a Field, so its hint shares the Field entry.
+````
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `20b166c` on the app's master (suite 667: 647 pass, 20 skip, 0 fail).
 
 ## Handoff log
 
@@ -142,3 +153,4 @@ the field is tested on the form and the draft alone.
   nothing they assert was weakened (the `parseForm` bad list gained two cases). `tests/f02-quote` and `tests/f02-pay`
   left as they are, per the coordinator.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). pre-review OK; npm test 648 pass 0 fail, tsc 0, build 0; branch at 7964f51
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): round 1 PASS, no findings; merged as `20b166c`; released to `done/`.
