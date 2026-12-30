@@ -4,7 +4,8 @@
 #      else (blank lines aside, and CRLF line ends tolerated), because any other line in it, of any
 #      shape, reaches Claude Code only: a router Codex never sees. The same holds for the other files
 #      Claude Code loads: .claude/CLAUDE.md, CLAUDE.local.md and .claude/rules/**/*.md
-#      (https://code.claude.com/docs/en/memory), each of which may be absent;
+#      (https://code.claude.com/docs/en/memory), each of which may be absent, and symlinks among
+#      them (a linked rules folder, subfolder or file) are followed;
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
@@ -80,10 +81,12 @@ NAMES_S="(^|[^[:alnum:]-])A(gent|GENT)${SEP}[Tt][Oo][Oo][Ll][Ss]?_*([^[:alnum:]_
 # The files Claude Code loads as instructions besides the root CLAUDE.md, one path per line (paths may
 # hold spaces): .claude/CLAUDE.md, CLAUDE.local.md and every .md under .claude/rules/ (rules may sit in
 # subfolders). Source: https://code.claude.com/docs/en/memory (p0f-51). Each is held to the CLAUDE.md rule.
+# Symlinks are followed (find -L): a linked rules folder, subfolder or .md file is read, as Claude Code
+# resolves them. find -L stops at a link loop and says so on stderr, which is dropped: a loop ends, not hangs.
 other_claude_files() {
   local r="$1" f
   for f in "$r/.claude/CLAUDE.md" "$r/CLAUDE.local.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done
-  [ -d "$r/.claude/rules" ] && find "$r/.claude/rules" -name '*.md' -type f | sort
+  [ -d "$r/.claude/rules" ] && find -L "$r/.claude/rules" -name '*.md' -type f 2>/dev/null | sort
   return 0
 }
 # Prints one line per line of file $1 that is not "@AGENTS.md" or blank. Carriage returns are dropped
