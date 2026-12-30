@@ -166,7 +166,24 @@ Notes:
 - `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0. No merge this round.
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS (reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/writer/index.ts:115 (`lengthVerdict` counts the marked json), :117-118 | The length is judged on the marked text, but the words are counted on the unmarked one. A mark written with spaces inside it is also kept as stray white space. | Worksheet items `⟦ print(x) ⟧`, `⟦ len(y) ⟧` are accepted and come back as `" print(x) "` and `" len(y) "`. During the length check each spaced `⟦` and `⟧` counts as a word. This only happens if the model spaces its marks, which the prompt's examples do not do. |
+| 2 | Low | src/modules/writer/marked-code.ts:11 (`MARKED`), checks.ts:122-129 | When marks are not balanced or are nested, everything they wrap is counted as English. The re-ask does not tell the model that the marks were malformed. | The items `⟦print(x)` and `print("नमस्ते")⟧` (a lone opener and a lone closer), or the nested `⟦if x ⟦and⟧ the light is red and the road is wet⟧`, take 3 calls and end in `WriterError` "the extras.worksheet is not in Hindi: put each piece of program code in ⟦ ⟧; …". The error goes in the safe direction: nothing English is accepted. It depends on the model writing broken marks. |
+| 3 | Low | src/modules/writer/marked-code.ts:28 (`unmarked`) | A lone mark in a title or heading is removed and the white space next to it stays. | The title `अध्याय ⟦` comes back as `"अध्याय "`, and the heading `⟧ लूप` as `" लूप"`. Nothing reaches the reader beyond a space. |
+
+Notes:
+- Diff 2625660..b8cc43f; tests 4e3ae4c before code b8cc43f. `tsc` exit 0 at both; `writer.test.ts` 85/96 at 4e3ae4c (11 fail on behaviour), 96/96 at head.
+- High 1 fixed: template-literal items, the template-literal MCQ answer, the backticks paragraph, `echo "आज `date` है"` and the English-inside-template-literal MCQ set all accepted in 1 call and returned byte for byte apart from the marks.
+- Medium 2 folded: the re-ask has no "left out".
+- Chain goal holds; English books unchanged; no mark left in a returned Hindi chapter.
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0. No GitHub run for b8cc43f (chain branch has no CI).
+````
 
 ## Handoff log
 
