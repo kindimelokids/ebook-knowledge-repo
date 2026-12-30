@@ -4,7 +4,7 @@ title: "Re-measure src/app per route on today's board and decide it in ADR 0013,
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0013-app-route-split-per-route.md, projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-30T14:52:59+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-a24-app-route-split-remeasured — `src/app` per route, decided on today's board
@@ -129,3 +131,4 @@ only which files a card claims, and the edges that existed only to keep two card
   C −3, D −3, no criterion, test or review level changed); the seed's upper bound 7 / 17 / 18 / 24 was not real (it drops
   six relied-on edges; with `claim.sh` holds it is 40 on E). `ui-kit` per component, shared test files per feature and
   composition per module gain nothing (42). If accepted: `p5-a22` applies both in one pass; if not, ADR 0011 alone.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
