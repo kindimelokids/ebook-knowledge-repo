@@ -3,7 +3,7 @@ id: p2-q4-practice-mix-by-type.f1-book-schema-practice
 title: "Fix surviving finding — book-schema-practice: the changes table leaves out the book schema and book-model"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-q4-practice-mix-by-type
 depth: 1
 source: review of p2-q4-practice-mix-by-type round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-31T01:01:33+0530
+branch: 
 ---
 
 # p2-q4-practice-mix-by-type.f1-book-schema-practice — fix surviving finding: book-schema-practice
@@ -110,3 +110,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: created by split.sh from p2-q4-practice-mix-by-type round 2 (depth 1).
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
