@@ -112,7 +112,24 @@ The concurrency of writes (`m3-parallel-writes`); the fit's first plan.
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app/test/generation-rewrite.test.ts:353 (`fitSpendsCh1`) | Both m4 tests depend on which chapter the fit picks, through `wordTargets`. They do not say this. | Suppose a later fit card changes how chapters are picked. Both tests then fail on fixture assertions such as "the fit renders 4 times" or "chapter 2 is not written again", not on the budget rule. A false pass is not possible. I checked this with a mutant. Brittleness only, so it does not block. If you want it fixed, raise a follow-up card. |
+
+Notes:
+- Light tier matches; pre-review.sh OK at 6dbe588; generation-rewrite.test.ts 23/23; diff only the declared test file; CI 52849855272 for the full suite.
+- AC1 decision follows the specs (feature-04 AC18, AC19, AC20; feature-03 AC11; A1); nothing needs to go to the owner.
+- Mutants all caught: `<= 0` -> `< 0`; checks given their own budget; `<= 1`; dropping the "has no regeneration left" suffix; reporting kind `page-fit`.
+- Fit-order risk real but small: swapping the chapter `wordTargets` picks turns both tests red, never a false pass.
+````
+
+- Low 1 folded by the implementer, as a coordinator exception to rule 6 (2026-12-31): a comment at `fitSpendsCh1` says both m4
+  tests hang on the fit's chapter choice through `wordTargets` in fit.ts (comment only, `65b680b`).
 
 ## Handoff log
 
