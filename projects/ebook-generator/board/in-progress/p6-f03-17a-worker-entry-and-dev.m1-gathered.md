@@ -84,7 +84,22 @@ at once, and a test of "settings first" can include `render`'s setting.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Branch `card/p6-f03-17a-worker-entry-and-dev.m1-gathered`, head `84ada3e68f2169946990b5e2ca3e1ca52d5acc8b` (tests commit `8ff9757`, then the comment fix).
+Choices (owner-delegated 2026-12-30: recommended option): AC1-AC2, AC4-AC5 only need tests, since the code already does it, so they pass at once on the
+old code; their tests were shown to fail on a mutant of the code (below), and only AC3's test failed on the old code. AC3 is tested by what the comment
+claims (a child that imported `embedded-postgres` and has its own SIGTERM handler still exits 143) and by the comment's own words.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `test/worker-entry.test.ts` "p6-f03-17a.m1-gathered AC1": the worker entry in local mode, `IMAGE_PROVIDER` unset, a listening port that counts connections: exit 1 within 15 s naming `IMAGE_PROVIDER`, 0 connections. Mutant (`images.settingsFromEnv` moved after the database wait): fails after 15 s. | yes |
+| AC2 | "AC2": SIGINT to the runner alone (`child.kill('SIGINT')`, not the group): both stand-ins saw SIGTERM and the runner ended with code 0. Mutant (the `process.on('SIGINT', stopBoth)` line removed): fails. | yes |
+| AC3 | "AC3": a child that imported `embedded-postgres` and installed its own SIGTERM handler exits 143; the comment at the import says 143, "ready worker", not only a waiting one's. Failed on the old comment, passes on the new one (`src/instrumentation.ts`). | yes |
+| AC4 | "AC4": a server answering 28P01 and a server closing the connection are each refused at the first answer (1 connection, under 10 s, `waitMs` 20 s), message starts `LOCAL_PG_PORT <port> is answered by a server that is not this checkout's Postgres (`. Mutant (the `throw taken(...)` line removed): fails after 20 s. | yes |
+| AC5 | "AC5": this checkout's own Postgres started through the real path and awaited through a symlink, and the reverse, both return its URL. Mutant (`found !== dir`): fails. | yes |
+| Suite | `npx tsc --noEmit` clean; `test/worker-entry.test.ts` 23 of 23 pass locally (18 old, 5 new). Full suite (tsc, npm test, build): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52786257047 on head `84ada3e`, Success, 6m 0s. | yes |
+| pre-review | `PASS (a)-(e)`, `OK pre-review p6-f03-17a-worker-entry-and-dev.m1-gathered: all checks passed` | yes |
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed (no `src/worker` file changed; only the comment in `src/instrumentation.ts`).
 
 ## Review
 
@@ -100,3 +115,4 @@ at once, and a test of "settings first" can include `render`'s setting.
   AC5, verbatim, by the coordinator's instruction. Not claimed.
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-30 implementer: tests in `8ff9757`, comment fix `84ada3e`; CI run 52786257047 Success; pre-review passed; released to review. No merge.
