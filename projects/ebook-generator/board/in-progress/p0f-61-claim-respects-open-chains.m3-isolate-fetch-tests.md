@@ -34,13 +34,13 @@ Gathered: findings 2-4 of the review of `p0f-61-claim-respects-open-chains.m1-ga
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 2 (Medium): a check in `tests/chain.sh` fails under mutant mB (`chain_in` reads any
+- [x] AC1 — Finding 2 (Medium): a check in `tests/chain.sh` fails under mutant mB (`chain_in` reads any
       non-zero `merge-base` exit as "not in main"), e.g. a dangling `origin/HEAD` (origin's main renamed,
       `FACTORY_APP_MAIN` unset) makes `--check-base` exit 1, never "ok".
-- [ ] AC2 — Finding 3 (Medium): a check in `tests/chain.sh` fails under mutant mH (`chain_fetch_or_die`
+- [x] AC2 — Finding 3 (Medium): a check in `tests/chain.sh` fails under mutant mH (`chain_fetch_or_die`
       fetches with the clone's own refspec): `--tip` and `--check-base` are asked, in a clone whose refspec
       leaves out `refs/heads/card/*`, about a branch no earlier call fetched (or updated on origin since).
-- [ ] AC3 — Finding 4 (Low): `chain_fetch` and `chain_fetch_or_die` each have their own "fetched" flag, so a
+- [x] AC3 — Finding 4 (Low): `chain_fetch` and `chain_fetch_or_die` each have their own "fetched" flag, so a
       failed lenient fetch never stops the strict one from fetching (and failing loudly).
 
 Findings 2-4, verbatim (review of p0f-61-claim-respects-open-chains.m1-gathered round 1):
@@ -65,7 +65,22 @@ Findings 2-4, verbatim (review of p0f-61-claim-respects-open-chains.m1-gathered 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-31, 0 items fixed
+      (the 3 checks each fail without their fix: below).
+
+Test-first: the new checks were committed before the fix (`40b3c8d6`) and run: `tests/chain.sh` 3 failures (AC3f; AC2m's
+"has not seen mt" was a test-order slip, fixed in the same commit). After the fix: `tests/chain.sh` 230 ok, 0 failures;
+`tests/merge-card.sh` 281 ok, 0 failures; `tests/pre-review.sh` 502 ok, 0 failures (all under `/bin/bash` 3.2).
+`board-scripts.sh` not run: the change is two variables in `chain_fetch` and `chain_fetch_or_die`, which `claim.sh` does not call.
+Mutations on the in-place `lib.sh` (restored after, `git diff` shows only the fix): mB (`chain_in` returns 1 on any
+non-0 `merge-base` exit) fails 5 AC1b checks; mH (`chain_fetch_or_die` fetches with the clone's own refspec) fails
+5 AC2m checks; the shared flag (before the fix) fails 2 AC3f checks.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `tests/chain.sh:448-457` (AC1b): origin/HEAD made dangling (`refs/remotes/origin/renamed-away`), then `--check-base t1.f3-c` exits 1 naming "git cannot tell whether origin/card/t1 is in origin/renamed-away" and never prints "ok: HEAD holds"; `--merged cm1.f1-a` exits 1 the same way. mB fails all 5 | yes |
+| AC2 | `tests/chain.sh:430-446` (AC2m): refspec narrowed to master; `--tip mt.f2-b` finds `origin/card/mt.f1-a`, a branch pushed after every earlier fetch; `--check-base ib.f2-b` from a worktree at the old `origin/card/ib.f1-a` exits 2 naming `missing origin/card/ib.f1-a`, after origin gained a commit. mH fails 5 | yes |
+| AC3 | `lib.sh:994,1107,1112`: `chain_fetch_or_die` has its own `CHAIN_FETCHED_STRICT`; `chain_fetch` keeps `CHAIN_FETCHED`. Test `tests/chain.sh:459-469` (AC3f): `chain_fetch` then `chain_fetch_or_die` in one shell, origin unreachable: exit 1, WARN from the first, FAIL "cannot fetch origin in <app>" from the second. Fails before the fix | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -79,3 +94,4 @@ Findings 2-4, verbatim (review of p0f-61-claim-respects-open-chains.m1-gathered 
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: filed from `p0f-61-claim-respects-open-chains.m1-gathered` round 1, findings 2-4 (coordinator's instruction).
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests `40b3c8d6`, fix next commit; released to review.
