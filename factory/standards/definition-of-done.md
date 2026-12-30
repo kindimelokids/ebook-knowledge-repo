@@ -267,8 +267,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
       hand with the header's command, tests > 0; an earlier card logs the suite's pass and fail counts and shows its own
       criteria's tests pass. The suite's tests are unedited. `pending-rule.sh` exits 0, so no line names a card in `done/`; a
-      line left with only done ids is cleaned by whichever card next touches `tests/PENDING`, and `pending-rule.sh` failing
-      on origin/master blocks the next merge until then.
+      line left with only done ids is cleaned by whichever card next touches `tests/PENDING`; until then the reviewer of any card fails it
+      while `pending-rule.sh` is red on origin/master (no script enforces this).
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
 - [ ] Public interfaces match what the module map declares.

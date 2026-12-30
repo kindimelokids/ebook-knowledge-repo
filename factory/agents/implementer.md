@@ -49,7 +49,8 @@ Load nothing else. The card's `Files to load` is the whole budget.
    passes unchanged, run by hand with the header's command, tests > 0; an earlier card logs the suite's pass and
    fail counts and shows its own criteria's tests pass. The suite's tests are unedited. `pending-rule.sh` exits 0,
    so no line names a card in `done/`; a line left with only done ids is cleaned by whichever card next touches
-   `tests/PENDING`, and `pending-rule.sh` failing on origin/master blocks the next merge until then.
+   `tests/PENDING`; until then the reviewer of any card fails it
+   while `pending-rule.sh` is red on origin/master (no script enforces this).
 6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
    it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
    not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output

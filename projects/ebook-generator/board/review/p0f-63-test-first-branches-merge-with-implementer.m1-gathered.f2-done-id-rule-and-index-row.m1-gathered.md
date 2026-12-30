@@ -66,7 +66,24 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/agents/implementer.md:52; factory/agents/reviewer-code.md:91; factory/standards/definition-of-done.md:270 | "`pending-rule.sh` failing on origin/master blocks the next merge until then" is not enforced by any script. `pending-rule.sh` is called only from the three prose rules, `INDEX.md:98` and its own test. `merge-card.sh`, `release.sh`, `claim.sh` and `pre-review.sh` never call it. The only real gate is the reviewer's checklist step, so "blocks" means "the reviewer should fail the card". | Card A closes by split and forgets its id, so master's PENDING has `tests/x  A` with A in `done/`. `pending-rule.sh` goes red on origin/master. Card B, an unrelated card that does not touch `tests/PENDING`, passes review and merges anyway, because no script refuses. The rule doesn't say that the reviewer, not a script, is the block. |
+
+Notes:
+- Run: `pending-rule.sh` exits 0, including the origin/master check.
+- AC1: met. The split / accepted-limitation case and the only-done-ids case are covered in implementer Method 5 and Never, the DoD implementation gate, and the reviewer-code item.
+- AC2: met. definition-of-done.md and reviewer-code.md are identical character for character; implementer.md differs only in voice.
+- Tightened lines in definition-of-done.md: all 12 changed lines checked; no rule dropped. One cosmetic loss in the gate-rules paragraph.
+- Length: implementer.md 90, reviewer-code.md 151, definition-of-done.md exactly 300. Each file has an INDEX; the diff touched no headings.
+````
+
+Closure: Passed. M1 folded by wording only, as a coordinator exception to rule 6 (owner-delegated 2026-12-30: recommended option): the shared paragraph in all three files now says "until then the reviewer of any card fails it while `pending-rule.sh` is red on origin/master (no script enforces this)". No follow-up card. Wiring `pending-rule.sh` into `merge-card.sh` would be a script change and is not filed here.
 
 ## Handoff log
 
@@ -74,3 +91,4 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: done. Coordinator direction taken as given (owner-delegated 2026-12-30: recommended option). definition-of-done.md grew by 4 lines (the one gate item) and was held at 300 by tightening wording only, no rule dropped, in: Closing order ("Cleanup comes last" paragraph, 3 lines to 2); The gate rules (closing paragraph, 3 lines to 2); Prototype card (first item, 2 lines to 1); Research verification card (last two items, 5 lines to 3); and a few words in "Split code cards" and "Which gate applies" (line count unchanged). Search for other citers of the old text: `grep -rn "next implementer\|no open id" factory projects`; only comments in pending-rule.sh (out of scope) say "no open id".
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS; M1 folded. definition-of-done.md kept at 300 lines by re-wrapping the gate item (no other wording trimmed).
