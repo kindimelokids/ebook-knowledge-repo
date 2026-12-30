@@ -46,9 +46,9 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `billing_plans`, `billing_country` | erased | AC23 |
 | `images_assets`, `images_guides`, storage `images/` | erased | AC23 (uploads and generated images are the book's files) |
 | `validator_reports` | erased | AC30: no sensitive finding of the book left for the admin (R36) |
-| `library_books`, `library_versions`, `library_files` (with the remake columns: state, round, times, attempts; no content), storage `library/` | erased | AC23; AC29: a download fails |
+| `library_books`, `library_versions`, `library_files` (with the remake columns: state, round, times, attempts; no content), `library_stray_files` (a file put and not kept, by its key `<bookId>/<uuid>.pdf`: each row whose key starts with one of the user's or the deleted book's `<bookId>/` goes, with its file if still there; added by `p6-f02-07-per-book-payment.m2-gathered`, 2026-12-30), storage `library/` | erased | AC23; AC29: a download fails |
 | `library_links` | deleted with the user's books and with a book's versions (`library.eraseUser`, `deleteBook`), whoever requested the link (`requester_id` a user or an admin id; the token is kept only as its hash), so an open link of an erased book answers `refused` at once | AC29; f08 plan Risks 3, 16 |
-| `generation_jobs`, `generation_attempts` | erased | AC30: they hold topics and instructions |
+| `generation_jobs`, `generation_attempts`, `generation_steps` (each step's result and a picture's or render's bytes; deleted with its attempt row) | erased | AC30: they hold topics and instructions, and the steps a book's content and files |
 | `orders_orders`, `orders_previews`, `edits_requests`, `fixes_requests` | erased | AC30: they hold topics, instructions and complaints |
 | `admin_actions` | anonymised: user and book removed, the action and date kept | AC30 (author's choice: the owner keeps a record of grants and refunds) |
 | `closure_requests` | every row of the user erased in step 8, once none owes a record: the closing one with its contact, language, pool and final-notice facts, and any earlier cancelled one | AC28, AC29: nothing but payment records remains |
