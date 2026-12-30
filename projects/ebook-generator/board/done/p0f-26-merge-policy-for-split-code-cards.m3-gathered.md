@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m3-gathered
 title: "Split code cards, text gaps after the m2 review: the fallback card, exit-1 procedures, exit lists, the claim path"
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: []
 milestone: side
@@ -131,3 +131,4 @@ Closure: Passed. Findings 1-3 and 5-8 to `p0f-26-merge-policy-for-split-code-car
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done AC1-AC7 in the four modules; seeded `p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause` (script card) for `chain_merge_advice`. Decisions marked owner-delegated 2026-12-30: recommended option (rule 5: conflict -> reconcile card; no push right -> no card, chain held, HANDOFF line). Next: reviewer-spec round 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to done/. round 1 PASS; findings to .m5-gathered and .m4
