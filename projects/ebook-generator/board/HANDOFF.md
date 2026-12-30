@@ -130,16 +130,16 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 ## Board snapshot
 
-Counted on origin at `963f7291` (2026-12-30), after the last pull. Cards in flight change by the minute, so none is named
+Counted on origin at `81627b08` (2026-12-30), after the last pull. Cards in flight change by the minute, so none is named
 here: `ls board/in-progress/ board/review/` is the only answer to "who has what". Replaces the 2026-12-29 snapshot, which
 named in-flight cards that had moved before it was pushed (`p0f-55…m2-gathered`, finding 2).
 
 | Column | Cards |
 |---|---|
-| todo (126) | 105 `p6-` Phase 6 build cards; the rest by prefix: 2 bug · 1 demo · 13 p0f · 2 p3 · 2 p4 · 1 p5 |
-| in-progress (13) · review (8) | `ls` them |
+| todo (124) | 102 `p6-` Phase 6 build cards; the rest by prefix: 2 bug · 1 demo · 14 p0f · 2 p3 · 2 p4 · 1 p5 |
+| in-progress (8) · review (4) | `ls` them |
 | blocked | — |
-| done (553) | Phases 0-5 incl. `p4-12-architecture-gate`, `p5-11-planning-gate`, milestone A, and the 155 folded `p2-` cards |
+| done (568) | Phases 0-5 incl. `p4-12-architecture-gate`, `p5-11-planning-gate`, milestone A, and the 155 folded `p2-` cards |
 
 ## Done so far
 
