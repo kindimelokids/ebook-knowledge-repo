@@ -9,9 +9,8 @@
 #       spelling is compared as written (case included), and a line for a parent directory covers a nested one.
 #   (b) a line that still names a card in done/: its suite is skipped although that card has finished.
 # (b) runs on every use, on origin/master's tests/PENDING; (a) runs when --card is given.
-# Two lines that predate the rule still name a done card; LEFTOVERS lists them, and nothing else may be
-# added (p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers removes
-# the ids from tests/PENDING and the entries from LEFTOVERS).
+# LEFTOVERS held the two lines that predated the rule; p0f-63-test-first-branches-merge-with-implementer
+# .m1-gathered.f1-clean-pending-leftovers removed their ids from tests/PENDING, and a self-test keeps it empty.
 # It first proves on scratch copies that it catches each, then checks the real board and app.
 # Usage: pending-rule.sh [--card <id> [--base <ref>] [--head <ref>]] [<knowledge-repo-dir>]
 #   --base default origin/master; --head default card/<id> (local, else origin/). A merged card:
@@ -31,8 +30,8 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$ROOT" ] || ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 APP="${FACTORY_APP_ROOT:-$(cd "$ROOT/.." && pwd)/ebook-app}"
-# <dir>:<done card id> pairs that predate the rule; the same id on another line is still a defect.
-LEFTOVERS='tests/f02-quote:p6-f02-06-catalog-quote tests/f02-pay:p6-f02-07-per-book-payment'
+# <dir>:<done card id> pairs exempt from (b); empty, and a self-test fails if any is added.
+LEFTOVERS=''
 
 # leftovers <label> <PENDING file> <knowledge-repo> <exempt pairs>: one line per id on a line of the file
 # whose card is in done/ (board of project any), naming the card and the line.
