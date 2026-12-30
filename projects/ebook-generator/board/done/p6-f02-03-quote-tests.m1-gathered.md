@@ -4,7 +4,7 @@ title: "Quote tests follow-ups: the type of a quote's time, prices that do not r
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-03-quote-tests.f1-suite-matches-map]
 milestone: side
@@ -106,3 +106,4 @@ Notes:
 - 2026-12-30 coordinator 2026-12-30: narrow merge suite under host load; the diff is tests/f02-quote only, which tests/PENDING keeps out of npm test.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: Low folded in `5aad467` (the test now asserts `quote()`'s returned `at` is the stored instant; a scratch mutant adding 1000 ms to the returned `at` fails it; 19 of 19 pass otherwise). Merged by `merge-card.sh` as `9156ba0` on the app's master (`tsc --noEmit` exit 0; `catalog-quote.test.ts` 19 pass, 0 fail; first attempt).
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Low 1 folded in the card (coordinator exception to rule 6). Merged as `9156ba0`.
+- 2026-12-30 s-Prashants-MacBook-Pro-164243b2: released to done/. round 1 PASS; Low folded
