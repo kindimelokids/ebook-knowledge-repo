@@ -104,7 +104,33 @@ option, the coordinator asked for the baselines as tests). `typst eval` is now a
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app test/render.test.ts:1450-1453 (AC3 test, the `input.parts` check) | The AC3 test accepts `input.parts` followed by `.filter(` anywhere in `book`'s body, including in what `book` hands to element functions. So the parts, or every full chapter, can still reach every element function. AC3 says "the whole input", and the test does catch that, so the criterion as written is met. What gets through is a large part of the input, not all of it. | I tried one mutant, `book.typ`'s `book` doing `let full = input.parts.filter(p => p.kind == "chapter")` and drawing each part with `theme + (chapters: full)`. The AC3 test passes, the PDF is byte-identical (AC1 passes), and the 302-page `longCourse(56)` render goes from 12 s back up to 90.3 s on the real engine. A second mutant, `theme` with `parts: input.parts.filter(p => true)`, also passes the test, even though the test's own message says "`book` passes no function the parts whole". CI has no Typst, so a later card that gives element functions the chapter list would be green and bring back most of the slowdown. |
+
+Notes:
+- AC1: the AC1 test passes at head (23.8 s) and at cbb7091 (189.5 s); a `tip` step change makes it fail. `render.test.ts` with Typst at head: 58/58.
+- AC2: `longCourse(56)`, 302 pages, back to back: 143.25 s → 12.24 s (8.5%), and 133.64 s vs 11.68 s (8.7%). All four PDFs sha256 `fca16f9a…`, no overflows.
+- AC3: the `let inp = input` alias is caught; a capturing closure passes but timed at 10.5 s (no slowdown). The `.filter` gap is finding 1.
+- AC4: kept per ADR 0003 D5; eval ≈ 49% of a render, consistent with the card.
+- AC5: only `book.typ` changed under render; `index.ts`, `types.ts` unchanged.
+- `book.typ` diff reviewed: theme dict covers page, styles, colours, spacingMm, language; contents, picture frames and the Hindi path all correct. `tsc` exit 0. CI run 52792706979: Success on 452312a. Tests 27724b6 before code 606fee9.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Medium 1 folded now (coordinator exception to rule 6, 2026-12-30:
+  test-only, it guards the fix in CI): app `059e510` makes the AC3 test accept only the exact `book` lines needed today (the
+  theme, the contents' `chapters`, the part loop and its dispatch) and `set`/`show` rules not naming the input; the reviewer's
+  two mutants (`theme + (chapters: full)` with a full chapter filter; `parts: input.parts.filter(p => true)` in the theme) and
+  three more fail it, the current template passes. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`,
+  AI keys empty, suite `npx tsc --noEmit && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1
+  test/render.test.ts`: 58 tests, 31 pass, 0 fail, 27 real-engine skipped) as `c036cb06` on the app's master. coordinator
+  2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52797092956
+  (`80edd16`, Success: 1096 tests, 984 pass, 0 fail, 112 skipped).
 
 ## Handoff log
 
@@ -118,3 +144,7 @@ option, the coordinator asked for the baselines as tests). `typst eval` is now a
   `merge-card.sh`. Not done here (other modules or documents): `known-issues-adr.md` §ADR 0003 time per book still says the
   faster render is a follow-up; the flaky `test/pg-shared.test.ts` Medium 2 (CI run 63): no new card, as `p6-f02-shared-test-postgres.m2-gathered` (in progress) owns that file; reported to the coordinator.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). app 452312a; CI run 69 Success; 16/16 PDFs byte-identical; 302 pages 8-12% of parent
+- 2026-12-30 implementer (s-Prashants-MacBook-Pro-f3ccb5d7): round 1 PASS; Medium 1 folded (`059e510`), origin/master merged
+  (`80edd16`, CI run 79 Success), merged to app master `c036cb06`. Added one line to `adr/known-issues-adr.md` §ADR 0003 time
+  per book (the faster render merged, 8-12%): that file is in `p4-render-time-remeasured`'s scope, one line only, on the
+  coordinator's instruction.

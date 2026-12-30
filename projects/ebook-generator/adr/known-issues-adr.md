@@ -190,6 +190,7 @@ README's CSVs or `traces.jsonl`):
   1.7-3.1 s, and the cost is in the template inside `render`'s adapter, which can change without changing the port. The time and memory rows of ADR
   0003's needs table do not hold for the app's template; read them with this entry. A faster render is a follow-up card
   (the card's §Out of scope); dropping the second Typst run would change Decision 5 and needs a superseding ADR.
+- **Faster render merged** (2026-12-30, `p4-render-speed-theme-dict`): element functions take a theme dict; 302 pages now render in 8-12% of the old time (201.7 to 24.0 s, 155.9 to 12.8 s; reviewer 143.3 to 12.2 s), PDFs byte-identical; `typst eval` kept, about half of a render.
 - **Section numbers.** This entry became §7 of the INDEX, so the ADR 0002 timer-queue section is now §8:
   `plans/feature-03-generation.md:202` and `:207`'s "`known-issues-adr.md` §7" (written before it) mean §8.
 
