@@ -130,7 +130,26 @@ Notes:
 - `chain.sh --check-base` exit 0. `chain.sh --may-merge` exit 2 (.f2 and .f3 open): closes unmerged, not a finding.
 ````
 
-- Round 2: pending — fresh, not the round-1 reviewer
+- Round 2: PASS, 2026-12-30 (`reviewer-code`, fresh), verdict verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:116-117 (the fallback runs only when the whole group has no counted letters) | The trade-off the author states holds as written. In a chapter-titles group that mixes code-only titles with Hindi ones, the code-only titles count for nothing. That is narrower than a literal reading of AC1 ("a text ... whose letters are ALL `CODE_WORDS` ... is counted whole"). It is not High: every case AC1 lists (chapter title, book title, an outline whose titles are all code words) is refused, and the next step catches the mixed case. `chapterGroups` checks each chapter's `title` as a group of one, so `SORT AND FILTER` is refused there. | Take a Hindi outline with the chapter titles `ROWS AND COLUMNS / SORT AND FILTER / FIND AND REPLACE / DATE AND TIME / INDEX AND MATCH / TRUE OR FALSE / एक्सेल परिचय / चार्ट`. It is accepted at 841a18a and at 3ed7475; master refuses it. Then `chapterPrompt` tells each of the six chapters it is "titled SORT AND FILTER" (and so on), and that chapter's own title check refuses the answer. The cost is at least one extra paid call per such chapter instead of one re-ask on the outline, and if the model keeps the dictated title three times, `WriterError invalid-answer`. English titles do not ship through this path. |
+| 2 | Low | src/modules/writer/checks.ts:117 | The group rule also applies to section headings and extras. A group made only of bare function names is now refused, unlike at 3ed7475. Master also refuses it, so this is not a regression against main, and a re-ask can fix it by adding a Hindi word. This matches the author's class decision (4). | The section headings `VLOOKUP / HLOOKUP / XLOOKUP / INDEX MATCH` in a Hindi chapter cost one more call (accepted at 3ed7475, refused at 841a18a and on master). `VLOOKUP() / HLOOKUP()` are still accepted, as code by their form. |
+
+Notes:
+- Scope: 7d4acf6..841a18a and 3ed7475..841a18a change only the two declared modules. Tests come before code.
+- `tsc --noEmit` exits 0 at 5006dd2 and 841a18a. `test/writer.test.ts`: at 5006dd2, 74 tests, 73 pass, 1 fail (the new MCQ test); at 841a18a, 74/74.
+- Round-1 High 1 is fixed: the reviewer's MCQ set is accepted at 841a18a.
+- AC1: every reproduction text and the all-code outline group are refused. AC2: all accepted cases still pass.
+- No new Critical or High found.
+- `chain.sh --check-base` exit 0. `--may-merge` exit 2 (.f2 and .f3 open): closes unmerged, not a finding.
+````
+
+**Closure:** Passed; closed unmerged per `split-code-cards.md` §Closing a chain card (`chain.sh --may-merge` exit 2: `.f2-code-in-extras` and `.f3-masking-test` open). The branch head is 841a18a; the branch is kept, since the chain tip needs it.
 
 ## Handoff log
 
@@ -146,3 +165,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: round 1 FAIL (High 1: the code-only fallback was per text, so Hindi MCQs with bare function-name options were refused; Medium 2: `+`-joined keys). Fixed High 1 test first (5006dd2 fails at 7d4acf6, passes on 3ed7475's code), then 841a18a: the fallback is per group, as the coordinator directed (owner-delegated 2026-12-30: recommended option). Medium 2 not fixed here (rule 6): added verbatim as AC5 of `todo/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered.md`. The group rule partly covers it: `CTRL+SHIFT+ENTER` among Hindi section headings is accepted again; a lone `CTRL+SHIFT+ENTER` title is still refused.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: what the group rule changes against round 1. A code-only text inside a group that has other counted letters counts for nothing again, as at 3ed7475, which supersedes the round-1 residual about MCQ options. The cost, stated: an outline whose chapter titles mix code-only titles with Hindi ones (`ROWS AND COLUMNS` / `SORT AND FILTER` / `हिंदी अध्याय`) is judged on the Hindi titles alone and accepted, as at 3ed7475; AC1's chapter-titles case, where every title is code-only, is refused. The class decisions (1)-(4) above stand, with (4) now meaning "a group of only such names".
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to review/ (round 2). round 2: High 1 fixed at the group level, 841a18a; writer tests 74/74, tsc 0, check-base 0; full suite skipped (load ~900, no Postgres); not merged
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: round 2 PASS. Medium 1 and Low 2 (rule 6, code card) added verbatim as AC6 and AC7 of `todo/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered.md`, the follow-up that already gathers this card's round-1 Medium 2 and depends on this card. Closed unmerged; branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only` kept at 841a18a for the chain.
