@@ -55,10 +55,10 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 
 ## Acceptance criteria
 
-- [ ] `split.sh` copies the parent's `reviewer:` agent into all three places: the `reviewer:` field, the Pre-flight line and `Reviewer agent:`.
-- [ ] A self-test with a parent card that has both an effort field and a reviewer field fails first on the old script (test committed before the fix).
+- [x] `split.sh` copies the parent's `reviewer:` agent into all three places: the `reviewer:` field, the Pre-flight line and `Reviewer agent:`.
+- [x] A self-test with a parent card that has both an effort field and a reviewer field fails first on the old script (test committed before the fix).
 - [ ] The scripts test suite exits 0.
-- [ ] The root cause is named in the handoff log.
+- [x] The root cause is named in the handoff log.
 
 ## Files to load
 
@@ -69,7 +69,8 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; not test-first) on 2026-12-31,
+  1 item fixed (a card with no `reviewer:` field and no `Reviewer agent:` line ended split.sh under set -e; `chain.sh` caught it).
 
 ## Review
 
@@ -81,3 +82,13 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 
 - 2026-12-30 session-p4-32: filed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: done, to review. Root cause: `split.sh` read the reviewer from the
+  `Reviewer agent:` line with a greedy `sed 's/.*`\(.*\)`.*/\1/'`, which captures the **last** backticked word, so a
+  line that goes on with an effort ("Opus 5.5 at `high`") gave `high`, and a path gave `factory/agents/reviewer-x.md`.
+  Fix: it reads the parent's frontmatter `reviewer:` field; a card without one falls back to the first backticked word
+  of the line, then to `reviewer-code`; a path or `.md` is cut to the name, and anything that is not `reviewer-<kind>`
+  is not used. The new fix and risk cards now carry a `reviewer:` field (the first of the three places did not exist
+  before), and the printed steps say "in all three places". Tests first (9ffa21d0: 5 checks fail on the old script),
+  fix b305c75a (adds a check for a card with no field and no line). The class: no other script parses `Reviewer agent:`
+  (grep of `factory/scripts/*.sh`). Out of modules, filed `bug-split-sh-reviewer-field.m1-docs-three-places`:
+  `review-loop.md` §The split and `templates/fix-card.md` still name two places. `tests/chain.sh` 0 failures.
