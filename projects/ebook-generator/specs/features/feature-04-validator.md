@@ -19,6 +19,7 @@ created: 2026-12-22
 6. [Out of scope](#out-of-scope)
 7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29, D11–D13 2026-12-30)
 8. [Traceability](#traceability)
+9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D16, in a file of its own: overlap, contradictions, promises, the solver, repetition
 
 ## User story
 
@@ -79,8 +80,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   holds a picture that was made (or uploaded); a place whose picture is missing or could not be made fails that
   place. How many places a book has is feature-05's and feature-03 D7's, never checked here as a count (F6, R6).
 - **AC10** — Given a version with MCQs or QnA, when they are checked, then every MCQ has exactly one answer marked
-  correct and that answer is one of its options (one correct option per MCQ, D6), and every QnA question has a
-  model answer that is not empty.
+  correct and that answer is one of its options (D6), and every QnA question has a model answer that is not empty.
 - **AC11** — Given a chapter, its reader level (the one chosen, else its type's default) and the book's language,
   when readability is checked, then its sentence length and word length are within that pair's limits, set in
   Phase 4 (R43), measured as D8. A pair with no limits (AC30) is recorded as not checked here, not as passed or failed.
@@ -130,8 +130,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   judge model, then it lists an entry at the place of at least 90% of the known errors and of every I2 and I12 item,
   and at least 90% of the clean chapters get no entry (D13). Measured in ADR 0004's release-bar run, as
   `p4-adr-judge-different-model`'s ADR extends it, and again in Phase 7, as N7's sample is.
-- **AC17** — Given a version the AI judge checks, when it runs, then it records whether the content is medical,
-  legal or financial, naming each kind it finds.
+- **AC17** — Given a version, when the AI judge checks it, then it records each kind (medical, legal, financial) it finds.
 
 ### D. Regeneration and attempts
 
@@ -163,8 +162,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 - **AC26** — Given a version that carries the disclaimer page, when its wording is set, then the page carries the
   admin's wording for each kind the order's topic check or the AI judge found (which judging counts: D7); a ticked book in which neither
   found a kind carries all three wordings.
-- **AC27** — Given a version that carries a disclaimer page, when any later version of the book is made, then that
-  later version carries it too.
+- **AC27** — Given a version with a disclaimer page, when any later version of the book is made, then that has the page too.
 
 ### F. Success and record
 
@@ -181,6 +179,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   record shows, per pair, how many of each were written and how many scored as hoped (4+ at level, 2 or less
   harder). A pair that reaches 20 of either kind without 5 gets no free readability check (AC11); the AI judge
   alone checks its readability (N6). The limits are derived as D9.
+
+### H. Book-wide checks: AC31 to AC38, in [feature-04-validator-book-wide.md](feature-04-validator-book-wide.md)
 
 ## Assumptions
 

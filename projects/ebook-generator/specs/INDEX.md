@@ -13,14 +13,15 @@
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |
 | 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 185 |
 
-`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria:
+`features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria (feature 04 in two files):
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
 | 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | You build or test flow F1 | 270 |
 | 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 265 |
-| 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 226 |
-| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 273 |
+| 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 239 |
+| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 300 |
+| 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition | 156 |
 | 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 298 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |

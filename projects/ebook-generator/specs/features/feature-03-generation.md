@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — the author's, each with its one answer; not the owner's
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated; D1-D7 owner-delegated at planning
+7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated; D1-D7 owner-delegated at planning; D8 by `p2-q2` (2026-12-30)
 8. [Traceability](#traceability)
 
 ## User story
@@ -122,6 +122,17 @@ again after it.
   ends by AC6 to AC17, delivered or refunded, before the account, books and credits are deleted; a per-book
   refund it earns is issued, and a delivered book is not refunded because of the deletion.
 
+### Writing
+
+- **AC20** — Given an accepted order or a free preview, when its contents page is written, then with it the writer
+  records, once, the book's *conventions*: every sign rule, symbol, unit, constant and formula the book uses, each with
+  its meaning or value (a topic that uses none records that it has none); and, kept with the book but not printed, one
+  line per section on what it teaches. Both belong to the contents page as a part (feature-04) and pass feature-04 AC31
+  before any chapter is written. Every chapter's writing, rewriting with AI and fixing, and its judging and book-wide
+  checks (feature-04 AC16, AC31 to AC34), is given the conventions; a previewed order keeps the preview's. For the
+  topic of `prototypes/book-quality-review` (Class 10 physics, light) they include the sign rule for distances measured
+  along the incident light. They add no AI call of their own (D8).
+
 ## States and edge cases
 
 | State | What the user sees | Notes |
@@ -140,12 +151,12 @@ again after it.
 
 **In:** an accepted order (F2): topic, book type, language, tier, pages N (24 to 300, within the tier's maximum),
 the optional extras, uploads and the disclaimer tick or confirmation; how it was paid (credits of each kind, or a
-per-book payment and its amount); the free preview's contents and chapter 1 when there was one.
+per-book payment and its amount); the free preview's contents, conventions (AC20) and chapter 1 when there was one.
 **Out:** on success, one version in "My Library" with its validator pass and four files (F8); on final failure,
 the credits returned or the refund issued, and nothing in the library. A notice in each case, and one at 30
 minutes for an order still running then (AC12).
 **Persisted:** the order's stage, attempt number and outcome survive the user leaving or reloading (AC3); the
-returned credits and the refund's issue are kept with the order.
+returned credits and the refund's issue are kept with the order; the conventions and section lines (AC20) with the book.
 
 ## Assumptions
 
@@ -199,6 +210,7 @@ taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed
 | D5 | How does the user reach an ended order's page? (m8) | AC16 | (a) the "could not be made" notice, email and in app, links to it; (b) a past-orders list; (c) no path | (a): no new screen, and every failed order has that notice |
 | D6 | The 24-hour mark passes while a passing book is being saved? | AC17 | (a) a save begun before the mark finishes and the order is delivered — conflicts with AC15 ("at that moment"), AC6a ("before 24 hours"), N4 (100% end within 24 hours) and Q9 (owner-kept: "stopped at that moment"); (b) the mark wins and a saved version is removed — needs a version deletion the core lacks; (c) the save is fenced at commit in `library` against a time fixed when it starts — withdrawn (fix card `.f2-fence-decides-outcome`): the job's end is decided elsewhere, so a version can commit as the order is refunded, and `stop` cannot fence; (d) one decider: the library keeps a save in its own short step; the order's end (the mark, `stop`, the last failure) first seals the job's saves in the library, which answers whether a version was already kept; whichever reaches the book first decides, and the other changes nothing (plan Risk 3, option (g)) | (d): it keeps Q9 and N4, which the owner kept and which outrank a delegated answer, and ends every order delivered or refunded, never both; (a) was this card's first answer (p5-02 round 1, High 2) and (c) its second (round 2, High 2), both withdrawn; a save inside the job's transaction (fix card `.f2` round 1) was withdrawn too, as it breaks the map's rule 9 |
 | D7 | How many images does m (AC1) count for an order? (p5-02 round 2, High 1; its fix card's round 1, High 1) | AC1 | (a) a per-tier chapter cap so 1 + cap ≤ the tier's count T; (b) 1 + chapters + the tier's extras; (c) T as a floor, raised to 1 + chapters; (d) (c) with a chapter cap sized to I14's dear image price — none works for Basic; (e) (c) with an admin-set chapter cap K at `p4-08`'s planned chapters and an image-price ceiling on `p4-09`; (f) (c) with the ceiling only — no stated worst case | (e): m = max(T, 1 + chapters), chapters ≤ K (Basic 7, Premium 45), the cover and every chapter opener first, then section images in book order up to m; it keeps feature-05 AC21 and Q11 (owner-kept, which outranks a delegated count) and one price per tier (G6). Worst case a book: Basic 8 images, ₹5.26-37.68; Premium 46, ₹30.27-216.66 (I14). At I14's dear price both tiers lose money on it (Basic up to ₹53.82 against ₹23, Premium ₹292.36 against ₹122), so `p4-09`'s model must cost at most ₹0.85 an image, or the admin lowers K and T; T and K are admin-set catalog data; options and costs in plan Risk 18 |
+| D8 | What does the writer fix once for the whole book, and who is given it? (`p2-q2` AC1; owner-delegated 2026-12-30: recommended option, by `p2-q2`, not `p5-02`) | AC20 | (a) the conventions (sign rules, symbols, units, constants, formulas) and a line per section, written with the contents, checked before chapter 1 and given to every chapter's writing and checks; (b) the conventions only, overlap judged from headings alone ("Power" and "Electric power" may read as two topics); (c) nothing fixed, contradictions found only after writing, each costing a chapter's regeneration | (a): I1 broke a convention the book never fixed; fixed before chapter 1, every chapter is written to it and checked against it (feature-04 AC32), and the line per section lets feature-04 AC31 see two sections teaching one thing; it adds no AI call |
 
 ## Traceability
 
@@ -224,3 +236,4 @@ taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed
 | AC17 | N4; R32; A3; owner-delegated 2026-12-22 (Q9); owner-delegated 2026-12-28 (D6) |
 | AC18 | N4; R32; R40 |
 | AC19 | R48; R14; SPEC F1 failure modes |
+| AC20 | SPEC F3, F4 steps; R10; `prototypes/book-quality-review` I1, I8; feature-04 AC31 to AC34; owner-delegated 2026-12-30 (D8) |
