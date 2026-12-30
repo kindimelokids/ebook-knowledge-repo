@@ -4,7 +4,7 @@ title: "The start-up test's temporary-folder check proves the app's folder is in
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/start-up-database-app.test.ts, ebook-app/test/helpers/server.ts]
 depends_on: [p6-f02-05a-start-up-test-tmpdir-race]
 milestone: side
@@ -91,3 +91,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: branch `card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered` at d298025 pushed; pre-flight filled; released to review. A first full `npm test` run was void (the machine's 32 shared-memory segments ran out, and two browser test files hung); the second, on a quiet machine, passed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: round 1 Low folded as a coordinator exception to rule 6 (8ae9329: a bounded 30 s wait for a neighbour cycle); file run twice, 5 of 5 each time.
+- 2026-12-30 s-Prashants-MacBook-Pro-4979b207: released to done/. round 1 PASS; Low folded
