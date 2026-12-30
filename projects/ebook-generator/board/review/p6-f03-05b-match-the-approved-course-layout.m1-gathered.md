@@ -4,7 +4,7 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts, ebook-app/src/modules/languages/catalogue/f03]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn, p4-render-speed-theme-dict]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T22:40:51+0530
 branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05b-match-the-approved-course-layout.m1-gathered — Course layout follow-ups
@@ -193,3 +195,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
     card's, named in the comment; longCourse(56) is 303 pages now (was 302).
   Residual: the Hindi wordings need a Hindi speaker's review; the sample's own page map is static HTML, so the "kept on one page"
   rule makes a chapter's extras leave white space at a page's foot where an extra does not fit (as the sample does on page 7).
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). built at f7a11bf: notes, line heights, short extras line, bold numbers, lead, balanced titles; CI run 52803835345 Success
