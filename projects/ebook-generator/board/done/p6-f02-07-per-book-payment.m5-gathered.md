@@ -4,7 +4,7 @@ title: "Per-book payment m5: the dead-letter backfill and an enqueue left open a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/jobs/adapters/pg-boss/index.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m4-gathered]
 milestone: C
@@ -138,3 +138,4 @@ Notes:
 ## Closure
 
 Passed round 1; Low 1 fixed at close in 75fd526 (coordinator exception to rule 6); merged at 419f6bd
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/. round 1 PASS
