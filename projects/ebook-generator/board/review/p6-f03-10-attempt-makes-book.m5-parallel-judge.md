@@ -105,7 +105,27 @@ that count one judge call a round stand.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app/test/validator.test.ts:456, :472, :488 | These test names still say "no third call is made", "asked once" and "no second ask". Now they only hold at concurrency 1. None of the three says so, and no test pins the call count at the default of 6. | Someone reading the suite would think the worker's validator stops after one call (it passes no concurrency, so it runs at 6). In fact a provider failure now spends up to 6 calls before the report. Invalid answers on all 6 chapters in flight spend up to 12 billed calls, where before it was 2. The behaviour itself is what AC3 asks for ("the calls under way finish"). Only the names are misleading. |
+| 2 | Low | ebook-app/src/modules/validator/README.md:19 | The README still shows `createValidator({ai})` with no `concurrency`. The README is outside the card's declared files, and the author logged it. | The next card that sets a judge concurrency for the worker learns about the setting from the code, not the module's README. This needs a follow-up card. |
+
+Notes:
+- Light tier; only the 3 declared files changed against merge-base a4733c3.
+- validator, generation-rewrite and generation-one-attempt: 121/121 pass; AC5 holds (generation files unchanged). CI 52848193554 success on dd1ae86.
+- The three tests at concurrency 1 are not a hidden change: AC4 defines concurrency 1 as today's order; at 6 the extra calls are what AC3 asks for.
+- `atMost` is a local copy; validator does not import generation. Outcome loop checked.
+- Mutants all killed: unbounded Promise.all; first failure in time order; new chapters after a failure; validation dropped; returning before calls under way finish.
+- 400 ms margin robust: 312-316 ms at load 30-53, 14/14 runs; `peak === k` catches k=2.
+- ai-text keeps no state between calls.
+````
+
+- Lows 1 and 2 folded by the implementer, as a coordinator exception to rule 6 (2026-12-31): the three sequential-stop tests are renamed "at concurrency 1, ...", and a new test pins the default of 6 (a provider that fails on every call spends exactly the 6 calls begun, chapters 0 to 5, each finished before the report); `src/modules/validator/README.md` documents `concurrency` (default 6, a whole number 1 or more), a doc line outside the card's modules allowed for this closure.
 
 ## Handoff log
 
