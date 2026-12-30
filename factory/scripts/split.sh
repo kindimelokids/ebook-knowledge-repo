@@ -52,7 +52,8 @@ modules="$(fm_list "$src" modules | tr -s ' \n' '  ' | sed -e 's/^ *//' -e 's/ *
 # the script without a word.
 reviewer_name() { sed -e 's|.*/||' -e 's/\.md$//' | grep -E '^reviewer-[a-z0-9-]+$' || true; }
 reviewer="$(fm_get "$src" reviewer | tr -d "\"'" | reviewer_name)"
-review_agent_line() { awk '/^## /{r = ($0 ~ /^## Review([^A-Za-z]|$)/)} r && /^- Reviewer agent:/{print; exit}' "$1"; }
+# Lines in a ``` fence are skipped: an example line in a fence is not the card's reviewer.
+review_agent_line() { awk '/^ *```/{f = !f; next} f{next} /^## /{r = ($0 ~ /^## Review([^A-Za-z]|$)/)} r && /^- Reviewer agent:/{print; exit}' "$1"; }
 [ -n "$reviewer" ] || reviewer="$(review_agent_line "$src" | sed -n -e 's/^[^`]*`\([^`]*\)`.*/\1/p' | reviewer_name)"
 [ -n "$reviewer" ] || reviewer=reviewer-code
 

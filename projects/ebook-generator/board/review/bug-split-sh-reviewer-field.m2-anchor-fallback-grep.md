@@ -67,7 +67,28 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/board-scripts.sh:133-136 | `rv-quoted` kills only the "drop the section bound" mutant. The mutant that takes the last agent line instead of the first survives, and so does the one that loosens the heading regex to `^## Review`. The card's own Pre-flight says `## Reviewers` was fixed, but no test covers it. | Change the regex to `/^## Review/` in `split.sh`. A parent with a `## Reviewers` section holding `- Reviewer agent: \`reviewer-bad\`` above the real `## Review` would then get `reviewer-bad`, and the suite stays green. Replacing "first" with "last" also stays green, because `rv-quoted` has only one line inside `## Review`. |
+| 2 | Low | factory/scripts/split.sh:55 | A `- Reviewer agent:` line inside a code fence under `## Review` is taken if it comes before the real line. The awk does not track fences. | A `## Review` that starts with a fenced example `- Reviewer agent: \`reviewer-fake\`` gives `reviewer-fake`. Realistic cards put the real line first, so this is unlikely. |
+
+Notes:
+- Fail-first: old `grep -m1` gave `reviewer-design`, new awk `reviewer-plan`; 27a8c439 test, ffaf07fa fix.
+- Edge cases right: no `## Review` (default reviewer-code); `## Review` with no agent line; last section; `## Reviews` excluded; `## Review round 1` included; two lines, first taken; `###` subheading.
+- Mutants: section bound killed; last-line and loosened heading survive (finding 1).
+- 774 board lines start with `- Reviewer agent:`; placement not checked.
+- Full board-scripts.sh not rerun; author's 951 ok taken from the Pre-flight.
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. Its Medium (the tests did not kill "last line" or the loosened
+  heading) and Low (a fenced example line) were folded here as a coordinator exception to rule 6 (2026-12-31): tests first
+  (d1ec08fd), then the awk skips fenced lines. No follow-up cards.
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 
@@ -77,3 +98,4 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): self-test first (rv-quoted), then the fix: the fallback is an
   awk over the `## Review` section. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). self-test first, fallback anchored to the Review section
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: round 1 PASS, Medium and Low folded test-first; released to done/.
