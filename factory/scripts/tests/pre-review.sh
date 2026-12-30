@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check.
+# Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check;
+# p0f-67: the card's tests (t), the AC table it writes, and the review tier.
 # Runs the real script against a throwaway board and a throwaway app repo with its own
 # bare origin; never touches this checkout, the real app repo or any remote.
 # Usage: factory/scripts/tests/pre-review.sh      exit 0 = all passed
@@ -17,6 +18,25 @@ make_card in-progress tw-open agent=test-writer repo=ebook-app </dev/null
 for k in tw:tw-done impl:impl-done open:tw-open none:no-such-card both:impl-done,tw-done; do
   make_card in-progress "pr-${k%%:*}" repo=ebook-app "depends_on=[${k#*:}]" 'modules=[src/mod, test/mod, tests]' </dev/null
 done
+# p0f-67: the card's tests, its AC table, and the review tier
+ACS='## Acceptance criteria
+
+- [ ] AC1 — Given the words, then they show.
+- [ ] AC2 (error) — Given none, then it refuses.
+- [ ] AC3 — Given a phone, then no sideways scroll.
+
+## Pre-flight
+
+- [ ] Checked against the checklist on <date>, <n> items fixed.
+
+## Review
+
+- Round 1: pending'
+printf '%s\n' "$ACS" | make_card in-progress pt repo=ebook-app 'title=Show the author name on the form' 'modules=[ebook-app/src/mod, ebook-app/test/mod, ebook-app/test/helpers/h.ts]'
+printf '%s\n' "$ACS" | make_card review pt-review repo=ebook-app 'modules=[src/mod, test/mod]'
+make_card in-progress pt-bill repo=ebook-app 'title=Show a total' 'modules=[src/mod, test/mod, src/modules/billing]' </dev/null
+make_card in-progress pt-del repo=ebook-app 'title=Delete a book from the library' 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pt-acct repo=ebook-app 'title=Keep the account name' 'modules=[src/mod, test/mod]' </dev/null
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -31,6 +51,16 @@ printf 'it("f99", () => {});\n' > "$APPSRC/tests/f99/x.test.ts"
 printf 'export const m = 1;\nexport const m2 = 2;\nexport const m3 = 3;\nexport const m4 = 4;\n' > "$APPSRC/src/other/m.ts"
 printf "export const u = new URL(\n  './legacy2',\n  import.meta.url);\nexport const n = 1;\n" > "$APPSRC/src/mod/legacy2.ts"
 printf "export const u = new URL(\n  'https://x.example/',\n  import.meta.url);\n" > "$APPSRC/src/mod/legacy3.ts"
+# p0f-67 (t): the card's tests. A test that reaches a declared module by its path is the card's;
+# one that reaches only an undeclared module is not, even when it fails; a pending suite is skipped.
+mkdir -p "$APPSRC/test/helpers" "$APPSRC/tests/f98"
+printf "import { a } from '../src/mod/a.ts';\ntest('reach', () => {});\n" > "$APPSRC/test/reach.test.ts"
+printf "import { m } from '../src/other/m.ts';\ntest('far', () => {}); // FAILME\n" > "$APPSRC/test/far.test.ts"
+printf "import { modx } from '../src/modx/f.ts';\ntest('near', () => {});\n" > "$APPSRC/test/near.test.ts"
+printf "export const h = 1;\n" > "$APPSRC/test/helpers/h.ts"
+printf "import { h } from './helpers/h.ts';\ntest('helped', () => {});\n" > "$APPSRC/test/helped.test.ts"
+printf "import { a } from '../../src/mod/a.ts';\ntest('pending', () => {}); // FAILME\n" > "$APPSRC/tests/f98/p.test.ts"
+printf 'x\ntests/f98 p6-later\n' > "$APPSRC/tests/PENDING"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -277,7 +307,132 @@ check "several problems: exits 1"                      exits 1 "$A" pre-review p
 for c in a b c d e; do check "... names ($c)"          says "FAIL ($c)"; done
 rm "$W/dirty.txt"
 
+echo "== p0f-67 AC1 (t): only the card's tests run =="
+# The runner stands for the app's test command: it logs each file it is given, and fails a
+# file that says FAILME. FACTORY_CARD_TESTS gets the file's path appended.
+printf '#!/bin/sh\necho "$1" >> "%s/ran"\n! grep -q FAILME "$1"\n' "$TMP" > "$TMP/runner"; chmod +x "$TMP/runner"
+export FACTORY_CARD_TESTS="$TMP/runner"
+ran() { [ -f "$TMP/ran" ] && grep -qx -- "$1" "$TMP/ran"; }
+nothing_ran() { [ ! -s "$TMP/ran" ]; }
+branch t-good
+printf '%s\n' "test('AC1 — the words show', () => {});" "it('AC2 (error) refuses none', () => {});" \
+  "it('AC12 is another criterion', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+rm -f "$TMP/ran"
+check "AC1 without --tests: exits 0"                   exits 0 "$A" pre-review pt "$W"
+check "AC1 ... lists the card's tests"                 says "TESTS (t)"
+check "AC1 ... and runs none of them"                  nothing_ran
+check "AC1 --tests: exits 0"                           exits 0 "$A" pre-review pt "$W" --tests
+check "AC1 ... a changed test file runs"               ran test/mod/new.test.ts
+check "AC1 ... a test under a declared module runs"    ran test/mod/old.test.ts
+check "AC1 ... a test that imports a declared module runs" ran test/reach.test.ts
+check "AC1 ... a test that imports a declared helper runs" ran test/helped.test.ts
+check "AC1 ... a test of an undeclared module does not, though it would fail" bash -c '! grep -qx test/far.test.ts "$1/ran"' _ "$TMP"
+check "AC1 ... nor one whose module only starts with a declared name" bash -c '! grep -qx test/near.test.ts "$1/ran"' _ "$TMP"
+check "AC1 ... nor a suite in tests/PENDING"           bash -c '! grep -q tests/f98 "$1/ran"' _ "$TMP"
+check "AC1 ... which it names as skipped"              says "tests/f98/p.test.ts"
+check "AC1 ... and says that each passed"              says "PASS (t) test/mod/new.test.ts"
+check "AC1 ... a non-test file is never run"           bash -c '! grep -q helpers/h.ts "$1/ran"' _ "$TMP"
+branch t-fail
+printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+check "AC1 a failing test of the card: exits 1"        exits 1 "$A" pre-review pt "$W" --tests
+check "AC1 ... names it"                               says "FAIL (t) test/mod/new.test.ts"
+
+echo "== p0f-67 AC2: the AC table is written from the run =="
+branch t-good2
+printf '%s\n' "test('AC1 — the words show', () => {});" "it('AC2 (error) refuses none', () => {});" \
+  "it('AC12 is another criterion', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+TC="$(git -C "$W" rev-parse --short HEAD~1)"; HC="$(git -C "$W" rev-parse --short HEAD)"
+run "$A" pre-review pt "$W" --tests || true
+check "AC2 the table's header"                         says "| AC | Evidence (file:line or command) | Met? |"
+check "AC2 AC1: its test, file:line, passed, and the commit that added it" says "| AC1 | \`test/mod/new.test.ts:1\` AC1 — the words show (pass, $TC) | yes |"
+check "AC2 AC2: found by its id, though more follows it" says "| AC2 | \`test/mod/new.test.ts:2\`"
+check "AC2 AC12's test is not taken for AC1"           silent "| AC1 | \`test/mod/new.test.ts:3\`"
+check "AC2 AC3: no test names it, so nothing is ticked" says "| AC3 | ? | ? |"
+check "AC2 the tests-first commits are named"          says "$TC"
+check "AC2 the head commit is named"                   says "$HC"
+branch t-fail2
+printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+run "$A" pre-review pt "$W" --tests || true
+check "AC2 a failing test is never ticked"             says "(fail, "
+check "  its row says no"                              bash -c 'grep -F "| AC1 |" "$1/out" | grep -q "| no |$"' _ "$TMP"
+CARD="$A/$BOARD_REL/in-progress/pt.md"
+branch t-good3
+printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+check "AC2 --write: exits 0"                           exits 0 "$A" pre-review pt "$W" --write
+check "AC2 ... the table is in the card's Pre-flight"  bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -qF "| AC1 | \`test/mod/new.test.ts:1\`"' _ "$CARD"
+check "AC2 ... with the pre-review output"             bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -q "OK pre-review pt"' _ "$CARD"
+check "AC2 ... and a handoff line"                     bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "pre-review at"' _ "$CARD"
+check "AC2 ... the checklist line is left to the author" grep -q '^- \[ \] Checked against the checklist' "$CARD"
+check "AC2 ... and nothing release.sh takes for a pre-flight" bash -c '! grep -q "^Pre-flight:" "$1"' _ "$CARD"
+run "$A" pre-review pt "$W" --write || true
+check "AC2 a second --write replaces the block"        test "$(grep -c 'pre-review.sh: begin' "$CARD")" = 1
+check "AC2 ... the card's other text is kept"          grep -q 'AC3 — Given a phone' "$CARD"
+check "AC2 --write on a card in review/: exits 2"      exits 2 "$A" pre-review pt-review "$W" --write
+check "AC2 the board checkout is not committed by it"  test -n "$(git -C "$A" status --porcelain)"
+git -C "$A" checkout -q -- "$BOARD_REL"
+
+echo "== p0f-67 AC4: the review tier =="
+branch r-small
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pt "$W" || true
+check "AC4 a small diff off risky paths: light, medium" says "REVIEW light (effort medium)"
+check "AC4 'author' in the title is not auth"          silent "REVIEW full"
+branch r-big
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+seq 1 201 | sed 's/^/export const v/; s/$/ = 1;/' > "$W/src/mod/r.ts"; commit "impl"
+run "$A" pre-review pt "$W" || true
+check "AC4 201 source lines: full, high"               says "REVIEW full (effort high)"
+check "  ... and says why"                             says "201 changed source lines"
+branch r-200
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+seq 1 200 | sed 's/^/export const v/; s/$/ = 1;/' > "$W/src/mod/r.ts"; commit "impl"
+run "$A" pre-review pt "$W" || true
+check "AC4 200 source lines: still light"              says "REVIEW light"
+branch r-tests
+seq 1 900 | sed 's/^/it("t/; s/$/", () => {});/' > "$W/test/mod/r.test.ts"; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pt "$W" || true
+check "AC4 test lines do not count: light"             says "REVIEW light"
+for p in src/mod/pay.ts src/mod/refund/x.ts src/mod/delete-book.ts src/modules/billing/x.ts; do
+  branch r-x; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+  put "$p" 'export const r = 1;'; commit "impl"
+  run "$A" pre-review pt "$W" || true
+  check "AC4 $p: full, xhigh"                          says "REVIEW full (effort xhigh)"
+done
+for p in src/mod/auth/x.ts src/mod/migrations/002-x.sql src/modules/accounts/x.ts src/mod/session.ts; do
+  branch r-x; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+  put "$p" 'x'; commit "impl"
+  run "$A" pre-review pt "$W" || true
+  check "AC4 $p: full, high"                           says "REVIEW full (effort high)"
+done
+branch r-display
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/display.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pt "$W" || true
+check "AC4 'display' is no payment path: light"        says "REVIEW light"
+branch r-small
+put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/mod/r.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pt-bill "$W" || true
+check "AC4 a declared billing module: xhigh, whatever the diff" says "REVIEW full (effort xhigh)"
+run "$A" pre-review pt-del "$W" || true
+check "AC4 'Delete' in the title: xhigh"               says "REVIEW full (effort xhigh)"
+run "$A" pre-review pt-acct "$W" || true
+check "AC4 'account' in the title: full, high"         says "REVIEW full (effort high)"
+check "AC4 the limit in the script is the one review-loop.md states" bash -c '
+  n="$(sed -n "s/^LIGHT_MAX_LINES=\([0-9]*\).*/\1/p" "$1/scripts/pre-review.sh")"
+  [ -n "$n" ] && grep -q "$n changed source lines" "$1/standards/review-loop.md" && grep -q "$n changed source lines" "$1/agents/reviewer-code.md"' _ "$FACTORY_DIR"
+check "AC4 review-loop.md names the tiers"             bash -c 'grep -q "^## Review depth" "$1" && grep -q "light" "$1" && grep -q "xhigh" "$1"' _ "$FACTORY_DIR/standards/review-loop.md"
+unset FACTORY_CARD_TESTS
+
 echo "== bad use =="
+check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope
 check "no such card: exits 2"                          exits 2 "$A" pre-review no-such-card "$W"
 check "not a git worktree: exits 2"                    exits 2 "$A" pre-review pr "$TMP"
 check "one argument: exits 2"                          exits 2 "$A" pre-review pr
@@ -290,5 +445,14 @@ check "implementer.md puts it before release.sh"       bash -c 'awk "/pre-review
 check "implementer.md says to paste it in Pre-flight"  grep -q 'Pre-flight' "$FACTORY_DIR/agents/implementer.md"
 check "factory/INDEX.md lists pre-review.sh"           grep -q 'scripts/pre-review.sh' "$FACTORY_DIR/INDEX.md"
 check "factory/INDEX.md lists its tests"               grep -q 'scripts/tests/pre-review.sh' "$FACTORY_DIR/INDEX.md"
+# p0f-67 AC7: the documents describe the new flow
+check "p0f-67 AC7 §Closing order closes with release.sh --merge" bash -c 'closing() { awk "/^## Closing order/{p=1;next} /^## /{p=0} p" "$1"; }; closing "$1" | grep -q "release.sh <id> done --merge"' _ "$FACTORY_DIR/standards/definition-of-done.md"
+check "p0f-67 AC7 implementer.md: pre-review.sh --write, and no full suite of its own" \
+  bash -c 'grep -q "pre-review.sh <card-id> <app-worktree> --write" "$1" && ! grep -q "Run the full suite, not just your tests" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+check "p0f-67 AC7 task-card.md: pre-review.sh --write fills the table" grep -q 'pre-review.sh <id> <app-worktree> --write' "$FACTORY_DIR/templates/task-card.md"
+check "p0f-67 AC1 reviewer-code.md: the card's tests, not the full suite" \
+  bash -c 'grep -q "pre-review.sh <id> <app-worktree> --tests" "$1" && ! grep -q "Run the full test suite" "$1"' _ "$FACTORY_DIR/agents/reviewer-code.md"
+check "p0f-67 AC1 the implementation gate: the full suite runs at the merge, not locally" \
+  bash -c '! grep -q "Full test suite passes locally" "$1" && grep -q "full suite passes on the merge" "$1"' _ "$FACTORY_DIR/standards/definition-of-done.md"
 
 finish

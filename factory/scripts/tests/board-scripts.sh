@@ -198,6 +198,26 @@ make_card todo pc-slash repo=ebook-app 'modules=[pfx/chfile/]' </dev/null
 make_card todo pc-sib   repo=ebook-app 'modules=[pfx/chfile/d.ts]' </dev/null
 make_card todo pc-under repo=ebook-app 'modules=[pfx/chslash/c.ts]' </dev/null
 make_card todo pc-odd   repo=ebook-app 'modules=[./pfx//chdir/./c.ts]' </dev/null
+# p0f-67 AC5: paths a card names that its modules: do not hold
+SCOPE_BODY='## Acceptance criteria
+
+- [ ] AC1 — `test/scope-a.test.ts` and `ebook-app/test/scope-b.test.ts:12` show it; `tests/PENDING` loses its line.
+- [ ] AC2 — `src/scope/<id>.ts` and `test/*.test.ts` are patterns, not files.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `ebook-app/src/scope-load/index.ts` | how it is used |
+
+## Out of scope
+
+- `test/scope-far.test.ts` is another card'"'"'s.'
+printf '%s\n' "$SCOPE_BODY" | make_card todo scope-in repo=ebook-app 'modules=[ebook-app/src/scope, ebook-app/src/scope-load, ebook-app/test/scope-a.test.ts, test/scope-b.test.ts, ebook-app/tests/PENDING]'
+printf '%s\n' "$SCOPE_BODY" | make_card todo scope-out repo=ebook-app 'modules=[ebook-app/src/scope2]'
+printf '%s\n' "$SCOPE_BODY" | make_card todo scope-kr repo=knowledge-repo 'modules=[factory/x.md]'
+make_card todo scope-reach repo=ebook-app 'modules=[ebook-app/src/modules/reach, ebook-app/test/reach-own.test.ts]' </dev/null
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -1742,5 +1762,40 @@ check "36 AC5 ... and named"                            says "says End-to-end ×
 check "36 AC5 ... and its right count is fine"          gates "Gates: Research ×3, End-to-end ×1."
 check "35 AC3 a quoted count is not a record"           gates 'It said "Research ×3, Design ×1".'
 check "35 AC3 the board agrees with the gates"          "$FACTORY_DIR/scripts/tests/gate-records.sh"
+
+# --- p0f-67 AC5: claim.sh warns about named files outside modules: ------------------------
+echo "== p0f-67 AC5: modules checked at claim =="
+check "p0f-67 AC5 every named path inside modules: claimed, exit 0" exits 0 "$A" claim scope-in
+check "  and no scope warning"                          silent "outside its modules"
+check "p0f-67 AC5 named paths outside modules: still claimed, exit 0" exits 0 "$A" claim scope-out
+check "  the card is claimed"                           in_col "$A" in-progress scope-out
+check "  it warns"                                      says "outside its modules"
+check "  naming a test file from the criteria"          says "test/scope-a.test.ts"
+check "  ... written with the app's name and a line"    says "test/scope-b.test.ts"
+check "  ... tests/PENDING"                             says "tests/PENDING"
+check "  naming an app file in Files to load"           says "src/scope-load/index.ts"
+check "  not a knowledge-repo file to load"             silent "implementer.md"
+check "  not what Out of scope names"                   silent "scope-far"
+check "  not a pattern"                                 bash -c '! grep -qF -e "<id>" -e "*.test.ts" "$1/out"' _ "$TMP"
+check "  and says how to settle it"                     says "widen"
+check "p0f-67 AC5 a knowledge-repo card: no scope warning" exits 0 "$A" claim scope-kr
+check "  ..."                                           silent "outside its modules"
+# A test on the app's main that imports a declared module, and is not declared itself.
+SAPP="$TMP/scope-app"
+{ git init -q -b master "$SAPP" && mkdir -p "$SAPP/src/modules/reach" "$SAPP/src/modules/reachx" "$SAPP/test" \
+  && printf 'export const r = 1;\n' > "$SAPP/src/modules/reach/index.ts" \
+  && printf "import { r } from '../src/modules/reach/index.ts';\n" > "$SAPP/test/reach-own.test.ts" \
+  && printf "import { r } from '../src/modules/reach/index.ts';\n" > "$SAPP/test/reach-user.test.ts" \
+  && printf "import { x } from '../src/modules/reachx/index.ts';\n" > "$SAPP/test/reachx.test.ts" \
+  && git -C "$SAPP" add -A && git -C "$SAPP" commit -qm base \
+  && git clone -q --bare "$SAPP" "$TMP/scope-app.git" && git -C "$SAPP" remote add origin "$TMP/scope-app.git" \
+  && git -C "$SAPP" fetch -q origin; } || abort "scope app"
+FACTORY_APP_ROOT="$SAPP" run "$A" claim scope-reach; rc=$?
+check "p0f-67 AC5 a test on main that imports a declared module: claimed, exit 0" equal "$rc" 0
+check "  it warns, naming that test"                    says "test/reach-user.test.ts"
+check "  not a test that modules: holds"                silent "reach-own"
+check "  not a test of a module that only starts alike" silent "reachx.test.ts"
+check "p0f-67 AC5 claim.sh documents the warning and its exit code" \
+  bash -c 'sed -n "1,/^source/p" "$1" | grep -q "outside its modules" && sed -n "1,/^source/p" "$1" | grep -q "exit 0"' _ "$FACTORY_DIR/scripts/claim.sh"
 
 finish

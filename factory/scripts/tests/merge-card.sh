@@ -5,9 +5,17 @@
 # Usage: factory/scripts/tests/merge-card.sh      exit 0 = all passed
 
 source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
-unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_RACES FACTORY_MERGE_JITTER
+unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_RACES FACTORY_MERGE_JITTER FACTORY_MERGE_RESULT
 
 make_card in-progress c1 repo=ebook-app </dev/null
+# p0f-67 AC3: cards in review/ that release.sh --merge closes, or refuses to
+NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
+graded() { printf '## Review\n\n- Round 1: %s\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1" "$1"; }
+for c in rc1 rc-again; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
+graded FAIL | make_card review rc-fail repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
+graded PASS | make_card review rc-kr repo=knowledge-repo claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
+make_card done rc-root repo=ebook-app </dev/null
+graded PASS | make_card review rc-chain repo=ebook-app parent=rc-root claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 build_sandbox
 MC="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
 [ -x "$MC" ] || abort "no executable merge-card.sh at $MC"
@@ -344,6 +352,81 @@ check "  nothing pushed"                              nothing_pushed
 mkapp
 check "AC11 suite marks a file assume-unchanged and edits it: exit 5" code 5 c1 --suite 'git update-index --assume-unchanged c1.txt; echo good > c1.txt'
 check "  nothing pushed"                              nothing_pushed
+
+# --- p0f-67 AC1: the one full-suite run, on the merge result, catches what the card's tests miss ---
+# The card adds c1.txt; a test of a module the card never touched fails once c1.txt is there.
+# pre-review.sh --tests would not run it (tests/pre-review.sh, AC1); the merge's full suite does.
+mkapp; rival_push b.test.sh '[ ! -e c1.txt ] || { echo "b.test.sh: c1.txt breaks module b"; exit 1; }'; ORIGIN0="$(origin_master)"
+printf '#!/usr/bin/env bash\nshopt -s nullglob\nfor t in *.test.sh; do bash "$t" || { echo "failed: $t"; exit 1; }; done\n' > "$TMP/fullsuite.sh"
+chmod +x "$TMP/fullsuite.sh"
+check "p0f-67 AC1 a failing test in an untouched module: exit 5" code 5 c1 --suite "$TMP/fullsuite.sh"
+check "  the full suite's failure names that test"    says "failed: b.test.sh"
+check "  nothing pushed"                              nothing_pushed
+mkapp
+check "p0f-67 AC1 without the breaking test the same suite passes: exit 0" code 0 c1 --suite "$TMP/fullsuite.sh"
+
+# --- p0f-67 AC3: merge, record and release in one command ---------------------------------------
+export FACTORY_MERGE_RESULT="$TMP/result"
+mkapp; mksuite 0; rm -f "$TMP/result"
+check "p0f-67 AC3 FACTORY_MERGE_RESULT: exit 0"        code 0 c1 --suite "$SUITE"
+check "  it holds the merge commit pushed and main"   equal "$(cat "$TMP/result" 2>/dev/null)" "$(origin_master) master"
+MERGED="$(origin_master)"; rm -f "$TMP/result"
+check "  already merged: exit 0"                      code 0 c1 --suite "$SUITE"
+check "  it holds the merge commit that brought it in" equal "$(cat "$TMP/result" 2>/dev/null)" "$MERGED master"
+unset FACTORY_MERGE_RESULT
+
+# mkcard <id>: a branch card/<id> on origin and in the app repo, adding <id>.txt to master's tip
+mkcard() {
+  git -C "$RIVAL" checkout -q master && git -C "$RIVAL" pull -q --rebase && git -C "$RIVAL" checkout -q -b "card/$1" \
+    && echo "$1" > "$RIVAL/$1.txt" && git -C "$RIVAL" add -A && git -C "$RIVAL" commit -qm "$1" \
+    && git -C "$RIVAL" push -q origin "card/$1" && git -C "$RIVAL" checkout -q master \
+    && g fetch -q origin "card/$1:card/$1" || abort "mkcard $1"
+  ORIGIN0="$(origin_master)"
+}
+# rel <args>: release.sh as the session that holds the seeded cards, from the decoy repo
+rel() { local got=0; (cd "$DECOY" && FACTORY_SESSION=me PATH="$TMP/fakebin:$PATH" "$A/factory/scripts/release.sh" "$@") >"$TMP/out" 2>&1 || got=$?; return $got; }
+relcode() { local want="$1" got=0; shift; rel "$@" || got=$?; [ "$got" -eq "$want" ]; }
+kr_origin() { git --git-dir="$REMOTE" rev-parse refs/heads/master; }
+board_still() { equal "$KR0" "$(kr_origin)" && test -z "$(git -C "$A" status --porcelain)"; }
+RC="$A/$BOARD_REL/done/rc1.md"
+
+mkapp; mksuite 0; mkcard rc1; KR0="$(kr_origin)"
+check "p0f-67 AC3 --merge on a card with a FAIL: refused, exit 1" relcode 1 rc-fail done --merge --suite "$SUITE"
+check "  the suite never ran, nothing pushed, the board unmoved" bash -c '[ "$1" = 0 ]' _ "$(runs)"
+check "  nothing pushed to the app"                   nothing_pushed
+check "  the board did not move"                      board_still
+check "p0f-67 AC3 --merge to todo/: refused"          relcode 1 rc1 todo --merge -m x
+check "p0f-67 AC3 --suite without --merge: refused"   relcode 1 rc1 done --suite "$SUITE"
+check "p0f-67 AC3 --merge on a knowledge-repo card: refused" relcode 1 rc-kr done --merge
+check "  it says why"                                 says "app"
+check "p0f-67 AC3 --merge on a split-code chain card: refused" relcode 1 rc-chain done --merge
+check "  it points to the chain's own rules"          says "split-code-cards.md"
+check "  nothing pushed, the board unmoved"           bash -c '[ "$1" = 0 ]' _ "$(runs)"
+check "  ..."                                         board_still
+mksuite 1
+check "p0f-67 AC3 the merge's suite fails: merge-card's exit 5" relcode 5 rc1 done --merge --suite "$SUITE"
+check "  the card stays in review/"                   in_col "$A" review rc1
+check "  nothing pushed to the app"                   nothing_pushed
+check "  the board did not move"                      board_still
+g worktree remove --force "$TMP/ebook-app-wt/a/merge/rc1" 2>/dev/null; rm -f "$TMP/ran"
+mksuite 0
+check "p0f-67 AC3 one command merges, records and releases: exit 0" relcode 0 rc1 done --merge --suite "$SUITE"
+check "  the card is merged into origin's master"     origin_has rc1.txt
+check "  the card is in done/"                        in_col "$A" done rc1
+check "  in one knowledge-repo commit"                equal "$(git --git-dir="$REMOTE" rev-list --count "$KR0..master")" 1
+check "  which touches only the card"                 equal "$(git --git-dir="$REMOTE" diff --name-only "$KR0" master | sed 's|.*/||' | sort -u | tr '\n' ' ')" "rc1.md "
+check "  the closure line names the round's verdict and the merge commit" \
+  grep -q "^- Closure: Passed (round 1, \`VERDICT: PASS\`), .*\`$(git --git-dir="$ORIGIN" rev-parse --short master)\`" "$RC"
+check "  in the Review section, below the verdict"    bash -c 'awk "/^VERDICT: PASS/{v=NR} /^- Closure:/{c=NR} /^## Handoff log/{h=NR} END{exit !(v && c > v && h > c)}" "$1"' _ "$RC"
+check "  the handoff log names the merge"             bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "merged card/rc1 as"' _ "$RC"
+check "  the merge worktree is gone"                  test ! -e "$TMP/ebook-app-wt/a/merge/rc1"
+check "  the board checkout is clean"                 test -z "$(git -C "$A" status --porcelain)"
+check "  and says what comes next"                    says "cleanup.sh --card rc1"
+
+mkapp; mksuite 0; mkcard rc-again; go rc-again --suite "$SUITE"; MERGED="$(origin_master)"; KR0="$(kr_origin)"
+check "p0f-67 AC3 a card already merged: exit 0"      relcode 0 rc-again done --merge --suite "$SUITE"
+check "  the closure names the merge that brought it in" grep -q "\`$(git --git-dir="$ORIGIN" rev-parse --short "$MERGED")\`" "$A/$BOARD_REL/done/rc-again.md"
+check "  in one knowledge-repo commit"                equal "$(git --git-dir="$REMOTE" rev-list --count "$KR0..master")" 1
 
 # --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
 CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
