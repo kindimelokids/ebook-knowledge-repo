@@ -3,7 +3,7 @@ id: p0f-58-self-tests-any-defect
 title: Make any-tool.sh self-tests fail only for the defect each one plants
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 milestone: side
@@ -100,3 +100,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: `some` replaced by `only:<ERE>` in `any-tool.sh` (+3 router self-tests, which had none); mutation runs in Pre-flight; releasing to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; Low folded
