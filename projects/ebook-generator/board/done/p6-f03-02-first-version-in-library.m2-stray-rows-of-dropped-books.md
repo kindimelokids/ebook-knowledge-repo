@@ -4,7 +4,7 @@ title: "A dropped book's stray files go with it, so no erasure leaves a user's b
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
 depends_on: [p6-f03-02-first-version-in-library.m1-gathered]
 milestone: C
@@ -148,3 +148,4 @@ Notes:
   `todo/p6-f03-02-first-version-in-library.m3-docs` (architect, `reviewer-architecture`, milestone side) with the three AC2 gaps
   verbatim, its AC3 carrying the call into `account-deletion.md`, which that card will be planned from.
 
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS
