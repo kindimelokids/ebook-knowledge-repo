@@ -4,7 +4,7 @@ title: "The map and ADR 0002 catch up with generation's own steps: generation_st
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker, p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p6-f03-10-attempt-makes-book round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-30T22:07:01+0530
+branch: 
 ---
 
 # p6-f03-10-attempt-makes-book.m1-gathered — The map and ADR 0002 catch up with generation's steps
@@ -132,3 +132,4 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: AC6-AC10 added, round 1 findings 1-5 of
   `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme` verbatim (coordinator decision). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): `depends_on` gains `p6-f03-08-attempt-policy-tests.m1-gathered`: plan §Generation interface's `status` row now holds the stage rule AC4 reads (`checking` covers render, free checks and judge; `files` the PDF put in the library; `ready` once succeeded). `tests/f03-generation`'s `images.total` check (max(T, 1 + chapters) with `imageCount` 2 as well as 5) is made by `p6-f03-08a-suite-author-image-total-start-up`, not here; this card's own test (`test/generation.test.ts`) still owns m. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
