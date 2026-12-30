@@ -4,7 +4,7 @@ title: "The map, its surface and account deletion name eraseStrayFiles and the s
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: AC2 of p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books (its handoff log, 2026-12-30); coordinator decision 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-30T19:05:17+0530
+branch: 
 ---
 
 # p6-f03-02-first-version-in-library.m3-docs — The documents name eraseStrayFiles and the stray row's user
@@ -85,3 +85,4 @@ The three gaps, verbatim from that card's handoff log (AC2):
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: filed by the closer of `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`
   (coordinator decision, owner-delegated 2026-12-30: recommended option). No todo card builds `library.eraseUser`, so the AC the
   coordinator asked for on that card could not be appended; this card's AC3 carries it into the document that card will be planned from. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
