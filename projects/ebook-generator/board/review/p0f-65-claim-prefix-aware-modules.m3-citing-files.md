@@ -4,7 +4,7 @@ title: "Two live documents still say claim.sh compares exact strings"
 phase: 0
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/plans/feature-02-order.md]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-30T16:29:31+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-65-claim-prefix-aware-modules.m3-citing-files — Two live documents still say claim.sh compares exact strings
@@ -73,3 +75,4 @@ Line counts: module-map-choices.md 186, feature-02-order.md 243 (both under 300,
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner, `p0f-65…m2-gathered`): filed from the search of `projects/` and `factory/` for the exact-string rule. No card in `in-progress/` or `review/` or `todo/` holds either file in `modules:` (checked 2026-12-30).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner, `p0f-65…m2-gathered` round 1 findings 3, 4): `depends_on` emptied (m3 needs nothing of m2); Pre-flight names both checklists.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). AC1 and AC2 done: A22 and feature-02-order.md:83 restated as prefix on whole path segments; next: reviewer-architecture round 1
