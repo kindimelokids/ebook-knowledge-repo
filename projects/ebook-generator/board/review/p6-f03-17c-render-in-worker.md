@@ -4,7 +4,7 @@ title: "The worker renders with the real Typst and names a missing Typst or font
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-05-render-screen-pdf, p6-f03-17a-worker-entry-and-dev]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-30T05:42:36+0530
 branch: card/p6-f03-17c-render-in-worker
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-17c-render-in-worker — The worker renders with Typst, and refuses to start without it
@@ -125,3 +127,4 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
   no-Typst spawn on the real entry, the database left empty). Note for `p6-f03-12` (not this card's module):
   `tests/f03-generation/startup.test.ts` (pending) spawns the real entry with no RENDER_* settings, so once un-pended its
   AC5/AC6 start will stop at the render check; it needs `test/helpers/worker-stub-entry.ts` and the stub settings. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). implementation complete; full suite, tsc, build green; pre-review OK
