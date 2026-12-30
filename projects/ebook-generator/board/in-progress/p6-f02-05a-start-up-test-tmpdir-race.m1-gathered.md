@@ -50,7 +50,14 @@ Gathered: findings 1 (Medium) and 2 (Low) of `p6-f02-05a-start-up-test-tmpdir-ra
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation kind: a test-only change) on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 (Medium 1) | `test/start-up-database-app.test.ts:71-82`: `assertRefusedAndClean` polls `own` every 5 ms while the app starts and asserts an `ebook-app-pg-*` folder was seen there, before the `readdirSync(own)` empty check. Mutant A (`startApp` reads `tmpdir()` once at load, the reviewer's mutant) and mutant B (`removeDir` a no-op, so the folder is kept) were each run with `TMPDIR` pointing at a scratch folder: both fail the AC4 refused-start test and the AC1 test (A: "never made inside the folder the run gave it"; B: "left its temporary folder"). Before this change mutant A passed both. | yes |
+| AC2 (Low 2) | `test/start-up-database-app.test.ts:103-139`: `neighbour()` spawns a second node process that calls the real `startApp` in a loop in the shared temporary folder (each call makes an `ebook-app-pg-*` folder and removes it); the test asserts at least one cycle ran during the check. Its app fails at once (`NODE_OPTIONS=--require=/nonexistent`), because two `next dev` in one checkout cannot run together (Next's lock: "Another next dev server is already running", seen when I tried two live ones). Mutant C (the old check, listing the shared folder before and after) fails this test with "left its temporary folder". | yes |
+
+Commands, in `/Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-22/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered` at d298025: `npm test` 887 tests, 784 pass, 0 fail, 103 skipped (none added); `npx tsc --noEmit` 0; `npm run build` 0. `factory/scripts/pre-review.sh`: all five checks PASS. Only `test/start-up-database-app.test.ts` changed; `test/helpers/server.ts` is unchanged.
 
 ## Review
 
