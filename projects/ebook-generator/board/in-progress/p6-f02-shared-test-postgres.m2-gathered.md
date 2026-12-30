@@ -4,7 +4,7 @@ title: "Shared test Postgres: the owner's cleanup keeps its lock until the folde
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m1-gathered]
@@ -109,3 +109,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926 (implementer): done on `card/p6-f02-shared-test-postgres.m2-gathered` (head `f035671`), `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. CI Success. Needs reviewer-code. Not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. 
