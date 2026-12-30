@@ -4,7 +4,7 @@ title: "A book's practice follows its type, curriculum and length: the right que
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q3-curriculum-and-region]
 milestone: side
@@ -132,3 +132,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (spec-writer, Opus 5.5 high): spec written; Q1-Q4 and AC4-AC5 taken as
   recommended options, owner-delegated 2026-12-31 (D13-D18). Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). spec written: feature-05-practice.md AC32-AC41, D13-D18 owner-delegated 2026-12-31; feature-05 AC19/AC20 rewritten
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. round 1 FAIL: fixing Highs 1-2, folding 3-11
