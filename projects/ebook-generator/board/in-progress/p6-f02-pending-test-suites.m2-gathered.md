@@ -56,7 +56,20 @@ Findings 1, 3 and 4 are verbatim; finding 2's criterion is the one the coordinat
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation kind) on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | The guard `!!st && st.isDirectory()` is removed from `exact` in `ebook-app/package.json` (the `readdirSync` of a missing or non-directory parent throws ENOENT/ENOTDIR, which `isDir` catches). No test is added for it: the finding allowed removal, and the bad-line rows (`tests/nope/b`, `tests/live/l.test.ts/b`) still pass without it. `pre-review.sh` (a)-(e) PASS | Met |
+| AC2 | `exact` now refuses a part that `lstatSync` says is a symlink. Tests `m2 AC2: npm test refuses ...` (`test/package-scripts.test.ts`): `tests/link  p9-card-one`, `tests/link/sub  ...`, `tests/loop  ...` (loop -> ..) each exit non-zero, name `tests/PENDING line 1 (<line>)`, print no `skipping`, and run no suite. All three failed on commit 506015f (3 fail, 30 pass of 33) and pass on ef06061 (33/33). Mutant: delete the `lstatSync` check, 3 of 3 fail | Met |
+| AC3 | Test `m2 AC3: npm test runs a test file that is a symlink, under test/ and under tests/` (a symlinked `*.test.ts` in each place runs). It passes on the old code (it pins what already works). Mutant: add `e.isFile() &&` to the walk's file branch, the test fails (0 pass, 1 fail) | Met |
+| AC4 | The parent card's AC3 row moved out of the `AC2:` bad-line table into its own test `m1 AC3: ...`, which also asserts no stack trace. The symlink test relabelled `m1 AC2:`. New tests are `m2 AC2:` and `m2 AC3:`. `grep -n "m1 AC\|m2 AC" test/package-scripts.test.ts` | Met |
+
+Runs (worktree `ebook-app-wt/knowledge-repo-p4-27/p6-f02-pending-test-suites.m2-gathered`, branch head ef06061):
+- `test/package-scripts.test.ts` alone: 33 tests, 33 pass (was 29: 3 new `m2 AC2` and 1 `m2 AC3`; the `m1 AC3` row became a test of its own, so the count is unchanged by it).
+- `tsc --noEmit`: clean. `npm run build` not run: no app code changed, only the `test` script and its test.
+- Full `npm test` (the machine ran about 15 agents in parallel): 891 tests, 763 pass, 24 fail, 1 cancelled, 103 skipped. The 24 failures are in `orders-local-make`, `orders-topic-refusal`, `order-form-app`, the Postgres helper's signal tests, the Typst page-count test and the dev-runner SIGTERM test. Their first error is "The local Postgres did not start ... on LOCAL_PG_PORT" or a headless Chrome that did not answer in 30 s. None reads the `test` script or `tests/PENDING`, and this card's diff touches neither. Not re-run on master.
+- `pre-review.sh`: PASS (a) every changed file is under a declared module; PASS (b) no relative new URL; PASS (c) no commit touches src/; PASS (d) no .only/.skip/TODO/FIXME; PASS (e) tree clean. OK.
 
 ## Review
 
