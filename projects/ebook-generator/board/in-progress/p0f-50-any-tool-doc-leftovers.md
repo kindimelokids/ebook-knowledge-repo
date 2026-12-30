@@ -52,7 +52,14 @@ Three Low findings from `p0f-47`'s round 1, each in a document a tool other than
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-30, 0 items fixed beyond the ACs.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `factory/agents/researcher.md` heading now `(tier: mid)`; agrees with `model: sonnet` and `factory/INDEX.md` tier table (mid) | yes |
+| AC2 | `review-loop.md` §Reviewer constraints: reviewer starts with output, card/spec, its reviewer file "plus whatever that file's load table lists ... reference material, never the author's working" | yes |
+| AC3 | `HANDOFF.md` §How to start a session: new paragraph after the Codex line says Codex claims only with `.git` writable and that this is the owner's choice per session; owner-delegated 2026-12-30: recommended option (wording) | yes |
+| any-tool.sh | all `ok`, both repos | yes |
 
 ## Review
 
@@ -65,3 +72,4 @@ Three Low findings from `p0f-47`'s round 1, each in a document a tool other than
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/agents/researcher.md`, `factory/INDEX.md`, `factory/standards/review-loop.md`, `projects/ebook-generator/board/HANDOFF.md`, because AC1 edits researcher.md or factory/INDEX.md, AC2 review-loop.md, AC3 HANDOFF.md §How to start a session. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: three edits done, any-tool.sh passes; released to review.

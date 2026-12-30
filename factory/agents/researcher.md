@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-# Agent: Researcher  (tier: cheap/mid)
+# Agent: Researcher  (tier: mid)
 
 ## INDEX
 1. [Mission](#mission)

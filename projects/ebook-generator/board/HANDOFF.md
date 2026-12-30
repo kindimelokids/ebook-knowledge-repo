@@ -294,6 +294,9 @@ claude --add-dir ../ebook-app     # Claude Code: reads CLAUDE.md, which imports 
 codex --add-dir ../ebook-app      # Codex: reads AGENTS.md itself; needs .git writable (README)
 ```
 
+Codex claims only with `.git` writable (for example `-s danger-full-access`, which removes its
+sandbox): that is the owner's choice per session, not a default. See README §First time setup.
+
 Any other tool: give it both directories, a shell and the network, and say "read AGENTS.md first,
 then resume the work". Each tool's way of doing it, with sources: `README.md` §First time setup.
 
