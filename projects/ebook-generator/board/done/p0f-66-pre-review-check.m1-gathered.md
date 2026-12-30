@@ -4,7 +4,7 @@ title: "Pre-review check follow-ups: chain diff base, quoted-string test, lockfi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md]
 depends_on: [p0f-66-pre-review-check]
 milestone: side
@@ -136,3 +136,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). AC1-AC6 done: chain-tip diff base, every (b) hit, lockfile with its package.json, index untouched, odd paths; tests/pre-review.sh 361 ok, 0 failures
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS recorded. L2 folded: the exit-2 message keeps every line `chain.sh --tip` wrote, the way out included. L3 folded: check (t) keeps its list one path per line (results `<path><TAB>pass|fail`), so a test path with a space runs as one file and is found as AC evidence. Each has a self-test that failed first (6 red, then 0). L1 filed as `p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2`.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 L4 (Review line at `medium`, no AC table in Pre-flight) acknowledged; it needs no change on a closing card.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; L2-L3 folded, 1 follow-up
