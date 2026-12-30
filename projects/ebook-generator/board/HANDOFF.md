@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-30 by session `s-Prashants-MacBook-Pro-b497c1a2` (`p5-author-name-on-the-book`: whose name is on the book, `p6-f02-18` seeded)
+> Last updated: 2026-12-30 by the coordinator session (milestone A code complete: app master `c969741`)
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 cards (about 15-20 h; `p6-f03-04` in progress), 10 cards in all; B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
+**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. **A's code is complete (2026-12-30, app master `c969741`):** f03-04, f03-05, the f03-10 chain, f03-17, f03-17b and f02-17 are merged. A now waits only on the owner's one-time local setup (`AI_LIVE=on`, `IMAGE_PROVIDER=placeholder`, Typst 0.15.1 from the official darwin-x86_64 archive, the fonts `Avenir Next.ttc` and `Charter.ttc` copied to a folder, `RENDER_TYPST_PATH`, `RENDER_FONT_DIR`), then the owner's first real order via `npm run dev`. Its side follow-ups (`*.m1-gathered`) wait in todo/; `p6-f03-05b…m1-gathered` (layout) was held so as not to shift the fit while A was in flight and may start now. B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
 
 **Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
 agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
@@ -35,7 +35,6 @@ questions: see §Decisions made since KICKOFF.
 
 **Phase 3 gate passed 2026-12-24; Phase 4 gate passed 2026-12-29: the owner answered the gate packet "Accept all".** [architecture/phase-4-gate.md](../architecture/phase-4-gate.md) lists what each card decided; ADRs 0001-0008 are `accepted` (local first: every outside service behind its port on a local stand-in); the module map, book schema 1.1 and cost model stand; the 14 answers are in §Decisions (2026-12-29). Deferred until before launch: `p4-07` (hosting), `p4-09` (image AI). Planning prices: Basic ₹23, Premium ₹122 (G5); N1 kept, B1-B4 measured first (G3).
 
-Superseded by Phase 4's measurement (`architecture/cost-model.md`): The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 **Coordinator state 2026-12-29 (late, s-…747442ec):** Phase 5 in flight.
 - Done: `p5-01` f02 (15 cards), `p5-02` f03 (16; fixes done), `p5-05` f09 (11), `p5-07` f01 (7; both fixes done), `p5-09` f11 (10), `p5-04` f05 (11 incl. `p6-f05-11` off-sale, payment-graded; fix done), `p5-03` f04 (13; both fixes done), `p5-06` f08 (11).
