@@ -200,12 +200,12 @@ and bottom, in pages of the text area):
 | Workbook, English | **269** (266–272) | opener 1 (own page), summary 0.18 | 0.23 | 0.45 | 0.48 | 0.53 | 0.28 | 0.15 | 0.38 (8 sections) |
 | Workbook, Hindi | **296** (294–297) | opener 1, summary 0.15 | 0.23 | 0.46 | 0.47 | 0.48 | 0.30 | 0.16 | 0.38 |
 | How-to, English | **126** (124–128) | band and "need" 0.41, mistakes and check 0.40 | 0.83 | 0.80 | 0.95 | 0.60 | 0.30 | 0.46 | 0.06 |
-| Case book, English | one case per page (AC3) | extras start a new page: 2 PDF pages | 0.17 | 0.46 | 0.47 | 0.25 | 0.14 | 0.14; MCQs only 0.07, QnA only 0.12 | 0.15 (4 cases) |
+| Case book, English | one case per page (AC3) | extras start a new page: 2 PDF pages | 0.17 | 0.46 | 0.47 | 0.25 | 0.14 | 0.14 (letters only); as the app prints it 0.27, MCQs only 0.20, QnA only 0.13 | 0.15 (4 cases) |
 
 All five extras together: workbook 1.96 pages a chapter (Hindi 1.94), how-to 3.48, case book 1.49 (2 whole pages, since
 they follow a full case page). Workbook body pages assume 150-word sections with an image place on two of every three;
 how-to, 35-word steps with an image on three of every four. Both are this prototype's choices, close to the samples.
-**Case answer key by the extras it answers** (`ac1_key_by_kind.csv`, 2026-12-31, same machine and Chrome): section C's case book of `measure_ac1.py`, each chapter's key cut to the sample's `<h3>` and `.mc` letters row (MCQs only) or `<h3>` and `<p>` answers (QnA only), extent between the `key` probes: 6 chapters 0.431 and 0.698 pages (both: 0.86, as above), so **0.07** and **0.12** a chapter; 38 chapters 2.716, 4.578 and 5.506 (both), 0.07, 0.12 and 0.14 a chapter again. The sample's key prints no MCQ explanation.
+**Case answer key by the extras it answers** (`ac1_key_by_kind.csv`, 2026-12-31, same machine and Chrome): section C's case book of `measure_ac1.py` at 6, 25 and 38 chapters of 4 cases, each chapter's key built from the sample's: its `<h3>`, its `.mc` letters row and its 3 `<p>` QnA answers. The sample prints no MCQ explanation, but the app prints each MCQ's explanation on a line of its own after the letters (writer `explainedDefs`, render `book.typ` `answer-key`), so the key as printed adds 5 `<p>` lines a chapter, the sample's 9 QnA answers in turn (one sentence each, as the case prompt asks). Extent between the `key` probes, pages at 6 / 25 / 38 chapters: letters only and QnA 0.86 / 3.652 / 5.506 (6 chapters as above), letters only 0.431 / 1.787 / 2.716, QnA only 0.698 / 3.003 / 4.578, MCQs explained 1.154 / 4.862 / 7.38, MCQs explained and QnA 1.598 / 6.695 / 10.156. A chapter, the smallest hundredth at or above all three ratios, so ceil(figure × chapters) is the measured key's whole pages at each: **MCQs only 0.20, QnA only 0.13, both 0.27** (both was 0.14, the letters-only key). Not by `run_all.sh`: its script was run from a scratch copy and not committed; this is its recipe.
 
 **Picture books** (`ac1_story_lines.csv`, `ac1_summary.json`): one story page per text of 1 to 40 words (Urdu 1 to 30),
 three seeds, lines counted from probes before the first and after the last word.
@@ -273,7 +273,7 @@ KR=/path/to/knowledge-repo ./run_all.sh "$d/work" "$d/results"   # KR holds proj
 and page counts repeat exactly (seeds are fixed): on 2026-12-25 two full runs from temporary copies gave round 1's
 counts in its nine CSVs and the same bias counts as each other. After m2 gave each case book its own word stream, the
 9-bias run kept every count but the case parts', and `fit_bias.py … -0.15 0.15` alone gave the same rows as the 9-bias
-run. The round-1 CSVs are round 1's own (times of 2026-12-24). Times differ from run to run.
+run. The round-1 CSVs are round 1's own (times of 2026-12-24). Times differ from run to run. `run_all.sh` does not make `ac1_key_by_kind.csv`: [§AC1](#ac1-words-per-page-and-pages-per-extra) gives its recipe.
 
 ## Question and stop rule
 
@@ -291,7 +291,7 @@ run; its bias list and part-rewrite rule were in `fit_bias.py` before its first 
 |---|---|---|
 | `machine.json`, `baseline_empty_page.csv` | 5 | the machine; five empty-page renders |
 | `ac1_body_words.csv` | 190 | words on every page of the plain-text renders |
-| `ac1_extras.csv`, `ac1_summary.json`, `ac1_key_by_kind.csv` | 232, 6 | extent of every body part and extra; summaries; case key by kind |
+| `ac1_extras.csv`, `ac1_summary.json`, `ac1_key_by_kind.csv` | 232, 15 | extent of every body part and extra; summaries; case key by kind |
 | `ac1_story_lines.csv` | 210 | lines per picture-book text, English and Urdu |
 | `ac1_calibration.csv` | 4 | sample pages against re-flowed pages |
 | `ac2_books.csv`, `ac2_renders.csv` | 45, 69 | the fit loop, per book and per render |
