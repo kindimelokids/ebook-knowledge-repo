@@ -4,7 +4,7 @@ title: "Write a how-to / guide as valid content: five parts a chapter, numbered 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 milestone: B
@@ -172,3 +172,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: `modules:` gains `ebook-app/test/writer-how-to.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01` did with `test/writer-case.test.ts`). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `7e7cfba`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier full (effort high).
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-cf9b085a'. implementation at 7e7cfba; full suite green on run 97
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 1 FAIL: fixing Highs 1-2, folding Mediums 3-5 (coordinator exception)
