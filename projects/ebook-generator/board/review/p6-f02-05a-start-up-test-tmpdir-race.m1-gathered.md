@@ -82,6 +82,8 @@ Notes:
 - Load sensitivity: the 250 s timeout is generous; the only load risk is finding 1, and it fails safe.
 ````
 
+- Closure: Passed round 1; the Low folded as a coordinator exception to rule 6 (app 8ae9329); merged at 8e93e16. coordinator 2026-12-30: narrow merge suite under host load (`npx tsc --noEmit` and `test/start-up-database-app.test.ts`, 5 of 5, run with `npm ci --offline` and the AI keys emptied).
+
 ## Handoff log
 
 - 2026-12-30: written from `p6-f02-05a-start-up-test-tmpdir-race` round 1, findings 1 and 2. Not claimed.
