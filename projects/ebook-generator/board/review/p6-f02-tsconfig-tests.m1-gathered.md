@@ -105,3 +105,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). guard lists tests/ by glob, checks every .ts file; three narrowed configs caught; AC3 already in the parent card
 - 2026-12-30 implementer: round 1 PASS; the Low folded as a coordinator exception to rule 6: `suiteFiles()` now collects `.tsx` too (head after fold below). `tsconfig.json` is not in this card's modules, so its include (`tests/**/*.ts`) has the same `.tsx` blind spot; left for a later card.
+- 2026-12-30 coordinator 2026-12-30: narrow merge suite under host load (`npx tsc --noEmit` plus `test/tsconfig-include.test.ts`, install `npm ci --offline`, AI keys emptied). Merged to ebook-app master `0b5dd1d`.
