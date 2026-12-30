@@ -4,12 +4,15 @@ title: "Free checks follow-ups: report every schema defect, and the untested and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/book-model, ebook-app/test/validator.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: side
 repo: ebook-app
 created: 2026-12-29
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2026-12-30T20:14:21+0530
+branch: card/p6-f03-06-free-checks-decide.m1-gathered
 ---
 
 # p6-f03-06-free-checks-decide.m1-gathered — Free checks follow-ups
@@ -85,3 +88,4 @@ Gathered from `p6-f03-06-free-checks-decide` round 1 (FAIL on High 1, fixed on t
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written from `p6-f03-06-free-checks-decide` round 1, finding 2 and findings 4-7. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: claimed.
