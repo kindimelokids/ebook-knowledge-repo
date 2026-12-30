@@ -124,6 +124,8 @@ that card's §Review, plus the edge-runtime warnings that `p6-f02-migrations-pat
   - AC4 met: no Edge Runtime warning in a hand build; dev and built app tests assert none.
   ````
 
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium filed as `todo/p6-f02-05a-order-draft-kept.m2-worker-orders-index`), 2026-12-31. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--tested aa06298`) as `f9a2b3e` on the app's master, branch head `aa06298`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52817280951 (`aa06298`, Success, 1202 tests, 1090 pass, 0 fail, 112 skipped). Merge suite: `npx tsc --noEmit` and `test/start-up-database.test.ts`, `test/server-helper.test.ts`, `test/start-up-database-app.test.ts`, 22 of 22.
+
 ## Handoff log
 
 - 2026-12-29: written from `p6-f02-05a-order-draft-kept` round 1, Mediums 2-4, and the edge-warnings note of `p6-f02-migrations-path-bundles`. Not claimed.
