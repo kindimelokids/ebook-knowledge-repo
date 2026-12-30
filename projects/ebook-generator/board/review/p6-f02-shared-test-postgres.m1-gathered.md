@@ -111,3 +111,6 @@ Notes:
   20 s, where the 30 s old-lock rule is the only other way it goes. What is timed is one decision of the helper, never a
   cluster start. M7a (unreadable-error clause removed) still fails it (38.6 s); the real helper passes it, and
   `pg-shared.test.ts` passed 21/21 three times in a row (no `shmget` errors). `tsc` 0; `pre-review.sh` all PASS.
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: merged into ebook-app master at `fb61417d` (branch head `d158fd9`) with `merge-card.sh`, `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied. Suite: `npx tsc --noEmit` and `test/pg-shared.test.ts` with `--test-concurrency=1`: 21/21. coordinator 2026-12-30: narrow merge suite under host load.
+
+Closure: Passed round 1. Medium 1 folded in this loop (coordinator exception to rule 6); Lows 2 and 3 to `p6-f02-shared-test-postgres.m2-gathered`; merged at fb61417d in ebook-app master.
