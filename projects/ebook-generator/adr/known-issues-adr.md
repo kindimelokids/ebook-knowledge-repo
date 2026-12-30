@@ -12,8 +12,9 @@
 4. [ADR 0004 round 1, findings 2-11, and round 2, findings 2-6](#adr-0004-round-1-findings-2-11-and-round-2-findings-2-6) — `ai-text`, `writer`, `validator`, `catalog`, `metering`, `book-model`: six decisions in one, strict-mode schema limits, image input, judge independence, B6/B8 figures, catalog check, prices, the bar's N7 sample, marks and languages, the bar's short form
 5. [ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6](#adr-0002-fix-card-f1-retention-sweep-round-1-findings-1-6) — `jobs`, `messaging`, `generation`: success-path deletes must be fenced to the active attempt (read before planning the Phase 6 `jobs` card); paths the guard misses (TRUNCATE, partitions, redrive, fail on waiting); contacts kept while the worker is down; the reinsert skip unmeasured; E17 row; migration order
 6. [ADR 0003 round 1, findings 2-7](#adr-0003-round-1-findings-2-7) — `render`, `layout`, `validator`: WeasyPrint weighed only by install failure (it lists PDF/X), two map contracts changed uncarded, eight decisions in one, worst-case compiles undercounted, a macOS-only sha256, the wrap cover untested; round 2 findings 1-2: `RenderInput` lacks the book language and direction Decision 6 needs, `binding: auto` wording; build finding 11 (`p6-f03-05`): the pinned binary sha256 `a6fb5786…6b46` and the archive it came from
-7. [ADR 0002 §Queues, the generation timer queue](#adr-0002-queues-the-generation-timer-queue) — `generation`, `jobs`: `generation.timers` (map row `generation`) has no settings in §Queues
-8. [ADR 0013 round 1, findings 1-7](#adr-0013-round-1-findings-1-7) — `src/app`, `languages`: route list misses `api/library` for f08-07; admin home link in f11-03/-04/-06/-07; ADR 0011 Decision 4 also superseded; sweep cards miss unheld screens; `NEEDW` verbs; map wording; README D figure. **`p5-a22` reads this before re-moduling**
+7. [ADR 0003 time per book, re-measured](#adr-0003-time-per-book-re-measured) — `render`, `generation`: **read before planning anything on render time or N2.** A 300-page Course render takes 83-147 s on this Mac, not 1.35 s: the element library passes the whole book to every function (80-92% of it, PDFs byte-identical without it), and each render compiles twice; at the fit loop's 6 renders a Premium book spends 10.6-14.7 min of N2's 30 rendering; 2.2 GB per render
+8. [ADR 0002 §Queues, the generation timer queue](#adr-0002-queues-the-generation-timer-queue) — `generation`, `jobs`: `generation.timers` (map row `generation`) has no settings in §Queues
+9. [ADR 0013 round 1, findings 1-7](#adr-0013-round-1-findings-1-7) — `src/app`, `languages`: route list misses `api/library` for f08-07; admin home link in f11-03/-04/-06/-07; ADR 0011 Decision 4 also superseded; sweep cards miss unheld screens; `NEEDW` verbs; map wording; README D figure. **`p5-a22` reads this before re-moduling**
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -149,6 +150,43 @@ darwin-x64 release archive `typst-x86_64-apple-darwin.tar.xz` (v0.15.1) is `a6fb
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 11 | Low | src/modules/render/adapters/typst/index.ts:17-25 vs adr/0003-render-engine.md:30-31, E19 | Pinning the binary's sha256, not the archive's, is the right reading of Decision 1: the archive's hash (E19) cannot check an installed binary. I verified it myself: archive `7f9fdd95…e0fa` = E19, and the `typst` inside it is `a6fb5786…6b46` = `PINNED`. But the binary hash is recorded only in app code, nowhere in the knowledge repo. ADR 0003 is accepted, so this goes to `adr/known-issues-adr.md` §ADR 0003, beside finding 6 (darwin-x64 only). | A later reviewer or an operator setting up a host cannot trace `a6fb…` to any committed source. Only the archive hash is in the ADR. |
+
+## ADR 0003 time per book, re-measured
+
+Source: `board/*/p6-f05-02-shared-front-pages.md` §Review, round 1 (2026-12-30, `reviewer-code`, Opus 5.5 high), finding 2
+(Medium; raised to High by the coordinator, 2026-12-30), measured by `p4-render-time-remeasured` (2026-12-30) in
+[`prototypes/render-time/README.md`](../prototypes/render-time/README.md). Modules: `render`, `generation`
+(`module-map.md`). ADR 0003 is accepted and is not edited.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | card §Residual risks, first bullet; `adr/0003-render-engine.md:79` | The 300-page render time is recorded only on this card, which goes to `done/`. ADR 0003 still says "301 pages: 1.35 s … Met with a wide margin", and nothing a planner reads carries the new measurement. This is not caused by this card: `render` is unchanged and the compose input is byte-identical. | In my run (load 5-7) the AC1 test took 287 s for its two renders, about 140 s each; the author measured 127 s. The fit loop is up to 6 renders (known-issues-adr §ADR 0003 r1 #5), so a 300-page Premium attempt spends about 13-14 min rendering. Up to 4 attempts would not fit N2's 30 min. Generation's planners keep building on the 1.35 s premise. |
+
+Measured (app `7c6cd1d`, Typst 0.15.1, this Mac, load 3.2-23.5 recorded per run; the README holds every row):
+
+- **Time** (`adr/0003-render-engine.md:79`). One render of the Course book `test/render.test.ts` builds, through the app's
+  port: 302 pages **83-131 s** (mean 106.4 s; 146.7 s at load 10), 201 pages 62-93 s, 101 pages 12-17 s; with or without
+  pictures alike. Typst is over 99% of the step (compose, folder, read and free checks under 0.3 s together). ADR 0003's
+  own 301-page book, run again now on the same Mac: 1.7-3.1 s. The 1.35 s holds for that book, not for the app's template.
+- **Cause.** The app's `book.typ` passes the whole `RenderInput` (697 KB at 302 pages) to every element function, though
+  all but the contents need only five theme values. Passing a theme dict instead leaves **every PDF byte-identical** and
+  takes 80-92% off the compile (61.5 s to 9.1 s at load 4-5) and 82-90% off the second run; the original grows with the
+  square of the pages, the variant about linearly. The mechanism, Typst memoizing each closure call on its arguments, is
+  inferred, not measured. Second: each render runs Typst twice, `compile` then `eval` for the overflow marks (Decision 5),
+  a second full layout of 0.77-1.15x the compile. The rest (4 layout iterations against the bench's 2, `measure` in
+  `together`, `beside`, `headed-table`; richer content) leaves 7-21 s against 1.9 s, not separated further.
+- **Renders.** At most 6 per fit cycle (`MAX_RENDERS`), 2 Typst runs each, no separate contents render; the cycle restarts
+  after each check round, so an attempt renders at most 2 (n + 1) + 1 times (93 at 45 chapters). Up to 4 attempts.
+- **N2** (30 min, books that pass on their first attempt). Render alone, 300 pages: 1 render 1.8-2.4 min; the fit loop's
+  worst, 6 × 106.4 s to 6 × 146.7 s = **10.6-14.7 min** (35-49% of N2); one check round, 12 renders, 21.3-29.3 min;
+  4 attempts at 6 renders, 24 renders, **42.6-58.7 min: does not fit**. The attempt also writes chapters and makes
+  pictures one after another; the whole attempt's time is `UNVERIFIED`. A render stays inside ADR 0002's 300 s step (28-49%).
+- **Memory** (`:80`, `:100`). 2,184 MB max RSS for a 302-page render with pictures, against ADR 0003's 1.2 GB and its
+  "about 1.3 GB per concurrent render".
+- **What it changes.** Nothing measured here is against the engine choice: the same Typst renders ADR 0003's book in
+  under 2 s, and the cost is in the template inside `render`'s adapter, which can change without changing the port. The time and memory rows of ADR
+  0003's needs table do not hold for the app's template; read them with this entry. A faster render is a follow-up card
+  (the card's §Out of scope).
 
 ## ADR 0002 §Queues, the generation timer queue
 
