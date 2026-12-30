@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [factory/agents/orchestrator.md, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
+modules: [factory/agents/orchestrator.md, factory/scripts/tests/fold-scope.sh, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
 depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
 repo: knowledge-repo
@@ -88,3 +88,4 @@ applies), and its pre-flight and review walk both `reviewer-code`'s and `reviewe
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1): `depends_on` adds `p5-reorder-milestones-b-to-e`, which also holds `plans/known-issues-plans.md`; the side card follows B's first card there.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator): depends on `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications` (which follows `.f1`): both fix cards edit `plans/milestones.md` and `plans/known-issues-plans.md`, which this card holds too.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: modules widened before any other edit by one new file, `factory/scripts/tests/fold-scope.sh`: AC7 needs a check in `factory/scripts/tests/`, and `board-scripts.sh` is held by `p0f-65-claim-prefix-aware-modules.m1-gathered` (in flight). A new file overlaps no card's module.
