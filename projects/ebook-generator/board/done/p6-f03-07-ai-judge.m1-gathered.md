@@ -4,7 +4,7 @@ title: "AI judge follow-ups: the retry prompt keeps the chapter and the reason, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text, ebook-app/test/validator.test.ts, ebook-app/test/ai-text.test.ts]
 depends_on: [p6-f03-07-ai-judge]
 milestone: side
@@ -117,3 +117,4 @@ Closure: Passed (round 1, `VERDICT: PASS`). Low 1 folded by the coordinator as a
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS. Low folded as a recorded coordinator exception to rule 6 (52a69ac): the not-JSON test now answers `good` on the 2nd call by count, exact message assertion kept; validator.test.ts + ai-text.test.ts 67/67.
 - 2026-12-30 coordinator: narrow merge suite under host load (diff is tests only).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to done/. round 1 PASS; Low folded
