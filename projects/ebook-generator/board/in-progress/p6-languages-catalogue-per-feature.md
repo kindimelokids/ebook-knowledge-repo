@@ -43,7 +43,7 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the catalogue as two files (`catalogue/en.ts`, `catalogue/hi.ts`), when this card lands, then the words
+- [x] AC1 — Given the catalogue as two files (`catalogue/en.ts`, `catalogue/hi.ts`), when this card lands, then the words
   live in `src/modules/languages/catalogue/<folder>/en.ts` and `hi.ts` for each folder `f01` to `f12` and `core`, and
   `catalogue/index.ts` merges all thirteen from the start (a folder with no words yet exports an empty object), so no
   later card edits it. Each existing key is in exactly one folder: `core` for `app.name`, `nav.*`, `notfound.*` and
@@ -52,14 +52,14 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
   `catalogue/hi.ts` are gone. A comment at the top of `catalogue/index.ts` says that a later card puts a new word in its own
   feature's folder whatever the key's prefix, and reuses an existing key rather than moving it; `core` holds only what
   this card moved there.
-- [ ] AC2 — Given the restructure, then `t`, `Key`, `LANGS`, `OFFERED` and every other export of `languages/index.ts` behave
+- [x] AC2 — Given the restructure, then `t`, `Key`, `LANGS`, `OFFERED` and every other export of `languages/index.ts` behave
   as before: `npm test` passes with no test changed except the catalogue import paths in `test/languages.test.ts` and
   `test/orders-form.test.ts`, and the TypeScript check still rejects `t('no.such.key', 'en')` (`Key` is the union of every
   folder's English keys), and a Hindi file still fails the type check when it lacks a key of its folder's English file.
-- [ ] AC3 — Given the new `test/languages-catalogue.test.ts`, then it fails when one key is defined in two folders, in
+- [x] AC3 — Given the new `test/languages-catalogue.test.ts`, then it fails when one key is defined in two folders, in
   either language, naming the key and both folders. Shown failing once with a key copied into a second folder (the output
   in the handoff log), then passing.
-- [ ] AC4 — Given the new `test/app-root-files.test.ts`, then it lists the files directly under `src/app` and fails, naming
+- [x] AC4 — Given the new `test/app-root-files.test.ts`, then it lists the files directly under `src/app` and fails, naming
   the file, on any file not in a list held in the test: `layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`,
   `global-error.tsx`, `page-context.ts`, `client-lang.ts`, `error-screen.tsx`, `composition.ts`, `ai.ts`, `local-ai.ts`
   (ADR 0013 Decision 2). Folders are not checked. Its failure message says that a card adding a root file names it in
@@ -88,7 +88,32 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card; one kind only) on 2026-12-30, 0 items fixed.
+  Branch `card/p6-languages-catalogue-per-feature`, head `e0d78c2` (tests `1f5bf33`, move `4adebbf`, merge of origin/master `17a0a77`).
+  No `tests/PENDING` line names this card.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | 13 folders `core`, `f01`-`f12`, each `en.ts` + `hi.ts`; `catalogue/index.ts` merges all 13 and opens with the comment; `catalogue/en.ts`, `hi.ts` gone; lines moved byte-identical (sorted diff empty); key-to-folder table in the handoff log. Tests: `test/languages-catalogue.test.ts` (folders, merge, `core`'s words) | yes |
+| AC2 | Full suite green on GitHub: https://github.com/kindimelokids/ebook-app/actions/runs/52762779936 (`e0d78c2`: tsc, `npm test` 983 tests, 876 pass, 0 fail, 107 skipped, build). Test changes: only the catalogue imports of `test/languages.test.ts` and `test/orders-form.test.ts` (open choice in the handoff log). `tsc` output for an unknown key and a missing Hindi key in the handoff log; `@ts-expect-error` on `t('no.such.key', 'en')` in the new test | yes |
+| AC3 | `no key is defined in two folders, in either language`; failing output with `form.back` copied into `f05` in the handoff log, then passing | yes |
+| AC4 | `test/app-root-files.test.ts`, the 11 files of ADR 0013 Decision 2; failing output with `src/app/extra.ts` in the handoff log, then passing | yes |
+
+`pre-review.sh p6-languages-catalogue-per-feature <worktree>` at `e0d78c2`:
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-languages-catalogue-per-feature: all checks passed
+```
+Residual risks: (1) the first CI run, at `4adebbf` on the older workflow (Node 26), failed in its Test step:
+https://github.com/kindimelokids/ebook-app/actions/runs/52759988536. Its log needs a login and that workflow named no failing test.
+The same commit merged with origin/master (Node 24, test annotations) is green. So it was either a flake that master's
+start-up race fixes since `ed5970b` removed, or something that fails on Node 26 only (`UNVERIFIED`). Every catalogue,
+`languages`, `layout` and `rendered-words` test passes locally on Node 24. (2) `test/app-root-files.test.ts` counts every
+file on disk, so a Finder `.DS_Store` in `src/app` (git-ignored) fails it locally, never on CI.
 
 ## Review
 
@@ -102,3 +127,44 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
   (`p6-f05-04`, `p6-f03-15`, `p6-f08-04`) wait on it; it waits on nothing, so it adds no depth to B's chain. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` round 1 Medium 3; coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option): `p6-f02-01-order-form.m2-gathered` AC5 now puts its `src/app` `KNOWN` list in route folders (`src/app/<route>/conditionals.known.ts`), not at `src/app`'s root, so AC4's root-files list needs no entry for it and the two cards need no order. No criterion of this card changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): branch `card/p6-languages-catalogue-per-feature`, base ebook-app
+  `ed5970b` (origin/master). Tests first `1f5bf33` (5 of 6 catalogue tests, the 3 catalogue tests of `test/languages.test.ts`
+  and `test/orders-form.test.ts` failed: no folders, no `catalogue/index.ts`); the move `4adebbf`. Every entry line and
+  comment line of the old `en.ts`/`hi.ts` is in exactly one folder, byte-identical (sorted line diff of the old bodies against
+  the thirteen folders' bodies: empty, both languages). 151 keys: `core` 8, `f02` 122, `f03` 21, the other ten folders empty.
+  - **Open choice, owner-delegated 2026-12-30: recommended option.** `catalogue/index.ts` exports the merged words as named
+    `en` and `hi`. In `test/languages.test.ts` the import lines now read `index.ts`; in its first catalogue test that drops
+    `.default` from the two lines that read the import (`Object.keys(hi)`, `Object.entries(hi)`), nothing else. Rejected:
+    keeping `en.ts`/`hi.ts` at the root as re-exports (AC1 says they are gone).
+  - **AC2, type check** (`npx tsc --noEmit`, a temporary edit each, then reverted): `book.answerKey` removed from `f03/hi.ts`
+    gives `f03/hi.ts(3,7): error TS2741: Property '"book.answerKey"' is missing in type …`; a probe
+    `t('no.such.key', 'en')` gives `error TS2345: Argument of type '"no.such.key"' is not assignable to parameter of type
+    '"book.contents" | … 141 more … | "error.retry"'` (151 keys). The new test also holds `// @ts-expect-error` on
+    `t('no.such.key', 'en')`, so CI's `tsc` fails if `Key` ever widens.
+  - **AC3, failing once**: `form.back` copied into `f05/en.ts` and `f05/hi.ts`, then reverted:
+    ```
+    ✖ no key is defined in two folders, in either language
+      AssertionError [ERR_ASSERTION]: a key is defined in two folders:
+      en: form.back in f02 and f05
+      hi: form.back in f02 and f05
+    ```
+  - **AC4, failing once**: a temporary `src/app/extra.ts` (`export {};`), then removed:
+    ```
+    ✖ src/app's root holds only the files ADR 0013 Decision 2 lists (folders are not checked)
+      AssertionError [ERR_ASSERTION]: src/app/extra.ts: not a listed root file of src/app. A card that adds a root file
+      names it in its modules: (ebook-app/src/app/<file>) and adds it to ROOT_FILES in test/app-root-files.test.ts (ADR 0013 Decision 2).
+    ```
+  - **Key-to-folder table (AC1)**, each key's first commit by `git log --reverse -S"'<key>'" -- src` (the same commit with
+    `-- src/modules/languages`, every key). No key was unclear, so none went to `core` by that rule.
+
+| Folder | Card (commit) | Keys | Keys moved |
+|---|---|---|---|
+| `core` | `p6-f02-01-order-form` (`d6d72df`) | 3 | `app.name`, `nav.main`, `nav.newBook` |
+| `core` | `p6-f02-01-order-form.m1-gathered` (`20c7a34`) | 5 | `notfound.title`, `notfound.body`, `error.title`, `error.body`, `error.retry` |
+| `f02` | `p6-f02-01-order-form` (`d6d72df`) | 49 | `meta.newBook`, `meta.signIn`, `rail.*` (5), `step.*` (3), `form.topic.*` (4), `form.sensitive.*` (2), `form.next.shape`, `form.next.extras`, `form.back`, `form.type.heading`, `type.*` (4), `form.language.*` (3), `form.tier.heading`, `tier.*` (3), `form.pages.*` (2), `form.level.heading`, `level.*` (4), `form.extras.heading`, `extra.*` (6), `form.picture.notice.*` (2), `signin.*` (2) |
+| `f02` | `p6-f02-18-author-name-on-the-form` (`b3223ad`) | 3 | `form.author.label`, `form.author.hint`, `form.error.author` |
+| `f02` | `p6-f02-05-topic-refusal-on-form` (`4567ed0`) | 10 | `meta.refusedTopics`, `refused.page.*` (3), `form.next.price`, `form.refused.*` (3), `form.unavailable.*` (2) |
+| `f02` | `p6-f02-08-form-complete-and-pages` (`2885322`) | 12 | `form.error.*` except `form.error.author`: `title`, `note`, `topic`, `type`, `language`, `language.notOffered`, `tier`, `tier.notForSale`, `pages`, `pages.whole`, `pages.range`, `pages.min` |
+| `f02` | `p6-f02-16-form-refuses-what-a-cannot-make` (`d781312`) | 6 | `form.notYet.*` (6) |
+| `f02` | `p6-f02-17-local-order-makes-the-book` (`af9a60b`) | 42 | `form.make.*` (5), `meta.order`, `order.*` (36) |
+| `f03` | `p6-f03-04-compose-course-book` (`4265332`) | 21 | `book.*` (21) |
