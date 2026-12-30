@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Can any agentic tool run the factory? (p0f-47) Two things drift if nobody checks them:
 #   1. the routers: AGENTS.md is the source; CLAUDE.md is the line "@AGENTS.md" and nothing
-#      else (blank lines aside), because any other line in it, of any shape, reaches Claude
-#      Code only: a router Codex never sees;
+#      else (blank lines aside, and CRLF line ends tolerated), because any other line in it, of any
+#      shape, reaches Claude Code only: a router Codex never sees. The same holds for the other files
+#      Claude Code loads: .claude/CLAUDE.md, CLAUDE.local.md and .claude/rules/**/*.md
+#      (https://code.claude.com/docs/en/memory), each of which may be absent;
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
@@ -75,14 +77,33 @@ SEP='('"$NBSP"'|[[:space:]*_`-])+'
 NAMES_I="askuserquestion|todowrite|sub-?agent|\`agent${SEP}tools?([^[:alnum:]_-]|\$)"
 NAMES_S="(^|[^[:alnum:]-])A(gent|GENT)${SEP}[Tt][Oo][Oo][Ll][Ss]?_*([^[:alnum:]_-]|\$)"
 
+# The files Claude Code loads as instructions besides the root CLAUDE.md, one path per line (paths may
+# hold spaces): .claude/CLAUDE.md, CLAUDE.local.md and every .md under .claude/rules/ (rules may sit in
+# subfolders). Source: https://code.claude.com/docs/en/memory (p0f-51). Each is held to the CLAUDE.md rule.
+other_claude_files() {
+  local r="$1" f
+  for f in "$r/.claude/CLAUDE.md" "$r/CLAUDE.local.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done
+  [ -d "$r/.claude/rules" ] && find "$r/.claude/rules" -name '*.md' -type f | sort
+  return 0
+}
+# Prints one line per line of file $1 that is not "@AGENTS.md" or blank. Carriage returns are dropped
+# first, so a CRLF file (a Windows checkout with core.autocrlf=true) is read as an LF one.
+only_import() {
+  tr -d '\r' < "$1" | grep -n -v -x -E '@AGENTS.md|[[:space:]]*' |
+    sed "s|^|$1:|; s|\$| (only '@AGENTS.md' may stand here)|"
+}
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 routers() {
-  local r="$1"
+  local r="$1" f
   [ -f "$r/AGENTS.md" ] || { echo "$r: no AGENTS.md"; return; }
   grep -q '^## INDEX' "$r/AGENTS.md" || echo "$r/AGENTS.md: no '## INDEX' heading"
-  [ -f "$r/CLAUDE.md" ] || { echo "$r: no CLAUDE.md, so Claude Code would not import AGENTS.md"; return; }
-  grep -qx '@AGENTS.md' "$r/CLAUDE.md" || echo "$r/CLAUDE.md: no '@AGENTS.md' line of its own"
-  grep -n -v -x -E '@AGENTS.md|[[:space:]]*' "$r/CLAUDE.md" | sed "s|^|$r/CLAUDE.md:|; s|\$| (only '@AGENTS.md' may stand here)|"
+  if [ -f "$r/CLAUDE.md" ]; then
+    tr -d '\r' < "$r/CLAUDE.md" | grep -qx '@AGENTS.md' || echo "$r/CLAUDE.md: no '@AGENTS.md' line of its own"
+    only_import "$r/CLAUDE.md"
+  else
+    echo "$r: no CLAUDE.md, so Claude Code would not import AGENTS.md"
+  fi
+  while IFS= read -r f; do only_import "$f"; done < <(other_claude_files "$r")
 }
 files_of() { # the rule files of repo $1, one path per line; paths may hold spaces
   local r="$1" f
