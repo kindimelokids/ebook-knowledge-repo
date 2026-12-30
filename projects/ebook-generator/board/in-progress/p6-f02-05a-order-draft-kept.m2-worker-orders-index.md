@@ -64,7 +64,52 @@ the worker's run path, stop: record it in the handoff log and release to `todo/`
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (the AC table's AC1 and AC3 rows, which pre-review.sh matched to earlier cards' tests, rewritten with this card's evidence).
+- Full suite: GitHub Actions https://github.com/kindimelokids/ebook-app/actions/runs/52841515530 on `87a0d16`: Success, tests 1236, pass 1116, fail 0, skipped 120 (tsc, npm test and build). `npx tsc --noEmit` clean locally.
+- `tests/PENDING`: this card is on no line; not touched.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f02-05a-order-draft-kept.m2-worker-orders-index at `87a0d16` (base `707454c`), 2026-12-31: OK, all checks passed. Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/index.ts.
+  The card's tests (`pre-review.sh --tests`): 19 file(s), 19 pass, 0 fail: `test/agents-md-untouched.test.ts` pass, `test/instrumentation.test.ts` pass, `test/jobs.test.ts` pass, `test/library-download-local.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/package-scripts.test.ts` pass, `test/rendered-words.test.ts` pass, `test/server-helper.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/start-up-database.test.ts` pass, `test/startup-refusal.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | The finding's open part is closed, not only recorded: the worker's start-up now loads `orders/server.ts`, not `orders/orders.ts` (`ebook-app/src/instrumentation.ts:138` `NATIVE_FILE`, called at `src/worker/index.ts:79`), and `orders/index.ts:4` is `export * from './server.ts'` beside the three screen lines, so web and worker run one `setup` (`orders.ts`'s, through `server.ts`); `src/modules/orders/server.ts` exports `setup`, `createOrders`, `eraseUser`, `parseForm` and the types, no screen (map row 7). Proven by `test/worker-entry.test.ts:150` (pass, e91921d; failed first at e91921d on `orders/orders.ts`, see handoff log) | yes |
+  | AC2 | `test/worker-entry.test.ts:150` p6-f02-05a.m2 AC2, AC3: spawns the worker as AC5 does (Node itself on the stub entry, no bundler, no `.tsx` hook) with only a `--import` resolve hook that records each import's parent and file; asserts start-up (`src/worker/index.ts`, `src/instrumentation.ts`) reached `orders/server.ts`, every other `SETUP_MODULES` module through `<m>/index.ts`, no other module file, and no `.tsx` resolved anywhere (pass, e91921d; modelled on `test/start-up-database.test.ts:199`, which still passes for `register`) | yes |
+  | AC3 | `NATIVE_FILE` names `orders/server.ts` (`src/instrumentation.ts:138`); `test/worker-entry.test.ts:121` AC5, AC3 unchanged and passing (every `setup()` in `SETUP_MODULES` order, then jobs), and `test/worker-entry.test.ts:150` asserts the same order (pass, e91921d) | yes |
+
+  ```
+  pre-review p6-f02-05a-order-draft-kept.m2-worker-orders-index: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-41/p6-f02-05a-order-draft-kept.m2-worker-orders-index
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (e91921d) precedes the first commit that touches src/ (87a0d16)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 19 test file(s) are this card's: test/agents-md-untouched.test.ts test/instrumentation.test.ts test/jobs.test.ts test/library-download-local.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/package-scripts.test.ts test/rendered-words.test.ts test/server-helper.test.ts test/start-up-database-app.test.ts test/start-up-database.test.ts test/startup-refusal.test.ts test/tsx-modules.test.ts test/worker-entry.test.ts test/worker-render.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-pay/billing-events.test.ts tests/f02-pay/billing-invariants.test.ts tests/f02-pay/billing-pay.test.ts tests/f02-pay/jobs.test.ts tests/f02-pay/orders-pay.test.ts tests/f02-pay/worker-kill.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/agents-md-untouched.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/jobs.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/package-scripts.test.ts
+  PASS (t) test/rendered-words.test.ts
+  PASS (t) test/server-helper.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/startup-refusal.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  REVIEW full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/index.ts
+  OK pre-review p6-f02-05a-order-draft-kept.m2-worker-orders-index: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -79,3 +124,5 @@ the worker's run path, stop: record it in the handoff log and release to `todo/`
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to todo/. stop rule: fix needs a new file under src/modules/orders (server entry) and a map rule-1 change; re-cut needed, see handoff log
 - 2026-12-31 planner: **re-cut** (the implementer's suggested re-cut, owner-delegated 2026-12-31: recommended option). The map change goes first, in the new card `p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule` (architect, `reviewer-architecture`, modules `[projects/ebook-generator/architecture/module-map.md]`: rule 1 allows one `.tsx`-free `server.ts` that Node-only processes import, rule 10 and the `orders` row updated); this card's `depends_on` gains it. `modules:` now `[ebook-app/src/modules/orders/server.ts, ebook-app/src/modules/orders/index.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/worker-entry.test.ts]`. The stop condition on a new file under `src/modules/orders/` and on a rule-1 change is removed for `server.ts`, kept for any other file. `depends_on` also gains `p6-f02-01-order-form.m2-gathered`, in progress and holding `ebook-app/src/modules/orders`, which covers both orders files (claim-protocol §Module exclusivity). AC1-AC3 unchanged. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `87a0d16`: OK, all checks passed; the card's tests 19 pass, 0 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): test-first: `e91921d` adds `test/worker-entry.test.ts:150`, which failed on origin/master's code with `the worker's start-up did not reach orders through its server.ts: ... orders/orders.ts ...`; `87a0d16` adds `src/modules/orders/server.ts`, makes `orders/index.ts` re-export it (`export *`) beside the screens, and points `NATIVE_FILE` at it. No other file under `src/modules/orders/` changed, no ui-kit change, no importer of `orders/index.ts` changed, no `.tsx` hook on the worker's path. Residual for the closer: module-map row 7 still says the server entry is "planned, not yet built, by" this card; `module-map.md` is outside this card's `modules:`, so it is left for the closure or a map pass.
