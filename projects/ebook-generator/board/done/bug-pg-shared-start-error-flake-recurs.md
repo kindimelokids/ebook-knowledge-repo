@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'Low 1 (flake): a peer that read no error
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Low
 modules: [ebook-app/test/pg-shared.test.ts, ebook-app/test/helpers/pg.ts]
 depends_on: []
@@ -236,3 +236,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `46b7688`: OK, all checks passed; the card's tests 26 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, head 46b7688, CI run 52841287750 Success; AC3 partly: 57 of 60 under load, 3 failures all High 1 (filed bug-pg-shared-orphan-runner-flake)
 - Closure: Passed (round 1 `VERDICT: PASS`, one Low), 2026-12-31. Low 1 folded (coordinator exception to rule 6). AC3 per the owner-delegated ruling of 2026-12-31. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `0f30a54` on the app's master, branch head `4a22e5c`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52862690480 (`4a22e5c`, Success). Merge suite: `test/pg-shared.test.ts`, 29 of 29.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; Low folded
