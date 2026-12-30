@@ -4,7 +4,7 @@ title: "Show every book's front pages as feature 05 says: unnumbered, a contents
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f04-02-disclaimer-page-drawn]
 milestone: B
@@ -167,3 +167,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c (implementer): built on `card/p6-f05-02-shared-front-pages` (pushed, head `8a087de`; tests `6497a03` first and failing, code `8a087de`). `layout` gains `front-matter.ts`: `composeBook(content, format, theme, pictures, body)` and the `Theme`, `Kit`, `Body` types; `themes/course.ts` exports `course: Theme`; the Course template is `composeBook` with the course theme and its body. `modules:` gained `ebook-app/test/layout.test.ts` and `ebook-app/test/render.test.ts`, the existing test files this card edits (map §Files no module owns (b); no card in flight holds either). Next: `p6-f05-04`, `-06`, `-07` call `composeBook` with their own theme and body. Released to review, not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). author work complete: head 8a087de, GitHub run 52760088712 success
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: round 1 PASS recorded with its two Mediums as follow-up cards; merged at `7c6cd1d`; closed to done, branch and worktree cleaned.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS
