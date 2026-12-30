@@ -3,7 +3,7 @@ id: p0f-67-faster-card-cycle.f1-money-words
 title: "A money word (price, quote, paying, unpaid, buy, credits...) or the orders and new-order modules always give a full review"
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/standards/review-loop.md, factory/agents/reviewer-code.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-67-faster-card-cycle
 depth: 1
 source: review of p0f-67-faster-card-cycle round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T00:01:38+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.f1-money-words — fix surviving finding: money-words
@@ -100,3 +100,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: created by split.sh from p0f-67-faster-card-cycle round 2 (depth 1).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
