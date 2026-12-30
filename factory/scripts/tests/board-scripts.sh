@@ -173,6 +173,17 @@ make_card todo pm-c-dir   'modules=[pfx/dir]' </dev/null
 make_card todo pm-c-slash 'modules=[pfx/dir/]' </dev/null
 make_card todo pm-c-name  'modules=[pfx/dirx.ts]' </dev/null
 make_card todo pm-c-sib   'modules=[pfx/dir/d.ts]' </dev/null
+# p0f-65.m1: one path in other spellings, and an entry that would be a glob as a pattern.
+make_card todo pm-h-twice 'modules=[pfx/dir//]' </dev/null
+make_card todo pm-h-odd   'modules=[./pfx//dir/./]' </dev/null
+make_card todo pm-h-glob  'modules=[pfx/di?]' </dev/null
+make_card todo pm-c-twice 'modules=[pfx/dir//]' </dev/null
+make_card todo pm-c-dot   'modules=[./pfx/dir/c.ts]' </dev/null
+make_card todo pm-c-dbl   'modules=[pfx//dir/c.ts]' </dev/null
+make_card todo pm-c-mid   'modules=[pfx/./dir/c.ts]' </dev/null
+make_card todo pm-c-end   'modules=[pfx/dir/.]' </dev/null
+make_card todo pm-c-dname 'modules=[./pfx/dirx.ts]' </dev/null
+make_card todo pm-c-glob  'modules=[pfx/di?]' </dev/null
 # ... and in the split-code chain guard: three open chains, one module each.
 for k in pcd pcf pcs; do
   case "$k" in pcd) m=pfx/chdir ;; pcf) m=pfx/chfile/c.ts ;; pcs) m=pfx/chslash/ ;; esac
@@ -186,6 +197,7 @@ make_card todo pc-dir   repo=ebook-app 'modules=[pfx/chfile]' </dev/null
 make_card todo pc-slash repo=ebook-app 'modules=[pfx/chfile/]' </dev/null
 make_card todo pc-sib   repo=ebook-app 'modules=[pfx/chfile/d.ts]' </dev/null
 make_card todo pc-under repo=ebook-app 'modules=[pfx/chslash/c.ts]' </dev/null
+make_card todo pc-odd   repo=ebook-app 'modules=[./pfx//chdir/./c.ts]' </dev/null
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -281,7 +293,15 @@ check "65 AC1 a file under a held folder is refused, exit 3" exits 3 "$B" claim 
 check "65 AC1 ... naming the file"                      says "pfx/dir/c.ts"
 check "65 AC1 ... and the folder"                       says "'pfx/dir'"
 check "65 AC1 ... and the card that holds it"           says "pm-h-dir"
+check "65.m1 AC1 ... with each entry on its own card's side" says "needs module 'pfx/dir/c.ts', which card 'pm-h-dir' is working on as 'pfx/dir'."
 drop "$B" pm-c-file
+for c in pm-c-dot pm-c-dbl pm-c-mid pm-c-end; do
+  check "65.m1 AC2 the file or folder spelled as $(field "$B" todo "$c" modules) is refused, exit 3" exits 3 "$B" claim "$c"
+  check "65.m1 AC2 ... and stayed in todo/"             in_col "$B" todo "$c"
+  drop "$B" "$c"
+done
+check "65.m1 AC2 ... and not a name that only starts the same: ./pfx/dirx.ts" run "$B" claim pm-c-dname
+free "$B" pm-c-dname || abort "release pm-c-dname"
 check "65 AC1 the folder with a trailing / is the same" exits 3 "$B" claim pm-c-slash
 drop "$B" pm-c-slash
 check "65 AC1 another file under it is refused too"     exits 3 "$B" claim pm-c-sib
@@ -294,7 +314,14 @@ check "65 AC1 the folder over a held file is refused, exit 3" exits 3 "$B" claim
 check "65 AC1 ... naming the folder"                    says "'pfx/dir'"
 check "65 AC1 ... and the file"                         says "pfx/dir/c.ts"
 check "65 AC1 ... and the card that holds it"           says "pm-h-file"
+check "65.m1 AC1 ... with each entry on its own card's side" says "needs module 'pfx/dir', which card 'pm-h-file' is working on as 'pfx/dir/c.ts'."
 drop "$B" pm-c-dir
+check "65.m1 AC1 the folder with two trailing / over a file is refused" exits 3 "$B" claim pm-c-twice
+drop "$B" pm-c-twice
+check "65.m1 AC2 the folder spelled pfx/dir/. over a file is refused" exits 3 "$B" claim pm-c-end
+drop "$B" pm-c-end
+check "65.m1 AC1 an entry with a ? is a name, not a pattern: free" run "$B" claim pm-c-glob
+free "$B" pm-c-glob || abort "release pm-c-glob"
 check "65 AC1 the folder with a trailing / over a file" exits 3 "$B" claim pm-c-slash
 drop "$B" pm-c-slash
 check "65 AC1 a sibling file is free"                   run "$B" claim pm-c-sib
@@ -310,17 +337,34 @@ drop "$B" pm-c-dir
 check "65 AC1 ... and not a name that only starts the same" run "$B" claim pm-c-name
 free "$B" pm-c-name || abort "release pm-c-name"
 free "$A" pm-h-slash || abort "release pm-h-slash"
+run "$A" claim pm-h-twice || abort "claim pm-h-twice"
+check "65.m1 AC1 a held folder with two trailing / holds its files" exits 3 "$B" claim pm-c-file
+drop "$B" pm-c-file
+free "$A" pm-h-twice || abort "release pm-h-twice"
+run "$A" claim pm-h-odd || abort "claim pm-h-odd"
+check "65.m1 AC2 a held folder spelled ./pfx//dir/./ holds its files" exits 3 "$B" claim pm-c-file
+check "65.m1 AC2 ... naming both entries as written"   says "needs module 'pfx/dir/c.ts', which card 'pm-h-odd' is working on as './pfx//dir/./'."
+drop "$B" pm-c-file
+check "65.m1 AC2 ... and not a name that only starts the same" run "$B" claim pm-c-name
+free "$B" pm-c-name || abort "release pm-c-name"
+free "$A" pm-h-odd || abort "release pm-h-odd"
+run "$A" claim pm-h-glob || abort "claim pm-h-glob"
+check "65.m1 AC1 a held entry with a ? holds no file it would match as a pattern" run "$B" claim pm-c-file
+free "$B" pm-c-file || abort "release pm-c-file"
+free "$A" pm-h-glob || abort "release pm-h-glob"
 check "65 AC2 a file under a chain's folder is held, exit 3" exits 3 "$A" claim pc-file
 check "65 AC2 ... naming the chain's open card"         says "pcd.f2-b"
 check "65 AC2 ... the file"                             says "pfx/chdir/c.ts"
 check "65 AC2 ... and the chain's folder"               says "pfx/chdir"
 check "65 AC2 ... and stayed in todo/"                  in_col "$A" todo pc-file
+check "65.m1 AC1 ... with each entry on its own side"   says "card 'pc-file' needs module 'pfx/chdir/c.ts', which split-code chain 'pcd' holds as 'pfx/chdir'"
 drop "$A" pc-file
 check "65 AC2 a name that only starts the same is free" run "$A" claim pc-name
 free "$A" pc-name || abort "release pc-name"
 check "65 AC2 a folder over a chain's file is held, exit 3" exits 3 "$A" claim pc-dir
 check "65 AC2 ... naming the folder"                    says "'pfx/chfile'"
 check "65 AC2 ... and the chain's file"                 says "pfx/chfile/c.ts"
+check "65.m1 AC1 ... with each entry on its own side"   says "card 'pc-dir' needs module 'pfx/chfile', which split-code chain 'pcf' holds as 'pfx/chfile/c.ts'"
 drop "$A" pc-dir
 check "65 AC2 the folder with a trailing / is held too" exits 3 "$A" claim pc-slash
 drop "$A" pc-slash
@@ -329,6 +373,9 @@ free "$A" pc-sib || abort "release pc-sib"
 check "65 AC2 a file under a chain's folder written with / is held" exits 3 "$A" claim pc-under
 check "65 AC2 ... naming the chain's open card"         says "pcs.f2-b"
 drop "$A" pc-under
+check "65.m1 AC2 a file under a chain's folder spelled ./pfx//chdir/./c.ts is held" exits 3 "$A" claim pc-odd
+check "65.m1 AC2 ... naming the chain's open card"      says "pcd.f2-b"
+drop "$A" pc-odd
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
