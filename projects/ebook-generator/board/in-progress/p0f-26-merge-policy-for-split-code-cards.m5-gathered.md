@@ -4,16 +4,16 @@ title: "Split code cards, text gaps after the m3 review: reviewer-code chain ite
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m3-gathered round 1, 2026-12-30 (findings 1-3, 5-8, and the standards side of 4)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0425fc14
+claimed_at: 2026-12-30T15:49:00+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -90,3 +90,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m3-gather
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m3-gathered round 1 (coordinator's instruction). `depends_on` the m3 card so the text it changed has landed; modules overlap other `todo/` cards on `claim-protocol.md`, none in flight, and `claim.sh` serializes them.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
