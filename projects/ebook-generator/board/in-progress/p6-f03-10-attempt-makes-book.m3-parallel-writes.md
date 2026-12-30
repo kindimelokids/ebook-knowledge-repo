@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and rewrite parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -147,3 +147,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `7a788af`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to in-progress/. round 1 FAIL
