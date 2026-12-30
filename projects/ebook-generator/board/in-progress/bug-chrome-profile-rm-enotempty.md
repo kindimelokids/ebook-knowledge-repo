@@ -4,16 +4,16 @@ title: "A test's Chrome close fails CI with ENOTEMPTY while removing its tempora
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts]
 depends_on: []
 repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-8ed7bbeb
 found_at: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-31T02:02:35+0530
+branch: card/bug-chrome-profile-rm-enotempty
 created: 2026-12-31
 ---
 
@@ -77,3 +77,4 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): filed from that card's CI run 52827477569. Not claimed. `test/chrome-close.test.ts` is not in `modules:`: the claimer adds it if the regression test goes there.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
