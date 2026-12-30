@@ -103,7 +103,24 @@ like `images` and `render` settings, and the module map's `generation` row says 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app test/worker-concurrency.test.ts:24,66 | The AC1 tests pass only if all k parts are inside `fetch` during the same 150 ms window. Before it reaches `fetch`, each part runs a `step()` database lookup (attempt.ts, `write`/`atMost`). | No failure seen. It passed at a load of 20 to 30 here, in CI, and in pre-review. In theory, if Postgres is starved so the k-th part's lookup ends more than 150 ms after the first part's fetch starts, the peak falls below 3 or 6. That would be a false failure, never a false pass. |
+| 2 | Low | ebook-app test/worker-concurrency.test.ts:133-146 | If a regression accepts `0` in `settingsFromEnv`, the AC2 test for `0` does not fail cleanly. It hangs until its 30 s timeout because `setUpModules` queries a server that never answers. The worker stays connected, so the `-1`, `2.5` and `six` tests that follow also fail. | The mutant is still caught (4 failures). The cost is a slow, confusing failure report. No failure scenario identified beyond that. |
+
+Notes:
+- Judge concurrency omitted: acceptable per the card's Out of scope; the worker's validator keeps the default of 6, so GENERATION_CONCURRENCY=1 still judges 6 chapters at once (worth knowing for m5's follow-up). Not a finding.
+- settingsFromEnv and createGeneration refuse the same values; the error names GENERATION_CONCURRENCY and the raw value; 0, -1, 2.5, six all fail before db.connect.
+- AC3 import rename acceptable (a `generation` namespace would hit startWorker's uninitialised `let generation`).
+- Light tier matches; diff 1f02336..9dfa8a3 touches declared modules only; tests first (2e12951); module map 198fb844 meets AC4.
+- worker-concurrency and worker-entry pass; CI 52860890554 for the rest.
+- Mutants caught: ignore the setting; read it after db.connect; accept 0.
+````
 
 ## Handoff log
 
