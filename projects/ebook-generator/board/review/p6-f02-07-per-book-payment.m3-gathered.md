@@ -4,7 +4,7 @@ title: "Per-book payment m3: a waiting entry's dead letter, billing before the p
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-30T14:33:33+0530
 branch: card/p6-f02-07-per-book-payment.m3-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment.m3-gathered — The Lows of `p6-f02-07-per-book-payment.m1-gathered` round 1
@@ -83,3 +85,4 @@ Runs at 2b9fc3b: `tsc --noEmit` 0; `npm run build` 0; `npm test` 889 tests, 785 
 - 2026-12-30 coordinator: added `ebook-app/test/billing.test.ts` to `modules:` for the row 6 regression test.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: done: tests first, the three fixes, pre-flight; next: reviewer-code round 1, then merge. Residual: the worker-entry AC4 SIGTERM test fails on the base too under load.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). 
