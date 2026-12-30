@@ -4,7 +4,7 @@ title: "Split code cards, text gaps after the m3 review: reviewer-code chain ite
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered]
 milestone: side
@@ -132,3 +132,4 @@ Closure: Passed. Findings 1-9 to `p0f-26-merge-policy-for-split-code-cards.m6-ga
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done under owner-delegated 2026-12-30: recommended option (board fault: the base check governs; held-scope checker: the closer's log and the bug card's closer; exit 5 split by whose tests fail; the lost-branch case of rule 3 restores from the local branch or files a bug card). Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). text gaps closed; see Pre-flight
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: round 1 PASS recorded; findings 1-9 to .m6-gathered. AC9 Pre-flight line corrected (finding 4).
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to done/. round 1 PASS; findings to .m6-gathered
