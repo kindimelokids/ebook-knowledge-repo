@@ -19,7 +19,7 @@ created: 2026-12-22
 6. [Out of scope](#out-of-scope)
 7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29, D11–D13 2026-12-30)
 8. [Traceability](#traceability)
-9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D17, in a file of its own: overlap, contradictions, promises, the solver, repetition
+9. [Book-wide checks](feature-04-validator-book-wide.md) — §H, AC31 to AC38 and D14 to D18, in a file of its own: overlap, contradictions, promises, the solver, repetition
 
 ## User story
 

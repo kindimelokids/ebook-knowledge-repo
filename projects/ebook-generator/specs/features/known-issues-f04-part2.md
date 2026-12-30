@@ -46,4 +46,4 @@ Status (2026-12-30): findings 2, 3 and 4 **folded** into feature-04-validator-bo
 `p2-q2-book-wide-checks.f1-ac33-extra-calls` (D18: the run order AC31 → AC32 → AC33 → AC34 with AC38's worked cases
 recomputed; a chapter's regeneration re-solves nothing; a regenerated previewed part is previewed no longer). Lows 9
 and 10 are **fixed** by the same card, as part of its one counting rule (AC34: one call per chapter, all its items;
-the paid check: one call per check per unit holding a changed part). Findings 5, 6, 7 and 8 stay open.
+the paid check: one call per check per unit with a changed part it watches). Findings 5, 6, 7 and 8 stay open.

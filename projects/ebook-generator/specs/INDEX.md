@@ -21,7 +21,7 @@
 | 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 265 |
 | 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 239 |
 | 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 300 |
-| 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition; D18 counts their AI calls | 197 |
+| 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition; D18 counts their AI calls | 199 |
 | 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 298 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |
