@@ -121,3 +121,5 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): the `node_modules` in `../ebook-app` has no `pg-boss`, though its `package-lock.json` matches `origin/master`. A worktree that clones it fails `tsc` in `src/modules/jobs/adapters/pg-boss`. I cloned from `knowledge-repo-p4-06`'s worktree instead. Not this card's to fix.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): released to review. Not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). 
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52751634873.
+- Closure: Passed (round 1 `VERDICT: PASS`, no findings), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, narrow suite: `tsc --noEmit`, `test/chrome-close.test.ts`, `test/chrome-finder.test.ts`; 6 pass, 0 fail) as `709937e2` on the app's master. Full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52751634873.
