@@ -4,7 +4,7 @@ title: "Cut the post-review merge wait: master merged into the branch and CI re-
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: []
 depends_on: [p0f-67-faster-card-cycle.m3-measure-the-cycle]
 milestone: side
@@ -182,3 +182,4 @@ Notes:
   recommended (owner-delegated 2026-12-31: recommended option). `p0f-67-faster-card-cycle.m11-disjoint-merge-no-ci-rerun`
   filed in todo/. No script edited. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to in-progress/. round 1 FAIL
