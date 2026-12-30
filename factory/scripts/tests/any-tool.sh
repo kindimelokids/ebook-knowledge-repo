@@ -115,9 +115,18 @@ names_in() {
 }
 
 fail=0
-expect() { # <label> <defects> <want: none|some>
-  if { [ "$3" = none ] && [ -z "$2" ]; } || { [ "$3" = some ] && [ -n "$2" ]; }; then echo "ok   $1"
-  else fail=1; echo "FAIL $1"; [ -z "$2" ] || printf '%s\n' "$2" | sed 's/^/     /'; fi
+# expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
+# defect line matches the ERE, so a self-test passes only for the defect it plants (a stray second
+# defect makes it fail instead of passing for the wrong reason; same form as known-issues-rule.sh).
+expect() {
+  local ok=no
+  case "$3" in
+    none) [ -z "$2" ] && ok=yes ;;
+    only:*) [ -n "$2" ] && ! printf '%s\n' "$2" | grep -q -v -E -- "${3#only:}" && ok=yes ;;
+    *) echo "FAIL $1: unknown want '$3'"; fail=1; return ;;
+  esac
+  if [ "$ok" = yes ]; then echo "ok   $1"
+  else fail=1; echo "FAIL $1 (want $3)"; [ -z "$2" ] || printf '%s\n' "$2" | sed 's/^/     /'; fi
 }
 
 # --- self-test on scratch copies -------------------------------------------------
@@ -129,31 +138,38 @@ printf -- '---\ntools: Read, AskUserQuestion\n---\nAsk (in Claude Code, `AskUser
 cp "$T/ok/AGENTS.md" "$T/bad/"
 printf '# CLAUDE.md\n\n@AGENTS.md\n\n## INDEX\n| a | c |\n' > "$T/bad/CLAUDE.md"
 expect "self-test: a CLAUDE.md that only imports passes"          "$(routers "$T/ok")" none
-expect "self-test: a CLAUDE.md with its own routing fails"        "$(routers "$T/bad")" some
+expect "self-test: a CLAUDE.md with its own routing fails"        "$(routers "$T/bad")" 'only:CLAUDE\.md:[0-9]+:.* \(only '\''@AGENTS\.md'\'' may stand here\)'
 for extra in '- **Starting any session**: read OLD-HANDOFF.md' '1. Never ask Amit.' 'A rule in prose.' '# CLAUDE.md'; do
   printf '@AGENTS.md\n%s\n' "$extra" > "$T/bad/CLAUDE.md"
-  expect "self-test: ... and so does a CLAUDE.md with: $extra"     "$(routers "$T/bad")" some
+  expect "self-test: ... and so does a CLAUDE.md with: $extra"     "$(routers "$T/bad")" 'only:CLAUDE\.md:2:.* \(only '\''@AGENTS\.md'\'' may stand here\)'
 done
+printf '\n\n' > "$T/bad/CLAUDE.md"
+expect "self-test: a CLAUDE.md without the @AGENTS.md line fails"  "$(routers "$T/bad")" 'only:/bad/CLAUDE\.md: no '\''@AGENTS\.md'\'' line of its own$'
+printf '@AGENTS.md\n' > "$T/bad/CLAUDE.md"; printf '# AGENTS.md\n\nno heading\n' > "$T/bad/AGENTS.md"
+expect "self-test: an AGENTS.md without an INDEX heading fails"   "$(routers "$T/bad")" 'only:/bad/AGENTS\.md: no '\''## INDEX'\'' heading$'
+cp "$T/ok/AGENTS.md" "$T/bad/"
 rm "$T/bad/CLAUDE.md"
-expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T/bad")" some
+expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T/bad")" 'only:: no CLAUDE\.md, so Claude Code would not import AGENTS\.md'
+rm "$T/bad/AGENTS.md"
+expect "self-test: a repo with no AGENTS.md fails"                "$(routers "$T/bad")" 'only:/bad: no AGENTS\.md$'
 expect "self-test: a Claude name on a Claude Code line passes"    "$(names_in "$T/ok")" none
 printf 'Ask with `AskUserQuestion`.\n' >> "$T/ok/factory/agents/x.md"
-expect "self-test: a Claude name with no Claude Code fails"       "$(names_in "$T/ok")" some
+expect "self-test: a Claude name with no Claude Code fails"       "$(names_in "$T/ok")" 'only:/factory/agents/x\.md:5:.*AskUserQuestion'
 # p0f-48 AC1: a checkout whose path holds a space is read, not skipped
 mkdir -p "$T/sp ace"; cp -R "$T/ok" "$T/sp ace/ok"
-expect "self-test: a Claude name in a checkout with a space in its path fails" "$(names_in "$T/sp ace/ok")" some
+expect "self-test: a Claude name in a checkout with a space in its path fails" "$(names_in "$T/sp ace/ok")" 'only:/sp ace/ok/factory/agents/x\.md:5:.*AskUserQuestion'
 head -4 "$T/ok/factory/agents/x.md" > "$T/x.md" && mv "$T/x.md" "$T/ok/factory/agents/x.md"
 # p0f-48 AC2: unticked and differently cased spellings are found; a column heading is not
 for line in 'Dispatch a Subagent with the Agent tool.' 'Dispatch a subagent.' 'Use the Agent tool here.' 'Ask with askuserquestion.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 printf '| Agent | Role |\n|---|---|\nAn agentic tool reads it.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: an Agent column heading passes"                "$(names_in "$T/ok")" none
 # p0f-48.m1 AC2: no "the", no backticks, a hyphen, a plural: still found
 for line in 'Use Agent tool to dispatch.' 'Spawn a sub-agent.' 'Use the Agent tools here.' 'Call `Agent` tool now.' 'Spawn Sub-Agents.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 # p0f-48.m1 AC4: everyday lowercase wording and a hyphenated compound are not the tool
 for line in 'Whatever the agent tool is, read AGENTS.md first.' 'The Agent tool-use loop is not meant.' 'A non-Agent tool reads it.'; do
@@ -165,19 +181,19 @@ done
 for line in 'Agent tools differ by product; read AGENTS.md first.' '## Agent tools' '| Agent tool | Notes |' 'Read it. Agent tools differ.' \
   '  Agent tools differ by product.' 'Spawn one, e.g. Agent tool, per card.' 'Use the tool, i.e. Agent tool.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 printf '1. For each card in review, spawn one fresh reviewer with the\n   Agent tool, and wait for its verdict.\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: ... and so does an Agent tool wrapped onto an indented list line" "$(names_in "$T/ok")" some
+expect "self-test: ... and so does an Agent tool wrapped onto an indented list line" "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:2:'
 printf 'Spawn one reviewer per card with the\nAgent tool and wait for its verdict.\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: ... and so does an Agent tool wrapped onto a line start"          "$(names_in "$T/ok")" some
+expect "self-test: ... and so does an Agent tool wrapped onto a line start"          "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:2:'
 # p0f-48.m2 round 1 (High 1): after bold, italics, brackets, quotes, a comma, as a label: still the tool
 for line in 'Spawn the reviewer with the **Agent tool**.' 'Spawn the reviewer with the *Agent tool*.' 'Dispatch reviewers (Agent tool).' \
   'Spawn it with "Agent tool".' 'Reviewers run in parallel, Agent tool or not.' 'Agent tool: spawn one reviewer per card.' \
   '- Agent tool: spawn one reviewer per card.' '1. Agent tool to spawn the reviewer.' '## Agent tool: spawn' '| Agent tool: spawn | x |' \
   'Use the Agent tool' 'Dispatch via Agent tool' 'Dispatch with the `Agent` tool.' 'Use the Agent tool:' 'Read it. Then use Agent tools.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 # p0f-48.m2.f1: the report prints the line as written, with its line number
 printf 'Fine.\nRead it. Agent tools differ. Use the Agent tool.\n' > "$T/ok/factory/agents/y.md"
@@ -189,7 +205,7 @@ for line in 'Use the Agent Tool here.' '## Agent Tool' 'Use the AGENT TOOL here.
   'Use the _Agent tool_ here.' 'Use the `agent` **tool** here.' 'Use the **AGENT TOOL** here.' \
   "Use the Agent${NBSP}tool here." 'Use the Agent  tool here.' "Use the Agent${TAB}tool here." 'Use the Agent-tool here.' 'Use the Agent - Tool here.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 for line in 'The Agent tool_use loop is not meant.' 'The Agent Toolkit is not meant.' 'A non-Agent Tool reads it.' 'Agent | Tool'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
@@ -207,7 +223,7 @@ for line in 'Use the "Agent" tool here.' "Use the 'Agent' tool here." "Use the $
   'Use the <b>Agent</b> tool here.' 'Use the <em>Agent</em> <code>tool</code> here.' 'Use the [Agent](x) tool here.' 'Use the [Agent](../a/b.md) tool here.' \
   'Use the ~~Agent~~ tool here.' 'Use the (Agent) tool here.' 'Use the {Agent} tool here.' 'Use the Agent<br>tool here.' 'Use the "Agent tool" here.' '<Agent tool name> is not an inline tag.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 # p0f-48.m4 AC2: any Unicode space, dash or zero-width character, or an entity, between the words
 ZW="$(printf '\342\200\213')"; ENDASH="$(printf '\342\200\223')"; EMDASH="$(printf '\342\200\224')"; NBHY="$(printf '\342\200\221')"
@@ -216,7 +232,7 @@ for line in 'Use the Agent&nbsp;tool here.' "Use the Agent${ZW}tool here." "Use 
   "Use the Agent${ENDASH}tool here." "Use the Agent ${EMDASH} tool here." "Use the Agent${NBHY}tool here." "Use the Agent${THIN}tool here." \
   "Use the Agent${NNBSP}tool here." "Use the Agent${IDEO}tool here." "Use the Agent${BOM}tool here." 'Use the Agent&#160;tool here.' 'Use the Agent&ndash;tool here.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 for line in 'Use the "agent" tool here.' 'See [Agent](x) and the tool.' 'Agent (tool-use) is not meant.' '| Agent | Tool |'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
@@ -225,33 +241,33 @@ done
 printf 'Use the %sAgent%s tool here.\n' "$LQ" "$RQ" > "$T/ok/factory/agents/y.md"
 expect "self-test: the report prints a curly-quoted line as written" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:1:Use the ${LQ}Agent${RQ} tool here." ] || echo "report was: $(names_in "$T/ok")")" none
 printf 'Fine.\377 Use the Agent tool.\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: a file that is not UTF-8 is reported, not skipped" "$(names_in "$T/ok")" some
+expect "self-test: a file that is not UTF-8 is reported, not skipped" "$(names_in "$T/ok")" 'only:/factory/agents/y\.md: could not be read as UTF-8, so nothing was checked in it'
 printf 'Fine.\377 Nothing to see here.\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: ... even when it holds no name"                "$(names_in "$T/ok")" some
+expect "self-test: ... even when it holds no name"                "$(names_in "$T/ok")" 'only:/factory/agents/y\.md: could not be read as UTF-8, so nothing was checked in it'
 # p0f-48.m2 AC4: a backticked name is the tool in any case
 for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 printf 'Use the agent tool to dispatch a reviewer.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: ... but plain lowercase wording passes"        "$(names_in "$T/ok")" none
 # p0f-48.m2 AC5: a name written straight after a URL, past a pipe or a backtick, is still found
 for line in '\|https://x.y/a\|AskUserQuestion\|' 'See https://x.y/docs`AskUserQuestion`' '| https://x.y/a|TodoWrite |'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 done
 # a link whose path holds the name is not a use of the tool; the same line with a real use is
 printf 'Docs: (https://code.claude.com/docs/en/sub-agents, https://x.y/skills).\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: a name only inside a URL passes"                "$(names_in "$T/ok")" none
 printf 'Spawn a sub-agent (https://code.claude.com/docs/en/sub-agents).\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: a name beside a URL still fails"                "$(names_in "$T/ok")" some
+expect "self-test: a name beside a URL still fails"                "$(names_in "$T/ok")" 'only:/factory/agents/y\.md:1:'
 printf 'Use Agent tool to dispatch, in Claude Code.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: a bare Agent tool on a Claude Code line passes" "$(names_in "$T/ok")" none
 rm "$T/ok/factory/agents/y.md"
 # p0f-48 AC3: the check counts the files it read, and fails when it read none
 expect "self-test: a repo with files reports a count of 3"         "$([ "$(count_files "$T/sp ace/ok")" = 3 ] || echo "count was $(count_files "$T/sp ace/ok")")" none
 mkdir -p "$T/empty"
-expect "self-test: a repo with no files read fails"                "$(names_in "$T/empty")" some
+expect "self-test: a repo with no files read fails"                "$(names_in "$T/empty")" 'only:: read no rule files, so nothing was checked$'
 
 # --- the real repos ---------------------------------------------------------------
 if [ $# -eq 0 ]; then
