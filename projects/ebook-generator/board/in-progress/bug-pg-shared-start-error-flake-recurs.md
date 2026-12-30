@@ -61,10 +61,48 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Test first: the race is reproduced deterministically, by injecting the timing (the owner's write and exit, the peer's start time and reads), not by repeating runs. The new test fails on the current `test/helpers/pg.ts` and is committed before the fix. The root cause (which suspect, or another) is named on the card with that evidence.
-- [ ] AC2 — The race is fixed in whichever file holds it (the helper, the test's staging, or both). The original test `Low 1 (flake)` is not weakened: it still checks `could not start` and that the run folder is removed.
+- [x] AC1 — Test first: the race is reproduced deterministically, by injecting the timing (the owner's write and exit, the peer's start time and reads), not by repeating runs. The new test fails on the current `test/helpers/pg.ts` and is committed before the fix. The root cause (which suspect, or another) is named on the card with that evidence.
+
+  **Reproduced, suspect 1.** Commit `a75aec5` (before the fix) adds `Low 1 (flake, late peer)`: the staging of `Low 1 (flake)`
+  (`peerRace`'s gate on the owner's rename, the waiter's first read answering "not there"), now in `stagedPeer(late)`, with one
+  timing injected: the peer is spawned only once the owner has failed and written its error's `at` (`lock/error.tmp` parses,
+  its rename still held by the gate) and `Date.now()` has passed that `at`. So the peer's `startedAt` is later than `at` on every
+  machine, which load made happen by chance on CI. Red on the old helper 3 of 3, with CI's own symptom:
+  `AssertionError [ERR_ASSERTION]: the call answered: postgres://postgres:postgres@localhost:26507/t_83698_1_w458dj`.
+  Root cause: `ensureCluster` took `lock/error` as its call's only when `failure.at >= startedAt`, a comparison of two
+  processes' clocks that cannot order "the owner failed" against "this call saw the owner". An owner can fail, and stamp `at`,
+  before a peer's call begins and still be alive (writing its error) at the peer's first look. The peer then saw the owner gone
+  and an error "older than the call", ruled it stale (`failure !== null`), removed the run folder with its cause (the `data`
+  file) and started a second owner, which served it. Suspects 2 and 3 do not cause it: with the timing injected, the gate and
+  the waiter's hook run in the staged order (the test with the fix passes), and the other reads were not involved.
+- [x] AC2 — The race is fixed in whichever file holds it (the helper, the test's staging, or both). The original test `Low 1 (flake)` is not weakened: it still checks `could not start` and that the run folder is removed.
+
+  **Fixed in the helper**, commit `46b7688`: the owner writes its pid into the error (`{ at, owner, message }`), and
+  `ensureCluster` keeps the owners the call saw alive (`lock/pid` read and alive) or started itself; an error written by one of
+  them is the call's, whatever its `at`. The `at >= startedAt` rule stays, for an owner that started and failed between two of
+  the call's looks. `Low 1 (flake)` keeps its three checks (`could not start`, `left === false`, `gone(runDir)`); its staging
+  moved, unchanged, into `stagedPeer(false)`. Both Low 1 tests green.
 - [ ] AC3 — `test/pg-shared.test.ts` passes 50 runs in a row under load (for example several copies of the file, or a CPU burner, running at once on this Mac, AI keys emptied; the load method is recorded), every run exit 0 and the test count the same each time. `npx tsc --noEmit` exits 0. Full suite: the GitHub run URL for the branch head, Success.
-- [ ] AC4 — The handoff log names the root cause, not the symptom, and says why `p6-f02-shared-test-postgres.m3-start-fails-flake` passed its own 10 of 10 and still let this through.
+
+  **Met for this card's race; not met for the whole file, because of another test's flake (filed).** Head `46b7688`,
+  `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 test/pg-shared.test.ts`, AI keys emptied, 60 runs
+  one after another. Load: 4 CPU burners (`node -e 'for(;;){}'`) started by the series, running during every run, on top of
+  the other sessions' work on this 12-core Mac; between runs the burners were paused (SIGSTOP) until the 1-minute load was 30
+  or less (coordinator's rule), then resumed. 1-minute load before a run 17.6 to 30.9, after one 17.6 to 75.9. Results: the
+  test count was 28 in all 60 runs; both `Low 1 (flake)` tests passed in all 60; 57 runs exit 0 (runs 11 to 55 in a row: 45);
+  runs 2, 10 and 56 exit 1, each time only `High 1: a file whose runner was SIGKILLed before its first startTestPg ...`,
+  `timed out waiting for the orphaned second test to answer` after ~40.5 s. That test reads no code this card changed (its
+  orphan throws "runner is gone" at `ensureCluster`'s first check, before any `lock/` file is read) and failed the same way
+  before this card (`board/done/p6-f08-01-download-link-tests.md` handoff log, 2026-12-30); it is out of this card's scope
+  ("any other test of the file that did not fail"), so it is filed as `bug-pg-shared-orphan-runner-flake`, not fixed. A
+  first series, stopped after 2 runs (both exit 0) to add the SIGSTOP pause, is not counted.
+  `npx tsc --noEmit` exit 0. Locally also `test/metering.test.ts`, `test/content-policy-refused-topics.test.ts`,
+  `test/db.test.ts` (3 of the helper's users): 19 of 19. Full suite: GitHub run
+  https://github.com/kindimelokids/ebook-app/actions/runs/52841287750 (head `46b7688`), Success: tests 1223, pass 1103,
+  fail 0, skipped 120.
+- [x] AC4 — The handoff log names the root cause, not the symptom, and says why `p6-f02-shared-test-postgres.m3-start-fails-flake` passed its own 10 of 10 and still let this through.
+
+  See the handoff log line of 2026-12-31 (root cause, and why 10 of 10 let it through).
 
 ## Files to load
 
@@ -84,7 +122,63 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-31, 0 items fixed.
+- Note on the block below: it ran with `--runner` a wrapper that, on the coordinator's word (local runs: the card's tests and
+  a sample of 3 helper users, CI the rest), ran `test/pg-shared.test.ts` (28 of 28), `test/metering.test.ts`,
+  `test/content-policy-refused-topics.test.ts` and `test/db.test.ts` for real, and printed "NOT RUN LOCALLY" with exit 0 for
+  the other 22 files, so their "pass" there is CI's: run https://github.com/kindimelokids/ebook-app/actions/runs/52841287750,
+  Success at `46b7688`. A reviewer's own `pre-review.sh --tests` runs all 26.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review bug-pg-shared-start-error-flake-recurs at `46b7688` (base `1f02336`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 26 file(s), 26 pass, 0 fail: `test/ai-text-metering.test.ts` pass, `test/billing.test.ts` pass, `test/catalog.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/db.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/images.test.ts` pass, `test/instrumentation.test.ts` pass, `test/jobs.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/metering.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/pg-shared.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/start-up-database.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/pg-shared.test.ts` `Low 1 (flake, late peer)` (`stagedPeer(true)`), commit `a75aec5`: red 3 of 3 on the old helper, `the call answered: postgres://...` | yes |
+  | AC2 | `test/helpers/pg.ts` `ensureCluster` `seen` + the owner's pid in `lock/error`, commit `46b7688`; `Low 1 (flake)` and `Low 1 (flake, late peer)` green | yes |
+  | AC3 | 60 runs under load (see AC3): 28 tests each time, both Low 1 tests 60 of 60, 57 of 60 exit 0, 3 failures all `High 1` (filed `bug-pg-shared-orphan-runner-flake`); `tsc` 0; CI 52841287750 Success | partly: no 50 in a row for the whole file |
+  | AC4 | handoff log, 2026-12-31 implementer line | yes |
+
+  ```
+  pre-review bug-pg-shared-start-error-flake-recurs: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-36/bug-pg-shared-start-error-flake-recurs
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 26 test file(s) are this card's: test/ai-text-metering.test.ts test/billing.test.ts test/catalog.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/db.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/images.test.ts test/instrumentation.test.ts test/jobs.test.ts test/library-download-local.test.ts test/library.test.ts test/metering.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/pg-shared.test.ts test/start-up-database-app.test.ts test/start-up-database.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-quote/catalog-quote.test.ts tests/f02-quote/price-held.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/ai-text-metering.test.ts
+  PASS (t) test/billing.test.ts
+  PASS (t) test/catalog.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/db.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/images.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/jobs.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/metering.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/pg-shared.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review bug-pg-shared-start-error-flake-recurs: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -96,3 +190,17 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
 
 - 2026-12-31: filed on the coordinator's word; evidence read from the GitHub API (jobs and check-run annotations, unauthenticated). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851 (implementer): branch `card/bug-pg-shared-start-error-flake-recurs`, failing
+  test `a75aec5`, fix `46b7688`, pushed; CI run 52841287750 Success. **Root cause** (suspect 1): `ensureCluster` decided whether
+  an error in `lock/error` was its call's by comparing the owner's clock stamp `at` with its own `startedAt`. That cannot order
+  the two events that matter: an owner can fail, and stamp `at`, before a peer's call begins, yet still be alive (finishing its
+  error) when the peer first looks. The peer then sees the owner gone and an error "from before this call", rules the folder
+  stale, removes it with the cause of the failure, and a second owner serves it. Fixed by tying the error to its owner (its pid
+  in the error) and to the owners the call itself saw alive or started. **Why the earlier card's 10 of 10 let it through:** its
+  `Low 1 (flake)` test staged the reads (the peer's "not there" and the gated rename) but left the peer's start time to chance.
+  On a quiet Mac the peer (a node start and the helper's import) began its call before the owner had run initdb and failed,
+  so `at >= startedAt` held every time; 10 runs there only ever sampled that order. The other order needs a slow peer, which
+  CI's load produced once. The new test injects that order. AC3: the whole file 57 of 60 exit 0 under load, the 3 failures
+  all `High 1` (a different, earlier flake, filed as `bug-pg-shared-orphan-runner-flake`), so AC3's "50 in a row" for the
+  whole file is not met: the coordinator decides whether that test's card must close first.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `46b7688`: OK, all checks passed; the card's tests 26 pass, 0 fail; review tier light (effort medium).
