@@ -186,6 +186,7 @@ Notes:
 - `pre-review.sh --tests` 20/20 files; writer-how-to 39/39; CI run 52813778139 success on 83b6017.
 - Scripts kept: /private/tmp/claude-501/s/911132847170/scratchpad/f0503-r2-scripts
 ````
+- Closure: Passed (round 2 `VERDICT: PASS`, two Mediums, one Low), 2026-12-31. All three filed as one follow-up card, `todo/p6-f05-03-write-how-to-book.m1-step-guards.md`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--tested 83b6017`) as `dc41b31` on the app's master, branch head `83b6017`. coordinator 2026-12-31: narrow merge suite (`npx tsc --noEmit` and `test/writer-how-to.test.ts`, `test/writer.test.ts`, `test/writer-case.test.ts`, `test/book-model.test.ts`, 196 of 196); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52813778139 (`83b6017`, Success).
 
 - Round 2: pending
 
