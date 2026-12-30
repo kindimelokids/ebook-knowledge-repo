@@ -4,7 +4,7 @@ title: "refused-topics test: check the whole list after a row is added"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/content-policy-refused-topics.test.ts]
 depends_on: [p6-f02-05b-refused-topics-read]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T15:20:43+0530
 branch: card/p6-f02-05b-refused-topics-read.m1-gathered
 created: 2026-12-29
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05b-refused-topics-read.m1-gathered — refused-topics test: check the whole list after a row is added
@@ -74,3 +76,4 @@ shared by about 12 parallel agents' Postgres starts) and the rest are tests that
 - 2026-12-29 implementer: filed from `p6-f02-05b-refused-topics-read` round 1 finding 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: claimed.
 - 2026-12-30 implementer: test-only change on `card/p6-f02-05b-refused-topics-read.m1-gathered` (3a6dbae, one commit; the failing-first proof is the slice(0, 4) mutant, which the old test passed per round 1). Two earlier full runs hung on Chrome-driven tests (explore, order-form-app) under host load; I stopped those test processes with SIGTERM.
+- 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: released to review/ (round 1). built; test only, mutant slice(0,4) fails it; tsc clean; full suite failures are shm exhaustion
