@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m1-gathered
 title: "chain.sh and the claim guard: main-branch typo, exit-code table, module list, test strength, dangling parent"
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/standards/claim-protocol.md, factory/INDEX.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 milestone: side
@@ -14,6 +14,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:33:00+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-61-claim-respects-open-chains.m1-gathered — chain.sh and the claim guard: Mediums of round 1
@@ -157,3 +159,4 @@ own refspec. Results in the handoff log. Line numbers are at the commit that rel
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC12 appended (coordinator's instruction; first real chain merge, p6-f02-01).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: done, AC1-AC12 (AC3 shown already stated in `task-card.md:102`; AC5 by writing the rule; AC12 by p0f-26…m2's text choice). `/bin/bash` 3.2: `tests/chain.sh` 195 ok, 0 failures (27 failures before the fix); `tests/worktree-base.sh` 26 ok, 0 failures; `tests/pre-review.sh` 222 ok, 0 failures (both read `chain_main`). Mutations on scratch copies: MUT_M1 (no `--prune`) 4 failures, MUT_M2 ("split-code chain" dropped) 5, MUT_M3 (clone's own refspec) 9. Not run, by the coordinator's instruction (other cards edit them): `tests/board-scripts.sh`, `tests/merge-card.sh`; `chain_fetch`, which `release.sh --ci` uses, is unchanged. Filed `p0f-61-claim-respects-open-chains.m2-split-code-cards-text` for the standard's text. Next: `reviewer-code`.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). AC1-AC12 done; tests/chain.sh 195 ok 0 failures; next reviewer-code
