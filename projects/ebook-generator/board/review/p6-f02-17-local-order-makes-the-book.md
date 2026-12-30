@@ -159,6 +159,7 @@ OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
   - Local-only gate: on a scratch copy I removed the `APP_MODE` refusal and the row lock (`for update`) in `orders.ts`. The tests "AC2: in any mode but local" and "AC1: two asks at once" then both failed, so they really guard those lines. The stand-in AI refusal is in `orders` (an `orders` instance built without naming its text AI is treated as on the stand-in), and an outcome the stand-in computed is checked again. The order is accepted, its book made and its job started and enqueued in one transaction (the enqueue goes through the caller's db), and the all-or-nothing test confirms it. Asking again for the same order starts nothing more.
   - Migration 002 only adds columns. I found no removed DB constraint in the card's diff or in the merge, and orders migration 001 never had a constraint on `state`. AC4 behaves as required: another user's order or an unknown id gives 404, a visitor is sent to sign in, and the user's own open order goes to `/new?order=<id>`.
   ````
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `c969741` on the app's master (suite 887: 783 pass, 104 skip, 0 fail). Findings 1-5 → `todo/p6-f02-17-local-order-makes-the-book.m1-gathered.md`.
 
 ## Handoff log
 
@@ -184,3 +185,4 @@ OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
   its attempt deps throw (`inTheWorker`), as `generation` has no start-and-status-only facade. Residual: no real
   DeepSeek or Typst run was made (the owner's end-to-end run).
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer): round 1 PASS; findings 1-5 seeded as `p6-f02-17-local-order-makes-the-book.m1-gathered` (with the note that the map's `orders` row is the architect's); merged as `c969741` (887 tests, 783 pass, 0 fail, 104 skipped); closed.
