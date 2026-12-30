@@ -4,7 +4,7 @@ title: "The map and ADR 0002 catch up with generation's own steps: generation_st
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker, p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T22:07:01+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.m1-gathered — The map and ADR 0002 catch up with generation's steps
@@ -163,3 +165,4 @@ Existing test changed: "with no regeneration left to spend" now writes a 4,000-w
   For the coordinator: `p6-f05-09-attempt-makes-every-type` (line 35) and `plans/feature-05-book-types.md` still say "a resumable
   `jobs.step`": it does not exist; that card's steps are `generation`'s own (`store.ts` `step`). `known-issues-architecture-part3.md`
   finding 5 (Low, `jobs_steps` in Owns) is now done by this edit. `p6-f03-04-compose-course-book.m2-module-map-row` is done here: the coordinator closes it.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
