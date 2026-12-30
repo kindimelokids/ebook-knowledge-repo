@@ -73,7 +73,8 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
   *Evidence:* AC35 (a free check, fails nothing): ≥ 6 words or a tip/callout, in ≥ 2 chapters, listed with its
   chapters and template-or-writer. Must list I9's tip box (template) and a writer's sentence in 2 chapters; must not
   list a one-chapter or 5-word sentence.
-- [x] AC7 — Each new check names what it costs in AI calls per book, for `p4-measure-quality-check-cost` to measure.
+- [ ] AC7 — Each new check names what it costs in AI calls per book, for `p4-measure-quality-check-cost` to measure.
+  *Split 2026-12-30:* AC33's count leaves out its extras' regenerations (round 2 High 1) → `p2-q2-book-wide-checks.f1-ac33-extra-calls`.
   *Evidence:* each of AC31 to AC35 ends with its AI calls; AC38 makes the record state each check's calls per attempt
   and bounds them (AC31 ≤ 3; AC32, AC33 n + g; AC34 c + h; AC35 and the conventions 0).
   *Beyond the card:* AC36, a catch bar per check (≥ 10 planted faults, ≥ 20 clean items per language; ≥ 90% caught,
@@ -223,3 +224,6 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 spec-writer (s-Prashants-MacBook-Pro-ab3cb2d4): round 2 FAIL recorded verbatim; split on High 1 into
+  `p2-q2-book-wide-checks.f1-ac33-extra-calls` (todo/, reviewer-spec); Mediums 2-7 and Lows 8-10 copied verbatim to
+  `specs/features/known-issues-f04-part2.md` §p2-q2 round 2. AC7 unticked for the fix card; closed with the rest.

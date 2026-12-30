@@ -1,13 +1,14 @@
 ---
 id: p2-q2-book-wide-checks.f1-ac33-extra-calls
-title: Fix surviving finding — ac33-extra-calls
+title: "Fix surviving finding — ac33-extra-calls: AC38 counts, per check, the regenerations of every part that check can fail"
 phase: 2
 agent: spec-writer
+reviewer: reviewer-spec
 status: todo
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-q2-book-wide-checks
 depth: 1
 source: review of p2-q2-book-wide-checks round 2, 2026-12-30
@@ -31,26 +32,48 @@ branch:
 
 ## The finding, verbatim
 
-Paste the reviewer's row and its concrete failure from `p2-q2-book-wide-checks`'s round-2 verdict,
-**unedited**. Rewriting it is how a finding becomes a different, easier problem.
+From `p2-q2-book-wide-checks`'s round-2 verdict (2026-12-30, a fresh `reviewer-spec`, FAIL), unedited:
 
-> <finding, verbatim>
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-04-validator-book-wide.md:74-81 (AC33: fails "the part holding the promise", "AI calls: as AC32"), :72-73, :113-114 (AC38: g = "the chapter regenerations made after that check first ran") | Round 1's High 1 is only partly fixed. AC33 can fail an extra, because it checks "the chapter and its extras" and fails "the part holding the promise". feature-04:33 makes each extra (MCQs, QnA, tips, worksheet, checklist) a *part* separate from the chapter. AC18 re-runs the checks after the extra is regenerated, so AC33 makes another call. But AC33's calls ("as AC32") and AC38's g count only chapter regenerations. The counting is therefore still inconsistent across AC31-AC34: AC34's h counts part regenerations, while AC33's g leaves out the parts AC33 itself can fail. | A 10-chapter book, none previewed. AC33 fails chapter 4's worksheet ("Practice problems" heading with none). The worksheet is regenerated once and passes. AC33 has made 10 + 1 = 11 calls, but its cap is n + g = 10 + 0 = 10, so a test written to AC38 fails this correct run. If instead the builder keeps to the cap, it skips the re-check and delivers a worksheet AC33 never passed, which breaks AC37. `p4-measure-quality-check-cost` would budget against a bound that is too low. The same happens when AC34 fails a QnA part and AC33 re-checks the new QnA. |
 
 ## Reproduction
 
-```sh
-<the exact command or steps that show the defect>
+A spec card: the reproduction is a reading of the spec against the finding's case.
+
+```text
+1. Open projects/ebook-generator/specs/features/feature-04-validator-book-wide.md.
+2. Take a 10-chapter book, none previewed. AC33 fails chapter 4's worksheet (a "Practice problems" heading with
+   no problem); the worksheet is regenerated once (feature-04 AC18) and passes.
+3. Count AC33's calls: 10 (one per chapter) + 1 (the re-check of the regenerated worksheet) = 11.
+4. Read AC38's cap for AC33: n + g, g = "the chapter regenerations made after that check first ran" = 0. Cap = 10.
 ```
 
-Observed 2026-12-30: <what happens>
+Observed 2026-12-30: 11 calls against a cap of 10, so a test written to AC38 fails a correct run, or a builder kept to
+the cap skips the re-check and breaks AC37. The same when AC34 fails a QnA part and AC33 re-checks the new QnA.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+Direction owner-delegated 2026-12-30: recommended option (the coordinator); record it as a decision row of the
+book-wide file (D18) with the options weighed.
+
+- [ ] AC1 — Given the reproduction's book, when AC38's caps are read, then AC33's cap is 10 + 1 = 11: AC38 counts,
+  per check, the regenerations of every part that check can fail or re-checks (for AC33 the chapter and each of its
+  extras), each counted as often as it was regenerated (at most 2 under feature-04 AC18).
+- [ ] AC2 — The class: every count across AC31 to AC34 (AC31's r, AC32's and AC33's g, AC34's h, the paid check with
+  AI) uses that one counting rule, stated once in AC38; each check's "AI calls" line agrees with it. The card lists
+  each count it checked and what it found.
+- [ ] AC3 — The run order AC31 → AC32 → AC33 → AC34 is stated, and AC38's worked case is recomputed under it (the
+  round 1 case, chapter 7 regenerated twice by AC32, and the reproduction's worksheet case), each with its numbers.
+- [ ] AC4 — Fold, if they fit the 300-line limit, round 2's Mediums 2, 3 and 4 (in
+  `known-issues-f04-part2.md` §p2-q2 round 2): the order (AC3 here); whether a chapter's regeneration re-solves its
+  unchanged MCQs and numericals (recommended: no, AC34 re-runs only when its MCQ or QnA part is regenerated); a
+  regenerated previewed part is no longer previewed and is checked like any part (feature-04 AC7, X9). A folded
+  Medium is marked so in that list; one not folded stays there with a line why on this card.
+- [ ] AC5 — A regression check: the reproduction, re-read against the edited file, gives a cap at or above the calls
+  a correct run makes; and a run that skips the worksheet's re-check is named as breaking AC37.
+- [ ] AC6 — Every file stays within 300 lines with its INDEX; `specs/INDEX.md` counts are corrected.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,20 +82,24 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/agents/spec-writer.md` | role (the author is a general-purpose agent working as spec-writer) |
+| `projects/ebook-generator/specs/features/feature-04-validator-book-wide.md` AC31 to AC38, D16, D17 | the defect |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` §A (AC7), §D (AC18) | parts, regeneration, X9 |
+| `projects/ebook-generator/specs/features/known-issues-f04-part2.md` §p2-q2 round 2 | Mediums 2-4 to fold |
 | `projects/ebook-generator/board/done/p2-q2-book-wide-checks.md` | the parent's round-2 verdict |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- Round 2's Mediums 5-7 and Lows 8-10 → `known-issues-f04-part2.md`; SPEC and GLOSSARY terms (round 1 M8) → there too.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/high.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `high`
+- Reviewer agent: `reviewer-spec`, Opus 5.5 at `high`. Author: a general-purpose agent with the `spec-writer` role, Opus 5.5 at `high`.
 - Round 1: pending — **not** a reviewer who graded either round of `p2-q2-book-wide-checks`
 - Round 2: pending — fresh
 
