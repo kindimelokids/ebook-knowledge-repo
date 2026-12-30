@@ -4,7 +4,7 @@ title: "Local order: owner check inside orders.order, web generation, translate=
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders, ebook-app/src/app/composition.ts, ebook-app/src/app/orders, ebook-app/test/orders-local-make.test.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T14:31:49+0530
 branch: card/p6-f02-17-local-order-makes-the-book.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-17-local-order-makes-the-book.m1-gathered — Local order: review leftovers
@@ -126,3 +128,4 @@ Branch `card/p6-f02-17-local-order-makes-the-book.m1-gathered`, head `0b091c1` (
   - Module map (architect's, with the sync noted in the card): `orders.order(orderId)` is now `order(orderId, {userId})`; the web's `app` composition
     returns `generation: {start, status}`.
   - AC3 rule: a `translate="no"` token passes only with `=`, `_` or `/`, or as a dotfile; a name with only a `-` or a `.` inside (`e-book`) is read.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). ready for review round 1
