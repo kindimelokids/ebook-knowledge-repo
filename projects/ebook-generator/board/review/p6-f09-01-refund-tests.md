@@ -4,7 +4,7 @@ title: "Failing tests: a refund decided in the caller's transaction is issued on
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-30T14:30:38+0530
 branch: card/p6-f09-01-refund-tests
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f09-01-refund-tests — Failing tests: a refund decided in the caller's transaction is issued once, outside it, and ends refunded or with the owner
@@ -104,3 +106,4 @@ set-up instead of inventing one. The suite is written against this plan's §Bill
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: suite written on `card/p6-f09-01-refund-tests` (app `3d444f8`): `ebook-app/tests/f09-refund/`, 9 test files, `support.ts`, `VERIFY.md` (fixtures, invariants, output contract, settled interfaces: the fake provider's refund surface, the schedule slot, the `owner-alert.<reason>` words key). Run, from `ebook-app` (local Postgres 17 started by `test/helpers/pg.ts`, embedded-postgres; no key, no network): `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f09-refund/*.test.ts'`. Expected now: 56 tests, 0 pass, 56 fail, about 2 minutes; failures by message: 38 "the fake provider has no script(op, paymentId, answers)… refunds on the fake are p6-f09-03's", 9 "billing has no billing.refund(paymentId)… (p6-f09-03 makes this pass)" (one of them inside the ten-callers answer list), 3 "the fake provider has no setPayment(…)", 3 "table billing_refunds does not exist… (p6-f09-03…)", 1 "the queue billing.refunds was not created… (p6-f09-03)", 1 "billing registered no schedule with cron */10 * * * * (p6-f09-04)", 1 "billing has no billing.payments({refundRows: 'owner'})… (p6-f09-04…)". Tests of 04 and 05 fail first on 03's absence; after 03 they fail on their own card's call. `tsc --noEmit` clean; `npm run build` n/a (no app code).
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: **outside this card's modules, for the coordinator**: `tests/PENDING` needs the line `tests/f09-refund  p6-f09-03-refund-decided-and-issued p6-f09-04-refund-sweep-and-stop p6-f09-05-owner-resolves-refund` before this branch merges, or `npm test` on master fails on this suite. The card's `modules:` holds only `ebook-app/tests/f09-refund` (unlike `p6-f03-08`, which also declared `ebook-app/tests/PENDING`), so it was not added here.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: full `npm test` on the branch (no `tests/PENDING` line for this suite): 943 tests, 781 pass, 57 fail, 2 cancelled, 103 skipped; 56 of the failures are this suite's, as expected; the other failure (`test/worker-entry.test.ts` AC4 SIGTERM) and the 2 cancelled (`test/render.test.ts`, 60 s timeouts) are outside this card: re-run alone, worker-entry passed and render's two were cancelled at 60 s again (67 tests, 0 fail, 2 cancelled; render.test.ts asks for RENDER_TYPST_PATH and RENDER_FONT_DIR). `pre-review.sh`: all checks pass. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). 
