@@ -4,7 +4,7 @@ title: "The map, its surface and account deletion name eraseStrayFiles and the s
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T19:05:17+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-02-first-version-in-library.m3-docs — The documents name eraseStrayFiles and the stray row's user
@@ -106,3 +108,4 @@ module-map-surface.md 93, account-deletion.md 286.
   coordinator asked for on that card could not be appended; this card's AC3 carries it into the document that card will be planned from. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (architect): three edits made against ebook-app `17a0a77` (Pre-flight); released to review/ (round 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). three doc edits against ebook-app 17a0a77
