@@ -4,12 +4,15 @@ title: "Start-up that does not depend on the working folder or orders' internals
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/instrumentation.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/server.ts, ebook-app/test/server-helper.test.ts, ebook-app/test/start-up-database-app.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-17-local-order-makes-the-book]
 milestone: side
 repo: ebook-app
 created: 2026-12-29
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-30T23:19:12+0530
+branch: card/p6-f02-05a-order-draft-kept.m1-gathered
 ---
 
 # p6-f02-05a-order-draft-kept.m1-gathered — Start-up robustness gathered from round 1
@@ -64,3 +67,4 @@ that card's §Review, plus the edge-runtime warnings that `p6-f02-migrations-pat
 - 2026-12-29: written from `p6-f02-05a-order-draft-kept` round 1, Mediums 2-4, and the edge-warnings note of `p6-f02-migrations-path-bundles`. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `orders` (after `p6-f03-17` on `src/instrumentation.ts`), so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
