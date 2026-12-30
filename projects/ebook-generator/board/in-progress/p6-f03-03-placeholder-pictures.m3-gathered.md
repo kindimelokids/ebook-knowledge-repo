@@ -55,7 +55,29 @@ Source: review of `p6-f03-03-placeholder-pictures.m2-gathered` round 1 (PASS), L
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed (owner-delegated 2026-12-30: recommended option).
+
+Branch `card/p6-f03-03-placeholder-pictures.m3-gathered`, head `4c8583d419e3e84b11ee5aee20ea80dfc2a40ec9` (tests commit first, failing on the old code: `a\u000Bb` was refused; then the code commit).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1: white space between the drawn words is not checked, only the words are; `'a\u000Bb'` and `'a\u000Cb'` are drawn; the m1 test that expected `'a\u000Cb'` refused is changed | `draw.ts` `drawnText` now returns `trim().split(/\s+/).slice(0, 8).join(' ')`, the same value `overlaySvg` draws (it now calls `drawnText`, one source). `test/images.test.ts`: new test "a vertical tab or form feed between the drawn words ... the picture is made" covers `a\u000Bb`, `a\u000Cb`, `a \u000B\u000C b c`, failed before the code change (`false !== true`); `description: 'a\u000Cb'` removed from the refused list. NUL anywhere, control characters inside a word, and the place and reference name checks are unchanged and still pass. `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 test/images.test.ts`: tests 23, pass 23, fail 0. `npx tsc --noEmit`: no output. | yes |
+| Out of scope: NUL check on the whole description stays | `undrawable` line unchanged; `AC2` test "a NUL anywhere still does" passes | yes |
+
+Full suite (tsc, npm test, build): GitHub Actions run 48 on head 4c8583d, Success: https://github.com/kindimelokids/ebook-app/actions/runs/52773474599
+
+pre-review.sh output:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-03-placeholder-pictures.m3-gathered: all checks passed
+```
+
+`tests/PENDING` names no line for this card or for `tests/` suites it touches, so nothing to remove.
 
 ## Review
 
@@ -66,3 +88,4 @@ Source: review of `p6-f03-03-placeholder-pictures.m2-gathered` round 1 (PASS), L
 
 - 2026-12-30 coordinator: filed from `p6-f03-03-placeholder-pictures.m2-gathered` round 1 (PASS) Low 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-30 implementer: tests committed first (failing), then `draw.ts`; head 4c8583d419e3e84b11ee5aee20ea80dfc2a40ec9; CI run 48 Success (https://github.com/kindimelokids/ebook-app/actions/runs/52773474599); released to review (owner-delegated 2026-12-30: recommended option).
