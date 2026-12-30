@@ -4,7 +4,7 @@ title: "The router check reads a CLAUDE.md in a subfolder, or the script header 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-51-router-check-other-claude-files]
 milestone: side
@@ -113,3 +113,4 @@ Notes:
   the exact-name limit (a lowercase `claude.md` is not read). AC2: `AGENTS.md` §Never names the subfolder
   files. AC3: every file in `factory/scripts/tests/` passes under /bin/bash 3.2 (any-tool.sh 158 ok, 0 FAIL).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). subfolder CLAUDE.md / CLAUDE.local.md now checked; 16 new self-tests, all tests/*.sh 0 FAIL under bash 3.2
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS
