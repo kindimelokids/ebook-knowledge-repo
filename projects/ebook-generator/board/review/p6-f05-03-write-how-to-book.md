@@ -143,7 +143,27 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/howto-plan.ts:56 (with :47-59) | The plan gives every chapter whole pages and sets its target to fill them exactly to the last line. Page-fit's committed plan does not do this: it keeps half a page per chapter as room for the chapter's partly filled last page (`fit.py` `WordsBook.plan`: `words = (per_ch - opener - extras - 0.5) * wpp`). Each chapter starts a new page, so any overrun at all adds a whole page to that chapter. The plan therefore aims at about N+1 plus one page for every second chapter, not at N+1 (AC2). | **Same book in page-fit:** 120 pages, every extra, 15 chapters. Page-fit planned 4,680 step words and its exact writer rendered **122 pages** (`ac2_renders.csv`). This card plans **5,619** words for the same book, 939 more (≈0.5 page × 15), so it would render about 129, past N+2. **Rounding alone:** at exactly 126 words a page, a chapter given 8 pages with no extras gets round(719×1.26)=906 words, which is 8.0005 pages, so 9. With no extras, N=24 → 28 and N=300 → 339 pages. **Small layout noise:** with each chapter off by ±0.1 page, the mean is 128 pages at N=120 and 320 at N=300, outside N to N+2 in 100% of 2,000 runs. The fit loop (`-08`, `-09`) must then take this off with renders and paid chapter rewrites, on top of the +75% writer bias from plan Risk 2. |
+| 2 | High | test/writer-how-to.test.ts:241-247 | The test is named "an English chapter for a Hindi book is refused naming its running text". It only checks that the re-ask contains `/is not in Hindi/`. The English chapter in that test also has English step titles, so it is refused under "step titles" either way. No test fails when the Hindi check on running text is broken (AC1: "the Hindi book's running text is in Devanagari"). | Mutant: I deleted the `'running text'` group from `howToGroups` (checks.ts:188). All 29 tests still pass. In that build, a Hindi chapter with Hindi titles and English achieve, steps, mistakes and check is accepted. The code on the branch does refuse this today (my probe: "the running text is not in Hindi"). The missing guard is the defect, so I rated it High rather than the Critical default. |
+| 3 | Medium | test/writer-how-to.test.ts:331, :338-339 | The AC2 page test cannot see a plan that is too short. It rounds each chapter's pages up after a 0.05-page allowance, so a chapter can be up to about 0.95 page short and still count as on target. It also only tries no extras and every extra. | Two mutants survive all 29 tests: `FIVE_PARTS_WORDS = 0` (every target 107 words short) and `hasKey = mcqs` (a book with only QnA plans no answer-key pages). |
+| 4 | Medium | src/modules/writer/checks.ts:188 | "What you need" is judged inside the one running-text group, so an English list there is outweighed by the Hindi around it. | My probe: a Hindi chapter whose `needs` is four English lines ("A fifteen millimetre spanner", ...) and the rest Hindi gets `languageProblem` = null. The Hindi book would print an English "What you need" list. |
+| 5 | Medium | src/modules/writer/checks.ts:193 | `numberedStep` also flags step titles that start with a quantity. | "10-minute soak", "24-hour cure", "1.5 litres of water" and "3-way valve: open it" are all refused as numbered. Each one costs a paid re-ask, and if all three calls do it the chapter fails as `invalid-answer` with nothing kept. |
+
+Notes:
+- Full tier; tests first (294a6da fails all 29 on behaviour); 252 related tests pass; CI run 97 Success. The ENOTEMPTY on 95d10b1 is a Chrome-profile `rmSync` flake outside this card.
+- Course and case byte-identical over 4,140 captured requests (only the picture-book `unsupported` text differs).
+- Plan sweep: never over K, never null, at least 2 steps a chapter; reaches N+1 only with a 0.01-page allowance (finding 1).
+- Retries bounded at 3 and metered; no key leaked; step schema keeps only title, text, figureDescription; diff only in declared modules.
+- Mutants: 18 applied, 14 killed, 4 survived (findings 2 and 3).
+- Scripts kept for the author: /private/tmp/claude-501/s/911132847170/scratchpad/f0503-scripts
+````
 
 ## Handoff log
 
