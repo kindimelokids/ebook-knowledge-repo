@@ -155,6 +155,8 @@ Notes:
 ````
 
 - Follow-up cards (review-loop.md §Follow-up cards): Medium 1 → `p6-f05-02-shared-front-pages.m1-theme-contract`; Medium 2 → `p4-render-time-remeasured`.
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52760088712
+- Closure: Passed (round 1, `VERDICT: PASS`, two Mediums filed as follow-up cards `p6-f05-02-shared-front-pages.m1-theme-contract` and `p4-render-time-remeasured`). Merged to ebook-app master at `7c6cd1d174ed41eb22b0f8f2023d0a8a293c8a26` (`merge-card.sh`, `npm ci --offline`, AI keys empty, suite `npx tsc --noEmit` + `test/layout.test.ts` 38/38).
 
 ## Handoff log
 
@@ -164,3 +166,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c (implementer): built on `card/p6-f05-02-shared-front-pages` (pushed, head `8a087de`; tests `6497a03` first and failing, code `8a087de`). `layout` gains `front-matter.ts`: `composeBook(content, format, theme, pictures, body)` and the `Theme`, `Kit`, `Body` types; `themes/course.ts` exports `course: Theme`; the Course template is `composeBook` with the course theme and its body. `modules:` gained `ebook-app/test/layout.test.ts` and `ebook-app/test/render.test.ts`, the existing test files this card edits (map §Files no module owns (b); no card in flight holds either). Next: `p6-f05-04`, `-06`, `-07` call `composeBook` with their own theme and body. Released to review, not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). author work complete: head 8a087de, GitHub run 52760088712 success
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: round 1 PASS recorded with its two Mediums as follow-up cards; merged at `7c6cd1d`; closed to done, branch and worktree cleaned.
