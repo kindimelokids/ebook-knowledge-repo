@@ -158,6 +158,8 @@ Notes:
 
 Round 1 follow-ups (coordinator 2026-12-30): Low 4 folded (coordinator exception to rule 6): an empty or blank `photoDescription` is refused and asked again, test first (`e6df70b` test, `a6351e9` fix). Mediums 1-3 filed verbatim as `todo/p6-f05-01-write-case-book.m1-key-pages-by-kind`, `.m2-case-titles-held`, `.m3-per-part-language`. Low 5 noted on `todo/p6-f05-09-attempt-makes-every-type.md`.
 
+- Closure: Passed (round 1 `VERDICT: PASS`, three Mediums, two Lows), 2026-12-30. Low 4 folded (coordinator exception to rule 6); Mediums 1-3 filed as follow-up cards; Low 5 noted on `p6-f05-09`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `63f1493` on the app's master, branch head `746b531`. coordinator 2026-12-30: narrow merge suite (`npx tsc --noEmit` and `test/writer-case.test.ts`, `test/writer.test.ts`, `test/book-model.test.ts`, 157 of 157); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52804272900 (`746b531`, Success).
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
