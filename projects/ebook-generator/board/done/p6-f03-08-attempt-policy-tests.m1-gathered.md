@@ -4,7 +4,7 @@ title: "Plan f03: timers' concurrency, event times as ISO strings, the stage rul
 phase: 6
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/known-issues-plans-part2.md, ebook-app/tests/f03-generation]
 depends_on: []
 milestone: C
@@ -130,3 +130,4 @@ Closure: Passed. Findings 1-5 to `plans/known-issues-plans-part2.md`.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, closing; coordinator decision, owner-delegated 2026-12-30: recommended option): `modules:` gains `plans/known-issues-plans.md` (at 300 lines, only read) and the new `plans/known-issues-plans-part2.md`, which holds round 1's findings 1-5 verbatim (rule 6; a product-document card). `plans/INDEX.md` row 13 added. `known-issues-rule.sh` ok; review-loop §Finding every list's `find ... -name 'known-issues-*.md'` returns the new file (21 lists now). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (closing): coordinator 2026-12-30: doc-only diff, narrow merge suite under host load. The full suite timed out at load about 850 (10 load failures in unrelated suites, no result); the kept merge worktree was removed with `git worktree remove`, and `merge-card.sh --suite 'npx tsc --noEmit'` merged `card/p6-f03-08-attempt-policy-tests.m1-gathered` (VERIFY.md only, `2cdc955`) into app master as `0e2152b8`.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS; findings to known-issues-plans-part2
