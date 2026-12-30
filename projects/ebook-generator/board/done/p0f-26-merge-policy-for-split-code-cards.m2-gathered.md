@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m2-gathered
 title: "Split code cards, text gaps after the m1 review: stale split.sh text, merge-first fallback, one card at a time on the claim path, snippet, exit 1, citing search"
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/standards/review-loop.md, factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: [p0f-62-chain-guard-script-gaps, p0f-46-quoted-markers-and-kept-copies]
 milestone: side
@@ -144,3 +144,4 @@ Closure: Passed. Findings 1-3 and 5-7 to `p0f-26-merge-policy-for-split-code-car
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done: AC1-AC10 in the four documents and standards/INDEX.md counts; pre-flight filled. Next: reviewer-spec. AC10 recorded as owner-delegated 2026-12-30, recommended option (weighed: the script counting the asking card, which belongs to `p0f-61…m1-gathered`; the text fix taken). Owed outside this card's modules: a HANDOFF §Decisions row for AC10 ("the last chain card merges its own branch after checking it holds `--tip`"; source `p0f-26…m2-gathered` AC10).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to done/. round 1 PASS; mediums+lows to .m3-gathered
