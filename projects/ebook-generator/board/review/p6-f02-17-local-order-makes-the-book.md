@@ -4,7 +4,7 @@ title: "In local mode, make the book of a complete order with no payment, and fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally, p6-f02-18-author-name-on-the-form]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-30T12:22:36+0530
 branch: card/p6-f02-17-local-order-makes-the-book
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-17-local-order-makes-the-book — Local mode: order, book made, ready or failed
@@ -163,3 +165,4 @@ OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
   appears after a press once (`pressAppeared`). The web's `generation` is built with `start`/`status` only used:
   its attempt deps throw (`inTheWorker`), as `generation` has no start-and-status-only facade. Residual: no real
   DeepSeek or Typst run was made (the owner's end-to-end run).
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
