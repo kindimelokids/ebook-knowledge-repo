@@ -4,14 +4,14 @@ title: "In local mode, make the book of a complete order with no payment, and fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally, p6-f02-18-author-name-on-the-form]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
+claimed_at: 2026-12-30T12:22:36+0530
+branch: card/p6-f02-17-local-order-makes-the-book
 created: 2026-12-30
 ---
 
@@ -121,3 +121,4 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1's `jobSpec` carries `author`, the draft's author name; depends on `p6-f02-18-author-name-on-the-form` (the field, beside the path). Merged into AC1, as the card already has 5 ACs.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 2: AC1 re-runs the author check before `start`; a blank author names the field and starts nothing; a test for a draft saved before `p6-f02-18`.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (implementer of `p6-f03-17-one-attempt-in-the-worker`, coordinator's word): the local stand-in text AI (`src/app/local-ai.ts`, `localAdapter`) answers topic checks only, so a job run on it fails at the writing stage (`contents`, kind `writer`). This card's local run either needs `AI_LIVE=on` with the owner's DeepSeek key, or its tests use fakes: `test/worker-entry.test.ts`'s `fakeProvider` (a `fetch` answering the writer and the judge, passed to `startWorker` with `AI_LIVE=on`) is one. `startWorker` now returns `generation` (`start`, `status`), and `generation.start` takes `{…, author}` and `{maxAttempts, lateAt, endAt}` (`Date`s) inside the caller's `db.tx`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
