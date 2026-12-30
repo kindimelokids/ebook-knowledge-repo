@@ -3,7 +3,7 @@ id: risk-006-operator-pseudocode-heads.f1-marked-code
 title: "Fix risk-006 round 2 Highs 1-2 by marked code: the model puts code in backticks and the check drops only what is marked"
 phase: 6
 agent: implementer
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T20:30:34+0530
 branch: card/risk-006-operator-pseudocode-heads.f1-marked-code
+review_round: 1
+review_lines: 1
 ---
 
 # risk-006-operator-pseudocode-heads.f1-marked-code — marked code: the model marks its code, the check stops guessing
@@ -142,3 +144,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: Highs 1-2 verbatim, reproduction, the marked-code approach and its ACs (coordinator direction, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: branch at the chain tip (507826e). Built test-first on the marked-code approach. Decisions (owner-delegated 2026-12-30: recommended option): in a worksheet and MCQs no other rule applies outside the marks, so Excel's formula and ALL-CAPS rules no longer leave anything out there (the prompt names `=SUM(A1:A5)`; the earlier Excel MCQ test now marks its function names); a text wholly marked counts whole only where prose goes, and a group with nothing outside its marks counts whole; the re-ask names the rule only for those two groups. Residual risks: a model that marks English as code in an item or option is trusted (the approach); a JS template literal's own backticks split a span (`const s = `hi``); a model that ignores the rule costs a re-ask, now one it can meet; outline and back cover are not asked to mark and are not unmarked. Likely also closes `risk-006-operator-pseudocode-heads.m1-js-and-plain-lines` (its lines, marked, are in this card's tests) and `.f2-code-in-extras.m1-gathered` findings 4-5 (marked strings and comments are dropped). node_modules cloned from another worktree. Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). marked code: model marks code in backticks, check drops only marks; 445 tests green locally; check-base ok
