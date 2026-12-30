@@ -38,7 +38,7 @@ All three draw the same 38 screens and tick the same 184 user actions in [screen
 |---|---|---|
 | ![A07 direction 1](compare/a07-d1.jpg) | ![A07 direction 2](compare/a07-d2.jpg) | ![A07 direction 3](compare/a07-d3.jpg) |
 
-Direction 1 is one long page of eight numbered cards with a live book cover on the right; direction 2 splits the form into wizard pages (this is the last, "complete and checked: on to the price"); direction 3 is a form beside a "This order" summary pane. Files: [d1](app/direction-1/a07-order-form.html), [d2](app/direction-2/a07-order-form.html), [d3](app/direction-3/a07-order-form.html).
+Direction 1 is one long page of nine numbered cards with a live book cover on the right; direction 2 splits the form into wizard pages (this is the last, "complete and checked: on to the price"); direction 3 is a form beside a "This order" summary pane. Files: [d1](app/direction-1/a07-order-form.html), [d2](app/direction-2/a07-order-form.html), [d3](app/direction-3/a07-order-form.html).
 
 ### A10 Order progress (Success)
 
@@ -78,7 +78,7 @@ Direction 1 shows editable prices, packs and plan with one "Save the changes". D
 |---|---|---|
 | ![A07 Urdu direction 1](compare/a07-urdu-d1.jpg) | ![A07 Urdu direction 2](compare/a07-urdu-d2.jpg) | ![A07 Urdu direction 3](compare/a07-urdu-d3.jpg) |
 
-Each direction mirrors the whole frame; numbers and the English topic stay left to right. The Urdu wording is the designers' own and has not had a native reader (see [Known open items](#known-open-items)).
+Each direction mirrors the whole frame; numbers and the English topic stay left to right. The Urdu wording is the designers' own and has not had a native reader (see [Known open items](#known-open-items)). The owner chose core first on 2026-12-23: English and Hindi launch first, so Urdu is not in the core launch, and a native reader checks Urdu before Urdu ships (HANDOFF §Decisions, 2026-12-23).
 
 ### Direction 2 on a phone (the only direction that draws one)
 
@@ -92,7 +92,7 @@ Each line can be checked in the file named. State counts come from each directio
 
 | Check | Direction 1, Calm studio | Direction 2, Friendly workshop | Direction 3, Pro dashboard |
 |---|---|---|---|
-| Phone layout | None drawn: "one desktop width only; a phone layout is not drawn in this card" (INDEX, choices). | A "Phone" section in all 38 files (`id="s-phone"`), with a bottom navigation bar. B12's pack fields clipped on a phone at round 2; the fix was on `p3-06...m1`, now done. | None drawn. The only phone view is the phone-only account variant on A05 (SMS in place of email). |
+| Phone layout | None drawn: "one desktop width only; a phone layout is not drawn in this card" (INDEX, choices). | A "Phone" section in all 38 files (`id="s-phone"`), with a bottom navigation bar. B12's pack fields clipped on a phone at round 2; the fix was on `p3-06...m1`, now done. | None drawn. A phone-only account (signed up with a phone number, so SMS takes the place of email) is a kind of account, not a phone-sized view; it is drawn on A05 (#s-phone), A18 (#s-sms) and B06 (#s-pack, a pack receipt). |
 | Dense tables and admin lists | Airy: one row of part links under the top bar, wide inputs (B12 above), so long lists run to long pages. | Cards and padded rows; a teal strip of parts under the title. | Densest: 13 px type, 28 px controls, tables with status chips; A11 above shows six books, a failed order, three versions and a preview on one screen; admin keeps the sidebar. |
 | Urdu (files with a right-to-left view) | A07, A09, A11, A12, B20 (5 files). | A05, A07, A09, A11, A12, A14, B01, B07, B20 (9 files). | A05, A06, A07, A08, A09, A11, A12, A14, B20 (9 files). In B20's Urdu view the sidebar, headings and buttons are in Urdu (f12 AC5; direction-3 INDEX, choices). |
 | Hindi (sections with Hindi text, counted from the files; Hindi book titles and the language-picker names are not counted) | App in Hindi: A07 (#s7) and A03 Success (#s6). Hindi SMS: A10 (#s9), B06 (#s7), B09 (#s7). Typed in Hindi: A16 (#s4, #s7). Hindi translations: B20 (#s3). | App in Hindi: A03 (#s-lang), A07 (#s-hindi), B08 (#s-hindi, with the request typed in Hindi). Typed in Hindi: A16 (#s-typed). Hindi translations: B20 (#s-progress, #s-phone). | App in Hindi: A01 (#s-hindi), A07 (#s-hindi), A08 (#s-hindi). Typed in Hindi: A16, B08 (#s-hindi). Hindi translations: B20 (#s-progress). |
@@ -112,7 +112,7 @@ Each row is one card and its follow-ups. "R1" and "R2" are review rounds; a High
 | p3-03 D2 Part A | R1 FAIL (5 High, 3 Medium, 3 Low); R2 PASS (1 Medium, 1 Low) | `.m1` PASS (2 Low) | Non-0-9 digits in Urdu views; order record and reopen-report paths; no refunded order in the library |
 | p3-06 D2 Part B | R1 FAIL (2 High, 7 Medium, 2 Low); R2 FAIL (2 High, 2 Medium, 1 Low), both Highs split | `.f1-rewrite-window-failure` PASS (1 Medium, 2 Low); `.f2-save-packs` R1 FAIL (1 High, 2 Medium), R2 PASS (2 Medium, 1 Low); `.m1` R1 FAIL (1 High, 4 Low), R2 PASS (1 Medium); `.m2-round-1-lows` todo | Refund and rewrite-credit rules on B09 and B15; B12 had no save for packs (now has) |
 | p3-04 D3 Part A | R1 FAIL (3 High, 3 Medium, 3 Low); R2 FAIL (1 High, 2 Medium, 5 Low), High split | `.f1-reopen-check-report` PASS (1 Low); `.m1` PASS (1 Medium) | Upload controls and editor parts missing; reopening a check report |
-| p3-07 D3 Part B | R1 FAIL (1 High, 7 Medium, 3 Low); R2 PASS (1 Medium, 1 Low) | `.m1` PASS (6 Medium, 4 Low); `.m2-sample-agreement` PASS (6 Medium, 4 Low); `.m3-sample-depth` todo | B20: only one of 27 wordings was editable; sample figures disagreeing |
+| p3-07 D3 Part B | R1 FAIL (1 High, 7 Medium, 3 Low); R2 PASS (1 Medium, 1 Low) | `.m1` PASS (6 Medium, 4 Low); `.m2-sample-agreement` PASS (6 Medium, 4 Low); `.m3-sample-depth` todo | B20: only 9 of 27 wordings were editable (Medical's nine; 18 had no path); sample figures disagreeing |
 
 Plain reading, from the table: by round-1 count on the original cards, direction 2 had the most findings on Part A (11, against 6 and 9) and direction 1 the fewest on Part B (9, against 11 and 11). Directions 1 and 3 each had a High survive round 2 on Part A; direction 2 had two on Part B. Every one of those splits is now closed and passed. The sample-agreement cards of directions 1 and 3 each passed with Medium and Low findings about figures still disagreeing, and each led to a further card. Direction 1 is now on its fourth sample card (`p3-05...m4`, from `.m3`'s 13 findings) and direction 3 on its third (`p3-07...m3`). Counts measure what a reviewer found, not final quality.
 
@@ -153,7 +153,7 @@ For the theme approval: each theme is fixed to its book type, not chosen by the 
 | 2 | `p3-06-direction-2-money-admin-screens.m2-round-1-lows` | todo | 5 findings of `.m1`: its round-1 findings 2 to 5 (4 Low) plus round 2's Medium (B17 Chess for beginners against A11) |
 | 3 | `p3-07-direction-3-money-admin-screens.m3-sample-depth` | todo | 10 findings of `.m2-sample-agreement` (6 Medium, 4 Low): the sheet and script also cover each book's topic, versions, fix attempts, the overdue list and the full ledger (B16) |
 | Themes | `p3-12-indian-language-samples.m4-index-method` | todo | 1 Low: INDEX names the same gap method as the style spec |
-| This packet | `p3-13-design-gate-packet.m1-round-1-mediums` | todo | 5 findings (findings 4 to 8 of round 1) in compare.md |
+| This packet | `p3-13-design-gate-packet.m1-round-1-mediums` | review | 5 findings (findings 4 to 8 of round 1) in compare.md |
 | This packet | `p3-13-design-gate-packet.m2-round-2-mediums` | todo | 3 findings: native-reader item and Urdu caption (round 2), and a section id on direction 3's Hindi A16 (from `.f1`) |
 | Factory | `p0f-53-index-counts-leftovers` | todo | what `p0f-52` (done) left over |
 
@@ -163,7 +163,7 @@ Cards p3-08 to p3-11 have no open follow-up (their Medium and Low cards are in `
 
 **Other open items**
 
-1. **Hindi and Urdu wording needs a native reader.** The Hindi and Urdu text in the themes (indian-languages INDEX line 16), the Hindi and Urdu app screens, and direction 3's B20 translations in eight scripts are the designers' own. The owner decided (HANDOFF §Decisions, 2026-12-23) that a native reader checks Hindi before the core launch and Urdu before Urdu ships; the other six scripts are not covered by that decision.
+1. **Hindi and Urdu wording needs a native reader.** The Hindi and Urdu text in the themes (indian-languages INDEX line 16), the Hindi and Urdu app screens, and direction 3's B20 translations in eight scripts are the designers' own. The owner decided (HANDOFF §Decisions, 2026-12-23) that a native reader checks Hindi before the core launch and Urdu before Urdu ships; the other six scripts are not covered by that decision. Core first (same date) puts English and Hindi in the first launch, so the Hindi check comes first and the Urdu one later.
 2. **Extractable text is a known limit.** The Hindi and Urdu screen PDFs draw correctly (every page looked at), but the text macOS PDFKit extracts from them is wrong, and no extractor that honours `/ActualText` was available to test. Copying text or a screen reader may get wrong text (indian-languages INDEX, "Known limit: extractable text").
 3. **The Urdu back cover is not mirrored.** The barcode area stays at the lower right and the author goes to the lower left (`book-themes/indian-languages/style-spec.md` line 106). Whether a printer wants the barcode elsewhere on a right-bound book is UNVERIFIED.
 4. **A failed order shows its record on A10 (the authors' ruling).** f02 AC29 puts the order record wherever the user sees a book; f03 AC17 says what a failed order shows. Read together, A10's Fatal state shows the record beside what was returned. The spec does not say this in one place, so the owner may want to confirm it.
