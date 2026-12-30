@@ -244,3 +244,16 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `ff25f06`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): round 1 fixes at app `ff25f06` (CI run 52855860145 Success): High 1 (case tables as the Treatment row's numbered lines, a row a line; page-fit budget unchanged), High 2 (two-line long style for the band title, overflow mark on the bar), Medium 4 folded (alert row pinned); Mediums 3 and 5 filed as `p6-f05-04-lay-out-case-book.m1-hindi-caps-and-font-check`. Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 1 fixes
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| case-table-shape | `p6-f05-04-lay-out-case-book.f1-case-table-shape` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
