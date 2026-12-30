@@ -4,7 +4,7 @@ title: "Placeholder pictures: a description that cannot be drawn answers a typed
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/images, ebook-app/test/images.test.ts, ebook-app/test/images-picture.test.ts, ebook-app/test/images-settings.test.ts]
 depends_on: [p6-f03-03-placeholder-pictures]
 repo: ebook-app
@@ -128,3 +128,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: round 1 PASS. Coordinator exception to rule 6: folded Mediums 1 and 2. Failing tests first (place name `\u000B`, `\u000C`, reference name `\u0001`/`\u000B`, description `\u000C`), then `undrawable` checks the description, the place name and every reference name, and refuses `\v` and `\f` everywhere (branch head af51a59). The "white space is still drawn" test no longer includes `\v` and `\f`. Images tests 43 of 43, `tsc --noEmit` clean.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: Lows 3 and 4 filed as `p6-f03-03-placeholder-pictures.m2-gathered`.
 - coordinator 2026-12-30: narrow merge suite under host load (`npx tsc --noEmit` plus the three image test files, not the full `npm test`).
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to done/. round 1 PASS; M1-M2 folded; Lows to .m2-gathered
