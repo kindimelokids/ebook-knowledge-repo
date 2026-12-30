@@ -4,7 +4,7 @@ title: "pending-rule.sh: rename and merged-card blind spots, fetch that cannot s
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/pending-rule.sh, factory/agents/test-writer.md]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-999d211c
 claimed_at: 2026-12-31T01:37:50+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer.m2-gathered — the Lows of round 1 of `.m1-gathered`
@@ -72,3 +74,4 @@ Tests (/bin/bash 3.2): `pending-rule.sh` rc 0 (new self-tests written first; the
 
 - 2026-12-30 coordinator: seeded from round 1 Lows 3-6 of `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (PASS). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). 
