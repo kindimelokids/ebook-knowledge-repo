@@ -11,14 +11,27 @@ make_card in-progress c1 repo=ebook-app </dev/null
 # p0f-67 AC3: cards in review/ that release.sh --merge closes, or refuses to
 NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
 graded() { printf '## Review\n\n- Round 1: %s\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1" "$1"; }
-for c in rc1 rc-again rc-ci; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
+for c in rc1 rc-again rc-ci rc-ci-merged; do graded PASS | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1; done
 graded FAIL | make_card review rc-fail repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 graded PASS | make_card review rc-kr repo=knowledge-repo claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 make_card done rc-root repo=ebook-app </dev/null
 graded PASS | make_card review rc-chain repo=ebook-app parent=rc-root claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 build_sandbox
-MC="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
-[ -x "$MC" ] || abort "no executable merge-card.sh at $MC"
+MCR="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
+[ -x "$MCR" ] || abort "no executable merge-card.sh at $MCR"
+# m5: a narrower --suite needs the branch head's CI run. Most checks below are about the merge,
+# not CI, so they call $MC: merge-card.sh run with its own full suite, `npm test`, and an npm whose
+# `test` runs the command they give as --suite. $MCR is merge-card.sh itself, called as it is.
+MC="$TMP/mc"; mkdir -p "$TMP/suitebin"
+printf '#!/bin/sh\n[ "$1" = test ] && exec bash -c "$MC_SUITE"\nexit 0\n' > "$TMP/suitebin/npm"
+{ echo '#!/usr/bin/env bash'
+  echo 'args=()'
+  echo 'while [ $# -gt 0 ]; do'
+  echo '  if [ "$1" = --suite ] && [ $# -ge 2 ]; then export MC_SUITE="$2"; shift 2; else args+=("$1"); shift; fi'
+  echo 'done'
+  echo "[ -z \"\${MC_SUITE:-}\" ] || PATH='$TMP/suitebin':\$PATH"
+  echo "exec '$MCR' \${args[@]+\"\${args[@]}\"}"; } > "$MC"
+chmod +x "$TMP/suitebin/npm" "$MC"
 M="$TMP/ebook-app-wt/a/merge/c1"          # WT_ROOT/merge/<card-id>
 ORIGIN="$TMP/aorigin.git"; RIVAL="$TMP/rival"; DECOY="$TMP/decoy"
 export FACTORY_MERGE_INSTALL=: FACTORY_MERGE_JITTER=0
@@ -304,7 +317,7 @@ check "AC7 git fails unexpectedly after the worktree is made: exit 7" code 7 c1 
 check "  the kept worktree's path is printed"        bash -c "test -d '$M' && grep -qF '$M' '$TMP/out'"
 check "  nothing of ours is on origin"               lacks c1.txt
 check "AC7 the header lists exit 7 and the worktree remove run on the app repo" bash -c "
-  grep -q '^#   7 ' '$MC' && grep -q 'worktree add, worktree prune and worktree remove' '$MC'"
+  grep -q '^#   7 ' '$MCR' && grep -q 'worktree add, worktree prune and worktree remove' '$MCR'"
 check "AC7 the DoD lists exit 7"                     grep -qF '**7**' "$A/factory/standards/definition-of-done.md"
 
 # --- AC3: which branch is main -----------------------------------------------------------------
@@ -394,6 +407,58 @@ check "  before the suite ran"                        equal "$(runs)" 0
 check "  nothing pushed"                              nothing_pushed
 mkapp
 check "round 1 High 2 --tested with no commit: exit 1" code 1 c1 --tested nosuch
+
+# --- m5: merge-card.sh --suite narrows the merge suite only with the branch head's CI run ------------
+# gor <args>: merge-card.sh itself ($MCR), with the fake curl and npm, from the decoy repo
+gor() { local got=0; (cd "$DECOY" && PATH="$TMP/fakebin:$PATH" "$MCR" "$@") >"$TMP/out" 2>&1 || got=$?; return $got; }
+gorcode() { local want="$1" got=0; shift; gor "$@" || got=$?; [ "$got" -eq "$want" ]; }
+no_merge_wt() { test ! -e "$M"; }
+mkapp; mksuite 0; rival_push other.txt x; ORIGIN0="$(origin_master)"; OM0="$(g rev-parse refs/remotes/origin/master)"
+check "m5 AC2 --suite with no CI run: refused, exit 1"   gorcode 1 c1 --suite "$SUITE"
+check "  it says --suite needs --ci or --tested"         bash -c 'grep -qF -- "--ci <run-url>" "$1" && grep -qF -- "--tested" "$1"' _ "$TMP/out"
+check "  nothing fetched"                                equal "$OM0" "$(g rev-parse refs/remotes/origin/master)"
+check "  no merge worktree made"                         no_merge_wt
+check "  nothing ran"                                    equal "$(runs)" 0
+check "  nothing pushed"                                 nothing_pushed
+check "  the app and the caller are untouched"           untouched
+mkapp; mksuite 0; HEAD1="$(g rev-parse card/c1)"; ci_page "$(origin_master)" Success; rm -f "$TMP/curled"
+check "m5 AC2 --suite with a CI run of another commit: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL"
+check "  it read the run's page"                         grep -qF "$CIURL" "$TMP/curled"
+check "  it names the head it wanted"                    says "$HEAD1"
+check "  nothing ran"                                    equal "$(runs)" 0
+check "  nothing pushed"                                 nothing_pushed
+check "  no merge worktree made"                         no_merge_wt
+ci_page "$HEAD1" Failure
+check "m5 AC1 a CI run of the head that did not succeed: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL"
+check "  it says so"                                     says "Status Success"
+check "  nothing ran, nothing pushed"                    bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(runs)" "$ORIGIN0" "$(origin_master)"
+rm -f "$TMP/ci-page.html"
+check "m5 AC1 a run page it cannot read: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL"
+check "  it says so"                                     says "cannot read $CIURL"
+check "m5 AC1 --ci that is no Actions run: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "https://example.com/runs/1"
+check "  it says what it takes"                          says "actions/runs/<id>"
+ci_page "$HEAD1" Success
+check "m5 AC1 --ci and --tested together: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL" --tested "$HEAD1"
+check "  it says they exclude each other"                says "exclude each other"
+ci_page "$(origin_master)" Success
+check "m5 AC1 --ci without --suite is checked too: another commit's run, refused" gorcode 1 c1 --ci "$CIURL"
+check "  it names the head it wanted"                    says "$HEAD1"
+ci_page "$HEAD1" Success; rival_push other.txt x; ORIGIN0="$(origin_master)"
+check "m5 AC1 the head lacks main's latest commit: refused, exit 1" gorcode 1 c1 --suite "$SUITE" --ci "$CIURL"
+check "  it says so"                                     says "does not contain"
+check "  nothing ran, nothing pushed"                    bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(runs)" "$ORIGIN0" "$(origin_master)"
+mkapp; mksuite 0; HEAD1="$(g rev-parse card/c1)"; ci_page "$HEAD1" Success
+check "m5 AC2 --suite with the head's passing CI run: merged, exit 0" gorcode 0 c1 --suite "$SUITE" --ci "$CIURL"
+check "  merged"                                         origin_has c1.txt
+check "  the narrower suite ran once, and no npm"        bash -c '[ "$(cat "$1")" = x ]' _ "$TMP/ran"
+mkapp; mksuite 0 race.txt x; HEAD1="$(g rev-parse card/c1)"; ci_page "$HEAD1" Success
+check "m5 AC1 with --ci, main moved during the suite: the re-merge is another tree, exit 5" gorcode 5 c1 --suite "$SUITE" --ci "$CIURL"
+check "  it says why"                                    says "not the tree CI tested"
+check "  the card is not on origin"                      bash -c '! git --git-dir="$1" cat-file -e master:c1.txt 2>/dev/null' _ "$ORIGIN"
+mkapp; mksuite 0; go c1 --suite "$SUITE"; g fetch -q origin; rm -f "$TMP/ran"; ORIGIN0="$(origin_master)"; rm -f "$TMP/result"
+check "m5 AC1 --suite with no CI run on a card already merged: exit 0, nothing ran" gorcode 0 c1 --suite "$SUITE" --result "$TMP/result"
+check "  it says so, and nothing ran or was pushed"      bash -c 'grep -q "already merged" "$1" && [ "$2" = 0 ] && [ "$3" = "$4" ]' _ "$TMP/out" "$(runs)" "$ORIGIN0" "$(origin_master)"
+check "  the result names the merge already made"        equal "$(cut -d' ' -f2- "$TMP/result" 2>/dev/null)" "master already"
 
 # mkcard <id>: a branch card/<id> on origin and in the app repo, adding <id>.txt to master's tip
 mkcard() {
@@ -485,6 +550,12 @@ check "  merged"                                      origin_has rc-ci.txt
 check "  the closure names the suite that ran"        bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`$2\` on the merge result"' _ "$RCI" "$SUITE"
 check "  ... and the CI run"                          bash -c 'grep "^- Closure:" "$1" | grep -qF "$2"' _ "$RCI" "$CIURL"
 check "  ... and never says the full suite ran on the merge" bash -c '! grep -q "the full suite on the merge result" "$1" && ! grep -q "the full suite (" "$1"' _ "$RCI"
+
+mkapp; mksuite 0; mkcard rc-ci-merged; HEADCI="$(g rev-parse card/rc-ci-merged)"; go rc-ci-merged --suite "$SUITE"; rm -f "$TMP/ran"
+ci_page "$HEADCI" Success; ORIGIN0="$(origin_master)"
+check "m5 AC1 release.sh --merge --ci --suite on a card already merged: exit 0" relcode 0 rc-ci-merged done --merge --suite "$SUITE" --ci "$CIURL"
+check "  nothing ran, nothing pushed"                    bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(runs)" "$ORIGIN0" "$(origin_master)"
+check "  the card is in done/"                           in_col "$A" done rc-ci-merged
 
 # --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
 CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
