@@ -150,3 +150,16 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix; Low 2 folded (coordinator exception to rule 6)
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 FAIL (High 1, Low 2) fixed as in the round 2 pre-flight; Low 2 folded on the coordinator's word (exception to rule 6). Depth 2: a round 2 FAIL ends in `split.sh --accept`. Released to review/ for round 2; not merged (the chain merges at this card's closure, `chain.sh --may-merge`).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 High 1 fixed, Low 2 folded; 465 tests green locally; check-base ok
+
+## Review — round 2 outcome: ACCEPTED LIMITATION
+
+VERDICT: FAIL (round 2) at decomposition depth 2. Further splitting was
+judged not to help, so the surviving finding was **accepted and recorded**
+rather than parked. This card is closed; the work proceeds.
+
+| Surviving finding | Recorded as |
+|---|---|
+| operator-pseudocode-heads | `risk-*-operator-pseudocode-heads` in `todo/` |
+
+See standards/review-loop.md#depth-guard. On a code card the chain's passed scope stays off main until the `risk-` card passes.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
