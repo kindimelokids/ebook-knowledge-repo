@@ -199,3 +199,16 @@ Notes:
   database `now()`, case (a) points to the stop-to-start window, a judge call before its fingerprint is `untested
   judge`. ADR at 300 lines. Sent to review round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 1 fix: C4 works under H2 and H3 (hash-keyed probes with TTL, beats by DB now()); Lows 2-4 folded
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| stale-fingerprint | `p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
