@@ -8,16 +8,25 @@
 #   --ungraded            leaving review/: nobody graded this round, so give it back; needs -m
 #   --claimed-as <name>   release your own card under the exact name in claimed_by
 #   --merge               done/ only, a code card whose round has VERDICT: PASS: first merge
-#                         card/<id> with merge-card.sh (the card's one full-suite run, on the
+#                         card/<id> with merge-card.sh (the full suite again, on the
 #                         merge result), then write the closure line with the merge commit
 #                         in its Review section and release, in one knowledge-repo commit.
 #                         Never a split-code chain card (split-code-cards.md) or a split or
 #                         accepted closure, whose branches do not merge this way. A merge that
 #                         fails releases nothing and exits with merge-card.sh's code
 #                         (1, or 4-7: definition-of-done.md, Merging in your own worktree)
-#   --suite '<command>'   with --merge: the suite merge-card.sh runs (default `npm test`)
+#   --suite '<command>'   with --merge and --ci: the suite merge-card.sh runs instead of the full
+#                         one (default `npm test`). Only a full suite that passed in CI on the
+#                         very commit merged may stand in for the full one on the merge result
+#   --ci <run-url>        with --merge: the GitHub Actions run of the full suite on card/<id>'s
+#                         head. Before anything merges it reads the run's page (curl, no login)
+#                         and refuses unless it shows Success for that exact commit and the
+#                         head contains origin's main; with --suite, merge-card.sh --tested then
+#                         refuses a merge that is not that commit's tree. The closure line names the
+#                         suite that ran on the merge result and this run
 #   in-progress -> review       author work complete, awaiting a reviewer
-#   review      -> in-progress  round-1 FAIL; author fixes Critical/High. Refused once
+#   review      -> in-progress  round-1 FAIL, or a merge that failed after a round-1 PASS:
+#                               the author fixes it for round 2. Refused once
 #                               both rounds are graded: split instead
 #   review      -> done         PASS, split or accepted limitation recorded on the card
 #   in-progress|review -> blocked   EXTERNAL dependency only (--external); never a
@@ -133,9 +142,9 @@ $KR_PUSH_ERR"
   exit 0
 fi
 
-[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name] [--merge [--suite cmd]]"
+[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name] [--merge [--ci run-url [--suite cmd]]]"
 ID="$1"; DEST="$2"; shift 2
-NOTE=""; FORCE_STALE=0; EXTERNAL=0; UNGRADED=0; CLAIMED_AS=""; MERGE=0; SUITE=""
+NOTE=""; FORCE_STALE=0; EXTERNAL=0; UNGRADED=0; CLAIMED_AS=""; MERGE=0; SUITE=""; CI=""
 while [ $# -gt 0 ]; do
   case "$1" in
     -m) [ $# -ge 2 ] || die "-m needs a note: -m \"why\""; NOTE="$2"; shift 2 ;;
@@ -146,6 +155,7 @@ while [ $# -gt 0 ]; do
       CLAIMED_AS="$2"; shift 2 ;;
     --merge) MERGE=1; shift ;;
     --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command: --suite 'npm test'"; SUITE="$2"; shift 2 ;;
+    --ci) [ $# -ge 2 ] && [ -n "$2" ] || die "--ci needs the URL of the branch head's CI run"; CI="$2"; shift 2 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -154,7 +164,13 @@ done
   card under its earlier name, the second breaks somebody else's old claim"
 case "$DEST" in todo|in-progress|review|blocked|done) ;; *) die "destination must be todo|in-progress|review|blocked|done" ;; esac
 [ "$MERGE" -eq 0 ] || [ "$DEST" = done ] || die "--merge merges a card that passed review, on its way to done/ (not $DEST/)"
-[ -z "$SUITE" ] || [ "$MERGE" -eq 1 ] || die "--suite is the suite of --merge's merge: release.sh $ID done --merge --suite '<command>'"
+[ -z "$SUITE" ] || [ "$MERGE" -eq 1 ] || die "--suite is the suite of --merge's merge: release.sh $ID done --merge --ci <run-url> --suite '<command>'"
+[ -z "$CI" ] || [ "$MERGE" -eq 1 ] || die "--ci is the CI run of --merge's branch: release.sh $ID done --merge --ci <run-url>"
+[ -z "$SUITE" ] || [ -n "$CI" ] || die "--suite runs less than the full suite on the merge result, so it needs --ci <run-url>:
+  the GitHub Actions run whose full suite passed on card/$ID's head (definition-of-done.md, Merging).
+  Without it, leave out --suite: the full suite runs on the merge result."
+case "$CI" in ""|https://github.com/*/*/actions/runs/[0-9]*) ;;
+  *) die "--ci takes a GitHub Actions run URL, https://github.com/<owner>/<repo>/actions/runs/<id>, not '$CI'" ;; esac
 
 SESSION="$(session_id)"
 STALE_HOURS="$(env_int FACTORY_STALE_HOURS 24 0)"
@@ -332,14 +348,39 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   require_committed_output "$ID" "$src"
 fi
 
+# --ci: the run must be of the very commit to merge and show Success, and that commit must contain
+# origin's main, so that the merge result is the tree CI passed (merge-card.sh --tested holds it so
+# through any re-merge). A card already on main merges nothing and runs nothing: no check.
+CI_HEAD=""
+if [ -n "$CI" ]; then
+  chain_fetch
+  CI_HEAD="$(app_git rev-parse -q --verify "card/$ID^{commit}" 2>/dev/null)" || die "--ci: no branch card/$ID in $APP_ROOT"
+  ci_main="$(chain_main)" || die "--ci: cannot tell the app's main branch; set FACTORY_APP_MAIN"
+  if app_git merge-base --is-ancestor "$CI_HEAD" "$ci_main"; then
+    CI_HEAD=""
+  else
+    app_git merge-base --is-ancestor "$ci_main" "$CI_HEAD" || die "card/$ID ($CI_HEAD) does not contain $ci_main: CI tested it without main's latest commits; nothing merged.
+  Merge $ci_main into card/$ID, push, wait for that head's CI run to show Success, then run this again with its URL."
+    page="$(curl -fsSL --max-time 60 "$CI" 2>/dev/null)" || die "--ci: cannot read $CI (curl failed); nothing merged. Check the URL, or try again."
+    shas="$(printf '%s\n' "$page" | grep -oE '/commit/[0-9a-f]{40}' | sed 's|^/commit/||' | sort -u | tr '\n' ' ' || true)"
+    [ "$shas" = "$CI_HEAD " ] || die "the CI run $CI is of commit ${shas:-(none on its page)}, not card/$ID's head $CI_HEAD; nothing merged.
+  Give the run of that head: https://github.com/<owner>/<repo>/actions?query=branch%3Acard%2F$ID"
+    printf '%s\n' "$page" | tr '\n\t' '  ' | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep 'Status Success' >/dev/null \
+      || die "the CI run $CI does not show Status Success: it is still running, or did not pass; nothing merged.
+  Wait for it to pass, or fix card/$ID, push, and give the new run."
+  fi
+fi
+
 # --merge: merge first. Nothing on the board has changed yet, so a failure leaves nothing to undo.
 MERGED=""
 if [ "$MERGE" -eq 1 ]; then
   rfile="$(mktemp)"
-  say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"
-  rc=0
-  if [ -n "$SUITE" ]; then "$LIB_DIR/merge-card.sh" "$ID" --suite "$SUITE" --result "$rfile" || rc=$?
-  else "$LIB_DIR/merge-card.sh" "$ID" --result "$rfile" || rc=$?; fi
+  if [ -n "$SUITE" ]; then say "merging card/$ID with merge-card.sh: \`$SUITE\` runs on the merge result; CI ran the full suite on its head"
+  else say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"; fi
+  set -- "$ID" --result "$rfile"
+  [ -z "$SUITE" ] || set -- "$@" --suite "$SUITE"
+  [ -z "$CI_HEAD" ] || [ -z "$SUITE" ] || set -- "$@" --tested "$CI_HEAD"    # only a narrower suite leans on CI
+  rc=0; "$LIB_DIR/merge-card.sh" "$@" || rc=$?
   MERGED="$(cat "$rfile")"; rm -f "$rfile"
   if [ "$rc" -ne 0 ] || [ -z "$MERGED" ]; then
     printf 'FAIL %s\n' "merge-card.sh exited $rc, so card '$ID' was not released and stays in $col/.
@@ -348,7 +389,16 @@ if [ "$MERGE" -eq 1 ]; then
     [ "$rc" -ne 0 ] || rc=1
     exit "$rc"
   fi
-  MERGED_SHORT="$(app_git rev-parse --short "${MERGED%% *}")"
+  read -r MERGED_AT MERGED_MAIN MERGED_HOW <<<"$MERGED"
+  MERGED_SHORT="$(app_git rev-parse --short "$MERGED_AT")"
+  # the closure says what ran on the merge result, and never more
+  if [ "$MERGED_HOW" = already ]; then
+    MERGED_RAN="Already merged as \`$MERGED_SHORT\` on the app's $MERGED_MAIN when \`release.sh --merge\` ran, so no suite ran (\`merge-card.sh\`)"
+  elif [ -n "$SUITE" ]; then
+    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran \`$SUITE\` on the merge result, and the full suite passed in CI on the branch head, the same tree ($CI)"
+  else
+    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran the full suite (\`npm test\`) on the merge result${CI:+, and CI passed the branch head ($CI)}"
+  fi
 fi
 
 dst="$BOARD/$DEST/$ID.md"
@@ -369,7 +419,7 @@ Not graded: $NOTE
 A verdict that comes later is no round. Paste it below this line as input for the next one."
 fi
 if [ -n "$MERGED" ]; then                     # the closure, in the commit that closes the card
-  insert_after "$dst" "$(card_verdicts "$dst" end)" "- Closure: Passed (round $rounds, \`VERDICT: PASS\`), $(today). Merged by \`release.sh --merge\` (\`merge-card.sh\`, the full suite on the merge result) as \`$MERGED_SHORT\` on the app's ${MERGED#* }."
+  insert_after "$dst" "$(card_verdicts "$dst" end)" "- Closure: Passed (round $rounds, \`VERDICT: PASS\`), $(today). $MERGED_RAN."
 fi
 if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""
@@ -383,7 +433,7 @@ else
   what="released to $DEST/"
   [ "$DEST" != "review" ] || what="$what (round $rounds)"
   [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
-  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on ${MERGED#* } (merge-card.sh)"
+  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on $MERGED_MAIN (merge-card.sh)"
   handoff_append "$dst" "$what. ${NOTE:-}"
 fi
 

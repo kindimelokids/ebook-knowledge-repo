@@ -232,9 +232,13 @@ if [ "$RUN" -eq 1 ]; then
 fi
 
 # The review tier (review-loop.md, Review depth): set by paths and size, not by the author.
+# Light is the exception: any word or module below makes it full. The words are this
+# project's own for money, deletion, access and secrets; the modules are always full,
+# whatever the words. Light needs none of them and at most LIGHT_MAX_LINES source lines.
 lc() { tr '[:upper:]' '[:lower:]'; }
-XHIGH_RE='(^|[^a-z])(pay|pays|paid|payments?|refunds?|refunded|refunding|billing|metering|delet[a-z]*|erase[sd]?|purge[sd]?)([^a-z]|$)'
-FULL_RE='(^|[^a-z])(auth|authn|authz|authenticat[a-z]*|authori[sz][a-z]*|login|logout|sign-?in|passwords?|sessions?|accounts?|migrat[a-z]*)([^a-z]|$)|\.sql$|(^|/)db(/|$)'
+XHIGH_RE='(^|[^a-z])(pay|pays|paid|payments?|payouts?|refunds?|refunded|refunding|billing|metering|invoic[a-z]*|chargebacks?|razorpay|webhooks?|delet[a-z]*|eras[a-z]*|purg[a-z]*|forget[a-z]*|gdpr|remov[a-z]* (a |an |the |every |all |their )?users?)([^a-z]|$)'
+FULL_RE='(^|[^a-z])(auth|authn|authz|authenticat[a-z]*|authori[sz][a-z]*|admin[a-z]*|log-?in|log-?out|sign[- ]?(in|out|up)|passwords?|tokens?|secrets?|roles?|permissions?|sessions?|accounts?|migrat[a-z]*)([^a-z]|$)|\.sql$|(^|/)db(/|$)'
+FULL_MODULES_RE='(^|/)src/app/api(/|$)|(^|/)src/modules/(library|blob-store)(/|$)|(^|/)(admin|billing|payments?|accounts?|auth)(/|$)'
 names="$(printf '%s\n%s\n' "$changed" "$mods" | sed '/^$/d')"
 title="$(fm_get "$card" title)"
 srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
@@ -242,10 +246,12 @@ srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
   $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"
 hit() { { printf '%s\n' "$names" | lc | grep -E "$1" | sed -n 1p; printf '%s\n' "$title" | lc | grep -qE "$1" && echo "the title" || true; } | sed -n 1p; }
 x="$(hit "$XHIGH_RE" || true)"; f="$(hit "$FULL_RE" || true)"
+fm="$({ printf '%s\n' "$names" | lc | grep -E "$FULL_MODULES_RE" || true; } | sed -n 1p)"
 if [ -n "$x" ]; then tier="full (effort xhigh)"; why="payment, refund or deletion: $x"
-elif [ -n "$f" ]; then tier="full (effort high)"; why="auth, account, session or migration: $f"
+elif [ -n "$fm" ]; then tier="full (effort high)"; why="a module always reviewed in full: $fm"
+elif [ -n "$f" ]; then tier="full (effort high)"; why="auth, admin, account, secret or migration: $f"
 elif [ "$srclines" -gt "$LIGHT_MAX_LINES" ]; then tier="full (effort high)"; why="$srclines changed source lines, over $LIGHT_MAX_LINES"
-else tier="light (effort medium)"; why="$srclines changed source lines (at most $LIGHT_MAX_LINES), no payment, refund, deletion, auth or migration path"; fi
+else tier="light (effort medium)"; why="$srclines changed source lines (at most $LIGHT_MAX_LINES), no payment, deletion, auth, admin, secret or migration word or module"; fi
 emit "REVIEW $tier: $why"
 
 if [ "$fails" -gt 0 ]; then verdict="FAIL pre-review $id: $fails problem(s)"; else verdict="OK pre-review $id: all checks passed"; fi

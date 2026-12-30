@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge a card's branch into the app's main branch from a throwaway worktree of its own.
-# Usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]
+# Usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]
 #
 # Why: two closers merging in the one shared app checkout publish each other's merge and
 # test a tree they did not make. This script never touches that checkout, its index, its
@@ -33,12 +33,18 @@
 # the worktree after the install, FACTORY_MERGE_INSTALL (default `npm ci`; a fresh worktree
 # has no node_modules). Main is FACTORY_APP_MAIN, else origin's HEAD, else the one of main and
 # master that origin has; if it has both and its HEAD does not say, it stops (exit 1).
-# This suite run is the card's one full-suite run: the implementer and the reviewer run only
-# the card's own tests (pre-review.sh --tests), so a test of a module the card never touched
-# that the merge breaks is caught here, and nothing is pushed (p0f-67).
-# --result <file>: on exit 0 the file gets "<merge commit> <main>": the commit pushed, or, when the
-# card was already merged, the oldest merge commit on main that has card/<id> in it (its tip, if it
-# came in with no merge commit). release.sh --merge reads it.
+# The implementer and the reviewer run only the card's own tests (pre-review.sh --tests); the full
+# suite runs in CI on the branch head before review, and here again on the merge result, so a test
+# the merge breaks is caught before anything is pushed (p0f-67). release.sh --merge allows a narrower
+# --suite only with that CI run, and then passes --tested.
+# --result <file>: on exit 0 the file gets "<merge commit> <main> merged" for the commit pushed, or,
+# when the card was already merged and no suite ran, "<commit> <main> already": the oldest merge
+# commit on main that has card/<id> in it (its tip, if it came in with no merge commit).
+# release.sh --merge reads it.
+# --tested <commit>: the commit whose full suite passed in CI (release.sh --merge --ci). Every merge
+# made, the first and each one after a lost race, must have exactly that commit's tree, so what is
+# pushed is what CI passed; otherwise exit 5 before the suite, nothing pushed. It has that tree
+# only when the commit contains origin's main.
 #
 # Exit codes
 #   0  merged and pushed, or already merged
@@ -47,7 +53,8 @@
 #      (refused; it is left alone)
 #   4  the merge failed, nothing pushed, worktree kept: a conflict, or git could not make the
 #      merge commit (signing, a hook); the message says which, with git's own words
-#   5  install or suite failed, or left the tree changed; nothing pushed; worktree kept
+#   5  install or suite failed, or left the tree changed, or (--tested) the merge is not the tree
+#      CI tested; nothing pushed; worktree kept
 #   6  origin declined the push 3 times while it had not moved (a hook, or protection on
 #      main); its message is printed; worktree kept
 #   7  stopped without pushing for a reason that is not the card's: origin moved on every
@@ -59,20 +66,24 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-ID=""; SUITE="npm test"; RESULT=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+ID=""; SUITE="npm test"; RESULT=""; TESTED=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
 RACES="$(env_int FACTORY_MERGE_RACES 8 1)"; JITTER="$(env_int FACTORY_MERGE_JITTER 3 0)"
 while [ $# -gt 0 ]; do
   case "$1" in
     --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; shift 2 ;;
     --result) [ $# -ge 2 ] && [ -n "$2" ] || die "--result needs a file"; RESULT="$2"; shift 2 ;;
-    -*) die "unknown option '$1'. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]" ;;
-    *) [ -z "$ID" ] || die "one card id only. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]"; ID="$1"; shift ;;
+    --tested) [ $# -ge 2 ] && [ -n "$2" ] || die "--tested needs a commit"; TESTED="$2"; shift 2 ;;
+    -*) die "unknown option '$1'. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]" ;;
+    *) [ -z "$ID" ] || die "one card id only. usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]"; ID="$1"; shift ;;
   esac
 done
-[ -n "$ID" ] || die "usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>]"
+[ -n "$ID" ] || die "usage: merge-card.sh <card-id> [--suite '<command>'] [--result <file>] [--tested <commit>]"
 INSTALL="${FACTORY_MERGE_INSTALL-npm ci}"; [ -n "$INSTALL" ] || INSTALL="npm ci"
 BRANCH="card/$ID"
 M="$WT_ROOT/merge/$ID"
+if [ -n "$TESTED" ]; then
+  TESTED_TREE="$(app_git rev-parse -q --verify "$TESTED^{tree}" 2>/dev/null)" || die "--tested: no commit '$TESTED' in $APP_ROOT"
+fi
 
 # jitter_sleep: before a retry, 0.1 s and a random part up to $JITTER s, so that closers that
 # collided do not collide again in step.
@@ -198,12 +209,12 @@ test_head() {
   fi
 }
 done_merged() { # done_merged <message> [<merge commit>]
-  local at="${2:-}"
+  local at="${2:-}" how=merged
   SETTLED=1
   if [ -n "$RESULT" ]; then
-    [ -n "$at" ] || at="$(wt rev-list --merges --ancestry-path --reverse "$BRANCH..HEAD" | sed -n 1p)"
+    [ -n "$at" ] || { how=already; at="$(wt rev-list --merges --ancestry-path --reverse "$BRANCH..HEAD" | sed -n 1p)"; }
     [ -n "$at" ] || at="$(wt rev-parse "$BRANCH")"
-    printf '%s %s\n' "$at" "$MAIN" > "$RESULT" || warn "could not write $RESULT"
+    printf '%s %s %s\n' "$at" "$MAIN" "$how" > "$RESULT" || warn "could not write $RESULT"
   fi
   app_git worktree remove --force "$M" || warn "could not remove $M"
   rmdir "$(dirname "$M")" 2>/dev/null || true
@@ -217,6 +228,10 @@ after_merge "$rc" "merging $BRANCH into origin/$MAIN"
 declines=0; races=0
 while :; do
   mc="$(wt rev-parse HEAD)"                           # the merge commit, tested then pushed
+  if [ -n "$TESTED" ] && [ "$(wt rev-parse "HEAD^{tree}")" != "$TESTED_TREE" ]; then
+    keep 5 card "the merge of $BRANCH into $MAIN is not the tree CI tested ($TESTED): $MAIN has commits it lacks; nothing pushed.
+  Merge origin/$MAIN into $BRANCH, push, wait for that head's CI run to show Success, then close with that run"
+  fi
   rc=0; test_head "$mc" || rc=$?
   [ "$rc" -eq 0 ] || keep 5 card "install or suite failed on the merge of $BRANCH; nothing pushed"
   if push_out="$(wt push -q origin "$mc:refs/heads/$MAIN" 2>&1)"; then
