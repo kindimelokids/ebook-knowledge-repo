@@ -83,7 +83,25 @@ Other: `orders-pay.test.ts:14` `form` now fills `author` (coordinator's note in 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | tests/f02-pay/VERIFY.md:90 (§Output contract); billing-events.test.ts:82,85 | The text says `handleProviderEvent` "never throws outside a caller's `db.tx`". The map's `billing` row is narrower: outside a `db.tx` it answers 500, and it "throws only when `db` is not connected" (`p6-f02-07-per-book-payment.m3-gathered`). The test's assertion is right for its case, because `db` is connected and no tx is open. Only the wording is wrong. | Someone who reads VERIFY.md or the failure message expects no throw even with `db` closed. The map allows that throw, so they could file a wrong bug or write a wrong test from it. |
+
+Notes:
+- Graded: card AC1-AC7, diff `63b30b1` against its parent, and the merge `5f82de7` against `origin/master`'s `2abf4eb`. Only the 5 files under `tests/f02-pay/` change. Not a chain card.
+- Run: `npx tsc --noEmit` exits 0. `tests/f02-pay/*.test.ts` gave 69 tests, 55 pass, 14 fail, all with "orders does not export onPaymentConfirmed(event) (p6-f02-11)". The new schedule test passed in 48.6 s.
+- Counts (AC2): 26/6/3/20/12/2 = 69, matching VERIFY.md §Test counts.
+- `keysOf` (AC3) is sound: queue names contain no `_` or `%`, and P2 asserts `keys0 + 1`.
+- Mutants re-run: (a) `inTx` guard removed, (b) wrong `rowState`, (c) catch answers 200, and (e) `schedule: false` each fail the named test. (d) the alert key built from `providerPaymentId` passes, as AC5 requires.
+- The new schedule test is sound: pg-boss 12.43.0 re-reads schedules on every pass, and the cron is restored in `finally`.
+- Environment: Postgres failed to start once (`shmget`); re-run alone, it passed.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -94,3 +112,5 @@ Other: `orders-pay.test.ts:14` `form` now fills `author` (coordinator's note in 
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33 (test-writer, Sonnet 5.5; board checkout `knowledge-repo-p4-21`): AC1-AC7 done in `ebook-app` branch `card/p6-f02-04-pay-tests.m1-gathered` (tests commit `63b30b1`, then `origin/master` merged in, head `5f82de7`, pushed). **Run**: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'` (needs `embedded-postgres`, no key, no network). **Expected today**: 69 tests, 55 pass and 14 fail, every failure "orders does not export onPaymentConfirmed(event) (p6-f02-11)" (jobs and billing exist since `p6-f02-07`, so their tests pass; the suite stays in `tests/PENDING` until `p6-f02-11`). Mutants run and reverted (nothing of `src/` is changed): `schedule: false` fails the new jobs test; `if (inTx()) throw e` -> `throw e` fails the enqueue-fault test; `providerPaymentId: null` fails the mismatch test. AC2: the counts live in VERIFY.md §Test counts. **Residual**: (1) the new jobs test takes about 100 s and edits the schedule row's cron for its length, so it relies on `pgboss.schedule.cron` being re-read by pg-boss's timekeeper every pass (true in 12.43.0) and on one worker per database; (2) `jobs.test.ts` lost-entry tests (P9a and the re-insert one) still assume no real sweep runs in their few milliseconds (a sweep at a :x0 boundary would take the entry): the card named only the key counts, so left; (3) `tests/f02-quote/support.ts` `formOf` still needs `author` (p6-f02-03's module); (4) full `npm test` on this machine (many agents at once): `test/order-form-app.test.ts` had ~20 failures of the headless-browser kind and `test/orders-local-make.test.ts` sat idle 22 minutes, so I stopped my run (SIGTERM, my own process group) before its summary; neither file is touched by this card, `tests/f02-pay` is skipped by `tests/PENDING`, and another agent's full run of the same master was clean earlier (763 pass, 0 fail). `tsc` and `build` pass on the merged head. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). AC1-AC7 done; app branch pushed, head 5f82de7
+- 2026-12-30 coordinator (exception to rule 6, cheap fold): round 1 Low 1 folded in this card, not a new card. `VERIFY.md` §Output contract and the failure message in `billing-events.test.ts:85` now say what the map says: outside a caller's `db.tx` `handleProviderEvent` answers 500 and does not throw while `db` is connected, and throws only when `db` is not connected. App commits `56ffa5d`, `ae944ab` (quoting fix), pushed; `tsc --noEmit` 0.
+- 2026-12-30 coordinator: narrow merge suite (suite is skipped by PENDING; host load).
