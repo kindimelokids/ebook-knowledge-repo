@@ -44,9 +44,8 @@ instead at step 2, and its rules 4-5 can merge the chain after step 4.
    worktree and deletes the merged local branch. Run it once more without `--apply`: stop
    only when that says `findings: 0`.
 
-Cleanup comes last because `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it
-earlier removes nothing. A card in `done/` whose worktree still exists is an unfinished step 5, and `cleanup.sh`
-reports it.
+Cleanup comes last: `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it earlier
+removes nothing. A card in `done/` whose worktree still exists is an unfinished step 5; `cleanup.sh` reports it.
 
 ### Merging in your own worktree
 
@@ -87,14 +86,14 @@ in both gates applies to all three closures unchanged.
 
 ## Split code cards
 
-A code card that closes by split or accepted limitation never merges its branch, and neither does any card of
-its chain until the last passes: **main never holds a known Critical or High** (owner, 2026-12-23). The rules,
-and how a child branches, are in [split-code-cards.md](split-code-cards.md).
+A code card that closes by split or accepted limitation never merges its branch, nor does any card of its chain
+until the last passes: **main never holds a known Critical or High** (owner, 2026-12-23). The rules, and how a
+child branches, are in [split-code-cards.md](split-code-cards.md).
 
 ## Which gate applies
 
-Go by **what the card delivers**, not by the steps taken to make it, nor by its phase alone. A fix card, a
-`risk-` card or a correction card has the kind of the thing it changes.
+Go by **what the card delivers**, not the steps taken to make it, nor its phase alone. A fix, `risk-` or
+correction card has the kind of the thing it changes.
 
 | Phase | Card delivers | Gate | Reviewer |
 |---|---|---|---|
@@ -136,9 +135,8 @@ pre-flight line names every checklist walked; the reviewer reports one that is m
 > code, so it meets only the implementation gate. The test-first gate asks for a suite that still fails at the
 > end, which such a card can never show. That the tests failed first is an item of the implementation gate.
 
-If a gate seems unsatisfiable for a legitimate card, apply rule 2 before concluding the card is wrong. If the
-gate genuinely demands something no card of that kind can produce, that is a defect in the gate. Raise it at
-review; do not quietly violate it.
+If a gate seems unsatisfiable for a legitimate card, apply rule 2 first. If it demands something no card of
+that kind can produce, that is a defect in the gate: raise it at review; do not quietly violate it.
 
 ## Per-card-kind gates
 
@@ -158,8 +156,7 @@ review; do not quietly violate it.
 - [ ] It runs on the oldest shell in use (bash 3.2 on macOS).
 
 **Prototype card** (a risky assumption tested, or a bug nobody could reproduce investigated)
-- [ ] Written down **before** the run: the question, and the number that would settle it or,
-      for an investigation, its time box.
+- [ ] Written down **before** the run: the question, and the number that would settle it (an investigation: its time box).
 - [ ] What was run, where, and the raw results are committed, and someone else can repeat it.
 - [ ] The answer is stated as yes, no or still open, with what was not tested.
 
@@ -170,18 +167,17 @@ review; do not quietly violate it.
 - [ ] Each question the card asked is answered, or listed as open with the measurement that would settle it.
 - [ ] No recommendations: facts only.
 
-A domain card is **not** gated on `verification-log.md`: verification is a separate card that depends on
-the domain cards, so gating them on its output would deadlock the phase (rule 1).
+A domain card is **not** gated on `verification-log.md`: that card depends on the domain cards, so gating
+them on its output would deadlock the phase (rule 1).
 
 **Research — the verification card** (the independent second pass)
 - [ ] One row per claim id in `verification-<domain>.md`: verdict, verifier, date, evidence quote (≤25 words).
 - [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, each with a quote, never paraphrase alone.
       Where there is no page to quote, it has what the research skill puts in its place. No
       result of a calculation counts as more than the weakest number it rests on, and the row names it.
-- [ ] Each cluster was checked by an agent that saw only that cluster and its URLs, and what the
-      skill allows for claims without a page.
-- [ ] No claim was verified by the session that wrote it. `verification-log.md` names the session
-      that ran the pass, quotes the prompt, and lists what each verifier was given, and what it opened or did not.
+- [ ] Each cluster was checked by an agent that saw only that cluster and its URLs, and what the skill allows for claims without a page.
+- [ ] No claim was verified by the session that wrote it. `verification-log.md` names the session that ran the pass, quotes the
+      prompt, and lists what each verifier was given, and what it opened or did not.
 - [ ] Every finding by the table in the research skill (§Pass 2, "What becomes a finding") is filed
       against its domain card, with that severity.
 
@@ -266,9 +262,13 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
 - [ ] Full test suite passes locally, except the directories listed in `tests/PENDING`.
-- [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the usual one):
-      in the same diff its id leaves the line, and the line goes if no open id is left; a done card's id goes when the next implementer
-      card edits the line. The last card shows the suite passing unchanged, by hand; an earlier one logs pass and fail counts and shows its own tests pass.
+- [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
+      usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
+      line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
+      hand with the header's command, tests > 0; an earlier card logs the suite's pass and fail counts and shows its own
+      criteria's tests pass. The suite's tests are unedited. `pending-rule.sh` exits 0, so no line names a card in `done/`; a
+      line left with only done ids is cleaned by whichever card next touches `tests/PENDING`, and `pending-rule.sh` failing
+      on origin/master blocks the next merge until then.
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
 - [ ] Public interfaces match what the module map declares.

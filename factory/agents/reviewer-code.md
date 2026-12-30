@@ -83,11 +83,13 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] **Run the full test suite.** Report the result in Notes. A review without a test run is incomplete.
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.
 - [ ] Git history shows tests committed **before** the implementation, or the card's handoff log evidences failing-first.
-- [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; a criterion "the tests of `<test card>` pass
-      unchanged" is the usual one): in the card's diff its id is gone from the line, and the line is gone if no id is left. The
-      last card's suite passes by hand with the header's command, tests > 0 (an earlier card logs the suite's pass and fail counts
-      and shows its own criteria's tests pass). The suite's tests are unedited. `pending-rule.sh` is green, so no line still names
-      a card in `done/`. Wording as in `definition-of-done.md` §Per-card-kind gates.
+- [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
+      usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
+      line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
+      hand with the header's command, tests > 0; an earlier card logs the suite's pass and fail counts and shows its own
+      criteria's tests pass. The suite's tests are unedited. `pending-rule.sh` exits 0, so no line names a card in `done/`; a
+      line left with only done ids is cleaned by whichever card next touches `tests/PENDING`, and `pending-rule.sh` failing
+      on origin/master blocks the next merge until then. Same wording as `definition-of-done.md` §Per-card-kind gates.
 - [ ] Any bug fixed has a regression test that fails without the fix — check by reading the test, or by reverting the fix locally in a scratch copy.
 - [ ] The diff touches **only** the modules the card declared.
 - [ ] Public interfaces match the module map; vendor types stay in adapters.

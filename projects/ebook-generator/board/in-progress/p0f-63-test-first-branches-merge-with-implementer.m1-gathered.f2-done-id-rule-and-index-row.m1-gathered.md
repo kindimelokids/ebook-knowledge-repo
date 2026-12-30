@@ -53,7 +53,13 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on 2026-12-30, 0 items fixed beyond the ACs.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | The rule now says: a card that closes by split or accepted limitation removes its own id at closing, as any implementer does; a line left with only done ids is cleaned by whichever card next touches `tests/PENDING`; `pending-rule.sh` failing on origin/master blocks the next merge until then. In `implementer.md` Method 5 and Never, `definition-of-done.md` implementation gate item 3, `reviewer-code.md` Implementation card item 4. | yes |
+| AC2 | The same paragraph, word for word, in all three files: "also one that closes by split or accepted limitation", "tests > 0", "The suite's tests are unedited", "`pending-rule.sh` exits 0", "its own criteria's tests", "only done ids", "blocks the next merge". Checked with grep -c, one hit each per file. The old "no open id", "is green" and "must pass" wordings are gone from the three files. | yes |
+| AC3 | `any-tool.sh`, `known-issues-rule.sh`, `pending-rule.sh` each exit 0. `wc -l`: implementer.md 90, definition-of-done.md 300, reviewer-code.md 151. | yes |
 
 ## Review
 
@@ -64,3 +70,4 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 
 - 2026-12-30: filed from round 1 of `p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row` (review-loop.md §Follow-up cards). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: done. Coordinator direction taken as given (owner-delegated 2026-12-30: recommended option). definition-of-done.md grew by 4 lines (the one gate item) and was held at 300 by tightening wording only, no rule dropped, in: Closing order ("Cleanup comes last" paragraph, 3 lines to 2); The gate rules (closing paragraph, 3 lines to 2); Prototype card (first item, 2 lines to 1); Research verification card (last two items, 5 lines to 3); and a few words in "Split code cards" and "Which gate applies" (line count unchanged). Search for other citers of the old text: `grep -rn "next implementer\|no open id" factory projects`; only comments in pending-rule.sh (out of scope) say "no open id".

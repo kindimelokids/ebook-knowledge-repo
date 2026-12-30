@@ -44,10 +44,12 @@ Load nothing else. The card's `Files to load` is the whole budget.
    --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message. If your card is named on a line of
    `ebook-app/tests/PENDING` (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
-   usual one), then in your closing diff remove your card id from that line, and delete the whole line if that
-   leaves no open id. An id whose card is already in `done/` is removed by whichever implementer card next
-   edits the line. `factory/scripts/tests/pending-rule.sh` must pass. The last card's suite passes unchanged, run by hand. An earlier card logs the suite's pass and fail
-   counts and shows that its own criteria's tests pass. Never edit the tests.
+   usual one), also if it closes by split or accepted limitation: in your closing diff your own id leaves the
+   line, and the line goes if no id is left; a done card's id on a line you edit goes too. The last card's suite
+   passes unchanged, run by hand with the header's command, tests > 0; an earlier card logs the suite's pass and
+   fail counts and shows its own criteria's tests pass. The suite's tests are unedited. `pending-rule.sh` exits 0,
+   so no line names a card in `done/`; a line left with only done ids is cleaned by whichever card next touches
+   `tests/PENDING`, and `pending-rule.sh` failing on origin/master blocks the next merge until then.
 6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
    it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
    not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output
@@ -82,7 +84,7 @@ Merging and cleaning up come after the PASS: Method, step 7.
 - Refactor code the card did not name.
 - Add a dependency without an ADR.
 - Commit a skipped or `.only` test.
-- Leave your own id on a `tests/PENDING` line when you close, leave a done card's id on a line you edit, or delete a line
-  while an open card's id is still on it (this wording: owner-delegated 2026-12-30: recommended option).
+- Leave your own id on a `tests/PENDING` line when you close (by PASS, split or accepted limitation), leave a done card's
+  id on a line you edit, or delete a line while an open card's id is still on it (owner-delegated 2026-12-30: recommended option).
 - Fix an unrelated bug you noticed — file a bug card instead.
 - Work on `master` in the app repo, or in another card's worktree.
