@@ -67,7 +67,9 @@ Re-module pass 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `sr
 - [ ] AC4 — Move the tsx hook from `module.register` to `module.registerHooks` (DEP0205; ADR 0010's follow-up;
   `known-issues-architecture.md` §14).
 - [ ] AC5 — Move `KNOWN` out of `test/helpers/conditionals.ts` into a list each module owns (e.g.
-  `src/modules/<m>/conditionals.known.ts`, and one for `src/app`), so a screen card edits only its own module. Once it lands, remove
+  `src/modules/<m>/conditionals.known.ts`; for `src/app`, one `src/app/<route>/conditionals.known.ts` in each route folder
+  that has a listed conditional, never a file at `src/app`'s root, which `p6-languages-catalogue-per-feature` AC4's test
+  holds to ADR 0013 Decision 2's list), so a screen card edits only its own module or route folder. Once it lands, remove
   the `ebook-app/test` entries the coordinator added to screen cards (`modules:` and the handoff-log line "coordinator edit
   2026-12-29 (m1 round 2 finding 3)" on p6-f02-05, p6-f02-08 to -12, -14, -15, p6-f01-06, p6-f01-07, p6-f03-13 to -15).
 
@@ -101,3 +103,4 @@ Re-module pass 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `sr
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed. AC5's removal of the screen cards' `ebook-app/test` entries now reads: remove `ebook-app/test/helpers/conditionals.ts` from them, and `explore.ts`, `rendered.ts`, `rendered-words.test.ts` where the card no longer edits them.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app`, `orders` and the shared screen test files, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules unchanged: `src/app` stays whole (ADR 0013 Decisions 3 and 5, owner-delegated: recommended option). Why gains the entry behind each edge. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` round 1 Medium 3; coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option): AC5's list for `src/app` is pinned to `src/app/<route>/conditionals.known.ts` (a route folder this card holds through `src/app`), not a new root file, so neither this card nor `p6-languages-catalogue-per-feature` (AC4, the root-files test) has to stop and release whichever lands first. AC5's intent is unchanged; only the path is fixed.

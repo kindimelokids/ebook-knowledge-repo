@@ -119,7 +119,33 @@ and `p0f-65-claim-prefix-aware-modules.m2-gathered` (`milestones.md`) are the ca
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`. Author: `planner`, Opus 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/board/todo/p6-f11-08-book-cost.md:8 (modules), :32 (Goal), :46 (AC1) | `f11-08` names only `src/app/admin/costs` (the value `R` gives it). Its Goal and AC1 have the admin open the cost "from the order's page (B17)". The order page is `f11-04`'s (`admin/orders`), and `f11-04`'s AC1-AC5 add no costs link. So `f11-08` has to edit `src/app/admin/orders/…`, which it does not name. AC3 required checking `R` against each card's criteria. This is the same kind of miss as ADR 0013 round 1 findings 1 and 2 (both Medium), which this card fixed for `f08-07` and `f11-03/-04/-06/-07`. | `f11-08`'s implementer reaches AC1, needs the link on the order page, and must stop and release (ADR 0013 Decision 5 / claim-protocol). That costs a session and a planner edit. Nothing runs in parallel wrongly: every card holding `admin/orders` (`f11-04`, `-05`, `-09`, `f08-09`) is already ordered with `f11-08` on the f11 line. |
+| 2 | Medium | projects/ebook-generator/prototypes/app-route-split/README.md:220-234 (§Applied, the known-issues accounting) | The accounting names only `known-issues-adr` §ADR 0013 and `known-issues-architecture-part2` §6, §8 and §9, chosen "as they bear on this pass". Step 1 finds 23 lists. The other 21 are not recorded as whole, by section, or `skipped` (review-loop §Finding every list step 4). Sections tagged `app` or `languages` that go unrecorded include: `known-issues-plans.md` §4 and §5 (§5 findings 2-3 are about this very card); `known-issues-plans-part2.md` §2 (its header says to read it when reworking `milestones.md`, which this card did); `known-issues-f12.md` whole (its header names `languages`); and tagged sections of f01, f02, f03, f04, f05, f08, f09, f11 and architecture-part3 §1. This is the same defect as plans-part2 §2 finding 1 (Medium). | A later planner cannot tell from the plan whether plans §5 finding 3 (no wait on `p0f-65`) and plans-part2 §2 finding 5 (stale milestone counts) are settled. In fact they are: the card depends on `p0f-65`, and `milestones.md` was recounted. reviewer-plan's step-4 check cannot be completed from the record. |
+| 3 | Medium | projects/ebook-generator/board/todo/p6-f02-01-order-form.m2-gathered.md:69 (AC5) vs board/todo/p6-languages-catalogue-per-feature.md:62 (AC4) | `f02-01.m2` AC5 adds a `KNOWN` list "for `src/app`" at a path it leaves open. The obvious reading is a new root file such as `src/app/conditionals.known.ts`. The code card's AC4 test fails on any root file outside the 11 files of ADR 0013 Decision 2. The two cards are not ordered (code card B, `f02-01.m2` side, neither depends on the other), and `f02-01.m2` does not hold `test/app-root-files.test.ts`. | Code card first: `f02-01.m2`'s suite goes red on its own new file, and adding the file to the test's list means editing a module it does not hold. `f02-01.m2` first: the code card's AC4 meets a root file outside its fixed list. Either way one implementer stops and releases. |
+| 4 | Low | projects/ebook-generator/prototypes/app-route-split/README.md:165 (§Commands, "Outputs") | `run-output.txt` and `diff-output.txt` are still the runs at `78f3ffb2` (155 open cards, whitelists 95/149). The tables above them are now the derivation at `e5f64719` (93/151). | A reader who checks the README against its own linked outputs finds different numbers. §Applied does give the new board and figures, so no decision changes. |
+| 5 | Low | projects/ebook-generator/board/todo/p6-f08-12-download-the-pdf-locally.m1-gathered.md:8 | `src/app/library/versions` is a second-level folder. ADR 0013 Decision 1 allows the first-segment folder (`library`) or a single file the criteria name (`…/screen.pdf/route.ts`), not a folder in between. | No failure: the prefix compare still keeps it apart from `library`. The entry departs from the accepted rule's wording. |
+
+Notes:
+- Re-derivation (AC2) reproduced on a `git archive` copy at e5f64719: `diff_up` exit 0, `--0013` exit 0, `--upper` exit 1. Chains B 8→6, C 32→25, D 37→29, E 50→41.
+- AC3/AC6: every card's `depends_on` matches the README edge list plus `p6-languages-catalogue-per-feature`; every named route folder exists or is created by the card naming it, except finding 1.
+- AC4: unordered pairs 371→297 (author 376→302), no new pair, no cycle, no card waiting on a later milestone. One new pair at HEAD, `f03-03.m3` with `f08-07` on `images`; `f03-03.m3` was created after this card.
+- AC5: the criteria, Goal, Files to load and Out of scope of all 47 cards are byte-identical to 9157525f, except the seeded code card's own AC1.
+- No dropped edge leaves a pair sharing a real file. The code card's 11 root files match ADR 0013 Decision 2.
+- `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, 3 Mediums, 2 Lows), 2026-12-30. Mediums 1 and 3 folded by the coordinator's
+  exception to rule 6 (owner-delegated 2026-12-30: recommended option): `p6-f11-08-book-cost` + `ebook-app/src/app/admin/orders`;
+  `p6-f02-01-order-form.m2-gathered` AC5's `src/app` list pinned to `src/app/<route>/conditionals.known.ts`, recorded on
+  it and on `p6-languages-catalogue-per-feature`. Medium 2 (its accounting completed there) and Lows 4-5 to
+  `plans/known-issues-plans-part2.md` §p5-a22-remodule-screens round 1.
 
 ## Handoff log
 
@@ -145,3 +171,4 @@ and `p0f-65-claim-prefix-aware-modules.m2-gathered` (`milestones.md`) are the ca
   line names only Decision 2 as superseded) and part2 §9 f4 (`p6-f02-05…m1` AC2 cites `_wiring`), both outside this
   card's `modules:`. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). 47 todo cards re-moduled (ADR 0011 + ADR 0013), code card seeded; diff_up 0 and --0013 0 at e5f64719; chains B 6, C 25, D 29, E 41; collision check: none new
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, closing): round 1 PASS pasted; M1, M3 folded (coordinator exception to rule 6; `p6-f11-08`, `p6-f02-01…m2`, `p6-languages-catalogue-per-feature` were in `todo/`, none skipped); M2, L4, L5 to `plans/known-issues-plans-part2.md` (outside this card's `modules:`, by the coordinator's instruction: `known-issues-plans.md` is at 300 lines). Released to done.

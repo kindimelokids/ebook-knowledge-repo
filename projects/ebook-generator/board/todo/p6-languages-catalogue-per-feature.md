@@ -100,3 +100,4 @@ edits (board at `335b7b44`, 2026-12-30). Every todo card that held `languages` w
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC6): seeded before the re-moduled
   cards (ADR 0011 Follow-ups; ADR 0013 Follow-ups, accepted 2026-12-30). Milestone B: B's first re-moduled cards
   (`p6-f05-04`, `p6-f03-15`, `p6-f08-04`) wait on it; it waits on nothing, so it adds no depth to B's chain. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` round 1 Medium 3; coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option): `p6-f02-01-order-form.m2-gathered` AC5 now puts its `src/app` `KNOWN` list in route folders (`src/app/<route>/conditionals.known.ts`), not at `src/app`'s root, so AC4's root-files list needs no entry for it and the two cards need no order. No criterion of this card changed.
