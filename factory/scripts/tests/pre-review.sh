@@ -78,7 +78,7 @@ make_card in-progress pf-cat repo=ebook-app 'title=Tidy the form' 'modules=[src/
 make_card in-progress pf-cat2 repo=ebook-app 'title=Tidy the form' 'modules=[src/mod, test/mod, src/modules/catalogue]' </dev/null
 MONEY_WORDS="price prices priced pricing quote quotes quoted quoting paying unpaid buy buys buying bought credit credits credited charge charges charged amount amounts rupee rupees ₹"
 # p0f-67.m7: the words the first list missed, with their stems (the card's list, then the module map and the app)
-MONEY_WORDS_M7="buyer buyers payer payers prepaid repaid refundable debit debits debited checkout purchase purchases purchased purchasing balance balances spend spends spent spending dollar dollars paise currency currencies usd inr cost costs owed settle settled settlement tax taxes subscription subscriptions cents"
+MONEY_WORDS_M7="buyer buyers payer payers prepaid repaid refundable debit debits debited checkout purchase purchases purchased purchasing balance balances spend spends spent spending dollar dollars paise currency currencies usd inr cost costs owed settle settles settled settling settlement settlements tax taxes subscription subscriptions cent cents fee fees wallet wallets mandate mandates mandated renewal renewals gst discount discounts discounted discounting"
 MONEY_WORDS="$MONEY_WORDS $MONEY_WORDS_M7"
 n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-t$n" repo=ebook-app "title=Show the $w on the form" 'modules=[src/mod, test/mod]' </dev/null; done
 n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-m$n" repo=ebook-app 'title=Tidy the form' "modules=[src/mod, test/mod, src/modules/$w-x]" </dev/null; done
@@ -99,7 +99,15 @@ Paisley pattern on the cover
 Subscript digits in a formula
 Centered title on the first page
 Debt of gratitude in a dedication
-Owedge is a made-up place"
+Owedge is a made-up place
+Feedback form on the last page
+Coffee in the first story
+Feet and inches in a recipe
+Mandatory marker on the form
+Renewable energy chapter
+Walleye in the fishing book
+Discountenance is a word in a poem
+A gstreamer is a made-up tool"
 n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pf-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF2
 $NEAR_TITLES
 EOF2
