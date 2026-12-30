@@ -418,6 +418,7 @@ check "  the closure line names the round's verdict and the merge commit" \
   grep -q "^- Closure: Passed (round 1, \`VERDICT: PASS\`), .*\`$(git --git-dir="$ORIGIN" rev-parse --short master)\`" "$RC"
 check "  in the Review section, below the verdict"    bash -c 'awk "/^VERDICT: PASS/{v=NR} /^- Closure:/{c=NR} /^## Handoff log/{h=NR} END{exit !(v && c > v && h > c)}" "$1"' _ "$RC"
 check "  the handoff log names the merge"             bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "merged card/rc1 as"' _ "$RC"
+check "  ... in one sentence, with one full stop"     bash -c '! grep -q "(merge-card.sh)\.\." "$1"' _ "$RC"
 check "  the merge worktree is gone"                  test ! -e "$TMP/ebook-app-wt/a/merge/rc1"
 check "  the board checkout is clean"                 test -z "$(git -C "$A" status --porcelain)"
 check "  and says what comes next"                    says "cleanup.sh --card rc1"
