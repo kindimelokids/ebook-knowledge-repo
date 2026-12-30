@@ -4,12 +4,15 @@ title: "Refund suite: the close-race timeout's message, and the reissue loop's u
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests.m1-gathered]
 milestone: C
 repo: ebook-app
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-99bafb33
+claimed_at: 2026-12-30T18:41:55+0530
+branch: card/p6-f09-01-refund-tests.m2-gathered
 ---
 
 # p6-f09-01-refund-tests.m2-gathered — Refund suite: the m1-gathered round 1 Lows
@@ -58,3 +61,4 @@ card: the suite still fails at the end, for the right reason, before `p6-f09-03`
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: filed from `p6-f09-01-refund-tests.m1-gathered` round 1, Lows 3 and 4 (coordinator's instruction). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: claimed.
