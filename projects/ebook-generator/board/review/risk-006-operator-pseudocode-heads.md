@@ -143,3 +143,16 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix (Python heads with calls, indexes or dotted names)
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 High 1 fixed at `507826e` (operands and expressions parsed; see AC2). Still out of scope, as the verdict lists: markless short heads (`while not done:`, `while queue:`, `if not found:`) are counted as English, the cautious side; `for line in open("data.txt"):` and `with open("data.txt") as file:` now count as code (a call operand / the `with … as` rule).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 High fixed: operands and expressions parsed; 474 tests green locally; check-base ok
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| marked-code | `risk-006-operator-pseudocode-heads.f1-marked-code` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
