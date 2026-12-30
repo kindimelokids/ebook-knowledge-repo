@@ -4,7 +4,7 @@ title: "GitHub test runner follow-ups: failed tests readable without a login, te
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/.github]
 depends_on: [p0f-66-github-test-runners]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T18:01:13+0530
 branch: card/p0f-66-github-test-runners.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-66-github-test-runners.m1-gathered — GitHub test runner follow-ups
@@ -82,8 +84,11 @@ Residual risks: the unauthenticated API allows 60 calls an hour per IP, shared b
 
 ## Review
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 implementer of `p0f-66-github-test-runners`: filed at the coordinator's request from round 1's findings 2, 3 and 4.
 - 2026-12-30 coordinator: added AC4 (pin Node 24 to match the Mac) after the p0f-66 merge run showed v26.15.0.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review; CI run 52750713006 green
