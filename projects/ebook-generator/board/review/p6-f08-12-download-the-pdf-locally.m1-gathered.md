@@ -82,7 +82,22 @@ Head `be1eedb45f76deeae2778e50ae866d1423b8aeb2` on `card/p6-f08-12-download-the-
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/library-download-local.test.ts, the `m1 AC2` test (`literal()` regex) | The pin reads `DEFAULT_BLOB_DIR` as text with `/const DEFAULT_BLOB_DIR = '([^']+)';/`. A rename of the constant, double quotes, or `as const` makes the test fail on `the worker entry holds a DEFAULT_BLOB_DIR`. | A harmless refactor turns CI red with a clear message. It never passes silently. The web side is also pinned by behaviour (the file lands under the default folder). The worker side is pinned by the literal only, so a worker that stops using its constant would not be caught. This is not a defect, and no action is needed now. |
+
+Notes:
+- Tests-only implementation card; only `test/library-download-local.test.ts` changed; `src/worker/index.ts` only read.
+- `tsc` exit 0; the test file 14/14. CI run 52773636405: Success.
+- Mutants m06, m07, trailing-hyphen trim, m09, m13 and m11 (web and worker default) each fail the test that names them.
+- The `process.chdir` test is not CI-fragile: own child process, serial, last in the file, restored in `finally`.
+- Tests-only is acceptable: the mutant runs are the failing-first evidence.
+````
 
 ## Handoff log
 
