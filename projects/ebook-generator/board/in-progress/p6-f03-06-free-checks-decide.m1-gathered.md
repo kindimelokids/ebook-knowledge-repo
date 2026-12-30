@@ -78,7 +78,23 @@ Gathered from `p6-f03-06-free-checks-decide` round 1 (FAIL on High 1, fixed on t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Branch `card/p6-f03-06-free-checks-decide.m1-gathered`, head `a6fea4d` (tests first in `4711502`, code in `a6fea4d`). Each choice below: owner-delegated 2026-12-30: recommended option.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `book-model` gains `schemaProblems` (every problem, in the order met; a node still gives one problem, and an `anyOf`/`oneOf`/`not`/`if`/`contains` alternative is judged whole); `schemaProblem` is now its first answer and unchanged (`test/schema-check.test.ts` unedited, green). `validate` uses it, so it reports every schema problem with its part. `freeChecks` gives one failure per part path (problems of one part joined with `; `). Tests: `test/validator.test.ts` "three chapters with three different schema defects..." (missing `summary`, `extras.mcqs: 'x'`, `title: 7` -> chapters 0, 1, 2, each once) and "a defect in the back cover and one in a chapter..."; `test/book-model.test.ts` three `m1 AC1` tests. `ai-text` untouched. | yes |
+| AC2 | `validator.test.ts` "an empty picture place the schema accepts fails the book by itself, on the image-missing check alone": it relaxes the `Id` pattern (restored in `finally`), asserts `schemaProblem` is null for the content, then `passed` false with only `image-missing` failures. Mutant `passed: failures.filter(f => f.check !== 'image-missing').length === 0` run by hand: this test fails (killed). | yes |
+| AC3 | `validator.test.ts` "a defect in the cover is named cover, one in the copyright page copyrightPage...". Mutant `partOf` returning `'content'` for non-chapter parts run by hand: that test fails (killed). | yes |
+| AC4 | `index.ts` has `import type { CostRef } from '../metering/index.ts'` and no `type CostRef =`; `judge.ts` took its import from metering too (it imported the copy from `./index.ts`). Test "validator takes CostRef from metering and holds no copy of it". | yes |
+| AC5 | The `imageFailures` doc comment and `validator/README.md` say "Only the Course places are read"; test "the image-missing check and the README say that only the Course places are read". The places other types must add are in the Handoff log. | yes |
+
+- Tests written first (`4711502`) and failed on the old code: 5 of the new validator tests and the 3 `book-model` `m1 AC1` tests (the AC2 test passes on old code by design: it kills a mutant, shown above).
+- `npx tsc --noEmit`: clean. Own files `test/schema-check.test.ts test/book-model.test.ts test/validator.test.ts test/ai-text-strict-schema.test.ts`: 113 pass, 0 fail. Full suite (tsc, npm test, build) on head `a6fea4d`: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52774018708, Success.
+- Choice: one failure per part path, joining two rules' messages (e.g. `copyrightPage.year` is both below the schema minimum and not the year made) rather than dropping one: owner-delegated 2026-12-30: recommended option.
+- Choice: a node still reports one problem (a chapter missing `summary` and with a bad `title` shows once), as the finding's "one part once" allows: owner-delegated 2026-12-30: recommended option.
+- `pre-review.sh` final output: `PASS (a)` files under declared modules, `PASS (b)` no relative `new URL`, `PASS (c)` test-only commit first, `PASS (d)` no `.only/.skip/TODO/FIXME`, `PASS (e)` tree clean, `OK pre-review ...: all checks passed`.
+- No `tests/PENDING` line names this card.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
 
 ## Review
 
@@ -89,3 +105,8 @@ Gathered from `p6-f03-06-free-checks-decide` round 1 (FAIL on High 1, fixed on t
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written from `p6-f03-06-free-checks-decide` round 1, finding 2 and findings 4-7. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: AC5, for the planner of feature 05. `image-missing` reads only the Course places (`cover.image`, `body.chapters[i].openerImage`, `body.chapters[i].sections[j].figure`). Each other type must add its own to `imageFailures` in `validator/index.ts` (a required place with no `asset` fails; an optional place left `null` does not):
+  - Case (`CaseBody`): `body.chapters[i].cases[j].photo`, a required place (an `Image`, no caption), and the cover.
+  - How-to (`HowToBody`): `body.chapters[i].steps[j].figure`, an optional place (null is not a failure, as for the Course figure), and the cover.
+  - Picture book (`PictureBody`): `body.parts[i].pages[j].picture`, a required place on every page, and the cover.
+  Each also needs its own `validator.test.ts` case like the Course one.
