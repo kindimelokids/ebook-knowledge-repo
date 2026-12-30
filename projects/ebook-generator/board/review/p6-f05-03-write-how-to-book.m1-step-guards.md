@@ -4,7 +4,7 @@ title: "How-to step guards: a step-text-only English chapter, a colon quantity, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-03-write-how-to-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-31T01:02:25+0530
 branch: card/p6-f05-03-write-how-to-book.m1-step-guards
 created: 2026-12-31
 milestone: B
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-03-write-how-to-book.m1-step-guards — How-to step guards: a step-text-only English chapter, a colon quantity, and dash ranges in step titles
@@ -109,3 +111,4 @@ The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/9111
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `76c0a01`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented on `card/p6-f05-03-write-how-to-book.m1-step-guards` at `76c0a01` (tests first at `bf2d05c`, the range/`1- ` part failing there). `numberedStep`'s dash branch is `\p{Nd}+\s*[-–]\s+(?![\s\p{Nd}])`; the quantity test now puts each title on the kept first step. CI run 52824727019: Success. Mutants for each finding fail the new tests (Pre-flight table). Not merged; released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-cf9b085a'. 
