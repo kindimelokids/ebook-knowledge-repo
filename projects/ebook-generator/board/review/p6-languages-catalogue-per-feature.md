@@ -4,7 +4,7 @@ title: "Words live in one catalogue folder per feature, merged in one place, and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/languages, ebook-app/test/languages.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/languages-catalogue.test.ts, ebook-app/test/app-root-files.test.ts]
 depends_on: []
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T18:54:43+0530
 branch: card/p6-languages-catalogue-per-feature
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-languages-catalogue-per-feature — one catalogue folder per feature; `src/app`'s root files listed
@@ -168,3 +170,4 @@ file on disk, so a Finder `.DS_Store` in `src/app` (git-ignored) fails it locall
 | `f02` | `p6-f02-16-form-refuses-what-a-cannot-make` (`d781312`) | 6 | `form.notYet.*` (6) |
 | `f02` | `p6-f02-17-local-order-makes-the-book` (`af9a60b`) | 42 | `form.make.*` (5), `meta.order`, `order.*` (36) |
 | `f03` | `p6-f03-04-compose-course-book` (`4265332`) | 21 | `book.*` (21) |
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. implementation done; CI green at e0d78c2
