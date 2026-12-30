@@ -212,6 +212,11 @@ here, and re-run. `measure.py` prints whether each README list is still the deri
 | `f12-07`, `f12-08` | + `refused-topics`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `error-screen.tsx`, `client-lang.ts` | screens at ebook-app `9cbfe9e` that no open card holds, so `SWEEP` misses them; both cards walk every screen |
 | `f02-01.m2` | `src/app` kept whole | AC5 adds "one [list] for `src/app`" at a path the card leaves open: the wider entry (Decision 5), whole by Decision 3; a side card, on no chain |
 
+- **After the pass** (AC4; board `4ffee0cd`, 134 open cards with the code card): chains on `depends_on` B 6, C 25, D 29,
+  E 41 (8, 32, 37, 50 before, the same board with the 47 cards as they were at `9157525f` and no code card); claim-time
+  model 7, 26, 30, 42; no milestone card waits on a later one (0 before, 0 after); no cycle. Collision check (every pair of
+  open cards sharing an entry by prefix, not ordered by `depends_on`, at least one in `todo/`): 376 pairs before, 302
+  after, none new.
 - **ADR 0013 round 1 findings** (`adr/known-issues-adr.md` §ADR 0013 round 1, findings 1-7, loaded whole): 1, 2 and 4 →
   the table above. 3 → not applied: ADR 0011's status line is not in this card's `modules:`; left for the card that holds
   ADR 0011 (until then, ADR 0013 Decision 3 governs the two sweep cards, and their `modules:` follow it). 5 dropped: a Low on

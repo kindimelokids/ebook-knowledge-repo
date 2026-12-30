@@ -26,18 +26,20 @@
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
 | A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 0 (`f02-17` merged) | **0** | 0 |
-| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library (English, local) | 16 | **9** (42 before the re-order) | 9 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries; case and picture off sale; version rules; remake a missing file | 45 | **33** (33) | 24 |
-| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 13 | **38** (47) | 5 |
-| E | Admin screens, every end-to-end suite, monitoring | 21 | **51** (48) | 13 |
+| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library (English, local) | 15 | **6** (8 before the re-module) | 6 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries; case and picture off sale; version rules; remake a missing file | 47 | **25** (32) | 19 |
+| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 13 | **29** (37) | 5 |
+| E | Admin screens, every end-to-end suite, monitoring | 21 | **41** (50) | 13 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
-| side | Factory cards and non-customer hardening | 50 | — | — |
-| | | **147** | | |
+| side | Factory cards and non-customer hardening | 36 | — | — |
+| | | **134** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
-excluded), measured on 2026-12-30 before and after `p5-reorder-milestones-b-to-e` round 2, and the open counts and chains again by `p0f-65…m2-gathered` ([§Decisions and accounting](#decisions-and-accounting)).
-Every screen card holds `src/app` whole, so B to E share one line of about 45 cards: the re-order puts each
-milestone's cards on it in order, B first, and cannot shorten the whole ([§Next speed lever](#next-speed-lever)).
+excluded), measured by `p5-a22-remodule-screens` on 2026-12-30 before (in brackets) and after it re-moduled every todo
+screen card: words per feature folder (ADR 0011), `src/app` per route folder and root file (ADR 0013); open counts then.
+B to E still run on one line of 41 cards, now through `orders`, `composition.ts`, `billing`, `admin` and `ui-kit`, not a
+shared folder ([§Next speed lever](#next-speed-lever)). `p6-languages-catalogue-per-feature` (B) comes before every card
+that names a catalogue folder.
 
 ## Picking cards
 
@@ -124,7 +126,7 @@ its book "being made" (`f03-15`), and no refund is made: C's `f02-15` AC2 drops 
 admin-refunded book's mark is E's `f11-05` AC2, which makes that state (from `f08-05` AC4, `f08-06` AC3).
 
 **Path after the re-order:** A's `f02-17` → `f04-02` → `f05-02` → `f05-04` → `-06` → `-07` → `f03-15` → `f08-04` → `-05`
-→ `-06`. **Chain 9** (42 before; 10 until `.f2` moved `f08-07` to C), all B's. **Beside:** `f05-01` → `-03` → `-05` (after
+→ `-06`. **Chain 6** since the re-module (9 before), all B's: `f05-01` → `-03` → `-05` → `-07` → `-08` → `-09`; `f05-04` → `f03-15` → `f08-04` → `-05` → `-06` runs beside. **Beside:** `f05-01` → `-03` → `-05` (after
 the `f03-01…m1` chain merges), `f05-08` → `f05-09`, `f08-01`. B waits on no later card.
 
 ## C Ready to sell
@@ -140,7 +142,7 @@ order is refunded; a receipt is in the mail log; delete a stored file and see it
 
 **Path after the re-order:** B's `f08-06` → `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` →
 `f02-15` → `f03-13` → `f03-14` → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10` →
-`f08-07` → `f04-12` → `f05-11`. **Chain 33** (33 before), 24 of them C's. **Beside:** `f03-11` (after B's `f05-09`), `f03-08a` (the f03 suite's three fixes, after `f03-08…m1`), `f04-03` …
+`f08-07` → `f04-12` → `f05-11`. **Chain 25** since the re-module (32 before), 19 of them C's: `f02-12`, `f01-04`, `-05`, `-07` and `f08-07` left the path (`f02-11` → `f03-09`, `f03-14` → `f01-06` → `f09-04`, `f09-10` → `f04-12`). **Beside:** `f03-11` (after B's `f05-09`), `f03-08a` (the f03 suite's three fixes, after `f03-08…m1`), `f04-03` …
 `-10`, `f04-07`, `f08-03` → `f08-08` (C since the re-order), `f09-01`, `-02`, `-06`, `f02-13`, `f01-01` … `-03`,
 `f03-worker-adapters`, `f08-02` (after `f03-14`).
 
@@ -152,7 +154,7 @@ that draw every character (`f12-04`), public pages and the app in the user's lan
 (`p3-12…m4`). **Demo:** switch the app to Hindi, order a Hindi course book locally, open its PDF: Devanagari joined, ₹
 drawn, the language check passed. **Path after the re-order:** the `f03-01…m1` chain (`.f1` in progress, `.f3`, `.f2`,
 `.m2`; beside A) · `f03-05a` (step 6, after B's `f05-07`) · C's `f05-11` → `f04-11` → `f12-04`, `f12-01` · `f12-05` →
-`-06` → `-07` → `-08`. **Chain 38** (47 before), 5 of them D's. `f12-02` is E since the re-order (its AC5 re-runs E's
+`-06` → `-07` → `-08`. **Chain 29** since the re-module (37 before), 5 of them D's; `f04-12` → `f04-11` now, not `f05-11` → `f04-11`. `f12-02` is E since the re-order (its AC5 re-runs E's
 `f04-13` suite). **Owed:** the lift of A's English-only form refusal has no card ([§A](#a-my-first-book-locally)).
 
 ## E Admin and launch-ready
@@ -161,9 +163,9 @@ drawn, the language check passed. **Path after the re-order:** the `f03-01…m1`
 (`p3-05…m4`, `p3-06…m5`, `p3-07…m3`, before `f11-03`); every end-to-end suite (`f03-16`, `f04-13`, `f05-10`, `f08-11`,
 `f09-11`, `f11-10`, `f12-09`); monitoring (not carded yet: the coordinator seeds it with the owner when C is half
 done). **Demo:** sign in as the owner: change a tier's price, find an order, refund a book, see overdue orders and a
-book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path after the re-order:** D's `f12-08`
+book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path after the re-module:** D's `f12-07`
 → `f11-01` → `-03` … `-09` → `f11-10` → `f08-09` → `-10` → `f08-11` → `f12-09`; `f03-16`, `f04-13`, `f12-02` beside.
-**Chain 51** (48 before), 13 of them E's: every admin screen now follows D, which puts the e2e cards `f11-10` and
+**Chain 41** (50 before the re-module), 13 of them E's; `f12-08` runs beside E's admin cards. Every admin screen follows D, which puts `f11-10` and
 `f08-11` on the path ([§Next speed lever](#next-speed-lever)).
 
 ## F Live
@@ -220,14 +222,14 @@ chain holds `writer`, which B's `f05-01`, `-03`, `-05` and D's `f12-03` need (`c
 
 ## Next speed lever
 
-Every screen card holds `src/app` whole (map choice A22), so B to E run on one line of about 45 cards; the re-order puts
-B first (B 9, C 33, D 38, E 51). Left to shorten the whole:
+`p5-a22-remodule-screens` applied ADR 0011 and ADR 0013 (B 8 → 6, C 32 → 25, D 37 → 29, E 50 → 41). The 41-card line runs on `orders`,
+`composition.ts`, `src/worker`, `billing`, `admin`, `ui-kit` and needs; one link holds only `catalogue/f04` (`f04-12` → `f04-11`, named in its Why). Left:
 
 | Lever | Change | Saves |
 |---|---|---|
 | E's tail | `f08-09` waits on `f11-09` instead of `f11-10`, and `f11-10` on `f08-10` (the admin e2e after every admin screen) | E 1 |
-| ADR 0011 | `languages` per feature (`p5-a22-remodule-screens`, once the owner accepts it); `src/app` stays whole, so the line stays | not measured on this order |
-| `src/app` per route folder | rejected by ADR 0011's narrowing; the only lever that breaks the line | — |
+| ADR 0011, ADR 0013 | applied (`p5-a22-remodule-screens`; README §Applied) | taken: 9 of E |
+| `orders`, `composition.ts`, `admin` | split a domain module or composition (ADR 0011 `orders`, ADR 0013 composition rows, §Alternatives rejected) | not measured |
 
 ## Decisions and accounting
 
