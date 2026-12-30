@@ -4,7 +4,7 @@ title: "Rendered check follow-ups: the shapes it misses, a KNOWN list each modul
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/helpers/tsx-hooks.ts, ebook-app/test/helpers/tsx-register.ts, ebook-app/test/conditionals.test.ts, ebook-app/test/explore.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/tsx-modules.test.ts, ebook-app/test/package-scripts.test.ts, ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f02-01-order-form.m1-gathered, p6-f02-17-local-order-makes-the-book]
 milestone: side
@@ -203,3 +203,4 @@ Closure: Passed round 1 (1 Medium, 1 Low). Findings 1-2 to `p6-f02-01-order-form
   `test/helpers/chrome.ts`'s `rmSync` (retry on ENOTEMPTY) would stop it, if none is filed yet.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52838133513 (head `3dc06f8`). `merge-card.sh --tested 3dc06f8`, suite `tsc` + conditionals, tsx-modules, package-scripts, orders-local-make (90 pass): merged at `165471b`.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; 3 follow-ups
