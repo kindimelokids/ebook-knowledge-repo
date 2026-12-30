@@ -35,13 +35,13 @@ Source: review of `p6-f03-03-placeholder-pictures.m1-gathered` round 1 (PASS, 20
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 3 (Low), verbatim below. Done when a failed clean-up leaves a trace (the swallowed error as the `cause` of the rejected database error, or a log line the module can write), with a test whose `remove` throws that sees it, and `make` still rejects with the database error.
+- [x] AC1 — Finding 3 (Low), verbatim below. Done when a failed clean-up leaves a trace (the swallowed error as the `cause` of the rejected database error, or a log line the module can write), with a test whose `remove` throws that sees it, and `make` still rejects with the database error.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 3 | Low | src/modules/images/images.ts:92 | `remove('images', key).catch(() => {})` discards the clean-up error with no log, because the module has no logger. | When the blob store fails during clean-up after a database failure, the orphan file stays under `images/<bookId>/` and nothing records that it exists. No user data is lost. The database error is the one reported. The card's AC4 requires that outcome, and the author's comment gives the reason and says a per-book delete removes the orphan. I did not find a per-book delete in `blob-store`; there is only `remove(prefix, key)`. I rate this Low, not Medium. The checklist line is "nothing swallowed, nothing logged-and-continued past data loss". This swallow loses no user data and is a stated, tested part of the card. A trace of the swallowed error, such as `cause` or a log line, would be an improvement. |
 
-- [ ] AC2 — Finding 4 (Low), verbatim below. Done when only the text the picture draws (the first `DESCRIPTION_WORDS` words of the description) is checked, or the card records why the whole description is kept, with a test of either: 26 words followed by `\u0001`.
+- [x] AC2 — Finding 4 (Low), verbatim below. Done when only the text the picture draws (the first `DESCRIPTION_WORDS` words of the description) is checked, or the card records why the whole description is kept, with a test of either: 26 words followed by `\u0001`.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -62,14 +62,22 @@ Note for AC2: the whole description is also stored in `images_assets`, and Postg
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `images.ts` `make`: the clean-up's error is set as `cause` of the rejected database error when that error is an `Error` with no cause; `make` still rejects with the database error. Test "the clean-up error that was swallowed stays on the rejected database error as its cause" (a `remove` that throws) failed first, passes now. | yes |
+| AC2 | `draw.ts` `undrawable` checks only the first `DESCRIPTION_WORDS` words as written (separators included, so a `\v` or `\f` between drawn words is still refused) and `\u0000` anywhere, which Postgres refuses. Test: 26 words then `\u0001` is drawn; a `\v` between the 8th and 9th word is drawn; a control character inside the drawn words and 26 words then `\u0000` stay typed failures. Failed first, passes now. | yes |
+
+Evidence: `test/images.test.ts` and `test/images-picture.test.ts`, 35 tests, 35 pass, run locally with AI keys emptied. `npx tsc --noEmit` shows no error under `src/modules/images` (errors in `src/modules/jobs/adapters/pg-boss` pre-exist). `pre-review.sh`: PASS (a) to (e). Full suite (tsc, npm test, build): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52750919250 on 7efefbd, success. Decisions (owner-delegated 2026-12-30: recommended option): AC2 keeps the NUL check on the whole description; AC1 uses `cause`, not a log line, because the module has no logger.
 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1: pending (released for review)
 
 ## Handoff log
 
 - 2026-12-30 implementer: filed from `p6-f03-03-placeholder-pictures.m1-gathered` round 1 (PASS) Lows 3 and 4 (coordinator decision). The "Done when" sentences and the AC2 note are the implementer's wording; the findings are verbatim.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: claimed.
+- 2026-12-30 implementer: branch `card/p6-f03-03-placeholder-pictures.m2-gathered` head 7efefbd, from origin/master 375bdc7. The worktree first came from a stale local master; reset to origin/master before any change. Released to review, not merged.
