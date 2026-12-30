@@ -61,10 +61,7 @@ Source: `p6-f02-05b-refused-topics-read` round 1 (PASS), finding 1 (Low), verbat
 
 Pre-review (`factory/scripts/pre-review.sh`): PASS (a)-(e); OK, all checks passed.
 
-Full `npm test` (head 3a6dbae): 889 tests, 716 pass, 69 fail, 103 skipped, 1 cancelled. All 69 failures are outside this card's file and
-are environmental: 64 print `FATAL: could not create shared memory segment: No space left on device` (the host's `kern.sysv.shmmni` is 32,
-shared by about 12 parallel agents' Postgres starts) and the rest are tests that need that Postgres (billing, catalog, order form, ai-text-metering).
-`content-policy-refused-topics.test.ts` passes 6/6 in the full run and alone. `npx tsc --noEmit` exit 0. `npm run build` not run: the card changes one test file.
+Full `npm test` (head 3a6dbae), clean re-run with nothing else of mine running: 887 tests, 784 pass, 0 fail, 103 skipped (environment-gated), exit 0. `npx tsc --noEmit` exit 0. `npm run build` not run: the card changes one test file.
 
 ## Review
 
@@ -75,5 +72,5 @@ shared by about 12 parallel agents' Postgres starts) and the rest are tests that
 
 - 2026-12-29 implementer: filed from `p6-f02-05b-refused-topics-read` round 1 finding 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: claimed.
-- 2026-12-30 implementer: test-only change on `card/p6-f02-05b-refused-topics-read.m1-gathered` (3a6dbae, one commit; the failing-first proof is the slice(0, 4) mutant, which the old test passed per round 1). Two earlier full runs hung on Chrome-driven tests (explore, order-form-app) under host load; I stopped those test processes with SIGTERM.
+- 2026-12-30 implementer: test-only change on `card/p6-f02-05b-refused-topics-read.m1-gathered` (3a6dbae, one commit; the failing-first proof is the slice(0, 4) mutant, which the old test passed per round 1). A first full run, which I thought had ended, kept running beside the second and exhausted the host's Postgres shared memory (69 spurious failures, all `shmget: No space left on device`); I stopped it with SIGTERM and re-ran clean (0 fail).
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: released to review/ (round 1). built; test only, mutant slice(0,4) fails it; tsc clean; full suite failures are shm exhaustion
