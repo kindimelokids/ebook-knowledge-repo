@@ -78,6 +78,27 @@ re-module seed. It runs beside A: it edits only the board.
 ## Pre-flight
 
 - [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed.
+- [x] Round 2: checked again against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed (a
+  collision on `src/worker` between `f01-06` and `f03-worker-adapters` once `f01-06` left `f03-16`; a cycle risk,
+  `f04-11` → `f12-04` against `f12-04` AC5, which names `f04-11`'s suite: reversed; `f05-11` AC3 needs C's routes: moved to C).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | scratch script (rules in the handoff log) on the board after commit `a2b3d843`: direct edges to a later milestone 0, todo cards waiting on one directly or not 0 (claim `e735cec2`: 11, 35) | yes |
+| AC2 | the eleven, each in the handoff log (round 2 line); moves and removed needs in `plans/milestones.md` §Dependency conflicts; each edited card's Why names the module behind every edge; only `modules:` cards edited, after the round-2 re-cut (log) | yes |
+| AC3 | collision pairs 425 → 422, 0 added (`comm` against the round-2 baseline; the 16 pairs on `p0f-67-faster-card-cycle` are not this card's); no cycle; phase tables and exclusivity maps of plans 01, 02, 03, 04, 05, 08, 11, 12 match; one criterion changed, `f08-01` AC4's test setup, by coordinator decision (owner-delegated: recommended option); every edited card has a dated log line | yes, with that recorded exception |
+| AC4 | `plans/milestones.md` §Dependency conflicts lists no kept edge (none left); §B-§E paths and chains B 10, C 33, D 38, E 51 measured; 289 lines; `plans/INDEX.md` row current | yes |
+| AC5 | `plans/known-issues-plans.md` §Accounted by p5-reorder-milestones-b-to-e; `board/todo/p5-a22-remodule-screens.md` seeded (AC1 "ADR 0011 is `accepted`, or the card is released untouched"; AC2 `measure.py -v`, `diff_up.py` exit 0) | yes |
+
+**Round 1 fixes** (Highs 1-3; Medium 5 and Low 6 by coordinator decision; Medium 4 filed in `known-issues-plans.md`):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 AC1 | yes: script at `efe511f2`, 7 direct, 29 transitive | re-cut (+6 cards, feature-02 plan); every shared module ordered B, C, D, E: `f02-09` → B's `f08-07`; `f04-11` → C's `f05-11`; `f11-01` → D's `f12-08` | script: 0 direct, 0 transitive; B 10, C 33, D 38, E 51 |
+| 2 AC2 real needs | yes: the four kept edges | waiting card moved: `f05-11`, `f08-03`, `f08-08` B → C, `f12-02` D → E; need removed: `f08-01` (AC4 test setup, coordinator decision), `f01-06` (`f03-16` runs after it with Risk 3's setting); `f03-16`, `f04-13` back to E; `f04-02` stays B as scope (each B type card's AC draws or tests its page) | script; `grep -n '^milestone' board/todo/p6-{f05-11,f08-03,f08-08,f12-02,f03-16,f04-13}*.md` |
+| 3 ordering-only edges | yes: `f05-11` → `f03-13`, `f05-04` → `f04-10`, `f08-01` → `f11-08` | all three removed; `f12-04` → `f04-11` (L1's need, and its AC5); `f08-04` → `f03-15` on its own card | script: 0 backward edges, 0 added pairs |
+| 5 Pre-flight | yes | the AC table above | this section |
+| 6 stale A counts | yes: `f03-17b` done at `c5157bf2` | `milestones.md` A 1, 154 open | `grep -n 'f03-17b' plans/milestones.md` |
 
 | Item | Evidence |
 |---|---|
@@ -137,3 +158,12 @@ Notes: Scope: the five commits 3bfbd138, 300e49b4, f75b4e32, f0f59746 and 9be7c0
   lift (log line above) has no card: no criterion may change here; named as owed in `milestones.md` §A.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, round 2 fixes): re-cut (claim-protocol §Module exclusivity), coordinator-directed: `modules:` += `plans/feature-02-order.md`, `p6-f02-09`, `p6-f12-04`, `p6-f03-11`, `p6-f08-04`, `p6-f01-04`, `p6-f08-08`, the cards a B-first order must edit. None was in flight (checked: `in-progress/` empty, `review/` holds `p6-f02-17` and the `f03-01…m1` `.f1` only).
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, round 2 fixes): done, for round 2. The eleven, as they stand:
+  `f05-02`→`f04-02` kept, `f04-02` B (scope) · `f05-09`→`f04-07` removed (C's `generation` cards follow via `f03-11`→`f05-09`)
+  · `f03-15`→`f03-14` replaced by →`f05-07`; C's chain follows B's library (`f02-09`→`f08-07`) · `f08-03`→`f04-12`
+  replaced by →`f04-07`, `f08-03` and `f08-08` → C · `f04-11`→`f11-09` replaced by →`f05-11` (C's last on `languages`) ·
+  `f12-05`→`f08-10` replaced by →`f04-11`; `f11-01`→`f12-08` · `f05-11`→`f04-12` kept, `f05-11` → C (AC3) ·
+  `f08-01`→`f11-01` removed (AC4 test setup) · `f04-12`→`f04-11` replaced by →`f09-10` · `f01-06`→`f03-16` removed,
+  `f03-16`→`f01-06` · `f12-02`→`f04-13` kept, `f12-02` → E (AC5). Measures: claim `e735cec2` B 42, C 33, D 47, E 48,
+  direct 11, waiting 35, pairs 410; now B 10, C 33, D 38, E 51, direct 0, waiting 0, pairs 422 (baseline 425 at
+  round 2's start, 0 added). E is 3 longer: every admin screen follows D, so `f11-10`, `f08-11` sit on its path.
