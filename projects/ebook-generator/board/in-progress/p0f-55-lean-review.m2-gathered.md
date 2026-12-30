@@ -4,7 +4,7 @@ title: "Lean review m2: factory document cards in orchestrator and split.sh, --f
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/agents/orchestrator.md, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
 depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-55-lean-review.m1-gathered round 1, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T16:59:58+0530
+branch: 
 ---
 
 # p0f-55-lean-review.m2-gathered — Lean review m2: the Mediums and Lows of m1-gathered round 1
@@ -87,3 +87,4 @@ applies), and its pre-flight and review walk both `reviewer-code`'s and `reviewe
   brief: agent implementer, reviewer-code at Opus 5.5 high, depends on `p0f-62` and `p0f-48`).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1): `depends_on` adds `p5-reorder-milestones-b-to-e`, which also holds `plans/known-issues-plans.md`; the side card follows B's first card there.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator): depends on `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications` (which follows `.f1`): both fix cards edit `plans/milestones.md` and `plans/known-issues-plans.md`, which this card holds too.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
