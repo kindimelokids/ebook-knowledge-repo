@@ -4,15 +4,15 @@ title: "Re-measure the real render time of 100- to 300-page Course books, find w
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 severity: High
 modules: [projects/ebook-generator/prototypes/render-time, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
 milestone: A
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-30T19:23:01+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -76,3 +76,4 @@ the real Course template renders 300 pages in about 127-140 s. Planners need the
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: filed from `p6-f05-02-shared-front-pages` round 1, Medium 2 (coordinator's instruction, severity High). `modules:` is the prototype folder the coordinator named. If the card writes AC3's `adr/known-issues-adr.md` or a new ADR file, that file must be added to `modules:` before the card is claimed. Not claimed.
 - 2026-12-30 coordinator: `modules:` widened with `adr/known-issues-adr.md` for AC3 (owner-delegated 2026-12-30: recommended option). A superseding ADR, if needed, is filed as a draft card, not written here.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
