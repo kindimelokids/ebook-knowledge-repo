@@ -105,7 +105,23 @@ Notes:
 - `npm test` on the trial merge: every failure is environmental (Postgres shared memory, Chrome did not start) and in files this diff does not touch.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-code`). No findings.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical or High findings. Round 1 High 1 is fixed in the file itself. | – |
+
+Notes:
+- Round 1 High 1 is fixed (link.test.ts:95-102 at 30f6037). The fixture flips bit 5 of the last character's index, the highest of its 4 data bits, so the decoded 32 bytes always differ, and the result stays a canonical encoding.
+- Scratch loop over 100,000 random tokens: old fixture 6,217 collisions (about 1 in 16); new fixture 0 collisions and 0 non-canonical results. All 64 last characters: 0 collisions.
+- The self-checks are sound. They run after `issueLink`, so before p6-f08-04 they never run and cannot hide the expected failure.
+- VERIFY.md's non-canonical note is consistent with plan §Library interface row 3 and p6-f08-04's AC1 and AC3.
+- Suite at 30f6037: `tsc --noEmit` exit 0. 24 tests, 0 pass, 24 fail, no import or setup errors: 22 on the missing download route, 2 on the missing `library.download`.
+- Scope: the branch touches only `tests/f08-download/*` and `tests/PENDING`, the two declared modules.
+````
 
 ## Handoff log
 
