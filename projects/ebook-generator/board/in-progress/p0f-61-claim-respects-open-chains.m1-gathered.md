@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m1-gathered
 title: "chain.sh and the claim guard: main-branch typo, exit-code table, module list, test strength, dangling parent"
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/standards/claim-protocol.md, factory/INDEX.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 milestone: side
@@ -11,9 +11,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-61-claim-respects-open-chains round 1, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T00:33:00+0530
+branch: 
 ---
 
 # p0f-61-claim-respects-open-chains.m1-gathered — chain.sh and the claim guard: Mediums of round 1
@@ -132,3 +132,4 @@ numbers refer to HEAD 814dc2dc):
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-62 round 1 findings 1, 2, 4 appended (AC9-AC11). Modules already cover `factory/scripts/chain.sh` and `factory/scripts/tests/chain.sh`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC12 appended (coordinator's instruction; first real chain merge, p6-f02-01).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
