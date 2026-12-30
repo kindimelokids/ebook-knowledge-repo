@@ -4,7 +4,7 @@ title: "One attempt writes, illustrates and renders a book within N to N+2 pages
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 milestone: A
@@ -230,3 +230,4 @@ See standards/review-loop.md#the-split.
   `card/p6-f03-10-attempt-makes-book` at `2e7f911` pushed, not merged. Medium 3-4 fold into f1 (coordinator, 2026-12-30);
   Medium 5 and Low 6 into `p6-f03-10-attempt-makes-book.m1-gathered` AC4-AC5. Held scope: HANDOFF Known gaps line added,
   dependents p6-f03-11, p6-f03-17, p6-f05-08 re-pointed to the f1 card.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to done/. round 2 split into 1 fix card(s)
