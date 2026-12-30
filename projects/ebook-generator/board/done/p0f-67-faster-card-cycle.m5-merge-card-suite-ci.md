@@ -4,7 +4,7 @@ title: "merge-card.sh --suite narrows the merge suite only with the branch head'
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -123,3 +123,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS (2 Medium, 4 Low). L6 folded on the coordinator's word: the
   shas above were from before a rebase (ce0fcec2, 1d6f15b4, 22d6249d) and now name the commits on master (9195ff59,
   3072447e, d3d71924). M1, M2, L3-L5 filed as `p0f-67-faster-card-cycle.m9-tested-and-refetch`.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; 1 follow-up
