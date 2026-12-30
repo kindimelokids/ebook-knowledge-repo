@@ -4,7 +4,7 @@ title: "Failing tests: a refund decided in the caller's transaction is issued on
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f09-refund, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
@@ -166,3 +166,4 @@ Notes:
   | H2 — the seven-alert test and the two-entries test were 03's but need 04's sweep and 05's `resolveRefund` | Yes, by reading: `alerts.test.ts` called `resolveRefund` and `sweep`, `invariants.test.ts` two-entries test called `sweep` inside the read hook, both named `p6-f09-03` | Seven-alert test renamed `p6-f09-05`, two-entries and seeded-sequence invariants `p6-f09-04`, the answer table `p6-f09-04`; 03 keeps a test of the seven reasons' words and its three alerts (reason ids settled in VERIFY.md); every test name starts with its card; VERIFY.md §Which test is whose rewritten | a script over the test bodies: no test named for 03 calls the sweep, the daily job, `resolveRefund` or `payments` (one `sweep(w).catch` in the crash test, recovered by the runner's retry); round 2 reviewer's note "H2: fixed" |
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: round 2 findings folded as board-only coordinator exceptions to rule 6: M1 — "two entries for one row at once send one refund" moved from `p6-f09-03` AC5 to `p6-f09-04` AC6 (log lines on both); M2 — HANDOFF §Decisions row (`resolveRefund`'s answer, the seven reasons; owner-delegated, for bulk review), `known-issues-architecture-part3.md` §p6-f09-01-refund-tests round 2, finding 2 (the map and plan rows that lack it), log line on `p6-f09-01-refund-tests.m1-gathered` (`in-flight` settled); L3 — AC11 of `p6-f09-01-refund-tests.m1-gathered`; L4 — the table above.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: coordinator 2026-12-30: narrow merge suite (suite is skipped by PENDING; host load). `merge-card.sh p6-f09-01-refund-tests` with `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied, and `--suite 'npx tsc --noEmit && bash /Users/prashantkumar/projects/ebook/knowledge-repo-p4-05/factory/scripts/tests/pending-rule.sh'`: exit 0, merged and pushed as app master `e9d6ecfd5f36aec0bcd96438d3e05bb0ae8123df`; `tests/PENDING` merged without a conflict (no f08-01 line on master yet), the `tests/f09-refund` line in place.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to done/. round 2 PASS; board items folded
