@@ -244,14 +244,32 @@ is_code_card() {
   case "$(fm_get "$1" repo)" in ''|knowledge-repo) return 1 ;; esac
 }
 
+# module_tidy <variable>: rewrites the module entry held in it in one spelling of its
+# path: no "./" in front, no "/" or "/." at the end, and "//" and "/./" inside cut to
+# "/". So "./a//b/./c/" is "a/b/c". It sets the variable, so it costs no subshell.
+module_tidy() {
+  local p="${!1}"
+  while :; do
+    case "$p" in
+      ./*) p="${p#./}" ;;
+      */) p="${p%/}" ;;
+      */.) p="${p%/.}" ;;
+      *//*) p="${p%%//*}/${p#*//}" ;;
+      */./*) p="${p%%/./*}/${p#*/./}" ;;
+      *) break ;;
+    esac
+  done
+  printf -v "$1" '%s' "$p"
+}
+
 # module_overlap <a> <b> -> 0 if two module entries name the same path or one holds the
 # other: equal, or one is a folder of the other, compared on whole path segments, so
-# "a/b" holds "a/b/c.ts" and not "a/bc.ts". A trailing "/" changes nothing. An entry that
-# is empty once it has none overlaps nothing.
+# "a/b" holds "a/b/c.ts" and not "a/bc.ts". Both are compared as module_tidy writes
+# them, so "a/b/", "./a/b" and "a//b" are "a/b". An entry that is empty once tidied
+# overlaps nothing. The entries are text, never patterns: "a/?" does not hold "a/b".
 module_overlap() {
   local a="$1" b="$2"
-  while [ "${a%/}" != "$a" ]; do a="${a%/}"; done
-  while [ "${b%/}" != "$b" ]; do b="${b%/}"; done
+  module_tidy a; module_tidy b
   [ -n "$a" ] && [ -n "$b" ] || return 1
   [ "$a" = "$b" ] && return 0
   case "$a/" in "$b/"*) return 0 ;; esac
