@@ -4,13 +4,16 @@ title: "Make a theme that lacks a style render reads, or a body that asks for a 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/src/modules/layout/types.ts, ebook-app/src/modules/layout/front-matter.ts, ebook-app/src/modules/layout/templates/course.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-02-shared-front-pages.m1-theme-contract]
 milestone: B
 repo: ebook-app
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T19:54:01+0530
+branch: card/p6-f05-02-shared-front-pages.m2-render-styles-checked
 ---
 
 # p6-f05-02-shared-front-pages.m2-render-styles-checked — A theme's style and place gaps fail before Typst
@@ -72,3 +75,4 @@ must fail tsc or a layout test, with no Typst needed (CI has none).
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: filed from `p6-f05-02-shared-front-pages.m1-theme-contract` round 1, Medium 1 and Low 2 (coordinator's instruction). Added to `depends_on` of `p6-f05-04`, `-06`, `-07` (owner-delegated 2026-12-30: recommended option). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
