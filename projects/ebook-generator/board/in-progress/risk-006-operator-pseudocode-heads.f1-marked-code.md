@@ -95,6 +95,18 @@ Hindi"; the English pseudocode worksheet is accepted in 1 call.
       `src/modules/writer/prompts/`, checked 2026-12-30).
   Evidence: `pre-review.sh` (a) PASS; the diff is `src/modules/writer/{checks.ts,index.ts,marked-code.ts,program-code.ts (deleted),prompts/chapter.ts}` and `test/writer.test.ts`.
 
+**Round 1 fix** (High 1 fixed, Medium 2 folded as a coordinator exception to rule 6; direction owner-delegated 2026-12-30: recommended
+option). The mark is now `⟦ … ⟧` (U+27E6, U+27E7) in place of single backticks, for every AC above: backticks are code (JS template
+literals, shell) and prose. The prompt asks for code in `⟦ ⟧`; the check drops only `⟦…⟧` spans; the writer takes off only `⟦` and `⟧`
+(`marked-code.ts` `MARKED`, `MARKS`, `unmarked`), so backticks in code and in running text come back exactly. The re-ask for a worksheet
+or MCQs is "the extras.worksheet is not in Hindi: put each piece of program code in ⟦ ⟧; write everything else in Hindi"
+(`markingRule`), and says nothing of how the check reads the marks; the prompt names the same rule. Tests first (`4e3ae4c`, failing:
+11 of 96 at `2625660`): the reviewer's template-literal worksheet items, the MCQ whose answer is `` `Hello ${name}` ``, the
+running-text paragraph about backticks, `echo "आज `date` है"` (marked, in an item and in the summary), and the English-inside-template-
+literal MCQ set: each accepted in 1 call and returned byte for byte apart from the marks; backticks in a Hindi paragraph are kept;
+the re-ask holds the rule and no "left out". The 238 marked code lines and 98 unmarked English texts, and every worksheet, MCQ set and
+abuse case above, run again with `⟦ ⟧` (the tests' `code` helper): all pass. Medium 3: `risk-006-operator-pseudocode-heads.f1-marked-code.m1-prose-places`.
+
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
@@ -119,9 +131,9 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Pre-flight
 
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2026-12-30, 3 items fixed (two mutants survived: a question or an explanation taken as a code place; tests added before the code. The marked-span pattern's `\n` guard was untestable, as the schema refuses line breaks: removed).
-- Branch `card/risk-006-operator-pseudocode-heads.f1-marked-code`, head `2625660`, cut from `chain.sh --tip` = `origin/card/risk-006-operator-pseudocode-heads` (`507826e`, `--no-track`); pushed. Commits: tests `50c7699` (failing), `fd3c2af`; code `2625660`.
-- `npx tsc --noEmit` exit 0; `test/writer.test.ts` 93/93. Full suite locally (the chain branch has no CI), `--test-concurrency=1`, AI keys empty: `npm test` 445 tests, 445 pass, 0 fail, 0 skipped (474 at the parent's head, less its 122 writer tests, plus these 93). `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`).
-- 20 mutants, each applied and reverted, each fail at least one test (code place counts whole 5, prose place drops whole marks 1, no whole-group fallback 1, marks not dropped 6, no rule in re-ask 1, rule in every re-ask 1, no unmarking 2, unmark a Latin book 1, no prompt line 1, prompt line for Latin 2, options as prose 3, items as prose 3, title as code place 1, explanation as code place 1, question as code place 1, old rules on worksheet 1, no placed groups 5, no unmark in arrays 16, unmark drops code 2).
+- Branch `card/risk-006-operator-pseudocode-heads.f1-marked-code`, head `b8cc43f`, cut from `chain.sh --tip` = `origin/card/risk-006-operator-pseudocode-heads` (`507826e`, `--no-track`); pushed. Commits: tests `50c7699` (failing), `fd3c2af`; code `2625660`; round 1: tests `4e3ae4c` (failing), code `b8cc43f`.
+- `npx tsc --noEmit` exit 0; `test/writer.test.ts` 96/96. Full suite locally (the chain branch has no CI), `--test-concurrency=1`, AI keys empty: `npm test` 448 tests, 448 pass, 0 fail, 0 skipped. `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`).
+- Round 1: 23 mutants, each applied and reverted, each fail at least one test (strip backticks too 3, strip nothing 4, backtick spans 7, re-ask says "left out" 1, no rule in re-ask 1, rule in every re-ask 1, no prompt line 1, prompt line for Latin 2, no unmarking 4, unmark a Latin book 1, no unmark in arrays 18, marks not dropped 8, code place counts whole 7, prose place drops whole marks 1, no whole-group fallback 1, options as prose 5, items as prose 3, title as code place 1, explanation as code place 1, question as code place 1, old rules on worksheet 2, no placed groups 8). One survived, a span allowing a `⟦` inside it, which no input tells apart; the pattern was simplified to that form (`⟦[^⟧]*⟧`).
 - `pre-review.sh` final output:
   ```
   PASS (a) every changed file is under a declared module
@@ -164,3 +176,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: branch at the chain tip (507826e). Built test-first on the marked-code approach. Decisions (owner-delegated 2026-12-30: recommended option): in a worksheet and MCQs no other rule applies outside the marks, so Excel's formula and ALL-CAPS rules no longer leave anything out there (the prompt names `=SUM(A1:A5)`; the earlier Excel MCQ test now marks its function names); a text wholly marked counts whole only where prose goes, and a group with nothing outside its marks counts whole; the re-ask names the rule only for those two groups. Residual risks: a model that marks English as code in an item or option is trusted (the approach); a JS template literal's own backticks split a span (`const s = `hi``); a model that ignores the rule costs a re-ask, now one it can meet; outline and back cover are not asked to mark and are not unmarked. Likely also closes `risk-006-operator-pseudocode-heads.m1-js-and-plain-lines` (its lines, marked, are in this card's tests) and `.f2-code-in-extras.m1-gathered` findings 4-5 (marked strings and comments are dropped). node_modules cloned from another worktree. Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). marked code: model marks code in backticks, check drops only marks; 445 tests green locally; check-base ok
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 (backticks in code) to fix, Medium 2 folded
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 FAIL (High 1, Mediums 2-3). Fixed High 1 and folded Medium 2 at `b8cc43f` (the mark is `⟦ ⟧`; see the Round 1 fix under the ACs); Medium 3 filed as `risk-006-operator-pseudocode-heads.f1-marked-code.m1-prose-places`. The backtick residual of the earlier entry is gone. Residual: a model that puts `⟦` or `⟧` in code itself (never seen) splits a span; marked English where code goes stays trusted. Released to review/ for round 2; not merged.
