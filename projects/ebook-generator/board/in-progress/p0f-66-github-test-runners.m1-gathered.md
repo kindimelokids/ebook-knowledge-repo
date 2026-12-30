@@ -65,6 +65,8 @@ Gathered from `p0f-66-github-test-runners` round 1 (PASS; the verdict is on its 
 
 ## Pre-flight
 
+- [x] Checked against factory/agents/reviewer-code.md (implementation checklist), 2026-12-30, 0 items fixed. Not applicable: no src/ change, so no tests/PENDING line and no regression test beyond `.github/ci-report.test.mjs`; no new dependency.
+
 Branch head `4a1a75a9e884142112e9ee7f476dc31f4c1f0235` (card/p0f-66-github-test-runners.m1-gathered). Full-suite evidence: green run https://github.com/kindimelokids/ebook-app/actions/runs/52750713006 (tsc, report-script test, npm test, build all success). Recommended options taken, owner-delegated 2026-12-30.
 
 | AC | Evidence | Met |
