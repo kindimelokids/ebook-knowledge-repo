@@ -67,12 +67,12 @@ card; reviewer `reviewer-code` (factory script checklist).
 | AC | Evidence | Met |
 |---|---|---|
 | AC1 | `lib.sh` `chain_merge_advice`: first sentence kept; "leave the chain held and pick a card off the chain's modules" kept; then one line per row of rule 5's table: conflict / merge-only test failure -> reconcile card (rule 6); install or suite failure not the chain's -> bug card; exit 4 "git could not make the merge commit" and exit 6 -> no card, the table's HANDOFF phrase, tell the owner; exit 7 / exit 1 -> run it again, note only after the same stop twice | yes |
-| AC2 | `tests/chain.sh`: 8 new checks after the dependency refusal (`dep-cm1`) and 8 after the module refusal (`mod-cm1`), one per table row plus the table reference and the old text gone; the 16 failed at the test commit 75d3a917 ("16 failure(s)"), and pass after dfc3250a; the AC6 `reconcile card` / `leave the chain held` checks unchanged and passing; whole script 211 ok, 0 failures | yes |
-| AC3 | `git diff 75d3a917~1 dfc3250a --stat`: only `factory/scripts/lib.sh`, `factory/scripts/chain.sh` (header comment), `factory/scripts/tests/chain.sh` | yes |
+| AC2 | `tests/chain.sh`: 8 new checks after the dependency refusal (`dep-cm1`) and 8 after the module refusal (`mod-cm1`), one per table row plus the table reference and the old text gone; the 16 failed at the test commit bb2a51e2 ("16 failure(s)"), and pass after 386412e2; the AC6 `reconcile card` / `leave the chain held` checks unchanged and passing; whole script 211 ok, 0 failures | yes |
+| AC3 | `git diff bb2a51e2~1 386412e2 --stat`: only `factory/scripts/lib.sh`, `factory/scripts/chain.sh` (header comment), `factory/scripts/tests/chain.sh` | yes |
 | AC4 | `chain.sh` header: exit 1 stated per option (`--tip`, `--check-base`, `--merged`); `--check-base` names a closed card with no branch on origin as exit 2 (`missing origin/card/<id>`) and says divergence is not examined; comment only (`bash -n` ok); `tests/chain.sh` passes | yes |
 | AC5 | the advice names rule 5's table as `.m5`/`.m6-gathered` left it (read from `split-code-cards.md` §Closing a chain card, rule 5), each row covered by a check in both refusals | yes |
 
-Test runs (/bin/bash 3.2, after dfc3250a): `tests/chain.sh` 211 ok, 0 failures; `tests/worktree-base.sh` 26 ok, 0 failures; `tests/pre-review.sh` 361 ok, 0 failures; `tests/merge-card.sh` 270 ok, 0 failures; `tests/board-scripts.sh` (claim.sh uses `chain_merge_advice`) 942 ok, 0 failures.
+Test runs (/bin/bash 3.2, after 386412e2): `tests/chain.sh` 211 ok, 0 failures; `tests/worktree-base.sh` 26 ok, 0 failures; `tests/pre-review.sh` 361 ok, 0 failures; `tests/merge-card.sh` 270 ok, 0 failures; `tests/board-scripts.sh` (claim.sh uses `chain_merge_advice`) 942 ok, 0 failures.
 
 Note for the reviewer, not fixed (out of this card's modules): `split-code-cards.md` §The chain and its tip says that for `--tip` and `--check-base` a failed fetch is only a warning, and its exit-1 list for `--check-base` omits no origin / a failed fetch; `chain.sh` calls `chain_fetch_or_die` for both, so both exit 1. The header now follows the code.
 
@@ -88,5 +88,5 @@ Note for the reviewer, not fixed (out of this card's modules): `split-code-cards
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: AC5 corrected by `p0f-26-merge-policy-for-split-code-cards.m6-gathered` AC8 (finding 8 of the `.m5-gathered` review): exit 7 and exit 1 are "run it again", with the note only after the same stop twice; the wording follows the table as amended, not as AC5 first named it. Board text only; not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: `depends_on` gains `.m6-gathered` (finding 4 of its round 1): AC5 reads the table as `.m6-gathered` leaves it, so m6 must be done first. AC5's "a suite that fails only on the merge" is now "tests that fail only on the merge, whichever module" in the table: copy the table, not that phrase. Before correction, AC5 grouped exit 7 and exit 1 with the no-card causes ("no card, a HANDOFF note and a word to the owner for exit 4 ..., exit 6, exit 7 and exit 1"); now exit 7 and exit 1 are "run it again", the note only after the same stop twice.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
-- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests 75d3a917 (16 fail), fix dfc3250a; all five test scripts green; released to review/.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests bb2a51e2 (16 fail), fix 386412e2; all five test scripts green; released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
