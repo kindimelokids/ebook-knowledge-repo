@@ -75,7 +75,17 @@ re-module seed. It runs beside A: it edits only the board.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed.
+
+| Item | Evidence |
+|---|---|
+| Collision check (first) | script run below: 410 pairs before and after, the same set (`comm` of the two pair lists: 0 added, 0 removed); every pair on an edited card is with a side `.m-gathered` card none of this card edits. Fixed: the seeded `p5-a22` made 2 new pairs (with `p0f-55…m2`, `p0f-65…m2` on the plans files), so it now depends on both |
+| Cycle | none. Fixed: putting B's type cards after C's refunds made a cycle through `f03-16` → `f03-05a` → `f05-07`; the type cards go after `f03-13` instead |
+| Feature criteria covered | no card's criteria, scope or review level changed; no card dropped |
+| Finding every list | `known-issues-rule.sh` passes; `known-issues-plans.md` §4-§7, §10, §12, §14 (addressed to this card) loaded; each entry in its new §Accounted by p5-reorder-milestones-b-to-e |
+| Seeded card fields | `p5-a22-remodule-screens`: id, agent, 45 `modules:` (no folder but the two plans files' and README's paths), `depends_on`, 5 criteria, Files to load by file, log line |
+| Dependencies real | each changed edge says why in the card's Why: serialisation on named modules, or a real test need named by criterion (`f08-01` AC4, `f04-13` AC1/AC4, `f03-16` AC2, `f12-02` AC5); two edges protect cards outside `modules:` (`f05-04` → `f04-10` for `f12-04`; `f08-01` → `f11-08` for `f08-04`), said so. Fixed: `f03-16` E → D, as it waits only on D or earlier cards |
+| Table, not prose | phase tables and exclusivity maps of plans 01, 03, 04, 05, 08, 11, 12 updated; `milestones.md` 300 lines |
 
 ## Review
 
@@ -89,3 +99,22 @@ re-module seed. It runs beside A: it edits only the board.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, finding 5): `modules:` adds the waited-on side of each of the eleven edges (`f04-02`, `f04-07`, `f03-14`, `f11-01`, `f03-16`, `f11-09`, `f04-13`, `f08-10`; `f04-12` and `f04-11` were already in), so a reversed edge can be written on both cards.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): milestone A refuses any book language but English at the form (`p6-f02-16` AC2). Give the lift of that refusal to a D card that holds `orders` (as `p6-f02-10` and `p6-f05-11` lift the other two), after `p6-f03-05a-render-hindi`, and record it in `plans/milestones.md` §A's "What A leaves out".
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner): done, ready for review. Measured with a scratch script (not
+  committed: no module holds it) over `board/{todo,in-progress,review,blocked}`, done cards excluded: depth = 1 + the
+  deepest open `depends_on`; a backward edge = a card of milestone X waiting on Y later (A<…<F, `side` unordered); a
+  collision pair = two open cards with module entries equal or one a path-segment prefix of the other, neither reaching
+  the other through `depends_on`, not both in flight. Before (claim commit `e735cec2`): chains B 42, C 33, D 47, E 48;
+  direct backward edges 11; todo cards waiting on a later milestone, directly or not, 35; pairs 410. After: B 42, C 28,
+  D 45, E 51; direct 7; waiting 29; pairs 410 (same set). Key cards' depth before → after: `f05-07` 37 → 16, `f05-09`
+  39 → 18, `f03-05a` 38 → 17, `f04-11` 32 → 29, `f12-02` 35 → 31, `f03-15` 13 → 17, `f01-06` 16 → 20.
+  The eleven: `f05-02`→`f04-02` kept, `f04-02` C → B · `f05-09`→`f04-07` replaced by →`f04-05`, `f04-07`→`f05-09` ·
+  `f03-15`→`f03-14` replaced by →`f05-07`, `f03-14`→`f01-04` · `f08-03`→`f04-12` replaced by →`f04-07` (real) ·
+  `f04-11`→`f11-09` replaced by →`f04-12`, `f12-04`; `f11-01`→`f04-11` · `f12-05`→`f08-10` replaced by →`f08-07`;
+  `f11-09`→`f12-08` · `f05-11`→`f04-12` replaced by →`f03-13` · `f08-01`→`f11-01` kept (AC4), +`f11-08` ·
+  `f04-12`→`f04-11` replaced by →`f09-10` · `f01-06`→`f03-16` kept (Risk 3), `f03-16` E → D · `f12-02`→`f04-13` kept
+  (AC5), `f04-13` E → D. Added real needs: `f03-16`, `f04-13` → `f03-05a` (their Hindi orders).
+  AC1 is not met in full: 29 todo cards still wait on a later milestone, each through a kept conflict in `milestones.md`
+  §Dependency conflicts. Clearing them needs cards outside `modules:` (`f02-09`, `f12-04`) or a criterion change
+  (`f08-01` AC4), listed there as levers L1-L3 with measured chains. E is 3 longer (48 → 51): D's screens now precede
+  E's last admin screens (edge 11 replaced); keeping that edge instead gives B 43, C 28, D 48, E 49. The English-only
+  lift (log line above) has no card: no criterion may change here; named as owed in `milestones.md` §A.
