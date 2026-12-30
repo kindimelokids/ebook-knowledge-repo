@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,7 +17,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T18:44:53+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -134,3 +134,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). review's three extras accepted; 460 tests green locally; check-base ok
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix; Low 2 folded (coordinator exception to rule 6)
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 FAIL (High 1, Low 2) fixed as in the round 2 pre-flight; Low 2 folded on the coordinator's word (exception to rule 6). Depth 2: a round 2 FAIL ends in `split.sh --accept`. Released to review/ for round 2; not merged (the chain merges at this card's closure, `chain.sh --may-merge`).
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 High 1 fixed, Low 2 folded; 465 tests green locally; check-base ok
