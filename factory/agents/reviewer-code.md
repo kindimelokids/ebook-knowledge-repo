@@ -93,9 +93,11 @@ Walk these as well as the card's own section above.
       finding, `missing origin/card/<id>` (a closed card's branch gone from origin) included; exit 1
       or a fetch warning means it has not run, so no PASS until it exits 0. Exit 1 from a board fault
       (a `parent:` naming a card on no column, or links that loop) is also the exit of `--may-merge`
-      below, and this item governs: record the output in Notes, make sure a bug card for the fault
-      exists (file it if not), give no PASS and no finding, and re-run once the bug card has closed
-      (`split-code-cards.md` §The base check, "A board fault").
+      below, and this item governs: record `VERDICT: BLOCKED` (it gives the round back), with the
+      output in Notes, naming the fault and saying a bug card is needed. The author files it, or the
+      coordinator if the author has stopped; you file nothing. No PASS and no finding. Review the card
+      again, as the same round number, once the bug card has closed (`split-code-cards.md` §The base
+      check, "A board fault").
 - [ ] **May merge:** `chain.sh --may-merge <id>`, after `git pull --rebase` in the knowledge repo. Record
       its exit and output in the verdict's Notes. Exit 2 (another chain card is open) means the author
       closes it unmerged (`split-code-cards.md` §Closing a chain card, rule 1); that is not a finding.

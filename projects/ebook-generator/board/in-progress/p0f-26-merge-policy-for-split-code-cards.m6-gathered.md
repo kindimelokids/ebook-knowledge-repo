@@ -84,7 +84,22 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m5-gather
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (Factory document card) on 2026-12-30, 2 items fixed while checking (rule 6's trigger said "a suite", now "tests"; the claim-protocol's exit 7 / exit 1 clause now says "after the same stop twice").
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `split-code-cards.md` rule 5 table rows exit 5 (module does not matter; chain's modules = union of `modules:` of `chain.sh <root>` cards; reconcile vs bug by "passes on tip alone and on main alone"), the "both kinds" sentence below the table, rule 6's trigger; `claim-protocol.md:27` | yes |
+| AC2 | `split-code-cards.md` §The base check ("The reviewer files nothing: the card's author, or the coordinator ... files the bug card"); `reviewer-code.md` Chain card, base-check item, same words; Never list unchanged | yes |
+| AC3 | Both name `VERDICT: BLOCKED` and "gives the round back" (`review-loop.md` §The verdict; `release.sh:237` `BLOCKED) rounds=$((rounds-1))`); "no review round is spent" is gone (`git grep` finds none) | yes |
+| AC4 | `factory/standards/INDEX.md` row 8 now ~285, file is 283 lines; `claim-protocol.md` 273 vs ~270 unchanged; `cleanup.sh` INDEX drift lists only `known-issues-adr.md` and `feature-03-generation.md` (not this card's) | yes |
+| AC5 | Rules 3, 4, 5 cite [the list](#the-chain-and-its-tip); rule 3 says a failed fetch is only a `--tip` warning (chain.sh:79, lib.sh:977-982) | yes |
+| AC6 | Rule 5 table exit 1 row: lists "a directory is in the way", gives the remedy for "no such branch" (`merge-card.sh:88`), and writes `merge-card.sh exit 1, <the cause>` | yes |
+| AC7 | The sentence at "Exit codes. This list governs." now true before and after `.m4` | yes |
+| AC8 | m4 card AC5 corrected, log line added (`todo/p0f-26-...m4-merge-advice-by-cause.md`) | yes |
+| AC9 | Marks added: rule 2 "Who checks", §The base check, rule 3 lost-branch clause (mark moved to its start); HANDOFF §Decisions row 2026-12-30 (HANDOFF is 297 lines) | yes |
+| AC10 | `split-code-cards.md` §Known gaps, listed in its INDEX (283 lines) | yes |
+
+No script edited. `factory/scripts/tests/chain.sh` not rerun for results (no script changed).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -98,3 +113,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m5-gather
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m5-gathered round 1 (coordinator's instruction); AC10 closes the loop (owner-delegated 2026-12-30: recommended option).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gained `projects/ebook-generator/board/HANDOFF.md` (AC9 row) and the m4 card file (AC8), as the coordinator's brief said; both edited with this log line. Owner-delegated 2026-12-30: recommended option: exit-5 split by "passes on tip alone and on main alone" with the module immaterial; board fault records BLOCKED; exit 1 row gets a remedy and a note after the same stop twice. Known gaps note added (AC10).
