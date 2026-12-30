@@ -4,12 +4,15 @@ title: "Schema check test pins: the same-value keywords of the $ref cycle check,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/book-model, ebook-app/test/schema-check.test.ts]
 depends_on: [p6-f02-02-topic-check.m2-gathered]
 milestone: side
 repo: ebook-app
 created: 2026-12-29
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T22:06:13+0530
+branch: card/p6-f02-02-topic-check.m3-gathered
 ---
 
 # p6-f02-02-topic-check.m3-gathered — Schema check test pins
@@ -78,3 +81,4 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 - 2026-12-29: written from `p6-f02-02-topic-check.m2-gathered` round 1 PASS, findings 1-3. Not claimed.
 - 2026-12-29 coordinator edit (run by the implementer of `p6-f03-01-write-course-book` on the coordinator's instruction): `modules:` gains `ebook-app/src/modules/book-model`. That card's round 1 High 1 moved `schema-check.ts` from `ai-text` into `book-model`, so this card's code edits are in `book-model/schema-check.ts`; `ai-text` stays because its tests run through the module entries (`ai-text/index.ts`). Depends on `p6-f03-01-write-course-book`'s merge only for the file's new place.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
