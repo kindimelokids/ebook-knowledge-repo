@@ -115,8 +115,8 @@ never by the author's say-so. On an app code card `pre-review.sh <id> <app-workt
 
 Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two rounds,
 a run of the card's own test files, `tsc` and the reviewer's mutants (the full `npm test` never runs on the Mac unless GitHub
-is down, said on the card), and the full-suite evidence the reviewer reads: the GitHub run URL of the pushed branch head, green,
-or red only on failures the card shows are not its own. The merge commit gets its own CI run ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a PASS, the fix goes back to review as a new round.
+is down, said on the card), and the full-suite evidence the reviewer reads: the branch's full-suite CI run, the GitHub run URL of the
+pushed head, green, or red only on failures the card shows are not its own. The merge commit gets its own CI run ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a PASS, the fix goes back to review as a new round.
 
 ## The verdict
 

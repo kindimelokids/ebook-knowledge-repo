@@ -260,8 +260,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] The card's tests and `npx tsc --noEmit` pass (`pre-review.sh <id> <app-worktree> --tests`). Full-suite evidence: the GitHub run URL of the pushed
-      branch head, on the card, green or red only on failures the card shows are not its own; the full `npm test` runs on the Mac only if GitHub is down, said on the card. The merge's own CI run passes ([Merging](#merging-in-your-own-worktree)), bar `tests/PENDING`'s directories.
+- [ ] The card's tests and `npx tsc --noEmit` pass (`pre-review.sh <id> <app-worktree> --tests`). Full-suite evidence is the branch's full-suite CI run: its URL, on the card,
+      for the pushed head, green or red only on failures the card shows are not its own; the full `npm test` runs on the Mac only if GitHub is down, said on the card. The full suite passes on the merge, in the merge commit's own CI run ([Merging](#merging-in-your-own-worktree)), bar `tests/PENDING`'s directories.
 - [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
       usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
