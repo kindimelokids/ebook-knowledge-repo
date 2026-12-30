@@ -4,14 +4,14 @@ title: "The worker's start-up reaches orders through its .tsx-free server.ts, wh
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders/server.ts, ebook-app/src/modules/orders/index.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered, p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule, p6-f02-01-order-form.m2-gathered]
 milestone: side
 repo: ebook-app
 created: 2026-12-31
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-31T02:41:05+0530
 branch: card/p6-f02-05a-order-draft-kept.m2-worker-orders-index
 ---
 
@@ -78,3 +78,4 @@ the worker's run path, stop: record it in the handoff log and release to `todo/`
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): **stopped under the card's own stop rule; released to todo/ for a re-cut, no app commit.** Checked on `origin/master` `f9a2b3e`: `node -e "import('./src/modules/orders/index.ts')"` fails `ERR_UNKNOWN_FILE_EXTENSION ".tsx"` (`order-form-screen.tsx`), so Node with no `.tsx` hook cannot load the index while it re-exports the screens. Every fix inside `modules:` is closed: (1) a hook in `src/worker` that transpiles or stubs `.tsx` is what AC2 rules out ("no `.tsx` hook"), and transpiling would put `typescript` (a devDependency, ADR 0010 test tooling) on the worker's run path, which needs an ADR; (2) taking `OrderFormScreen`, `OrderScreen`, `GoOn`, `MakeBook` out of `orders/index.ts` changes the public interface (map rule 7) and breaks importers outside `modules:` (`src/app/new/page.tsx:3`, `src/app/orders/[orderId]/page.tsx:3`, `test/orders-draft.test.ts:61`, `test/tsx-modules.test.ts:8,12`, `test/orders-local-make.test.ts:22`), and the screens would need another public entry, a new file under `src/modules/orders/`; (3) a `.tsx`-free server entry is a new file under `src/modules/orders/` and, as a second entry, a rule-1 change in `architecture/module-map.md`. (2) and (3) are the card's stop conditions. Suggested re-cut (planner's call): modules `ebook-app/src/modules/orders/server.ts` (new: re-exports the `.ts` part of the index, `createOrders`, `eraseUser`, `setup`, `parseForm` and the types), `ebook-app/src/modules/orders/index.ts` (re-exports `./server.ts` plus the screens, so web and worker share one `setup`), `ebook-app/src/instrumentation.ts` (`NATIVE_FILE` names `orders/server.ts`), `ebook-app/src/worker`, `ebook-app/test/worker-entry.test.ts`, with a map change first (rule 1: a module whose index re-exports `.tsx` screens may have one `server.ts`, its `.tsx`-free subset, which Node-only processes import; rule 10 and the `orders` row updated). ACs AC1-AC3 can stand as written. Worktree and branch `card/p6-f02-05a-order-draft-kept.m2-worker-orders-index` removed, unpushed, no commit on it.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to todo/. stop rule: fix needs a new file under src/modules/orders (server entry) and a map rule-1 change; re-cut needed, see handoff log
 - 2026-12-31 planner: **re-cut** (the implementer's suggested re-cut, owner-delegated 2026-12-31: recommended option). The map change goes first, in the new card `p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule` (architect, `reviewer-architecture`, modules `[projects/ebook-generator/architecture/module-map.md]`: rule 1 allows one `.tsx`-free `server.ts` that Node-only processes import, rule 10 and the `orders` row updated); this card's `depends_on` gains it. `modules:` now `[ebook-app/src/modules/orders/server.ts, ebook-app/src/modules/orders/index.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/worker-entry.test.ts]`. The stop condition on a new file under `src/modules/orders/` and on a rule-1 change is removed for `server.ts`, kept for any other file. `depends_on` also gains `p6-f02-01-order-form.m2-gathered`, in progress and holding `ebook-app/src/modules/orders`, which covers both orders files (claim-protocol §Module exclusivity). AC1-AC3 unchanged. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
