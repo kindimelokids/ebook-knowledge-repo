@@ -4,7 +4,7 @@ title: "Re-measure the real render time of 100- to 300-page Course books, find w
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 severity: High
 modules: [projects/ebook-generator/prototypes/render-time, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
@@ -170,3 +170,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 2). round 1 fixes done: High 1 fixed; M2, M3, L4-L6 folded (coordinator exception); awaiting round 2
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 PASS; both Lows folded; filed `p4-premium-attempt-time-measured`
   (todo, depends on `p4-render-speed-theme-dict`); closing.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 2 PASS; Lows folded
