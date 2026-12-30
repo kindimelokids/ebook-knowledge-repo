@@ -66,7 +66,7 @@ review of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 
 
 ## Pre-flight
 
-Test first: commit `41c28a20` added the AC1 self-test (red: "expect did not fail a malformed pattern") and the AC2 self-test; commit `51c07d84` is the fix.
+Test first: commit `0314fff2` added the AC1 self-test (red: "expect did not fail a malformed pattern") and the AC2 self-test; commit `d686e73f` is the fix.
 `pre-review.sh` is for an app worktree and does not apply to a knowledge-repo script card.
 
 | AC | Evidence | Met? |
@@ -81,12 +81,32 @@ Test first: commit `41c28a20` added the AC1 self-test (red: "expect did not fail
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: `reviewer-code`, fresh agent, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | projects/ebook-generator/board/review/p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered.md §Pre-flight and §Handoff log | The card cites commits `41c28a20` and `51c07d84`. Neither exists in the repo (`git cat-file` says "Not a valid object name"). The real commits are 0314fff2 (test) and d686e73f (fix), probably rewritten by a rebase. | A later reader who follows the cited hashes finds no commit and cannot check the "red first" claim. The claim itself is true: I checked it at 0314fff2. |
+| 2 | Low | factory/scripts/tests/known-issues-rule.sh:140, 143, 146 (c1-c3 patterns) | The `^` before `$RT` is not enforced by any self-test. With `^` removed from all three patterns, or from c1 alone, the suite stays at 21 ok and exits 0. | No wrong result today. The unanchored pattern is equivalent on the messages that exist, because they all start with the scratch path. AC3 asked for the anchors, and the anchors are in place. If someone later drops one, nothing turns red. |
+
+Notes:
+- Scope: the diff 0314fff2..910dbef8 changes `factory/scripts/tests/known-issues-rule.sh` and the card file only.
+- `known-issues-rule.sh` gives 21 ok, 0 FAIL, exit 0.
+- AC1 red first: as of 0314fff2 it exits 1 with `FAIL self-test: expect fails a malformed only: pattern`; d686e73f turns it green. The `[ $? -ne 2 ]` guard separates no-match from a malformed pattern correctly.
+- Mutants: the guard removed and the exclusion broken each turn exactly one self-test red. The `^$RT` anchors dropped turns none red (finding 2).
+- AC4: the disable-each-check table was not rerun in full; board-scripts.sh and any-tool.sh were not run.
+- Test-first order is confirmed in git history.
+````
+
+Closure: Passed. Both Lows folded here as cheap folds, a coordinator exception to rule 6: L1 hashes corrected to 0314fff2 and d686e73f; L2 three self-tests (`the cN pattern is anchored at the start of the path`) feed each c1-c3 pattern a message with a prefix before the scratch path. With `^` removed from the patterns all three go red (exit 1); with `^` in place the suite is 24 ok, exit 0. `known-issues-rule.sh` and `any-tool.sh` exit 0; `board-scripts.sh` not rerun (not touched).
 - Round 2: pending
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: gathered from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 findings 1-3.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
-- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: findings 1-3 fixed in `factory/scripts/tests/known-issues-rule.sh` (commits 41c28a20, 51c07d84); released to review/.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: findings 1-3 fixed in `factory/scripts/tests/known-issues-rule.sh` (commits 0314fff2, d686e73f); released to review/.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). findings 1-3 fixed
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 PASS; Lows folded (hashes corrected; anchor self-tests added). Closing as passed.
