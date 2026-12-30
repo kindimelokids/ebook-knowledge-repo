@@ -21,6 +21,7 @@
 14. [p5-author-name-on-the-book round 1, findings 6 and 10](#p5-author-name-on-the-book-round-1-findings-6-and-10) — `orders`, `render`, `app`: a Devanagari author name on an English A book; two worker side cards not ordered against each other
 15. [Accounted by p5-reorder-milestones-b-to-e](#accounted-by-p5-reorder-milestones-b-to-e) — where each entry of §4-§7, §10, §12 and §14 went (2026-12-30)
 16. [p5-reorder-milestones-b-to-e round 1, finding 4, and round 2 gaps](#p5-reorder-milestones-b-to-e-round-1-finding-4-and-round-2-gaps) — `orders`, `catalog`: no card lifts A's English-only refusal, which two E e2e cards need; the Course-only lift is C's now
+17. [p5-reorder-milestones-b-to-e round 2, findings 3-9](#p5-reorder-milestones-b-to-e-round-2-findings-3-9) — `generation`, `library`, `writer`: a stale feature-03 row, stale "pass unchanged" suites and Whys, one changed criterion, an unordered `writer` pair, stale milestones text and evidence, a re-cut without release
 
 ## How to use this list
 
@@ -245,3 +246,21 @@ whether a card is due. Modules: `orders`, `catalog`.
 
 Round 2 status: `f01-06` no longer waits on `f03-16` and `f12-02` is E, so finding 4 now blocks only E's `f03-16`, `f04-13`
 (and through them `f05-10`, `f12-02`, `f12-09`), no C or D card.
+
+## p5-reorder-milestones-b-to-e round 2, findings 3-9
+
+Source: review of p5-reorder-milestones-b-to-e round 2 (`board/*/p5-reorder-milestones-b-to-e.md` §Review, 2026-12-30,
+fresh `reviewer-plan`, Opus 5.5 high, FAIL, split), word for word. Highs 1-2 went to the fix cards
+`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` and `.f2-f08-07-needs-notifications`. For the next card
+that holds `plans/milestones.md`, `plans/feature-03-generation.md` or a card named here. Modules: `generation`,
+`library`, `writer` (finding 4 `generation`, `library`; 6 `writer`; 3, 5 and 7-9 name none).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | plans/feature-03-generation.md:43 | The phase-table row of `f03-14` lists Depends on "13, f01-04". The card depends on `f03-13` only, and since round 2 `f01-04` depends on `f03-14`. This is the round-1 edge, left stale. AC3 requires the phase tables to match. | A replanner or session that trusts the plan table writes `f03-14` → `f01-04` back. With `f01-04` → `f03-14` that is a cycle. Or a session waits on C's sign-in before the ready notice. The front matter is correct, so `claim.sh` order is unaffected. |
+| 4 | Medium | board/todo/p6-f05-09-attempt-makes-every-type.md:44 (AC1); p6-f05-11-case-and-picture-off-sale.md:64 (AC5), :81; p6-f08-04-download-a-version.md:40; p6-f08-05-book-page.md:36, :40; p6-f08-06-my-library-list.md:40 | After the reversal, several "pass unchanged" criteria name suites of cards that are no longer upstream, and some Whys and loading rows are stale. `f05-09` AC1 names `f03-08`'s suite, which stays in `tests/PENDING` until C's `f03-11` and `-12`. `f05-11` AC5 names `f03-16` and `f11-02` (E). `f08-04` names `f01-01` and `f03-16`. `f08-05` names `f04-12`, and its Why says `f05-11` and `f04-07` are "both in its closure". `f08-06` names `f01-06` and `f03-16`. `f05-11` loads `board/done/p6-f11-03…`, which is E and will not be in `done/` yet. This card may not change criteria (AC3), so the stale text stays. | Each of those sessions has to decide whether a clause about a suite that does not exist yet counts as met. A literal reviewer FAILs `f05-09` AC1 when running `f03-08`'s suite by hand, because it fails until C. A wasted round each time. |
+| 5 | Medium | board/todo/p6-f08-01-download-link-tests.md:44 (AC4) | One criterion changed against this card's own AC3 ("no card's acceptance criteria change"). The change is recorded as a coordinator decision, owner-delegated (recommended option). The tested behaviour is unchanged (B 404, visitor 401 while a recent link serves, admin gets a link); only the source of the test setup changed. No failure scenario identified. | It goes to the owner's bulk review as a recorded exception to AC3. |
+| 6 | Medium | board/todo/p6-f03-11-save-only-a-passing-book.md (modules `writer`); p6-f12-03-writer-keeps-the-book-language.md; plans/milestones.md:205 | `f03-11` (C) and `f12-03` (D) share `ebook-app/src/modules/writer`, and neither reaches the other. The pair is older than this card and outside its `modules:` on the `f12-03` side. milestones.md says that "3 writer pairs on `f03-11`" were ordered, but does not record this fourth one. | Once both are claimable, `claim.sh` exit 3 decides by race: D's `f12-03` can take `writer` before C's `f03-11`, which is the reverse of milestone order. |
+| 7 | Low | plans/milestones.md:124, :132, :33-41 | §C Delivers still lists "`f04-02` to `-10`", but `f04-02` is B. B's path begins "A's `f02-17` →", but `f04-02` has no such edge, and chain 10 does not count it. The counts read 154 open with 53 side. The board at `f5ddee65` has 155 with 54, because `f02-17…m1` was seeded at `0b99cbe8`. | A reader looks for `f04-02` in C, or waits on `f02-17`, which is now done. |
+| 8 | Low | board/review/p5-reorder-milestones-b-to-e.md (Pre-flight AC1 row) | The AC1 evidence cites commit `a2b3d843`. That is the pre-rebase twin of `a5af9b3d` and is on no branch. | Another clone cannot check out that evidence. |
+| 9 | Low | board/review/p5-reorder-milestones-b-to-e.md front matter, handoff log (round 2 re-cut) | `modules:` was widened by seven entries during the fix step, without the release to `todo/` that claim-protocol §Module exclusivity describes. Round 1 named the re-cut. The goal and criteria did not change. None of the seven was in flight, and a card in `review/` holds its modules. No failure scenario identified. | — |

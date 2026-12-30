@@ -39,7 +39,7 @@ re-module seed. It runs beside A: it edits only the board.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the board after this card, then no `todo/` card with milestone X depends, directly or through its
+- [x] AC1 — Given the board after this card, then no `todo/` card with milestone X depends, directly or through its
   dependencies, on a card of a later milestone (A < B < C < D < E < F; `side` is not ordered); a script run recorded in
   the handoff log shows it, with the count before and after.
 - [ ] AC2 — Given each of the eleven edges in `plans/milestones.md` §Dependency conflicts, then it is removed or
@@ -47,12 +47,15 @@ re-module seed. It runs beside A: it edits only the board.
   `## Why these dependencies` says so; where an edge is a real test need, not serialisation, the card says why and the
   dependent card's milestone moves instead, recorded in `plans/milestones.md`. Only cards in `modules:` are edited; one
   more is a re-cut (claim-protocol §Module exclusivity).
-- [ ] AC3 — Given every module, then no two cards that can be claimable at once share it (the collision check, run and
+  Unticked: broken by round 2's Highs, carried by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`
+  (`f03-15` → `f02-15`, a real need reversed) and `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`
+  (`f08-07` → `f03-09`'s `notifications`).
+- [x] AC3 — Given every module, then no two cards that can be claimable at once share it (the collision check, run and
   recorded), and each affected feature plan's §Module exclusivity map and phase table match the new `depends_on`; no
   card's acceptance criteria change, and each edited card gets a dated log line.
-- [ ] AC4 — Given `plans/milestones.md`, then §Dependency conflicts lists only the edges AC2 kept, the B-E critical paths
+- [x] AC4 — Given `plans/milestones.md`, then §Dependency conflicts lists only the edges AC2 kept, the B-E critical paths
   and chain lengths are measured again, the file stays at most 300 lines, and `plans/INDEX.md`'s row is current.
-- [ ] AC5 — Given `plans/known-issues-plans.md` §p5-milestone-reorder, folded and §4-§7, then every entry is accounted
+- [x] AC5 — Given `plans/known-issues-plans.md` §p5-milestone-reorder, folded and §4-§7, then every entry is accounted
   (applied here, or dropped with a reason); and `board/todo/p5-a22-remodule-screens.md` is seeded as that section
   words it (depends on `p4-a22-languages-only`; first criterion "ADR 0011 is `accepted`, or the card is released
   untouched"; the edge list re-derived with `measure.py -v` and applied only when `diff_up.py` exits 0).
@@ -201,3 +204,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 (planner, closing): fix cards `.f1`, `.f2` filled in (finding verbatim, reproduction, criteria; milestone B, `reviewer-plan`; `.f2` waits on `.f1`, both edit `f02-09`, `f08-07` and the plans). Round 2's Mediums 3-6 and Lows 7-9 recorded word for word in `plans/known-issues-plans.md` §p5-reorder-milestones-b-to-e round 2, findings 3-9. AC2 left unticked with both fix cards' ids. Note for the coordinator: `p5-a22-remodule-screens`, `p0f-65…m2-gathered` and `p0f-55…m2-gathered` share plans files with the fix cards and do not wait on them.
