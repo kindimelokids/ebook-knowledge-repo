@@ -4,7 +4,7 @@ title: "Per-book payment m4: billing's error handling inside a caller's transact
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m3-gathered]
 milestone: C
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review of p6-f02-07-per-book-payment.m3-gathered round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-30T17:45:43+0530
+branch: card/p6-f02-07-per-book-payment.m4-gathered
 ---
 
 # p6-f02-07-per-book-payment.m4-gathered — The Medium and Lows of `p6-f02-07-per-book-payment.m3-gathered` round 1
@@ -71,3 +71,4 @@ card's head `2b9fc3b`; re-find each one first. Finding 1 is on the payment path 
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded by the closer of `p6-f02-07-per-book-payment.m3-gathered` (round 1 PASS), rows 1-3 verbatim. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
