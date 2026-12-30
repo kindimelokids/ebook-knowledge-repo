@@ -4,7 +4,7 @@ title: "Module map row `layout`: compose takes the pictures"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 severity: Low
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f03-04-compose-course-book.m1-gathered, p6-f02-17-local-order-makes-the-book.m3-gathered]
@@ -91,3 +91,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed to close; done in `p6-f03-10-attempt-makes-book.m1-gathered` (merged as `fb9681f`'s board work, rows in `module-map.md`). Closure: Passed (round 1 `VERDICT: PASS`, in that card).
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). folded into p6-f03-10...m1, reviewed there
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to done/. folded into p6-f03-10...m1
