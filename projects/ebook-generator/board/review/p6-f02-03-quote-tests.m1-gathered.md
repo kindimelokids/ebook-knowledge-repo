@@ -4,7 +4,7 @@ title: "Quote tests follow-ups: the type of a quote's time, prices that do not r
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-03-quote-tests.f1-suite-matches-map]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-164243b2
 claimed_at: 2026-12-30T15:01:17+0530
 branch: card/p6-f02-03-quote-tests.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-03-quote-tests.m1-gathered — Quote tests follow-ups
@@ -70,3 +72,4 @@ Commands: `node --import ./test/helpers/tsx-register.ts --test --test-concurrenc
 - 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: test-writer. Branch `card/p6-f02-03-quote-tests.m1-gathered`, commit 6238f5e (tests/f02-quote: catalog-quote.test.ts, VERIFY.md). Run the command above: expected 19 pass against the present catalog; the new test fails on the two mutants described. Did not edit the module map: AC1 took the test-side option. The coordinator's note on `author` in `formOf` is not in this card's ACs and was not touched.
+- 2026-12-30 s-Prashants-MacBook-Pro-164243b2: released to review/ (round 1). 
