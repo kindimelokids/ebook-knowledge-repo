@@ -4,7 +4,7 @@ title: "A judge failure on a part the fit already regenerated twice is decided b
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-rewrite.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -148,3 +148,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review. Head `6dbe588`, tier light (effort medium). For the reviewer: AC1 is a
   decision, not code (§Decision (AC1)). It keeps `rewrite()`, so the diff is one test file. Failing-first is the mutation run in Pre-flight.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; Low folded
