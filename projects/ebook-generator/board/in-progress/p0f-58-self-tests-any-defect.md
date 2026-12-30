@@ -54,7 +54,13 @@ it so. `known-issues-rule.sh` now uses `only:<ERE>` (at least one defect, every 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | All 22 `some` wants in `any-tool.sh` are now `'only:<ERE>'`; `expect` (same form as `known-issues-rule.sh`) needs at least one defect and every defect line to match. Each ERE names the targeted message or the planted file and line (`x.md:5:`, `y.md:1:`, `CLAUDE.md:2:.*only '@AGENTS.md' may stand here`, `no CLAUDE.md`, `could not be read as UTF-8`, `read no rule files`); `some` is now an unknown want. `bash factory/scripts/tests/any-tool.sh`: exit 0, 125 ok, 0 FAIL. | yes |
+| AC2 | Mutations on a scratch copy, each turned only its own self-tests red: no-AGENTS.md check off, 1 FAIL; INDEX check off, 1; `@AGENTS.md` line check off, 1; no-CLAUDE.md check off, 1; "only @AGENTS.md may stand" check off, 5; names hit-grep off, 91; names no-file check off, 1; UTF-8 report off, 2. The first three router checks had no self-test (the `@AGENTS.md` line mutation stayed green), so three were added: CLAUDE.md without the line, AGENTS.md without INDEX, no AGENTS.md. | yes |
+| AC3 | Scratch-copy mutations: `bad/AGENTS.md` without INDEX (stray) turned the 5 CLAUDE.md self-tests red; a second name (`TodoWrite`) planted in `ok/.../x.md` turned the 2 x.md self-tests red. | yes |
 
 ## Review
 
@@ -66,3 +72,4 @@ it so. `known-issues-rule.sh` now uses `only:<ERE>` (at least one defect, every 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filed from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` AC2.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: `some` replaced by `only:<ERE>` in `any-tool.sh` (+3 router self-tests, which had none); mutation runs in Pre-flight; releasing to review.
