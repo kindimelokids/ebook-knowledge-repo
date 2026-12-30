@@ -4,7 +4,7 @@ title: "Per-book payment m3: a waiting entry's dead letter, billing before the p
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: side
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review of p6-f02-07-per-book-payment.m1-gathered round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-30T14:33:33+0530
+branch: card/p6-f02-07-per-book-payment.m3-gathered
 ---
 
 # p6-f02-07-per-book-payment.m3-gathered — The Lows of `p6-f02-07-per-book-payment.m1-gathered` round 1
@@ -72,3 +72,4 @@ that card's last commit `25ae40a`; re-find each one first.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: seeded by the closer of `p6-f02-07-per-book-payment.m1-gathered` (round 1 PASS), rows 5-7 verbatim, coordinator decision 2026-12-30. Not claimed.
 - 2026-12-30 coordinator: added `ebook-app/test/billing.test.ts` to `modules:` for the row 6 regression test.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
