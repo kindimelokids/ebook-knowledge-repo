@@ -4,15 +4,15 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts, ebook-app/src/modules/languages/catalogue/f03]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05b-match-the-approved-course-layout round 1, 2026-12-30, findings 3-8
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T21:15:54+0530
 branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
 ---
@@ -117,3 +117,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
   `catalogue/f03`, so the claim guard will serialise with them. Released to `todo/` for the planner.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to todo/. scope: AC1 and AC3 need new book.* keys in languages/catalogue/f03, not in modules; planner to re-cut (add the folder)
 - 2026-12-30 coordinator: `modules:` widened with `ebook-app/src/modules/languages/catalogue/f03` for the AC1/AC3 wording; all six ACs stay on this card (owner-delegated 2026-12-30: recommended option).
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
