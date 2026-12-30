@@ -3,7 +3,7 @@ id: p4-adr-drawn-diagrams.f1-writer-rollout
 title: "ADR 0014: the writer strips `diagram` until its own card, and the rollout order names the schema card's place"
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 repo: knowledge-repo
@@ -135,3 +135,4 @@ Notes:
   owner-delegated direction, stated in the ADR: steps 2 and 3 of the rollout may interleave, since `layout` and `validator`
   call `diagrams`; steps 1 and 4 stay first and last. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). AC1-AC4 met; ADR 0014 edited in place
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL: how-to writer strip
