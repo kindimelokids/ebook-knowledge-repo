@@ -75,3 +75,4 @@ in `tests/f02-pay/VERIFY.md`, and state which.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written from `p6-f02-04-pay-tests` round 2 Lows 7-10. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: AC5 and AC6 added from `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1 findings 2 and 3 (verbatim).
+- 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
