@@ -170,9 +170,8 @@ review; do not quietly violate it.
 - [ ] Each question the card asked is answered, or listed as open with the measurement that would settle it.
 - [ ] No recommendations: facts only.
 
-A domain card is **not** gated on `verification-log.md`. Verification is a
-separate card that depends on the domain cards, so gating them on its output
-would deadlock the phase (rule 1).
+A domain card is **not** gated on `verification-log.md`: verification is a separate card that depends on
+the domain cards, so gating them on its output would deadlock the phase (rule 1).
 
 **Research — the verification card** (the independent second pass)
 - [ ] One row per claim id in `verification-<domain>.md`: verdict, verifier, date, evidence quote (≤25 words).
@@ -214,8 +213,7 @@ would deadlock the phase (rule 1).
 - [ ] Colours, type, and spacing come from named tokens, not ad-hoc values.
 - [ ] The rendered sample is committed as evidence.
 
-A themed-document card produces no screens. By rule 2, the screen-card items above
-do not apply to it.
+A themed-document card produces no screens: by rule 2, the screen-card items above do not apply.
 
 **Architecture — an ADR card** (one decision)
 - [ ] One decision, stated as an implementable statement.
@@ -244,8 +242,7 @@ that part as well, by rule 3 — otherwise the map update is a follow-up card.
 - [ ] Every input is **measured**, with the measurement committed — or tagged `UNVERIFIED` with what would settle it.
 - [ ] The currency and any conversion assumption is stated with its source and date.
 
-A cost model produces no modules and a schema produces no responsibilities. By
-rule 2, the module-map items do not apply to either.
+A cost model produces no modules and a schema no responsibilities: by rule 2, the module-map items do not apply to either.
 
 **Plan**
 - [ ] A phase table: sequential phases → parallel-safe cards → agent → files to load.
@@ -259,14 +256,18 @@ rule 2, the module-map items do not apply to either.
 - [ ] Fixtures include the ugly inputs: empty, maximum, malformed, and the realistic middle case.
 - [ ] Invariants are stated, not just examples, and the output contract is asserted.
 - [ ] The exact command to run them, and the expected failures, are in the handoff log.
+- [ ] `ebook-app/tests/PENDING` has a line for the suite's directory, naming the implementer card(s) that will pass it.
 
-A test-first card's deliverable is a **failing** suite. Do not gate it on a
-passing one.
+A test-first card's deliverable is a **failing** suite: do not gate it on a passing one. `npm test` skips every
+directory in `tests/PENDING`, so the card closes and merges like any code card ([Closing order](#closing-order)),
+or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, its `tests/PENDING` line in the merged diff.
 
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] Full test suite passes locally.
+- [ ] Full test suite passes locally, except the directories listed in `tests/PENDING`.
+- [ ] Criteria saying "the tests of `<test card>` pass unchanged": that suite, run by hand, passes, and this card's id is
+      removed from its `tests/PENDING` line (the line too, if last), in the same diff.
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
 - [ ] Public interfaces match what the module map declares.
@@ -292,8 +293,7 @@ Its checks are written after the code and are expected to pass, so neither Code 
 
 ## Not done
 
-- "Works on my machine, tests not run."
-- "Reviewed by me." Self-review is not review.
+- "Works on my machine, tests not run." / "Reviewed by me." Self-review is not review.
 - "Tests pass but I wrote them after the code." That is a check, not a test-first slice.
 - "Cost looks about right." Unmeasured numbers are `UNVERIFIED`.
 - Branch merged, but the card is still in `in-progress/` or `review/`.

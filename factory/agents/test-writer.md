@@ -44,12 +44,19 @@ right reason, before any implementation exists.
 6. **Run the tests. Confirm they fail, and that the failure message is the right
    one** — not an import error pretending to be a behaviour failure.
 7. Test against the module's **public interface** only.
+8. **Add one line to `ebook-app/tests/PENDING`**: the suite's directory, spelled as on disk, then the
+   implementer card(s) that will make it pass (`<dir>  <card> [<card>...]`; the file's header has the rules).
+   `npm test` skips every listed directory, so the suite merges to master when this card closes (or when its
+   chain does, if it splits) and master stays green. Run the suite by hand, with the command in the
+   file's header, and confirm it reports tests > 0 and fails for the right reason.
 
 ## Output
 
 - Test files beside the module, following its existing conventions
 - `<module>/VERIFY.md` — fixtures, invariants, output contract, in that order
-- In the card's handoff log: the exact command to run, and the expected failures
+- One line in `ebook-app/tests/PENDING`, in the same diff as the tests
+- In the card's handoff log: the exact command to run (the hand-run command from the `tests/PENDING`
+  header, with this suite's directory), and the expected failures
 
 ## Never
 
@@ -57,3 +64,6 @@ right reason, before any implementation exists.
 - Assert on internals, private helpers, or snapshot blobs nobody reads.
 - Leave a test that passes against no implementation. That test asserts nothing.
 - Mock the thing under test.
+- Leave the suite out of `tests/PENDING`, or edit `package.json` or a shared helper to keep a failing suite
+  from turning `npm test` red. Master must stay green by the `tests/PENDING` line alone.
+- Remove or edit the `tests/PENDING` line later: the implementer cards do that.

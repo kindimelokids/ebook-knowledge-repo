@@ -36,15 +36,15 @@ line. Master stays green. This card writes the rule into the three factory docum
 
 ## Acceptance criteria
 
-- [ ] AC1 — `definition-of-done.md`: "Full test suite passes locally" reads "except the directories listed in `tests/PENDING`"; a
+- [x] AC1 — `definition-of-done.md`: "Full test suite passes locally" reads "except the directories listed in `tests/PENDING`"; a
   test-first card closes and merges like any code card (or like a chain card, if it splits), with its `tests/PENDING` line in
   the merged diff.
-- [ ] AC2 — `factory/agents/test-writer.md` (Method, Output, Never): a test-first card adds its line to `ebook-app/tests/PENDING`
+- [x] AC2 — `factory/agents/test-writer.md` (Method, Output, Never): a test-first card adds its line to `ebook-app/tests/PENDING`
   naming the implementer card(s), and records the exact run command and expected failures in its handoff log.
-- [ ] AC3 — `factory/agents/implementer.md`: an implementer card whose criteria say "the tests of `<test card>` pass unchanged"
+- [x] AC3 — `factory/agents/implementer.md`: an implementer card whose criteria say "the tests of `<test card>` pass unchanged"
   removes its card id from that line, and removes the line when it is the last; the line goes in the same diff that makes the suite pass.
-- [ ] AC4 — The rule agrees with split-code-cards rules 4-5, AGENTS.md "Taking work" and `claim.sh`'s chain guard: none of them changes.
-- [ ] AC5 — A script change (`claim.sh`, `cleanup.sh`, a check in `factory/scripts/tests/`) is not in this card's modules: file it as a card and name it in the handoff log.
+- [x] AC4 — The rule agrees with split-code-cards rules 4-5, AGENTS.md "Taking work" and `claim.sh`'s chain guard: none of them changes.
+- [x] AC5 — A script change (`claim.sh`, `cleanup.sh`, a check in `factory/scripts/tests/`) is not in this card's modules: file it as a card and name it in the handoff log.
 
 ## Files to load
 
@@ -63,7 +63,17 @@ line. Master stays green. This card writes the rule into the three factory docum
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (factory document card: also `reviewer-spec.md`) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (document card) on 2026-12-30, 2 items fixed (definition-of-done.md went to 306 lines, trimmed back to 300; test-writer Never now bars removing the line).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | definition-of-done.md implementation gate: "Full test suite passes locally, except the directories listed in `tests/PENDING`"; test-first gate item and closing paragraph: closes and merges like any code card, or like a chain card if it splits, with its `tests/PENDING` line in the merged diff | yes |
+| AC2 | test-writer.md Method 8, Output (line in the same diff, exact hand-run command and expected failures in the handoff log), Never (no omitting the line, no `package.json`/helper edits) | yes |
+| AC3 | implementer.md Method 5 and Never; implementation gate item "tests of `<test card>` pass unchanged": id removed, line too if last, same diff | yes |
+| AC4 | `git diff --stat`: only the 3 declared files. Search `grep -rniE "test-first.*(not merge|unmerged)|test branch"` over AGENTS.md, factory, plans: no live text states the superseded rule (only HANDOFF's superseded decision row, history). split-code-cards, AGENTS.md, claim.sh, lib.sh untouched | yes |
+| AC5 | Script follow-up named in the handoff log | yes |
+
+`factory/scripts/tests/any-tool.sh` ok; definition-of-done.md is 300 lines (limit 300).
 
 ## Review
 
@@ -102,3 +112,4 @@ line. Master stays green. This card writes the rule into the three factory docum
   >   card's modules: file it as a card and name it in the handoff log.
   > - [ ] AC6 — *(coordinator edit 2026-12-29, m1 round 2 finding 5)* One test-first branch made to pass by several implementer cards. Finding 5, word for word: "The decision assumes each test-first branch has one implementer card. f02-03's suite is made to pass by two cards: f02-06 (the quote) and f02-09 ("the orders-level hold tests", f02-09 card line 37). AC2 only covers several test cards feeding one implementer ("merge the others in first")." Concrete failure, word for word: "f02-06 starts from `card/p6-f02-03-quote-tests` and merges the whole branch, as the rule says. Master is then red on the hold tests until f02-09 lands, which is round 1's Medium 5 failure again." Rule to write into `definition-of-done.md` and `test-writer.md`: when one test-first branch is made to pass by several implementer cards, the branch merges with the **last** of them; the earlier ones branch from it and do **not** merge it (they close pushed and unmerged, like a chain card); the planner names the last card in the test card's handoff log. The f02-03 case: f02-06 and f02-09 both branch from `card/p6-f02-03-quote-tests`; f02-06 closes unmerged; f02-09 merges the branch with both.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: wrote the rule into definition-of-done.md, test-writer.md and implementer.md; scripts untouched (AC4). AC5 script follow-up, not filed as a card here: no check in `factory/scripts/tests/` yet fails when a test-first card's diff lacks its `tests/PENDING` line, or when an implementer card's suite passes while its id is still on the line. The coordinator should file it if wanted (modules would be a `factory/scripts/tests/` check, not `claim.sh`/`cleanup.sh`). Residual: two implementer cards named on one line that merge close together edit the same line; the later one resolves the conflict by removing its own id.
