@@ -4,7 +4,7 @@ title: "Decide how a book's technical diagrams (ray diagrams, circuits, field li
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-30T22:50:48+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -123,3 +123,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL: fixing Highs 1-2, Mediums 3-5, Lows 6-7
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 FAIL (2 High, 3 Medium, 2 Low) recorded; all seven fixed (Pre-flight
   second line); 9 prototype tests pass; colour re-checked (unchanged). Released to review for round 2.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 2). round 1 findings fixed; ready for round 2
