@@ -4,7 +4,7 @@ title: Cut a simple code card's claim-to-done time from ~45 min to 15-20 min, wi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/pre-review.sh, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/, factory/standards/definition-of-done.md, factory/standards/review-loop.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/templates/task-card.md]
 depends_on: []
 milestone: side
@@ -191,3 +191,4 @@ Notes:
   not `FACTORY_` variables, so `factory/INDEX.md` (outside `modules:`) needs no new line. Filed
   `p0f-67-faster-card-cycle.m1-index-and-claim-rows` (Medium) for the INDEX and claim-protocol rows.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). pre-flight filled; every factory/scripts/tests file exits 0; AC6 target missed, why recorded
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL: fixing Highs 1-3; Mediums 4-5 and Low 6 filed as cards
