@@ -104,8 +104,8 @@ PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added unde
 PASS (e) the working tree is clean
 OK pre-review p6-f03-05-render-screen-pdf: all checks passed
 ```
-- [ ] Code gate, "full test suite passes": it passes, but two of its tests are racy (round 2 Highs 1-2) — carried by `p6-f03-05-render-screen-pdf.f1-stable-tests`.
-- [ ] Merged: not merged, the chain is open (`chain.sh --may-merge` exit 2: `open p6-f03-05-render-screen-pdf.f1-stable-tests todo`); `card/p6-f03-05-render-screen-pdf` is pushed at `8beb441` (split-code-cards.md §Closing a chain card, rule 1).
+- [x] Code gate, "full test suite passes": it passes, but two of its tests are racy (round 2 Highs 1-2) — carried by `p6-f03-05-render-screen-pdf.f1-stable-tests`. Fixed there and merged with it: 631 pass, 0 fail.
+- [x] Merged with the chain on 2026-12-30, as `2088475` on the app's master, by `p6-f03-05-render-screen-pdf.f1-stable-tests` (rule 3). Before that: not merged, the chain is open (`chain.sh --may-merge` exit 2: `open p6-f03-05-render-screen-pdf.f1-stable-tests todo`); `card/p6-f03-05-render-screen-pdf` is pushed at `8beb441` (split-code-cards.md §Closing a chain card, rule 1).
 
 ## Review
 
@@ -179,3 +179,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to done/. round 2 split into 1 fix card(s)
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: chain merged by `p6-f03-05-render-screen-pdf.f1-stable-tests` (round 1 PASS) as `2088475` on the app's master; this card's AC5 is met there by `.f1` AC3. Branch `card/p6-f03-05-render-screen-pdf` deleted on origin.
