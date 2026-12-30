@@ -75,7 +75,11 @@ make_card in-progress pf-plain repo=ebook-app 'title=Tidy the form' 'modules=[sr
 make_card in-progress pf-orders repo=ebook-app 'title=Tidy the form' 'modules=[src/modules/orders]' </dev/null
 make_card in-progress pf-new repo=ebook-app 'title=Tidy the form' 'modules=[ebook-app/src/app/new]' </dev/null
 make_card in-progress pf-cat repo=ebook-app 'title=Tidy the form' 'modules=[src/mod, test/mod, src/modules/languages/catalogue/f02]' </dev/null
-MONEY_WORDS="price prices priced pricing quote quotes quoted quoting paying unpaid buy buys buying bought credit credits charge charges charged amount amounts rupee rupees ₹"
+make_card in-progress pf-cat2 repo=ebook-app 'title=Tidy the form' 'modules=[src/mod, test/mod, src/modules/catalogue]' </dev/null
+MONEY_WORDS="price prices priced pricing quote quotes quoted quoting paying unpaid buy buys buying bought credit credits credited charge charges charged amount amounts rupee rupees ₹"
+# p0f-67.m7: the words the first list missed, with their stems (the card's list, then the module map and the app)
+MONEY_WORDS_M7="buyer buyers payer payers prepaid repaid refundable debit debits debited checkout purchase purchases purchased purchasing balance balances spend spends spent spending dollar dollars paise currency currencies usd inr cost costs owed settle settled settlement tax taxes subscription subscriptions cents"
+MONEY_WORDS="$MONEY_WORDS $MONEY_WORDS_M7"
 n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-t$n" repo=ebook-app "title=Show the $w on the form" 'modules=[src/mod, test/mod]' </dev/null; done
 n=0; for w in $MONEY_WORDS; do n=$((n+1)); make_card in-progress "pf-m$n" repo=ebook-app 'title=Tidy the form' "modules=[src/mod, test/mod, src/modules/$w-x]" </dev/null; done
 # titles near the words that are not about money stay light
@@ -84,7 +88,18 @@ A priceless first line
 Discharge advice in a medical book
 Quotation marks in a Hindi chapter
 Paymaster is a character name
-Paragraph amounting rules"
+Paragraph amounting rules
+A balanced two-column layout
+Costume names in a story
+Taxonomy of birds
+Currently selected chapter
+Settlers in a history book
+Spenser poem in the sample
+Paisley pattern on the cover
+Subscript digits in a formula
+Centered title on the first page
+Debt of gratitude in a dedication
+Owedge is a made-up place"
 n=0; while IFS= read -r t; do n=$((n+1)); make_card in-progress "pf-n$n" repo=ebook-app "title=$t" 'modules=[src/mod, test/mod]' </dev/null; done <<EOF2
 $NEAR_TITLES
 EOF2
@@ -616,10 +631,21 @@ $NEAR_TITLES
 EOF2
 run "$A" pre-review pf-cat "$W" || true
 check "f1 AC4 the languages catalogue is not the catalog module: light" says "REVIEW light"
+run "$A" pre-review pf-cat2 "$W" || true
+check "m7 AC2 src/modules/catalogue as a module (no languages/ above it): light" says "REVIEW light"
 branch f1-c; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
 put src/modules/languages/catalogue/f02/x.ts 'export const r = 1;'; put src/modules/generation/x.ts 'export const r = 1;'; commit "impl"
 run "$A" pre-review pf-plain "$W" || true
 check "f1 AC4 a change in the catalogue and generation: light" says "REVIEW light"
+# p0f-67.m7 AC2: the boundary of catalog is the whole word, with no languages/ above it to rule the module out
+branch m7-c; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/catalogue/x.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pf-plain "$W" || true
+check "m7 AC2 src/modules/catalogue/x.ts as a changed path (no languages/ above it): light" says "REVIEW light"
+branch m7-k; put test/mod/r.test.ts 'it("r", () => {});'; commit "tests"
+put src/modules/catalog/x.ts 'export const r = 1;'; commit "impl"
+run "$A" pre-review pf-plain "$W" || true
+check "m7 AC2 ... while src/modules/catalog/x.ts is full, xhigh" says "REVIEW full (effort xhigh)"
 # AC5: the documents name the list as it is now
 for doc in standards/review-loop.md agents/reviewer-code.md; do
   check "f1 AC5 $doc names the money and deletion modules" bash -c 'd="$(awk "/^## Review depth/{p=1;next} /^## /{p=0} p" "$1")"
