@@ -4,7 +4,7 @@ title: Test helper chrome close() hangs forever when headless Chrome ignores SIG
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
@@ -123,3 +123,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). 
 - coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52751634873.
 - Closure: Passed (round 1 `VERDICT: PASS`, no findings), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, narrow suite: `tsc --noEmit`, `test/chrome-close.test.ts`, `test/chrome-finder.test.ts`; 6 pass, 0 fail) as `709937e2` on the app's master. Full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52751634873.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to done/. round 1 PASS
