@@ -140,7 +140,25 @@ OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (AC2 guards the payment: a hole sells books unpaid). Author:
   `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 at `xhigh`)
+
+  ````
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | src/modules/orders/orders.ts:931-950 (`order`) | `orders.order(orderId)` returns any user's accepted order. Only `src/app/orders/[orderId]/page.tsx:28` checks whose it is. `draftOf` takes `{userId}` and checks this inside `orders`. | No failure on this branch: the one caller compares `view.userId`, and the AC4 test gets 404 with no topic shown. A later route that calls `orders.order` without that comparison would show another user's topic and stage. |
+  | 2 | Low | src/app/composition.ts:54-87 | The web builds `generation` with attempt functions that throw (`inTheWorker`), because `generation` has no interface that offers only `start` and `status`. | No failure scenario identified. The jobs adapter (`jobs/adapters/pg-boss/index.ts:53,172,196`) calls `boss.work`, the give-up worker and the lost-entry sweep only when `role === 'worker'`, so the web never runs the handler. It would fail only if `jobs` later ran handlers or give-up for the `web` role: each attempt would end as `crash`. |
+  | 3 | Low | test/helpers/rendered.ts:32-41 | The rendered-words check now skips a `translate="no"` element that holds one token with no space and at least one character that is not a letter or digit. | Words would get through only if someone deliberately marks one, for example `<code translate="no">e-book</code>`; it would then pass the "no English on the Hindi page" check. The self-test (`rendered-words.test.ts:255-267`) shows that phrases, plain words, nested elements and unmarked names are still read. |
+  | 4 | Low | src/modules/orders/orders.ts:897-905 | When the topic needs checking again, the check runs before the transaction and its row lock. | Two "Make my book" requests at once, on an order whose topic was only checked by the stand-in, each call the live topic check: two paid calls, one book. The lock still means only one book and one job, as tested. |
+  | 5 | Low | src/app/composition.ts:88 | `stop()` on the web's `jobs` instance is only ever called by tests. | Under `npm run dev`, each hot reload of `composition.ts` starts another pg-boss instance with its own pool, and the old one is never stopped. Connections pile up until the dev server restarts. |
+
+  Notes:
+  - Tests on the trial merge of 1159e4a with origin/master 91c8f4d: `npm test` gave 887 tests, 783 pass, 0 fail, 104 skipped. The skips are the real-Typst tests, plus a book-schema copy check that skipped only because the scratch path has no knowledge repo next to it; the three `tests/PENDING` directories are not run at all. `tsc --noEmit` is clean. I did not run `next build` on the merge, and nothing used real Typst or a live AI.
+  - Test-first: 934b478 and 85fbfaf change only tests, and come before af9a60b, the first commit that touches `src/`. The test edits in af9a60b narrow the "no control" checks to the order's section and tighten them (`href=`); they do not weaken any assertion. Every changed file is under a module the card declares. The card is not a chain card (`chain.sh` exit 3).
+  - Local-only gate: on a scratch copy I removed the `APP_MODE` refusal and the row lock (`for update`) in `orders.ts`. The tests "AC2: in any mode but local" and "AC1: two asks at once" then both failed, so they really guard those lines. The stand-in AI refusal is in `orders` (an `orders` instance built without naming its text AI is treated as on the stand-in), and an outcome the stand-in computed is checked again. The order is accepted, its book made and its job started and enqueued in one transaction (the enqueue goes through the caller's db), and the all-or-nothing test confirms it. Asking again for the same order starts nothing more.
+  - Migration 002 only adds columns. I found no removed DB constraint in the card's diff or in the merge, and orders migration 001 never had a constraint on `state`. AC4 behaves as required: another user's order or an unknown id gives 404, a visitor is sent to sign in, and the user's own open order goes to `/new?order=<id>`.
+  ````
 
 ## Handoff log
 
