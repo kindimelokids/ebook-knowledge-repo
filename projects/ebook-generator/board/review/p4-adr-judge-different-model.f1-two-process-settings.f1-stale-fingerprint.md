@@ -136,7 +136,27 @@ next 24 h probe, or a live judge call, writes id Y to the judge row's probe reco
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p4-adr-judge-different-model.f1-two-process-settings`
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/adr/0015-judge-different-model.md:85-88, :145-149 | The fix makes the fingerprint follow every live judge call's id. A sample run is itself a set of live judge calls (C6: "the same function, the same row"), so the current key can now change in the middle of a run. C6 keeps "every run ... with its ... fingerprint", in the singular. Nothing says which fingerprint gets the pass when the run's calls report different ids, and nothing says that such a run does not count. | DeepSeek re-points the alias X to Y near the end of a run of about 70 calls. If the run's pass is written under the key current at its end, F(Y) gets a pass that Y earned on only a few items, and the tier opens on it. This needs the re-point to land inside a run of a few minutes, so it is a narrow race. Rated Medium for that reason. |
+| 2 | Medium | projects/ebook-generator/adr/0015-judge-different-model.md:77-79 | "Postgres frees it when the call ends or the session drops." A session-level advisory lock is held until it is explicitly released or the session ends (PostgreSQL docs §13.3.5, https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS). It is not freed when the call ends. On a pooled session-mode connection the session does not drop either. A skipped row is not a failure, so it raises no admin notice. | A probe card relies on the sentence as written and never unlocks. The lock stays on a pooled H2 connection, and every later beat skips the row. After 24 h the probe expires and the tier answers `identity-unknown` until a restart, with no notice to the admin. The tier fails closed, which is why this is not High. |
+| 3 | Medium | projects/ebook-generator/adr/0015-judge-different-model.md:94-95, :124 | The new state table keys passes by (fingerprint, language, sample hash). The table does not say where check (c) gets the current sample hash, and no record listed holds it (the beat and fingerprint records do not). So AC3's class has one derived value without a stated source or staleness rule. | The sample is edited and the worker is redeployed. If the check reads "a pass for this fingerprint and language" with any sample hash, the old sample's pass keeps the tier open. That contradicts C6's "editing a sample leaves no pass until it is run". If the web uses its own build's hash instead, it can disagree with the worker's. |
+| 4 | Low | projects/ebook-generator/adr/0015-judge-different-model.md:217-218 | The new rejected alternative (n) is placed before (m). | A reader who looks for (m) after (l) finds (n). Wording only. |
+| 5 | Low | projects/ebook-generator/adr/0015-judge-different-model.md:57-58 | In C3, "at that call, its current key's fingerprint" does not say whether the key uses the id that call reported or the record's id before the call. The fixed walk on the card reads it as the call's own id, which is correct. | A planner who reads it as the id before the call marks the first judge call under Y as `tested`, from X's key. Only that one call is wrong, because the call then replaces the record's id. |
+
+Notes:
+- AC1 and AC2 met: walked at fc9feef9 (old pass kept, tier open) and on the fix (`identity-unknown`, then `no-pass`; judge call under Y marked `untested judge`).
+- Narrowing to the judge row's id is sound: writer and rewriter ids feed only (a) and (b), which read fresh probes.
+- AC3 state table complete except the sample hash source (#3). AC4 and AC5 met; rejected (n) has a trigger.
+- Removing the `design-principles` citation leaves no factual claim unsourced.
+- No remaining fail-open path in normal operation found. ADR 300 lines; part 2 29 lines; INDEX rows match.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -149,3 +169,10 @@ next 24 h probe, or a live judge call, writes id Y to the judge row's probe reco
   (advisory try-lock outside `db.tx`, skip; probes checked every beat and drain); rejected (n); Consequences alias line
   restated. ADR 300 lines; `adr/INDEX.md` and part 2 updated. Sent to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. fingerprint record keyed by every C5 input, recomputed on any change; Mediums 2-3 folded; walks on the card
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS recorded. Mediums 1-3 and Lows 4-5 folded into ADR 0015
+  (coordinator exception to rule 6, 2026-12-31, owner-delegated: recommended option): M1 a sample run counts only if
+  every judge call reported its fingerprint's id (C6); M2 explicit `pg_advisory_unlock`, a skip after the probe lapsed
+  raises the admin notice, E13 (PostgreSQL §13.3.5); M3 the beat record holds each language's sample hash, which
+  check (c) reads, a row in the state table; L4 (m) before (n); L5 C3 keys on the id that call reported. Nothing left
+  for `known-issues-adr-part2.md`. ADR 299 lines; `adr/INDEX.md` updated.
+- Closure: Passed (round 1 `VERDICT: PASS`, Mediums 1-3 and Lows 4-5 folded by the author at the coordinator's word), 2026-12-31.
