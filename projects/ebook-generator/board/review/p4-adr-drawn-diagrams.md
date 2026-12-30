@@ -42,7 +42,7 @@ with measured evidence and rejected alternatives.
 - [x] AC2 — A prototype in `prototypes/drawn-diagrams/` draws from data: a concave-mirror ray diagram for a given object
   distance and focal length, a series-parallel circuit, and field lines of a solenoid; the README shows the data, the
   output and the time to render each.
-- [x] AC3 — The ADR states the diagram data's shape as a proposed addition to the book schema (`architecture/book-schema.md`),
+- [ ] AC3 (open: the writer strip and the rollout order, `p4-adr-drawn-diagrams.f1-writer-rollout`) — The ADR states the diagram data's shape as a proposed addition to the book schema (`architecture/book-schema.md`),
   how the judge checks a diagram against its text, and what a diagram kind not supported falls back to.
 - [x] AC4 — It names the spec change and cards that would follow (feature-06, `layout`, `render`), without seeding code cards.
 
@@ -153,3 +153,6 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: Medium 2 filed verbatim in `adr/known-issues-adr.md` §ADR 0014 round 2, finding 2
+  (folded into `.f1`); Low 3 fixed (hash `335e381a`). `.f1-writer-rollout` filled: finding verbatim, reproduction, ACs, reviewer
+  `reviewer-architecture`. Parent closed as split.

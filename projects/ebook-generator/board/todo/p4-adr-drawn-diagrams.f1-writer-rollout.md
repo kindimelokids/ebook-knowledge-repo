@@ -1,13 +1,13 @@
 ---
 id: p4-adr-drawn-diagrams.f1-writer-rollout
-title: Fix surviving finding — writer-rollout
+title: "ADR 0014: the writer strips `diagram` until its own card, and the rollout order names the schema card's place"
 phase: 4
 agent: architect
 status: todo
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p4-adr-drawn-diagrams
 depth: 1
 source: review of p4-adr-drawn-diagrams round 2, 2026-12-30
@@ -34,23 +34,45 @@ branch:
 Paste the reviewer's row and its concrete failure from `p4-adr-drawn-diagrams`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | # | Severity | File:line | Finding | Concrete failure |
+> |---|----------|-----------|---------|------------------|
+> | 1 | High | projects/ebook-generator/adr/0014-drawn-diagrams.md:67-68, :90, :92 (against ebook-app origin/master `src/modules/writer/schemas.ts:44-53`, `src/modules/book-model/schema-check.ts:345-372`, `src/modules/ai-text/adapters/openai.ts:38-40`) | The H1 fix puts `diagram` on the course `sections` items. But the writer builds its chapter schema by cloning those same items from `bookSchema` and deletes only `figure` (`delete section.properties.figure`). So when the schema card ships 1.2, the writer offers `diagram` at once, whatever upgrade order is followed. The readers table describes `writer/schemas.ts` only as "removes `figure`". The rollout rule ("those readers first, the writer last, so no stored 1.2 document meets a reader that ignores it") does not say where the schema card sits, and does not say the writer must strip `diagram` until its own card. That rule is false as written. | Schema 1.2 merges before the `diagrams` and writer cards. **JSON mode (the default):** the full chapter schema is pasted into the prompt, with `diagram` optional and `params` any object. A mirror chapter's section comes back holding a `diagram`. `generation/attempt.ts:55` then sets `figure` to a picture. Either the figure-must-be-null rule makes `book-model.validate` refuse the version, or, if that rule is not enforced, an unvalidated diagram is stored that `layout` silently ignores. That is the exact case the rollout rule says cannot happen. **Strict mode:** `strictSchema` marks every property required (`out.required = Object.keys(out.properties)`). Every section of every Course book must then carry a `diagram` with free-form params. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+# read-only, in ../ebook-app (origin/master c6cbc2b; the reviewer also saw f8c2f1e)
+git show origin/master:src/modules/writer/schemas.ts | sed -n 44,53p      # clones CourseBody chapter items, deletes only `figure`
+git show origin/master:src/modules/book-model/schema-check.ts | sed -n 365,372p  # strictSchema: out.required = Object.keys(out.properties)
+git show origin/master:src/modules/book-model/schema-check.ts | sed -n 19,21p    # ENFORCED: if/then/else listed; dependentSchemas absent
+grep -n "writer/schemas.ts\|Rollout order" projects/ebook-generator/adr/0014-drawn-diagrams.md   # in this repo
 ```
 
-Observed 2026-12-30: <what happens>
+Observed 2026-12-30: `chapterSchema` takes `defs.CourseBody.properties.chapters.items` with `structuredClone`, then
+`section.required = section.required.filter((k) => k !== 'figure')` and `delete section.properties.figure`; nothing
+else is removed. So any optional property schema 1.2 adds to a section (ADR 0014's `diagram`) reaches the writer's
+schema the moment `book-model`'s schema ships, before the readers, `diagrams` or the writer's own card. ADR 0014's
+readers table describes `writer/schemas.ts` only as "removes `figure`" and its rollout rule does not place the schema
+card. In strict mode `strictSchema` makes every remaining property required.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+Direction, owner-delegated 2026-12-30: recommended option. The card edits ADR 0014 in place (it is still `proposed`).
+
+- [ ] AC1 — ADR 0014's readers table marks `writer/schemas.ts:51-52` as **also stripping `diagram`** (its property,
+      and any `if`/`then` that names it) until the writer's own diagram card, the same way it strips `figure` today;
+      and states that this strip ships **in the schema card itself**, so the reproduction's first command, re-read
+      against the ADR, shows no window where the writer offers `diagram`.
+- [ ] AC2 — The rollout order names the schema card's place: schema 1.2 with the writer strip first, then the readers
+      (`layout`, `render`, `validator`, `generation`), then `diagrams`, then the writer last (which removes the strip).
+      The class: every other `structuredClone` of a book-schema part into an AI-facing schema in the app (grep
+      `writer/`, `validator/judge.ts`, `ai-text/`) is listed with whether a new optional field would leak into it.
+- [ ] AC3 — Strict mode is shown safe: a stripped property is absent from `properties`, so `strictSchema`'s
+      `out.required = Object.keys(out.properties)` cannot make it required. Shown by a committed check in
+      `prototypes/drawn-diagrams/` that applies the same clone, strip and required-all rule to the proposed 1.2 section
+      shape and fails without the strip.
+- [ ] AC4 — `known-issues-adr.md` §ADR 0014 round 2, finding 2 is folded: the ADR's shape uses `if`/`then` (in
+      `schema-check.ts`'s ENFORCED list), not `dependentSchemas`.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,20 +81,24 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/adr/0014-drawn-diagrams.md` §The diagram data | the defect (readers table, rollout order, the shape) |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0014 round 2, finding 2 | the Medium folded here |
+| `../ebook-app` `origin/master`: `src/modules/writer/schemas.ts`, `src/modules/book-model/schema-check.ts` (read-only) | the clone and the strict rule |
+| `factory/agents/architect.md` | role |
 | `projects/ebook-generator/board/done/p4-adr-drawn-diagrams.md` | the parent's round-2 verdict |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- Code in `ebook-app`: the strip itself is built by the schema card the planner seeds after acceptance.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/high.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, prototype) on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `high`
+- Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
 - Round 1: pending — **not** a reviewer who graded either round of `p4-adr-drawn-diagrams`
 - Round 2: pending — fresh
 
