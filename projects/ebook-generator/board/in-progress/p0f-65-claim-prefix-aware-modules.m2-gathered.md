@@ -4,14 +4,14 @@ title: "milestones.md and HANDOFF still say claim.sh compares exact strings"
 phase: 0
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-65-claim-prefix-aware-modules, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-30T16:16:59+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -67,3 +67,4 @@ Planner. Reviewer: `reviewer-plan`, Opus, medium effort. Runs after `p0f-65-clai
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `plans/milestones.md` was rewritten for A-F and no longer has §Claim-time check; it states the prefix rule as landed (§Picking cards), and HANDOFF §Next action no longer says "until it lands". AC2's search of other files that cite the exact-string rule remains.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1): `depends_on` adds `p5-reorder-milestones-b-to-e`, which also holds `plans/milestones.md`; the side card follows B's first card there.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator): depends on `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications` (which follows `.f1`): both fix cards edit `plans/milestones.md` and `plans/known-issues-plans.md`, which this card holds too.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
