@@ -4,7 +4,7 @@ title: "Pay tests follow-ups: stale output contract, wrong counts, a row count t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-04-pay-tests.f1-refunds-out-and-alert-key]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-99bafb33
 claimed_at: 2026-12-30T15:13:01+0530
 branch: card/p6-f02-04-pay-tests.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-04-pay-tests.m1-gathered — Pay tests follow-ups
@@ -91,3 +93,4 @@ Other: `orders-pay.test.ts:14` `form` now fills `author` (coordinator's note in 
 - 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33 (test-writer, Sonnet 5.5; board checkout `knowledge-repo-p4-21`): AC1-AC7 done in `ebook-app` branch `card/p6-f02-04-pay-tests.m1-gathered` (tests commit `63b30b1`, then `origin/master` merged in, head `5f82de7`, pushed). **Run**: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'` (needs `embedded-postgres`, no key, no network). **Expected today**: 69 tests, 55 pass and 14 fail, every failure "orders does not export onPaymentConfirmed(event) (p6-f02-11)" (jobs and billing exist since `p6-f02-07`, so their tests pass; the suite stays in `tests/PENDING` until `p6-f02-11`). Mutants run and reverted (nothing of `src/` is changed): `schedule: false` fails the new jobs test; `if (inTx()) throw e` -> `throw e` fails the enqueue-fault test; `providerPaymentId: null` fails the mismatch test. AC2: the counts live in VERIFY.md §Test counts. **Residual**: (1) the new jobs test takes about 100 s and edits the schedule row's cron for its length, so it relies on `pgboss.schedule.cron` being re-read by pg-boss's timekeeper every pass (true in 12.43.0) and on one worker per database; (2) `jobs.test.ts` lost-entry tests (P9a and the re-insert one) still assume no real sweep runs in their few milliseconds (a sweep at a :x0 boundary would take the entry): the card named only the key counts, so left; (3) `tests/f02-quote/support.ts` `formOf` still needs `author` (p6-f02-03's module); (4) full `npm test` on this machine (many agents at once): `test/order-form-app.test.ts` had ~20 failures of the headless-browser kind and `test/orders-local-make.test.ts` sat idle 22 minutes, so I stopped my run (SIGTERM, my own process group) before its summary; neither file is touched by this card, `tests/f02-pay` is skipped by `tests/PENDING`, and another agent's full run of the same master was clean earlier (763 pass, 0 fail). `tsc` and `build` pass on the merged head. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). AC1-AC7 done; app branch pushed, head 5f82de7
