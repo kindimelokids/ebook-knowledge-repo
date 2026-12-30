@@ -15,7 +15,7 @@ claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T23:56:41+0530
 branch: 
 review_round: 1
-review_lines: 2
+review_lines: 1
 ---
 
 # p6-f03-04-compose-course-book.m2-module-map-row — Module map row `layout`: compose takes the pictures
