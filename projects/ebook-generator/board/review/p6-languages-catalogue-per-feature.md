@@ -142,6 +142,7 @@ Notes:
   Lows 1 and 2 folded (coordinator exception to rule 6, 2026-12-30): L1 at ebook-app `6d0387d` (both shape tests leave out
   names starting with `.`; a `.DS_Store` test each, shown failing with the filter removed, then passing); L2 in
   `todo/p6-f03-05b-match-the-approved-course-layout.m1-gathered.md` Files to load (`catalogue/f03/en.ts`, `hi.ts`).
+- Closure: Passed (round 1 `VERDICT: PASS`, two Lows), 2026-12-30. Lows 1-2 folded (coordinator exception to rule 6). Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `cc5eb3c` on the app's master, branch head `3708118`. coordinator 2026-12-30: narrow merge suite (`npx tsc --noEmit` and `test/languages.test.ts`, `test/languages-catalogue.test.ts`, `test/orders-form.test.ts`, `test/app-root-files.test.ts`, 47 of 47); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52770186889 (`3708118`: 999 tests, 888 pass, 0 fail, 111 skipped).
 
 ## Handoff log
 
