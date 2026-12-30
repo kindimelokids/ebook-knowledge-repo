@@ -4,7 +4,7 @@ title: "Catalog tests that npm test runs: USD price, stored quote price, page-ra
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/catalog, ebook-app/test/catalog.test.ts]
 depends_on: [p6-f02-06-catalog-quote]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-30T15:08:04+0530
 branch: card/p6-f02-06-catalog-quote.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-06-catalog-quote.m1-gathered — Catalog tests that npm test runs
@@ -78,3 +80,4 @@ Full `npm test` could not be run as one command on this machine: load average 60
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: three tests added to `test/catalog.test.ts` (the code was already right, so they pass at once; each of N08, N09, N11, N06, M05p was applied by hand and failed a test). Branch `card/p6-f02-06-catalog-quote.m1-gathered`, head `2dc5ab3`, pushed. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
