@@ -92,7 +92,27 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 1, ver
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | ebook-app `src/modules/writer/case-plan.ts:12` (the figures come from knowledge repo `prototypes/page-fit/ac1_key_by_kind.csv`) | The MCQs-only answer key is planned at 0.07 pages a chapter. That figure was measured on the design sample's key, which prints only the letters row. The app prints more. `writer/schemas.ts:134-137` (origin/master) requires an explanation for every MCQ because "the answer key prints it". `render/adapters/typst/book.typ:487` (master) prints each explanation as its own line, after the letters. The case book's layout branch (`origin/card/p6-f05-04-lay-out-case-book`, `book.typ:504` and the shared `answer-key` at `:687`) does the same. So the author's flagged risk is real, and it runs the opposite way to the author's guess: planning too few key pages makes the book too long, not too short. The parent's both-ordered 0.14 is low for the same reason, but this card did not introduce that. | I re-ran page-fit's own render with the MCQs-only key plus five one-sentence explanations. For the sentences I reused the sample's own model-answer sentences, the length the case prompt asks for. Result: 1.154 pages for 6 chapters and 7.38 pages for 38 chapters, which is 0.19 a chapter, not 0.07. Take N=300, K=45, MCQs only, 38 chapters: the plan reserves 3 key pages, the key takes 8, and the book ends at N+5 or N+6, outside N to N+2. Before this card, 0.14 gave 6 planned pages and N+2 or N+3. p6-f05-09's fit can only fix this by removing cases that have already been written (and paid for), at most 6 fit renders. |
+| 2 | Medium | ebook-app `test/writer-case.test.ts:308-349` | The tests pin the figures only to whole pages at N = 24, 50 and 300. Two mutants survive: QnA only 0.12 changed to 0.13 (46/46 pass) and both 0.14 changed to 0.15 (46/46 pass). | At 38 chapters, ceil(0.13×38) and ceil(0.12×38) are both 5, so the test cannot see the change. At 25 chapters 0.13 plans 4 key pages where 0.12 plans 3, and no test covers that chapter count. |
+| 3 | Low | knowledge repo `prototypes/page-fit/README.md` §Re-run it | The new CSV's script was never committed, and `run_all.sh` does not produce `ac1_key_by_kind.csv`. §Re-run it does not say so. The prose recipe in §AC1 is the only route. | Someone re-running page-fit per §Re-run it does not get the file and has no pointer to the recipe. |
+| 4 | Low | ebook-app `test/writer-case.test.ts:352` | The test name promises "3 key pages for MCQs only, 5 for QnA only", but it only checks that the case counts differ by 2. | Shifting both figures by the same number of pages would pass this test. The N=300 AC2 tests do catch that. |
+
+Notes:
+- The rows are credible and reproduce exactly (0.86/0.431/0.698 for 6 chapters; 5.506/2.716/4.578 for 38); 0.86 equals ac1_extras.csv.
+- The app prints MCQ explanations in the key on master and on the case layout branch; rated High under AC2 (finding 1), not Critical, because p6-f05-09's fit catches the overshoot at a cost.
+- Mutants: swapping 0.07/0.12 fails 3; 0.14 for every kind fails 3; MCQ 0.08 fails 2; QnA 0.13 and both 0.15 survive (finding 2).
+- Light tier matches; writer-case 46/46, writer 96/96, generation 78/78, generation-one-attempt 36/36, writer-how-to 40/40, writer-picture 39/39; tests-first holds; only declared modules.
+- Not verified: Typst not installed for the reviewer, so 0.19 is page-fit's Chrome layout of the sample key; even at one line per explanation the key would be about 0.13+ a chapter.
+````
+
+Round 1 follow-ups (coordinator 2026-12-31): High 1 fixed; Medium 2 and Lows 3, 4 folded (coordinator exception to rule 6, 2026-12-31).
 
 ## Handoff log
 
