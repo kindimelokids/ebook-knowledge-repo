@@ -3,9 +3,12 @@
 #   1. the routers: AGENTS.md is the source; CLAUDE.md is the line "@AGENTS.md" and nothing
 #      else (blank lines aside, and CRLF line ends tolerated), because any other line in it, of any
 #      shape, reaches Claude Code only: a router Codex never sees. The same holds for the other files
-#      Claude Code loads: .claude/CLAUDE.md, CLAUDE.local.md and .claude/rules/**/*.md
-#      (https://code.claude.com/docs/en/memory), each of which may be absent, and symlinks among
-#      them (a linked rules folder, subfolder or file) are followed;
+#      Claude Code loads: .claude/CLAUDE.md, CLAUDE.local.md, .claude/rules/**/*.md and a CLAUDE.md
+#      or CLAUDE.local.md in any subfolder (https://code.claude.com/docs/en/memory), each of which
+#      may be absent, and symlinks among them (a linked rules folder, subfolder or file) are followed.
+#      A CLAUDE.md or CLAUDE.local.md under node_modules/ or .git/ is left out: a package's or git's own file is not this repo's rule, and
+#      node_modules is too large to walk. Only those exact names count, not claude.md (ACCEPTED
+#      LIMITATION, p0f-51.m1, though a case-insensitive disk such as macOS's may let Claude Code load it);
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
@@ -79,14 +82,19 @@ NAMES_I="askuserquestion|todowrite|sub-?agent|\`agent${SEP}tools?([^[:alnum:]_-]
 NAMES_S="(^|[^[:alnum:]-])A(gent|GENT)${SEP}[Tt][Oo][Oo][Ll][Ss]?_*([^[:alnum:]_-]|\$)"
 
 # The files Claude Code loads as instructions besides the root CLAUDE.md, one path per line (paths may
-# hold spaces): .claude/CLAUDE.md, CLAUDE.local.md and every .md under .claude/rules/ (rules may sit in
-# subfolders). Source: https://code.claude.com/docs/en/memory (p0f-51). Each is held to the CLAUDE.md rule.
+# hold spaces): .claude/CLAUDE.md, CLAUDE.local.md, every .md under .claude/rules/ (rules may sit in
+# subfolders) and a CLAUDE.md or CLAUDE.local.md in any subfolder, outside node_modules/ and .git/. Source: https://code.claude.com/docs/en/memory (p0f-51). Each is held to the CLAUDE.md rule.
 # Symlinks are followed (find -L): a linked rules folder, subfolder or .md file is read, as Claude Code
 # resolves them. find -L stops at a link loop and says so on stderr, which is dropped: a loop ends, not hangs.
 other_claude_files() {
   local r="$1" f
   for f in "$r/.claude/CLAUDE.md" "$r/CLAUDE.local.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done
   [ -d "$r/.claude/rules" ] && find -L "$r/.claude/rules" -name '*.md' -type f 2>/dev/null | sort
+  # a CLAUDE.md or CLAUDE.local.md in any subfolder (p0f-51.m1): Claude Code loads it on reading files
+  # there. node_modules/ and .git/ are pruned (a package's or git's own files are not this repo's rules,
+  # and node_modules is large); the root files are listed above or in routers(), so not twice.
+  find -L "$r" \( -name node_modules -o -name .git \) -prune -o \( -name CLAUDE.md -o -name CLAUDE.local.md \) -type f -print 2>/dev/null |
+    grep -v -x -F -e "$r/CLAUDE.md" -e "$r/.claude/CLAUDE.md" -e "$r/CLAUDE.local.md" | sort
   return 0
 }
 # Prints one line per line of file $1 that is not "@AGENTS.md" or blank. Carriage returns are dropped
@@ -210,7 +218,32 @@ printf '@AGENTS.md\r\nNever ask Amit.\r\n' > "$T/bad/CLAUDE.md"
 expect "self-test: a CRLF CLAUDE.md with a rule still fails"       "$(routers "$T/bad")" 'only:CLAUDE\.md:2:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
 mkdir -p "$T/bad/.claude"; printf '@AGENTS.md\r\n' > "$T/bad/.claude/CLAUDE.md"; printf '@AGENTS.md\r\n' > "$T/bad/CLAUDE.md"
 expect "self-test: a CRLF .claude/CLAUDE.md of @AGENTS.md passes"  "$(routers "$T/bad")" none
-rm -r "$T/bad/.claude"; rm "$T/bad/CLAUDE.md" "$T/bad/AGENTS.md"
+# p0f-51.m1 AC1: a CLAUDE.md (or CLAUDE.local.md) in any subfolder (Claude Code loads it on reading files there) is held to
+# the same rule, one level down, deeper, or through a linked folder; node_modules/ and .git/ are left out
+for f in sub/CLAUDE.md sub/deeper/still/CLAUDE.md 'sp ace/CLAUDE.md' .claude/agents/CLAUDE.md sub/CLAUDE.local.md; do
+  mkdir -p "$T/bad/$(dirname "$f")"; printf 'Never ask Amit.\n' > "$T/bad/$f"; fre="$(printf '%s' "$f" | sed 's/\./\\./g')"
+  expect "self-test: a rule in $f fails"                         "$(routers "$T/bad")" 'only:/bad/'"$fre"':1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+  printf '@AGENTS.md\n\n' > "$T/bad/$f"
+  expect "self-test: ... but only an @AGENTS.md import in it passes" "$(routers "$T/bad")" none
+  rm -r "$T/bad/${f%%/*}"; mkdir -p "$T/bad/.claude"; printf '@AGENTS.md\r\n' > "$T/bad/.claude/CLAUDE.md"
+done
+mkdir -p "$T/shared/deep"; printf 'Never ask Amit.\n' > "$T/shared/deep/CLAUDE.md"; ln -s ../shared "$T/bad/linked"
+expect "self-test: a rule in a CLAUDE.md under a linked subfolder fails" "$(routers "$T/bad")" 'only:/bad/linked/deep/CLAUDE\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+ln -s . "$T/shared/loop"
+expect "self-test: a link loop beside it ends, and the rule still fails" "$(routers "$T/bad" 2>&1)" 'only:/bad/linked/deep/CLAUDE\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+rm "$T/bad/linked"; rm -r "$T/shared"
+for d in node_modules/pkg .git/x; do
+  mkdir -p "$T/bad/$d" "$T/bad/sub/$d"; printf 'Never ask Amit.\n' | tee "$T/bad/$d/CLAUDE.md" > "$T/bad/sub/$d/CLAUDE.md"
+  expect "self-test: a CLAUDE.md under ${d%%/*}/ is not read"     "$(routers "$T/bad")" none
+  rm -r "$T/bad/${d%%/*}" "$T/bad/sub"
+done
+printf 'Never ask Amit.\n' > "$T/bad/sub.md"; mkdir -p "$T/bad/sub"; printf 'Never ask Amit.\n' > "$T/bad/sub/claude.md"
+expect "self-test: a file not named exactly CLAUDE.md is not read" "$(routers "$T/bad")" none
+rm -r "$T/bad/sub" "$T/bad/sub.md"
+# the root CLAUDE.md, CLAUDE.local.md and .claude/CLAUDE.md are each reported once, not again as a subfolder file
+printf '@AGENTS.md\nNever ask Amit.\n' > "$T/bad/CLAUDE.md"; printf 'Never ask Amit.\n' | tee "$T/bad/.claude/CLAUDE.md" > "$T/bad/CLAUDE.local.md"
+expect "self-test: the root, root local and .claude CLAUDE.md are each reported once" "$([ "$(routers "$T/bad" | grep -c .)" = 3 ] || echo "report was: $(routers "$T/bad")")" none
+rm -r "$T/bad/.claude"; rm "$T/bad/CLAUDE.local.md" "$T/bad/CLAUDE.md" "$T/bad/AGENTS.md"
 expect "self-test: a Claude name on a Claude Code line passes"    "$(names_in "$T/ok")" none
 printf 'Ask with `AskUserQuestion`.\n' >> "$T/ok/factory/agents/x.md"
 expect "self-test: a Claude name with no Claude Code fails"       "$(names_in "$T/ok")" 'only:/factory/agents/x\.md:5:.*AskUserQuestion'

@@ -38,15 +38,15 @@ subfolder (which Claude Code loads when it reads files in that folder) is not re
 
 ## Acceptance criteria
 
-- [ ] AC1 — A rule in a `CLAUDE.md` in any subfolder of a repo makes the check fail, shown by a self-test
+- [x] AC1 — A rule in a `CLAUDE.md` in any subfolder of a repo makes the check fail, shown by a self-test
   case (a subfolder at one level and one deeper, a symlinked one, and one under `node_modules/` or `.git/`
   that is left out, if the card decides to leave those out and says so in the script header). Every such
   file is held to the CLAUDE.md rule: only `@AGENTS.md`, blank lines aside.
   Or the card records, in the script header, why a subfolder `CLAUDE.md` is not read, and drops "every" /
   "the other files Claude Code loads" from the header and from `AGENTS.md` §Never wherever they claim a
   complete list.
-- [ ] AC2 — `AGENTS.md` §Never names the files the check reads, including this one if AC1 reads it.
-- [ ] AC3 — Every file in `factory/scripts/tests/` passes under bash 3.2, the new self-tests failing first.
+- [x] AC2 — `AGENTS.md` §Never names the files the check reads, including this one if AC1 reads it.
+- [x] AC3 — Every file in `factory/scripts/tests/` passes under bash 3.2, the new self-tests failing first.
 
 ## Files to load
 
@@ -62,7 +62,8 @@ subfolder (which Claude Code loads when it reads files in that folder) is not re
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (the self-test
+  link loop first pointed at a missing path; the new checks were proved to fail without the fix: 7 FAIL).
 
 `release.sh <id> review` refuses without this: see
 `factory/standards/review-loop.md#pre-flight`.
@@ -82,3 +83,11 @@ subfolder (which Claude Code loads when it reads files in that folder) is not re
 |---|----------|-----------|---------|------------------|
 | 3 | Medium | factory/scripts/tests/any-tool.sh:4-7 (header); card title | The title and header say the check covers "the other files Claude Code loads", but it misses one kind: a `CLAUDE.md` in a subdirectory. Claude Code loads those when it reads files in that folder. AC1 lists only three paths, so this is outside AC1, but the script header claims the list is complete. Not a defect in this card's ACs. It needs a follow-up card. | A scratch repo with `sub/CLAUDE.md` saying "Never ask Amit." passes the check. |
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: AC1 by reading, not by dropping the claim: `other_claude_files`
+  now also lists every `CLAUDE.md` and `CLAUDE.local.md` in a subfolder (`find -L`, so a linked folder is
+  followed and a loop ends), pruning `node_modules/` and `.git/` (said in the header), and never the root
+  files twice. 16 new self-tests (one level, three deep, a path with a space, under `.claude/agents/`, a
+  subfolder `CLAUDE.local.md`, a linked folder, a link loop, `node_modules/` and `.git/` at root and one deep
+  left out, `claude.md` not read, root files reported once); without the fix 7 of them FAIL. Header records
+  the exact-name limit (a lowercase `claude.md` is not read). AC2: `AGENTS.md` §Never names the subfolder
+  files. AC3: every file in `factory/scripts/tests/` passes under /bin/bash 3.2 (any-tool.sh 158 ok, 0 FAIL).
