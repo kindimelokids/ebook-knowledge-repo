@@ -4,7 +4,7 @@ title: "Refund suite: the close-race timeout's message, and the reissue loop's u
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests.m1-gathered]
 milestone: C
@@ -96,3 +96,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). round 1: Lows 3, 4 fixed, 59 tests fail by design; CI run 52757728781 success
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: round 1 PASS (verdict on §Review). Low 1 folded as a coordinator exception to rule 6: `close-race.test.ts` records whether the last `drainFor` settled (`drained`), and the hang message says "the entry drained" only then, else that it had not drained within the drain's 30 s and may still be running (app `8da1bb0`, message-only). `tsc` exit 0; VERIFY's command: 59 tests, 0 pass, 59 fail, the same first messages (41 / 8 / 3 / 3 / 1 / 1 / 1 / 1), no import, TypeError or setup failure.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52757728781 (message-only change after). `merge-card.sh p6-f09-01-refund-tests.m2-gathered` with `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied and `--suite 'npx tsc --noEmit'`: exit 0, merged and pushed as app master `c6b7d118743ae95a75fb75e3663d6cdc07626ff7`; the `tests/f09-refund` line of `tests/PENDING` in place.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to done/. round 1 PASS
