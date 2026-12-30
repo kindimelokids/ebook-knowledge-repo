@@ -266,9 +266,9 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
 - [ ] Full test suite passes locally, except the directories listed in `tests/PENDING`.
-- [ ] Criteria saying "the tests of `<test card>` pass unchanged": in the same diff this card's id leaves the suite's `tests/PENDING`
-      line, and the line goes if no id is left (a done card's id never stays). The last card shows the suite, run by hand, passing
-      unchanged; an earlier one logs its pass and fail counts and shows its own criteria's tests pass.
+- [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the usual one):
+      in the same diff its id leaves the line, and the line goes if no open id is left; a done card's id goes when the next implementer
+      card edits the line. The last card shows the suite passing unchanged, by hand; an earlier one logs pass and fail counts and shows its own tests pass.
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
 - [ ] Public interfaces match what the module map declares.

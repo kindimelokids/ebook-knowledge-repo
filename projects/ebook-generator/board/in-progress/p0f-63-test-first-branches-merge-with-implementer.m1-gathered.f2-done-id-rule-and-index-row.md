@@ -57,7 +57,13 @@ not written there (on 2026-12-30 neither file says it). `reviewer-code.md` now a
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and `reviewer-spec.md` on 2026-12-30, 0 items fixed (the first draft of the `definition-of-done.md` bullet took the file to 301 lines; tightened to 300).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `implementer.md` Method 5 now covers every card named on a `tests/PENDING` line (whatever its criteria say), removes a done card's id when the next implementer card edits the line, deletes a line with no open id; Never reworded to "leave your own id ... leave a done card's id on a line you edit, or delete a line while an open card's id is still on it". `definition-of-done.md` implementation gate says the same in one bullet (file stays at 300 lines). | yes |
+| AC2 | `factory/INDEX.md` scripts table: row for `scripts/tests/pending-rule.sh` directly after the `known-issues-rule.sh` row. | yes |
+| AC3 | Wording matches `reviewer-code.md` §Implementation card item ("whatever its criteria say", "its id is gone from the line", "no line still names a card in done/"). `bash factory/scripts/tests/any-tool.sh`, `known-issues-rule.sh`, `pending-rule.sh`: each exit 0. | yes |
 
 ## Review
 
@@ -68,3 +74,4 @@ not written there (on 2026-12-30 neither file says it). `reviewer-code.md` now a
 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: seeded from the parent's AC4 and AC5 text, which its modules could not carry. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30: owner-delegated 2026-12-30: recommended option for the wording of Never (own id on close, done id on an edited line, open id on a deleted line). Released to review.
