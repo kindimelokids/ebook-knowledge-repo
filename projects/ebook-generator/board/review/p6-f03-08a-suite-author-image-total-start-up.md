@@ -82,7 +82,27 @@ Success, 7 m 45 s (read from the run page: the API was rate-limited for this hos
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `test-writer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | tests/f03-generation/save.test.ts:199 | `assert.equal(j.spec.author, AUTHOR)` checks the suite's own helper (`startJob`), not `generation`. The check that matters is on line 200 (`content.cover.author`). | None found. It cannot fail for any `generation`, so it adds nothing. |
+| 2 | Low | tests/f03-generation/support.ts:416 | `startJob`'s `author` override, which AC2 asks for, is never used by any test. | None found. It is an option nobody uses. A blank-author case would belong to `p6-f03-17`'s own suite anyway. |
+
+Notes:
+- At 04b6644: `tsc` exit 0; the hand-run command gives 42 tests, 2 pass (already passing before), 40 fail, each on a named missing piece of `generation`; no import or type error; nothing left behind.
+- `pending-rule.sh --card` exit 0. CI run 52751810935: Success, 7m 45s, on 04b6644.
+- AC4 wording change acceptable: the renderer is not the cause; the worker fails on `generation`'s own missing `generation.events` queue.
+- `support.ts` clean-up fix sound: each resource is undone in reverse order, and the file now ends instead of hanging.
+- Each test can pass for a correct implementation and fail for a wrong one (by reading; the runs do not reach AC1/AC2 yet).
+- Scope: only `tests/f03-generation` (5 files); `tests/PENDING` and `src/` unchanged.
+````
+
+- Low 1: folded, a coordinator exception to rule 6 (coordinator 2026-12-30): the helper-only assertion at `save.test.ts:199` (`assert.equal(j.spec.author, AUTHOR)`) deleted in app commit `de965a6`; the `content.cover.author` check stays.
+- Low 2: no change: required by AC2.
 
 ## Handoff log
 
