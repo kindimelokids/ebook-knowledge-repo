@@ -37,13 +37,13 @@ round 1 (PASS with two Lows), findings 1-2, verbatim on that card's §Review.
 
 Each AC gets a test named after it that fails before the change and passes after it.
 
-- [ ] AC1 — Finding 1 (Low), verbatim:
+- [x] AC1 — Finding 1 (Low), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 1 | Low | test/orders-local-make.test.ts:774, 794-810 (RUNNER_WAIT_MS, "the wait is long enough") | The worker half does not show that the wait covers a polling interval. A newly started pg-boss worker makes its first fetch when it starts, so it takes the entry within milliseconds whatever the interval is. All it shows is that the entry can be taken (good: no future `startAfter`). It does not show that 6 s covers 3 polls. Today the wait is sound: the default is 2 s and the wait is 6 s. | On a scratch copy I applied the role mutant (`role: 'worker'` in composeFor) and also changed the adapter's `pollingIntervalSeconds ?? 2` to `?? 10`. The test still passes (✔ 8.3 s): the web's runner registered before the send, so its next poll comes at 10 s and the regression goes unseen. The worker half also passes. This needs a change to `jobs` as well, so it is Low. |
 
-- [ ] AC2 — Finding 2 (Low), verbatim:
+- [x] AC2 — Finding 2 (Low), verbatim:
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -68,7 +68,17 @@ Each AC gets a test named after it that fails before the change and passes after
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on <date>, <n> items fixed.
+Head `35a318f` (tests first at `695b297`), branch `card/p6-f02-17-local-order-makes-the-book.m3-gathered`. CI run: https://github.com/kindimelokids/ebook-app/actions/runs/52786700044 (Success).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `jobs` exports `DEFAULT_POLLING_SECONDS` (`src/modules/jobs/polling.ts`, re-exported by `index.ts`) and the adapter reads it in place of the literal `?? 2`. The test's wait is 3 of that interval, read from the export. The worker half now sends a second entry after the worker started, which only a later poll can take. Test `m1 AC2, m2 AC2, m3 AC1` failed at `695b297` ("jobs does not export the default polling interval") and passes at the head. Mutant on a scratch change (composeFor `role: 'worker'` and the constant at 10): the test fails ("the web took up the queue entry: it ran an attempt", 32.9 s); the m2 review's version of it passed. Mutant reverted. | Met |
+| AC2 | `composition.ts` keeps its compositions in a `Set` under the `Symbol.for('ebook-app.compositions')` key of `globalThis`. A copy that registers stops the one kept for its own `db`, and under `NODE_ENV === 'development'` every other kept one, whatever its `db`. Outside dev a copy on another `db` is never stopped (m2 AC1 passes unchanged). A copy whose composition another stopped composes anew when asked again. Test `m3 AC2` failed at `695b297` ("a dev reload that loaded db again left the old composition ... running") and passes. | Met |
+
+- Local: `npx tsc --noEmit` exit 0; `test/orders-local-make.test.ts` with `--test-name-pattern '^m[123] AC'`: 10 of 10 tests pass (the 11th report is the file-level `after` hook: the file's `after` hook throws "reading 'stop'" under a name pattern, as the m2 review noted at base); `test/jobs.test.ts` 22 of 22.
+- Full suite: CI, https://github.com/kindimelokids/ebook-app/actions/runs/52786700044, Success at 35a318f (tsc, npm test, build).
+- pre-review.sh, final output: `OK pre-review p6-f02-17-local-order-makes-the-book.m3-gathered: all checks passed` (a-e PASS).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 0 items fixed.
 
 ## Review
 
@@ -79,3 +89,8 @@ Each AC gets a test named after it that fails before the change and passes after
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer of `p6-f02-17-local-order-makes-the-book.m2-gathered`, coordinator's
   word): seeded from round 1's Lows 1-2. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (implementer), decisions (each owner-delegated 2026-12-30: recommended option):
+  - AC1: the fix is in `jobs` as the finding says: one exported default the adapter and the test share, so a slower default lengthens the test's wait. The constant lives in `jobs/polling.ts`, not `index.ts`, so the adapter does not import its own barrel.
+  - AC2: a "same runtime" cannot be read from code (every runtime sees one `globalThis` and has its own module copies), so the rule is by environment: only under `NODE_ENV === 'development'` (an `.env*` edit or a server-HMR recovery loads every module again) a registering copy stops all other kept compositions. Production never does. If dev also has two live runtimes (route and pages), they stop each other's composition on alternate use; the stopped copy composes anew on its next request (tested), at the cost of one `jobs` start. Not checked by hand in `next dev`: the test stands for it, with the m2 resolve hook.
+  - Residual: the old `db`'s pool is still not closed (out of scope, `db`).
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
