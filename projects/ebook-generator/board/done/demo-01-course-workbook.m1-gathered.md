@@ -4,7 +4,7 @@ title: "Demo: tokens of in-flight calls, fillOrder and download tests, README an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/demo]
 depends_on: []
 milestone: side
@@ -167,3 +167,4 @@ Closure: Passed. Low 1 to `demo-01-course-workbook.m2-gathered`.
   merge worktree. `fe0be10` changes only `demo/`, which `tsconfig.json` and the app's `npm test` do not read. Retry
   `factory/scripts/merge-card.sh demo-01-course-workbook.m1-gathered` when the load is down, then Closure, `release.sh ... done`, `cleanup.sh --card ... --apply`.
 - 2026-12-30 coordinator: merge suite is the demo's own (diff is demo/ only; app suite does not read it).
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 PASS; Low 1 to .m2-gathered
