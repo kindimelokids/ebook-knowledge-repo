@@ -4,7 +4,7 @@ title: "Re-measure the real render time of 100- to 300-page Course books, find w
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 severity: High
 modules: [projects/ebook-generator/prototypes/render-time, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
@@ -129,3 +129,4 @@ Notes:
   (2) a row for `prototypes/render-time/README.md` in `prototypes/INDEX.md` (outside this card's `modules:`); (3) the whole
   attempt's time for a Premium book (writing and pictures run one after another) is unmeasured and may break N2 by itself.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). author work complete: re-measured, cause found, N2 arithmetic; awaiting reviewer-architecture
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to in-progress/. round 1 FAIL: fixing High 1, folding M2, M3, L4-L6 (coordinator exception)
