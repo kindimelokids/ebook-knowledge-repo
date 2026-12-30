@@ -117,7 +117,32 @@ only which files a card claims, and the edges that existed only to keep two card
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | prototypes/app-route-split/measure.py:18-19 (`R['f08-07']`) | `f08-07` maps to `library` and `composition.ts` only. But module-map-surface §Routes gives `POST /api/library/download` to `p6-f08-04` and `-07`, and `f08-07` AC2 has "the route" answer `202 {remaking}`. So `api/library` is missing. | `p5-a22` AC3 starts from `R`, so `f08-07` would be re-moduled without `api/library`. Its builder then finds an unnamed route and must stop and release (ADR 0013 Decision 5), which also counts toward the Revisit limit. The chain numbers are not affected: `f08-04`, the other holder, is upstream through `library`. |
+| 2 | Medium | adr/0013-app-route-split-per-route.md:38-45; measure.py:21-23 | `f11-01` AC4 says each later admin card (prices, orders, owner refunds, overdue) adds its own link to the admin home (B11). Decision 1 and `R` give `f11-03`, `-04`, `-06` and `-07` only their sub-folders, and their own criteria never mention the home. So the derivation in Decision 5 ("from its criteria") names no `admin/page.tsx` for them. | Up to four admin cards stop and release on the home file. The `admin` module keeps them in order, so no two edit it at once, but this is a stop-and-release we can predict now, and it eats into the "more than 2 of the first 10" Revisit trigger (E7). |
+| 3 | Medium | adr/0013-app-route-split-per-route.md:7-8, 52-55, 106 | The supersession covers ADR 0011 Decision 2 only. Decision 3 here also replaces ADR 0011 Decision 4's sentence "`p6-f12-07` and `p6-f12-08` hold `src/app` whole". Follow-ups plan only "Decision 2 superseded by 0013" on ADR 0011's status. | After acceptance, a planner who reads ADR 0011 §Decision (it is on `p5-a22`'s Files to load) is still told that both sweep cards hold `src/app` whole. That contradicts ADR 0013 Decision 3, and the E admin cards would queue behind D again. |
+| 4 | Medium | adr/0013-app-route-split-per-route.md:52-55; measure.py:63-65 (`SWEEP`) | The sweep cards name only route folders and root files that some open A-D card holds. Existing screens that no open card holds fall outside `f12-07` and `-08`: `refused-topics/`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `error-screen.tsx`, `client-lang.ts` (ebook-app `c969741`). | `f12-08`'s every-screen walk finds a word to fix in one of them, for example the not-found or error screen, and has to stop and release instead of fixing it. |
+| 5 | Low | prototypes/app-route-split/measure.py:97 (`NEEDW`) | `ordering()` treats a span as order-only when it has an ordering phrase and none of the `NEEDW` verbs. `NEEDW` lacks "creates", "adds", "holds" and "exists", so a span like "the card before this one on `x`, which creates `y`" would count as order only. No failure scenario identified: none of the 9 drops depends on it (all checked), and `diff_up.py` shows every loss. | A future re-derivation could drop an edge that carries a real need, phrased with one of those verbs. |
+| 6 | Low | architecture/module-map.md:77 | "never one file in it" was removed from the current `src/app` rule while ADR 0013 is still pending. | This loosens A22 before acceptance. Prefix compare still holds the entries apart, so it is wording drift only. |
+| 7 | Low | prototypes/app-route-split/README.md:42 | "(33 → 32 since `.f2`)" explains E only. D also moved, 20 → 19. | A reader comparing against the seed table cannot account for D. |
+
+Notes: Scope: the card, its 6 commits (only declared modules plus `p5-a22` changed, and no other card or AC text). ADR 0011 was not edited after the owner's `status: accepted` at `eb22fdf1`. I read ADR 0013, README, measure.py, diff_up.py, outputs, module-map and A22, and `p5-a22`.
+I re-ran the prototype on a `git archive` copy of `board/` at `78f3ffb2` with HEAD's prototype; measure.py and diff_up.py are unchanged since `78f3ffb2`.
+- `measure.py -v -w -d` (seed 3) is byte-identical to run-output.txt's first section. `-c` matches.
+- AC1 (B/C/D/E): today 9/33/38/51; route split alone 9/31/36/49; ADR 0011 7/29/33/46; ADR 0011 + 0013 7/26/30/42, the same with `ui-kit`, with test files and with `-c`. The claim-time model gives the same figures. The upper bound is 7/17/18/24, and 40 on E with holds.
+- `diff_up.py` exits 0 (22 cards, 95 losses); `--0013` exits 0 (47 cards, 149); `--upper` exits 1 (1,296 losses).
+I read all 9 dropped edges against the downstream cards' Goal, ACs, Why and Files to load, and grepped the whitelist rows for semantic ties (`f05` layouts, `f02-12`, `f12-04`, the billing line, `f01-07`, `f05-11`). None is a reliance.
+- The ordering-only method is conservative: an order phrase must appear and no need verb may. Still-shared entries are caught by the overlap check, and every loss is listed.
+- `claim.sh` (`module_overlap`, whole segments) enforces Decisions 1-2. Root files are named by path, so they are held apart; an unnamed route is a stop-and-release.
+- E3 was checked by `git ls-tree c969741 src/app`. `p5-a22` `modules:` equals the 47 todo cards holding `languages` or `src/app` whole at `78f3ffb2`, plus the code card.
+Not verified: the NFR text of SPEC.md (not loaded; this decision changes no runtime behaviour).
+````
 
 ## Handoff log
 
