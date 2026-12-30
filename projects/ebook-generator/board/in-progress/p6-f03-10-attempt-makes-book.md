@@ -74,7 +74,25 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 0 items fixed.
+  Branch `card/p6-f03-10-attempt-makes-book` at `2780aeb` (pushed, not merged), base `2088475`; tests first in `e409c98`,
+  then `bc55896` (tests for the fit's learning, written failing before it), code in `2780aeb`.
+- Full `npm test` at `2780aeb`: 667 tests, 658 pass, 0 fail, 9 skipped (the real-engine tests without Typst). `tsc --noEmit`
+  exit 0, then `npm run build` exit 0. `test/generation.test.ts`: 26 pass, 1 real-engine skip; with
+  `RENDER_TYPST_PATH`/`RENDER_FONT_DIR` set to the verified Typst 0.15.1 and scratch font copies, 27 of 27 pass.
+- Mutants run on `test/generation.test.ts` (each reverted): m = T alone, no step read back, no picture remakes, 7 renders
+  allowed, first chapter first, m set after the chapters, no secant words-a-page, no bias learning, no change cap, no
+  render cap, no picture places refilled after a rewrite: all killed. One survivor: `images_done` written without
+  `greatest` (only a replay after a crash would show it going back for a moment).
+- `pre-review.sh` output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f03-10-attempt-makes-book: all checks passed
+  ```
 
 ## Review
 
@@ -91,3 +109,36 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path). `modules:` adds `ebook-app/test/generation.test.ts`, its new test file (map §Files no module owns (a)). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, round 1 Medium 5): `layout.compose` is `compose(content, format, pictures?)`; `pictures` is a `ReadonlyMap<assetId, Uint8Array>` of the picture bytes, and a place whose picture is not in it is drawn as an empty frame of its size. Call it with the pictures, or every place is empty. The map's `layout` row still reads `compose(content, format)` until `p6-f03-04-compose-course-book.m1-gathered` AC1 lands.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer, ready for review): built at `2780aeb`, AC1-AC5 each by tests
+  named after them in `test/generation.test.ts`. Interface as built, for `p6-f03-17`, `p6-f03-11` and the next map sync
+  (row `generation`): `setup()`; `createGeneration({now, writer, images: {styleGuide, make}, layout: {imagePlaces}, render})`
+  → `{attempt({jobId, attempt, spec: jobSpec}) → {ok: true, content, createdAt, rendered: {bytes, pages, overflows}, marks,
+  regenerations, renders} | {ok: false, failure: {stage, kind: 'writer' | 'picture' | 'page-fit', reason, partRef?,
+  placeRef?}}`, `status(jobId) → {attempt, stage, chapters, images, failure?} | null`}. `jobs`, `validator`, `freeChecks`
+  and `start`/`stop`/`on`, the job's state, `maxAttempts` and `late` are 17's and 12's to add. `attempt` throws inside a
+  `db.tx`, and throws any error that is not a typed failure (a crash, for the queue to run again). Choices and gaps for the
+  reviewer and the planner (none changes a criterion):
+  1. **No `jobs.step`.** `jobs` has no `step` on master (map row `jobs` lists it; nothing built it), and `jobs_steps` may
+     hold only ids, never a result. The steps are `generation`'s own: table `generation_steps` (job, attempt, step name,
+     JSON result, bytes), read back by a later run, so AC1's behaviour holds without touching `jobs` (not declared).
+     A map-sync card should drop `step` from `jobs`' row or give it a builder.
+  2. **Picture and PDF bytes are kept in `generation_steps.bytes`**: `images.read` (`p6-f08-07`) is not built, and a run
+     after a crash needs the bytes to render. Tables: `generation_attempts` (stage, counts, failure), `generation_steps`;
+     no `generation_jobs` yet: `start` (17) makes the job row.
+  3. **Picture places** are named `cover`, `chapter-opener:<c>`, `section-figure:<c>.<s>` (from 1), the key of `marks` and
+     of each picture's step; `MakeRequest.attempt` is the try of that place (1-3), as the placeholder draws it. A section
+     picture's caption is its heading (feature-05 AC23); its description names the book, chapter and heading.
+  4. **Author is empty.** No module holds the author's name, and `jobSpec` carries none: `cover.author` is `''` (schema
+     Text allows it). feature-05 AC5/AC6 need a name: a card for `orders` to pass it, and the spec to say whose.
+  5. **The fit learns.** Words a page are learnt from the renders (secant between the last two; the first guess is the
+     book's words a page), and the writer's length error from its answers (asked vs written), so a writer far beyond ±25%
+     (`known-issues-architecture.md` §p4-12 round 2, finding 1: −29% to +76%) is tested to fit. A change keeps a chapter
+     within half to twice its length and carries the rest to the chapter before. Real Typst with placeholder pictures and a
+     writer that writes what it is asked: 24/3, 30/4, 40/4, 50/6, 60/7 (N/chapters) all fit in 3-4 renders.
+  6. **Not done here, and it may bite milestone A:** the first write asks for no word count (the chapter prompt has none
+     without `feedback`), so a real first render can be far from N. A 2-chapter, 568-word-a-chapter book for N = 28 ran
+     out of regenerations at 23 pages (each chapter at most ×4 over its 2 changes). A first plan (per-chapter targets from
+     N, `layout`'s words a page) would need a `layout` call this card's map row does not have: a follow-up for the planner.
+  7. With m fixed at the outline, a book with fewer section places than m − (1 + n) holds fewer pictures; `images.done`
+     then stops below `images.total`. Course chapters have 1 or more sections, so only a very short book with a large T
+     meets it.
