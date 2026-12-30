@@ -1,0 +1,74 @@
+---
+id: p6-f03-03-placeholder-pictures.m2-gathered
+title: "Placeholder pictures: the clean-up's swallowed error leaves no trace, and a bad character past the drawn words refuses a picture that could be drawn"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+severity: Low
+modules: [ebook-app/src/modules/images, ebook-app/test/images.test.ts]
+depends_on: []
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+milestone: side
+---
+
+# p6-f03-03-placeholder-pictures.m2-gathered — Placeholder pictures: two Lows of the m1 card's round 1
+
+Implementer effort: Sonnet high. Reviewer: reviewer-code, Opus medium.
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: review of `p6-f03-03-placeholder-pictures.m1-gathered` round 1 (PASS, 2026-12-30), Lows 3 and 4, word for word (review-loop.md §Follow-up cards). Mediums 1 and 2 were fixed on that card. After that fix `undrawable` also checks the place name and every reference name and refuses `\v` and `\f` everywhere; line numbers below are the reviewer's, before it.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 3 (Low), verbatim below. Done when a failed clean-up leaves a trace (the swallowed error as the `cause` of the rejected database error, or a log line the module can write), with a test whose `remove` throws that sees it, and `make` still rejects with the database error.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Low | src/modules/images/images.ts:92 | `remove('images', key).catch(() => {})` discards the clean-up error with no log, because the module has no logger. | When the blob store fails during clean-up after a database failure, the orphan file stays under `images/<bookId>/` and nothing records that it exists. No user data is lost. The database error is the one reported. The card's AC4 requires that outcome, and the author's comment gives the reason and says a per-book delete removes the orphan. I did not find a per-book delete in `blob-store`; there is only `remove(prefix, key)`. I rate this Low, not Medium. The checklist line is "nothing swallowed, nothing logged-and-continued past data loss". This swallow loses no user data and is a stated, tested part of the card. A trace of the swallowed error, such as `cause` or a log line, would be an improvement. |
+
+- [ ] AC2 — Finding 4 (Low), verbatim below. Done when only the text the picture draws (the first `DESCRIPTION_WORDS` words of the description) is checked, or the card records why the whole description is kept, with a test of either: 26 words followed by `\u0001`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | src/modules/images/adapters/placeholder/draw.ts:33 | The check runs over the whole description. `overlaySvg` draws only the first `DESCRIPTION_WORDS` words. | A description with a control character after the drawn words is refused, although it would have been drawn. I confirmed this with 26 words followed by `\u0001`. The refusal is conservative and typed, so no harm results. |
+
+Note for AC2: the whole description is also stored in `images_assets`, and Postgres refuses `\u0000` in text, so the whole-description refusal of `\u0000` is needed whatever is drawn. Keep that case a typed failure.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `ebook-app/src/modules/images` (`images.ts`, `adapters/placeholder/draw.ts`) | AC1, AC2 |
+| `ebook-app/test/images.test.ts` | AC1, AC2 |
+
+## Out of scope
+
+- Findings 1 and 2 of the m1 round 1: fixed on `p6-f03-03-placeholder-pictures.m1-gathered`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-30 implementer: filed from `p6-f03-03-placeholder-pictures.m1-gathered` round 1 (PASS) Lows 3 and 4 (coordinator decision). The "Done when" sentences and the AC2 note are the implementer's wording; the findings are verbatim.
