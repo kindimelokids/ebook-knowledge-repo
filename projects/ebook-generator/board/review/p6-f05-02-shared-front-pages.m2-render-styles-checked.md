@@ -128,6 +128,8 @@ Notes:
 ````
 
 - Low 1: folded as a coordinator exception to rule 6 (2026-12-30): a handoff-log line on `todo/p6-f05-04-lay-out-case-book.md`, `todo/p6-f05-06-lay-out-how-to-book.md` and `todo/p6-f05-07-lay-out-picture-book.md`.
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52770188033
+- Closure: Passed (round 1, `VERDICT: PASS`, Low 1 folded into `p6-f05-04`, `-06`, `-07` as a coordinator exception to rule 6). Merged to ebook-app master at `a4cb254a040f46c5bd6001039c72cb36038047de` (`merge-card.sh`, `npm ci --offline`, AI keys empty, suite `npx tsc --noEmit` + `test/layout.test.ts` 45/45).
 
 ## Handoff log
 
