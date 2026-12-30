@@ -4,7 +4,7 @@ title: "Fix surviving finding — ac33-extra-calls: AC38 counts, per check, the 
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -13,9 +13,9 @@ parent: p2-q2-book-wide-checks
 depth: 1
 source: review of p2-q2-book-wide-checks round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-30T23:18:20+0530
+branch: 
 ---
 
 # p2-q2-book-wide-checks.f1-ac33-extra-calls — fix surviving finding: ac33-extra-calls
@@ -106,3 +106,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: created by split.sh from p2-q2-book-wide-checks round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
