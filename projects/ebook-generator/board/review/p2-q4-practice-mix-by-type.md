@@ -169,3 +169,16 @@ Round 2 Lows 2-7 folded the same day, by the coordinator's exception to rule 6 (
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 FAIL recorded; Highs 1-2 fixed, Mediums 3-7 and Lows 8-11 folded
   (coordinator's exception to rule 6). Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 2). round 1 fix: Highs 1-2 fixed, M3-M7 and L8-L11 folded
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| book-schema-practice | `p2-q4-practice-mix-by-type.f1-book-schema-practice` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
