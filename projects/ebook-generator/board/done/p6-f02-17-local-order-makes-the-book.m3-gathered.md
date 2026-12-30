@@ -4,7 +4,7 @@ title: "Local order: the runner-wait guard proves no poll interval; a dev reload
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/jobs]
 depends_on: [p6-f02-17-local-order-makes-the-book.m2-gathered]
 milestone: side
@@ -119,4 +119,5 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
 - coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52789832332 (head d11c4d6)
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: merged as `da558da` by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, empty AI keys, narrow suite), exit 0.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS
