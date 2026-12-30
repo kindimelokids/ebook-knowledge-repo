@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation, ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17b-rewrite-a-failing-part]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17b-rewrite-a-failing-part]
 milestone: C
 repo: ebook-app
 claimed_by:

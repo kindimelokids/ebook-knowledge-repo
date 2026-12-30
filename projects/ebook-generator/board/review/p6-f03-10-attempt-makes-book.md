@@ -39,11 +39,12 @@ Inside `generation`, one attempt of an order job writes the outline and chapters
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an order job's spec (plan §Generation interface) and the fakes, when an attempt runs, then it writes the outline (at most `chapterCap` chapters, 01 AC1) and each chapter, makes m = max(`imageCount`, 1 + the outline's chapters) pictures (`imageCount` the tier's count T, admin-set in `catalog`, `p6-f02-06` AC2; plan Risk 18), the cover and every chapter opener first, then section pictures in book order up to m (feature-05 AC21, AC22), in one style guide at the sizes `layout.imagePlaces` gives, and renders the screen PDF, each as a `jobs.step`; after a crash a finished step is not run again and its result, each picture's `standIn` mark included, is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0005 round 2, finding 2).
+- [x] AC1 — Given an order job's spec (plan §Generation interface) and the fakes, when an attempt runs, then it writes the outline (at most `chapterCap` chapters, 01 AC1) and each chapter, makes m = max(`imageCount`, 1 + the outline's chapters) pictures (`imageCount` the tier's count T, admin-set in `catalog`, `p6-f02-06` AC2; plan Risk 18), the cover and every chapter opener first, then section pictures in book order up to m (feature-05 AC21, AC22), in one style guide at the sizes `layout.imagePlaces` gives, and renders the screen PDF, each as a `jobs.step`; after a crash a finished step is not run again and its result, each picture's `standIn` mark included, is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0005 round 2, finding 2).
 - [ ] AC2 — Given a render outside N to N+2 pages, when the attempt fits it, then it gives `writer` per-chapter word targets and renders again, each change one of that chapter's 2 regenerations (feature-04 AC19), at most 6 fit renders (page-fit §AC2); still outside, the attempt fails and never reaches the save (feature-05 §I; `known-issues-architecture.md` §p4-12-architecture-gate round 2, finding 1).
-- [ ] AC3 — Given a picture `images.make` fails, when it is made again up to 2 times and still fails, then the attempt fails; no book goes on with a picture missing (SPEC F6 failure modes; known-issues-f04 m3).
-- [ ] AC4 — Given a running attempt, when each step ends, then `generation_attempts` holds its stage (contents, chapters, images, checking, files) and counts, chapters "k of n" (n from the outline) and pictures "k of m" (m as AC1, fixed once the outline is written; no images stage at m = 0), which `status` returns (feature-03 AC1, A6).
-- [ ] AC5 — Given an attempt, then every AI call, picture and render is recorded by `metering` with `costRef` `{bookId, jobId, attempt}` (map A7), and no step runs inside a `db.tx` (rule 9).
+  Not met on the approved course theme (round 2 Highs 1-2): carried by `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`.
+- [x] AC3 — Given a picture `images.make` fails, when it is made again up to 2 times and still fails, then the attempt fails; no book goes on with a picture missing (SPEC F6 failure modes; known-issues-f04 m3).
+- [x] AC4 — Given a running attempt, when each step ends, then `generation_attempts` holds its stage (contents, chapters, images, checking, files) and counts, chapters "k of n" (n from the outline) and pictures "k of m" (m as AC1, fixed once the outline is written; no images stage at m = 0), which `status` returns (feature-03 AC1, A6).
+- [x] AC5 — Given an attempt, then every AI call, picture and render is recorded by `metering` with `costRef` `{bookId, jobId, attempt}` (map A7), and no step runs inside a `db.tx` (rule 9).
 
 ## Files to load
 
@@ -222,3 +223,10 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: closed by split. AC1, AC3-AC5 ticked on round 2's Notes (round 1's verified
+  points hold; M3, M4 and M7 fixes right); AC2 carried by `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`. Gate:
+  tests first, suite green, declared modules only (round 2 Notes); merge item **unticked**: chain open
+  (`chain.sh --may-merge` prints `open p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme todo`). Branch
+  `card/p6-f03-10-attempt-makes-book` at `2e7f911` pushed, not merged. Medium 3-4 fold into f1 (coordinator, 2026-12-30);
+  Medium 5 and Low 6 into `p6-f03-10-attempt-makes-book.m1-gathered` AC4-AC5. Held scope: HANDOFF Known gaps line added,
+  dependents p6-f03-11, p6-f03-17, p6-f05-08 re-pointed to the f1 card.

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/generation.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
 milestone: A
 repo: ebook-app
 claimed_by:

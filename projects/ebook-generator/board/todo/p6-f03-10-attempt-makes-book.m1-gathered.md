@@ -5,8 +5,8 @@ phase: 6
 agent: architect
 reviewer: reviewer-architecture
 status: todo
-modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md]
-depends_on: [p6-f03-10-attempt-makes-book]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: side
 repo: knowledge-repo
 severity: Medium
@@ -52,6 +52,22 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 |---|----------|-----------|---------|------------------|
 | 5 | Medium | architecture/module-map.md rows `generation` and `jobs`; ADR 0002 Decision 4 (deviations 1 and 3) | Steps live in a new `generation_steps` table instead of `jobs.step`. `createGeneration` is partial: it exposes `attempt`, which the map does not list, and has no `jobs`, `validator` or `freeChecks` yet. Accepted as built: `jobs` has no `step` on master (checked in `src/modules/jobs`), and the map allows `jobs_steps` to hold only ids, never results. The map and ADR still say otherwise. | The next card that reads the map (f03-17, the `eraseUser` card, a retention card) builds against `jobs.step` and a table list without `generation_steps`. Needs a map-sync card, possibly an ADR 0002 note. |
 
+- [ ] AC4 — Round 2 finding 5 (Medium), verbatim, below (by coordinator decision of 2026-12-30). App code: an implementer's
+  criterion, which the coordinator routes or cuts into a card of its own. Done when committed tests kill the three mutants
+  the row names (no retries for a picture remade after a fit rewrite, its `costRef` changed, its failure stage reported
+  as `images` while the attempt is at `checking`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Medium | test/generation.test.ts (no test) | No committed test covers the retry, costRef or failure stage of a picture remade after a fit rewrite. These are the new image calls the Medium 3 fix added. The code is right today: my scratch tests pass. No failure scenario identified. | Mutants that drop the retries, change costRef, or report stage `images` only for pictures made during `checking` all survive the committed suite. |
+
+- [ ] AC5 — Round 2 finding 6 (Low), verbatim, below. App code, as AC4. Done when a test fails with `images_done` written
+  without `greatest` in `src/modules/generation/store.ts`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 6 | Low | src/modules/generation/store.ts:52 | `images_done` written without `greatest` survives the suite (the pre-flight's own known survivor). | During a crash replay in the middle of the images stage, `status` could briefly show fewer pictures done than it showed before. |
+
 ## Files to load
 
 | Path | Why |
@@ -79,3 +95,6 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: seeded by the implementer of `p6-f03-10-attempt-makes-book` after its round 1
   (FAIL), finding 5 verbatim, by coordinator decision of 2026-12-30. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: AC4-AC5 added, round 2 finding 5 (Medium) and 6 (Low) of
+  `p6-f03-10-attempt-makes-book` verbatim, by coordinator decision of 2026-12-30; `modules:` gains the app's `generation` and
+  its test, and `depends_on` names the chain's open fix card. Not claimed.
