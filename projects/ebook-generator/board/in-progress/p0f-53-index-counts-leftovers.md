@@ -35,11 +35,11 @@ branch:
 
 ## Acceptance criteria
 
-- [ ] AC1 — A link with a title (`[a](a.md "title")`, `[a](<a b.md> "t")`) is the row's document, as before p0f-52; a test shows it.
-- [ ] AC2 — The text-file extensions are written once and used by both the link and the bare-name rule.
-- [ ] AC3 — The two weak 52 checks are either removed or made to fail on the pre-p0f-52 code.
-- [ ] AC4 — The earlier-cell rule is either kept and stated in the `line_counts` comment, or a `.md` link wins as before; a test shows which.
-- [ ] AC5 — The `line_counts` comment is wrapped; the whole suite passes.
+- [x] AC1 — A link with a title (`[a](a.md "title")`, `[a](<a b.md> "t")`) is the row's document, as before p0f-52; a test shows it.
+- [x] AC2 — The text-file extensions are written once and used by both the link and the bare-name rule.
+- [x] AC3 — The two weak 52 checks are either removed or made to fail on the pre-p0f-52 code.
+- [x] AC4 — The earlier-cell rule is either kept and stated in the `line_counts` comment, or a `.md` link wins as before; a test shows which.
+- [x] AC5 — The `line_counts` comment is wrapped; the whole suite passes.
 
 ## Files to load
 
@@ -55,7 +55,8 @@ branch:
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- AC1: `target()` strips a link title; tests "53 AC1" (3 checks, 2 fail on the old code). AC2: one `ext` awk variable for both rules. AC3: the two weak 52 checks removed (the row checks stay). AC4: earlier-cell rule kept, stated in the `line_counts` comment; test "53 AC4". AC5: comment wrapped; board-scripts.sh 944 ok, 0 FAIL; merge-card.sh 270 ok, 0 FAIL; dry-run.sh exit 0.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
 
 ## Review
 
