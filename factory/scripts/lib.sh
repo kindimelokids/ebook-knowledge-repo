@@ -342,14 +342,16 @@ module_ref_pattern() {
 }
 # app_tests_reaching <repo> <rev> <module>... -> the runnable test files under test/ and
 # tests/ at <rev> that reach one of the modules, one per line, sorted. A file reaches a module
-# when it names the module's path (module_ref_pattern), or imports by a relative path a helper
-# that reaches it (test/helpers/, a suite's support.ts: any file there that is not a test),
-# however deep. A test that starts the running app reaches every module under src/app and
+# when it names the module's path (module_ref_pattern), or imports by a relative path a file of
+# the module or any other file that is not a test and reaches it, however deep: a helper
+# (test/helpers/, a suite's support.ts) or an app source file (p0f-67.m6: a test importing
+# src/app/composition.ts, which imports ../modules/orders/index.ts, reaches src/modules/orders).
+# A test that starts the running app reaches every module under src/app and
 # every module with a .tsx file (under src/modules, the whole of src/modules/<name>): one that
 # imports, however deep, a helper named server.* or one that runs next (next/dist/bin/next).
 # A module that is not on <rev>, or is a file of no code (tests/PENDING), names none.
 app_tests_reaching() {
-  local repo="$1" rev="$2" m kind unit re="" ui=0
+  local repo="$1" rev="$2" m kind unit re="" ui=0 mods=""
   shift 2
   for m in "$@"; do
     module_tidy m
@@ -360,6 +362,7 @@ app_tests_reaching() {
       *) continue ;;
     esac
     re="$re${re:+|}($(module_ref_pattern "$m"))"
+    mods="$mods $m"
     [ "$ui" -eq 0 ] || continue
     case "$m" in src/app|src/app/*|*.tsx) ui=1; continue ;; esac
     unit="$m"; case "$m" in src/modules/*/*) unit="$(printf '%s' "$m" | cut -d/ -f1-3)" ;; esac
@@ -373,7 +376,10 @@ app_tests_reaching() {
       { git -C "$repo" grep -l -F -e 'next/dist/bin/next' "$rev" -- test tests 2>/dev/null || true; } | sed "s|^$rev:|seed |"
       git -C "$repo" ls-tree -r --name-only "$rev" -- test tests | grep -E '/server\.[a-z]+$' | sed 's|^|seed |' || true
     fi
-    { git -C "$repo" grep -o -E -e "(from|import|require)[[:space:]]*[(]?[[:space:]]*['\"][.][.]?/[^'\"]+['\"]" "$rev" -- test tests 2>/dev/null || true; } \
+    # shellcheck disable=SC2086
+    git -C "$repo" ls-tree -r --name-only "$rev" -- $mods | sed 's|^|mod |'
+    { git -C "$repo" grep -o -E -e "(from|import|require)[[:space:]]*[(]?[[:space:]]*['\"][.][.]?/[^'\"]+['\"]" "$rev" -- \
+        '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts' 2>/dev/null || true; } \
       | sed "s|^$rev:|edge |"
   } | awk '
     function norm(p,   n, a, i, k, o, s) {
@@ -390,6 +396,7 @@ app_tests_reaching() {
     function runnable(p,   b) { b = p; sub(/.*\//, "", b); return b ~ /\.(test|spec)\./ }
     function take(f) { if (f in R) return 0; R[f] = 1; if (!runnable(f)) K[key(f)] = 1; return 1 }
     $1 == "seed" { take(substr($0, 6)); next }
+    $1 == "mod" { K[key(substr($0, 5))] = 1; next }
     $1 == "edge" {
       line = substr($0, 6); i = index(line, ":"); f = substr(line, 1, i - 1); rest = substr(line, i + 1)
       if (!match(rest, /["\047][^"\047]+["\047]/)) next
@@ -398,7 +405,7 @@ app_tests_reaching() {
     }
     END {
       do { ch = 0; for (i = 1; i <= n; i++) if ((ET[i] in K) && take(EF[i])) ch = 1 } while (ch)
-      for (f in R) if (runnable(f)) print f
+      for (f in R) if (runnable(f) && f ~ /^tests?\//) print f
     }' | sort
 }
 
