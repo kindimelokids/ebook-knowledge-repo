@@ -4,13 +4,13 @@ title: "Form complete and pages: a huge page count kept as Infinity, and the kep
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders/form-model.ts, ebook-app/src/app/new/page.tsx, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/helpers/conditionals.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-71328593
+claimed_at: 2026-12-30T21:20:55+0530
+branch: card/p6-f02-08-form-complete-and-pages.m1-gathered
 created: 2026-12-30
 milestone: side
 ---
@@ -68,3 +68,4 @@ reviewer. Findings 1 to 3 are fixed on that card.
 - 2026-12-30 implementer: filed from `p6-f02-08-form-complete-and-pages` round 1 Lows 4 and 5 (coordinator instruction), verbatim.
 - 2026-12-30 implementer: AC3 and AC4 added from `p6-f02-08-form-complete-and-pages` round 2 (PASS), Mediums 1 and 2, verbatim; `modules:` adds `test/order-form-app.test.ts`, `test/rendered-words.test.ts` and `test/helpers/conditionals.ts`, the files the findings name.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app` and `orders`, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its Lows do not change A's behaviour. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: claimed.
