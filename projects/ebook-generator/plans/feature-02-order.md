@@ -80,11 +80,15 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 `p6-f03-book-model-version-time` (m/book-model, test). 05a and 05b share no module with 07, so either may run beside it.
 Ready cards holding `ebook-app/test`, which `claim.sh` runs one at a time: `p6-f02-06…m1` (+catalog), `p6-f03-01…m1`
 (+writer), `p6-f02-02…m3` (+ai-text, book-model), `p6-f04-01…m2` (+content-policy, instrumentation.ts),
-`p6-f02-01…m2` (+src/app, orders, ui-kit), 05a, 05b. Two more hold one file each under it, which `claim.sh`'s exact match
-does not compare with `ebook-app/test`: `p6-f02-tsconfig-tests.m1-gathered` (`ebook-app/test/tsconfig-include.test.ts`)
-and `p6-f02-pending-test-suites.m2-gathered` (`ebook-app/test/package-scripts.test.ts`, + package.json). Neither file is
-one 05a, 05b or 05 edits (05a's Out of scope), so they may run beside any of them; a card that widens into either file
-waits for that card first. **Safe order on `ebook-app/test`** (owner-delegated 2026-12-29:
+`p6-f02-01…m2` (+src/app, orders, ui-kit), 05a, 05b. Two more hold one file each under it: `p6-f02-tsconfig-tests.m1-gathered` (`ebook-app/test/tsconfig-include.test.ts`)
+and `p6-f02-pending-test-suites.m2-gathered` (`ebook-app/test/package-scripts.test.ts`, + package.json). *When this
+paragraph was written `claim.sh` compared entries as exact strings, so those two did not conflict with `ebook-app/test`
+and could run beside the cards above; that is the state before `p0f-65`.* `claim.sh` now compares by prefix on whole
+path segments ([claim-protocol.md §Module exclusivity](../../../factory/standards/claim-protocol.md#module-exclusivity)):
+each of the two holds `ebook-app/test` by prefix, so it is one of the one-at-a-time cards in the line above, and
+`claim.sh` refuses any pair of them (exit 3), so neither may run beside 05a, 05b, 05 or the other, though neither
+file is one those cards edit (05a's Out of scope). *Restated 2026-12-30 by `p0f-65…m3-citing-files`, owner-delegated
+2026-12-30: recommended option.* **Safe order on `ebook-app/test`** (owner-delegated 2026-12-29:
 recommended option): when `p6-f03-book-model-version-time` leaves review, (1) 05a (it unblocks the f02 chain and
 `p6-f04-01…m2`); (2) 05b; (3) `p6-f04-01…m2` (after 05a by `depends_on`; never beside 05b, `content-policy`);
 (4) `p6-f02-01…m2` (before 05: both edit the form); (5) `p6-f02-06…m1`, `p6-f03-01…m1`, `p6-f02-02…m3` in any order

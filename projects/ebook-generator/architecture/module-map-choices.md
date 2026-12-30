@@ -54,8 +54,12 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
 
 - **A22** `src/app/` may hold route glue beside the route files: a file that only route files import, which draws on
   `languages` and `ui-kit` and decides nothing they do (`page-context.ts`, `client-lang.ts`, `error-screen.tsx`). It is
-  the `app` row's, and a card lists `src/app` whole in `modules:` (`ebook-app/src/app`), since `claim.sh` compares
-  entries as exact strings. Root config files belong to no module and are named file by file
+  the `app` row's, and a card lists `src/app` whole in `modules:` (`ebook-app/src/app`), because one card edits route
+  glue and screens across it. (When A22 was written `claim.sh` compared entries as exact strings, which was a second
+  reason; since `p0f-65` it compares by prefix on whole path segments, so a card naming `src/app` holds every path under
+  it: [claim-protocol.md §Module exclusivity](../../../factory/standards/claim-protocol.md#module-exclusivity). The choice
+  stands; a narrower one is ADR 0013's. Restated by `p0f-65…m3-citing-files`, 2026-12-30, owner-delegated 2026-12-30:
+  recommended option.) Root config files belong to no module and are named file by file
   ([Files no module owns](module-map.md#files-no-module-owns)). Beat: (a) move `error-screen.tsx` into `ui-kit`:
   `ui-kit` (rank 0) may call nothing, and the screen calls `languages.t`; (b) move `client-lang.ts` into `languages`:
   it reads `document` and `navigator`, and `languages` is a rank-0 module the server and the tests import, with no
