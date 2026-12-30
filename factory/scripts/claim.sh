@@ -13,7 +13,7 @@
 # can be settled before work starts rather than by a claim, a release and a claim again:
 #   - an app path it names in backticks in its Files to load, or a test file (tests/PENDING
 #     included) in its acceptance criteria, that no module in modules: holds;
-#   - a test file on the app's origin main (as it was last fetched) that imports a module it
+#   - a test file on the app's origin main (as it was last fetched) that reaches a module it
 #     declares (lib.sh's app_tests_reaching) and that modules: does not hold; skipped when the
 #     app repo or its main cannot be read.
 #   Each prints a WARN naming the paths "outside its modules" and how to settle it. A warning
@@ -53,7 +53,7 @@ EOT
     done
     [ "$n" -le 15 ] || reach="$reach
     ... and $((n-15)) more"
-    [ "$n" -eq 0 ] || warn "card '$ID': $n test file(s) on $main import a module it declares and lie outside its modules:$reach
+    [ "$n" -eq 0 ] || warn "card '$ID': $n test file(s) on $main reach a module it declares and lie outside its modules:$reach
   If the card changes what that module does, they may need changing too: widen modules: now
   (no card in flight may hold them), or release the card to todo/ for a re-cut."
   fi

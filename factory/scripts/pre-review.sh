@@ -26,17 +26,19 @@
 #   (e) `git status --porcelain` is empty
 #   (t) with --tests: each of the card's tests passes. The card's tests are the test files
 #       ("*.test.*", "*.spec.*") at HEAD that the diff changed, that lie under a module in
-#       `modules:`, or that name such a module's path in test/ or tests/ (lib.sh's
-#       app_tests_reaching: an import of src/modules/orders/x.ts reaches src/modules/orders),
+#       `modules:`, or that reach such a module (lib.sh's app_tests_reaching: by its path, as
+#       an import of src/modules/orders/x.ts reaches src/modules/orders; through helpers and
+#       support.ts; or through the running app, for src/app and modules with a .tsx file),
 #       less any under a directory tests/PENDING lists. They run with --runner (default the
 #       app's runner, `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1`)
-#       and the file's path after it, from the worktree's root. The full
-#       suite runs once, on the merge, in merge-card.sh (definition-of-done.md, Closing order).
+#       and the file's path after it, from the worktree's root. The full suite runs in CI on
+#       the branch before review, and on the merge in merge-card.sh (definition-of-done.md).
 # Always printed, never a failure: the card's tests (TESTS) and the review tier (REVIEW), by the
 # rule of review-loop.md, Review depth: "full" if a changed path, a module or the card's title
-# names payment, refund or deletion (effort xhigh), or auth, an account, a session or a migration
-# (effort high), or if over LIGHT_MAX_LINES lines of non-test files changed (high); else "light"
-# (effort medium).
+# holds a word for money or deletion (effort xhigh: XHIGH_RE), if a changed path or module is
+# one always reviewed in full (high: FULL_MODULES_RE), if they hold a word for auth, admin, an
+# account, a secret or a migration (high: FULL_RE), or if over LIGHT_MAX_LINES lines of
+# non-test files changed (high); else "light" (effort medium).
 # The AC table: one row per "AC<n>" in the card's Acceptance criteria. Its evidence is each test
 # (it/test/describe) in the card's tests whose name holds that id and that is the card's own: a
 # line its commits added or changed, or a name with the card's short id ("p6-f02-18" of
