@@ -256,7 +256,8 @@ named as a follow-up in ADR 0015 §Consequences.
 Source: `board/*/p4-adr-judge-different-model.md` §Review, round 2 (2026-12-30, a fresh `reviewer-architecture`, FAIL on High 1,
 which `split.sh` filed as `p4-adr-judge-different-model.f1-two-process-settings`). Copied word for word (`review-loop.md`
 §Follow-up cards); numbered as in that verdict, its line numbers those of the ADR as reviewed. Modules: `ai-text`, `validator`,
-`catalog` (`module-map.md`). Findings 3 and 5 are folded into the `.f1` card's direction; 2, 4 and 6 are for the planner.
+`catalog` (`module-map.md`). Findings 3 and 5 are folded into ADR 0015 C4 by the `.f1` card (2026-12-31: probe retry with backoff and an admin notice;
+probe records in the shared database, no web probe); 2, 4 and 6 are for the planner.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|

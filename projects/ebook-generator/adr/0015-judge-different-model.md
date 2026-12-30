@@ -3,7 +3,7 @@ id: 0015
 title: A paying tier opens only while its judge is a different model id from its writer (same company allowed, marked) and the judge's exact fingerprint has passed feature-04 AC16c's labelled sample; the release bar scores accuracy as a list of errors
 status: proposed
 date: 2026-12-30
-deciders: s-Prashants-MacBook-Pro-8ed7bbeb (architect, `p4-adr-judge-different-model`, author), amit (accepts or rejects at the next gate)
+deciders: s-Prashants-MacBook-Pro-8ed7bbeb (architect, `p4-adr-judge-different-model`, author), s-Prashants-MacBook-Pro-7bb55926 (architect, `.f1-two-process-settings`, C4 for two processes), amit (accepts or rejects at the next gate)
 modules: [ai-text, validator]   # also constrains catalog (the open check), orders (where it is read), metering (the ids on a call)
 supersedes:          # none: extends ADR 0004 Decision 6 and amends its §The release bar only; ADR 0004 stays accepted and unedited
 ---
@@ -20,12 +20,11 @@ supersedes:          # none: extends ADR 0004 Decision 6 and amends its §The re
 7. [Evidence](#evidence) — every fact, with its source and date
 8. [Revisit when](#revisit-when) — the triggers that reopen this
 
-Who chose what: "DeepSeek for now, flexible to change provider" is the owner's (2026-12-30, the autopilot brief of this
-card; ADR 0004 E1 for the origin). That is why the rule below is written on model ids and one company may judge its own
-other model. **Every other choice, C1 to C9, is the author's, owner-delegated 2026-12-30: recommended option**, for the
-owner's bulk review at the next gate; feature-04 D11 and D13 already chose C1 and the sample's bars (C6, C9) the same way. `E<n>`:
-[Evidence](#evidence). Words as feature-04 uses them: *model*, *writer*, *judge*, *entry*, *sample*; a *company* is who
-makes the weights.
+Who chose what: "DeepSeek for now, flexible to change provider" is the owner's (2026-12-30; ADR 0004 E1), which is why
+the rule is written on model ids and one company may judge its own other model. **Every other choice, C1 to C9, is the
+author's, owner-delegated 2026-12-30: recommended option** (C4's two-process form, 2026-12-31), for the owner's bulk
+review at the next gate; feature-04 D11 and D13 chose C1 and the sample's bars the same way. `E<n>`: [Evidence](#evidence).
+Words as feature-04 uses them: *model*, *writer*, *judge*, *entry*, *sample*; a *company* is who makes the weights.
 
 ## Decision
 
@@ -34,17 +33,9 @@ different model") and **amends ADR 0004 §The release bar** (accuracy as a list,
 and `judge` purpose stay as they are. It does not choose a production model for any tier (ADR 0004 Decision 5: a
 measured tier ADR does, after the owner adds keys).
 
-| # | Choice | Who |
-|---|---|---|
-| C1 | Identity is the model id the provider reports serving, never `AI_PROVIDER` or the host | owner-delegated 2026-12-30: recommended option |
-| C2 | A missing id, or one model under two ids, is defined (below) | owner-delegated 2026-12-30: recommended option |
-| C3 | The independence mark and the tested mark are two fields, so no book is left unmarked | owner-delegated 2026-12-30: recommended option |
-| C4 | The identity probe, the tier's open check, its six reasons, and where it is read | owner-delegated 2026-12-30: recommended option |
-| C5 | The judge's *fingerprint*: its configured model, the exact request it sends, and how its answer is read; any change needs a new pass | owner-delegated 2026-12-30: recommended option |
-| C6 | The sample's rules: no leak into the prompt, a sample hash keys the pass, the last run decides, every run kept, a pass expires after 90 days | owner-delegated 2026-12-30: recommended option |
-| C7 | "Another company preferred" is a tier-ADR duty, not a run-time rule | owner-delegated 2026-12-30: recommended option |
-| C8 | Who the "writer" is for an image, or a part the user last edited; the judge row must be vision-capable | owner-delegated 2026-12-30: recommended option |
-| C9 | The release bar's accuracy criterion becomes the list of errors | owner-delegated 2026-12-30: recommended option |
+The choices: C1 identity is the reported model id; C2 a missing id, one model under two ids; C3 two marks; C4 the open
+check, the probe, and where their state lives (the shared database); C5 the judge's fingerprint; C6 running the sample;
+C7 another company preferred; C8 the writer of an image or an edited part; C9 the bar's accuracy as a list of errors.
 
 1. **C1, identity.** A *model* is the id in `usage.model` that `ai-text` returns from the provider's own answer (ADR 0004
    Decision 2; DeepSeek's chat answer carries a required `model` field, E2). For each paying tier the `judge` row's model
@@ -70,37 +61,65 @@ measured tier ADR does, after the owner adds keys).
    an order already in flight, a pass expired) is therefore always findable: `judgeTested = untested judge`. The marks
    are recorded with the version (feature-04 AC28) and shown to the admin (AC29); nothing here hides them from or shows
    them to the user.
-4. **C4, the open check, and the identity probe** (the check that stops a tier; round 1 High 1). A row's **identity** is
-   its configured model name and base URL, and the id the provider reported for **that** setting. A row whose setting
-   changed has **no known id** until a probe says what it is. **The probe:** at start-up (settings are read then, ADR 0004
-   §Settings, so a change takes effect at the restart) and whenever a row's model name or base URL differs from the one
-   its last probe recorded, `ai-text` makes one small call per `write`, `rewrite` and `judge` row of each paying tier:
-   the cheapest request that returns the provider's model id (a one-token completion). It needs no order, so a tier
-   can always be brought to a known state. It records `{row, model name, base URL, reported id, at}`; its cost goes to
-   `metering` under a system reference. Cost `UNVERIFIED`, never run (no paid calls): about 10 input and 1 output token,
-   ₹0.0004 on `deepseek-flash`, ₹0.0016 on `deepseek-v4-pro`, ≤ ₹0.02 for nine rows (E11).
-   A paying tier takes **new** orders only while all of these hold, for each language it sells: (a) every `write`,
-   `rewrite` and `judge` row has a probe matching its **current** setting that reported an id (a live call's later id
-   replaces the probe's, for the same setting); (b) the judge's model is not the writer's or rewriter's; (c) the judge's
-   fingerprint, with its sample (C5, C6), has a pass in that language, run within 90 days; (d) the `judge` row is declared
-   vision-capable (`AI_JUDGE_<TIER>_VISION`, from the provider's page), since ADR 0005 Decision 7 sends image checks
-   through it, and a judge that cannot read a picture would leave every image check `skipped` unseen (finding 8). A
-   local tier needs none of this. The reasons it answers are `identity-unknown` (no probe yet for the current setting,
-   or the probe failed), `id-unreported`, `same-model`, `no-pass`, `pass-expired`, `no-vision`. It is read where
-   `catalog.typeForSale` is read: at the quote and at the payment start, **never at payment confirmation**, so an order
-   already paid is made. Orders already taken, and a book in flight when a setting changes, are judged with the row as
-   set and marked by C3. ADR 0004's constraint "`catalog` may not open a paying tier whose row has not cleared the bar"
-   is met by this check; which module answers it is the planner's, the answer coming from `ai-text` (probe, ids,
-   company) and `validator` (the passes).
-   **Three cases.** (a) The owner sets `AI_WRITE_PREMIUM_MODEL` to the judge's model: after the restart the write row
-   has no probe for its new setting, so Premium answers `identity-unknown` and quotes nothing; the probe then reports the
-   judge's id, and Premium answers `same-model` and stays closed until the settings differ. No order is taken in
-   between. (b) The owner sets `AI_JUDGE_PREMIUM_MODEL` to an untested model: the judge row's model name is in the
-   fingerprint (C5), so the old pass no longer matches and Premium answers `no-pass` at once, before any probe and before
-   any order is quoted; it opens only when the sample has passed for the new fingerprint. (c) A `rewrite` row is called
-   only on a paid order, so it never reports an id from live use: its probe reports one with no order, so the tier is
-   never held closed by a row nobody has called. If the provider is down at the probe, the tier stays `identity-unknown`
-   and opens at the next successful probe.
+4. **C4, the open check, and where its state lives** (round 1 High 1; round 2 High 1). ADR 0002 Decision 1 runs a
+   **web** process, which quotes and starts payments (on Vercel in production, SPEC C1), and a **worker**, which makes
+   every `write`, `rewrite` and `judge` call (off Vercel under ADR 0002's H2); each reads its settings only at its own
+   start-up (ADR 0004 §Settings), and either can restart or be redeployed alone (E12). So the check reads nothing from
+   process memory but the web's own settings; the rest is in the **shared database** (ADR 0002 Decision 1(c)), which
+   every web instance, warm or cold, reads alike. A process's **settings hash** is a SHA-256, in a fixed order, of the
+   resolved fields this ADR reads: per paying tier, the `write`, `rewrite` and `judge` rows' model name, base URL,
+   format, thinking, schema mode (ADR 0009), `_COMPANY`, the judge's `_VISION`, and `AI_SAME_MODEL`; never a key.
+   **Run record and probe.** At start-up, **before it registers any job handler**, the worker writes a run record
+   `{run id, settings hash, started at, seen at}`, refreshes `seen at` every 30 s, and deletes it on a clean stop; a run
+   is **live** while `seen at` is under 2 minutes old (both numbers chosen here, `UNVERIFIED`, the planner's to tune).
+   Then, for its own run, it makes one small call per `write`, `rewrite` and `judge` row of each paying tier, the
+   cheapest request that returns the provider's model id (a one-token completion), and writes a probe record
+   `{run id, settings hash, row, model name, base URL, reported id or none, at}`. Settings change only at a start-up, so
+   that is the only trigger; it needs no order, so a tier can always be brought to a known state. A failed row is
+   retried after 1, 2, 4 and 8 minutes, then every 15 minutes until it reports; the first failure and the recovery each
+   raise an **admin notice** beside the tier's reason (the channel is the planner's). Cost goes to `metering` under a
+   system reference, ≤ ₹0.02 a round of nine rows, `UNVERIFIED` (E11). When every row has reported, the worker adds its
+   judge fingerprint (C5) to its run record. A web instance never probes.
+   **The check.** At the quote and the payment start the web reads the live runs' records. A paying tier takes **new**
+   orders only while a run is live and, for **every** live run and each language the tier sells: (o) the run's settings
+   hash equals the web's own; (a) each `write`, `rewrite` and `judge` row has a probe record of that run that reported
+   an id (a live call's later id, written by the worker to the same record, replaces it); (b) the judge's id is not the
+   writer's or rewriter's; (c) the run's fingerprint has a pass in that language among the database's pass records (C6),
+   run within 90 days; (d) the `judge` row is declared vision-capable (`AI_JUDGE_<TIER>_VISION`, from the provider's
+   page), since ADR 0005 Decision 7 sends image checks through it (finding 8). *Fresh* thus means written by a live run
+   under the hash both processes hold; anything else **fails closed**. Comparing the web's own hash makes one set of
+   settings govern both, so a deploy that split them shows. A local tier needs none of this.
+   The reasons: `identity-unknown` (no live run, or a row with no successful probe yet), `settings-mismatch`,
+   `id-unreported`, `same-model`, `no-pass`, `pass-expired`, `no-vision`. It is read where `catalog.typeForSale` is
+   read, **never at payment confirmation**, so an order already paid is made. Orders already taken, and a book in flight
+   when a setting changes, are judged with the row as set and marked by C3. This check meets ADR 0004's "`catalog` may
+   not open a paying tier whose row has not cleared the bar"; the answering module is the planner's, from `ai-text`
+   (probe, ids, company) and `validator` (the passes).
+   **Three cases, two processes.** (a) The owner sets `AI_WRITE_PREMIUM_MODEL` to the judge's model and restarts only
+   the worker. The new run writes its record, with a new hash, before it takes a job (the old run's is deleted, or lapses
+   within 2 minutes); from that moment a live run's hash differs from the web's: Premium answers `settings-mismatch` and
+   quotes nothing. Once the web holds the same setting, the run's probe reports the judge's id
+   for the write row (`identity-unknown` until it does), so Premium answers `same-model`, closed until the settings
+   differ in both. No order is quoted or started in between. Changing the web first gives the same, roles swapped.
+   (b) The owner sets `AI_JUDGE_PREMIUM_MODEL` to an untested model: `settings-mismatch` until both processes hold it;
+   then the run's fingerprint holds the new model name (C5) and no pass matches: `identity-unknown` until the probe and
+   fingerprint are written, `no-pass` after, until the sample passes for the new fingerprint. (c) A `rewrite` row is
+   called only on a paid order, so it never reports an id from live use: the worker's probe reports one with no order,
+   so no tier is held closed by a row nobody has called. If the provider is down at the probe, the tier stays
+   `identity-unknown`, the admin is told, and it opens at the first retry that succeeds.
+   **Where all the state this ADR reads lives** (the class of round 2 High 1):
+
+   | State | Written by | Lives in | Read by |
+   |---|---|---|---|
+   | Settings hash | each process, from its own settings, at start-up | its memory, by design; the worker's also in its run record | the web's check (o) |
+   | Run and probe records; a live call's id replacing a probe's | the worker | database | the web, at the quote and the payment start |
+   | Judge fingerprint, incl. the captured request and the canned answers' reading (C5 ii, v) | the worker, through its own code, after its probe | database (its run record) | the web's check (c); the worker (C3) |
+   | Pass records and every sample run (C6) | a sample run on the worker, through the live judge | database | the web's check (c); the worker (C3); the admin |
+   | The marks `independence`, `judgeTested` (C3) | the worker, at each judge call, from its run's records | database, with the part (feature-04 AC28) | the admin |
+
+   The fingerprint is the worker's: the two deploys may run different code, and the web makes no `write` or `judge`
+   call. One limit: a worker stopped uncleanly leaves its record live up to 2 minutes with none running; an order
+   started then and made by the next run under other settings is marked by C3, as any order in flight at a change.
 5. **C5, the fingerprint** (finding 1; round 1 Medium 2). A pass belongs to a **fingerprint**, not a model id: a hash of
    (i) the judge row's configured model name and base URL, and the id reported for them; (ii) **the exact request the
    judge sends**, captured as the adapter's final body (so the schema is the one **after** `book-model`'s `strictSchema`
@@ -147,11 +166,10 @@ chapter thresholds, simplicity ≥ 4, N7's labelled sample at 100%, the cost wit
 | (nothing) | **AC16c's sample**, per language the tier sells: ≥ 10 planted errors of each of the five kinds (factual, formula, unit, sign, question), I2's three statements and I12's question among them, translated for other languages; ≥ 20 checked chapters with no error. Pass: ≥ 90% of the planted errors listed at their place; every I2 and I12 item listed; ≥ 90% of the clean chapters with no entry. Run before a tier opens, on every new fingerprint (C5), and in Phase 7 | The bar tested only that the judge scored; a judge that never flags anything passed it. Now it fails: it lists under 90% of the errors. A judge that flags every chapter fails the third test |
 | The B5 independent judge "needs a second provider's key" | A second **model** suffices; a second company's key is preferred (C7), not required | The owner has one key; feature-04 D11 chose this |
 
-The sample's own power is limited, and the bar is the committed one (feature-04 D13), not a stronger one:
-with 50 planted errors, 45 listed (90%) has a 95% lower bound of **79%** (Wilson), and 18 of 20 clean chapters a lower
-bound of **70%**; with 5 of 50 missed, one kind can fall to 50% (5 of its 10) while the total passes; a kind falls to zero only once the
-sample totals 100 errors or more (10 misses allowed). Arithmetic, this card, E5. The bar
-shows a judge is not blind, not that it reaches 90%; per-kind recall is reported in the run's record but gates nothing.
+The sample's power is limited, and the bar is the committed one (feature-04 D13): with 50 planted errors, 45 listed
+(90%) has a 95% lower bound of **79%** (Wilson), and 18 of 20 clean chapters **70%**; with 5 of 50 missed, one kind can
+fall to 50% while the total passes, and to zero only once the sample totals 100 errors or more (E5). The bar shows a
+judge is not blind, not that it reaches 90%; per-kind recall is reported in the run's record but gates nothing.
 
 ## What the sample costs
 
@@ -169,11 +187,10 @@ list price (ADR 0004 E8, E9), every input token at the miss price, cache hits ig
 | `deepseek-v4-pro`, new judge | 1,700 | 0.978 | 68.4 | 616 | `UNVERIFIED` |
 
 Where it stands: one run of the whole sample costs **₹62 to ₹616** for all nine languages (`UNVERIFIED`), once per
-fingerprint and per 90 days. The floor, ₹62, is the old-prompt judge that AC16 replaces; the new judge's range is ₹170 to
-₹616, all `UNVERIFIED`, retries on invalid answers not counted. N1's ₹10 a Basic book is not touched (the sample is not an order's cost). The per-order cost of the new judge,
-which can be larger since it lists errors and answers every question, is `p4-measure-quality-check-cost`'s to measure;
-its result is a [Revisit trigger](#revisit-when). It is not asked to run the sample (its ACs do not), so a sample-run
-cost stays `UNVERIFIED` here until the first real run records one (C6 keeps every run's cost).
+fingerprint and per 90 days. ₹62 is the old-prompt judge that AC16 replaces; the new judge's range is ₹170 to ₹616, all
+`UNVERIFIED`, retries on invalid answers not counted. N1's ₹10 a Basic book is not touched (the sample is not an
+order's cost). The new judge's per-order cost is `p4-measure-quality-check-cost`'s to measure ([Revisit](#revisit-when));
+a sample run's cost stays `UNVERIFIED` until the first real run records one (C6 keeps every run's cost).
 
 ## Alternatives rejected
 
@@ -189,6 +206,8 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
 | (h) A single mark, *same company* or *same model*, for an untested judge too | An untested judge from another company would carry no mark and one from the same company would carry the wrong one (finding 3) | None: two fields cost one more column |
 | (i) Hold the open check at payment confirmation too | Refuses or refunds an order the user already paid; `catalog.typeForSale` is read at the quote and the start for that reason | Payments become reversible at no cost |
 | (j) Gate per kind (≥ 90% of each of the five kinds) | 10 per kind makes one miss a 10-point swing: a sound judge fails by chance, and no tier opens; the committed bar is the total (D13) | The planner's sample grows to ≥ 30 per kind, or a kind collapses in a run |
+| (k) Each process keeps its own probe, and the web trusts its own settings (this ADR before round 2) | The web makes no `write` or `judge` call, so its settings are not what books are made with: restart only the worker with the judge's model as writer and the web, its own probe matching, keeps quoting (round 2 High 1, E12). On Vercel every cold instance would also probe again (round 2 finding 5) | Web and worker become one process with one settings read (ADR 0002 superseded), so the two cannot differ |
+| (l) Move the routing settings into the database, read live by both processes | One source, so no mismatch; but it replaces ADR 0004 §Settings (accepted: the environment, at start-up) for one check, and the two deploys can still run different judge code, so the worker's run record is needed anyway | An admin settings page is wanted: a new ADR then moves routing to the database, and C4's hash compare becomes a check of one row |
 
 ## Consequences
 
@@ -199,8 +218,11 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
   sample (its translation and its check by a person, `UNVERIFIED` in time and cost).
 - A change **behind** an unchanged model name and base URL (the provider re-points an alias) is seen only when a call or
   the next start-up probe reports the new id; an order quoted before then is judged and marked from its own calls
-  (C3). The 90-day age bounds it. A **settings** change has no such lag (C4).
-- Each start-up and each setting change makes up to nine small identity calls (C4), `UNVERIFIED`, ≤ ₹0.02.
+  (C3). The 90-day age bounds it. A **settings** change in either process has no such lag: the web compares its own
+  hash with every live worker run's at each quote and payment start (C4), so it is seen once the changed process runs;
+  the one window is an unclean worker stop, ≤ 2 minutes (C4).
+- Each worker start makes up to nine identity calls, plus retries of a failed row (C4), ≤ ₹0.02 a round, `UNVERIFIED`
+  (E11); a web instance makes none. A worker restart closes paying tiers until its probes return (seconds, `UNVERIFIED`).
 
 **Constraints this imposes**
 - No module compares provider names, hosts or `AI_PROVIDER` for independence; only ids and `AI_SAME_MODEL` groups.
@@ -209,28 +231,25 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
 - A code card touching the judge's files must say in its criteria that the sample is re-run, and by whom.
 - The judge's row names a vision-capable model while a paying tier is open (C4 d); a tier ADR picking a second company
   must pick one that reads pictures.
+- The web's and the worker's environments carry the same `AI_*` rows for every paying tier (a deploy step, the
+  planner's); a deploy that does not answers `settings-mismatch` and sells no paying tier.
 
 **Open (recorded, not closed)**
-- Findings 1 to 3 of `known-issues-f04.md` §12 are **answered here, not closed**: C5, C2 and C3 say what to build, but
-  feature-04 AC16b, AC16c and AC28 still read otherwise (AC16c: a re-run "after any change of its judge model"; no
-  `independence` or `judgeTested` field, no probe, no 90-day age, no sample hash). They close when the spec edit below
-  is made. Finding 7 is answered by C7. Findings 6 and 8 of §11 by C8 and C4(d). Findings 4 (the word *kind*) and 5
-  (Out of scope's lost SPEC citation) are feature-04's wording, not this ADR's, and stay in that list.
+- `known-issues-f04.md` §12 findings 1-3 are **answered, not closed**: feature-04 AC16b, AC16c, AC28 read otherwise until
+  the spec edit below. Finding 7 is answered by C7, §11 findings 6 and 8 by C8 and C4(d); 4 and 5 stay in that list.
 - **The sample may drift from what the writer produces** (a new extra type, longer chapters: ADR 0004 B3). Nothing
   re-checks the sample's likeness to live chapters; recorded in `known-issues-adr.md` §ADR 0015, with the planner.
 - **Undeclared aliases.** Two ids of one model not listed in `AI_SAME_MODEL` pass the id test; only the sample can
   catch it, and its power is limited (79% lower bound, above).
-- **The image judge is not sampled.** AC16c's sample holds text errors only; the recall of image checks (ADR 0005
-  Decision 7; f06 AC5, AC6, AC20, AC23) is not measured by it. A vision-capable row is required, its quality is not
-  tested. Not carded; the planner decides whether a labelled picture sample is wanted.
-- **Run-to-run variance.** The judge answers differ from run to run. The last run decides and all are kept, so a rerun
-  until a pass is visible in the record, but nothing stops it.
+- **The image judge is not sampled.** AC16c's sample holds text errors only, so image checks' recall (ADR 0005 Decision
+  7; f06 AC5, AC6, AC20, AC23) is not measured; the planner decides whether a labelled picture sample is wanted.
+- **Run-to-run variance.** The last run decides and all are kept: a rerun until a pass shows in the record; none stops it.
 - The sample's chapters and the 90-day age (a number chosen here, no measurement of how often providers change weights)
   are `UNVERIFIED`; the age is a default of the pass's record, and changing it needs no new ADR.
 
 **Follow-ups**
 - A planner card after acceptance: the labelled sample (≥ 10 of each of five kinds, ≥ 20 clean, per language, I2 and
-  I12 first), the judge's files, the fingerprint, the pass records, the `independence` and `judgeTested` fields,
+  I12 first), the judge's files, the fingerprint, the run, probe and pass records, the `independence` and `judgeTested` fields,
   `AI_SAME_MODEL`, `AI_<PURPOSE>_<TIER>_COMPANY`, `AI_JUDGE_<TIER>_VISION`, the open check and where `orders` reads it.
   Module-map rows of `ai-text` and `validator` change then, not before this ADR is accepted. Not yet carded.
 - **A spec edit of feature-04** (a spec card or the Phase 5 plan, not yet carded): AC16b gains the probe, the ids and the
@@ -245,11 +264,8 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
   cannot require another company; it must be written on what is served, so that a provider change is a setting.
 - **Spec:** feature-04 AC16, AC16b, AC16c and D11 to D13 (E1); the judge lists errors, a chapter with an entry fails.
   ADR 0004's bar still scored accuracy 1-5, so a model could be "cleared" by a judge that listed nothing.
-- **Evidence the risk is real:** the demo book's I2 (loose statements) and I12 (a garbled question) passed a judge that
-  was the writer's own model (`book-quality-review`, E6); on `p4-08` the same-model judge passed 97-98% of chapters
-  (ADR 0004 E6), which shows its leniency, not its accuracy.
-- **Not decided here:** which model judges which tier, the sample's content, the code. ADR 0004 Decision 5 and the
-  planner own those.
+- **The risk is real:** I2 (loose statements) and I12 (a garbled question) passed the writer's own model as judge (E6);
+  on `p4-08` that judge passed 97-98% of chapters (ADR 0004 E6), which shows its leniency, not its accuracy.
 
 ## Evidence
 
@@ -265,7 +281,8 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
 | E8 | ADR 0004's bar and its Decisions 2, 5, 6; the settings table (`AI_<PURPOSE>_<TIER>_*` per row) | `adr/0004-text-ai.md` §Decision, §The release bar, §Settings | 2026-12-29 |
 | E9 | The findings answered: §11 findings 6, 8; §12 findings 1 to 7 | `specs/features/known-issues-f04.md` §p2-q1-judge-lists-every-error rounds 1 and 2 | 2026-12-30 |
 | E10 | ADR 0009 amended ADR 0004's settings without editing it: the pattern used here | `adr/0009-text-ai-schema-mode-and-rupee-rate.md` | 2026-12-29 |
-| E11 | Probe cost: about 10 input and 1 output token (assumed, never run) × `deepseek-flash` $0.30 / $1.20 and `deepseek-v4-pro` $1.32 / $3.96 per million, ₹93.50 = $1: ₹0.0004 and ₹0.0016 a call; 9 rows ≤ ₹0.015. `UNVERIFIED` | arithmetic by this card; ADR 0004 E8, E9 | 2026-12-30 |
+| E11 | Probe cost: about 10 input and 1 output token (assumed, never run) × `deepseek-flash` $0.30 / $1.20 and `deepseek-v4-pro` $1.32 / $3.96 per million, ₹93.50 = $1: ₹0.0004 and ₹0.0016 a call; 9 rows ≤ ₹0.015 a round. With C4's retries, an hour's outage is 8 rounds (at 0, 1, 3, 7, 15, 30, 45, 60 minutes), ≤ ₹0.12 even if every failed call were billed. `UNVERIFIED` | arithmetic by this card; ADR 0004 E8, E9 | 2026-12-31 |
+| E12 | Two processes: the web (quotes, payments) and the worker (every long job, so every `write` and `judge` call), one Postgres; the worker may run off Vercel (H2); each process reads its settings at its start-up | ADR 0002 Decision 1 and §Hosting H2; SPEC C1 (Next.js on Vercel); ADR 0004 §Settings | 2026-12-31 |
 
 ## Revisit when
 
@@ -278,4 +295,6 @@ cost stays `UNVERIFIED` here until the first real run records one (C6 keeps ever
 - A provider reports no model id, or the same weights under two ids, in a way `AI_SAME_MODEL` cannot express.
 - A labelled picture sample is wanted (ADR 0005 Decision 7), or the sample's per-kind misses show a kind collapsing
   while the total passes (rejected (j)).
+- Routing settings move into the database, or web and worker become one process: reconsider rejected (k) and (l).
+- The first worker runs meter the probes (E11) and time a restart's closed window (C4): restate both; tune 30 s, 2 min.
 - Phase 7's launch check, at the latest: the sample is run again with N7's.

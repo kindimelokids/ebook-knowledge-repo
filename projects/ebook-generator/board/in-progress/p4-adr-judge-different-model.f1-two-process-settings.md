@@ -24,11 +24,12 @@ branch:
 2. [Goal and direction](#goal-and-direction)
 3. [Reproduction](#reproduction)
 4. [Acceptance criteria](#acceptance-criteria)
-5. [Files to load](#files-to-load)
-6. [Out of scope](#out-of-scope)
-7. [Pre-flight](#pre-flight)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+5. [Regression walks (AC5)](#regression-walks-ac5)
+6. [Files to load](#files-to-load)
+7. [Out of scope](#out-of-scope)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -87,6 +88,23 @@ between" and "a settings change has no such lag" hold only if both processes res
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
+## Regression walks (AC5)
+
+Input, both walks: Premium open; the owner sets `AI_WRITE_PREMIUM_MODEL` to the judge's model and restarts only the
+worker; the web keeps its old settings.
+
+- **Pre-fix C4** (`git show 4bef5545:projects/ebook-generator/adr/0015-judge-different-model.md`, lines 73-103). The web
+  reads C4 with its own settings. (a) "every row has a probe matching its **current** setting": the web's current write
+  setting is the old one, and the probe recorded for it still matches, so it holds; (b) the judge's model is not the
+  (old) writer's: holds; (c) the pass is unchanged: holds; (d) vision: holds. Result: **Premium keeps quoting** and
+  starting payments while the worker writes with the judge's model. The finding is real.
+- **Fixed C4** (this card's commit, C4 "The check" and case (a)). The restarted worker writes its run record with a new
+  settings hash before it registers a job handler; the web compares its own hash with every live run's at the quote and
+  the payment start: (o) fails, so Premium answers `settings-mismatch` and quotes nothing. When the web is given the same
+  setting, (o) holds, the run's probe reports the judge's id for the write row (`identity-unknown` until it does), and
+  (b) fails: `same-model`. Result: **closed** throughout; "No order is quoted or started in between" holds as written.
+  The one residual window (an unclean worker stop, ≤ 2 minutes, an order marked by C3) is recorded in C4.
+
 ## Files to load
 
 | Path | Why |
@@ -107,7 +125,9 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (one kind: ADR card; module map n/a, no
+      map edit) on 2026-12-31, 2 items fixed: an `UNVERIFIED` probe cost and run-liveness numbers had no Revisit
+      trigger (added); the settings hash's schema mode had no source (ADR 0009 cited).
 
 ## Review
 
@@ -119,3 +139,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: created by split.sh from p4-adr-judge-different-model round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: ADR 0015 C4 rewritten for two processes (run and probe records in the
+  shared database, written by the worker; settings hash compared at the quote and payment start; `settings-mismatch`;
+  probe retry with backoff and admin notice; no web probe; a state-location table for the class); alternatives (k), (l);
+  E11 retries, E12; Consequences, Constraints, Revisit restated. 300 lines; `adr/INDEX.md` counts updated; findings 3
+  and 5 marked folded in `known-issues-adr.md`. Sent to review.
