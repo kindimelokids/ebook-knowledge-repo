@@ -233,3 +233,17 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). pre-flight filled; every factory/scripts/tests file exits 0; AC6 target missed, why recorded
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL: fixing Highs 1-3; Mediums 4-5 and Low 6 filed as cards
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). round 1 Highs 1-3 fixed (tests first 7fe5ea98); Mediums 4-5 and Low 6 filed as .m2-.m4; every factory/scripts/tests file exits 0
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| money-words | `p0f-67-faster-card-cycle.f1-money-words` |
+| round2-merge-path | `p0f-67-faster-card-cycle.f2-round2-merge-path` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
