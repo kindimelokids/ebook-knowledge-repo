@@ -4,7 +4,7 @@ title: "Form complete and pages: a huge page count kept as Infinity, and the kep
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders/form-model.ts, ebook-app/src/app/new/page.tsx, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/helpers/conditionals.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T21:20:55+0530
 branch: card/p6-f02-08-form-complete-and-pages.m1-gathered
 created: 2026-12-30
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-08-form-complete-and-pages.m1-gathered — Form complete and pages: Lows 4 and 5 of round 1, Mediums 1 and 2 of round 2
@@ -81,3 +83,4 @@ Noted: the old reach check matched across readings; per reading, `form.make.stan
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app` and `orders`, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its Lows do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593 (implementer): done on `card/p6-f02-08-form-complete-and-pages.m1-gathered`, head `d898097`; GitHub run 58 Success (https://github.com/kindimelokids/ebook-app/actions/runs/52787089605). Choices (owner-delegated 2026-12-30: recommended option): AC1 fixed by keeping the entered digits in `asKept` and not touching `readPages`; AC2 encodes the whole `next`; AC4 counts the words (more than once) in the reach check, no edit to `explore.ts` (outside `modules:`), the drive already reaches the message in a step not shown. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). implemented; GitHub run 58 Success
