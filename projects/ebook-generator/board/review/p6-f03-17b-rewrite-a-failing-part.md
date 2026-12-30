@@ -144,6 +144,7 @@ Notes:
 ````
 
 - Follow-up: Lows 1-2 appended, verbatim, as AC7 and AC8 of `p6-f03-17-one-attempt-in-the-worker.m1-gathered` (`todo/`, holds `generation`, depends on this card).
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `91c8f4d` on the app's master, base `b75b469` (suite 853: 749 pass, 104 skip, 0 fail). Lows 1-2 filed as AC7, AC8 of `p6-f03-17-one-attempt-in-the-worker.m1-gathered`.
 
 ## Handoff log
 
