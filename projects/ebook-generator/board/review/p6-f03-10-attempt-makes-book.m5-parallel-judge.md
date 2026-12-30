@@ -126,6 +126,7 @@ Notes:
 ````
 
 - Lows 1 and 2 folded by the implementer, as a coordinator exception to rule 6 (2026-12-31): the three sequential-stop tests are renamed "at concurrency 1, ...", and a new test pins the default of 6 (a provider that fails on every call spends exactly the 6 calls begun, chapters 0 to 5, each finished before the report); `src/modules/validator/README.md` documents `concurrency` (default 6, a whole number 1 or more), a doc line outside the card's modules allowed for this closure.
+- Closure: Passed (round 1 `VERDICT: PASS`, two Lows folded by the implementer), 2026-12-31. Merged by `merge-card.sh` as `b6b72db` on the app's master (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52851541851 at `beb7809`; the narrow suite was `test/validator.test.ts`, `test/generation-rewrite.test.ts` and `test/generation-one-attempt.test.ts`, 122 of 122).
 
 ## Handoff log
 
