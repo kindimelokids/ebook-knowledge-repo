@@ -4,7 +4,7 @@ title: "module_holder and module_overlap: tests that kill the surviving mutants,
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules]
 milestone: side
@@ -110,3 +110,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: round 1 PASS. Lows 3-5 folded in the loop, a coordinator exception to rule 6: L3 and L4 corrected in the Pre-flight above; L5 check committed first (c4a98e04, red: `65.m1 L5` fails, 53 ok), then `module_tidy`'s local renamed `__mt_p` (green: the `65` block 54 ok, 0 failures, /bin/bash 3.2.57). Mediums 1 and 2 to one card, `todo/p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.md` (quote the loops first, then let `fm_list` accept `[` and `]`).
 
 Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Lows 3-5 folded in the loop by the coordinator's exception; Mediums 1-2 to `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules`.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS; Lows folded; Mediums to .m2
