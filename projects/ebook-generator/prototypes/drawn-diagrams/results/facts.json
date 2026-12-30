@@ -1,0 +1,126 @@
+{
+  "concave-mirror": {
+    "facts": {
+      "mirror": "concave",
+      "focalLengthCm": -10,
+      "objectDistanceCm": -30,
+      "objectHeightCm": 2,
+      "imageDistanceCm": -15,
+      "magnification": -0.5,
+      "imageHeightCm": -1,
+      "nature": [
+        "real",
+        "inverted",
+        "diminished"
+      ],
+      "position": "between F and C"
+    },
+    "items": 38
+  },
+  "hindi-labels": {
+    "facts": {
+      "equivalentOhms": 4,
+      "currentA": 1.5,
+      "parallelGroupOhms": 2,
+      "perResistor": [
+        {
+          "label": "प्रतिरोध R1",
+          "ohms": 2,
+          "volts": 3,
+          "amps": 1.5
+        },
+        {
+          "label": "R2",
+          "ohms": 6,
+          "volts": 3,
+          "amps": 0.5
+        },
+        {
+          "label": "R3",
+          "ohms": 3,
+          "volts": 3,
+          "amps": 1
+        }
+      ]
+    },
+    "items": 28
+  },
+  "object-at-focus": {
+    "facts": {
+      "mirror": "concave",
+      "focalLengthCm": -10,
+      "objectDistanceCm": -10,
+      "objectHeightCm": 2,
+      "imageDistanceCm": "infinity",
+      "magnification": "infinity",
+      "imageHeightCm": "infinity",
+      "nature": [
+        "at infinity",
+        "highly enlarged"
+      ],
+      "position": "at infinity"
+    },
+    "items": 29
+  },
+  "object-inside-focus": {
+    "facts": {
+      "mirror": "concave",
+      "focalLengthCm": -10,
+      "objectDistanceCm": -6,
+      "objectHeightCm": 2,
+      "imageDistanceCm": 15,
+      "magnification": 2.5,
+      "imageHeightCm": 5,
+      "nature": [
+        "virtual",
+        "erect",
+        "enlarged"
+      ],
+      "position": "behind the mirror"
+    },
+    "items": 41
+  },
+  "series-parallel": {
+    "facts": {
+      "equivalentOhms": 4,
+      "currentA": 1.5,
+      "parallelGroupOhms": 2,
+      "perResistor": [
+        {
+          "label": "R1",
+          "ohms": 2,
+          "volts": 3,
+          "amps": 1.5
+        },
+        {
+          "label": "R2",
+          "ohms": 6,
+          "volts": 3,
+          "amps": 0.5
+        },
+        {
+          "label": "R3",
+          "ohms": 3,
+          "volts": 3,
+          "amps": 1
+        }
+      ]
+    },
+    "items": 28
+  },
+  "solenoid": {
+    "facts": {
+      "turns": 10,
+      "currentSeenFromRightEnd": "anticlockwise",
+      "northEnd": "right",
+      "southEnd": "left",
+      "fieldInsideRunsTowards": "right",
+      "centreToEndFieldRatio": 1.895
+    },
+    "items": 68
+  },
+  "unsupported": {
+    "error": "unsupported kind: prism-dispersion",
+    "fallback": "empty-place"
+  }
+}

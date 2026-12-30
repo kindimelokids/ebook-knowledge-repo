@@ -1,0 +1,4 @@
+{
+  "kind": "field-lines-solenoid",
+  "params": { "turns": 10, "lengthToRadius": 5, "currentSeenFromRightEnd": "anticlockwise" }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "circuit-series-parallel",
+  "params": {
+    "cellVolts": 6,
+    "series": [{ "label": "R1", "ohms": 2 }],
+    "parallel": [{ "label": "R2", "ohms": 6 }, { "label": "R3", "ohms": 3 }],
+    "ammeter": true
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "kind": "mirror-rays",
+  "params": { "mirror": "concave", "focalLengthCm": 10, "objectDistanceCm": 10, "objectHeightCm": 2 }
+}

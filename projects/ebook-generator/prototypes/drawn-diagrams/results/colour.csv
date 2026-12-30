@@ -1,0 +1,11 @@
+file,pages,cmyk_k_K,rgb_rg_RG,gray_g_G,sc_scn,named_cs_CS,DeviceCMYK,DeviceRGB,ICCBased,icc_rgb_N3,font_files,form_xobjects
+empty-native.pdf,1,0,0,0,0,0,0,0,0,0,0,0
+concave-mirror-native.pdf,1,40,0,0,0,0,0,0,0,0,2,0
+concave-mirror-svg.pdf,1,0,0,0,40,40,0,0,2,2,2,0
+series-parallel-native.pdf,1,31,0,0,0,0,0,0,0,0,1,0
+series-parallel-svg.pdf,1,0,0,0,59,59,0,0,2,2,1,0
+solenoid-native.pdf,1,68,0,0,0,0,0,0,0,0,1,0
+solenoid-svg.pdf,1,0,0,0,68,68,0,0,2,2,1,0
+book-none.pdf,27,1035,0,0,0,0,0,0,0,0,1,0
+book-native.pdf,69,4272,0,0,0,0,0,0,0,0,2,0
+book-svg.pdf,69,1104,0,0,3996,3996,0,0,2,2,2,0

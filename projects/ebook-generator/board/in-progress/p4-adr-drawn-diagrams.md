@@ -35,14 +35,14 @@ with measured evidence and rejected alternatives.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `adr/0014-drawn-diagrams.md` exists, index-first, `proposed`, and compares at least: Typst drawing packages
+- [x] AC1 — `adr/0014-drawn-diagrams.md` exists, index-first, `proposed`, and compares at least: Typst drawing packages
   (e.g. CeTZ), SVG made in code, and an image model (ADR 0005); each with sources or measurements, never estimates.
-- [ ] AC2 — A prototype in `prototypes/drawn-diagrams/` draws from data: a concave-mirror ray diagram for a given object
+- [x] AC2 — A prototype in `prototypes/drawn-diagrams/` draws from data: a concave-mirror ray diagram for a given object
   distance and focal length, a series-parallel circuit, and field lines of a solenoid; the README shows the data, the
   output and the time to render each.
-- [ ] AC3 — The ADR states the diagram data's shape as a proposed addition to the book schema (`architecture/book-schema.md`),
+- [x] AC3 — The ADR states the diagram data's shape as a proposed addition to the book schema (`architecture/book-schema.md`),
   how the judge checks a diagram against its text, and what a diagram kind not supported falls back to.
-- [ ] AC4 — It names the spec change and cards that would follow (feature-06, `layout`, `render`), without seeding code cards.
+- [x] AC4 — It names the spec change and cards that would follow (feature-06, `layout`, `render`), without seeding code cards.
 
 ## Files to load
 
@@ -62,7 +62,17 @@ with measured evidence and rejected alternatives.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; prototype run) on 2026-12-30, 5 items fixed:
+  the free check's signature aligned with the ADR's interface; spec references made exact (feature-04 AC18, feature-05 AC22);
+  an unsourced sentence removed from the README; colour counts restricted to content streams (a stray RGB match came from
+  font data); label collisions in the mirror figure (object on F; P on the mirror).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `adr/0014-drawn-diagrams.md`: INDEX first, `status: proposed`, 220 lines. §Alternatives rejected weighs CeTZ (sources E7, E8: not run, no download allowed), SVG made in code (measured E2, E4, E5), the image model (ADR 0005, vendor's limits E9), and four more | yes |
+| AC2 | `prototypes/drawn-diagrams/README.md` §The data, the output, the time: concave mirror (f 10, u 30), series-parallel circuit (2 + 6‖3 Ω, 6 V), solenoid (10 turns) drawn from `data/*.json`; PNGs in `results/png/`; times from `results/timings.csv` (stamp `2026-12-30T17:31:58.594Z`), `results/geometry.csv`; `node --test test.mjs` 6 pass | yes |
+| AC3 | ADR §The diagram data (schema 1.2 shape for `architecture/book-schema.md`), §How the judge checks a diagram (two free checks, facts to the judge as text), §Fallback (refused → regenerated → empty place, never the image model) | yes |
+| AC4 | ADR §Consequences, What follows: the spec card (feature-06 with 04, 05, 07), schema, module map, and the `diagrams`, `layout`, `render`, `writer`, `validator` code named, none seeded | yes |
 
 ## Review
 
@@ -74,3 +84,7 @@ with measured evidence and rejected alternatives.
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. ADR number
   0014 is the next free one on 2026-12-30; take the next free number if it has gone. Milestone `side` until the owner places it.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: ADR 0014 (proposed) and `prototypes/drawn-diagrams` written; Typst 0.15.1
+  from the session scratch (binary sha256 `a6fb5786…6b46`, ADR 0003's pin), nothing downloaded, no AI call. Choices O1-O5
+  owner-delegated 2026-12-30: recommended option. Not run: CeTZ (a network package), the image model (no provider).
+  Released to review.
