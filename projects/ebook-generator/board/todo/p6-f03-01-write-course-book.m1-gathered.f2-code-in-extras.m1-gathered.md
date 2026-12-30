@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras]
+depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads]
 milestone: D
 repo: ebook-app
 created: 2026-12-30
@@ -71,3 +71,4 @@ Gathered from `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` round 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: written from `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` round 1 FAIL, findings 4 and 5 (review-loop rule 6; coordinator direction, owner-delegated 2026-12-30). Not claimed. `depends_on` the fix card, so its tests and `checks.ts` are the base.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: depends_on re-pointed from the closed chain card `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` to the chain's open card `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` (split-code-cards.md §The held scope, step 2).
