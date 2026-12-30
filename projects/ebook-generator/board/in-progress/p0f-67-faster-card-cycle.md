@@ -52,27 +52,27 @@ refund and deletion cards keep `xhigh` review.
 
 ## Acceptance criteria
 
-- [ ] AC1 — **One full-suite run per card, on the merge result.** The implementer's pre-flight and the reviewer run
+- [x] AC1 — **One full-suite run per card, on the merge result.** The implementer's pre-flight and the reviewer run
   only the tests the card touches (its new and changed test files, plus the suites of the modules in `modules:`);
   `merge-card.sh` runs the full suite once on the merge result and refuses the merge on any failure. A planted
   failing test in an untouched module is caught by that run (self-test in `factory/scripts/tests/`).
-- [ ] AC2 — **Paperwork by script.** `pre-review.sh` (or a script it calls) writes the card's AC-to-evidence table
+- [x] AC2 — **Paperwork by script.** `pre-review.sh` (or a script it calls) writes the card's AC-to-evidence table
   skeleton from the test run (test names, pass/fail, commit ids) and the pre-flight handoff line; the implementer
   fills only the evidence it cannot derive. No AC is ticked by the script without a passing test or a recorded
   artifact naming it.
-- [ ] AC3 — **Closure in one command.** One command does merge (AC1), records the verdict and the merge commit on the
+- [x] AC3 — **Closure in one command.** One command does merge (AC1), records the verdict and the merge commit on the
   card, and releases to `done` in a single knowledge-repo commit, where today it takes three or more. `release.sh`'s
   verdict check still reads the same line.
-- [ ] AC4 — **Review depth by risk, written down.** `review-loop.md` and `reviewer-code.md` give two tiers: *light* for
+- [x] AC4 — **Review depth by risk, written down.** `review-loop.md` and `reviewer-code.md` give two tiers: *light* for
   a card with no payment, refund, deletion, auth or migration path and a diff under a stated size (diff + touched
   tests + ACs only; effort `medium`); *full* for the rest (today's review; `high`, or `xhigh` for payment, refund and
   deletion). The tier is set by a rule the script can check (paths and diff size), not by the author's say-so.
-- [ ] AC5 — **Modules checked at claim.** `claim.sh` warns (exit code documented) when a card's `Files to load` or its
+- [x] AC5 — **Modules checked at claim.** `claim.sh` warns (exit code documented) when a card's `Files to load` or its
   named test files fall outside `modules:`, so the claim, release and claim again seen on `p6-f02-18` does not recur.
-- [ ] AC6 — **Measured.** After the change, run three simple `p6-` cards (or replay three done ones on a scratch
+- [x] AC6 — **Measured.** After the change, run three simple `p6-` cards (or replay three done ones on a scratch
   branch) and record claim-to-done per step in the table above's shape on this card. Target ≤ 20 min each. If a card
   misses the target, record why; do not remove a check to hit it.
-- [ ] AC7 — `definition-of-done.md` §Closing order, `implementer.md` and `task-card.md` describe the new flow;
+- [x] AC7 — `definition-of-done.md` §Closing order, `implementer.md` and `task-card.md` describe the new flow;
   `factory/scripts/tests/` passes, including new self-tests for AC1, AC3, AC4 and AC5.
 
 ## Files to load
@@ -95,11 +95,63 @@ refund and deletion cards keep `xhigh` review.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (§Factory script card) and `reviewer-spec.md`'s
+  (§Factory document card, for the five documents) on 2026-12-30, 4 items fixed: (1) the AC table took every test in a
+  touched file that named `AC1`, other cards' too: evidence is now the card's own tests (`650993fc`, `8df291ba`);
+  (2) a name with an escaped quote was cut short (same commits); (3) two new `FACTORY_` variables broke
+  `board-scripts.sh` test 16 (index drift: every variable must be listed in `factory/INDEX.md`, outside `modules:`):
+  they became flags, `pre-review.sh --runner` and `merge-card.sh --result` (`84f96c4f`, `b29f5c83`); (4) the
+  `--merge` handoff line ended in two full stops (`15e0d80b`, `7755afdd`).
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `pre-review.sh --tests` (`factory/scripts/pre-review.sh:196`, `lib.sh:346` `app_tests_reaching`): changed tests, tests under `modules:`, tests importing a declared module, less `tests/PENDING`; `tests/pre-review.sh:312` (a failing test of an undeclared module is not run); `merge-card.sh` is the one full-suite run (header :36): `tests/merge-card.sh:362` (a planted failing test in an untouched module: exit 5, nothing pushed); `reviewer-code.md` Implementation card, `implementer.md` step 4, `definition-of-done.md` implementation gate | yes |
+  | AC2 | `pre-review.sh --write` (`:312`): AC table from the run (test name, file:line, pass/fail, commit), the pre-flight block and a handoff line; never ticks without a passing test (`?` / `no`); `tests/pre-review.sh:344`; replay on 3 done cards below: 13 of 14 rows derived, 1 `?` | yes |
+  | AC3 | `release.sh <id> done --merge` (`release.sh:335`, `:371`): merge-card.sh, then the `- Closure:` line with the merge commit and the release in one board commit; refusals before any merge (FAIL verdict, not done/, knowledge-repo card, chain card, split); merge failure exits with merge-card's code, nothing moved; `tests/merge-card.sh:393`, `:412`; the verdict check is untouched (`board-scripts.sh` 27 AC2 passes) | yes |
+  | AC4 | `review-loop.md:107` §Review depth, `reviewer-code.md:35` §Review depth; rule checked by `pre-review.sh`'s `REVIEW` line (`LIGHT_MAX_LINES=200` at `:51`; payment/refund/deletion words: xhigh; auth/account/session/migration: high; paths, modules and title); `tests/pre-review.sh:390` (incl. the limit equal in script and both documents) | yes |
+  | AC5 | `claim.sh:29` `scope_warnings` (header documents: WARN, claim stands, exit 0); `tests/board-scripts.sh:1767`; on `p6-f02-18` as first cut (modules without the two re-cut files, main `b15f7f7`) it names `test/orders-not-offered-yet.test.ts` and `test/orders-topic-refusal.test.ts`, the two that forced the release | yes |
+  | AC6 | the table under "Measured" below | partly: script steps measured, agent steps carried over; ≤ 20 min missed, why recorded |
+  | AC7 | `definition-of-done.md:40` (Closing order step 4), `implementer.md` steps 4, 6, 7 and Done, `task-card.md` Pre-flight and Review; `tests/pre-review.sh:460`-`:467`; every file in `factory/scripts/tests/` exits 0 (below) | yes |
+
+  Tests (all under macOS `/bin/bash` 3.2.57): tests first, seen failing before each change: `e4d91333` (pre-review 49,
+  merge-card 18, claim AC5 8 failures), `650993fc` (3), `84f96c4f` (unknown flags), `15e0d80b` (1). Final runs, all exit 0:
+  `pre-review.sh` 177 ok, `merge-card.sh` 194 ok, `board-scripts.sh` 930 ok, `chain.sh` 151 ok, `any-tool.sh`,
+  `dry-run.sh`, `fold-scope.sh`, `gate-records.sh`, `known-issues-rule.sh`, `pending-rule.sh`, `session-identity.sh`,
+  `worktree-base.sh`. Documents: `review-loop.md` 300 lines, `definition-of-done.md` 300 (their prose re-wrapped to fit;
+  the re-wrap alone changed no word: `diff` of the two after `tr -s ' \n'` was empty), `reviewer-code.md` 170, `implementer.md` 96, `task-card.md`
+  127; INDEX entries match the `##` headings. Cited elsewhere and not in `modules:`: `factory/INDEX.md` rows and
+  `claim-protocol.md` row 0 are incomplete, not wrong: follow-up `p0f-67-faster-card-cycle.m1-index-and-claim-rows`.
+
+### Measured (AC6)
+
+Replay, 2026-12-30: three done simple `p6-` cards, each card branch's tip in a scratch clone with its own merge's first
+parent as main (`FACTORY_APP_MAIN`), `pre-review.sh <id> <clone> --tests`, AI keys empty. Every card came out
+`REVIEW light (effort medium)` (66, 83, 101 changed source lines), all checks passed, its tests all passed, and the AC
+table had 4/4, 5/5 and 4/5 rows with evidence (`f08-12` AC5: `?`). Minutes; **bold** = measured here, the rest
+carried from the timeline in the Goal (agent work this card does not change) or estimated (est.):
+
+| Step | `f02-18` before | `f02-18` | `f02-16` | `f08-12` |
+|---|---|---|---|---|
+| claim (scope WARN at claim: no release and claim again) | 3 | 1 (est.) | 1 (est.) | 1 (est.) |
+| read card, worktree, failing tests | 3 | 3 | 3 | 3 |
+| code, tests green | 2 | 2 | 5 (est.: 3-7) | 5 (est.: 3-7) |
+| implementer pre-flight: `pre-review.sh --write` + fill `?`, walk the checklist (est. 2) | 15 | **3.7** + 2 | **4.4** + 2 | **4.0** + 2 |
+| review, light tier: `pre-review.sh --tests` + read diff and ACs at `medium` (est. 3) | 14 | **3.7** + 3 | **4.4** + 3 | **4.0** + 3 |
+| `release.sh --merge`: the full suite on the merge (CI proxy, **6.7**) + closure + cleanup (est. 1) | 8 | 7.7 | 7.7 | 7.7 |
+| claim to done | 45 | ~26 | ~31 | ~30 |
+
+Target ≤ 20 missed on all three, by 6 to 11 minutes; no check was removed to close it. Why: the card's own tests take
+3.7-4.4 min a run on this Mac (12, 13 and 8 files; the browser files dominate; measured while other sessions ran full
+suites, so high) and run twice, once for the author and once for the reviewer; the full suite at the merge is ~6.7 min
+(median of the last 20 `test` runs on master on GitHub, tsc + `npm test` + build; `merge-card.sh` was not run here,
+since the standing rule forbids a full `npm test` on this Mac). Not measured: the agent steps; the next three real
+cards will show them. Levers that keep every check, for a later card: run the card's test files in parallel, and let
+the reviewer read CI's run on the branch head instead of a second local run.
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (factory script card). Author: `implementer`, Opus 5.5 at `high`.
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (factory script card: full tier; it also walks `reviewer-spec.md`'s
+  factory document checklist for the five documents). Author: `implementer`, Opus 5.5 at `high`.
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
@@ -108,3 +160,12 @@ refund and deletion cards keep `xhigh` review.
   timeline measured in chat. Large for one card: if the author finds it over `task-sizing.md`'s limit, split AC1-AC3
   (scripts) from AC4-AC5 (review tiers, claim check) before starting. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer; every choice owner-delegated 2026-12-30: recommended option):
+  built in `e4d91333`..`7755afdd`. Choices: (1) the card's tests are the changed tests, those under `modules:` and those
+  that import a declared module by path (no module-to-suite map exists in the app); (2) light tier limit 200 changed
+  non-test lines; payment words include `billing` and `metering`, auth words include `account` and `session`, and the
+  card's title counts too (it can only raise the tier); (3) claim.sh warns and still claims, exit 0 (a new exit code
+  would make callers drop a card that is claimed), and also names tests on main that import a declared module, the
+  case `p6-f02-18` actually hit; (4) `release.sh done --merge` rather than a new script; refuses chain cards; (5) flags,
+  not `FACTORY_` variables, so `factory/INDEX.md` (outside `modules:`) needs no new line. Filed
+  `p0f-67-faster-card-cycle.m1-index-and-claim-rows` (Medium) for the INDEX and claim-protocol rows.
