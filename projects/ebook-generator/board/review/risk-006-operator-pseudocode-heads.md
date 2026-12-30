@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -16,7 +16,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T19:23:29+0530
 branch: card/risk-006-operator-pseudocode-heads
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -125,3 +125,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). operator heads keep their English; 470 tests green locally; check-base ok
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix (Python heads with calls, indexes or dotted names)
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 High 1 fixed at `507826e` (operands and expressions parsed; see AC2). Still out of scope, as the verdict lists: markless short heads (`while not done:`, `while queue:`, `if not found:`) are counted as English, the cautious side; `for line in open("data.txt"):` and `with open("data.txt") as file:` now count as code (a call operand / the `with … as` rule).
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 High fixed: operands and expressions parsed; 474 tests green locally; check-base ok
