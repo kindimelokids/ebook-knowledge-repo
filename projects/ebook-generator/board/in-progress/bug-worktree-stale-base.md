@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [factory/scripts/worktree.sh, factory/scripts/tests/board-scripts.sh]
+modules: [factory/scripts/worktree.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/worktree-base.sh]
 depends_on: []
 milestone: side
 repo: knowledge-repo
