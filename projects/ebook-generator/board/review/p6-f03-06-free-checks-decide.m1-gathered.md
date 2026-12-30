@@ -4,7 +4,7 @@ title: "Free checks follow-ups: report every schema defect, and the untested and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/book-model, ebook-app/test/validator.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T20:14:21+0530
 branch: card/p6-f03-06-free-checks-decide.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-06-free-checks-decide.m1-gathered — Free checks follow-ups
@@ -110,3 +112,4 @@ Branch `card/p6-f03-06-free-checks-decide.m1-gathered`, head `a6fea4d` (tests fi
   - How-to (`HowToBody`): `body.chapters[i].steps[j].figure`, an optional place (null is not a failure, as for the Course figure), and the cover.
   - Picture book (`PictureBody`): `body.parts[i].pages[j].picture`, a required place on every page, and the cover.
   Each also needs its own `validator.test.ts` case like the Course one.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). pre-flight filled, CI Success on a6fea4d
