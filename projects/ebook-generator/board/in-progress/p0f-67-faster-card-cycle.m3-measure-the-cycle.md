@@ -61,43 +61,52 @@ Source: review of `p0f-67-faster-card-cycle` round 1, finding 5 (Medium), word f
 
 ## Measured
 
-Read 2026-12-31 00:35 IST. **1 of 3 rows readable: only one `p6-` code card has closed since p0f-67.**
-`git log --format='%h %ci %s' 4475d124..HEAD | grep -E 'release\(p6-[^)]*\): -> done'` (4475d124 = p0f-67 to done,
-2026-12-31 00:00:46 +0530) prints one line, `d16590f5` (`p6-f05-03-write-how-to-book`).
-Still open then: in-progress `p6-f02-02-topic-check.m4`, `p6-f03-10….m3`, `p6-f05-01….m2`; review `p6-f02-05a….m1-gathered`,
-`p6-f03-05b….m1-gathered`. Rows 2-3 are **not readable: those cards have not closed**.
+Read 2026-12-31 02:20 IST. **Three light-tier `p6-` code cards, claimed after p0f-67 went to done** (`4475d124`, 2026-12-31
+00:00:46 +0530, confirmed with `git log`; each card's claim commit is later, so each ran the new scripts and tiers).
+Times IST, minutes, from commit timestamps: board = `git log -- '*/<id>.md'` here; app = `git log <merge>^1..<merge>^2`
+in `ebook-app`; CI = `api.github.com/repos/kindimelokids/ebook-app/actions/runs?per_page=100` (`run_started_at` →
+`updated_at`, UTC + 5:30), run pages `https://github.com/kindimelokids/ebook-app/actions/runs/<id>`. Nothing is estimated.
+Cards done after p0f-67 but claimed before it closed (e.g. `p6-f03-05b….m1-gathered`, full tier, 2 rounds) are left out; so are
+`p6-f02-05a….m1-gathered` and `.m2a`, which were not checked.
 
-Row 1, `p6-f05-03-write-how-to-book`, `REVIEW full (effort high)` (280 changed source lines; card §Pre-flight). Claimed
-23:18, 42 min before p0f-67's release, but its scripts were on master from 22:10:55 (`cb495059`) and 23:24:39
-(`1f86599c`), and its pre-review printed the new tier, so it ran the new cycle. Not a simple card: full tier, 2 rounds.
-Times IST; board = `git log -- '*/p6-f05-03-write-how-to-book.md'` here, app = `git log fb9681f..83b6017` in
-`ebook-app`, CI = `curl -s https://api.github.com/repos/kindimelokids/ebook-app/actions/runs?per_page=100` (UTC +5:30).
+| Card (REVIEW tier) | claim → tests | impl | impl → release to review | review | verdict → merge | merge → done | **Total** |
+|---|---|---|---|---|---|---|---|
+| A `p6-f05-01-write-case-book.m2-case-titles-held` (light, 16 lines) | 1.8 | 0.6 | 11.8 | 6.6 | 8.6 | 8.6 | **38.0** |
+| B `p6-f02-02-topic-check.m4-schema-problem-memo` (light, 18 lines) | 3.6 | 0.7 | 13.3 | not separable | (45.3 with review) | 2.9 | **65.8** |
+| C `p6-f05-01-write-case-book.m4-length-check-title-test` (light, 0 lines, test only) | 2.3 | none | 10.5 (from tests) | not separable | (12.6 with review) | 1.2 | **26.6** |
 
-| Step | From → to (source) | Min |
-|---|---|---|
-| claim → tests first | board `1d885278` 23:18:43 → app `294a6da` 23:25:36 | 6.9 |
-| implementation | `294a6da` → app `7e7cfba` 23:38:45 (`95d10b1` 23:28:47; `7e7cfba` after CI run 95 failed, a flake) | 13.2 |
-| `pre-review.sh --write`, pre-flight, release | `7e7cfba` → board `d1ffa353` 23:48:39, `f535162b` 23:48:52 | 10.1 |
-| branch CI (inside the row above) | run 97 [52809738231](https://github.com/kindimelokids/ebook-app/actions/runs/52809738231), 23:38:52 → 23:46:11 | (7.3) |
-| review round 1, FAIL | `f535162b` → board `335ac456` 23:57:38 | 8.8 |
-| round 1 fix + pre-review, release | `55a99f22` 23:57:46 → app `0e22f4e` 23:59:41, `e7a87f1` 00:00:38, merge `83b6017` 00:01:31 → board `8c6925a2` 00:08:24 | 10.6 |
-| branch CI (inside the row above) | run 103 [52813778139](https://github.com/kindimelokids/ebook-app/actions/runs/52813778139), 00:01:51 → 00:07:28 | (5.6) |
-| review round 2, PASS | `8c6925a2` → board `8ece7918` 00:19:14 | 10.8 |
-| merge + closure + release | `8ece7918` → app merge `dc41b31` 00:19:36 → board `8b62b1b0` 00:20:28, `d16590f5` 00:21:03 | 1.8 |
-| **claim → done** | `1d885278` 23:18:43 → `d16590f5` 00:21:03 | **62.3** |
+Mean total **43.5 min** against the 20-minute target of p0f-67 AC6: over on all three (by 18.0, 45.8, 6.6).
 
-Not readable: the split of the pre-review row between the script and the agent (no `merge-card.sh` or pre-review log is
-committed; only the commit times). The merge was not `release.sh --merge` (merge, closure and release are three commits)
-but `merge-card.sh` by hand with a narrow suite (196 tests) and `--tested 83b6017`, CI run 103 standing in for the full
-suite; master's run 106 [52816989518](https://github.com/kindimelokids/ebook-app/actions/runs/52816989518) on `dc41b31`
-passed, 00:20:08 → 00:25:41 (5.6), after the card closed. Run 95 (`95d10b1`, failure, 23:30:58 → 23:37:59) was the
-`ENOTEMPTY` Chrome temp-dir flake the card names.
+Sources per row (all rounds were round 1 PASS; no fix round):
 
-AC3, on row 1 only: 62.3 min against ≤ 20, over by 42. Slowest step: **review**, 19.6 min over two rounds (8.8 + 10.8),
-and the FAIL round cost 30.2 min in all (review 1 + fix + review 2). Branch CI (5.6-7.3 a run) sits inside the author's
-steps and blocks release. This card is full tier with two rounds, so it does not test the 20-minute target, which was for
-simple light-tier cards. **No follow-up card filed yet**: one full-tier card is not the three AC1 asks for; file it when
-rows 2-3 are in.
+| Card | Timestamps (board commit, app commit, CI run) |
+|---|---|
+| A | claim `15c160b1` 00:22:23; tests `4d55961` 00:24:09; impl `ce264a2` 00:24:45; CI run [52817926557](https://github.com/kindimelokids/ebook-app/actions/runs/52817926557) 00:25:40 → 00:31:43 (6.0), inside the 11.8 row; pre-flight and release to review `20d4c511` 00:36:33; round 1 PASS commit `2b623a81` 00:43:11; master merged into branch `fc98a3c` 00:43:26, CI run [52821024152](https://github.com/kindimelokids/ebook-app/actions/runs/52821024152) 00:43:32 → 00:51:06 (7.6); app merge `2282d2b` 00:51:46; closure `c7c61fe4` 01:00:23, done `573e9b77` 01:00:25 |
+| B | claim `2cd393b0` 00:32:24; tests `0daa299` 00:36:02; impl `9d4fb1b` 00:36:42; CI run [52820388837](https://github.com/kindimelokids/ebook-app/actions/runs/52820388837) 00:39:53 → 00:46:05 (6.2); pre-flight `655f726f` 00:49:49, release to review `80c797e3` 00:50:03; master merged into branch `cd08ab4` 01:07:47 (17.7 min after release), CI run [52825217097](https://github.com/kindimelokids/ebook-app/actions/runs/52825217097) 01:07:55 → 01:15:15 (7.3); merged again `3fcf6c6` 01:22:48, CI run [52827747511](https://github.com/kindimelokids/ebook-app/actions/runs/52827747511) 01:22:53 → 01:29:16 (6.4); app merge `4b2f181` 01:35:22; verdict and closure `a3ee9460` 01:38:14, done `b5947e2b` 01:38:15 |
+| C | claim `60895c49` 01:38:54; tests `ce501aa` 01:41:11 (no `src/` change); CI run [52830869594](https://github.com/kindimelokids/ebook-app/actions/runs/52830869594) 01:41:30 → 01:49:09 (7.7); pre-flight `61fee617` 01:51:40, release to review `0a9ac485` 01:51:43; master merged into branch `c10b968` 01:54:43 (3.0 min after release), CI run [52833143212](https://github.com/kindimelokids/ebook-app/actions/runs/52833143212) 01:54:48 → 02:01:11 (6.4); app merge `211e6bd` 02:04:18; verdict and closure `52254484` 02:05:29, done `f90b0967` 02:05:29 |
+
+Not readable, and why:
+- **Review time for B and C.** Their verdicts were committed to the board after the merge (B 01:38:14 after merge 01:35:22; C
+  02:05:29 after 02:04:18), so no commit says when the reviewer finished. The "review + merge" figures are release → app merge.
+  Only A has a verdict commit (00:43:11) before its merge.
+- **Split of impl → release between `pre-review.sh --write`, the author's pre-flight text and waiting for CI.** No script log
+  is committed; the commit times only bracket it. The branch CI run sits inside it (6.0, 6.2, 7.7).
+- **What the 8.6 min of A's merge → done was** (closure line written by hand after `merge-card.sh`): no log committed.
+- **`release.sh --merge` time.** None of the three used it: each was `merge-card.sh` by hand with `--tested <sha>`
+  (closure lines), so no `release.sh --merge` run exists to time.
+
+**Slowest step: verdict → merge, the post-review merge-up and CI re-run.** On all three, master moved while the card was
+in review, the branch got `origin/master` merged in, and a full CI run was waited on again before the merge: A 7.6, B
+7.3 + 6.4 (two merge-ups, 13.7), C 6.4. Review plus merge is 15.2 / 45.3 / 12.6 min (mean 24.4, 56% of the mean total); the
+author side, claim → release, is 14.2 / 17.6 / 12.8 (mean 14.9). The branch's own CI (6.0-7.7) is a second wait. Even the
+test-only card C is 26.6, over the target by 6.6, nearly all of it the same 6.4-min wait and the 7.7-min first CI run.
+
+Earlier row (kept for comparison; not light tier): `p6-f05-03-write-how-to-book`, full tier, 2 rounds, claim → done
+62.3 min (claim `1d885278` 23:18:43, done `d16590f5` 00:21:03; review 8.8 + 10.8; CI runs 52809738231, 52813778139).
+That card's claim preceded p0f-67's done, so it is not one of the three.
+
+AC3: total 43.5 min against ≤ 20, **over**; the slowest step is verdict → merge (merge-up plus CI re-run). One follow-up
+card filed: `p0f-67-faster-card-cycle.m10-post-review-merge-wait`.
 
 ## Out of scope
 
@@ -105,7 +114,10 @@ rows 2-3 are in.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-31, 0 items fixed.
+- AC1: three light-tier cards A, B, C in §Measured, each step's minutes and the total. Met.
+- AC2: each number has its commit, board commit or CI run; unreadable steps marked with why. Met.
+- AC3: 43.5 min mean against 20, slowest step named, follow-up card `p0f-67-faster-card-cycle.m10-post-review-merge-wait` filed. Met.
 
 ## Review
 
