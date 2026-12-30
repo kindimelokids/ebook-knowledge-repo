@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/merge-up.sh, factory/scripts/tests/merge-up.sh, factory/standards/definition-of-done.md, factory/INDEX.md]
-depends_on: [p0f-54-cost-levers.m1-gathered, p0f-55-lean-review.m3-gathered, p0f-64-closers-merge-in-own-worktree.m2-gathered, p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2, p0f-67-faster-card-cycle.f2-round2-merge-path, p0f-67-faster-card-cycle.m9-tested-and-refetch, p0f-68-merge-and-review-use-ci]
+depends_on: [p0f-54-cost-levers.m1-gathered, p0f-55-lean-review.m3-gathered, p0f-64-closers-merge-in-own-worktree.m2-gathered, p0f-67-faster-card-cycle.f2-round2-merge-path, p0f-67-faster-card-cycle.m9-tested-and-refetch, p0f-68-merge-and-review-use-ci, p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer, p0f-67-faster-card-cycle.m10-post-review-merge-wait.f2-chain-cards-merge-up]
 milestone: side
 repo: knowledge-repo
 severity: Medium
@@ -55,7 +55,9 @@ more. Every check is kept: `merge-card.sh` still refuses unless the full CI run 
   Success on a head that contains main, before anything is pushed to app master. Every file in
   `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 - [ ] AC3 — `definition-of-done.md` §Closing order says, between steps 1 and 2:
-  - while the card is in review, the closer runs `merge-up.sh <id> --watch`, or runs it after each master move;
+  - while the card is in review, the closer session (the session that will merge the card, normally the coordinator)
+    runs `merge-up.sh <id> --watch` in the background; if no session is watching, the card falls back to today's single
+    merge-up before the merge, and nothing is lost but the gain;
   - just before step 2, `merge-up.sh <id>` once more, waiting for that head's CI run if it merged anything;
   - a conflict (exit 4) goes back to the author as a new round, never resolved by the closer;
   - the reviewer grades `main...card/<id>`, so a merge-up commit is not a change to the card.
@@ -71,6 +73,7 @@ more. Every check is kept: `merge-card.sh` still refuses unless the full CI run 
 | `factory/scripts/tests/merge-card.sh` (its scratch-repo setup) | the fixture pattern to copy; read only |
 | `factory/scripts/lib.sh` (`WT_ROOT`, `card_column`, `app_git`) | worktree path and board lookup; read only |
 | `factory/standards/definition-of-done.md` §Closing order | where the step goes |
+| `factory/INDEX.md` §scripts table (the `merge-card.sh` rows) | where the new script's rows go |
 
 ## Out of scope
 
@@ -93,3 +96,6 @@ more. Every check is kept: `merge-card.sh` still refuses unless the full CI run 
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: rewritten for option A after m10's round 1 FAIL (coordinator 2026-12-31: owner's p0f-67
   rule applied (every check before push)). Renamed from `m11-disjoint-merge-no-ci-rerun`. `depends_on` lists every open card holding
   one of its modules. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: m10 round 2 split into `.f1-merge-up-vs-reviewer` and `.f2-chain-cards-merge-up`; this card now
+  depends on both (they fix its design first). Folded m10 round 2 M3 (`factory/INDEX.md` in Files to load), M4 (the closer session runs
+  `--watch`, fallback stated) and L5 (done card `p0f-66-pre-review-check.m2-…` dropped from `depends_on`), coordinator exception to rule 6, 2026-12-31.

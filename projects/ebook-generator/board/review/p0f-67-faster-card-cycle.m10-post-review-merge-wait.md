@@ -50,7 +50,7 @@ its own card m12.
 - [x] AC1 — The card names, from `factory/scripts/merge-card.sh` and `factory/standards/definition-of-done.md`, which
   rule or check forces the merge-up and the second CI run. For each of the three measured cards it says whether the
   master change it merged in touched anything the card's tests cover, with commands and results. See [§Finding](#finding).
-- [x] AC2 — A change that shortens the wait for a light-tier card without dropping a check is designed. The options are
+- [ ] AC2 (split: `.f1-merge-up-vs-reviewer`, `.f2-chain-cards-merge-up`; the filed m11 design has round 2 Highs 1-2) — A change that shortens the wait for a light-tier card without dropping a check is designed. The options are
   weighed, the checks each keeps or moves are named, and one is recommended. It is filed as one todo card with its real
   modules, `depends_on` on the open cards holding them, and a test-first AC:
   `p0f-67-faster-card-cycle.m11-merge-up-during-review`. See [§Design](#design).
@@ -133,7 +133,7 @@ added to the implementer's steps; a conflict stops the merge-up and goes back to
 Filed (todo):
 - `p0f-67-faster-card-cycle.m11-merge-up-during-review`. Modules: `factory/scripts/merge-up.sh` (new), its test
   `factory/scripts/tests/merge-up.sh` (new), `factory/standards/definition-of-done.md` §Closing order, and
-  `factory/INDEX.md`. `depends_on`: every open card holding them (p0f-54.m1, p0f-55.m3, p0f-64.m2, p0f-66.m2,
+  `factory/INDEX.md`. `depends_on`: every open card holding them (p0f-54.m1, p0f-55.m3, p0f-64.m2,
   p0f-67.f2, m9, p0f-68). `merge-card.sh` is not a module: its pre-push checks stay as they are (m11 AC2).
 - `p0f-67-faster-card-cycle.m12-remeasure-after-m11` (reviewer-plan, `modules: []`, depends on m11): the AC3 re-measure.
 
@@ -238,3 +238,6 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 2 FAIL (2 High in m11's design, 2 Medium, 1 Low). Split into
+  `p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer` and `.f2-chain-cards-merge-up` (reviewer-plan,
+  module: the m11 card file). M3, M4, L5 folded into m11 (coordinator exception to rule 6, 2026-12-31). AC1 and AC3 stand.
