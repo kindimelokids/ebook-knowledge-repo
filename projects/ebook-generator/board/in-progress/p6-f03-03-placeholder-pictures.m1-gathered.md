@@ -57,7 +57,26 @@ Source: review of `p6-f03-03-placeholder-pictures` round 1 (PASS, 2026-12-30), M
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation) on 2026-12-30, 1 item fixed (the AC1 test first read a blob folder that a failure never creates; guarded).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `src/modules/images/adapters/placeholder/draw.ts` `undrawable`, used by `adapters/placeholder/index.ts` before drawing: a control character other than `\t \n \v \f \r` (also U+FFFE/FFFF and half a surrogate pair) in the description or place name answers `{ok:false, failure:{kind:'failed', ...reason}}`. Tests `test/images.test.ts` "AC1: a description with a control character ..." (`\u0001`, `\u0000`, `\u0007 \u001b`, `\uFFFE`, lone surrogate, and a bad place name: failure, no asset or metering row, no blob file) and "...tabs, newlines and other white space is still drawn". Both fail without the change | yes |
+| AC2 | `test/images-settings.test.ts` "a price that is not a whole number of paise is rounded up": $0.039 at 93.5 gives 365, $0.03011 at 100 gives 302, $0.001 gives 10. Mutant `Math.floor(price * rate * 100)` in `settings.ts` made the new test fail (run, then restored) | yes |
+| AC3 | `test/images.test.ts` "two calls at once ... even when both reach the insert together": a second connection holds `lock table images_guides in share mode`; a third counts the backends waiting on `insert into images_guides`; the lock is released only at 2. Mutant without `on conflict (book_id) do nothing` made it fail (run, then restored) | yes |
+| AC4 | `src/modules/images/images.ts` `await remove('images', key).catch(() => {})` before `throw error`. Test "when the clean-up of the stored picture itself fails, make rejects with the database error": `remove` throws, `metering_usage` dropped; the rejection names `metering_usage`, not the blob store. Fails without the change | yes |
+
+Commands, in `ebook-app-wt/knowledge-repo-p4-10/p6-f03-03-placeholder-pictures.m1-gathered` (head d1db3ce): images tests 42 of 42 pass; `tsc --noEmit` clean; `npm run build` ok; full `npm test` 891 tests, 781 pass, 103 skipped, 3 failed with 60 s timeouts in `test/render.test.ts` and `test/start-up-database.test.ts` (outside this card, machine load average 700 to 1000); those two files rerun alone: 38 pass, 0 fail.
+
+`factory/scripts/pre-review.sh` (exit 0):
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-03-placeholder-pictures.m1-gathered: all checks passed
+```
 
 ## Review
 
@@ -68,3 +87,4 @@ Source: review of `p6-f03-03-placeholder-pictures` round 1 (PASS, 2026-12-30), M
 
 - 2026-12-30 implementer: filed from `p6-f03-03-placeholder-pictures` round 1 (PASS) Mediums 4, 5, 6 and Low 7 (coordinator decision). Each criterion's "Done when" sentence is the implementer's wording of what proves the finding fixed; the finding text before it is verbatim.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: AC1-AC4 done on branch `card/p6-f03-03-placeholder-pictures.m1-gathered` (head d1db3ce), tests first (0fdbe3b). AC1 also covers the place name, the same bug class in the same SVG. AC4 drops the clean-up's own error on purpose (an orphan stays under `<bookId>/`); no log line, since `images` has no logger.
