@@ -57,9 +57,9 @@ Observed 2026-12-30 (round-2 review, at 3ed7475): each is accepted in 1 call.
 
 Coordinator direction, owner-delegated 2026-12-30 (recommended option):
 
-- [ ] AC1 — Given each text in the reproduction, when the writer judges it for a Hindi book, then it is refused and asked again. The rule: a text, or a chapter-titles group, whose letters are ALL `CODE_WORDS` (no Hindi letters and no other counted letters) is counted whole, as English, so `SORT AND FILTER` and `ROWS AND COLUMNS` are refused, as a chapter title, as the book title, and as an outline's chapter-titles group.
-- [ ] AC2 — A lone function name with Hindi elsewhere in the same text stays accepted: `VLOOKUP फ़ंक्शन`, `VLOOKUP: “खोजो और लाओ”`, `IF AND OR फ़ंक्शन`, `SUM AVERAGE COUNT MAX MIN: पाँच ज़रूरी फ़ंक्शन`, `ऐरे फ़ॉर्मूला CTRL SHIFT ENTER से`, `प्रश्नपत्र VLOOKUP IFERROR`, and every other test already in `test/writer.test.ts` still pass. The class: state in the handoff log what else leaves a text with no counted letters (a formula alone, `#N/A` alone, a code-shaped token alone) and whether each is real content or the same hole; add a test for each one decided.
-- [ ] AC3 — The new tests are committed first and fail on 3ed7475 (the parent's head), and pass with the fix.
+- [x] AC1 — Given each text in the reproduction, when the writer judges it for a Hindi book, then it is refused and asked again. The rule: a text, or a chapter-titles group, whose letters are ALL `CODE_WORDS` (no Hindi letters and no other counted letters) is counted whole, as English, so `SORT AND FILTER` and `ROWS AND COLUMNS` are refused, as a chapter title, as the book title, and as an outline's chapter-titles group.
+- [x] AC2 — A lone function name with Hindi elsewhere in the same text stays accepted: `VLOOKUP फ़ंक्शन`, `VLOOKUP: “खोजो और लाओ”`, `IF AND OR फ़ंक्शन`, `SUM AVERAGE COUNT MAX MIN: पाँच ज़रूरी फ़ंक्शन`, `ऐरे फ़ॉर्मूला CTRL SHIFT ENTER से`, `प्रश्नपत्र VLOOKUP IFERROR`, and every other test already in `test/writer.test.ts` still pass. The class: state in the handoff log what else leaves a text with no counted letters (a formula alone, `#N/A` alone, a code-shaped token alone) and whether each is real content or the same hole; add a test for each one decided.
+- [x] AC3 — The new tests are committed first and fail on 3ed7475 (the parent's head), and pass with the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -81,7 +81,28 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a helper declared after its first use, moved above it before the fix commit).
+
+Branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`, made at the chain tip `origin/card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (3ed7475): tests 8f5f135, fix 7d4acf6 (head, pushed, **not merged**: the chain stays open).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/writer.test.ts:715` (the ten reproduction texts, each as a chapter title and as the book title), `:722` (outline chapter titles `ROWS AND COLUMNS / SORT AND FILTER / FIND AND REPLACE / DATE AND TIME`, prompt names "the chapter titles"), `:731` (the same wholly quoted). Fix: `src/modules/writer/checks.ts:86-94` (`counted`: when no letters are left after code is removed, the text without code by its form is counted whole, `withoutCodeShapes` at `:71`, shared `withoutAllCaps` at `:59`) | yes |
+| AC2 | `test/writer.test.ts:736` (the six titles named in AC2, as chapter title and book title, accepted in 1 call); `:743` (the class: a formula alone, `#N/A` / `#VALUE!` alone, `A1` / `F4` / `STDEV.S` / `LOG10` / `SUM(A1:A10)` alone accepted; a formula and `#N/A` as section headings among Hindi headings accepted). Every older test in the file passes: 73/73. Class decisions in the handoff log | yes |
+| AC3 | Tests committed first (8f5f135) on 3ed7475's code: `node --import ./test/helpers/tsx-register.ts --test test/writer.test.ts` gave tests 73, pass 70, fail 3, the three AC1 tests (`:715`, `:722`, `:731`). With the fix (7d4acf6): tests 73, pass 73, fail 0. The two AC2 tests are guards of behaviour that must not change, so they pass before and after by design | yes |
+
+Commands run, all with `DEEPSEEK_API_KEY= AI_API_KEY= AI_LIVE=`: `npx tsc --noEmit` exit 0; `test/writer.test.ts` 73/73. **The full `npm test` was not run**, on the coordinator's direction: the host's load average is about 900 and Postgres cannot start. The change is inside `src/modules/writer/checks.ts`, whose only users are `src/modules/writer/index.ts` and the writer tests. `chain.sh --check-base` from the worktree: `ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`, exit 0. No `tests/PENDING` line names this card.
+
+`factory/scripts/pre-review.sh` final output:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only: all checks passed
+```
 
 ## Review
 
@@ -94,3 +115,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english round 2 (depth 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: filled in. Finding verbatim; AC from the coordinator's direction (owner-delegated 2026-12-30: recommended option). Depth 2: a round-2 failure here is accepted and recorded (`split.sh --accept`), not split. Start from `factory/scripts/chain.sh --tip` (`split-code-cards.md` §Starting a chain card). Close unmerged unless `chain.sh --may-merge` exits 0. split.sh copied the reviewer as `high` (the parent's effort level, not its agent); corrected to `reviewer-code`.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: claimed.
+
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: claimed; branch made at the chain tip (3ed7475) per `split-code-cards.md` §Starting a chain card. Finding confirmed real: on 3ed7475 each reproduction text is accepted in 1 call (the three AC1 tests fail there). Fix: in `counted`, when nothing counted is left after code is removed (and the quotes fallback is spent), the text is counted again with only code by its form removed (formulas, `#` errors, bracketed Latin after Hindi, and ALL-CAPS words with a digit, dot, underscore or a bracket after them); if letters remain, they were all function names and keys, and the text is counted whole. Hindi beside function names is untouched, since that path returns before the new step.
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: the class, what else leaves a text with no counted letters, decided: (1) a formula alone (`=SUM(A1:A10)`, `=VLOOKUP(A2,B:C,2,FALSE)`): real content, a table cell or a worksheet answer; counts for nothing, tested (`test/writer.test.ts:743`). (2) `#N/A` or `#VALUE!` alone: real content, an error value in a table; counts for nothing, tested (`:743`). (3) a code-shaped token alone (`A1`, `F4`, `STDEV.S`, `LOG10`, `SUM(A1:A10)` with no `=`): real content, a cell, a key or a call; counts for nothing, tested (`:743`). (4) a lone function name or key (`VLOOKUP`, `HOME`, `CTRL`): the same hole as `SORT AND FILTER`, since `HOME` the key and `HOME` the word cannot be told apart; counted whole, so refused as a group of one (`HOME` in `:715`).
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: residual, not a finding of this card: a text of only function names inside a Hindi group (an MCQ whose options are `VLOOKUP` / `HLOOKUP` / `XLOOKUP`, a table cell `SUM`) now has its letters counted in that group, as master counts every ALL-CAPS word. A group where those letters outweigh the Hindi is refused and asked again (one more call), never shipped in English. Full `npm test` not run (load about 900, Postgres cannot start; coordinator's direction). Not merged: the chain stays open; `chain.sh --may-merge` is the closer's step.
