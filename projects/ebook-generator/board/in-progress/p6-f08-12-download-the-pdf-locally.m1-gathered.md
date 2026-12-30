@@ -4,13 +4,13 @@ title: "Local download: pin the file name's safety, the web's and worker's blob 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/library/versions, ebook-app/src/app/composition.ts, ebook-app/test/library-download-local.test.ts]
 depends_on: [p6-f03-17a-worker-entry-and-dev, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-30T20:13:57+0530
+branch: card/p6-f08-12-download-the-pdf-locally.m1-gathered
 created: 2026-12-30
 milestone: side
 ---
@@ -75,3 +75,4 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/ap
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): seeded from `p6-f08-12-download-the-pdf-locally` round 1, findings 1, 2 (Medium) and 4 (Low), verbatim. `milestone: side`. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `src/app`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/library/versions`, `src/app/composition.ts`. Why gains the entry behind each edge. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
