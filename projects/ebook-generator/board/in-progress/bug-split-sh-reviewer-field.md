@@ -5,7 +5,7 @@ phase: 8
 agent: implementer
 reviewer: reviewer-code
 milestone: side
-status: todo
+status: in-progress
 severity: Medium    # per standards/severity-rubric.md
 modules: [factory/scripts/split.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
@@ -13,6 +13,9 @@ repo: knowledge-repo
 found_by: session-p4-32
 found_at: 2026-12-30
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T00:12:18+0530
+branch: 
 ---
 
 # bug-split-sh-reviewer-field — split.sh writes the parent's effort level as the new fix card's reviewer
@@ -77,3 +80,4 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 ## Handoff log
 
 - 2026-12-30 session-p4-32: filed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
