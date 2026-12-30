@@ -1,0 +1,78 @@
+---
+id: p6-f05-03-write-how-to-book.m1-step-guards
+title: "How-to step guards: a step-text-only English chapter, a colon quantity, and dash ranges in step titles"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
+depends_on: [p6-f05-03-write-how-to-book]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-31
+milestone: B
+---
+
+# p6-f05-03-write-how-to-book.m1-step-guards — How-to step guards: a step-text-only English chapter, a colon quantity, and dash ranges in step titles
+
+Implementer effort: Sonnet medium. Reviewer: reviewer-code, Opus high.
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: review of `p6-f05-03-write-how-to-book` round 2, 2026-12-31 (PASS), Mediums 1-2 and Low 3, verbatim from the reviewer:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/writer-how-to.test.ts:259-273 (with src/modules/writer/checks.ts:190) | The round 1 High 2 guard test makes achieve, step texts, mistakes and check English all at once. It therefore catches deleting the running-text group, but not a group that judges only some of those parts. | I ran a mutant that drops `...chapter.steps.flatMap((s) => s.text)` from how-to's `'running text'` group, and all 39 tests pass. My probe was a Hindi chapter whose step texts are English and everything else Hindi. At head it is re-asked ("the running text is not in Hindi"). In the mutant build it is accepted after 1 call, so the Hindi book would print English steps. The code at head is correct; only the test's protection is incomplete. |
+| 2 | Medium | test/writer-how-to.test.ts:296 | The assertion changed in e7a87f1 compares the steps against the quantities cycled over however many steps the part has. In this test the chapter has 3 steps, so `'3-way valve: open it'`, the only colon case, never reaches `numberedStep`. The test's own list of inputs says it does. | My probe printed the kept part's titles as `['10-minute soak', '24-hour cure', '1.5 litres of water']`. A mutant that adds `\p{Nd}+[^:]*:\s` to the regex passes all 39 tests. That build refuses "3-way valve: open it" and pays for a re-ask each time. |
+| 3 | Low | src/modules/writer/checks.ts:198 | `numberedStep` treats a range with spaced dashes as a step number. It also accepts "1- Turn" (no space before the dash). | "5 - 10 minute rest", "1 – 2 minutes rest" and "10 – 15 cm cut" are refused as numbered, costing one paid re-ask each. "1- Turn the bike over" gets through, so the step number would print twice. |
+
+The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/911132847170/scratchpad/f0503-r2-scripts` (`mut.sh`, `num.mts`,
+`probe-steps.test.ts`, `probe2.test.ts`, `sweep2.mts`); a scratch folder, so it may be gone, in which case each finding's mutant is described above.
+
+## Acceptance criteria
+
+- [ ] AC1 — A Hindi how-to chapter whose step texts alone are English, everything else Hindi, is refused naming its running text and asked
+  again; the test fails on the mutant that drops `...chapter.steps.flatMap((s) => s.text)` from how-to's `'running text'` group
+  (`writer/checks.ts`).
+- [ ] AC2 — The quantity test makes `"3-way valve: open it"` reach `numberedStep` (a part with enough steps, or the title on a step that
+  is kept), and it is accepted with no re-ask; the test fails on the mutant that adds `\p{Nd}+[^:]*:\s` to the regex.
+- [ ] AC3 — Ranges such as `"5 - 10 minute rest"`, `"1 – 2 minutes rest"` and `"10 – 15 cm cut"` are accepted as step titles with no
+  re-ask, and `"1- Turn the bike over"` is refused as numbered and asked again; each is tested.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `ebook-app/src/modules/writer/checks.ts` (`howToGroups`, `numberedStep`) | the guards |
+| `ebook-app/test/writer-how-to.test.ts` | the how-to writer's tests, where this card's go |
+| `board/done/p6-f05-03-write-how-to-book.md` | §Review round 2, the findings |
+
+## Out of scope
+
+- Any module but `writer`: a change there is a re-cut. The how-to plan (`howto-plan.ts`) and its page counts.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Mediums 1-2 and Low 3 of `p6-f05-03-write-how-to-book` round 2 (coordinator instruction; rule 6 follow-up card).

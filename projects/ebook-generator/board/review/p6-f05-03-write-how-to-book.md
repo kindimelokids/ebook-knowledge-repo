@@ -166,6 +166,26 @@ Notes:
 - Mutants: 18 applied, 14 killed, 4 survived (findings 2 and 3).
 - Scripts kept for the author: /private/tmp/claude-501/s/911132847170/scratchpad/f0503-scripts
 ````
+- Round 2: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/writer-how-to.test.ts:259-273 (with src/modules/writer/checks.ts:190) | The round 1 High 2 guard test makes achieve, step texts, mistakes and check English all at once. It therefore catches deleting the running-text group, but not a group that judges only some of those parts. | I ran a mutant that drops `...chapter.steps.flatMap((s) => s.text)` from how-to's `'running text'` group, and all 39 tests pass. My probe was a Hindi chapter whose step texts are English and everything else Hindi. At head it is re-asked ("the running text is not in Hindi"). In the mutant build it is accepted after 1 call, so the Hindi book would print English steps. The code at head is correct; only the test's protection is incomplete. |
+| 2 | Medium | test/writer-how-to.test.ts:296 | The assertion changed in e7a87f1 compares the steps against the quantities cycled over however many steps the part has. In this test the chapter has 3 steps, so `'3-way valve: open it'`, the only colon case, never reaches `numberedStep`. The test's own list of inputs says it does. | My probe printed the kept part's titles as `['10-minute soak', '24-hour cure', '1.5 litres of water']`. A mutant that adds `\p{Nd}+[^:]*:\s` to the regex passes all 39 tests. That build refuses "3-way valve: open it" and pays for a re-ask each time. |
+| 3 | Low | src/modules/writer/checks.ts:198 | `numberedStep` treats a range with spaced dashes as a step number. It also accepts "1- Turn" (no space before the dash). | "5 - 10 minute rest", "1 – 2 minutes rest" and "10 – 15 cm cut" are refused as numbered, costing one paid re-ask each. "1- Turn the bike over" gets through, so the step number would print twice. |
+
+Notes:
+- High 1 resolved: 0.5 page of room per chapter and page-fit's 250-word rule; page-fit's 120-page every-extra book recomputes to 15 chapters and 4,674 step words (page-fit 4,680). Sweep of 168,896 plans: every one exactly N+1, room 0.496-0.504. `sim.mts`: 0% over N+2.
+- High 2 resolved: deleting how-to's running-text group fails the new test.
+- M3-M5 resolved.
+- Mutants: 21 run, 17 killed; survivors are findings 1 and 2 and `FEWEST_STEP_WORDS = 200` (no concrete failure).
+- The two changed tests are legitimate (over-K fixed 8 > K = 7; quantity test loses only its 4th input, finding 2).
+- `pre-review.sh --tests` 20/20 files; writer-how-to 39/39; CI run 52813778139 success on 83b6017.
+- Scripts kept: /private/tmp/claude-501/s/911132847170/scratchpad/f0503-r2-scripts
+````
 
 - Round 2: pending
 
