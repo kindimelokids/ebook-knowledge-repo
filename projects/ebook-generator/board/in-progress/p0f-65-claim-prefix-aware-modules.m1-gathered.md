@@ -4,14 +4,14 @@ title: "module_holder and module_overlap: tests that kill the surviving mutants,
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-30T15:17:04+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -69,3 +69,4 @@ Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, medium effort
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: gathered from round 1 of `p0f-65-claim-prefix-aware-modules`: Mediums 2-3.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: AC4 added from round 2 (PASS) of `p0f-65-claim-prefix-aware-modules`: Low 1.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
