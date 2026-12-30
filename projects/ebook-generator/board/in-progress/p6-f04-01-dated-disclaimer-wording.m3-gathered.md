@@ -55,7 +55,27 @@ Gathered: finding 1 of `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation) on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1: a test makes `register()` read a non-local `APP_MODE` at its guard and refuse with a draft wording in force | `test/instrumentation.test.ts`, test "AC1 (m3)": `APP_MODE=local` and `DATABASE_URL` of a `startTestPg` database, `register()` called, `APP_MODE=production` set before its first `await` resumes; asserts it rejects with /draft/ and that no draft warning was printed. Passes alone: 3 of 3 in the file. | Met |
+| AC1: mutant `mode: 'local'` hard-coded in `register` makes it fail | Scratch edit of `src/instrumentation.ts` (reverted, tree clean): `guardDraftsAtStart({ mode: 'local', ... })`. The m3 test failed, 0 pass 1 fail. | Met |
+| AC1: mutant `.catch(() => {})` on the guard makes it fail | Scratch edit (reverted): `guardDraftsAtStart({...}).catch(() => {})`. The m3 test failed, 0 pass 1 fail. | Met |
+| AC1: only the test file changes | `git diff origin/master...HEAD --stat`: `test/instrumentation.test.ts` only. `pre-review.sh`: all 5 checks PASS (a to e). | Met |
+
+Full suite (`npm test`, load average about 800 on the machine): 888 tests, 747 pass, 103 skipped, 35 fail, 3 cancelled. The 35 failures are all in `order-form-app` (28: "Chrome did not start"), `orders-local-make` (5), `orders-topic-refusal` (2), `pg-shared` (2: "could not create shared memory segment") and `render` (1: 60 s timeout), none of which this change touches. Each file passes when run alone: `order-form-app` 28 of 28, `render` 30 of 30, `pg-shared` 16 of 16, `orders-local-make` and `orders-topic-refusal` together with `--test-concurrency=1` 51 of 51. `tsc --noEmit` clean. `npm run build` not run: no app code changed.
+
+pre-review.sh final output:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) no commit touches src/, so there is nothing the tests must precede
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f04-01-dated-disclaimer-wording.m3-gathered: all checks passed
+```
 
 ## Review
 
@@ -66,3 +86,4 @@ Gathered: finding 1 of `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded from `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1, finding 1. Not claimed. Coordinator decision 2026-12-29 (owner-delegated): added to `p6-f01-06`'s `depends_on`, so it merges before f01-06.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): added one test to `test/instrumentation.test.ts`, commit 2e4834d on `card/p6-f04-01-dated-disclaimer-wording.m3-gathered`. It passes against the current `register` and fails under both named mutants (checked by scratch edits to `src/instrumentation.ts`, reverted). The card is a test over code that already behaves, so there was no failing-first run on the real code; the mutants stand in for it. Released to review.
