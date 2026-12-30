@@ -4,7 +4,7 @@ title: Fix surviving finding — merge-up-vs-reviewer
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md]
 depends_on: []
 repo: knowledge-repo
@@ -13,9 +13,9 @@ parent: p0f-67-faster-card-cycle.m10-post-review-merge-wait
 depth: 1
 source: review of p0f-67-faster-card-cycle.m10-post-review-merge-wait round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
+claimed_at: 2026-12-31T02:35:10+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer — fix surviving finding: merge-up-vs-reviewer
@@ -97,3 +97,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: created by split.sh from p0f-67-faster-card-cycle.m10-post-review-merge-wait round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: filled in (finding verbatim, reproduction, ACs); reviewer-plan in all three places. m11 depends on this card. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
