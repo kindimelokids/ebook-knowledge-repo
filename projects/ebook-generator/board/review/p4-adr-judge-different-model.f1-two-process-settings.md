@@ -68,21 +68,21 @@ between" and "a settings change has no such lag" hold only if both processes res
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction (worker restarted with the judge's model as writer, web not), when C4 is read, then
+- [x] AC1 — Given the reproduction (worker restarted with the judge's model as writer, web not), when C4 is read, then
       the ADR states the outcome: the web answers `identity-unknown` or a settings-mismatch reason, quotes and starts no
       payment, until both processes' settings hashes match a fresh record. Scenarios (a), (b), (c) of C4 are restated
       for two processes, each with its outcome, and "No order is taken in between" is true as written.
-- [ ] AC2 — C4 says who probes (the worker, its own rows, at its start-up and on each setting change), what each record
+- [x] AC2 — C4 says who probes (the worker, its own rows, at its start-up and on each setting change), what each record
       holds (configured model name, base URL, reported id, settings hash, time), where it lives (the shared database), who
       reads it (the web, at quote and payment start), what "fresh" means (a stated age or event), and that the check
       fails closed with no record matching both hashes. The Consequences' "no such lag" is re-stated to match.
-- [ ] AC3 — Round-2 Mediums 3 and 5 are folded or each given a one-line reason it does not fit: a probe retry with
+- [x] AC3 — Round-2 Mediums 3 and 5 are folded or each given a one-line reason it does not fit: a probe retry with
       backoff and an admin notice; records shared across serverless instances (no per-instance probe at a cold start). The
       probe-cost line (E11) is updated if retries change it, still `UNVERIFIED`.
-- [ ] AC4 — The **class** is addressed: every other place the ADR reads state held in one process (the fingerprint's
+- [ ] AC4 — (open: the fingerprint is held once per beat key while probe ids refresh, `p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint`) The **class** is addressed: every other place the ADR reads state held in one process (the fingerprint's
       request capture, the pass records, the reported-id replacement by a live call) is listed with where it lives; any
       that is process memory is moved to the database or its limit is recorded.
-- [ ] AC5 — A regression check: walking the pre-fix text of C4 with the reproduction gives "Premium keeps quoting"; the
+- [x] AC5 — A regression check: walking the pre-fix text of C4 with the reproduction gives "Premium keeps quoting"; the
       fixed text gives "closed". The card records both walks. The ADR stays ≤ 300 lines with its INDEX, its Alternatives
       rejected gains one for "each process keeps its own probe and the web trusts its own settings" (with its change-our-mind
       trigger), and `adr/INDEX.md`'s line count is updated.
@@ -212,3 +212,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 Mediums 2-3 and Lows 4-6 recorded verbatim in `adr/known-issues-adr-part2.md` (new, INDEX first; `adr/INDEX.md` updated); AC1-3, AC5 ticked, AC4 open on the fix card.
