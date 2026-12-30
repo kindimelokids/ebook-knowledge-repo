@@ -4,7 +4,7 @@ title: "Decide how a book's technical diagrams (ray diagrams, circuits, field li
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-30T22:50:48+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-adr-drawn-diagrams — Technical diagrams drawn by code
@@ -88,3 +90,4 @@ with measured evidence and rejected alternatives.
   from the session scratch (binary sha256 `a6fb5786…6b46`, ADR 0003's pin), nothing downloaded, no AI call. Choices O1-O5
   owner-delegated 2026-12-30: recommended option. Not run: CeTZ (a network package), the image model (no provider).
   Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). ADR 0014 proposed; prototype in prototypes/drawn-diagrams; Pre-flight filled
