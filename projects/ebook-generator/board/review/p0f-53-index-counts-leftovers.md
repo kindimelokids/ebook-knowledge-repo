@@ -60,7 +60,22 @@ branch:
 
 ## Review
 
-- Round 1: pending
+- Round 1: FAIL
+  ````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/board-scripts.sh:866,869 | The "53 AC4" test asserts nothing. The INDEX it builds has a 2-column header (`\| File \| Lines \|`) but the row is `` \| `site.css` \| [b.md](b.md) \| 3 \| `` (3 cells). The Lines cell is therefore `[b.md](b.md)`, not a number. `line_counts` prints `? 8` for that row whatever the document rule is. The check `silent "b.md has 1 lines, not 3"` can never fail. AC4 says "a test shows which"; the rule is stated in the comment, but no test pins it. | Mutant "a link in any cell beats a bare name" (a second loop looking for a link first): the whole 52/53 block still passes, 0 FAIL. Mutant "scan cells right to left": same, 0 FAIL. The rule can be reversed with a green suite. On a correct table (`\| File \| Link \| Lines \|`) the current code gives `3 site.css`, and the link-wins mutant gives `3 b.md`. |
+| 2 | Medium | factory/scripts/tests/board-scripts.sh:853-860 (the removed `silent "a07.html"` and `silent "site.css"`) | AC3 allows removal, but it loses coverage. The remaining row checks only look for `line N of …`, which is the "names no document" message. They cannot see a wrong document name, which shows up as "X does not exist" or "X has N lines". Only the two removed checks caught that. | Mutant: target regex keeps the anchor (`[^)>]+\.(ext)[^)>]*[>)]`). Row 6 then names `a07.html#s-empty`, which gives a false "does not exist" finding. Every other 52/53 check still passes. Mutant: bare rule returns `s "x"`. It gives a false "site.cssx does not exist". Every other check still passes. Only the removed weak checks fail on these. |
+
+Notes:
+- Full tier; commits caa7180a (tests) and 35d35cc0 (cleanup.sh).
+- AC1, AC2 and AC5 hold. AC4's behaviour and comment are correct; only its test is vacuous (finding 1).
+- Real board: old and new `line_counts` give identical output for all 264 INDEX rows, 0 `?` rows; no new false findings.
+- merge-card.sh 270 ok; dry-run.sh exit 0. board-scripts.sh not run in full; 52/53 checks replayed against the extracted awk.
+- To fix finding 1: give the table a link column before `Lines`, assert a count on the bare file, and add a row with link and bare name in the other order.
+  ````
 
 ## Handoff log
 
