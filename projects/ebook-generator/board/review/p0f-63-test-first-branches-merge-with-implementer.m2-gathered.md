@@ -86,7 +86,25 @@ Notes:
 - AC1 and AC4 verified.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/pending-rule.sh:93 | `app_fetch` falls back to `$GIT_SSH_COMMAND`, then `core.sshCommand`, then plain `ssh`. It does not check the older `GIT_SSH` variable. Git checks `GIT_SSH` after `core.sshCommand`. | Say a user sets only `GIT_SSH=/path/wrapper` and neither of the other two. The script then forces `GIT_SSH_COMMAND="ssh -o ..."`, so git skips the wrapper and the fetch can fail. When it fails, the script prints the "could not fetch" note and checks against the copy of origin/master it already has. The round 1 version had the same gap. The owner's machine does not hit it. |
+| 2 | Low | factory/scripts/tests/pending-rule.sh:246 | The call-site self-test is a grep. Its "bare fetch" pattern only finds `git -C "$APP" fetch` written with nothing between the two parts. | A bare `git -C "$APP" -c x=y fetch` goes unnoticed by the bare count. In my mutant the test still failed, but only because the `app_fetch "$APP"` count dropped to 0. If a later edit adds a bare fetch with options and keeps the `app_fetch` call, nothing turns red. |
+
+Notes:
+- Fix commit 4f8a8b5f; full factory-script review at f90b0967.
+- `app_fetch` order and quoting verified with a stub at a path containing a space; `GIT_SSH_COMMAND` takes priority over the config.
+- The real fetch works: pending-rule.sh against the real ebook-app gave rc 0, 34 ok, no "could not fetch" note.
+- Mutants M6, M6b, M7, M8 all killed.
+- any-tool.sh 156 ok; tests/pre-review.sh 361 ok.
+````
+
+Closure: Passed in round 2 (round 1 FAIL: High 1 fixed, Low 2 folded). Round 2 Lows 1 and 2 folded by the coordinator (exception to rule 6): 1 by leaving a lone `GIT_SSH` to git in `app_fetch`, 2 by widening the bare-fetch grep, each with its self-test shown red first.
 
 ## Handoff log
 

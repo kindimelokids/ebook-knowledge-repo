@@ -88,10 +88,14 @@ EOP
 
 fail=0
 # app_fetch <app repo>: fetch origin without a prompt or a stall (no passphrase, no host-key question),
-# keeping the repo's own ssh command ($GIT_SSH_COMMAND, else core.sshCommand, else ssh)
+# keeping the repo's own ssh command ($GIT_SSH_COMMAND, else core.sshCommand, else ssh; a lone $GIT_SSH is git's)
 app_fetch() {
-  local ssh="${GIT_SSH_COMMAND:-$(git -C "$1" config core.sshCommand || echo ssh)}"
-  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="$ssh -o BatchMode=yes -o ConnectTimeout=20" git -C "$1" fetch -q origin
+  local ssh="${GIT_SSH_COMMAND:-$(git -C "$1" config core.sshCommand)}"
+  if [ -z "$ssh" ] && [ -n "${GIT_SSH:-}" ]; then   # a lone GIT_SSH: git picks its ssh; only the prompt is turned off
+    GIT_TERMINAL_PROMPT=0 git -C "$1" fetch -q origin
+    return
+  fi
+  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="${ssh:-ssh} -o BatchMode=yes -o ConnectTimeout=20" git -C "$1" fetch -q origin
 }
 # expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
 # defect line matches the ERE, so a self-test passes only for the defect it plants.
@@ -242,8 +246,13 @@ want=no; case "$seen" in ("prompt=0 args=-i mykey -o IdentitiesOnly=yes "*BatchM
 expect "self-test: the app fetch keeps the repo's core.sshCommand and its options" \
   "$([ "$want" = yes ] || echo "ssh saw: ${seen:-nothing}")" none
 git -C "$A" config --unset core.sshCommand
+# GIT_SSH alone (no GIT_SSH_COMMAND, no core.sshCommand): git's own choice stands, so the wrapper must be the one run
+printf '#!/bin/sh\necho ran > "%s/ssh-seen3"\nexit 1\n' "$T" > "$T/ssh-old"; chmod +x "$T/ssh-old"
+( unset GIT_SSH_COMMAND; GIT_SSH="$T/ssh-old" app_fetch "$A" > /dev/null 2>&1 )
+seen="$(cat "$T/ssh-seen3" 2>/dev/null)"
+expect "self-test: the app fetch leaves a lone GIT_SSH wrapper to git"           "$([ "$seen" = ran ] || echo "GIT_SSH wrapper not run")" none
 # the real path goes through app_fetch, not a bare git fetch
-bare="$(grep -c -E 'git -C "\$APP"[[:space:]]+fetch' "$0")"; via="$(grep -c 'app_fetch "\$APP"' "$0")"
+bare="$(grep -c -E 'git -C "\$APP"[^|]* fetch' "$0")"; via="$(grep -c 'app_fetch "\$APP"' "$0")"
 expect "the real path fetches through app_fetch, never a bare git fetch"        "$([ "$bare" = 0 ] && [ "$via" -ge 1 ] || echo "bare fetches: $bare, app_fetch calls: $via")" none
 
 # --- the real board and app --------------------------------------------------------
