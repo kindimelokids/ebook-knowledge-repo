@@ -5,7 +5,7 @@ phase: 8
 agent: implementer
 reviewer: reviewer-code
 milestone: side
-status: in-progress
+status: review
 severity: Medium    # per standards/severity-rubric.md
 modules: [factory/scripts/split.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T00:12:18+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # bug-split-sh-reviewer-field — split.sh writes the parent's effort level as the new fix card's reviewer
@@ -99,3 +101,4 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
   failures. Not this card's modules. chain 151/0, merge-card 270/0, pre-review 222/0, any-tool 142/0,
   session-identity 67/0, fold-scope 34/0, pending-rule 27/0, worktree-base 26/0, known-issues-rule 24/0,
   gate-records 1/0, dry-run 0 unexpected steps.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). split.sh takes the parent's reviewer: field into all three places; tests first; board-scripts 941/1 (unrelated 17 AC1 timing flake, 0 on rerun)
