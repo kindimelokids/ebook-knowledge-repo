@@ -160,6 +160,15 @@ printf "export const next = new URL('../../node_modules/next/dist/bin/next', imp
 printf "import { next } from './helpers/boot.ts';\ntest('booted', () => {});\n" > "$APPSRC/test/boot.test.ts"
 printf "export const Form = () => null;\n" > "$APPSRC/src/mod/form.tsx"
 printf "export const page = 1;\n" > "$APPSRC/src/app/page.ts"
+# p0f-67.m6: a test reaches a module through app source files, however deep
+printf "import { a } from './mod/a.ts';\nexport const x = a;\n" > "$APPSRC/src/x.ts"
+mkdir -p "$APPSRC/src/deep/inner"
+printf "import { x } from '../../x';\nexport const z = x;\n" > "$APPSRC/src/deep/inner/z.ts"
+printf "export { z } from './inner/z.ts';\n" > "$APPSRC/src/deep/index.ts"
+printf "import { m } from './other/m.ts';\nexport const p = m;\n" > "$APPSRC/src/plain.ts"
+printf "import { x } from '../src/x.ts';\ntest('through src', () => {});\n" > "$APPSRC/test/through-src.test.ts"
+printf "import { z } from '../src/deep';\ntest('through deep src', () => {});\n" > "$APPSRC/test/through-deep.test.ts"
+printf "import { p } from '../src/plain.ts';\ntest('through plain src', () => {});\n" > "$APPSRC/test/through-plain.test.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -442,6 +451,15 @@ reaching() { bash -c 'source "$1/factory/scripts/lib.sh"; app_tests_reaching "$2
 check "AC1 the running app reaches every module under src/app" bash -c 'printf "%s\n" "$1" | grep -qx test/app.test.ts && printf "%s\n" "$1" | grep -qx test/boot.test.ts' _ "$(reaching src/app)"
 check "AC1 ... but not a module of no .tsx file outside src/app" bash -c '! printf "%s\n" "$1" | grep -q -e app.test.ts -e boot.test.ts' _ "$(reaching src/other)"
 check "AC1 ... where the other suite's support.ts does lead" bash -c 'printf "%s\n" "$1" | grep -qx tests/f96/s.test.ts' _ "$(reaching src/other)"
+# p0f-67.m6 AC2: the reach follows relative imports through app source files, however deep
+has() { printf '%s\n' "$1" | grep -qx -- "$2"; }
+check "m6 AC2 a test reaches a module through a source file (test -> src/x.ts -> src/mod/a.ts)" has "$(reaching src/mod)" test/through-src.test.ts
+check "m6 AC2 ... through three source files, an index.ts and paths without an extension" has "$(reaching src/mod)" test/through-deep.test.ts
+check "m6 AC2 ... and a file module is reached the same way" has "$(reaching src/mod/a.ts)" test/through-deep.test.ts
+check "m6 AC2 a test that imports only an unrelated source file is not" bash -c '! printf "%s\n" "$1" | grep -qx test/through-plain.test.ts' _ "$(reaching src/mod)"
+check "m6 AC2 ... which reaches the module its source file imports" has "$(reaching src/other)" test/through-plain.test.ts
+check "m6 AC2 ... and a source file is never listed as a test" bash -c '! printf "%s\n" "$1" | grep -q "^src/"' _ "$(reaching src/mod)"
+check "m6 AC1 --tests runs a test that reaches a declared module through a source file" ran test/through-deep.test.ts
 branch t-fail
 printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
