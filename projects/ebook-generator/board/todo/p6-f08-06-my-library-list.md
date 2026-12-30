@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f08-05-book-page]
+modules: [ebook-app/src/app/library, ebook-app/src/app/terms, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f08-05-book-page, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -34,6 +34,8 @@ created: 2026-12-29
 ## Why these dependencies
 
 `p6-f08-05` is the card before this one on `src/app`, `library`, `orders`, `languages`, `ui-kit` and adds `orders.listFor`.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/library`, `src/app/terms`; `languages` is now `catalogue/f08`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f08-05-book-page` (`languages/catalogue/f08`, `library`, `orders`, `src/app/library`, `ui-kit`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -93,3 +95,4 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed. (Superseded 2026-12-30 by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`: B runs before C, so `p6-f08-05` builds `listFor` and `p6-f02-11` reads it; the map's `orders` row is the architect's, `known-issues-plans.md` G3.)
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names the tests `p6-f01-06` (C) wrote or `tests/f03-e2e` (`p6-f03-16`, E), with plan Risk 6's note on `f03-16` AC4: neither exists before this card, which reaches neither (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). AC3's failed order: the test drops the unmade book itself, since the drop in the refund `db.tx` moved from `p6-f03-15` to `p6-f02-15` AC2 (C). AC3's `refunded-by-admin` book still needs E's `p6-f11-05`, which no B card reaches: outside this card's modules, handed to the coordinator (the fix card's log). depends_on unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC3's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC3 keeps B's `failed` order. Goal and Out of scope follow. `listFor` is `p6-f08-05`'s (M2). In the running B app a failed order shows here as "refunded" and its book as being made, with no refund made until C (`known-issues-plans.md` G2). depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`, `src/app/terms`; `catalogue/f08`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

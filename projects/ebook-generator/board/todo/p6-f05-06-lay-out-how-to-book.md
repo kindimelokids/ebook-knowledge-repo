@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
-depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book]
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05]
+depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -38,6 +38,8 @@ pages of `p6-f05-02`, in English or Hindi. The part headings and fixed words go 
 
 `p6-f05-03` (`sectionsOf('how-to-guide')`, valid how-to content). `p6-f05-04` is the card before this one on `layout`,
 `render` and `languages`.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `languages` is now `catalogue/f05`. Where a sentence above says `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f05-03-write-how-to-book` (no shared entry: the need above); `p6-f05-04-lay-out-case-book` (`languages/catalogue/f05`, `layout`, `render`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -106,3 +108,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `languages` → `catalogue/f05`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

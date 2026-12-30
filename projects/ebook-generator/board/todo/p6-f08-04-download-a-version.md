@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f08-01-download-link-tests, p6-f05-07-lay-out-picture-book, p6-f03-15-library-being-made]
+modules: [ebook-app/src/app/api/library, ebook-app/src/app/d, ebook-app/src/app/blob, ebook-app/src/app/link-refused, ebook-app/src/app/composition.ts, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f08-01-download-link-tests, p6-f03-15-library-being-made, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ The owner of a version gets from `POST /api/library/download` a link that serves
 
 ## Why these dependencies
 
-`p6-f08-01` is its test-first card. `p6-f05-07` ends B's type cards on `languages`. `p6-f03-15-library-being-made` is the card before this one on `src/app`, `library`, `ui-kit`, `orders` and `languages`; `p6-f03-02` is the last on `blob-store` (done) (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+`p6-f08-01` is its test-first card. `p6-f05-07` no longer comes first (README §Edge list, ADR 0013): it ended B's type cards on `languages`, which now hold `catalogue/f05`, this card `catalogue/f08`. `p6-f03-15-library-being-made` is the card before this one on `src/app`, `library`, `ui-kit`, `orders` and `languages`; `p6-f03-02` is the last on `blob-store` (done) (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/api/library`, `src/app/d`, `src/app/blob`, `src/app/link-refused`, `src/app/composition.ts`; `languages` is now `catalogue/f08`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f08-01-download-link-tests` (done); `p6-f03-15-library-being-made` (`library`, `ui-kit`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -91,3 +93,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app`, `languages`, 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: B`. `p6-f08-12-download-the-pdf-locally` (A) serves a version's screen PDF to its owner by a direct route, in local mode only; this card's link replaces that route, and removes it. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on += `p6-f03-15` (the card before it on `src/app`, `library`, `ui-kit`, now that `p6-f05-11` is C). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names `tests/f01-signin` (`p6-f01-01`, C) and `tests/f03-e2e` (`p6-f03-16`, E): neither suite exists before this card, which reaches neither (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). Each of those cards runs the whole `npm test`, this card's tests included, when it lands. depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/api/library`, `src/app/d`, `src/app/blob`, `src/app/link-refused`, `src/app/composition.ts`; `catalogue/f08`. depends_on: − `p6-f05-07-lay-out-picture-book` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

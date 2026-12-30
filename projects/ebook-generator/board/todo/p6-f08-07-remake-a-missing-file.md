@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages]
-depends_on: [p6-f08-02-remake-tests, p6-f09-10-pending-and-extra-payment-failed]
+modules: [ebook-app/src/app/library, ebook-app/src/app/composition.ts, ebook-app/src/app/api/library, ebook-app/src/worker, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages/catalogue/f08]
+depends_on: [p6-f08-02-remake-tests, p6-f09-04-refund-sweep-and-stop, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ A download request for a version whose stored screen file is missing starts one 
 
 ## Why these dependencies
 
-`p6-f08-02` is its test-first card. `p6-f09-10` is the card before this one on `src/app` and `languages`, at C's tail; its closure holds `p6-f03-09`, which creates `notifications` (`notify`) and `messaging`, `p6-f03-14` (`notices`; the card before this one on `notifications`), whose suites AC1 runs and whose `notify` AC3 and AC4 extend with `inAppOnly`; `p6-f09-04` (last on `src/worker`); `p6-f08-06` (last on `library`, through `p6-f02-09`), `p6-f08-04` (last on `blob-store`) and `p6-f03-03` (`images`, done). `p6-f04-12` now follows this card on `src/app`, `notifications` and `languages`. Milestone C since `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`: in B, `notifications` did not exist yet.
+`p6-f08-02` is its test-first card. `p6-f09-04-refund-sweep-and-stop` is the card before this one on `src/worker` and `src/app/composition.ts`; its closure holds `p6-f03-09`, which creates `notifications` (`notify`) and `messaging`, `p6-f03-14` (`notices`; the card before this one on `notifications`), whose suites AC1 runs and whose `notify` AC3 and AC4 extend with `inAppOnly`; `p6-f08-06` (last on `library`), `p6-f08-04` (last on `blob-store` and `src/app/api/library`) and `p6-f03-03` (`images`, done). `p6-f09-10` no longer comes first (README §Edge list, ADR 0013): it was here as the card before this one on `src/app` and `languages`, and now shares no entry with it. `p6-f04-12` follows this card on `notifications`. Milestone C since `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`: in B, `notifications` did not exist yet.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/library`, `src/app/composition.ts`, `src/app/api/library`; `languages` is now `catalogue/f08`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f08-02-remake-tests` (no shared entry: the need above); `p6-f09-04-refund-sweep-and-stop` (`src/app/composition.ts`, `src/worker`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -94,3 +96,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-02`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `library.remake` there, so `ebook-app/src/worker` is added to `modules:`; AC5's "the worker entry in `src/app`" corrected. No criterion's behaviour changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`, AC1 way (a)): milestone B → C; depends_on `p6-f08-06` → `p6-f09-10` (C's tail on `src/app`, `languages`; its closure holds `p6-f03-09`, `p6-f03-14`, which AC1, AC3 and AC4 need); `p6-f04-12` now depends on this card. Why rewritten; no criterion changed. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`, `src/app/composition.ts`, `src/app/api/library`; `catalogue/f08`. depends_on: − `p6-f09-10-pending-and-extra-payment-failed`, + `p6-f09-04-refund-sweep-and-stop` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

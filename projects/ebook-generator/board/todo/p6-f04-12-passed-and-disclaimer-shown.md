@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f04-07-version-validation-record, p6-f08-07-remake-a-missing-file]
+modules: [ebook-app/src/app/orders, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages/catalogue/f04, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f04-07-version-validation-record, p6-f08-07-remake-a-missing-file, p6-f09-10-pending-and-extra-payment-failed, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ On the progress page of a delivered order the user sees "Passed our quality chec
 
 ## Why these dependencies
 
-`p6-f04-07` keeps the record read here; through it and `p6-f05-09`, B's type cards on `languages` are upstream. `p6-f08-07` is the card before this one on `src/app`, `languages` and `notifications` (it extends `notify` with `inAppOnly`); through it, `p6-f09-10`, the card before this one on `orders`, which follows every f01, f02, f03 and f09 screen card, `p6-f01-07` on `ui-kit` and `p6-f03-14` on `notifications` (`p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`). `p6-f04-11` (D) and the f11 cards (E) now follow this card (`p5-reorder-milestones-b-to-e`).
+`p6-f04-07` keeps the record read here; through it and `p6-f05-09`, B's type cards on `languages` are upstream. `p6-f08-07` is the card before this one on `notifications` (it extends `notify` with `inAppOnly`). `p6-f09-10-pending-and-extra-payment-failed` is the card before this one on `orders` and `src/app/orders`, and follows every f01, f02, f03 and f09 screen card; it is a direct edge now that `p6-f08-07` no longer waits on it (README §Edge list, ADR 0013). Through them, `p6-f01-07` on `ui-kit` and `p6-f03-14` on `notifications` (`p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`). `p6-f04-11` (D) and the f11 cards (E) now follow this card (`p5-reorder-milestones-b-to-e`).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/orders`; `languages` is now `catalogue/f04`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f04-07-version-validation-record` (no shared entry: the need above); `p6-f08-07-remake-a-missing-file` (`notifications`); `p6-f09-10-pending-and-extra-payment-failed` (`orders`, `src/app/orders`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -92,3 +94,4 @@ Known-issues lists by the rule for `app`, `orders`, `notifications`, `languages`
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-13`, `p6-f03-14`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f04-11` (D) → `p6-f09-10` (C's card before it on `src/app`, `orders`, `languages`); `p6-f04-11` now follows this card. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`): depends_on `p6-f09-10` → `p6-f08-07` (moved to C between `p6-f09-10` and this card on `src/app`, `languages`, `notifications`; `p6-f09-10` stays in the closure). Why rewritten; no criterion changed. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/orders`; `catalogue/f04`. depends_on: + `p6-f09-10-pending-and-extra-payment-failed` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

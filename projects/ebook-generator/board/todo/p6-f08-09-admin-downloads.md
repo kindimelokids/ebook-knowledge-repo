@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages]
-depends_on: [p6-f08-07-remake-a-missing-file, p6-f11-10-admin-e2e]
+modules: [ebook-app/src/app/admin/orders, ebook-app/src/app/api/admin/library, ebook-app/src/modules/admin, ebook-app/src/modules/languages/catalogue/f08]
+depends_on: [p6-f08-07-remake-a-missing-file, p6-f11-10-admin-e2e, p6-f12-08-every-word-in-english-and-hindi, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ The admin's order page (`p6-f11-04`) shows each version of the order's book with
 
 ## Why these dependencies
 
-`p6-f08-07` is the card before this one on `src/app` and `languages`. `p6-f11-10` is feature 11's end-to-end card, after `p6-f11-09`, the last on `admin`, so its suite can be walked.
+`p6-f08-07` is the card before this one on `catalogue/f08`. `p6-f12-08-every-word-in-english-and-hindi` (D) holds `catalogue/f08` too; it is a direct edge now that `p6-f11-01` no longer waits on it (README §Edge list, ADR 0013). `p6-f11-10` is feature 11's end-to-end card, after `p6-f11-09`, the last on `admin`, so its suite can be walked.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin/orders`, `src/app/api/admin/library`; `languages` is now `catalogue/f08`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f08-07-remake-a-missing-file` (`languages/catalogue/f08`); `p6-f11-10-admin-e2e` (no shared entry: the need above); `p6-f12-08-every-word-in-english-and-hindi` (`languages/catalogue/f08`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -86,3 +88,4 @@ Known-issues lists by the rule for `admin`, `app`, `languages` (re-run 2026-12-2
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14); known-issues-f04 §6, §7, §8. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f11-04`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin/orders`, `src/app/api/admin/library`; `catalogue/f08`. depends_on: + `p6-f12-08-every-word-in-english-and-hindi` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f08-04-download-a-version]
+modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f08-04-download-a-version, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -34,6 +34,8 @@ created: 2026-12-29
 ## Why these dependencies
 
 `p6-f08-04` is the card before this one on `src/app`, `library`, `languages`, `ui-kit` and gives the route the button calls; through it `p6-f03-15` is the last card before this one on `orders`. No C card is in its closure (`p5-reorder-milestones-b-to-e` round 2: B before C): AC3's record is stored by its own test (`library.addVersion` takes any record, `p6-f03-02`, done), and `p6-f04-07` (C) later makes `generation` write that shape.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/library`; `languages` is now `catalogue/f08`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f08-04-download-a-version` (`languages/catalogue/f08`, `library`, `ui-kit`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -92,3 +94,4 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed. (Superseded 2026-12-30 by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`: B runs before C, so `p6-f08-05` builds `listFor` and `p6-f02-11` reads it; the map's `orders` row is the architect's, `known-issues-plans.md` G3.)
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names the tests `p6-f04-12` (C) wrote: they do not exist before this card, which does not reach it (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). AC3 says its record is stored by the test in the plan's `ValidationRecord` shape, so it needs no `p6-f04-07` (C), as `p6-f08-01` AC4's own setup (parent round 2). Why rewritten: `p6-f05-11` and `p6-f04-07` are C and no longer in its closure; `orders` comes through `p6-f08-04` → `p6-f03-15`. AC4's `refunded-by-admin` order still needs E's `p6-f11-05`, which no B card reaches: outside this card's modules, handed to the coordinator (the fix card's log). depends_on unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC4's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC4 now tests `listFor`, which this card builds with B's states only (M2: one builder, this card; `p6-f02-11` reads it). Goal, the A12 loading row and Out of scope follow. No E order state is built in B. depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`; `catalogue/f08`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/test/library-download-local.test.ts]
+modules: [ebook-app/src/app/library/versions, ebook-app/src/app/composition.ts, ebook-app/test/library-download-local.test.ts]
 depends_on: [p6-f03-17a-worker-entry-and-dev, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
 claimed_by:
@@ -21,18 +21,23 @@ Implementer effort: Sonnet medium. Reviewer: reviewer-code, Opus medium.
 
 ## INDEX
 1. [Goal](#goal)
-2. [Acceptance criteria](#acceptance-criteria)
-3. [Files to load](#files-to-load)
-4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
 Source: `p6-f08-12-download-the-pdf-locally` round 1 (PASS), findings 1, 2 and 4, verbatim on its card. Finding 3 is not here:
 it closes when `p6-f03-17a-worker-entry-and-dev` merges (its `SETUP_MODULES` runs `library.setup()` in the web and the worker).
 Depends on 17a so that finding 2 can pin the web and the worker to one shared default.
+
+## Why these dependencies
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/library/versions`, `src/app/composition.ts`. The entry behind each edge it keeps, as it now stands: `p6-f03-17a-worker-entry-and-dev` (done); `p6-f02-17-local-order-makes-the-book` (done).
 
 ## Acceptance criteria
 
@@ -69,3 +74,4 @@ Depends on 17a so that finding 2 can pin the web and the worker to one shared de
 
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): seeded from `p6-f08-12-download-the-pdf-locally` round 1, findings 1, 2 (Medium) and 4 (Low), verbatim. `milestone: side`. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `src/app`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/library/versions`, `src/app/composition.ts`. Why gains the entry behind each edge. No criterion changed.

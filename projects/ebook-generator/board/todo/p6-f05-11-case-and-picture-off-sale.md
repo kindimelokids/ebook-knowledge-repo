@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/catalog, ebook-app/src/modules/orders, ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/tests/f05-on-sale]
-depends_on: [p6-f04-12-passed-and-disclaimer-shown]
+modules: [ebook-app/src/modules/catalog, ebook-app/src/modules/orders, ebook-app/src/app/new, ebook-app/src/modules/languages/catalogue/f05, ebook-app/tests/f05-on-sale]
+depends_on: [p6-f04-12-passed-and-disclaimer-shown, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -39,6 +39,8 @@ price it or start its payment. Test-first: the card writes `ebook-app/tests/f05-
 ## Why these dependencies
 
 `p6-f04-12-passed-and-disclaimer-shown` is the last open card on `src/app`, `orders` and `languages` before this one, and through it this card follows `p6-f02-09` and `p6-f02-11`, whose quote and payment-start routes AC3 refuses, and every `p6-f02` screen this card changes; `catalog`: `p6-f02-06` is done, `p6-f09-06` is upstream. Milestone C: AC3 tests C's routes, so this card cannot come before C (AC2 of `p5-reorder-milestones-b-to-e`). AC5's list named this card's closure when it was planned; `p6-f11-02` and `p6-f03-16` (E) are written after this card, against off-sale types already, so they are no longer earlier groups. Until this card lifts it, `p6-f02-16` (A) refuses every type but Course at the form and in a crafted request, so no case or picture book can be ordered before the hold exists.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/new`; `languages` is now `catalogue/f05`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f04-12-passed-and-disclaimer-shown` (`orders`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -116,3 +118,4 @@ f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one foll
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: B`. This card lifts A's refusal: `p6-f02-16-form-refuses-what-a-cannot-make` AC2 refuses every type but the course book until B; this card's per-type for-sale term replaces it. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f04-12` (C) → `p6-f03-13` (the card before it on `src/app`, `orders`, `languages`); C's later screen cards and E's now follow it. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): milestone B → C (AC3 needs C's quote and payment-start routes); depends_on back to `p6-f04-12` (C's card before it on `src/app`, `orders`, `languages`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/new`; `catalogue/f05`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
