@@ -42,7 +42,7 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
   (up to 45 chapters, 1 + n pictures) runs through `generation`'s attempt with the fake text and image adapters (AI keys
   empty, no paid call), then its time is recorded per stage (outline, chapters, pictures, each render, checks) under
   `prototypes/render-time/`, with the Mac's load average for every run and the number of renders the attempt made.
-  Met: `attempt-time.ts` (committed `297a0726` before the runs) ran 18 attempts of a 300-page, 45-chapter, 46-picture Premium Course book
+  Met: `attempt-time.ts` (committed `297a0726` before the runs) ran 17 attempts of a 300-page, 45-chapter, 46-picture Premium Course book
   through `generation`'s queue handler on app master `c036cb06`; `attempt-runs.csv` (stage times, renders and pages per render,
   `uptime` before and after) and `attempt-events.csv` (every call, with its load); README §A whole Premium attempt.
 - [x] AC2 — Then the fake adapters' own time is stated apart, and the real adapters' time per call is added from committed
@@ -51,9 +51,10 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
   has no committed measurement (ADR 0005 Q5/E7 "up to 2 min": `UNVERIFIED`), so it is a break-even; `attempt-summary.md` shows the arithmetic.
 - [x] AC3 — Then the card states whether N2's 30 minutes holds for a 300-page Premium book that passes on its first attempt
   (1 to 6 fit renders, and with one check round), with the arithmetic, and records it in `prototypes/render-time/README.md`.
-  Met: answer **no, not as the attempt is built**: the render fits (6 renders at most 4.2 min), but the real text's writing alone is
-  17.4 min, one call after another, so 46 pictures have 15 s each at best (1 render, no rewrite) and none past 31 rewrites; README
-  §Does N2 hold?, `attempt-summary.md`.
+  Met: answer **no, as the attempt is built, and conditional**: the render fits (6 renders at most 4.2 min), but the writing alone is
+  17.4 min (at the ai-cost pipeline's 1.49 calls a part, `UNVERIFIED` for the app; 11.7 min at 1.0), one call after another, so 46 pictures
+  have 15 s each at best (about 22 s at 1.0 call) and none past 31 rewrites. N2 holds only if a real picture averages that or less, which
+  nobody has measured (`p4-09`), and the fit needs few rewrites; README §Does N2 hold?, `attempt-summary.md`.
 
 ## Files to load
 
@@ -76,7 +77,28 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/prototypes/render-time/README.md:149, :209-211, :223 | The English 17.4 min of first writes is called "the real text AI's measured per-call times". Only the per-call seconds were measured. The 1.49 calls a part is the ai-cost pipeline's retry rate (70-150% length check, 3 tries, 12 calls at a time), not the rate of the app's `writer`, which has its own 20% tolerance. The Hindi figure (:245) is tagged `UNVERIFIED` for that same reason, but the English one is not. | A planner reads 1,043 s as a measured term for the app. If the app's writer retries at 1.0 calls a part, first writes are about 11.8 min and the picture budget roughly doubles (about 22 s each). The "no" still holds against ADR 0005's 2 min, but the break-even moves. |
+| 2 | Low | projects/ebook-generator/board/review/p4-premium-attempt-time-measured.md:45; README.md:178 | "18 attempts": `attempt-runs.csv` has 17 rows (3 + 7 x 2), and the summary itself says "61 renders in 17 attempts". | A reader checking the count against the rows finds 17, not 18. No figure or conclusion changes. |
+| 3 | Low | README.md:290-291 | §Not measured still lists "a 300-page book of 45 chapters (Premium's cap; the test book has 56)", which this card has now measured. | The next reader thinks the 45-chapter book is still unmeasured, against §A whole Premium attempt. |
+| 4 | Low | board/review/p4-premium-attempt-time-measured.md:52-54 | The card's AC3 Met line says a flat "no". README.md:243-246 states it correctly as conditional: N2 holds only if a real picture averages 15 s or less (`UNVERIFIED`) and the fit needs few rewrites. | Someone who reads only the card's AC line misses that the answer depends on a real picture's time, which nobody has measured (`p4-09`). |
+
+Notes:
+- `attempt.ts` writes chapters (:121), makes pictures (:168) and judges parts one call after another, as the README says.
+- `attempt-summary.py` reproduces `attempt-summary.md` byte for byte; every figure checked traces to a committed row. AC3 recomputed: 1,043.5 s first writes, 53.3 s judge, 688.7 s left = 15.0 s a picture, 0 at 31 rewrites.
+- Script committed before the runs; runs did not overlap. One bias0.627 attempt re-run matched committed run 1 (1 render, 301 pages, 137 text and 45 judge calls).
+- The bias makes the 1-render case the best case; text near target (`bias1`) needs about 44 min. The "no" is robust.
+- Not verified: the 14 discarded trials; a real picture's time (`p4-09`).
+````
+
+- Folded as a coordinator exception to rule 6 (2026-12-30): M1 (1.49 calls a part tagged `UNVERIFIED` for the app's writer; the 1.0-call case, 11.7 min and about 22 s a picture, added to the README and `attempt-summary.py`; the coordinator's 11.8 min is 11.7 min by the script's own arithmetic), L2 (17 attempts), L3 (§Not measured), L4 (AC3 Met line conditional). Two follow-up cards filed in `todo/`, owner-delegated 2026-12-30: recommended option: `p6-f03-10-attempt-makes-book.m3-parallel-writes`, `p6-f03-10-attempt-makes-book.m4-check-after-fit-spent`.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Medium 1 and Lows 2-4 folded now (coordinator exception to rule 6, 2026-12-30); two follow-up cards filed in `todo/` (owner-delegated 2026-12-30: recommended option): `p6-f03-10-attempt-makes-book.m3-parallel-writes`, `p6-f03-10-attempt-makes-book.m4-check-after-fit-spent`.
 
 ## Handoff log
 

@@ -130,6 +130,7 @@ The judge calls of a check round are counted in `judge s`; a round that fails a 
 - One rewrite (a fit change or a check failure writes the part again): 1.49 calls x 15.1 s = 22.5 s.
 - The app's own time with 1 render and no rewrite (`app s`, mean of the 3 `bias0.627` attempts): 14.6 s.
 - Left for 46 pictures at 1 render, no rewrite, one check round: 1800 - 1043 - 53 - 14.6 = 689 s = 11.5 min, so 15.0 s a picture.
+- If the app's writer needs 1.0 call a part (not 1.49, which is the ai-cost pipeline's rate: `UNVERIFIED` for the app): first writes 9.2 + 46 x 15.1 = 704 s = 11.7 min, and 1 render, no rewrite, one check round leaves 1800 - 704 - 53 - 14.6 = 1028 s = 22.4 s a picture; a rewrite costs 15.1 s.
 - Each rewrite takes 22.5 s of that, each further render 20.9 s (mean) to 41.9 s (highest): with 10 rewrites and 3 renders the picture budget is 9.2 s a picture (2 renders over the first, at the mean).
 - The picture budget is 0 at 31 rewrites with 1 render (no further renders counted).
 - Hindi (course-workbook-premium-hi, same calls.csv): outline 11.8 s + 46 x 1.56 x 23.1 s = 1669 s = 27.8 min of first writes, before any picture. Per call, not the app's writer: `UNVERIFIED` for the app.

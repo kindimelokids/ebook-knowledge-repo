@@ -158,6 +158,9 @@ app_1 = statistics.mean([row[3] for row in rows if row[0]['case'] == 'bias0.627'
 print(f'- The app\'s own time with 1 render and no rewrite (`app s`, mean of the 3 `bias0.627` attempts): {app_1:.1f} s.')
 left = N2_S - first - rnd - app_1
 print(f'- Left for 46 pictures at 1 render, no rewrite, one check round: 1800 - {first:.0f} - {rnd:.0f} - {app_1:.1f} = {left:.0f} s = {m(left)} min, so {left / 46:.1f} s a picture.')
+first1 = OUT_S + 46 * WRITE_S
+left1 = N2_S - first1 - rnd - app_1
+print(f'- If the app\'s writer needs 1.0 call a part (not 1.49, which is the ai-cost pipeline\'s rate: `UNVERIFIED` for the app): first writes {OUT_S:.1f} + 46 x {WRITE_S:.1f} = {first1:.0f} s = {m(first1)} min, and 1 render, no rewrite, one check round leaves 1800 - {first1:.0f} - {rnd:.0f} - {app_1:.1f} = {left1:.0f} s = {left1 / 46:.1f} s a picture; a rewrite costs {WRITE_S:.1f} s.')
 print(f'- Each rewrite takes {rewrite:.1f} s of that, each further render {R_MEAN:.1f} s (mean) to {R_MAX:.1f} s (highest): with 10 rewrites and 3 renders the picture budget is {(left - 10 * rewrite - 2 * R_MEAN) / 46:.1f} s a picture (2 renders over the first, at the mean).')
 print(f'- The picture budget is 0 at {(left) / rewrite:.0f} rewrites with 1 render (no further renders counted).')
 hi_by = defaultdict(list)

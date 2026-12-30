@@ -146,8 +146,8 @@ the render alone at 71-87% of N2; three attempts put it past 30 min. Every figur
 
 Card `p4-premium-attempt-time-measured` (2026-12-30; each choice below owner-delegated 2026-12-30: recommended option).
 **Answer first: the render is no longer the limiter, but a whole Premium attempt does not fit N2's 30 minutes as it is built.**
-Writing the 46 parts one after another takes 17.4 min of it at the real text AI's measured per-call times, before one picture, one
-rewrite or one render. The 46 pictures, also made one after another, then have 15 s each at best (1 render, no rewrite), and a real
+Writing the 46 parts one after another takes 17.4 min of it at the real text AI's measured per-call times and the ai-cost pipeline's 1.49
+calls a part (`UNVERIFIED` for the app's writer: at 1.0 call a part it is 11.7 min), before one picture, one rewrite or one render. The 46 pictures, also made one after another, then have 15 s each at best (1 render, no rewrite), and a real
 picture's time has no committed measurement (ADR 0005 allows up to 2 min: 92 min for 46).
 
 **What ran.** ebook-app master `c036cb06` (`p4-render-speed-theme-dict` merged; a `git archive` copy, `node_modules` cloned from a
@@ -175,7 +175,7 @@ ordered (`bias1`), so the loop takes 4 renders and rewrites 66 chapters. Whether
 did with that text. A bias far from 1 makes the fake text miss the writer's 20% tolerance, so the writer asks again (137 fake calls
 in `bias0.627`); the real-text arithmetic below counts each part's calls from `calls.csv`, not the fake's.
 
-### Results with fake adapters (`attempt-runs.csv`, 18 attempts; `attempt-summary.md` has every row)
+### Results with fake adapters (`attempt-runs.csv`, 17 attempts; `attempt-summary.md` has every row)
 
 | Case (bias) | Attempts | Renders | Pages per render | Attempt total s | Render s, mean | Load 1-min |
 |---|---|---|---|---|---|---|
@@ -208,7 +208,9 @@ The fake adapters' own time is apart in the csv (`*_adapter_s`): the text answer
 call count times a per-call time of a committed source, with the app's own time kept (`app` = total less the fake adapters' time:
 renders, database steps, checks and save stay). Text: `prototypes/ai-cost/calls.csv`, `course-workbook-premium-en`, DeepSeek
 flash, thinking off, **measured** 2026-12-28 under that prototype's own concurrency, so a call made alone may differ: outline 9.2 s
-(1 call), write 15.1 s mean (67 calls, 23.7 s highest, 1.49 calls a chapter with the retries for length and format), judge 1.18 s
+(1 call), write 15.1 s mean (67 calls, 23.7 s highest), judge 1.18 s. The **1.49 calls a chapter** (67 calls for 45 chapters, the retries for length
+and format) is that pipeline's rate (its 70-150% length check, 3 tries, 12 calls at a time), not the app's `writer`'s, which has a 20% tolerance:
+`UNVERIFIED` for the app, so the 1.0-call case is given beside it
 (43 calls). The back cover is counted as one more write (`UNVERIFIED`: calls.csv has none). Pictures: **no committed measurement of a
 real picture**. ADR 0005 Q5 and E7 say "up to 2 minutes", a vendor document; E22's 1.03 s is the placeholder. Both are `UNVERIFIED`
 as a real picture's time, so pictures appear as a break-even.
@@ -220,7 +222,8 @@ in `attempt-summary.md` (its last section), in seconds:
 
 | Item | Arithmetic | Time |
 |---|---|---|
-| First writes | 9.2 + 46 x 1.49 x 15.1 | 1,043 s = 17.4 min |
+| First writes, 1.49 calls a part (`UNVERIFIED` for the app) | 9.2 + 46 x 1.49 x 15.1 | 1,043 s = 17.4 min |
+| First writes, 1.0 call a part | 9.2 + 46 x 15.1 | 704 s = 11.7 min; picture budget 1,800 - 704 - 53 - 14.6 = 1,028 s = 22.4 s each; a rewrite 15.1 s |
 | One check round's judge | 45 x 1.18 | 53 s = 0.9 min |
 | The app, 1 render, no rewrite (renders, database, checks, save; mean of 3, measured) | `bias0.627` | 14.6 s |
 | **Left for 46 pictures** | 1,800 - 1,043 - 53 - 14.6 | **689 s = 11.5 min = 15.0 s a picture** |
@@ -239,8 +242,8 @@ in `attempt-summary.md` (its last section), in seconds:
 
 **Answer: no, not as the attempt is built.** The render fits (6 renders: at most 4.2 min) and so does the app's own work, but the
 attempt writes and then draws one after another (`attempt.ts`: the chapters' `for`, then `for (const place of placed) await
-makePicture(place)`), and at the real text's measured per-call times the writing alone is 17.4 min and 18.5 min with the judge and
-one render. N2 holds only if all of these do: each real picture takes 15 s or less on average (`UNVERIFIED`; ADR 0005 says up to 2
+makePicture(place)`), and at the real text's measured per-call times (and 1.49 calls a part, `UNVERIFIED` for the app) the writing alone is 17.4 min and 18.5 min with the judge and
+one render. N2 holds only if all of these do: each real picture takes 15 s or less on average (about 22 s if the app's writer needs 1.0 call a part; `UNVERIFIED`; ADR 0005 says up to 2
 min), the fit needs few rewrites (22.5 s each; the first plan against the real writer's text is `UNVERIFIED`), and the book is
 English (Hindi: 11.8 + 46 x 1.56 x 23.1 s = 27.8 min of first writes alone, `calls.csv` `course-workbook-premium-hi`, per call and
 not the app's writer: `UNVERIFIED`). A second attempt adds at least another 17 min of writing (N2 does not promise it). A busier
@@ -287,7 +290,6 @@ python3 $P/attempt-summary.py "$S/out"    # the committed rows: python3 $P/attem
 
 ## Not measured
 
-A server or a 2-vCPU limit (`p4-07`); two renders at once (ADR 0002 runs 2 jobs); a 300-page book of 45 chapters
-(Premium's cap; the test book has 56); Hindi or Urdu books; the print interior; a real text-AI or picture call (the attempt's writing and pictures are timed on fakes; the real per-call times
+A server or a 2-vCPU limit (`p4-07`); two renders at once (ADR 0002 runs 2 jobs); Hindi or Urdu books; the print interior; a real text-AI or picture call (the attempt's writing and pictures are timed on fakes; the real per-call times
 are calls.csv's); the fit's first plan against the real writer's text; the attempt on a quiet Mac (load 5.8-25 here); a 2-vCPU host; two
 attempts at once (ADR 0002 runs 2 jobs); which of difference 3's constructs costs what; whether a Typst setting other than the template changes it.
