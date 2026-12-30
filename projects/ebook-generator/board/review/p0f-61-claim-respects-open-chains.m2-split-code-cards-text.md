@@ -72,7 +72,20 @@ now does.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/split-code-cards.md:138-139, :151-152 | Rule 4 says "`--merged` never looks at open cards". Rule 5 says "`--merged` does not look". Both are now wrong, because this commit added that `--merged` exits 2 naming an open card when the root's branch is gone (lines 70-72, and chain.sh:169-176). It still ignores open cards when the root's branch is on origin. The advice to ask `--may-merge` first is unchanged and still right. | A reader of rule 4 or 5 who then sees `--merged` print "not merged: ... card 'X' of the chain is open" on a chain with a deleted root branch will think the script or the standard is broken. Reword to "looks at open cards only when the root's branch is gone". |
+
+Notes:
+- Every exit-code and fetch statement checked against chain.sh and the chain_* functions in lib.sh; all match.
+- File 299 lines; INDEX of 7 entries exact.
+- Not verified: worktree.sh line 199 claim (outside AC1-AC5); any-tool.sh not re-run.
+````
 
 ## Handoff log
 
@@ -80,3 +93,4 @@ now does.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: AC1-AC5 done in `split-code-cards.md` only; also corrected rule 3 and the base-check section, which still called a failed fetch a warning.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-31. Medium 1 folded into `split-code-cards.md` rules 4 and 5 (`--merged` looks at open cards only when the root's branch is gone; coordinator exception to rule 6). Document card, no merge.

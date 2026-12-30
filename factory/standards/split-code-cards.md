@@ -135,7 +135,7 @@ is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
    Closing order step 2, run after the release, on the branch `chain.sh --tip <id>` prints (the
    card is closed now, so that is its own branch), and records it in its card's handoff log (if the merge stops, rule 5's table says what to do). Exit
    1 is no answer (the `--merged` causes in [the list](#the-chain-and-its-tip)): fix it and ask
-   again, never merge on a guess. `--merged` never looks at open cards, so it is asked only after `--may-merge` exits 0, never
+   again, never merge on a guess. `--merged` looks at open cards only when the root's branch is gone, so it is asked only after `--may-merge` exits 0, never
    alone. A re-check that exits 2 leaves the merge to the closer of the card still open: rules 3
    and 4 bind that card, so there is nothing more to do. One that exits 1 is the board fault of
    rule 1: merge nothing. The closing card filed a bug card only for its own exit 1, so if none
@@ -148,8 +148,8 @@ is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
    "… has not merged"), that session merges the tip (`chain.sh --tip <root>`) into main before
    anything else, as in rule 4, and records it in HANDOFF. `--merged` exit 0 means it already
    merged; exit 1 is no answer ([the list](#the-chain-and-its-tip)): fix it and ask again, never
-   merge on a guess. Never `--merged` alone: with a card open the chain is not ready, and `--merged` does not
-   look. Three paths lead here: the HANDOFF chain line, the claim protocol's first step, and
+   merge on a guess. Never `--merged` alone: with a card open the chain is not ready, and `--merged` looks at
+   open cards only when the root's branch is gone. Three paths lead here: the HANDOFF chain line, the claim protocol's first step, and
    `claim.sh`'s "has not merged" refusal (a module the chain holds, or a dependency on a closed
    card of it).
    **If the session cannot finish the merge** (owner-delegated 2026-12-30: recommended option), it
