@@ -4,7 +4,7 @@ title: "refused-topics test: check the whole list after a row is added"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/content-policy-refused-topics.test.ts]
 depends_on: [p6-f02-05b-refused-topics-read]
 repo: ebook-app
@@ -93,3 +93,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: released to review/ (round 1). built; test only, mutant slice(0,4) fails it; tsc clean; full suite failures are shm exhaustion
 - 2026-12-30 coordinator: round 1 VERDICT: PASS, no findings. Narrow merge suite under host load (tsc plus the card's own test file).
 - 2026-12-30 coordinator: narrow merge suite under host load (tsc plus the card's own test file, 6 of 6); merged at a977c97 (one lost race, re-merged).
+- 2026-12-30 s-Prashants-MacBook-Pro-6b44c40a: released to done/. round 1 PASS
