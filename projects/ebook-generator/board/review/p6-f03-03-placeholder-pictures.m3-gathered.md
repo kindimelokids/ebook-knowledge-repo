@@ -4,7 +4,7 @@ title: "Placeholder pictures: a vertical tab or form feed between drawn words is
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Low
 modules: [ebook-app/src/modules/images/adapters/placeholder/draw.ts, ebook-app/test/images.test.ts]
 depends_on: []
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T20:13:36+0530
 branch: card/p6-f03-03-placeholder-pictures.m3-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-03-placeholder-pictures.m3-gathered — Placeholder pictures: a separator `\v` or `\f` is refused although it is never drawn
@@ -89,3 +91,4 @@ OK pre-review p6-f03-03-placeholder-pictures.m3-gathered: all checks passed
 - 2026-12-30 coordinator: filed from `p6-f03-03-placeholder-pictures.m2-gathered` round 1 (PASS) Low 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-30 implementer: tests committed first (failing), then `draw.ts`; head 4c8583d419e3e84b11ee5aee20ea80dfc2a40ec9; CI run 48 Success (https://github.com/kindimelokids/ebook-app/actions/runs/52773474599); released to review (owner-delegated 2026-12-30: recommended option).
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). 
