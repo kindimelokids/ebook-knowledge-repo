@@ -187,7 +187,29 @@ Notes:
 ````
 
 
-- Round 2: pending
+- Round 2: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+Two new Highs, both in m11's design. Round 1's four Highs are all resolved.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md:8 (modules), :41-51 (AC1), :57-63 (AC3); factory/agents/reviewer-code.md:107-111; factory/standards/review-loop.md:116-117; ebook-app/.github/workflows/test.yml:10-13 | m11 merges into and pushes the branch, and the worktree, that the reviewer is grading at that moment. It does not settle this with the review side. AC1(a) merges in `WT_ROOT/<id>`, the "card's app worktree" in which the reviewer runs `pre-review.sh <id> <app-worktree> --tests`. reviewer-code.md:109-111 needs CI "Success on the head under review", and says "a missing or failed run is a High". review-loop.md:116-117 says "Success on the head sent to review". A merge-up push moves that head. test.yml:10-13 cancels any branch run still in progress. `release.sh` does not need CI Success before review (its CI check is only for `--merge`, release.sh:351-369), so the author's run may still be going when the push lands. AC3 puts one line, "the reviewer grades `main...card/<id>`", into DoD. The reviewer does not load DoD, and reviewer-code.md and review-loop.md are not m11 modules. So nobody tells the reviewer which head's run to read, or to grade in its own checkout. This is question 6: `--watch` and the reviewer fight over the same worktree and head. | Master moves at minute 3 of a review. `merge-up --watch` merges master into `WT_ROOT/<id>` and pushes H2. Possible results: (a) the reviewer's `--tests` run, already going, reads files from a half-merged tree; (b) the author's run on H1 gets cancelled, the head sent to review has no Success, and the reviewer records the checklist's High, so a FAIL wastes one of the card's two rounds; (c) the reviewer waits about 7 min for H2's run, which uses up the gain the card promised. No check is lost, because `merge-card.sh` still gates the push, but review rounds and the stated gain are. |
+| 2 | High | m11:41-51 (AC1 has no chain-card case), :61 (AC3 "grades `main...card/<id>`"); factory/scripts/pre-review.sh:92-95, :106 | m11 never mentions split-code chain cards. On a chain card, `pre-review.sh` diffs `<chain tip>...HEAD`, not main. If master is merged into a chain card's branch, the merge base with the tip stays at the tip, so every master change since the tip shows up in the card's diff. Chain cards close by "only push it" and never take master in today, so this situation is new. AC3's `main...card/<id>` is also wrong for them. | A `.f1` chain fix card is in review and master moves. `merge-up.sh` merges master in. The reviewer's `pre-review.sh` now counts master's files: it reports "changed file outside its modules", and the tier flips to full or `xhigh` if master touched `orders`. The reviewer has to raise a High. The round FAILs, and after round 2 the card splits, all for code that is not the card's. |
+| 3 | Medium | m11:65-73 (Files to load) | AC3 has the implementer edit `factory/INDEX.md`, but that file is not in Files to load. | The implementer either loads a file the card doesn't list, which breaks rule 3, or misses the INDEX row and fails AC3 in review. |
+| 4 | Medium | m11:57-60 (AC3) | Nothing says which session runs `merge-up.sh --watch` while the card is in review. The card's own session may be gone (rule 1: any session can die), and `--watch` is a blocking loop. No failure scenario identified for safety: if nobody runs it, the card falls back to today's single merge-up. | The gain silently comes to zero on cards whose session isn't watching. m12 AC2 would show it only as "0 merge-ups". |
+| 5 | Low | m10:136-137; m11:9 | `p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2` is listed as an open holder, but it is in `done/`. Harmless, since a dependency on a done card is already met. | A reader goes looking for an open collision that doesn't exist. |
+
+Notes:
+- Q1: round 1's Highs all resolved; C rejected with findings restated; A keeps every check, so a delegated choice is valid.
+- Q2: checks before the push are kept (merge-card.sh and release.sh --ci unchanged; m11 AC2 names tsc --noEmit, npm test, next build).
+- Q3: the gain matches m3's timestamps; not stated is that the reviewer may wait for the merged head's run (finding 1).
+- Q4/Q5: m11 modules real, depends_on complete, AC1 test-first; m12 well formed.
+- Fixing 1-2 most likely means adding reviewer-code.md and review-loop.md to m11's modules (both held by p0f-68, already in depends_on), or excluding chain cards.
+````
+
 
 ## Handoff log
 
