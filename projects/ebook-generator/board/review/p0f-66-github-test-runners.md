@@ -103,7 +103,27 @@ OK pre-review p0f-66-github-test-runners: all checks passed
 
 ## Review
 
-- Round 1: pending
+- Round 1: 2026-12-30, independent `reviewer-code` agent: PASS
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | .github/workflows/test.yml:44 | The "Refuse a .env.local" guard fires only when `.env` and a `.env*.local` both exist. If either is missing, `ls` exits non-zero, so the `if` is false and the step passes. The card's AC2 row says it "fails if any `.env*` is in the checkout", which is false. | I tested it in a scratch dir. A checkout holding only `.env.local` (force-added past `.gitignore` lines 10-12) made `ls` print the file and exit 1, and the guard did not fire. The step stays green and `next build` can read the file. The damage is limited: `.gitignore` excludes the file, and the job env sets all five keys to empty. |
+| 2 | Medium | .github/README-ci.md:20-21 | Step 3 tells agents the annotations endpoint gives "the error lines GitHub kept". `node --test` with the default reporter writes no `::error::` annotations, so a failed Test step should leave only GitHub's generic exit-code annotation. I could not confirm this: the only run is green, with 0 annotations. | A card's Test step goes red on Linux. An agent following README-ci cannot tell which test failed or what its first error was, which is what AC5 asks for. The job logs return 403 to unauthenticated calls ("Must have admin rights"), so the owner's browser is the only way. The README says logs need a login (line 24) but suggests step 3 is enough. |
+| 3 | Medium | test/book-schema-copy.test.ts:10 (and the card's AC3/AC5 rows) | The card and README-ci do not say what a green CI run leaves out. On the runner there is no `../knowledge-repo`, so the schema-copy check skips. The real-Typst tests skip, as AC3 intends. All three `tests/` suites are in `tests/PENDING`, so 0 of 13 `tests/**` files run. No test or skip count is recorded, and the logs that would show one need a login. | The card's goal is to make a CI run link a card's evidence. A card that changes `src/modules/book-model/book-schema.json` without updating the knowledge-repo original gets a green run, because the check that catches the drift never ran. |
+| 4 | Low | .github/workflows/test.yml:40,46 | `actions/checkout@v5` and `actions/setup-node@v5` are pinned to major tags, not commit SHAs. | I found no concrete exploit. Both are GitHub's own actions, the token is `contents: read`, and no secrets exist. A compromised or retagged v5 could still run code in CI. |
+| 5 | Low | .github/workflows/test.yml:48 | `node-version-file: package.json` resolves the range `>=24`. The Node version that ran is recorded nowhere, and the logs are login-only. | CI may run a newer major than the Mac's v24.14.0, so a version-specific difference would show only on one host, and nothing records which version CI used. |
+| 6 | Low | .github/workflows/test.yml:5-8,12-13 | A pull request opened from a `card/**` branch triggers both `push` and `pull_request`. They have different refs (`refs/heads/...` and `refs/pull/N/merge`), so the concurrency group cancels neither. `cancel-in-progress` also applies to `master`. | Each push to a branch with an open pull request runs the suite twice. On `master`, two merges in quick succession cancel the first merge's run, so that commit never gets a result. |
+
+Notes:
+- Implementation card, not a chain card. The diff touches only `.github/` (2 files, 87 lines), the declared module.
+- Run 52744632622 on 6661042: completed/success, all steps passed (Test 6 min 40 s), 0 annotations.
+- Full suite: the test count could not be read (logs return 403 unauthenticated); a static count makes about 890 plausible. A missing Chrome would turn the run red, so a green Test step means the Chrome files ran.
+- The key guard works. `permissions: contents: read`; no secrets; `pull_request`, not `pull_request_target`. Concurrency and `timeout-minutes: 45` meet AC4.
+- Findings 1-6 are Medium/Low on a code card, so they become new cards.
+````
 
 ## Handoff log
 
