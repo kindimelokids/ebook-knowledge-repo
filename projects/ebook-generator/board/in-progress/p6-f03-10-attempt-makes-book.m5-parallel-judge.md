@@ -4,7 +4,7 @@ title: "Judge a book's chapters several at a time, still one judge call a check 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/validator/judge.ts, ebook-app/src/modules/validator/index.ts, ebook-app/test/validator.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -12,8 +12,8 @@ repo: ebook-app
 severity: Medium
 source: re-cut of p6-f03-10-attempt-makes-book.m3-parallel-writes (AC1's judge), 2026-12-31
 created: 2026-12-31
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-31T03:14:41+0530
 branch: card/p6-f03-10-attempt-makes-book.m5-parallel-judge
 ---
 
@@ -78,3 +78,4 @@ that count one judge call a round stand.
 ## Handoff log
 
 - 2026-12-31 planner: filed by the re-cut of `p6-f03-10-attempt-makes-book.m3-parallel-writes` (owner-delegated 2026-12-31: recommended option). Not claimed. `modules:` names the files, not `src/modules/validator`, so the f04 validator cards (all waiting on earlier cards) clash with it only if in flight together, which `claim.sh` refuses (exit 3).
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
