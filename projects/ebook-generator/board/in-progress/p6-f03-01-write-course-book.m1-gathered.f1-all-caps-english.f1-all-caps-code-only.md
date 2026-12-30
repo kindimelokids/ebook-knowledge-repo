@@ -83,19 +83,21 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a helper declared after its first use, moved above it before the fix commit).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, round 2: 0 items fixed (round 1: 1, a helper declared after its first use).
 
-Branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`, made at the chain tip `origin/card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (3ed7475): tests 8f5f135, fix 7d4acf6 (head, pushed, **not merged**: the chain stays open).
+Branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`, made at the chain tip `origin/card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (3ed7475). Commits: tests 8f5f135, fix 7d4acf6 (round 1), round-1 test 5006dd2, fix 841a18a (head, pushed, **not merged**: the chain stays open).
+
+Round 1 High 1 fixed at the group level (coordinator's direction, owner-delegated 2026-12-30: recommended option): `counted` is back to 3ed7475's per-text rule, and `languageProblem` counts a group again with only code by its form removed (`namesCounted`) only when the whole group has no counted letters.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `test/writer.test.ts:715` (the ten reproduction texts, each as a chapter title and as the book title), `:722` (outline chapter titles `ROWS AND COLUMNS / SORT AND FILTER / FIND AND REPLACE / DATE AND TIME`, prompt names "the chapter titles"), `:731` (the same wholly quoted). Fix: `src/modules/writer/checks.ts:86-94` (`counted`: when no letters are left after code is removed, the text without code by its form is counted whole, `withoutCodeShapes` at `:71`, shared `withoutAllCaps` at `:59`) | yes |
-| AC2 | `test/writer.test.ts:736` (the six titles named in AC2, as chapter title and book title, accepted in 1 call); `:743` (the class: a formula alone, `#N/A` / `#VALUE!` alone, `A1` / `F4` / `STDEV.S` / `LOG10` / `SUM(A1:A10)` alone accepted; a formula and `#N/A` as section headings among Hindi headings accepted). Every older test in the file passes: 73/73. Class decisions in the handoff log | yes |
-| AC3 | Tests committed first (8f5f135) on 3ed7475's code: `node --import ./test/helpers/tsx-register.ts --test test/writer.test.ts` gave tests 73, pass 70, fail 3, the three AC1 tests (`:715`, `:722`, `:731`). With the fix (7d4acf6): tests 73, pass 73, fail 0. The two AC2 tests are guards of behaviour that must not change, so they pass before and after by design | yes |
+| AC1 | `test/writer.test.ts:715` (the ten reproduction texts, each as a chapter title and as the book title), `:722` (outline chapter titles `ROWS AND COLUMNS / SORT AND FILTER / FIND AND REPLACE / DATE AND TIME`, prompt names "the chapter titles"), `:731` (the same wholly quoted). Fix: `src/modules/writer/checks.ts:116-117` (a group with no counted letters is counted again with `namesCounted`, `:99`; `withoutCodeShapes` `:71`, shared `withoutAllCaps` `:59`) | yes |
+| AC2 | `test/writer.test.ts:736` (the six titles AC2 names, as chapter title and book title, accepted in 1 call); `:743` (the class: a formula alone, `#N/A` / `#VALUE!` alone, `A1` / `F4` / `STDEV.S` / `LOG10` / `SUM(A1:A10)` alone accepted; a formula and `#N/A` as section headings among Hindi headings accepted); `:755` (round 1 High 1: five Hindi MCQs whose options are bare function names, the reviewer's set, accepted in 1 call). Every older test passes: 74/74 | yes |
+| AC3 | AC1 tests (8f5f135) on 3ed7475's code: tests 73, pass 70, fail 3, the three AC1 tests. Round-1 test (5006dd2): at 7d4acf6 tests 74, pass 73, fail 1 (`:755`); with 3ed7475's `checks.ts` it passes (74: pass 71, fail 3, the AC1 tests only). At 841a18a: tests 74, pass 74, fail 0. The AC2 tests at `:736`, `:743` guard behaviour that must not change, so they pass before and after by design | yes |
 
-Commands run, all with `DEEPSEEK_API_KEY= AI_API_KEY= AI_LIVE=`: `npx tsc --noEmit` exit 0; `test/writer.test.ts` 73/73. **The full `npm test` was not run**, on the coordinator's direction: the host's load average is about 900 and Postgres cannot start. The change is inside `src/modules/writer/checks.ts`, whose only users are `src/modules/writer/index.ts` and the writer tests. `chain.sh --check-base` from the worktree: `ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`, exit 0. No `tests/PENDING` line names this card.
+Commands run, all with `DEEPSEEK_API_KEY= AI_API_KEY= AI_LIVE=`, at 841a18a: `npx tsc --noEmit` exit 0; `node --import ./test/helpers/tsx-register.ts --test test/writer.test.ts` 74/74. **The full `npm test` was not run**, on the coordinator's direction: the host's load average is about 900 and Postgres cannot start. The change is inside `src/modules/writer/checks.ts`, whose only users are `src/modules/writer/index.ts` and the writer tests. `chain.sh --check-base` from the worktree: `ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`, exit 0. No `tests/PENDING` line names this card.
 
-`factory/scripts/pre-review.sh` final output:
+`factory/scripts/pre-review.sh` final output, at 841a18a:
 
 ```
 PASS (a) every changed file is under a declared module
@@ -128,7 +130,7 @@ Notes:
 - `chain.sh --check-base` exit 0. `chain.sh --may-merge` exit 2 (.f2 and .f3 open): closes unmerged, not a finding.
 ````
 
-- Round 2: pending — fresh
+- Round 2: pending — fresh, not the round-1 reviewer
 
 ## Handoff log
 
@@ -141,3 +143,5 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: residual, not a finding of this card: a text of only function names inside a Hindi group (an MCQ whose options are `VLOOKUP` / `HLOOKUP` / `XLOOKUP`, a table cell `SUM`) now has its letters counted in that group, as master counts every ALL-CAPS word. A group where those letters outweigh the Hindi is refused and asked again (one more call), never shipped in English. Full `npm test` not run (load about 900, Postgres cannot start; coordinator's direction). Not merged: the chain stays open; `chain.sh --may-merge` is the closer's step.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to review/ (round 1). tests 8f5f135 fail 3 on 3ed7475; fix 7d4acf6, writer tests 73/73, tsc 0, check-base 0; full suite skipped (load ~900, no Postgres); not merged
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to in-progress/. round 1 FAIL: High 1 (code-only fallback per text) to fix; Medium 2 to the m1-gathered card
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: round 1 FAIL (High 1: the code-only fallback was per text, so Hindi MCQs with bare function-name options were refused; Medium 2: `+`-joined keys). Fixed High 1 test first (5006dd2 fails at 7d4acf6, passes on 3ed7475's code), then 841a18a: the fallback is per group, as the coordinator directed (owner-delegated 2026-12-30: recommended option). Medium 2 not fixed here (rule 6): added verbatim as AC5 of `todo/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered.md`. The group rule partly covers it: `CTRL+SHIFT+ENTER` among Hindi section headings is accepted again; a lone `CTRL+SHIFT+ENTER` title is still refused.
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: what the group rule changes against round 1. A code-only text inside a group that has other counted letters counts for nothing again, as at 3ed7475, which supersedes the round-1 residual about MCQ options. The cost, stated: an outline whose chapter titles mix code-only titles with Hindi ones (`ROWS AND COLUMNS` / `SORT AND FILTER` / `हिंदी अध्याय`) is judged on the Hindi titles alone and accepted, as at 3ed7475; AC1's chapter-titles case, where every title is code-only, is refused. The class decisions (1)-(4) above stand, with (4) now meaning "a group of only such names".
