@@ -4,7 +4,7 @@ title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tie
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
@@ -168,3 +168,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 FAIL on High 1 (web and worker may hold different settings); split to `p4-adr-judge-different-model.f1-two-process-settings`. Mediums 2-5 and Low 6 are in `adr/known-issues-adr.md` §ADR 0015 round 2, findings 2-6.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 2 split into 1 fix card(s)
