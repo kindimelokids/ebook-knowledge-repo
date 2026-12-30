@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code
 title: "An ALL-CAPS text made only of CODE_WORDS (SORT AND FILTER) passes the writer language check: it has no counted letters left"
 phase: 6
 agent: implementer
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -166,3 +166,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: what the group rule changes against round 1. A code-only text inside a group that has other counted letters counts for nothing again, as at 3ed7475, which supersedes the round-1 residual about MCQ options. The cost, stated: an outline whose chapter titles mix code-only titles with Hindi ones (`ROWS AND COLUMNS` / `SORT AND FILTER` / `हिंदी अध्याय`) is judged on the Hindi titles alone and accepted, as at 3ed7475; AC1's chapter-titles case, where every title is code-only, is refused. The class decisions (1)-(4) above stand, with (4) now meaning "a group of only such names".
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to review/ (round 2). round 2: High 1 fixed at the group level, 841a18a; writer tests 74/74, tsc 0, check-base 0; full suite skipped (load ~900, no Postgres); not merged
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: round 2 PASS. Medium 1 and Low 2 (rule 6, code card) added verbatim as AC6 and AC7 of `todo/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered.md`, the follow-up that already gathers this card's round-1 Medium 2 and depends on this card. Closed unmerged; branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only` kept at 841a18a for the chain.
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to done/. round 2 PASS; closed unmerged (chain open)
