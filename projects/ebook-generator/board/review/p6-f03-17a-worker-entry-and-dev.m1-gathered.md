@@ -106,7 +106,24 @@ claims (a child that imported `embedded-postgres` and has its own SIGTERM handle
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/worker-entry.test.ts, AC2 test (`runDev(dir, web, worker, 1_000, 'SIGINT')`) | The SIGINT goes out at a fixed 1 s, with no wait for the runner or the stand-ins to be up. It copies the existing SIGTERM test's pattern and passed in CI. | A runner or stand-in that takes over 1 s to start on a loaded runner gets the signal before its handler exists. The runner then dies by signal (code null), the stand-ins write no `*-stopped` file, and the test fails with no code change. |
+| 2 | Low | test/worker-entry.test.ts, AC3 test (`while (!/imported/.test(output)) await ...`) | The wait loop has no bound or exit check. | If the child dies or fails to import before printing `imported`, the loop spins forever. The 60 s test timeout fails the test, but the 50 ms timers may keep the test process alive and hang the run. |
+
+Notes:
+- Diff touches only `src/instrumentation.ts` (comment) and `test/worker-entry.test.ts`. `tsc` clean; `worker-entry.test.ts` 23/23 at 84ada3e. CI run 52786257047: Success on 84ada3e.
+- Mutants M1 (settings after the database wait), M2 (no SIGINT handler), M3 (no `throw taken(...)`), M4 (`found !== dir`) each fail only their own test. AC3 checked by its comment regex and the real exit-143 behaviour.
+- Tests-mostly acceptable: the code already did AC1, AC2, AC4, AC5, and the pre-flight says so.
+- Every test cleans up its servers, folders and Postgres (SIGTERM path). No processes left behind.
+````
+
+- Round 1 Lows 1-2 folded (coordinator exception to rule 6, 2026-12-30), both test-only, in `test/worker-entry.test.ts`: Low 1, the AC2 SIGINT goes out once the stand-ins have written their `web-up` and `worker-up` files (bounded at 15 s), no fixed 1 s; Low 2, the AC3 wait loop stops with a message when the child ends or after 20 s, and the child's stderr is kept. `test/worker-entry.test.ts` 23 of 23; mutant M2 (no SIGINT handler) still fails AC2.
 - Round 2: pending — fresh
 
 ## Handoff log
