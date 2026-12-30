@@ -4,7 +4,7 @@ title: "Module map row `layout`: compose takes the pictures"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 severity: Low
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f03-04-compose-course-book.m1-gathered, p6-f02-17-local-order-makes-the-book.m3-gathered]
@@ -14,8 +14,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T23:56:41+0530
 branch: 
-review_round: 0
-review_lines: 1
+review_round: 1
+review_lines: 2
 ---
 
 # p6-f03-04-compose-course-book.m2-module-map-row — Module map row `layout`: compose takes the pictures
@@ -82,6 +82,8 @@ Notes:
 - Not verified: M1-M3, F3, F24; the 48-book sweep is a sample.
 ````
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator: filed from `p6-f03-04-compose-course-book.m1-gathered` AC1 (owner-delegated 2026-12-30: recommended option).
@@ -89,3 +91,4 @@ Notes:
 - coordinator 2026-12-30: folded into p6-f03-10-attempt-makes-book.m1-gathered (AC1 and AC2 done there, read against app master: `layout.compose(content, format, pictures?)`, `jobs` `DEFAULT_POLLING_SECONDS`, `app` compositions kept on `globalThis`, a dev reload stops every other kept one). The coordinator will close this card.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed to close; done in `p6-f03-10-attempt-makes-book.m1-gathered` (merged as `fb9681f`'s board work, rows in `module-map.md`). Closure: Passed (round 1 `VERDICT: PASS`, in that card).
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). folded into p6-f03-10...m1, reviewed there
