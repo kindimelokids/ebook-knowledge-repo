@@ -87,7 +87,26 @@ the real Course template renders 300 pages in about 127-140 s. Planners need the
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `prototypes/render-time/README.md:40, :64, :66, :68, :86, :109, :114-116`; `adr/known-issues-adr.md:168, :173, :181` | The "probe" numbers are presented as measurements, but no committed raw row supports them. These are the 146.7 s whole render (compile 106.7 s, eval 81.9 s, load 10), the 61.50 / 9.07 s and 6.64 / 2.62 s compiles, and the 12.81 / 2.73 s slim compiles. The probe row cites `traces.jsonl`, but that file gives different values for the same probes: base 5.8 / 58.86 s, slim 1.9 / 10.28 s, slim2 1.69 / 6.08 s (302p base labelled "load 4.4", the README says 61.5 at 4.4). So the source cited does not support the claim. Everything else I recomputed matches `runs.csv`, `ablate.csv` and `bench301_runs.csv`, including the mean of 106.4 s, the 80-92% and 82-90% drops, the 11x against 4.4x growth and the 0.77-1.15x eval ratio. | AC4's upper band rests on 146.7 s: 14.7 min (49%), 29.3 min (98%) and 58.7 min. The known-issues entry tells planners "read before planning anything on render time or N2" and quotes "61.5 s to 9.1 s". None of these can be traced to a raw row, and the file cited contradicts them. The highest committed whole render is 130.9 s, which gives 13.1 min, 26.2 min (87%) and 52.4 min. The "no, not reliably" conclusion still holds on committed data alone, so this is High, not Critical. |
+| 2 | Medium | `prototypes/render-time/ablate.sh:51` (header claim at :8-9); README:53-54 | The script's comment says the run stops unless the PDFs are byte-identical. It does not stop. A failing `cmp` inside an `&&` list does not trigger `set -e`: I tested it, and the script carried on. `ablate.csv` has no identity column. The only record of "byte-identical, every run" is a console line, and that line is not committed. | A variant that changed the layout would still add its (faster) times to `ablate.csv`. The only sign would be one missing echo line. The follow-up code card the handoff proposes uses "PDFs byte-identical" as its acceptance test and would inherit a check that cannot fail. (I confirmed identity myself at 101 pages, so the claim holds where I tested it.) |
+| 3 | Medium | card Pre-flight `board/review/p4-render-time-remeasured.md:75`; README:144-146 | The Pre-flight says the scripts were committed at `29a92077` before the matrix, the ablation and the bench re-run. That object does not exist. The real scripts commit is `bff07669`, authored 20:03:56; the results commit `a25a7619` was authored 20:33:20. The runs in `runs.csv` add up to about 25 min and those in `ablate.csv` to about 16 min, run one after another, which is more than the 29 min between the two commits. Also, the README's recipe runs `18:nopics:2` without `keep`, so it cannot produce the work folder that the 101-page ablation rows need. | A reviewer cannot confirm that the results came after the committed scripts. The timings may also have overlapped: the matrix and the ablation sharing the Mac would inflate each other's times. Someone re-running from the README cannot reproduce `ablate.csv`'s 101-page rows. The checklist item itself is met, because the ACs were committed at 19:19, before any results. |
+| 4 | Low | `plans/feature-03-generation.md:202` vs `adr/known-issues-adr.md:15-16` | The INDEX was renumbered. The plan's accounting cites "`known-issues-adr.md` §7", which meant the ADR 0002 timer-queue section. That section is now §8, and §7 is the render-time entry. The plan is outside this card's `modules:`. | A planner following the plan's §7 lands on the render-time entry instead of the timer-queue settings. |
+| 5 | Low | `adr/known-issues-adr.md:170, :186-187`; README:44-45 | The entry says "renders ADR 0003's book in under 2 s", but the same entry gives 1.7-3.1 s: the system-font runs took 1.83-3.09 s. "The 1.35 s holds for that book" is also loose, since today's figure is 1.68-3.09 s. | A reader takes "under 2 s" as the bench's worst case. It is the best case with the theme fonts. |
+| 6 | Low | card handoff `:109` | The proposed follow-up says to "consider one Typst run per render instead of compile + eval". ADR 0003 Decision 5 (accepted) specifies reading the marks with `typst eval 'query(<overflow>)…'`. The note does not say that changing this needs a superseding ADR. | A code card filed straight from this note could quietly depart from an accepted ADR's decision. |
+
+Notes:
+- Ablation reproduced at 101 pages on a detached worktree of 7c6cd1d: base compile 13.07 / 13.80 s, slim2 6.12 / 4.51 s (53-67% off); eval 13.68 / 12.17 s base vs 3.08 / 3.33 s slim2; all three PDFs the same sha256. Load 12.5-24.
+- Fit-loop count 2(n+1)+1 checked against `attempt.ts:192`, `:249`, `fit.ts:4`, `:228`: correct, 93 at K=45.
+- N2 arithmetic and conclusion correct apart from finding 1's upper band. No superseding ADR needed is reasonable.
+- `known-issues-adr.md` INDEX matches its 9 headings; `known-issues-rule.sh` passes; files within 300 lines.
+````
 
 ## Handoff log
 
