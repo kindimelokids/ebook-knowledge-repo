@@ -4,7 +4,7 @@ title: "One attempt writes, illustrates and renders a book within N to N+2 pages
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 milestone: A
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T05:42:17+0530
 branch: card/p6-f03-10-attempt-makes-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -192,3 +192,4 @@ Notes: Trial merge onto 2088475: 667 tests, 657 pass, 0 fail, 10 skip; tsc 0; bu
   fake case (20 fixed pages, 400 words a page, chapters first at 600, N = 34): with the first plan it ends 1 page over
   (37), as chapter page rounding misleads the secant; the real matrix holds. The real model's unasked and asked chapter
   lengths stay UNVERIFIED.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). 
