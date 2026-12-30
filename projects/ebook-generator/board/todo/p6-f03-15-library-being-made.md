@@ -33,7 +33,7 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 
 ## Why these dependencies
 
-`p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` and `p6-f05-11` on `src/app` and `orders`; through `p6-f05-11` it follows `p6-f03-13`, the f03 chain's card before it on `src/app`, `orders`, `languages` and `ui-kit` (so the progress page, `notify` and the `JobSucceeded` handler exist). `library` was last edited by `p6-f03-02`, earlier in the same chain. `p6-f03-14` (C) now follows this card, through `p6-f01-04` (`p5-reorder-milestones-b-to-e`: B before C).
+`p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) on `src/app`, `orders` and `ui-kit`. `library` was last edited by `p6-f03-02`. B's library cards and then C's chain (from `p6-f02-09`) follow this card (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
 
 ## Acceptance criteria
 
@@ -86,3 +86,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/library-being-made.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f03-14` (C) → `p6-f05-07` (B's last card before it on `languages`, `src/app`, `orders`); `p6-f03-14` now follows this card. Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: C's cards now follow B's library (round 2); depends_on unchanged; no criterion changed.

@@ -38,7 +38,7 @@ type's theme, so `p6-f05-04`, `-06` and `-07` compose the same pages in their ow
 ## Why these dependencies
 
 `p6-f04-02-disclaimer-page-drawn` is the last open card on `layout` before this one (it draws the Course disclaimer page) and follows
-`p6-f03-05`, the last on `render`. It is B's since 2026-12-30: `p6-f12-04` waits only on `p6-f05-07` and shares `layout`, so `p6-f04-02` can only come before B's layout cards (`p5-reorder-milestones-b-to-e`).
+`p6-f03-05`, the last on `render`. It is B's since 2026-12-30: AC1 and AC4 test the front pages with its disclaimer page, and `p6-f05-04`, `-06`, `-07` draw their own to match it, so drawing the page is B's scope (`p5-reorder-milestones-b-to-e`).
 
 ## Acceptance criteria
 
@@ -102,3 +102,4 @@ accounted in the plan.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Re-cut before release: `p5-03`'s `p6-f04-02` draws the Course disclaimer page, so this card keeps the other front pages. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): Why: `p6-f04-02` is B now; depends_on unchanged; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: the reason `p6-f04-02` is B restated; depends_on unchanged; no criterion changed.

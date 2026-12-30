@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f04-e2e]
 depends_on: [p6-f04-11-characters-show, p6-f03-05a-render-hindi]
-milestone: D
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -33,7 +33,7 @@ Walk the app on this Mac, on the text-AI fake and placeholder pictures (no paid 
 
 ## Why these dependencies
 
-`p6-f04-11` follows `p6-f04-12`, this plan's last card in the new order, and so reaches every other one; AC4's chapter with U+1F600 is its check. `p6-f03-05a-render-hindi`: AC1's Hindi order needs Hindi book PDFs. Milestone D: `p6-f12-02` (D) re-runs this suite (its AC5), and every card this one waits on is D or earlier (`p5-reorder-milestones-b-to-e`).
+`p6-f04-11` follows `p6-f04-12`, this plan's last card in the new order, and so reaches every other one; AC4's chapter with U+1F600 is its check. `p6-f03-05a-render-hindi`: AC1's Hindi order needs Hindi book PDFs.
 
 ## Acceptance criteria
 
@@ -79,3 +79,4 @@ Known-issues lists by the rule: the suite edits no module; the feature's list ab
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC4's test letter: "a Tamil letter" → U+1F600 (`plans/feature-12-languages.md` Risk 16). No other criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-16`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): milestone E → D (`p6-f12-02`, D, needs this suite: a real test need); depends_on `p6-f04-12` → `p6-f04-11` (AC4) and `p6-f03-05a` (AC1's Hindi order; it was missing). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): milestone back to E (round 2: `p6-f12-02`, which needs this suite, moves to E instead); depends_on unchanged. AC1's Hindi order also needs the uncarded lift of `p6-f02-16`'s English-only refusal (`known-issues-plans.md`).

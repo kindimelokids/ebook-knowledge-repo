@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f04-05-disclaimer-page-added, p6-f04-09-template-check, p6-f05-09-attempt-makes-every-type]
+depends_on: [p6-f04-05-disclaimer-page-added, p6-f04-09-template-check]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ The check record `generation` passes to `library.addVersion` becomes the plan's 
 
 ## Why these dependencies
 
-`p6-f04-05` sets the disclaimer fields. `p6-f04-09` builds the last check the record names before this card (`template`, after `readability` in `p6-f04-08` and the named checks in `p6-f04-06`), so AC3 and AC4 test real checks, never rows faked inside `generation` (plan Risk 13). `p6-f05-09-attempt-makes-every-type` (B) is the card before this one on `generation`, after `p6-f04-05` (`p5-reorder-milestones-b-to-e`: B before C).
+`p6-f04-05` is the card before this one on `generation`, and sets the disclaimer fields. `p6-f04-09` builds the last check the record names before this card (`template`, after `readability` in `p6-f04-08` and the named checks in `p6-f04-06`), so AC3 and AC4 test real checks, never rows faked inside `generation` (plan Risk 13). B's `p6-f05-09` is upstream through `p6-f04-05` → `p6-f03-12` → `p6-f03-11`.
 
 ## Acceptance criteria
 
@@ -88,3 +88,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the six abo
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-11`, `p6-f04-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f05-09` (the card before it on `generation`; it used to wait on this card). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on: `p6-f05-09` dropped (upstream through `p6-f03-11`). Why rewritten; no criterion changed.

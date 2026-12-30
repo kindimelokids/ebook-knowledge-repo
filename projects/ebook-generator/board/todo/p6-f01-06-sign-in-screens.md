@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f01-05-limits-on-link-requests, p6-f03-14-ready-notice, p6-f03-16-every-order-ends-e2e, p6-f04-01-dated-disclaimer-wording.m3-gathered]
+depends_on: [p6-f01-05-limits-on-link-requests, p6-f04-01-dated-disclaimer-wording.m3-gathered, p6-f03-worker-adapters]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -40,9 +40,7 @@ screens are `accounts` screens (ADR 0007 Decision 5).
 ## Why these dependencies
 
 `p6-f01-05-limits-on-link-requests` puts L1-L3 in place, so the link route never goes live without them (ADR 0007), and
-holds `accounts` before it. Through `p6-f01-04` it reaches `p6-f03-15-library-being-made` (My Library, where a signed-in user lands) and B's type cards. `p6-f03-14-ready-notice` is the card before this one on `src/app`, `orders`, `languages` and `ui-kit` (`p5-reorder-milestones-b-to-e`).
-`p6-f03-16-every-order-ends-e2e` runs the app on this Mac as `p6-f02-01`'s stand-in user; it must finish before this
-card switches that user off in local development (plan Risk 3). A real test need, kept (`plans/milestones.md` §Dependency conflicts).
+holds `accounts` before it; through `p6-f01-04` it follows `p6-f03-14`, the card before it on `src/app`, `orders`, `ui-kit` and `languages`. `p6-f03-worker-adapters` is the card before it on `src/worker`. `p6-f03-16-every-order-ends-e2e` no longer waits here: it now runs after this card, with the local setting plan Risk 3 gives to turn the stand-in user back on (its criteria do not name the stand-in), so the need is removed (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
 
 ## Acceptance criteria
 
@@ -121,3 +119,4 @@ Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `messaging.signin` and `accounts.links` there, so `ebook-app/src/worker` is added to `modules:`; Goal and AC4 name the path. No criterion's behaviour changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3's order form starts the author name with the account's name.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f03-14` (the card before it on `src/app`, now that `p6-f03-15` comes first); the edge to `p6-f03-16` (E) is kept as a real test need. Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on: `p6-f03-16` (E) and `p6-f03-14` dropped (the e2e run now follows this card, using Risk 3's local setting; `p6-f03-14` is upstream through `p6-f01-04`); `p6-f03-worker-adapters` added (the card before it on `src/worker`). Why rewritten; no criterion changed.

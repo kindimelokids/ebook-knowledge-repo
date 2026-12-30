@@ -6,8 +6,8 @@ agent: e2e-tester
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f03-e2e]
-depends_on: [p6-f03-worker-adapters, p6-f03-15-library-being-made, p6-f02-15-failed-order-refund, p6-f04-05-disclaimer-page-added, p6-f03-05a-render-hindi]
-milestone: D
+depends_on: [p6-f03-worker-adapters, p6-f03-15-library-being-made, p6-f02-15-failed-order-refund, p6-f04-05-disclaimer-page-added, p6-f03-05a-render-hindi, p6-f01-06-sign-in-screens]
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -33,7 +33,7 @@ An end-to-end run on this Mac with the local stand-ins (the fake payment provide
 
 ## Why these dependencies
 
-`p6-f03-15`, the last card of this plan; `p6-f02-15`, the refund it checks; `p6-f04-05`, so a ticked order gets its disclaimer page instead of failing every attempt (`plans/feature-04-validator.md` Risk 7).
+`p6-f03-15`, My Library; `p6-f02-15`, the refund it checks; `p6-f04-05`, so a ticked order gets its disclaimer page instead of failing every attempt (`plans/feature-04-validator.md` Risk 7); `p6-f03-05a-render-hindi`, as AC2's Hindi order needs Hindi PDFs. `p6-f01-06-sign-in-screens`: the run comes after the stand-in user is switched off in local development and turns it back on with plan Risk 3's local setting (`p5-reorder-milestones-b-to-e` round 2).
 
 ## Acceptance criteria
 
@@ -81,3 +81,4 @@ Known-issues lists by the rule: the suite is no module of the map; none applies 
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC4 "My Library holds nothing from it" → "holds no book, version or file from it" (`plans/feature-08-library.md` Risk 6; known-issues-f08 §4 finding 4): `p6-f08-06` lists the failed order as "refunded". `depends_on` gains `p6-f04-05` (f04 plan Risk 7, its option "add 05"; owner-delegated 2026-12-29: recommended option, no criterion text changes for it). No other criterion changed; the walk in p5-10's Pre-flight finds no cycle.
 - 2026-12-29 coordinator: depends on `p6-f03-worker-adapters` (worker wiring, recut-05 round 2 finding 7).
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f03-05a-render-hindi`: AC2's Hindi order needs Hindi book PDFs, and the card was not upstream. Milestone E → D: every card it waits on is D or earlier, and `p6-f01-06` (C) needs it first. The edge from `p6-f01-06` to this card is kept as a real test need (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): milestone back to E; depends_on += `p6-f01-06` (the run follows the stand-in switch-off; feature-01 plan Risk 3's local setting turns it back on). AC2's Hindi order also needs the uncarded lift of `p6-f02-16`'s English-only refusal (`known-issues-plans.md`). Why rewritten; no criterion changed.

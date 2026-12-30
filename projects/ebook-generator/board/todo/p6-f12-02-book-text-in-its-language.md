@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f12-01-language-check-tests, p6-f04-13-validator-e2e]
-milestone: D
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -40,7 +40,7 @@ disclaimer page are never judged; body Texts are, whoever wrote them (known-issu
 
 ## Why these dependencies
 
-`p6-f12-01-language-check-tests` writes G1, which this card must pass. `p6-f04-13-validator-e2e` (D since 2026-12-30) closes the f04 chain (it follows `p6-f04-11`, the last card on `validator`, which follows `p6-f04-12`), so its end-to-end suite, and through it every suite AC5 names, is upstream and can be re-run here.
+`p6-f12-01-language-check-tests` writes G1, which this card must pass. `p6-f04-13-validator-e2e` (E) closes the f04 chain (it follows `p6-f04-11`, the last card on `validator`), so its end-to-end suite, and through it every suite AC5 names, is upstream and can be re-run here. Milestone E: AC5 needs that E suite, a real test need (`p5-reorder-milestones-b-to-e` round 2).
 
 ## Acceptance criteria
 
@@ -106,3 +106,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the four abo
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f04-13-validator-e2e` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): Why: `p6-f04-13` is D now and follows `p6-f04-11`; depends_on unchanged; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): milestone D → E (AC2 of `p5-reorder-milestones-b-to-e`, round 2: AC5 needs `p6-f04-13`'s suite, E). depends_on unchanged; no criterion changed.

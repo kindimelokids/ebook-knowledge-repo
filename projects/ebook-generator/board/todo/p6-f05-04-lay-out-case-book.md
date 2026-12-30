@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
-depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f05-11-case-and-picture-off-sale, p6-f04-10-readability-calibration]
+depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f02-17-local-order-makes-the-book]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -38,7 +38,7 @@ fixed words go into `languages` in English and Hindi.
 
 ## Why these dependencies
 
-`p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on `layout` and `render`. `p6-f05-11-case-and-picture-off-sale` is the card before this one on `languages`, and case books are held off sale before their template exists (feature-05 D10). `p6-f04-10-readability-calibration` is here only for `p6-f12-04-theme-fonts-draw-every-character`, which waits on `p6-f05-07` alone and edits `ebook-app/package.json`: through this card it follows every card before it on that file (`p6-f04-09`, `-10`, and through them `p6-f01-02`) (`p5-reorder-milestones-b-to-e`).
+`p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on `layout` and `render`. `p6-f02-17-local-order-makes-the-book` (A) is the card before this one on `languages`. Case books stay unorderable until `p6-f05-11` (C) lifts `p6-f02-16`'s Course-only refusal together with the for-sale hold (feature-05 D10), so this card needs no edge to it (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
 
 ## Acceptance criteria
 
@@ -113,3 +113,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f04-10` (keeps `p6-f12-04` behind every card on `package.json`, now that `p6-f05-11` no longer waits on `p6-f04-12`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on: `p6-f05-11` (now C) and `p6-f04-10` dropped; `p6-f02-17` (A, the card before it on `languages`) added. Why rewritten; no criterion changed.

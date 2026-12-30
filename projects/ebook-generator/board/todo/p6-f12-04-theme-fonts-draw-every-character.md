@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/tests/f12-fonts, ebook-app/package.json]
-depends_on: [p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f05-07-lay-out-picture-book, p6-f04-11-characters-show]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -40,7 +40,7 @@ font samples. The test runs on every font change, so the production fonts (plan 
 ## Why these dependencies
 
 `p6-f05-07-lay-out-picture-book` is the last open card on `layout` and `render` (`p6-f03-04` → `p6-f04-02` → `p6-f05-02` →
-`-04` → `-06` → `-07`); its closure also holds `p6-f04-11`, the last card on `package.json`, and every suite AC5 names.
+`-04` → `-06` → `-07`). `p6-f04-11-characters-show` is the card before this one on `package.json` (after `p6-f04-10`, `-09`, `p6-f01-02`), and its suite is one AC5 names; every other suite AC5 names is upstream (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
 
 ## Acceptance criteria
 
@@ -107,3 +107,4 @@ Known-issues lists by the rule for `layout`, `tests/f12-fonts`, `package.json` (
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-05`, `p6-f04-11`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on += `p6-f04-11` (AC5 names its suite; the card before it on `package.json`). Why rewritten; no criterion changed.

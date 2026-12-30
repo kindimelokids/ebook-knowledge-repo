@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-download]
-depends_on: [p6-f11-01-admin-gate, p6-f11-08-book-cost]
+depends_on: []
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,14 +33,14 @@ Tests, written before the code, for the download link of plan §Library interfac
 
 ## Why these dependencies
 
-`p6-f11-01-admin-gate` is the first card whose tests make a visitor while the test runner keeps `p6-f02-01`'s stand-in user (known-issues-f11 §4 finding 2), and AC4 makes one that way: a real test need, kept (`plans/milestones.md` §Dependency conflicts). Its closure holds `p6-f03-02` (`library.addVersion`, `blob-store`), `p6-f03-15` and `p6-f01-07` (sessions and sign-in), which the suite drives. `p6-f11-08-book-cost` is here for `p6-f08-04`, which this suite leads to: `p6-f11-03` to `-08` hold `src/app` and wait only on `p6-f11-01`, so a card on `src/app` after `p6-f11-01` must follow `p6-f11-08` (`p5-reorder-milestones-b-to-e`).
+None open. The suite drives `library.addVersion` and `blob-store` (`p6-f03-02`, done); per AC4 it makes user B and the visitor by its own test setup, so it needs no sign-in card and not `p6-f11-01` (owner-delegated 2026-12-30: recommended option, for the owner's bulk review; `p5-reorder-milestones-b-to-e` round 2). `p6-f08-04` is the card that makes it pass.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given a signed-in owner and a version kept by `library.addVersion` (`p6-f03-02`), when `POST /api/library/download {versionId, format: 'screen'}` runs, then the tests expect `200 {link: '/d/<token>', expiresAt}`, `expiresAt` 900 s after issue on `library`'s injected clock, one `library_links` row holding the token's SHA-256 and never the token, and `GET /d/<token>` answering `302` to an address that serves the stored bytes unchanged; no `billing` row is written (feature-08 AC7-AC9; plan §Library interface rows 1-4).
 - [ ] AC2 — Given that link, when it is opened at 899 s, then the file is served; at 900 s and later the answer is `302 /link-refused?reason=expired` with no file; an unknown or malformed token answers `302 /link-refused?reason=invalid` (AC10).
 - [ ] AC3 — Given a storage address the link redirected to before 900 s, when it is fetched after 900 s but within its 60 s, then the file is served whole (D6; known-issues-f08 l1); after its `exp`, or with its `sig`, key or `exp` changed, it answers `403` (row 5).
-- [ ] AC4 — Given user B signed in, when B asks for user A's version, then `404 {error: 'not-found'}`, the same answer as for a version that does not exist; given a visitor, made the way `p6-f11-01`'s tests make one, the request answers `401 {error: 'sign-in'}` while a link given in the last 15 minutes still serves (AC11, AC12); `library.download({admin: adminId}, …)` gets a link for any version (row 1).
+- [ ] AC4 — Given user B signed in and a visitor, each made by this suite's own test setup (no sign-in card and not `p6-f11-01`'s tests: owner-delegated 2026-12-30, recommended option), when B asks for user A's version, then `404 {error: 'not-found'}`, the same answer as for a version that does not exist; given a visitor, the request answers `401 {error: 'sign-in'}` while a link given in the last 15 minutes still serves (AC11, AC12); `library.download({admin: adminId}, …)` gets a link for any version (row 1).
 - [ ] AC5 — Given the suite run before `p6-f08-04`, then every test fails naming the missing behaviour, not an import error; the fixtures include a 0-byte file, a 300-page book's file and a malformed token; the exact command and the expected failures are in this card's handoff log.
 
 ## Files to load
@@ -55,8 +55,7 @@ Tests, written before the code, for the download link of plan §Library interfac
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Decision (3, 5) | link checked in the database, then a 60 s fresh address |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `blob-store`) | the interfaces |
 | `projects/ebook-generator/board/done/p6-f03-02-first-version-in-library.md` §Acceptance criteria | how a version is kept for the fixtures |
-| `projects/ebook-generator/board/done/p6-f11-01-admin-gate.md` §Acceptance criteria (AC1) | how a visitor is made in tests |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (row `session`), §Risks row 3 | the stand-in user in the test runner |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (row `session`), §Risks row 3 | the stand-in user in the test runner, and the session the suite's own setup makes for user B and the visitor (AC4) |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); l1 is AC3, every other entry is accounted in the plan; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -89,3 +88,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f11-01-admin-gate` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f11-08` (keeps `p6-f08-04` behind the f11 cards on `src/app`); the edge to `p6-f11-01` is kept as a real test need (AC4). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): AC4's test setup only: user B and the visitor are made by this suite's own setup, not by `p6-f11-01`'s tests (coordinator decision, owner-delegated 2026-12-30: recommended option, for the owner's bulk review; the behaviour tested is unchanged). depends_on `p6-f11-01`, `p6-f11-08` → none; Files to load: the `p6-f11-01` row replaced.

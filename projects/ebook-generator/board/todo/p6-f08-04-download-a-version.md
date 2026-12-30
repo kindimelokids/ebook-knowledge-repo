@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f08-01-download-link-tests, p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f08-01-download-link-tests, p6-f05-07-lay-out-picture-book, p6-f03-15-library-being-made]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,7 @@ The owner of a version gets from `POST /api/library/download` a link that serves
 
 ## Why these dependencies
 
-`p6-f08-01` is its test-first card. `p6-f05-07` ends the open chain on `languages`; its closure holds `p6-f05-11` (last on `src/app`), `p6-f04-12` (last on `ui-kit`), `p6-f03-15` (last on `library`) and `p6-f03-02` (last on `blob-store`).
+`p6-f08-01` is its test-first card. `p6-f05-07` ends B's type cards on `languages`. `p6-f03-15-library-being-made` is the card before this one on `src/app`, `library`, `ui-kit`, `orders` and `languages`; `p6-f03-02` is the last on `blob-store` (done) (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
 
 ## Acceptance criteria
 
@@ -89,3 +89,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app`, `languages`, 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: B`. `p6-f08-12-download-the-pdf-locally` (A) serves a version's screen PDF to its owner by a direct route, in local mode only; this card's link replaces that route, and removes it. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on += `p6-f03-15` (the card before it on `src/app`, `library`, `ui-kit`, now that `p6-f05-11` is C). Why rewritten; no criterion changed.
