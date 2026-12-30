@@ -67,7 +67,22 @@ pre-review.sh: PASS (a)-(e), "OK ... all checks passed".
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical, High, Medium or Low findings. | – |
+
+Notes:
+- The new Hindi note at hi.ts:82 matches the English, and uses the same कीमत root as `form.next.price` (hi.ts:62) and `form.error.title` (hi.ts:68). The "answers kept, change these" tail is unchanged.
+- `form.error.note` (hi.ts:69) is untouched, which the card's out-of-scope section allows.
+- Test-first order holds: test commit 25f46e9 changes only `test/languages.test.ts`, and code commit 3f36ec6 changes one line of hi.ts. Scope is two files, both inside the declared modules.
+- Other tests that touch the key don't pin the Hindi wording: `orders-not-offered-yet.test.ts:254` compares with `t(key, lang)`.
+- `npx tsc --noEmit` exit 0. `test/languages.test.ts` 14 of 14 pass with the AI keys emptied. Full suite not run (host load).
+````
 
 ## Handoff log
 
@@ -75,3 +90,5 @@ pre-review.sh: PASS (a)-(e), "OK ... all checks passed".
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): depends on `p6-f02-17`, A's last card on `languages`, so this side card waits behind A (`plans/milestones.md` §Picking cards); found by the collision check for `p6-f02-18`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
+- 2026-12-30 coordinator: narrow merge suite under host load (one catalogue string): `npx tsc --noEmit && node --test test/languages.test.ts` (languages 14 of 14), AI keys emptied.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `f7d6da6` on the app's master (narrow suite: tsc and `test/languages.test.ts` only, host load).
