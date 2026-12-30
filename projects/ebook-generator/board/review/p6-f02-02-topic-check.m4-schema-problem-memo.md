@@ -4,7 +4,7 @@ title: "schemaProblem has no memo on allOf and $ref chains: 20 chained $defs tak
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/test/schema-check.test.ts]
 depends_on: [p6-f02-02-topic-check.m3-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:32:24+0530
 branch: card/p6-f02-02-topic-check.m4-schema-problem-memo
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-02-topic-check.m4-schema-problem-memo — schemaProblem memo
@@ -115,3 +117,4 @@ Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: pre-review at `9d4fb1b`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: memo in `problemsOf` keyed by shape, value, place and whether problems are collected; CI run 52820388837 Success on `9d4fb1b`; released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
