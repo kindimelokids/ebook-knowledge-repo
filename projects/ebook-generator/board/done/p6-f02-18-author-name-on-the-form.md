@@ -4,7 +4,7 @@ title: "Ask for the author name on the order form, keep it with the draft, and r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/new, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f08-12-download-the-pdf-locally]
 milestone: A
@@ -154,3 +154,4 @@ Notes: Reviewed card/p6-f02-18-author-name-on-the-form at 7964f51 (base b15f7f7)
   left as they are, per the coordinator.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). pre-review OK; npm test 648 pass 0 fail, tsc 0, build 0; branch at 7964f51
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): round 1 PASS, no findings; merged as `20b166c`; released to `done/`.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 1 VERDICT: PASS
