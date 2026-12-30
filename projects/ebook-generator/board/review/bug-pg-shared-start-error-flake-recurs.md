@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'Low 1 (flake): a peer that read no error
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Low
 modules: [ebook-app/test/pg-shared.test.ts, ebook-app/test/helpers/pg.ts]
 depends_on: []
@@ -16,6 +16,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T02:37:36+0530
 branch: card/bug-pg-shared-start-error-flake-recurs
+review_round: 1
+review_lines: 1
 ---
 
 # bug-pg-shared-start-error-flake-recurs — the start-error flake of `pg-shared.test.ts` is back
@@ -204,3 +206,4 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
   all `High 1` (a different, earlier flake, filed as `bug-pg-shared-orphan-runner-flake`), so AC3's "50 in a row" for the
   whole file is not met: the coordinator decides whether that test's card must close first.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `46b7688`: OK, all checks passed; the card's tests 26 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, head 46b7688, CI run 52841287750 Success; AC3 partly: 57 of 60 under load, 3 failures all High 1 (filed bug-pg-shared-orphan-runner-flake)
