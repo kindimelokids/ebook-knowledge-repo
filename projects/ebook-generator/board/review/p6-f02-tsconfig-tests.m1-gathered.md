@@ -80,10 +80,28 @@ Residual risk: the guard now runs `tsc --listFilesOnly` four times in parallel (
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical, High or Medium findings. | - |
+| 1 | Low | ebook-app test/tsconfig-include.test.ts:30-34 | `suiteFiles()` only collects `*.ts`, so a `.tsx` file under `tests/` is never checked. The `tests/**/*.ts` include does not list `.tsx` files either, so the guard and the config have the same blind spot. | A `tests/f0x/view.test.tsx` with a type error passes `tsc`, and the guard stays green. No `.tsx` file exists under `tests/` today, and the card's ACs speak of `.ts` files, so this is not a defect against the card. |
+
+Notes:
+- At head (acd4720): `tsc --noEmit` exits 0; the guard passes 3/3. At the tests-first commit (2326652) the mutation test fails on the behaviour itself, not an import error.
+- Four of the reviewer's own narrowings of `tsconfig.json` were each caught.
+- AC2 met; AC3 not re-verified (test-only diff).
+- Temp configs are removed on both paths; 0 leftovers.
+- Parallel tsc is acceptable: at most 3 at once, with `incremental:false`. Full suite not run.
+````
+
 
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded from `p6-f02-tsconfig-tests` round 1. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). guard lists tests/ by glob, checks every .ts file; three narrowed configs caught; AC3 already in the parent card
+- 2026-12-30 implementer: round 1 PASS; the Low folded as a coordinator exception to rule 6: `suiteFiles()` now collects `.tsx` too (head after fold below). `tsconfig.json` is not in this card's modules, so its include (`tests/**/*.ts`) has the same `.tsx` blind spot; left for a later card.
