@@ -4,7 +4,7 @@ title: "The Course book's screen PDF follows the approved sample's arrangement, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: A
@@ -157,3 +157,4 @@ Notes: English render vs sample-screen.pdf compared page by page as PNG; all sev
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built: sample arrangement, 26 pages, M4 and M5; full suite 649/649 with real Typst
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS. Findings 1-2 fixed in-loop as test-only changes (`74cb0fd`, kills M22 and M20; Pre-flight), a recorded exception to rule 6 by the coordinator's decision; findings 3-8 verbatim on `p6-f03-05b-match-the-approved-course-layout.m1-gathered` (milestone side).
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `b15f7f7` on the app's master.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
