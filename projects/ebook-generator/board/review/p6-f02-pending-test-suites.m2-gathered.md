@@ -76,7 +76,24 @@ Runs (worktree `ebook-app-wt/knowledge-repo-p4-27/p6-f02-pending-test-suites.m2-
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical, High, Medium or Low findings. | – |
+
+Notes:
+- Scope: package.json `test` script (`exact`) and `test/package-scripts.test.ts`; the diff c969741..ef06061 touches only those two declared files. Test-first order holds (506015f tests, ef06061 code).
+- `npx tsc --noEmit` clean. `test/package-scripts.test.ts` 33 of 33.
+- The `lstatSync` mutant gives 30 pass, 3 fail: the three `m2 AC2` symlink tests catch it.
+- AC1: with the guard gone, `isDir`'s try/catch turns ENOENT/ENOTDIR into a named bad line with no stack trace.
+- Real master lines: all three `tests/PENDING` lines parse and `npm test` still skips them.
+- AC3 and AC4 met. Full suite not run; no other test file reads the `test` script or `tests/PENDING`.
+````
+
 
 ## Handoff log
 
