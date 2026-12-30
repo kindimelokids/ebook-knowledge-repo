@@ -184,6 +184,7 @@ Notes:
 ````
 
 - Follow-up: findings 1-4 (one Medium, three Low) are `p6-f03-17-one-attempt-in-the-worker.m1-gathered` (`todo/`), with the account-deletion gap of the notes.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `b75b469` on the app's master (suite 832: 728 pass, 104 skip, 0 fail). Medium 1 and Lows 2-4, with the account-deletion gap (AC5) and the map sync note (AC6), filed as `p6-f03-17-one-attempt-in-the-worker.m1-gathered`.
 
 ## Handoff log
 
