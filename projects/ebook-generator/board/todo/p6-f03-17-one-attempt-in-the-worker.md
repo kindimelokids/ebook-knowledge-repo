@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts]
+modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
 milestone: A
 repo: ebook-app
@@ -73,6 +73,9 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 - [ ] AC5 — Given a judge report naming a sensitive kind (`medical`, `legal`, `financial`) for any chapter, then the
   attempt fails as AC3 with the reason that books on those topics are not offered yet, and nothing is saved: A makes
   no disclaimer page (`p6-f04-05`, C, replaces this refusal; `known-issues-f04.md` §10).
+- [ ] AC6 — Given `p6-f03-10`'s `test/generation.test.ts` (its `JobSpec`s at :148 and :649 on that card's branch), then
+  every `JobSpec` it builds carries `author`, so type-checking (`next build`, `tsconfig.json` includes `test/**`) passes
+  with `author` required as AC1 makes it, never optional (`p5-author-name-on-the-book` round 1, finding 1).
 
 ## Files to load
 
@@ -125,3 +128,4 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): `depends_on` adds `p6-f03-17c-render-in-worker`, so the worker this card runs in has the real `render`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC4 adds handing the worker's exposed `render` (`p6-f03-17c`) to `generation`; 17c no longer does it, as `generation` is not there at its step.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1 gains `jobSpec.author`, required by `start` and put in `cover.author` (`p6-f03-10` round 1, finding 6). Merged into AC1, as the card already has 5 ACs; `p6-f03-08…m1-gathered` AC3 adds `author` to the C suite's spec.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 1: `modules:` adds `ebook-app/test/generation.test.ts` (free once `p6-f03-10` closes; this card depends on it); AC6 gives every `JobSpec` in it `author`.

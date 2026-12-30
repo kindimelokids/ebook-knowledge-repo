@@ -18,6 +18,7 @@
 11. [p5-replan-milestones-a-f round 2, findings 4-5](#p5-replan-milestones-a-f-round-2-findings-4-5) — no module: a stale `f03-04a` in milestones, the demo's test file
 12. [p5-replan-milestones-a-f.f2-english-only-in-a round 1, findings 1-2](#p5-replan-milestones-a-ff2-english-only-in-a-round-1-findings-1-2) — `orders`: who lifts A's English-only refusal; f02-16's title and AC3 example
 13. [p5-replan-milestones-a-f.f1-render-in-worker round 1, finding 4](#p5-replan-milestones-a-ff1-render-in-worker-round-1-finding-4) — no module: a fix card edited a card outside its `modules:`
+14. [p5-author-name-on-the-book round 1, findings 6 and 10](#p5-author-name-on-the-book-round-1-findings-6-and-10) — `orders`, `render`, `app`: a Devanagari author name on an English A book; two worker side cards not ordered against each other
 
 ## How to use this list
 
@@ -189,3 +190,15 @@ Opus 5.5 high, FAIL), word for word. Modules: none (a planning card's edits).
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Low | commit 020f67a0, board/todo/p5-replan-milestones-a-f.f2-english-only-in-a.md (frontmatter `milestone: A`) | The f1 commit edited the `.f2` card, which is not in f1's `modules:` (`known-issues-plans.md` §3 f2: every edited file must be in `modules:`). | Harmless this time, because `.f2` was unclaimed and only its frontmatter changed. A second session claiming `.f2` at that moment would have collided. |
+
+## p5-author-name-on-the-book round 1, findings 6 and 10
+
+Source: `board/*/p5-author-name-on-the-book.md` §Review, round 1 (2026-12-30, a fresh `reviewer-plan`, Opus 5.5
+medium, PASS). Copied word for word; not fixed by that card (findings 1-3, 7, 9 and 11 were fixed in the loop by
+coordinator decision, a recorded exception to rule 6). For `p5-reorder-milestones-b-to-e` and the
+next card that holds `plans/milestones.md`. Modules: `orders`, `render`, `app` (finding 6 `orders`, `render`; 10 `app`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 6 | Low | plans/milestones.md:290-293; specs/features/known-issues-f12.md m5 | f12 m5 is dropped as "D's language checks". The new free-text field is a new way, in A, to put a script the theme cannot draw on an English book: the form is offered in Hindi, and Avenir Next and Charter have no Devanagari. | The owner types the name in Devanagari and the A demo PDF shows missing glyphs on the cover and copyright page. The characters-show check is C or D (`f04-11`). |
+| 10 | Low | board/todo/p6-f03-17a…m1-gathered.md:8; p6-f03-17c…m1-gathered.md:8 | Both side cards hold `src/worker` and `test/worker-entry.test.ts`, are not ordered against each other, and both become claimable when `f03-17` closes. (This predates d598a0db, and `claim.sh` refuses overlap with a card in flight.) | Two sessions race for them. The second claim is refused, so nothing is corrupted, but one session's work is lost. |

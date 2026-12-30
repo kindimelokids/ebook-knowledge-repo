@@ -50,6 +50,9 @@ and is the card before this one on `orders`. `library.createBook` and `catalog.t
   `chapterCap` read from `catalog.tier(id)` and `author` the draft's author name (`p6-f02-18`; feature-02 D4); the user lands on the order's page. Asking again for the same order starts
   nothing more. On a draft `p6-f02-16` refused and kept (a ticked box, a sensitive kind, another type or language),
   "Make my book" starts nothing and shows that refusal; `orders` checks it, so a crafted request is refused too.
+  "Make my book" runs `p6-f02-18`'s author check again before `start`: a blank author (a draft saved before
+  `p6-f02-18` reads as one) names the author field and starts nothing, never an error thrown inside the `db.tx`; a
+  test stores such a draft and shows it.
 - [ ] AC2 — Given any `APP_MODE` but `local` (`production`, unset), then no page offers "Make my book", and the action
   called directly, or `orders`' accept-without-payment called by any route, is refused and records nothing: no order
   accepted, no book, no job. The check is in `orders`, not only in the page; a test shows each mode refused. Given
@@ -116,3 +119,4 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC1 refuses "Make my book" on a draft `p6-f02-16` refused and kept (round 2, Low 6).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): AC2 gains "an outcome the fake AI computed is refused or re-checked before the book is started", from `p6-f02-16-form-refuses-what-a-cannot-make` round 1, Medium 1 (routed here by its reviewer). Merged into AC2, as the card already has 5 ACs.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1's `jobSpec` carries `author`, the draft's author name; depends on `p6-f02-18-author-name-on-the-form` (the field, beside the path). Merged into AC1, as the card already has 5 ACs.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 2: AC1 re-runs the author check before `start`; a blank author names the field and starts nothing; a test for a draft saved before `p6-f02-18`.

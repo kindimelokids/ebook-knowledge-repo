@@ -47,11 +47,10 @@ the field is tested on the form and the draft alone.
   field's style (design `a07` has no author field), its label from `languages` in English and Hindi; the draft keeps
   it as entered, trimmed of spaces at both ends, in the form `orders.draft` already stores (no migration), and the
   reopened order shows it. A draft stored before this card, with no author, reads as an empty author name.
-- [ ] AC2 — Given a new order, then the field starts with the account's name when `accounts` gives one and empty when
-  it gives none; A's local stand-in user gives none, so in A it starts empty, and a test shows it. Reading a kept
-  account name is `p6-f01-06`'s (C), from the name `p6-f01-02` keeps; this card adds no `accounts` function.
-- [ ] AC3 (error) — Given an author name that is empty or only spaces, when the user goes on (to "Make my book" now,
-  to the price later), then the form is refused and names the author field, as feature-02 AC3 names a missing topic,
+- [ ] AC2 — Given a new order, then the author field starts empty, and a test shows it. Starting it with the
+  account's name is `p6-f01-06` AC3's (C), from the name `p6-f01-02` keeps; this card reads nothing from `accounts`.
+- [ ] AC3 (error) — Given an author name that is empty or only spaces, when the user goes on (the form's `goOn`;
+  "Make my book" re-checks it in `p6-f02-17` AC1), then the form is refused and names the author field, as feature-02 AC3 names a missing topic,
   and the form keeps its fields; `orders` checks it, so a crafted request without an author is refused too.
 - [ ] AC4 — Given English or Hindi as the page's language and a 360 px window, then the new field's words come from
   `languages` in both and the form's phone view has no sideways scroll, as `p6-f02-01` AC5.
@@ -90,3 +89,4 @@ the field is tested on the form and the draft alone.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30:
   recommended option): seeded for milestone A, beside the path, so `p6-f02-17` (step 5) stays the size it was. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 3: AC2 keeps only "starts empty"; the account's name stays `p6-f01-06` AC3's. Finding 2: AC3 is tested through `goOn`.

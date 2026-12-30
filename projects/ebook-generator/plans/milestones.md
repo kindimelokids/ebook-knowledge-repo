@@ -25,14 +25,14 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 8 (7 code, 1 planning) | **3** (`f03-10`, `f03-17c` in review → `f03-17` → `f02-17`) | 3 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 6 (5 code, 1 planning) | **3** (`f03-10` in review → `f03-17` → `f02-17`) | 3 |
 | B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
 | C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
 | D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
 | E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
 | side | Factory cards and non-customer hardening | 51 | — | — |
-| | | **158** | | |
+| | | **156** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
 excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
@@ -43,7 +43,7 @@ round 2's measure.
 ## Picking cards
 
 - Take a card on A's path whenever one is claimable; then a card beside A's path; then the next milestone's.
-- Side cards run only when nothing on A's path is claimable. Seven side cards touch a module A uses, and each
+- Side cards run only when nothing on A's path is claimable. Eleven side cards touch a module A uses, and each
   `depends_on` the last A card on it, so `claim.sh` keeps them behind A ([§Side track](#side-track)).
 - `claim.sh` compares module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on
   whole path segments, and a trailing `/` changes nothing. A card names its test files by path, never `ebook-app/test`.
@@ -121,7 +121,7 @@ One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); 
 | one attempt, no deadline acts, no events (`f03-17`, `-17b`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
 | the run command stops when the worker exits (`f03-17a` AC4) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
 | no price and no payment in local mode (`f02-17`) | `f02-09` to `-11` (C); the local accept stays local-only |
-| the author name starts empty (the stand-in has no name) and has no cover-fit cap at the form (`f02-18`) | `f01-02` AC5, `f01-06` AC3 (C) for the name; the cap is not carded: feature-07 Q7, `layout`'s number |
+| the author name starts empty (the stand-in has no name) and has no cover-fit cap at the form (`f02-18`) | `f01-02` AC5, `f01-06` AC3 (C) for the name; the cap is not carded: feature-07 Q7, `layout`'s number (`known-issues-f02.md` §6) |
 
 The map syncs the new cards owe (rows `generation`, `orders`, `library`, `app`; the author name's in rows 7-9, with
 `accounts`) are in `known-issues-plans.md` §p5-replan-milestones-a-f.
@@ -187,7 +187,7 @@ code. None changes what A shows, so no demo depends on them; they run only when 
 
 | Rule | Cards |
 |---|---|
-| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1`, `f02-16…m1`, `f08-12…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17` (and so `f03-17a`); `f03-02…m1` after `f08-12` |
+| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1`, `f02-16…m1`, `f08-12…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2`, `f03-17a…m1`, `f03-17c…m1` after `f03-17` (and so `f03-17a`); `f03-02…m1` after `f08-12` |
 | after B's first card on a plans file | `p0f-55…m2` (`known-issues-plans.md`), `p0f-65…m2` (`milestones.md`) after `p5-reorder-milestones-b-to-e` |
 | needed by a later milestone's card first | `f02-07…m2` before `f02-11` (C); `f04-01…m3` before `f01-06` (C) |
 | any time | every `p0f-`, `demo-01…m1`, `p3-13…m1` and `…m2`, `f02-02…m3`, `f02-03…m1`, `f02-04…m1`, `f02-05a-start-up-test-tmpdir-race…m1`, `f02-05b…m1`, `f02-06…m1`, `f02-07…m3`, `f02-shared-test-postgres…m1`, `f02-tsconfig-tests…m1`, `f03-03…m1`, `f03-06…m1`, `f03-07…m1`, `f03-book-model-version-time…m1` |

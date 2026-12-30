@@ -5,7 +5,7 @@ phase: 6
 agent: planner
 reviewer: reviewer-plan
 status: todo
-modules: [plans/feature-03-generation.md, ebook-app/tests/f03-generation]
+modules: [projects/ebook-generator/plans/feature-03-generation.md, ebook-app/tests/f03-generation]
 depends_on: []
 milestone: C
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer): filed from `p6-f03-08-attempt-policy-tests` round 2 findings 1-4. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (coordinator decision, owner-delegated): AC5 adds Medium 1 of the `p6-f03-17c-render-in-worker` round 1 verdict (PASS, 2026-12-30), routed here because this card holds `ebook-app/tests/f03-generation`; `p6-f03-12`'s `modules:` are unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3 adds `author` to the suite's `jobSpec`, as `start` requires it from `p6-f03-17` on. Merged into AC3, as the card already has 5 ACs.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 11: the plan's module path gains the `projects/ebook-generator/` prefix, so `claim.sh`'s prefix compare sees it. No criterion changed.

@@ -12,6 +12,7 @@
 5. [p5-07-plan-f01-accounts round 2, findings 3-6](#p5-07-plan-f01-accounts-round-2-findings-3-6) — `accounts`, `app`, `orders`, `account-closure`: nothing deletes the one-time record at 24 h; known-issues-f09 §4 (tagged `orders`) unaccounted; Lows: a stale stand-in line in the accounting; `accounts_links` addresses and erasure by user id
 6. [p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3](#p5-07-plan-f01-accountsf1-resend-not-counted-yet-round-2-findings-1-3) — `accounts`, `tests`: how card 01's tests see "no session" with the stand-in on; Lows: the bot-check double reset per test; card 05's load row narrows card 01 to AC4
 7. [p5-07-plan-f01-accounts.f2-link-reason-after-24h round 1, findings 1-6](#p5-07-plan-f01-accountsf2-link-reason-after-24h-round-1-findings-1-6) — `accounts`, `jobs`, `app`, `account-closure`: no card defines `accounts.links` before card 06 registers it; the queue and tombstones missing from the map and account-deletion; the handler export and table shape unfixed; Lows: queue settings mislabelled, `runAt`'s clock, `expired`/`used` not paired
+8. [p5-author-name-on-the-book round 1, finding 4](#p5-author-name-on-the-book-round-1-finding-4) — `accounts`: feature-01's data in, out and persisted do not name the Google name `accounts` now keeps (feature-02 D4)
 
 ## How to use this list
 
@@ -224,3 +225,14 @@ Modules: `accounts`, `jobs`, `app`, `account-closure` (`module-map.md`).
 **Status** (2026-12-29): open. Findings 1, 3, 5 and 6 for the builders of `p6-f01-01`, `-04` and `-06`, which name this
 section in their Files to load; finding 2 (the map's owned items, rule 8, and `account-deletion.md`'s row) and
 finding 4 for the coordinator.
+
+## p5-author-name-on-the-book round 1, finding 4
+
+Source: `board/*/p5-author-name-on-the-book.md` §Review, round 1 (2026-12-30, a fresh `reviewer-plan`, Opus 5.5
+medium, PASS). Copied word for word; not fixed by that card (findings 1-3, 7, 9 and 11 were fixed in the loop by
+coordinator decision, a recorded exception to rule 6). For the next card that edits
+`feature-01-accounts.md`, and for `p6-f01-02`, whose AC5 keeps the name. Modules: `accounts`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | specs/features/feature-01-*.md §Data in / data out (:184-189); specs/features/feature-02-order.md D4 | D4 and `f01-02` AC5 now keep the name Google gives at sign-up (`profile.name`). Feature-01's Data in, Out and Persisted do not mention it. The edit was made only in feature-02, and only the module-map row was routed (known-issues-plans §9 row 7). | `f01-02` is reviewed against feature-01, which lists no stored name. The spec and the code disagree about which personal data `accounts` keeps. Plan AC1 ("the spec edit it needs is made or routed") is only partly met. |
