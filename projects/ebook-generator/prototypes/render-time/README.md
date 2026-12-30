@@ -163,7 +163,7 @@ Premium Course book: 45 chapters (the tier's cap K), 46 pictures (`pictureCount`
 n = 45), all five extras. Each stage is timed by wrapping what `generation` is given, as `src/worker/index.ts` passes it
 (`attempt-events.csv`: every call, its start, its length and the 1-minute load); the app's code is untouched.
 
-**Order of work.** The script was committed at `8cabd1d5` (2026-12-30 17:41 UTC); every committed row was run after it, from 17:42
+**Order of work.** The script was committed at `297a0726` (2026-12-30 17:41 UTC); every committed row was run after it, from 17:42
 UTC (`started_utc`, `uptime_before` and `uptime_after` in `attempt-runs.csv`); after the runs only a comment line of the script changed. Before it, 14 trial attempts in the scratchpad (not
 kept, not cited) found the fake writer's bias for a book that fits at the first render; the script changed after the first 8 of them
 (the chapter builder's spread and trimming) and once more for two columns, before the committed runs.

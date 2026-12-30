@@ -42,7 +42,7 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
   (up to 45 chapters, 1 + n pictures) runs through `generation`'s attempt with the fake text and image adapters (AI keys
   empty, no paid call), then its time is recorded per stage (outline, chapters, pictures, each render, checks) under
   `prototypes/render-time/`, with the Mac's load average for every run and the number of renders the attempt made.
-  Met: `attempt-time.ts` (committed `8cabd1d5` before the runs) ran 18 attempts of a 300-page, 45-chapter, 46-picture Premium Course book
+  Met: `attempt-time.ts` (committed `297a0726` before the runs) ran 18 attempts of a 300-page, 45-chapter, 46-picture Premium Course book
   through `generation`'s queue handler on app master `c036cb06`; `attempt-runs.csv` (stage times, renders and pages per render,
   `uptime` before and after) and `attempt-events.csv` (every call, with its load); README §A whole Premium attempt.
 - [x] AC2 — Then the fake adapters' own time is stated apart, and the real adapters' time per call is added from committed
@@ -71,7 +71,7 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (prototype or investigation card) on 2026-12-30, 1 item fixed (the re-run command appended to the committed rows: it now writes to a scratch folder). The question (the card) and the script were committed before the runs (`8cabd1d5`); the answer follows from the committed rows; no decision is taken here.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (prototype or investigation card) on 2026-12-30, 1 item fixed (the re-run command appended to the committed rows: it now writes to a scratch folder). The question (the card) and the script were committed before the runs (`297a0726`); the answer follows from the committed rows; no decision is taken here.
 
 ## Review
 
