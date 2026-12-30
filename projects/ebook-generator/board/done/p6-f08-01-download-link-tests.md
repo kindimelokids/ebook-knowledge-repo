@@ -4,7 +4,7 @@ title: "Write failing tests for downloading a version's screen PDF through a 15-
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f08-download, ebook-app/tests/PENDING]
 depends_on: []
 milestone: B
@@ -143,3 +143,4 @@ Closure: Passed. Round 1 FAIL (High 1: a nondeterministic last-character fixture
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). round 1 High 1 fixed; failing suite: 24 tests, 24 fail naming the missing route or library.download; branch card/p6-f08-01-download-link-tests at 30f6037
 - 2026-12-30 coordinator 2026-12-30: narrow merge suite (suite skipped by PENDING; host load).
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 2 PASS; merged at `740e411` after merging origin/master into the branch (`6305b74`, `tests/PENDING` conflict, both lines kept).
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to done/. round 2 PASS
