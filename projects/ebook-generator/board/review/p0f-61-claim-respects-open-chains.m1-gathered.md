@@ -148,7 +148,29 @@ own refspec. Results in the handoff log. Line numbers are at the commit that rel
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/chain.sh:40-42 (header) | The header says a dangling `parent:` "makes every chain unreadable: this script exits 1 naming it, for any card". That is not what the script does. `chain.sh` only walks the asked card's own `parent:` links, so it exits 1 only for cards in the broken chain. The claim.sh half of that sentence is correct, and so is claim-protocol.md row 1. | Sandbox: `orphan.f1-a` has `parent: orphan`, and no card `orphan` exists. Then `chain.sh solo` exits 3, `chain.sh cc.f1-a` exits 0 and `chain.sh --may-merge cc.f1-a` exits 0. Only `chain.sh orphan.f1-a` exits 1. A session that trusts the header reads `chain.sh <its card>` exit 0 as "the board has no chain fault", while `claim.sh` refuses every card that has modules. The AC5d check only greps for the words "dangling parent", so it cannot catch this. |
+| 2 | Medium | factory/scripts/lib.sh:1150-1157 (`chain_in`); tests/chain.sh | The new behaviour "a merge-base error stops with exit 1" has no test of its own. Mutant mB (any non-zero `merge-base` read as "not in main") gives 0 failures. The typo checks pass anyway because `chain_main` now catches the typo first. The case only `chain_in` guards is a dangling `origin/HEAD`: `chain_main` returns the symref target without checking it. | origin renames master to main. `chain_fetch_all --prune` deletes `origin/master`, and `origin/HEAD` is left pointing at it. If `chain_in` is later reduced to a plain `merge-base`, `--check-base` silently skips "root already on main" and prints ok, exit 0, which is the original finding 3 failure. The suite stays green. |
+| 3 | Medium | factory/scripts/lib.sh:1109 (`chain_fetch_or_die`); tests/chain.sh AC6n "--tip finds the branch too" | The fact that `--tip` and `--check-base` fetch with the full refspec has no test that isolates it. Mutant mH (`chain_fetch_or_die` fetches with the clone's own refspec) gives 0 failures: the `claim dep-fe` that runs first has already fetched `card/fe` through `chain_fetch_all`. The card's AC6 evidence lists "`--tip` finds it" as coverage. | In a `--single-branch` clone, a regression of line 1109 would let `--check-base` judge a closed card's branch, updated on origin since the last fetch, from the stale ref. That is the round-2 finding 2 scenario, and the suite would not notice. The author's MUT_M3 changes `chain_fetch_all` for every caller at once, so it does not show this. |
+| 4 | Low | factory/scripts/lib.sh:1096, :1106 | `chain_fetch` (warn only) and `chain_fetch_or_die` share `CHAIN_FETCHED`. `chain_fetch` sets the flag before it tries the fetch. No failure scenario identified today: `chain_fetch` is only called in release.sh `--ci`, which never calls `chain_fetch_or_die`. | A future caller that runs `chain_fetch` and then `chain_fetch_or_die` gets no fetch and no error after a failed fetch, so it answers from stale refs. That is the AC7 failure again. |
+
+Notes:
+- Full-tier review of commit 1dd7d8d1.
+- tests/chain.sh 195 ok, 0 failures; worktree-base.sh 26 ok; pre-review.sh 0 failures (320 ok, handoff log's 222 is stale).
+- Mutants: mA, mC, mD, mE, mF, mG, mI, mJ killed; mB and mH survived (findings 2 and 3).
+- AC5 not-skipping is sound; AC3 and AC12 met without edits; `--prune` with the explicit refspec cannot delete a ref the claim needs (origin/HEAD survives).
+````
+
+- Finding 1 (Medium): folded in this card, coordinator exception to rule 6 (2026-12-31): `chain.sh`'s header now says a dangling parent fails `chain.sh` only for cards of that chain, while `claim.sh` refuses every card with a module or a dependency. Comment-only; `tests/chain.sh` re-run.
+- Findings 2, 3 (Medium) and 4 (Low): filed as `p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests`.
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. A knowledge-repo script card: nothing to merge in the app. Finding 1 folded here (coordinator exception to rule 6); findings 2-4 in `p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests`.
 
 ## Handoff log
 
@@ -160,3 +182,4 @@ own refspec. Results in the handoff log. Line numbers are at the commit that rel
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: done, AC1-AC12 (AC3 shown already stated in `task-card.md:102`; AC5 by writing the rule; AC12 by p0f-26…m2's text choice). `/bin/bash` 3.2: `tests/chain.sh` 195 ok, 0 failures (27 failures before the fix); `tests/worktree-base.sh` 26 ok, 0 failures; `tests/pre-review.sh` 222 ok, 0 failures (both read `chain_main`). Mutations on scratch copies: MUT_M1 (no `--prune`) 4 failures, MUT_M2 ("split-code chain" dropped) 5, MUT_M3 (clone's own refspec) 9. Not run, by the coordinator's instruction (other cards edit them): `tests/board-scripts.sh`, `tests/merge-card.sh`; `chain_fetch`, which `release.sh --ci` uses, is unchanged. Filed `p0f-61-claim-respects-open-chains.m2-split-code-cards-text` for the standard's text. Next: `reviewer-code`.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). AC1-AC12 done; tests/chain.sh 195 ok 0 failures; next reviewer-code
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS recorded verbatim; finding 1 folded (`chain.sh` header, comment only), `tests/chain.sh` re-run under `/bin/bash` 3.2: 195 ok, 0 failures; findings 2-4 filed as `p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests`. Note: the reviewer counted 320 ok for `tests/pre-review.sh`; the 222 above was my count of lines starting `ok` in a run whose output I did not recount; both runs had 0 failures. Closure line written.

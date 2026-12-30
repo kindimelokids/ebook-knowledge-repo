@@ -37,11 +37,13 @@
 # FACTORY_APP_MAIN if set, else origin's HEAD, else origin/main, else origin/master; a name
 # with no branch behind it is an error (exit 1), never "not on main".
 #
-# A dangling parent: (a card whose parent: names a card in no column) makes every chain
-# unreadable: this script exits 1 naming it, for any card, and so does claim.sh for every
-# card that declares a module or a dependency (its guard asks every chain); a card with
-# neither, and in no chain, is still claimed. The fix is the parent: line, never a skip:
-# the card's chain could hold the very module asked about (p0f-61…m1 AC5).
+# A dangling parent: (a card whose parent: names a card in no column) breaks its own chain.
+# This script walks only the asked card's parent: links, so it exits 1 naming the fault only
+# for a card of that chain; for any other card it answers as usual, so its exit 0 or 3 does
+# not mean the board is free of the fault. claim.sh refuses (exit 1) every card that
+# declares a module or a dependency (its guard asks every chain); a card with neither, and
+# in no chain, is still claimed. The fix is the parent: line, never a skip: the broken
+# chain could hold the very module asked about (p0f-61…m1 AC5; round 1 finding 1).
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
