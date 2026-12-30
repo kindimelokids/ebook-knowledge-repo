@@ -4,7 +4,7 @@ title: "Cut the post-review merge wait: master merged into the branch and CI re-
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: review
+status: done
 modules: []
 depends_on: [p0f-67-faster-card-cycle.m3-measure-the-cycle]
 milestone: side
@@ -241,3 +241,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 2 FAIL (2 High in m11's design, 2 Medium, 1 Low). Split into
   `p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer` and `.f2-chain-cards-merge-up` (reviewer-plan,
   module: the m11 card file). M3, M4, L5 folded into m11 (coordinator exception to rule 6, 2026-12-31). AC1 and AC3 stand.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 2 FAIL; split into 2 fix cards
