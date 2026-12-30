@@ -36,22 +36,21 @@
 # The implementer and the reviewer run only the card's own tests (pre-review.sh --tests); the full
 # suite runs in CI on the branch head before review, and here again on the merge result, so a test
 # the merge breaks is caught before anything is pushed (p0f-67). A narrower --suite stands in for the
-# full one only with that CI run: --ci <run-url>, or --tested <commit> from a caller that checked it
-# (release.sh --merge --ci). Without either it is refused at once, nothing fetched, merged or pushed;
-# only a card that the app's origin/<main> already holds, as last fetched, gets past, to "already
-# merged" with nothing run, and if the fetch shows it is not merged after all, it stops before the
-# merge. This is the same rule on both ways to merge (definition-of-done.md, Merging in your own worktree).
+# full one only with that CI run: --ci <run-url> (release.sh --merge --ci passes it), or --tested
+# <commit> from a caller that checked the run itself. Without either it is refused at once, nothing
+# fetched, merged or pushed; only a card that the app's origin/<main> already holds, as last fetched,
+# gets past, to "already merged" with nothing run, and if the fetch shows it is not merged after all,
+# it stops before the merge. This is the same rule on both ways to merge (definition-of-done.md, Merging in your own worktree).
 # --ci <run-url>: the GitHub Actions run of the full suite on card/<id>'s head. After the fetch, and
 # before anything is merged, it reads the run's page (curl, no login) and refuses unless it shows
 # Success for that exact commit and the head contains origin's main. With --suite, the head is then
-# held as --tested holds it. Not with --tested. The check is release.sh's, made here too: release.sh
-# and lib.sh were outside the modules of the card that added it, so release.sh keeps its own copy
-# until it passes --ci through instead (card p0f-67-faster-card-cycle.m7-one-ci-check).
+# held as --tested holds it. Not with --tested. This is the one CI-run check: release.sh --merge --ci
+# passes its run here as --ci and checks nothing itself (p0f-67-faster-card-cycle.m7-one-ci-check).
 # --result <file>: on exit 0 the file gets "<merge commit> <main> merged" for the commit pushed, or,
 # when the card was already merged and no suite ran, "<commit> <main> already": the oldest merge
 # commit on main that has card/<id> in it (its tip, if it came in with no merge commit).
 # release.sh --merge reads it.
-# --tested <commit>: the commit whose full suite passed in CI (release.sh --merge --ci). Every merge
+# --tested <commit>: the commit whose full suite passed in CI, as its caller checked. Every merge
 # made, the first and each one after a lost race, must have exactly that commit's tree, so what is
 # pushed is what CI passed; otherwise exit 5 before the suite, nothing pushed. It has that tree
 # only when the commit contains origin's main.
@@ -148,8 +147,8 @@ resolve_main() {
 # already: nothing is merged or run then. Anything else is refused before the fetch.
 NARROW_MSG="--suite runs less than the full suite on the merge result, so it needs the branch head's CI run:
   --ci <run-url>, the GitHub Actions run whose full suite passed on $BRANCH's head, or --tested <commit>
-  from a caller that checked one (release.sh --merge --ci). Without either, leave out --suite: the full
-  suite runs on the merge result (definition-of-done.md, Merging in your own worktree)."
+  from a caller that checked one (with release.sh: --merge --ci <run-url>). Without either, leave out
+  --suite: the full suite runs on the merge result (definition-of-done.md, Merging in your own worktree)."
 in_main() { app_git merge-base --is-ancestor "$1" "refs/remotes/origin/$MAIN" 2>/dev/null; }
 if [ "$NARROW" -eq 1 ]; then
   { resolve_main && in_main "$BRANCH"; } || die "$NARROW_MSG
@@ -163,8 +162,8 @@ resolve_main || die "$MAIN_ERR"
 
 # --ci: the run must be of the very commit to merge and show Success, and that commit must contain
 # origin's main, so that the merge result is the tree CI passed (--tested then holds it so through
-# any re-merge). A card already in main merges nothing and runs nothing: no check. The same check
-# as release.sh --ci, which keeps its own copy for now (see the header).
+# any re-merge). A card already in main merges nothing and runs nothing: no check. release.sh
+# --merge --ci relies on it (see the header).
 if [ -n "$CI" ]; then
   CI_HEAD="$(app_git rev-parse -q --verify "$BRANCH^{commit}")" || die "--ci: no branch $BRANCH in $APP_ROOT"
   if ! in_main "$CI_HEAD"; then

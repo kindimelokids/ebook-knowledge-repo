@@ -19,11 +19,11 @@
 #                         one (default `npm test`). Only a full suite that passed in CI on the
 #                         very commit merged may stand in for the full one on the merge result
 #   --ci <run-url>        with --merge: the GitHub Actions run of the full suite on card/<id>'s
-#                         head. Before anything merges it reads the run's page (curl, no login)
-#                         and refuses unless it shows Success for that exact commit and the
-#                         head contains origin's main; with --suite, merge-card.sh --tested then
-#                         refuses a merge that is not that commit's tree. The closure line names the
-#                         suite that ran on the merge result and this run
+#                         head, passed to merge-card.sh --ci. Before anything merges, merge-card.sh
+#                         reads the run's page, without a login, and refuses unless it shows Success
+#                         for that exact commit and the head contains origin's main; with --suite it
+#                         then refuses a merge that is not that commit's tree. The closure line names
+#                         the suite that ran on the merge result and this run
 #   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL, or a merge that failed after a round-1 PASS:
 #                               the author fixes it for round 2. Refused once
@@ -348,29 +348,6 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   require_committed_output "$ID" "$src"
 fi
 
-# --ci: the run must be of the very commit to merge and show Success, and that commit must contain
-# origin's main, so that the merge result is the tree CI passed (merge-card.sh --tested holds it so
-# through any re-merge). A card already on main merges nothing and runs nothing: no check.
-CI_HEAD=""
-if [ -n "$CI" ]; then
-  chain_fetch
-  CI_HEAD="$(app_git rev-parse -q --verify "card/$ID^{commit}" 2>/dev/null)" || die "--ci: no branch card/$ID in $APP_ROOT"
-  ci_main="$(chain_main)" || die "--ci: cannot tell the app's main branch; set FACTORY_APP_MAIN"
-  if app_git merge-base --is-ancestor "$CI_HEAD" "$ci_main"; then
-    CI_HEAD=""
-  else
-    app_git merge-base --is-ancestor "$ci_main" "$CI_HEAD" || die "card/$ID ($CI_HEAD) does not contain $ci_main: CI tested it without main's latest commits; nothing merged.
-  Merge $ci_main into card/$ID, push, wait for that head's CI run to show Success, then run this again with its URL."
-    page="$(curl -fsSL --max-time 60 "$CI" 2>/dev/null)" || die "--ci: cannot read $CI (curl failed); nothing merged. Check the URL, or try again."
-    shas="$(printf '%s\n' "$page" | grep -oE '/commit/[0-9a-f]{40}' | sed 's|^/commit/||' | sort -u | tr '\n' ' ' || true)"
-    [ "$shas" = "$CI_HEAD " ] || die "the CI run $CI is of commit ${shas:-(none on its page)}, not card/$ID's head $CI_HEAD; nothing merged.
-  Give the run of that head: https://github.com/<owner>/<repo>/actions?query=branch%3Acard%2F$ID"
-    printf '%s\n' "$page" | tr '\n\t' '  ' | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep 'Status Success' >/dev/null \
-      || die "the CI run $CI does not show Status Success: it is still running, or did not pass; nothing merged.
-  Wait for it to pass, or fix card/$ID, push, and give the new run."
-  fi
-fi
-
 # --merge: merge first. Nothing on the board has changed yet, so a failure leaves nothing to undo.
 MERGED=""
 if [ "$MERGE" -eq 1 ]; then
@@ -379,7 +356,7 @@ if [ "$MERGE" -eq 1 ]; then
   else say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"; fi
   set -- "$ID" --result "$rfile"
   [ -z "$SUITE" ] || set -- "$@" --suite "$SUITE"
-  [ -z "$CI_HEAD" ] || [ -z "$SUITE" ] || set -- "$@" --tested "$CI_HEAD"    # only a narrower suite leans on CI
+  [ -z "$CI" ] || set -- "$@" --ci "$CI"     # merge-card.sh checks the run: one check for both ways to merge
   rc=0; "$LIB_DIR/merge-card.sh" "$@" || rc=$?
   MERGED="$(cat "$rfile")"; rm -f "$rfile"
   if [ "$rc" -ne 0 ] || [ -z "$MERGED" ]; then
