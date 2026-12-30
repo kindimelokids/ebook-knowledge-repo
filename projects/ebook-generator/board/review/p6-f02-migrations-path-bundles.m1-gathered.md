@@ -4,7 +4,7 @@ title: "instrumentation.ts: update the register comment about the bundler and th
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/instrumentation.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f03-17-one-attempt-in-the-worker]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T15:14:25+0530
 branch: card/p6-f02-migrations-path-bundles.m1-gathered
 created: 2026-12-29
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-migrations-path-bundles.m1-gathered — instrumentation.ts: update the register comment
@@ -72,3 +74,4 @@ Source: `p6-f02-migrations-path-bundles` round 1 (PASS), finding 1 (Low), verbat
 - 2026-12-29 implementer: filed from `p6-f02-migrations-path-bundles` round 1 finding 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f03-17-one-attempt-in-the-worker`, the A card on `src/instrumentation.ts`, so this hardening runs after it (collision check, `plans/milestones.md` §A). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: released to review/ (round 1). 
