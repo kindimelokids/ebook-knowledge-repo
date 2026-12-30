@@ -4,7 +4,7 @@ title: "Write a how-to / guide as valid content: five parts a chapter, numbered 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 milestone: B
@@ -198,3 +198,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 1 FAIL: fixing Highs 1-2, folding Mediums 3-5 (coordinator exception)
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `83b6017`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 2: Highs 1-2 fixed, Mediums 3-5 folded; 83b6017, run 103 green
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to done/, claimed as 's-Prashants-MacBook-Pro-cf9b085a'. round 2 PASS; 1 follow-up
