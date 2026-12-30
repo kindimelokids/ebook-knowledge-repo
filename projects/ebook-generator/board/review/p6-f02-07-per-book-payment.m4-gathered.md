@@ -131,3 +131,9 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: done: tests first (bc683fd), AC1 fix (4281f99), AC3 fix (137791c), AC2 by tests and mutants; CI run 52749583141 green; next: reviewer-code round 1, do not merge before PASS.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). author work complete; CI green on 137791c
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52749583141 (comment-only change after)
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: merged by merge-card.sh at 9cbfe9e (suite: tsc exit 0; billing + jobs 39/39 pass), FACTORY_MERGE_INSTALL='npm ci --offline', AI keys emptied.
+
+## Closure
+
+Passed round 1; Low 2 fixed at close in 19d9c60 (coordinator exception to rule 6); Low 1 is `.m5-gathered`; merged at 9cbfe9e
