@@ -4,7 +4,7 @@ title: "reviewer-code.md: the light tier's load rule and the checklist item that
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: review
+status: in-progress
 modules: [factory/agents/reviewer-code.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -106,3 +106,4 @@ Notes:
   criteria") still matches, so it is unchanged. 182 lines, INDEX unchanged (no heading added).
   `factory/scripts/tests/pre-review.sh` and `any-tool.sh` run under /bin/bash 3.2.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). light-tier *Light:* notes for module-map and ADR items
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
