@@ -52,7 +52,15 @@ went to `p6-f02-17-local-order-makes-the-book` AC2, as the reviewer routed it.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (my first sed also changed `form.error.note`, out of scope; reverted before the second commit).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `src/modules/languages/catalogue/hi.ts` `form.notYet.note` now reads "न कीमत लगाई गई है, न कुछ बनाया या चार्ज किया गया है। ..." (कीमत = price, as `form.next.price` and `form.error.title` already use it); `form.error.note` untouched. Test `test/languages.test.ts` last test "p6-f02-16.m1 AC1" failed first (commit 25f46e9), passes after (3f36ec6); `node --import ./test/helpers/tsx-register.ts --test test/languages.test.ts`: 14 pass, 0 fail | Yes |
+
+Runs (head 3f36ec6): `tsc --noEmit` exit 0; `npm run build` exit 0; `test/languages.test.ts` 14/14. The full `npm test` could not complete: the machine ran at load 600-980 and, later, out of shared-memory segments ("could not create shared memory segment: No space left on device"), so every Postgres-backed file failed to start its database (metering, jobs, images, generation, library-download-local, instrumentation) and `test/explore.test.ts` timed out. `test/render.test.ts` (two 60 s timeouts under load in the first run) passed 29 pass, 0 fail, 19 skipped when rerun alone. These files do not import the languages catalogue's `form.notYet.note` text; the change is one string. Reviewer: please rerun the full suite on a quiet machine.
+
+pre-review.sh: PASS (a)-(e), "OK ... all checks passed".
 
 ## Review
 
