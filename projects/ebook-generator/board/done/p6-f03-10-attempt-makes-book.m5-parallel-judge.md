@@ -4,7 +4,7 @@ title: "Judge a book's chapters several at a time, still one judge call a check 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/validator/judge.ts, ebook-app/src/modules/validator/index.ts, ebook-app/test/validator.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -135,3 +135,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: pre-review at `dd1ae86`: OK, all checks passed; the card's tests 4 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0 (implementer): branch `card/p6-f03-10-attempt-makes-book.m5-parallel-judge` at `dd1ae86`. Red first: `test/validator.test.ts` 64 tests, 58 pass, 6 fail (`140c8a8`); green 64/64, `tsc --noEmit` clean. Three existing tests that assert a sequential stop (`:456`, `:472`, `:488`: one or two calls in all) now pass `concurrency` 1, which AC4 makes today's order; their assertions are unchanged. CI full suite Success: https://github.com/kindimelokids/ebook-app/actions/runs/52848193554. Not done here, outside the card's modules: `src/modules/validator/README.md:19` still writes `createValidator({ai})` (no `concurrency`), and the worker passes none (Out of scope). Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/. round 1 PASS; Lows folded
