@@ -100,7 +100,24 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 ## Review
 
 - Reviewer agent: `reviewer-code`. Author: `implementer`.
-- Round 1: pending
+- Round 1: PASS, 2 Lows
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/render.test.ts:100-108 | The signal handlers end the process with `process.exit(1)`, not the conventional 128+signal code. | None found. SIGTERM and SIGINT both gave exit 1, which is non-zero, and the runner did not hang. |
+| 2 | Low | the render module (not this card's file) | One `render-XXXXXX` folder is left after a kill. The author attributes it to the render module's own work folder. | After a kill, 1 folder is left. A normal run leaves 0. The card's out-of-scope list excludes changes to render's code, so I raised nothing against the card. |
+
+Notes:
+- Light tier; diff of test/render.test.ts from 2ff128b to 51ecf7b. Scratch worktree, AI key emptied, no real Typst engine; load about 16.
+- AC1 met: all 66 `test(` calls are node's own `test`, each bounded; a forced failure names the test's own line (test/render.test.ts:229:1).
+- Tests: 66 tests, 31 pass, 0 fail, 35 skipped (no engine configured). A normal run leaves 0 folders.
+- AC2 met: SIGKILL of the runner 29 -> 1 folder, SIGTERM 27 -> 1, SIGINT 27 -> 1; no stand-ins alive; non-zero exit; no hang.
+- The leftover folder is not made by `tempDir`, so `removeMade` does not cover it.
+- CI run 52836339219 Success is the caller's report.
+````
 - Round 2: pending — fresh
 
 ## Handoff log
