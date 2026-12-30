@@ -99,7 +99,24 @@ Residual: the heading style is the theme's `sectionHeading` and the page has no 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (not payment, refund or deletion code: HANDOFF §Decisions 2026-12-28). Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No Critical, High, Medium or Low findings | — |
+
+Notes:
+- Scope: all of `c969741..63c938d`, every file in a declared module. No new dependency, TODO, `.only`, `.skip(` or dead code. Not a chain card.
+- Tests first: at `7ed4410`, the 7 new AC tests fail with the old guard message. At head: `tsc` exits 0; `layout` + `render` with the real engine 83/83, 0 skipped.
+- The Hindi real-engine AC3 test ran, with a scratch symlink font folder; nothing downloaded or installed.
+- AC4: with `disclaimerPage: null`, the `compose` JSON and the Typst PDFs are byte-identical to `c969741` for en and hi.
+- Injection: a wording full of Typst markup was drawn literally, with no overflow and no page-size change. Text reaches Typst only through `json("input.json")` as a string, never evaluated.
+- Long wordings, order and page numbering all correct in English and Hindi; nothing clipped.
+- GitHub Actions not checked (API rate limit).
+````
 
 ## Handoff log
 
