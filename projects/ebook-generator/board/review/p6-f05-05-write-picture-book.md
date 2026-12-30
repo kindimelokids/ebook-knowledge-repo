@@ -175,7 +175,24 @@ Notes:
 - Tests committed before code (71bbe45 before ebb9c33); diff inside the declared modules; no new dependency.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:233 (`ABBREVIATION`), used at :234 `sentencesIn` | High 1 is fixed only for the eight Latin-script titles it lists, and those match only in title case. Other abbreviations of the same kind still count as a sentence end: Hindi "डॉ.", "Capt.", "Mt.", "a.m."/"p.m.", and "MR."/"mr.". | "डॉ. उल्लू ने चाँद देखा। वह मुस्कुराया। फिर वह सो गया।" (3 sentences) counts as 4 in a Deva book, so it is refused and asked again, and after 3 calls it ends in `invalid-answer`. Also counted as 4 though each has 3: "Capt. Crab waved. Pip waved. They smiled.", "Mt. Fuji was tall. Pip climbed. He rested.", "At 7 a.m. the bus came. Pip got on. He sat.". "MR. FOX RAN. HE HID." counts as 3 though it has 2. This is not High, because the titles a children's story usually gives a character (Mr., Mrs., Ms., Dr.) are now handled in English, and these cases are rarer. The orchestrator may weigh the Hindi "डॉ." case more heavily. |
+| 2 | Medium | src/modules/writer/checks.ts:233 (`\p{Lu}` initial, `St`/`Jr`/`Sr`) | New undercounts introduced by the fix. A single capital letter, a street "St.", or a "Jr."/"Sr." at the real end of a sentence no longer ends the sentence, so a page of 4 sentences gets through the writer. | "This is the letter A. It is red. B is blue. C is green." counts 3 and is accepted. Alphabet picture books are a realistic case. "Pip walked down Main St. He saw a dog. It barked. He ran." counts 3. "Who is it? It is I. Pip smiled." counts 2. "Meet Jr. He is small." counts 1. This is the same class as round 1's Medium 2: the validator's sentence check (feature-04 AC14, out of scope here) would catch it later, at the cost of rewriting the part. |
+| 3 | Low | test/writer-picture.test.ts:284-289; checks.ts:234 | Two mutants survive, and no realistic failure was identified for either. (a) Using the Devanagari pattern for every script, so a "\|" also ends a sentence in an English book. (b) Dropping the `end[0] === '.'` guard, so a mark such as "!" after an honorific is also skipped. No test pins that "\|" does not count in a Latin-script book. | English text with " \| " between sentences is not a realistic model answer, so there is no concrete failure today. |
+
+Notes:
+- High 1 is gone: the round-1 page counts 3; "Mr. and Mrs. Hen sat down. They ate." 2; "I saw Dr. Owl." 1; "He met A. Fox. The end." 2; "St. Bernard barked. Pip ran. He hid." 3.
+- 4-sentence pages with honorifics still count 4. "|" counts only in Devanagari books.
+- Mutants: all five round-1 mutants killed, plus the abbreviation skip, initial rule, "…", Deva "|", and "Latn" script. Survivors in row 3.
+- Tests first: at 7080e81 the High 1 and Medium 2 tests fail; they pass after df85e3a.
+- pre-review.sh --tests at bcf5039: all 21 files pass. CI 52844377354 success on bcf5039.
+````
 
 ## Handoff log
 
