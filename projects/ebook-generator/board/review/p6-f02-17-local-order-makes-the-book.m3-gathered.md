@@ -85,6 +85,7 @@ Head `35a318f` (tests first at `695b297`), branch `card/p6-f02-17-local-order-ma
 ## Review
 
 - Reviewer agent: `reviewer-code`
+- Closure: Passed (round 1 `VERDICT: PASS`, one Low), 2026-12-30. Low 1 (module-map drift) to `p6-f03-04-compose-course-book.m2-module-map-row` AC2. Merged by `merge-card.sh` as `da558da` on the app's master (narrow suite: `tsc`, `test/jobs.test.ts` and `test/orders-local-make.test.ts`; full suite green on GitHub run 52789832332 at `d11c4d6`).
 
 - Round 1:
 
@@ -117,3 +118,6 @@ Notes:
   - Residual: the old `db`'s pool is still not closed (out of scope, `db`).
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52789832332 (head d11c4d6)
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: merged as `da558da` by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, empty AI keys, narrow suite), exit 0.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS
