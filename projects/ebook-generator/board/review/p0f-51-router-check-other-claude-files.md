@@ -92,7 +92,24 @@ Notes:
 - Not verified: that Claude Code follows symlinks under `.claude/rules/` (https://code.claude.com/docs/en/memory, not fetched).
 ````
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| (none) | - | - | No Critical or High remains. Round 1 High 1 is fixed in the file (`factory/scripts/tests/any-tool.sh`, `other_claude_files`: `find -L ... 2>/dev/null`). | - |
+
+Notes:
+- At ea8cc52e, /bin/bash 3.2.57: exit 1 with 4 FAILs (linked rules folder, linked `.md`, linked subfolder, link loop). At head: exit 0, 142 ok.
+- Reviewer's own scratch repos: every linked layout and link chain holding a rule fails the check, naming the file; a linked `@AGENTS.md` file passes; every link-loop shape terminates in seconds and still reports the real rule beside it; dangling links exit 0 cleanly. Both real repos pass.
+- Silently ignoring a link loop hides no rule file: find drops only paths back into a directory it is already inside, and a never-resolving loop holds no file.
+- Medium, no card needed: `2>/dev/null` also drops other find errors (an unreadable subfolder), but Claude Code could not read such a rule either.
+- Not verified: Claude Code following symlinks under `.claude/rules/` (following them is the safe direction); other test files not re-run (diff touches only `any-tool.sh`).
+````
+
+Closure: Passed. No new findings; round 1 High 1 (symlinked rules) fixed, Medium 2 folded in (commit ids), Medium 3 filed as `p0f-51-router-check-other-claude-files.m1-subdir-claude-md`.
 
 ## Handoff log
 
@@ -106,3 +123,4 @@ Notes:
 - 2026-12-30: round 1 FAIL (High 1 symlinked rules, Medium 2 commit ids, Medium 3 subfolder CLAUDE.md). High 1 fixed, tests first (ea8cc52e, f4865d16). Medium 2 folded in as a coordinator exception to rule 6 (Pre-flight ids now the ones on origin). Medium 3 filed as `p0f-51-router-check-other-claude-files.m1-subdir-claude-md`.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). 
+- 2026-12-30: round 2 PASS. Closed.
