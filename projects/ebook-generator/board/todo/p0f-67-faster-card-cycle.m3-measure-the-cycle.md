@@ -4,7 +4,7 @@ title: "Measure the card cycle on the next three real p6- code cards after p0f-6
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: in-progress
+status: todo
 modules: []
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -12,8 +12,8 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-67-faster-card-cycle round 1, finding 5, 2026-12-30
 created: 2026-12-30
-claimed_by: s-Prashants-MacBook-Pro-7bb55926
-claimed_at: 2026-12-31T00:33:24+0530
+claimed_by: 
+claimed_at: 
 branch: 
 ---
 
@@ -120,3 +120,4 @@ rows 2-3 are in.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: row 1 (`p6-f05-03`, 62.3 min, full tier, 2 rounds) measured in §Measured;
   rows 2-3 not readable, only one `p6-` code card had closed since p0f-67. Back to todo: claim again once two more `p6-`
   code cards are in done/ after `d16590f5`, add their rows, then do AC3 (compare, name the slowest step, file the card).
+- 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to todo/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. 1 of 3 rows measured; only one p6- code card has closed since p0f-67. Claim again after two more close.
