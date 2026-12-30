@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings
 title: "Amend ADR 0015 so its open check reads probe records and settings from the shared database, because the web and the worker can hold different settings"
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
 repo: knowledge-repo
@@ -213,3 +213,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 2 Mediums 2-3 and Lows 4-6 recorded verbatim in `adr/known-issues-adr-part2.md` (new, INDEX first; `adr/INDEX.md` updated); AC1-3, AC5 ticked, AC4 open on the fix card.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. round 2 split into 1 fix card(s)
