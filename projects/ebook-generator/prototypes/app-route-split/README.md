@@ -1,105 +1,184 @@
-# prototypes/app-route-split — the edges ADR 0011 changes, and the chain before and after
+# prototypes/app-route-split — the edges ADR 0011 and ADR 0013 change, and each milestone's chain before and after
 
 ## INDEX
-1. [Results](#results) — the chain before and after, per variant
-2. [Edge list](#edge-list) — the exact `depends_on` changes the planner applies (ADR 0011 Follow-ups)
-3. [Whitelist](#whitelist) — every upstream card a card loses, and why the only tie was a split module
-4. [Commands](#commands) — `measure.py`, `diff_up.py`, the outputs
-5. [Rules](#rules) — how the list is derived, and what the numbers are not
+1. [Results](#results) — the chain to finish B, C, D and E, per lever, real and upper bound
+2. [Edge list](#edge-list) — ADR 0011 alone: the exact `depends_on` changes
+3. [Edge list, ADR 0013](#edge-list-adr-0013) — ADR 0011 and the route split together: the exact changes
+4. [Upper-bound edges](#upper-bound-edges) — the seed's 15 edges, each judged
+5. [Whitelist](#whitelist) and [Whitelist, ADR 0013](#whitelist-adr-0013) — every upstream card a card loses
+6. [What still serialises](#what-still-serialises) — the links of the 42-card chain
+7. [Commands](#commands) — `measure.py`, `diff_up.py`, the outputs
+8. [Rules](#rules) — how the lists are derived, and what the numbers are not
 
-Cards `p4-a22-app-route-split.f1-upstream-closure-proven` and `p4-a22-languages-only` (the decision narrowed to `languages`,
-`src/app` and `ui-kit` whole), 2026-12-29, over the board at knowledge-repo `d5a54c65` (142 open cards; the scripts read the board
-as it is). Evidence for [ADR 0011](../../adr/0011-app-route-split.md) E1, E5. No app code. The folder keeps its first name.
+Re-measured by `p4-a24-app-route-split-remeasured` (2026-12-30) on the milestone A-F board at knowledge-repo `78f3ffb2`
+(155 open cards), after `p5-reorder-milestones-b-to-e` and its `.f2`. Evidence for [ADR 0011](../../adr/0011-app-route-split.md)
+(accepted 2026-12-30) and [ADR 0013](../../adr/0013-app-route-split-per-route.md) (proposed). No app code; ebook-app was read
+at `origin/master` `c969741`. The first measurement (`p4-a22-…f1`, `p4-a22-languages-only`, board `d5a54c65`) is this file's
+history at `eb22fdf1`; its lists no longer apply (`diff_up.py` exits 2 on them).
 
 ## Results
 
-| Variant | `depends_on` only (milestones.md method) | Claim-time model | M1-M3 cards only |
-|---|---|---|---|
-| Today's modules | 52 | 54 | 28 |
-| `src/app` per route folder only | 52 | 54 | 28 |
-| `languages` per feature, `src/app` and `ui-kit` whole (**the decision**), with the edge list below | **47** | **50** | **25** |
-| The same and `src/app` per route folder (round 2's ADR) | 47 | 50 | 25 |
-| The same and `ui-kit` per component, `src/app` whole | 47 | 50 | 25 |
-| All three split (round 2's `ui-kit` option; its 4 drops, 4 adds and 181 losses were never closure-checked) | 45 | 48 | 25 |
-| The decision, every card that composes a module also naming the worker entry (`-a`) | 47 | 51 | 25 |
-| The decision, `p6-f12-08` keeping `languages` whole (`-s`) | 47 | 50 | 25 |
+Chain to finish a milestone = the depth of its deepest open card on `depends_on` (plans/milestones.md method). Each lever has
+its own derived edge list. Claim-time model: also orders, by (milestone, today's order), every pair still holding an
+overlapping entry that no edge orders, because `claim.sh` holds such a pair apart (exit 3); per milestone it gives the same
+figures as `depends_on` on every row (its longest, 54 today, 49 under ADR 0011, is a side card).
 
-The first column is the planner's graph: the board's `depends_on` with the variant's own derived edge list, nothing else.
-The second is a model, not edges: it also orders, by (milestone, today's order), every pair of cards that still hold an
-overlapping entry and that no edge orders, because `claim.sh` holds such a pair apart (exit 3). The third is the first
-restricted to M1-M3 cards: what ships before admin. The route split changes no number in any column. Under the decision 74
-of the 142 open cards start earlier (`-d`). 20 M3 cards still have an M4 card upstream (22 today), through edges cards rely
-on; `p5-milestone-reorder` re-orders those. Rounds 1 and 2 reported 37 and 48 from a model that let re-serialisation stand
-in for edges no planner adds; neither number holds.
+| Lever | Drops, adds | B | C | D | E | Cards starting earlier |
+|---|---|---|---|---|---|---|
+| Today | — | 9 | 33 | 38 | 51 | — |
+| `src/app` per route alone | 3, 3 | 9 | 31 | 36 | 49 | 61 |
+| **ADR 0011 alone** (`languages` per feature; accepted) | 4, 4 | **7** | **29** | **33** | **46** | 72 |
+| **ADR 0011 + `src/app` per route (ADR 0013)** | 9, 11 | **7** | **26** | **30** | **42** | 72 |
+| + `ui-kit` per component | 9, 11 | 7 | 26 | 30 | 42 | 72 |
+| + shared test files per feature | 9, 11 | 7 | 26 | 30 | 42 | 72 |
+| `-c`: ADR 0011 + 0013, composition per module, not `composition.ts` whole | 9, 11 | 7 | 26 | 30 | 42 | 72 |
+| Seed upper bound, ADR 0011 (5 edges dropped, nothing checked) | 5, 0 | 7 | 25 | 19 | 32 | — |
+| the same, with `claim.sh` holds | | 7 | 27 | 31 | 44 | — |
+| Seed upper bound, ADR 0011 + 0013 (15 edges dropped) | 15, 0 | 7 | 17 | 18 | 24 | — |
+| the same, with `claim.sh` holds | | 7 | 24 | 28 | 40 | — |
+
+The route split gains **4 cards on E** (46 → 42), 3 on C and 3 on D, on top of ADR 0011; B gains nothing. No milestone card
+waits on a later milestone in any row (0 today). The seed's upper bound (the card's table, reproduced: 33 → 32 since `.f2`)
+drops edges cards rely on (§Upper-bound edges) and ignores that cards still sharing a route folder, `composition.ts`,
+`orders` or a test file are held apart by `claim.sh`: with those holds it is 40, not 24.
 
 ## Edge list
 
-Exactly these changes, and no others. `diff_up.py` applies them and fails on any loss outside §Whitelist.
+ADR 0011 alone. Exactly these changes; `diff_up.py` applies them and fails on any loss outside §Whitelist.
 
 | Change | From | To |
 |---|---|---|
-| drop | `f02-12` | `f03-04` |
-| drop | `f03-15` | `f01-04` |
-| drop | `f11-09` | `f04-11` |
-| add | `f11-09` | `f04-12` |
+| drop | `f03-14` | `f01-04` |
+| drop | `f05-07` | `f03-15` |
+| drop | `f05-07` | `f08-04` |
+| drop | `f05-11` | `f04-11` |
+| add | `f03-14` | `f01-06` |
+| add | `f04-12` | `f04-11` |
+| add | `f05-04` | `f03-15` |
+| add | `f05-11` | `f12-05` |
 
-The dropped edges' cards give them, in "Why these dependencies", only for `languages`:
+## Edge list, ADR 0013
 
-| Dropped edge | The sentence |
-|---|---|
-| `f02-12` → `f03-04` | "`p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one;" |
-| `f03-15` → `f01-04` | "`p6-f03-15-library-being-made` is the last open card on `languages`, where this card adds the email's words (plan Risk 1)." |
-| `f11-09` → `f04-11` | "`p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10)." |
+ADR 0011 and the route split applied together (the full list, not a difference). `diff_up.py --0013` checks it.
 
-The add, `f11-09` → `f04-12` (M4 → M3), keeps an order `f04-12` relies on (its Why names `p6-f11-09` for `orders` and
-`ui-kit`, which stay whole); it was upstream already, through the dropped edge. `p5-milestone-reorder` AC2 owns it.
+| Change | From | To |
+|---|---|---|
+| drop | `f01-07` | `f09-04` |
+| drop | `f02-12` | `f03-09` |
+| drop | `f03-14` | `f01-04` |
+| drop | `f05-07` | `f03-15` |
+| drop | `f05-07` | `f08-04` |
+| drop | `f05-11` | `f04-11` |
+| drop | `f09-04` | `f09-06` |
+| drop | `f09-10` | `f08-07` |
+| drop | `f12-08` | `f11-01` |
+| add | `f01-06` | `f09-04` |
+| add | `f01-07` | `f09-06` |
+| add | `f02-11` | `f03-09` |
+| add | `f03-14` | `f01-06` |
+| add | `f04-12` | `f04-11` |
+| add | `f05-04` | `f03-15` |
+| add | `f05-11` | `f12-05` |
+| add | `f09-04` | `f08-07` |
+| add | `f09-10` | `f04-12` |
+| add | `f12-07` | `f11-01` |
+| add | `f12-08` | `f08-09` |
+
+Every add keeps an order the downstream card relies on (named in its text, or a still-shared entry: `composition.ts`,
+`src/worker`, `orders`, `ui-kit`, a catalogue folder); each was upstream already, through a dropped edge.
+
+## Upper-bound edges
+
+The seed's 15 edges (shared modules only `languages` or `src/app`), each judged for ADR 0011 + 0013 by `measure.py -v`:
+
+| Edge | Verdict | Why |
+|---|---|---|
+| `f03-14` → `f01-04`, `f05-07` → `f03-15`, `f05-07` → `f08-04`, `f05-11` → `f04-11` | dropped (ADR 0011 already) | the Why gives only an order on `languages` |
+| `f01-07` → `f09-04`, `f02-12` → `f03-09`, `f09-04` → `f09-06`, `f09-10` → `f08-07`, `f12-08` → `f11-01` | dropped | the Why gives only an order on `src/app` (and `languages`) |
+| `f09-03` → `f02-15` | kept | `f02-15` calls `billing.refund`, which `f09-03` builds (`CALLS`) |
+| `f03-12` → `f03-13` | kept | named in Why for `status` |
+| `f08-07` → `f08-09` | kept | named in `f08-09`'s criteria |
+| `f09-06` → `f09-07` | kept | named in a Why sentence that also gives `billing` and `orders`; its "(`src/app`, `languages`)" is a parenthesis, which the checks read as a need, as they must for "`p6-f03-12` (`status`)". Not on the 42-card chain |
+| `f04-11` → `f12-05` | kept | both still hold `languages/index.ts` (`languages`' code) |
+| `f12-07` → `f12-08` | kept | `f12-08` checks every screen, and `f12-07` builds one |
+
+`diff_up.py --upper` applies all 15 drops against §Whitelist, ADR 0013 and fails (exit 1): 70 cards lose upstream cards,
+1,296 losses on no whitelist row, through the six kept edges.
 
 ## Whitelist
 
-133 losses on 11 cards, each upstream of its card only through one dropped edge above. For every row, `measure.py` checked
-that the card does not rely on the lost card: not named in its Goal, ACs, Files to load or Out of scope, nor in a Why
-sentence that gives anything but `languages`; none of the lost card's screens (its Goal's design ids) in the card's Goal,
-ACs or Why; no "every screen" or "every public page" need; no `calls` row (`measure.py` `CALLS`); and no entry the two still
-share after the split. The f1 round 1 reviewer read all of them against the cards (then 141; the rest have reached done).
+ADR 0011 alone: 95 losses. Each row: the cards that lose the same upstream cards through the same dropped edge. For every
+pair, `measure.py` `relies` checked that the card does not rely on the lost card (§Rules).
 
 | Card | Loses | Through the dropped edge |
 |---|---|---|
-| `f03-04` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f03-05` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f03-10` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f03-11` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f03-worker-adapters` | f02-12 | `f02-12` → `f03-04` |
-| `f04-02` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f05-02` | f02-05, f02-08, f02-09, f02-10, f02-11, f02-12 | `f02-12` → `f03-04` |
-| `f01-04` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
-| `f01-05` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
-| `f04-11` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
-| `f12-01` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
-| `f04-11` | f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09 | `f11-09` → `f04-11` |
-| `f12-01` | f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09 | `f11-09` → `f04-11` |
+| f01-04, f01-05 | f02-13, f02-14, f02-15, f03-11, f03-12, f03-13, f03-14, f05-03, f05-05, f05-06, f05-07, f05-08, f05-09, f09-01, f09-03 | `f03-14` → `f01-04` |
+| f01-01, f01-02, f01-03, f02-09, f02-10, f02-11, f02-12, f02-13, f03-09, f03-15, f03-worker-adapters, f08-04, f08-05, f08-06, f09-02 | f05-03, f05-05, f05-06, f05-07 | `f05-07` → `f03-15` |
+| f04-11, f04-13, f12-01, f12-02, f12-04 | f05-11 | `f05-11` → `f04-11` |
+
+## Whitelist, ADR 0013
+
+ADR 0011 and the route split together: 149 losses.
+
+| Card | Loses | Through the dropped edge |
+|---|---|---|
+| f08-07, f08-08, f09-04, f09-05, f11-02 | f01-07 | `f01-07` → `f09-04` |
+| f01-01, f01-02, f01-03, f01-04, f01-05, f03-09 | f02-12, f05-03, f05-05, f05-06, f05-07 | `f02-12` → `f03-09` |
+| f03-12, f04-03, f04-04, f04-05, f04-06, f04-07, f04-08, f04-09, f04-10, f08-03 | f02-12 | `f02-12` → `f03-09` |
+| f01-04, f01-05 | f02-13, f02-14, f02-15, f03-11, f03-12, f03-13, f03-14, f05-08, f05-09, f09-01, f09-03 | `f03-14` → `f01-04` |
+| f02-09, f02-10, f02-11, f02-12, f02-13, f03-15, f03-worker-adapters, f08-04, f08-05, f08-06, f09-02 | f05-03, f05-05, f05-06, f05-07 | `f05-07` → `f03-15` |
+| f04-11, f04-13, f12-01, f12-02, f12-04 | f05-11 | `f05-11` → `f04-11` |
+| f09-06 | f09-04 | `f09-04` → `f09-06` |
+| f08-07, f08-08 | f09-02, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10 | `f09-10` → `f08-07` |
+| f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10 | f12-04, f12-08 | `f12-08` → `f11-01` |
+
+The last row: E's admin cards no longer wait on D's word sweep. ADR 0011 Decision 4 already covers it: each admin card
+carries its own words in both languages, and `f12-08`'s test reads the whole catalogue and every `page.tsx`, so an admin
+page is checked whichever lands first.
+
+## What still serialises
+
+The 42-card chain (`measure.py -w`): B's layout and library cards (`layout`, `render`, `library`, `ui-kit`); `f08-06 → f02-09`
+(`orders`); C's form cards (`new`, `orders`, the f02 catalogue folder and the shared screen test files); five links on
+`composition.ts` and `src/worker` (`f02-11 → f03-09 → f03-12 → f02-14 → f09-03 → f02-15`, three of them `calls` ties too);
+f03's screens, f09's `billing` line; `f12-07 → f11-01` (`ui-kit`: `f12-07` changes the font stacks, so holds it whole); f11's
+`admin` line and E's end-to-end cards. **No link is a tie through a route folder alone**, so naming route files one by one
+cannot shorten it; nor can composition per module (`-c`), `ui-kit` per component or the shared test files per feature.
 
 ## Commands
 
 ```sh
-cd projects/ebook-generator/board
-python3 -I ../prototypes/app-route-split/measure.py -v -w -d   # derives the two tables above, measures; run-output.txt
-python3 -I ../prototypes/app-route-split/diff_up.py            # checks §Edge list against §Whitelist: exit 0
-python3 -I ../prototypes/app-route-split/diff_up.py --round2   # round 2's list: exit 1 (the regression check)
+cd projects/ebook-generator/board   # E1 ran on a copy of this folder at 78f3ffb2 (git archive), so no other session moved it
+python3 -I ../prototypes/app-route-split/measure.py -v -w -d   # all rows, both lists, the verdicts, the links: run-output.txt
+python3 -I ../prototypes/app-route-split/measure.py -c         # composition per module; -s: f12-08 keeps languages whole
+python3 -I ../prototypes/app-route-split/diff_up.py            # §Edge list against §Whitelist: exit 0
+python3 -I ../prototypes/app-route-split/diff_up.py --0013     # §Edge list, ADR 0013 against its whitelist: exit 0
+python3 -I ../prototypes/app-route-split/diff_up.py --upper    # the seed's 15 drops: exit 1 (the regression check)
 ```
 
-Both `diff_up.py` runs are in [diff-output.txt](diff-output.txt), the `measure.py` run in [run-output.txt](run-output.txt).
-Flags `-a`, `-s`, `-u` give the other rows of §Results. Output is the same under any hash seed. `diff_up.py` exits 2 when
-the board has moved so that an edge of the list is gone or has a card in done: re-derive with `measure.py -v`, copy both
-tables here, and re-run. `measure.py` prints whether this README's list is still the derived one.
+Outputs: [run-output.txt](run-output.txt) (`measure.py`, identical under `PYTHONHASHSEED` 1 and 7) and
+[diff-output.txt](diff-output.txt) (the three `diff_up.py` runs). A run takes about a minute. `diff_up.py` exits 2 when the
+board has moved so that an edge of a list is gone or has a card in done: re-derive with `measure.py -v`, copy the tables
+here, and re-run. `measure.py` prints whether each README list is still the derived one.
 
 ## Rules
 
-- `languages`: per feature folder (`…/languages/catalogue/<fNN>`), plus `index.ts` for the three cards that change its
-  code; `p6-f12-08` names `index.ts`, `core` and every M1-M3 feature's folder. `src/app` and `ui-kit` stay whole in the
-  decision; `R` (each `src/app` card's route entries) is used only by the route-split rows.
-- A cross-feature edge is a candidate drop when its two cards shared only split modules and share no entry after.
-- Then, to a fixpoint, every upstream card a card loses and relies on (the checks in §Whitelist) is added back as a direct
-  edge; the adds are transitively reduced, and a drop that comes straight back is no change. What is left lost is the
-  whitelist.
-- The reliance checks read the cards' text. They can miss a tie no card writes down; `diff_up.py` makes every such loss
-  visible, row by row, for a reviewer to read.
+- `languages`: per feature folder (`…/languages/catalogue/<fNN>`), plus `index.ts` for the three cards that change its code;
+  `p6-f12-08` names `index.ts`, `core` and every A-D feature's folder (ADR 0011 Decision 4).
+- `src/app` (the route rows): each card's route folders and glue files from `measure.py` `R`, read from its criteria, Goal's
+  design ids and module-map-surface §Routes; the card's composition is `composition.ts` by file (`-c`: a file per module);
+  `p6-f12-07` and `-08` name every A-D route folder (`SWEEP`). A card that already names a narrower `src/app` path keeps it.
+- Shared test files (last row): `rendered-words.test.ts`, `helpers/conditionals.ts`, `languages.test.ts` per feature;
+  `explore.ts` and `rendered.ts` are code and stay whole.
+- **Candidate drop**: an edge whose two cards shared only split modules, share no entry after, and that the downstream card
+  does not rely on. Same-feature edges are candidates too (since `p4-a24`; the reliance checks apply to them).
+- **Reliance** (`relies`, in order): a `calls` row (`CALLS`); the upstream card named in the Goal, criteria, Files to load or
+  Out of scope; named in a Why sentence that gives a need, or a module not split — unless the sentence ties the two by order
+  only ("the card before this one on `x`", "B's last card on `x`", with no "needs", "makes", "builds", "calls" and the like
+  in what it says of that card; `ordering`, since `p4-a24`): whatever module the two still share is then the next check's;
+  one of its screens named; "every screen" in the Goal or criteria (not in an ordering sentence); "every public page"; an
+  entry the two still share after the split.
+- Then, to a fixpoint, every upstream card a card loses and relies on is added back as a direct edge; the adds are
+  transitively reduced. What is left lost is the whitelist.
+- The checks read the cards' text. They can miss a tie no card writes down; `diff_up.py` makes every such loss visible, row
+  by row, for a reviewer to read.
