@@ -62,7 +62,37 @@ with it, or erasure can still find them. Then no user's book file is left behind
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 0 items fixed.
+
+Branch `card/p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`, from origin/master `9cbfe9e`, head `abfd60c`
+(tests `25ae830`, then code `abfd60c`). `pre-review.sh`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books: all checks passed
+```
+
+Full suite (tsc, `npm test`, build) on GitHub Actions: **Success** for `abfd60c`, run https://github.com/kindimelokids/ebook-app/actions/runs/52755408675 (7m 39s).
+Locally: `test/library.test.ts` 44 pass, 0 fail (36 before the card, 8 new; red first at `25ae830`: the 8 new failed, 7 on
+`library.eraseStrayFiles is not a function`); `npx tsc --noEmit` exit 0.
+
+**Decision (owner-delegated 2026-12-30: recommended option): option (b).** Option (a) cannot cover a stray written after the
+drop: such a stray exists only because the store refused the removal, and once the book row is gone nothing keyed by `<bookId>/`
+is reached by erasure. So each stray row now keeps the book's user: `addVersion` reads the book's `user_id` in its pre-put query
+(it already read the book there), and `removeOrRecord` writes it with the key. `library` gives erasure the call
+`eraseStrayFiles(userId) → {removed}` (outside any `db.tx`, rule 9, refused inside one): it removes each recorded file of that
+user and then its row; a row whose file the store still refuses is kept, and the call throws after trying every row, so the
+erasure step runs again. Migration `003-stray-files-user.sql` adds the nullable `user_id` column (with an index) and fills it
+for rows already recorded whose book is still there (by `starts_with(blob_key, book_id || '/')`). `dropUnmade` is unchanged.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `src/modules/library/library.ts:86-91,122,132-137` (user read before the put, recorded on the stray), `:160-183` (`eraseStrayFiles`), `index.ts` export, `migrations/003-stray-files-user.sql`. Tests in `test/library.test.ts`: `:563` (a dropped book's stray row and blob are removed by the erasure of its user), `:577` (the finding's race: seal while a late save waits, the store refuses `remove`, a stray row is written, `dropUnmade` drops the book; erasure of the user leaves no row and no blob), `:608` (a stray written after the drop, by a save queued behind `dropUnmade`), `:635` (only that user's strays), `:651` (a refusal at erasure keeps the row and fails; the rerun removes it), `:665` (refused inside a `db.tx`), `:675` (migration fills the user of rows recorded before; `b-1/` does not match `b-10/`), `:693` (export). Mutant run by hand and reverted: recording `null` for the user fails `:563`, `:577`, `:608`, `:635`, `:651` | yes |
+| AC2 | Handoff log entry of 2026-12-30 below names each difference; no map, surface or account-deletion file edited | yes |
 
 ## Review
 
@@ -73,3 +103,18 @@ with it, or erasure can still find them. Then no user's book file is left behind
 
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: seeded by the closer of `p6-f02-07-per-book-payment.m2-gathered` (round 1 PASS, finding 2 verbatim, coordinator decision 2026-12-30). The code is on `card/p6-f03-02-first-version-in-library.m1-gathered` (head `537abb0`), merged by that card's closer before this card can be claimed. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): built option (b) (Pre-flight). **AC2, for the coordinator: the
+  documents no longer describe the rule as built.** (1) `architecture/module-map.md` row `library`: its call list lacks
+  `eraseStrayFiles(userId) → {removed: number}` (outside any `db.tx`; throws, keeping the rows, when the store refuses a removal),
+  and its `library_stray_files` text says the stray is "erased with the book"; it is now found by its user, also after the book
+  is dropped. (2) `architecture/module-map-surface.md` §Table and queue shapes, row `library_stray_files`: the shape gains
+  `user_id` text (nullable; null only for a row recorded before migration 003 whose book was already gone) with index
+  `library_stray_files_user`, and the rule "eraseUser and deleteBook remove each row whose key starts with one of the books'
+  `<bookId>/` ... the row has no book or user column" is no longer the whole rule: the user's erasure removes the user's rows
+  through `eraseStrayFiles(userId)`; `deleteBook`'s prefix rule still stands for one book. Its "branch head `537abb0`, in review"
+  is also stale (merged to master as `b6d3cc4`). (3) `architecture/account-deletion.md:49`, the library row: erasure takes "each
+  row whose key starts with one of the user's ... `<bookId>/`"; as built, `library.eraseUser` (feature 08's card, not built yet)
+  should call `eraseStrayFiles(userId)` so dropped books' strays go too; step 4's list of `bookIds` from `library.books` alone
+  no longer has to find them. Residual: a stray row recorded before migration 003 whose book was already dropped keeps
+  `user_id` null and no erasure finds it (none expected: milestone C is not deployed).
+
