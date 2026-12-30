@@ -4,15 +4,15 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05b-match-the-approved-course-layout round 1, 2026-12-30, findings 3-8
-claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
-claimed_at: 2026-12-30T20:32:09+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
 ---
@@ -115,3 +115,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
   (AC2, AC4-AC6 are inside `layout` and `render` and need no catalogue change; splitting them off would put two cards on
   `book.typ` and `test/render.test.ts` at once). Watch: `p6-f12-08`, `p6-f03-13`, `-14`, `-15` in `todo/` also name
   `catalogue/f03`, so the claim guard will serialise with them. Released to `todo/` for the planner.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to todo/. scope: AC1 and AC3 need new book.* keys in languages/catalogue/f03, not in modules; planner to re-cut (add the folder)
