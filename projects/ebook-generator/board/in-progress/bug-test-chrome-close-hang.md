@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: in-progress
 severity: Medium
-modules: [ebook-app/test/helpers/chrome.ts]
+modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
 milestone: side
 repo: ebook-app
@@ -84,3 +84,4 @@ Environment: local, 2026-12-30. Not yet reproduced by the filer; the AC2 test is
 
 - 2026-12-30 planner: filed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): `ebook-app/test/chrome-close.test.ts`, a new file, added to `modules:` for the regression test the criteria require (pre-review check (a): a card declares its test file). No in-progress or review card holds it or any path over it (checked 2026-12-30). No criterion changed.
