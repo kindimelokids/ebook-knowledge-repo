@@ -56,6 +56,7 @@ branch:
 ## Pre-flight
 
 - AC1: `target()` strips a link title; tests "53 AC1" (3 checks, 2 fail on the old code). AC2: one `ext` awk variable for both rules. AC3: the two weak 52 checks removed (the row checks stay). AC4: earlier-cell rule kept, stated in the `line_counts` comment; test "53 AC4". AC5: comment wrapped; board-scripts.sh 944 ok, 0 FAIL; merge-card.sh 270 ok, 0 FAIL; dry-run.sh exit 0.
+- Round 1 fixes (tests only): AC4 table now `| File | Link | Lines |`, both orders pinned; strong checks for a wrong document name (M2, folded by coordinator exception). Mutants checked on the 52/53 block: anchor-kept, bare-mangled, link-wins, right-to-left each fail at least one check. Rerun under /bin/bash: board-scripts.sh 949 ok, 0 FAIL; merge-card.sh 270 ok; dry-run.sh exit 0.
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
 
 ## Review
