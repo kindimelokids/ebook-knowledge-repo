@@ -57,7 +57,7 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 
 ## Pre-flight
 
-Checked against `factory/agents/reviewer-code.md`'s checklist and definition-of-done §Factory — a script card on 2026-12-30, 0 items fixed. Owner-delegated 2026-12-30: recommended option, for what an extra file may hold: the CLAUDE.md rule (only `@AGENTS.md`, blank lines aside), and each of the three may be absent. `.claude/rules/` is read recursively, since Claude Code loads rules from subfolders. Tests were committed first (0626bf61: 7 self-tests FAIL), then the fix (92eece5f).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and definition-of-done §Factory — a script card on 2026-12-30, 0 items fixed. Owner-delegated 2026-12-30: recommended option, for what an extra file may hold: the CLAUDE.md rule (only `@AGENTS.md`, blank lines aside), and each of the three may be absent. `.claude/rules/` is read recursively, since Claude Code loads rules from subfolders. Tests were committed first (0626bf61: 7 self-tests FAIL), then the fix (92eece5f).
 
 | AC | Evidence | Met? |
 |---|---|---|
