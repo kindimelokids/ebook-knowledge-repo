@@ -4,14 +4,14 @@ title: "Rendered check follow-ups: the shapes it misses, a KNOWN list each modul
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/helpers/tsx-hooks.ts, ebook-app/test/helpers/tsx-register.ts, ebook-app/test/conditionals.test.ts, ebook-app/test/explore.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/tsx-modules.test.ts, ebook-app/test/package-scripts.test.ts, ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f02-01-order-form.m1-gathered, p6-f02-17-local-order-makes-the-book]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-31T00:43:40+0530
+branch: card/p6-f02-01-order-form.m2-gathered
 created: 2026-12-29
 ---
 
@@ -104,3 +104,4 @@ Re-module pass 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `sr
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app`, `orders` and the shared screen test files, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules unchanged: `src/app` stays whole (ADR 0013 Decisions 3 and 5, owner-delegated: recommended option). Why gains the entry behind each edge. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` round 1 Medium 3; coordinator exception to rule 6, owner-delegated 2026-12-30: recommended option): AC5's list for `src/app` is pinned to `src/app/<route>/conditionals.known.ts` (a route folder this card holds through `src/app`), not a new root file, so neither this card nor `p6-languages-catalogue-per-feature` (AC4, the root-files test) has to stop and release whichever lands first. AC5's intent is unchanged; only the path is fixed.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
