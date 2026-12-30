@@ -47,9 +47,9 @@ extends.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Low 2: a test fails if the render start-up check runs after `databaseUrl`'s wait: a worker in local mode with no
+- [x] AC1 — Low 2: a test fails if the render start-up check runs after `databaseUrl`'s wait: a worker in local mode with no
   Typst and no Postgres on `LOCAL_PG_PORT` stops at once with the render message, not after the wait (mutant M6').
-- [ ] AC2 — Low 3: a test fails if the started worker's `render` is not the Typst adapter at the binary its settings name
+- [x] AC2 — Low 3: a test fails if the started worker's `render` is not the Typst adapter at the binary its settings name
   (mutant M10), e.g. the stub records each call it answers and the test sees `compile` and `eval` run by the stub at
   `RENDER_TYPST_PATH` with the theme font folder.
 
@@ -69,7 +69,18 @@ extends.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (the AC2 test's failure message when the binary is never run).
+
+Branch `card/p6-f03-17c-render-in-worker.m1-gathered` (tests only: `ebook-app/test/worker-render.test.ts`; no `src/` change, `stub-typst.mjs` untouched).
+`npm test`: 889 tests, 786 pass, 0 fail, 103 skipped (the skips are existing; none added). `tsc --noEmit`: clean. `npm run build` not run: no app code touched.
+`pre-review.sh`: all five checks PASS.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/worker-render.test.ts` test "AC1 (17c.m1 Low 2)": local worker, no DATABASE_URL, a port nothing listens on, no Typst; refuses with the Typst message in under 15 s and never mentions LOCAL_PG_PORT. Mutant M6' (render check moved after `databaseUrl`'s wait) run by hand: this test fails (worker still running at the 30 s bound), all else passes; reverted | yes |
+| AC2 | same file, test "AC2 (17c.m1 Low 3)": a copy of the stub that logs its arguments is the worker's RENDER_TYPST_PATH (its own sha256 passed as `engineSha256`); after `worker.render` the log holds `compile` and `eval`, each with `--font-path <the theme font folder>`. Mutant M10 (a hand-written render that never runs Typst) run by hand: this test fails; reverted | yes |
+
+AC2 needed no change to `test/helpers/stub-typst.mjs`: the test writes its own recording copy of the stub in a temp folder. Note: the start-up check only hashes the binary and does not run `--version`, so the log first shows the `compile` call.
 
 ## Review
 
