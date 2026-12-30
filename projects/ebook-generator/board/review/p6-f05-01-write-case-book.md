@@ -135,7 +135,28 @@ OK pre-review p6-f05-01-write-case-book: all checks passed
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/case-plan.ts:160-163 (and the card's Handoff log, residual risks) | The answer key is planned at 0.14 pages a chapter whenever MCQs or QnA are ordered. Page-fit measured that figure only with both ordered. The card says the error is "a page over at most", but it goes the other way: planning too many key pages leaves fewer case pages, so the book comes out short. | N=300, K=45, MCQs only: 38 chapters, so ceil(5.32) = 6 key pages are planned. If an MCQ-only key takes ≤0.10 a chapter (≤4 pages, not measured), the plan ends at N-1, which is below N to N+2, until p6-f05-09's fit adds cases. |
+| 2 | Medium | src/modules/writer/index.ts:157-160, 168-170 | When an existing case is rewritten, the writer only refuses a title that belongs to another case in the outline. It does not hold the case to its own title. "One more case" is also checked against the outline's titles, not the titles actually written. | Outline [Case 1.1, Case 1.2]. The model retitles case 0 as "Zebra", which is accepted. Then `{kind:'case', chapter:0, case:2}` returns "Zebra", also accepted. The book now has two cases with the same title, against AC2's "not used elsewhere in the book", unless generation passes the written titles back in `spec.outline`. |
+| 3 | Medium | src/modules/writer/checks.ts:195-198 | All seven parts of a case are judged as one 'running text' group at ≥50% Devanagari. This is the same rule as Course's running text, so one part written fully in English passes. | Hindi medical case, Treatment part an English dose table of about 40 of 150 words (27% Latin): accepted, and a whole part prints in English in a Hindi book. |
+| 4 | Low | src/modules/writer/schemas.ts:639 | `photoDescription` is `Text`, which may be empty, and nothing checks it. | The model returns `photoDescription: ""`: accepted, and p6-f05-09 asks `images` for a case photo with no description. |
+| 5 | Low | src/modules/generation/attempt.ts:26, 179 (outside this card's modules; note for p6-f05-09) | Since `PartRef` now includes `case` and `extras`, generation's two-way checks still type-check (`ref.kind === 'chapter' ? … : 'the back cover'`; `leftOf`), but they name every non-chapter ref wrongly. | Once p6-f05-09 passes a `{kind:'case'}` ref, a failure report calls it "the back cover"; `tsc` will not flag it. |
+
+Notes:
+- AC1-AC5 Met. Diff only `book-model`, `writer`, `test/writer-case.test.ts`; tests 061bbd7 before code 85dbfc0.
+- At 85dbfc0: `tsc` clean; writer-case 33/33, writer 96/96, book-model 27/27. Trial merge with origin/master f8c2f1e clean. CI run 52800976567: Success.
+- Course unchanged: every prompt, schema and adapter request at base 36dbfc2 and head is byte-identical (836,530 bytes).
+- `casePlan` over 797,760 inputs: never null, never over K, no empty chapter, always N or N+1 by page-fit's counts. Unmeasured constants listed (contents 0.03 a line; MCQ-only or QnA-only key; Hindi case page; general set's budgets).
+- Language checks reuse the merged code; `photoDescription` cannot reach a printed page. Retries bounded, every call metered, no key leaked. Six mutants killed.
+````
+
+Round 1 follow-ups (coordinator 2026-12-30): Low 4 folded (coordinator exception to rule 6): an empty or blank `photoDescription` is refused and asked again, test first (`e6df70b` test, `a6351e9` fix). Mediums 1-3 filed verbatim as `todo/p6-f05-01-write-case-book.m1-key-pages-by-kind`, `.m2-case-titles-held`, `.m3-per-part-language`. Low 5 noted on `todo/p6-f05-09-attempt-makes-every-type.md`.
 
 ## Handoff log
 
