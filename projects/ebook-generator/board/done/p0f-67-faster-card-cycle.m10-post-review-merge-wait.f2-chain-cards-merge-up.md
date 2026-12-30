@@ -4,7 +4,7 @@ title: Fix surviving finding — chain-cards-merge-up
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md]
 depends_on: []
 repo: knowledge-repo
@@ -125,3 +125,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 refuses split-code chain cards; AC1 (d2); AC3 scoped
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 1 PASS recorded; M1 (`--clean` at every closure, gated on `done/` not main; AC1 (h) tests,
   AC3) and L2 (`chain.sh` header named, not lines) folded into m11 (now 256 lines). Closure line added.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS; findings folded into m11
