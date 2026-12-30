@@ -133,3 +133,11 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run 52750052347 (`dd3e950`): success. Released to review/ (round 1); not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). round 1: suite changed, 59 tests fail by design; CI run 52750052347 success
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to in-progress/. round 1 FAIL: High 1 to fix, Medium 2 folded
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: round 1 FAIL (verdict on §Review). Fixed High 1; Medium 2 folded as a coordinator exception to rule 6 (it could fail a correct build; owner-delegated 2026-12-30, recommended option); Lows 3, 4 filed word for word as `todo/p6-f09-01-refund-tests.m2-gathered.md`. New app head `1b98650` (pushed). Fix table:
+
+  | Finding | Reproduced? | Change | Verified by |
+  |---|---|---|---|
+  | H1 — the crash test asserts `unfault` while `failWrites` may still be arming; a never-set `unfault` leaves the trigger in place | Yes: a scratch harness on embedded PG 17 (a stand-in fake that logs the call, then runs `onCall`; the old poll) had `unfault` null at the assert in 55 of 60 trials (its poll is 1 ms, tighter than the test's 100 ms; the reviewer measured 2 of 60) | `invariants.test.ts`: the hook sets `armed` (the arming promise) at its start; the poll waits for the call to be logged **and** `armed` set, then awaits `armed`; the `finally` awaits any arming under way and drops the fault by name (`support.ts` `faultName`, `failWrites(…, id)`, `dropFault`: `drop … if exists`) | the same harness, new form: 60 trials, 0 null asserts, the trigger present after `await armed` in 60 of 60, 0 triggers left; a never-armed name drops without an error |
+  | M2 — "oldest" undefined; `older` and `newer` tie on last tried | Yes, by reading: `refunding(newer)`'s capture nudges `older`, both re-refused at T+1m | VERIFY §Settled: oldest = earliest `created_at` of the refund row (its decision), never last tried; `capture-nudge.test.ts` fixtures an hour apart, test named for it | suite run below; tsc clean |
+
+  Run by hand (VERIFY's command): 59 tests, 0 pass, 59 fail, 19 s; the same named first messages as before (41 / 8 / 3 / 3 / 1 / 1 / 1 / 1), no import, TypeError or setup failure. `tsc --noEmit` clean; `pending-rule.sh --card` and `pre-review.sh` pass.
