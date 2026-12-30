@@ -4,7 +4,7 @@ title: "Write a children's picture book as valid content: titled parts, 1 to 3 s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-03-write-how-to-book]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-31T02:22:01+0530
 branch: card/p6-f05-05-write-picture-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -175,6 +175,8 @@ Notes:
 - Tests committed before code (71bbe45 before ebb9c33); diff inside the declared modules; no new dependency.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
@@ -192,3 +194,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to in-progress/. round 1 FAIL
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: round 1 FAIL fixed test-first (tests `7080e81`, code `df85e3a`, origin/master merged `bcf5039`): High 1, honorifics (Mr., Mrs., Ms., Dr., St., Prof., Jr., Sr.) and initials ("A.") end no sentence, the reviewer's three pages as tests; folded under the coordinator's exception to rule 6 (2026-12-31): Medium 2 (the "…" character ends a sentence, a "|" in a Devanagari book counts as a danda), Medium 3 ("Pip ran 2.5 miles. He rested. He ate." accepted at 3), Medium 4 (PLANS rows for each extra alone and N = 32 with every extra, which kill the three mutants), Low 5 (a story page with a line break is refused and asked again). Low 6 (fold `StoryRef` into `PartRef`, make module-map.md:39 true) and Low 7 (the plan lands at exactly N in 288 of 8,864 plans; the fit must handle it): no code change here, both recorded on `todo/p6-f05-09-attempt-makes-every-type.md`'s handoff log.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `bcf5039`: FAIL, 1 problem(s); the card's tests 20 pass, 1 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 2). round 1 fixes: head bcf5039, CI run 161 Success
