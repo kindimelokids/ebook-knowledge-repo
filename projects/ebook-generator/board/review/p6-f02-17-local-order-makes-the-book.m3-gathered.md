@@ -4,7 +4,7 @@ title: "Local order: the runner-wait guard proves no poll interval; a dev reload
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/jobs]
 depends_on: [p6-f02-17-local-order-makes-the-book.m2-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-30T20:33:18+0530
 branch: card/p6-f02-17-local-order-makes-the-book.m3-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-17-local-order-makes-the-book.m3-gathered — Local order: review leftovers of m2
@@ -84,6 +86,8 @@ Head `35a318f` (tests first at `695b297`), branch `card/p6-f02-17-local-order-ma
 
 - Reviewer agent: `reviewer-code`
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer of `p6-f02-17-local-order-makes-the-book.m2-gathered`, coordinator's
@@ -93,4 +97,5 @@ Head `35a318f` (tests first at `695b297`), branch `card/p6-f02-17-local-order-ma
   - AC1: the fix is in `jobs` as the finding says: one exported default the adapter and the test share, so a slower default lengthens the test's wait. The constant lives in `jobs/polling.ts`, not `index.ts`, so the adapter does not import its own barrel.
   - AC2: a "same runtime" cannot be read from code (every runtime sees one `globalThis` and has its own module copies), so the rule is by environment: only under `NODE_ENV === 'development'` (an `.env*` edit or a server-HMR recovery loads every module again) a registering copy stops all other kept compositions. Production never does. If dev also has two live runtimes (route and pages), they stop each other's composition on alternate use; the stopped copy composes anew on its next request (tested), at the cost of one `jobs` start. Not checked by hand in `next dev`: the test stands for it, with the m2 resolve hook.
   - Residual: the old `db`'s pool is still not closed (out of scope, `db`).
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). ready for review round 1; head 35a318f, CI run 52786700044 success
