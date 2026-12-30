@@ -1,0 +1,98 @@
+---
+id: p6-f03-05b-match-the-approved-course-layout.m1-gathered
+title: "Course layout follow-ups: the sample's side notes and answer-key line from layout, its line heights, extras label, bold numbers, table lead and title breaks"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts]
+depends_on: [p6-f03-05b-match-the-approved-course-layout]
+milestone: side
+repo: ebook-app
+severity: Medium
+source: review of p6-f03-05b-match-the-approved-course-layout round 1, 2026-12-30, findings 3-8
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p6-f03-05b-match-the-approved-course-layout.m1-gathered — Course layout follow-ups
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: review of `p6-f03-05b-match-the-approved-course-layout` round 1, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high),
+Mediums 3-4 and Lows 5-8, copied word for word below (`review-loop.md` §Follow-up cards). Its Mediums 1-2 were fixed on that
+card, in-loop, by the coordinator's decision.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | book.typ:328-334 (input from `layout`) | Author's gap, confirmed: the side notes for tips, quiz, Q&A and checklist ("How to use these", "Answers", "Your own words", "Next step"), the worksheet note's second sentence and the answer key's opening line are not in `RenderInput`. I checked the chapter, extras and answer-key keys in the composed JSON. Follow-up for `layout`. Not one of AC1's named departures. | Pages 7, 8, 9 and 25 (and the same pages in chapters 2-4) have no note where `sample-screen.pdf` has one, so the owner's book differs from the approved theme there. |
+| 4 | Medium | book.typ:29-30 (`span`: top-edge 0.8em, bottom-edge -0.2em) | Single-line boxes are 1em tall, so pages are denser than the sample and interior pages drift from its page map. The page count and the openers and answer key still match, so AC2 holds. This is inside `render`. | Pages 9, 14, 19 and 24 hold only the self-check table and are about 3/4 blank, where the sample's pages are full. Section 1.3 starts on page 6, not 7; the quiz and Q&A share page 8 where the sample has worksheet and quiz there. |
+| 5 | Low | book.typ:200 (input from `layout`) | Author's gap, confirmed: the extras line joins the extras headings with " · ", because the sample's short label is not in the input. | The extras line wraps onto two lines in every chapter of the contents (page 4) and on every opener; the sample has one short line ("Tips, worksheet, quiz, questions, self check"). |
+| 6 | Low | book.typ:320, 417, 452 | Author's gap, confirmed: tip numerals use the `calloutLabel` style, and the opener-list numbers and model-answer numbers are regular weight because they have no styles of their own. Belongs with `p6-f03-04-compose-course-book.m2-gathered`. | Opener lists (pages 5, 10, 15, 20) and the answer key (page 25) show "1.1" and "1." in regular weight where the sample sets them bold. |
+| 7 | Low | book.typ:339 | `lead` counts the side note's height, but the table sits in the main column beside the note, so the lead is overstated by about the note's height minus the heading's. AC3 still holds: the header repeats and no heading is left alone. | A titled worksheet table of 34 or 35 rows is split across pages 7-8, although it fits whole below its heading. The same table without a title moves whole to page 8. |
+| 8 | Low | book.typ:162-166, 370-371 | Smaller arrangement differences not named in AC1. | The cover and title-page titles use the full width ("Organise Your Home in Small / Steps") where the sample breaks after "Your". Quiz numbers run inline ("1. How long…") where the sample hangs them in their own column. |
+
+## Why these dependencies
+
+`p6-f03-05b-match-the-approved-course-layout` made the element library (`book.typ`) and the real-engine tests these findings
+are about. Findings 3 and 5 need text `layout` does not yet put in `RenderInput` (the side notes, the answer key's opening
+line, a short extras label); finding 6 needs styles of its own (`layout`'s style table). `layout`'s own tests are
+`test/layout.test.ts` (module map: `layout` row 3).
+
+## Acceptance criteria
+
+- [ ] AC1 — round 1 Medium 3, verbatim (book.typ:328-334 (input from `layout`)): "Author's gap, confirmed: the side notes for tips, quiz, Q&A and checklist ("How to use these", "Answers", "Your own words", "Next step"), the worksheet note's second sentence and the answer key's opening line are not in `RenderInput`. I checked the chapter, extras and answer-key keys in the composed JSON. Follow-up for `layout`. Not one of AC1's named departures." Concrete failure: "Pages 7, 8, 9 and 25 (and the same pages in chapters 2-4) have no note where `sample-screen.pdf` has one, so the owner's book differs from the approved theme there." A test with the real engine shows it gone.
+- [ ] AC2 — round 1 Medium 4, verbatim (book.typ:29-30 (`span`: top-edge 0.8em, bottom-edge -0.2em)): "Single-line boxes are 1em tall, so pages are denser than the sample and interior pages drift from its page map. The page count and the openers and answer key still match, so AC2 holds. This is inside `render`." Concrete failure: "Pages 9, 14, 19 and 24 hold only the self-check table and are about 3/4 blank, where the sample's pages are full. Section 1.3 starts on page 6, not 7; the quiz and Q&A share page 8 where the sample has worksheet and quiz there." A test with the real engine shows it gone.
+- [ ] AC3 — round 1 Low 5, verbatim (book.typ:200 (input from `layout`)): "Author's gap, confirmed: the extras line joins the extras headings with " · ", because the sample's short label is not in the input." Concrete failure: "The extras line wraps onto two lines in every chapter of the contents (page 4) and on every opener; the sample has one short line ("Tips, worksheet, quiz, questions, self check")." A test with the real engine shows it gone.
+- [ ] AC4 — round 1 Low 6, verbatim (book.typ:320, 417, 452): "Author's gap, confirmed: tip numerals use the `calloutLabel` style, and the opener-list numbers and model-answer numbers are regular weight because they have no styles of their own. Belongs with `p6-f03-04-compose-course-book.m2-gathered`." Concrete failure: "Opener lists (pages 5, 10, 15, 20) and the answer key (page 25) show "1.1" and "1." in regular weight where the sample sets them bold." A test with the real engine shows it gone.
+- [ ] AC5 — round 1 Low 7, verbatim (book.typ:339): "`lead` counts the side note's height, but the table sits in the main column beside the note, so the lead is overstated by about the note's height minus the heading's. AC3 still holds: the header repeats and no heading is left alone." Concrete failure: "A titled worksheet table of 34 or 35 rows is split across pages 7-8, although it fits whole below its heading. The same table without a title moves whole to page 8." A test with the real engine shows it gone.
+- [ ] AC6 — round 1 Low 8, verbatim (book.typ:162-166, 370-371): "Smaller arrangement differences not named in AC1." Concrete failure: "The cover and title-page titles use the full width ("Organise Your Home in Small / Steps") where the sample breaks after "Your". Quiz numbers run inline ("1. How long…") where the sample hangs them in their own column." A test with the real engine shows it gone.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `projects/ebook-generator/board/done/p6-f03-05b-match-the-approved-course-layout.md` §Review, §Handoff log | the findings, and what was left for `layout` |
+| `projects/ebook-generator/design/book-themes/course-workbook/sample-screen.pdf`, `sample-screen.html`, `theme.css`, `style-spec.md` | the approved notes, labels, line heights and weights |
+| `ebook-app/src/modules/layout/types.ts`, `ebook-app/src/modules/layout/templates/course.ts`, `ebook-app/src/modules/layout/themes/course.ts` | what `RenderInput` carries |
+| `ebook-app/src/modules/languages/catalogue/en.ts`, `hi.ts` (the `book.*` keys only) | fixed text in each language |
+| `ebook-app/src/modules/render/adapters/typst/book.typ`, `ebook-app/test/render.test.ts`, `ebook-app/test/layout.test.ts` | the library and its tests |
+
+The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the owner's step): `RENDER_TYPST_PATH` and
+`RENDER_FONT_DIR`. No agent downloads or installs them. New fixed text goes into the language catalogue: if that module must
+change and is not declared here, stop and release to `todo/` for the planner (implementer §Scope discipline).
+
+## Out of scope
+
+- The style-table values `p6-f03-04-compose-course-book.m2-gathered` holds (AC4 here adds styles only where a number needs a
+  weight of its own; if that card is open, coordinate through it).
+- Hindi (`p6-f03-05a-render-hindi`), print formats (feature 08).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Opus 5.5 at `high`.
+- Round 1: pending
+- Round 2: pending — fresh
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: seeded from `p6-f03-05b-match-the-approved-course-layout` round 1, findings
+  3-8 verbatim (finding 3 first), by the coordinator's instruction (milestone side). It shares `test/render.test.ts` and
+  `render` with `p6-f03-05-render-screen-pdf.m1-gathered`; the claim guard keeps the two apart. Not claimed.
