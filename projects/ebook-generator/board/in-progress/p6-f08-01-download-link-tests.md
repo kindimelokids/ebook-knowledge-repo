@@ -4,14 +4,14 @@ title: "Write failing tests for downloading a version's screen PDF through a 15-
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f08-download]
 depends_on: []
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-1f155ad0
+claimed_at: 2026-12-30T14:30:12+0530
+branch: card/p6-f08-01-download-link-tests
 created: 2026-12-29
 ---
 
@@ -89,3 +89,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f11-01-admin-gate` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f11-08` (keeps `p6-f08-04` behind the f11 cards on `src/app`); the edge to `p6-f11-01` is kept as a real test need (AC4). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): AC4's test setup only: user B and the visitor are made by this suite's own setup, not by `p6-f11-01`'s tests (coordinator decision, owner-delegated 2026-12-30: recommended option, for the owner's bulk review; the behaviour tested is unchanged). depends_on `p6-f11-01`, `p6-f11-08` → none; Files to load: the `p6-f11-01` row replaced.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: claimed.
