@@ -4,7 +4,7 @@ title: Fix surviving finding — merge-up-vs-reviewer
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-31T02:35:10+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m10-post-review-merge-wait.f1-merge-up-vs-reviewer — fix surviving finding: merge-up-vs-reviewer
@@ -109,3 +111,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   "push only between rounds", and §Design says why. The merge-up goes to `ci-scratch/<id>` during review, and `--land`
   fast-forwards `card/<id>` after a PASS. AC4 is added, with its two modules. The gain stays as m10 option A, with its
   limits stated. The chain-card finding is left to `.f2`. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 redesigned: merge-up on ci-scratch/<id> during review, --land after PASS; AC4 pins the reviewer's head and run
