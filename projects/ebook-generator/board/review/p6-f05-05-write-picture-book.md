@@ -4,7 +4,7 @@ title: "Write a children's picture book as valid content: titled parts, 1 to 3 s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-03-write-how-to-book]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-31T02:22:01+0530
 branch: card/p6-f05-05-write-picture-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-05-write-picture-book — Write a children's picture book as valid content
@@ -164,3 +166,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
   (4) Picture MCQs are asked with exactly 3 options (picture `STYLE.md` §Validator and spec checks), inside the schema's 2 to 4: a tightening, not a loosening.
   (5) A story part takes no `feedback.targetWords`: a story page is a fixed box, so its words move no page (page-fit: picture books fit by whole pages).
   (6) A picture-book profile with the checklist is refused `unsupported` (the schema's `Profile` refuses it, AC16); the two older tests that expect a picture book to be refused (`test/writer.test.ts:410`, `test/writer-how-to.test.ts:372`) use profiles with the checklist, so they pass unchanged.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). head e352cc2, CI run 149 Success; book-schema-copy fail is the 2.0 vs 1.1 copy, not this card's
