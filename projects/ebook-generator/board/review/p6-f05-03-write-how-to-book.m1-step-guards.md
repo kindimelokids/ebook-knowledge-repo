@@ -103,7 +103,25 @@ The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/9111
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/writer/checks.ts:200 | The new dash branch `\p{Nd}+\s*[-–]\s+(?![\s\p{Nd}])` now counts a suspended-hyphen quantity as a step number, which the old regex did not. This is a new false refusal of the same kind as the one this card fixed. | "2- to 3-hour cure", "1- or 2-coat finish" and "2- and 4-stroke engines" are refused with "has a number" (they were accepted at base 2282d2b). Each costs one paid re-ask. |
+| 2 | Low | test/writer-how-to.test.ts:307-320 | No test covers the `\s` in the lookahead `(?![\s\p{Nd}])`. The only titles it affects are ranges with two or more spaces after the dash. | A mutant that changes the lookahead to `(?!\p{Nd})` passes all 40 tests. In that build "5 -  10 minute rest" (two spaces) would be refused again, costing one re-ask. |
+
+Notes:
+- Light tier (8 changed source lines), reviewed at medium-or-higher effort; diff 2282d2b..76c0a01; tests first at bf2d05c; only declared modules.
+- Tests at 76c0a01, AI keys emptied: writer-how-to 40/40, writer 96/96, writer-case 38/38, generation-one-attempt 36/36, generation 65 pass, 83 skipped.
+- Mutants: AC1, AC2 and three AC3 mutants each fail 1 test. All three ACs met.
+- Old vs new regex on 33 step titles: intended changes confirmed; new false refusals are finding 1; "1 - 2x4 board cut" and "2 - 3 drops of oil" now accepted (ambiguous, not a finding).
+- Not verified: CI run 52824727019 (no `gh`); relied on the card's Pre-flight.
+````
+
+- Follow-up: Lows 1-2 filed as `p6-f05-03-write-how-to-book.m2-suspended-hyphen` (todo).
 
 ## Handoff log
 
