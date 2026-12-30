@@ -4,15 +4,15 @@ title: "worktree.sh base change: split-code-cards.md wording and factory/INDEX.m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/standards/split-code-cards.md, factory/INDEX.md]
 depends_on: [bug-worktree-stale-base]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of bug-worktree-stale-base round 1, 2026-12-30
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T19:05:32+0530
 branch: 
 created: 2026-12-30
 ---
@@ -66,3 +66,4 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from `bug-worktree-stale-base` round 1.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
