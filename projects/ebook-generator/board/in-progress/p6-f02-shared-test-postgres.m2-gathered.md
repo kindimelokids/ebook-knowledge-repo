@@ -66,7 +66,21 @@ Test first for both: commit the failing test, then the change.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Branch `card/p6-f02-shared-test-postgres.m2-gathered`, head `f035671` (tests first in `ab3d891`). Choices (owner-delegated 2026-12-30:
+recommended option): the lock is deleted last and the folder only if empty (never recursively, because a waiter's new lock may be in it);
+the test samples the folder to see the lock, so it does not depend on the order of the run folder's listing in the fix; the AC2 test samples
+`cluster.json` every 2 ms and polls for `data/` every 2 ms, and fails, instead of passing, if the first owner had served.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | New test "Low 2: while an owner deletes its run folder, the lock stays until nothing else is left in it": on `ab3d891` against the old helper it fails ("the folder was seen without its lock, with 1 sample(s) still holding cluster.json"); on `f035671` it passes. `removeOwnedRunDir` in `test/helpers/pg.ts` removes every entry but `lock`, then `lock`, then `rmdirSync` (non-recursive), used by the exit hook and the runner-gone exit. | yes |
+| AC2 | "Low 2: SIGTERM to the owner while it starts does not fail the caller" now: polls `data/` every 2 ms, asserts `cluster.json` is absent at the signal, samples `cluster.json` every 2 ms and asserts the first owner never served, asserts a second owner (not the first) wrote `cluster.json`, and that the caller's `owner` is that second owner. Mutant (signal sent only once `cluster.json` exists, run by hand, not committed): fails with "the first owner was already serving when initdb was seen"; the old test passes with that mutant. | yes |
+| Full suite | `npx tsc --noEmit` exit 0; `test/pg-shared.test.ts` 22/22 pass locally. GitHub run (tsc, npm test, build) Success on `f035671`: https://github.com/kindimelokids/ebook-app/actions/runs/52785909444 | yes |
+
+pre-review.sh (final output): `PASS (a)` files under declared modules, `PASS (b)` no relative new URL, `PASS (c)` no commit touches src/, `PASS (d)` no .only/.skip/TODO,
+`PASS (e)` tree clean, `OK pre-review ...: all checks passed`.
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
 
 ## Review
 
@@ -77,3 +91,4 @@ Test first for both: commit the failing test, then the change.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: filed from `p6-f02-shared-test-postgres.m1-gathered` round 1 findings 2 and 3.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926 (implementer): done on `card/p6-f02-shared-test-postgres.m2-gathered` (head `f035671`), `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. CI Success. Needs reviewer-code. Not merged.
