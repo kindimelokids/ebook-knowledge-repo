@@ -4,7 +4,7 @@ title: "reviewer-code.md: the light tier's load rule and the checklist item that
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/agents/reviewer-code.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T01:06:17+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m2-light-tier-module-map — reviewer-code.md: the light tier's load rule and the checklist item that needs the module map agree
@@ -85,3 +87,4 @@ A light-tier review loads no module map, yet the implementation checklist asks w
   name. "What you load" row points to the notes. AC2: `review-loop.md` light row ("the diff, the card's tests and its
   criteria") still matches, so it is unchanged. 182 lines, INDEX unchanged (no heading added).
   `factory/scripts/tests/pre-review.sh` and `any-tool.sh` run under /bin/bash 3.2.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). light-tier *Light:* notes for module-map and ADR items
