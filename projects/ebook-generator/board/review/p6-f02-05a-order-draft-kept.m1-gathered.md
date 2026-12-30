@@ -107,7 +107,22 @@ that card's §Review, plus the edge-runtime warnings that `p6-f02-migrations-pat
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1: PASS, 2026-12-31 (fresh `reviewer-code`), verbatim:
+
+  ````
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | `ebook-app/src/instrumentation.ts` (`NATIVE_FILE`, called through `setUpModules`) and `src/worker/index.ts:79` | The worker's start-up still loads `orders/orders.ts` instead of `orders/index.ts`, which breaks map rule 1 for the worker. AC2 as written cites `register` (`:105`), and `register` now goes through `orders/index.ts`, so AC2 is met. The open part is written down only in the handoff log and in the `NATIVE_FILE` doc comment. No follow-up card exists for it. | No failure today: `orders/index.ts` re-exports `setup` from `orders.ts`, so both processes run the same function. If a later card wraps or moves `setup` in `orders/index.ts`, the web process picks up the change and the worker silently does not, and the two processes' tables or guards drift apart. The root cause (the index re-exports `.tsx` screens, and the worker's Node has no `.tsx` hook) is in `src/worker` or in the orders screens' exports, and both are outside this card's `modules:`. Under `review-loop.md` §Follow-up cards this needs a follow-up card in `todo/` citing `Source: review of p6-f02-05a-order-draft-kept.m1-gathered round 1`. A line in the handoff log does not count as recording it. |
+
+  Notes:
+  - Light tier (89 changed source lines). `pre-review.sh --tests` exit 0; 17 test files pass; `tests/f03-generation/startup.test.ts` skipped as PENDING.
+  - AC1 met: `LOCAL_PG_DIR` resolves against the app folder, confirmed in the Turbopack bundle.
+  - AC2 met for `register` (test :199); the worker part needs a follow-up card (#1).
+  - AC3 met: both SIGKILL-first mutants fail their tests (spy turns SIGKILL into SIGINT; no Postgres SIGKILLed).
+  - AC4 met: no Edge Runtime warning in a hand build; dev and built app tests assert none.
+  ````
 
 ## Handoff log
 
@@ -118,3 +133,4 @@ that card's §Review, plus the edge-runtime warnings that `p6-f02-migrations-pat
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `f17640b`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb (implementer): AC1-AC4 done on `card/p6-f02-05a-order-draft-kept.m1-gathered` (app repo, head `f17640b`, base `c6cbc2b`), tests first (`78ca769`). `register` imports `db` and each setup module through its `index.ts` (`orders` included), so Next bundles them together with one `db`, and no path depends on the working folder; `LOCAL_PG_DIR` (default or relative) resolves against the app's folder. `SETUP_MODULES` now holds module names; `setUpModules` gives the worker's loader each module's file. `startApp` takes `{cwd}` and exposes `log()`. Found and not fixed (outside `modules:`): the worker (`src/worker/index.ts`, Node with no `.tsx` hook) still loads `orders/orders.ts` through `setUpModules`, because `orders/index.ts` re-exports `.tsx` screens that import `ui-kit`'s `.tsx`; the root cause (map rule 1 for the worker) needs a card on `src/worker` or the screens' exports. `tests/f03-generation/startup.test.ts` (PENDING): the worker-entry test fails the same way on master; this diff does not change it. No paid call, no SIGKILL of a Postgres, no `ipcrm`.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-8ed7bbeb'. AC1-AC4 done test-first; card tests 16/16 pass; CI full suite Success https://github.com/kindimelokids/ebook-app/actions/runs/52811095590 on f17640b
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS recorded; finding 1 (Medium) filed as `todo/p6-f02-05a-order-draft-kept.m2-worker-orders-index` (coordinator decision).
