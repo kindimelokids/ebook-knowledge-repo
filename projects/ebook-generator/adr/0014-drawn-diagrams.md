@@ -1,7 +1,7 @@
 ---
 id: 0014
 title: Draw a book's technical diagrams in code from typed data, with Typst's own shapes, never with the image model
-status: proposed
+status: accepted   # owner (amit) accepted 2026-12-31
 date: 2026-12-30
 deciders: s-Prashants-MacBook-Pro-0e0fb9a0, amit (owner-delegated 2026-12-30: recommended option)
 modules: [diagrams (proposed, new), book-model, writer, layout, render, validator, generation, images, languages]
