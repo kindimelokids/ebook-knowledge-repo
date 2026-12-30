@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
-depends_on: [p6-f11-06-owner-refund-calls]
+modules: [ebook-app/src/app/admin/overdue, ebook-app/src/app/admin/page.tsx, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f11]
+depends_on: [p6-f11-06-owner-refund-calls, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -38,6 +38,8 @@ order not yet ended after 30 minutes"). It adds `orders.notEnded(ageMinutes, {no
 
 `p6-f11-06-owner-refund-calls`: the card before this one on `src/app`, `admin` and `languages`; through it this card
 follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6-f03-12` (`generation.status`).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin/overdue`, `src/app/admin/page.tsx`; `languages` is now `catalogue/f11`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f11-06-owner-refund-calls` (`admin`, `languages/catalogue/f11`, `src/app/admin/page.tsx`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -90,3 +92,4 @@ follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Out of scope pointer: F8.13 is `p6-f08-10` (f08 plan Risk 16). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin/overdue`, `src/app/admin/page.tsx`; `catalogue/f11`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

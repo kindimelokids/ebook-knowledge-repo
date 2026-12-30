@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
-depends_on: [p6-f09-03-refund-decided-and-issued, p6-f01-07-refusals-and-sign-out]
+modules: [ebook-app/src/app/composition.ts, ebook-app/src/worker, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
+depends_on: [p6-f09-03-refund-decided-and-issued, p6-f01-06-sign-in-screens]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -37,8 +37,12 @@ sweep and the daily jobs. If it will not finish in a day, split by the drift pro
 ## Why these dependencies
 
 `p6-f09-03-refund-decided-and-issued` (the row, the entry, the answer table's non-stop rows; `billing`).
-`p6-f01-07-refusals-and-sign-out`: this card edits `src/app` and `src/worker` (the worker entry registers the schedules), and `p6-f01-07` is
-the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` it follows `p6-f02-07` (`jobs`).
+`p6-f01-06-sign-in-screens`: this card edits `src/app/composition.ts` and `src/worker` (the worker entry registers the
+schedules), and `p6-f01-06` is the card before it on both (plan Risk 9). `p6-f01-07` no longer comes first (README §Edge
+list, ADR 0013): the two shared only `src/app`, and `p6-f01-07` now holds `sign-in`, `account` and `api/auth`, which this
+card does not. Through `p6-f09-03` it follows `p6-f02-07` (`jobs`).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/composition.ts`. Where a sentence above says `src/app`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f09-03-refund-decided-and-issued` (`billing`, `src/app/composition.ts`, `src/worker`); `p6-f01-06-sign-in-screens` (`src/app/composition.ts`, `src/worker`).
 
 ## Acceptance criteria
 
@@ -98,3 +102,4 @@ the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` i
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers the refund schedules there, so `ebook-app/src/worker` is added to `modules:`; §Why corrected (`p6-f09-03`, before it, holds `src/worker` too). No criterion's behaviour changed.
 - 2026-12-30 coordinator (via s-Prashants-MacBook-Pro-f266b915): AC6 added, moved word for word from `p6-f09-03` AC5 ("two entries for one row at once send one refund (finding 3)"): its test, `p6-f09-04 invariant (AC2, …finding 3…)` in `tests/f09-refund/invariants.test.ts`, is named for this card and needs the sweep (`p6-f09-01-refund-tests` round 2, Medium 1). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/composition.ts`. depends_on: − `p6-f01-07-refusals-and-sign-out`, + `p6-f01-06-sign-in-screens` (README §Edge list, ADR 0013). Why gains the entry behind each edge. No criterion changed.

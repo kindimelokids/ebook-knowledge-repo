@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
-depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice]
+modules: [ebook-app/src/app/api/payments, ebook-app/src/app/composition.ts, ebook-app/src/worker, ebook-app/src/modules/billing, ebook-app/src/modules/languages/catalogue/f09]
+depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -42,6 +42,8 @@ The sweep and the stop are `p6-f09-04`, the owner's call `p6-f09-05`.
 worker entry registers `billing.refunds`) and `languages` (the alert's words), which `p6-f02-14` edits; through it this card
 follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the local log).
 `p6-f02-15` depends on this card once the coordinator swaps its interim gate (plan Risk 1).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/api/payments`, `src/app/composition.ts`; `languages` is now `catalogue/f09`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f09-01-refund-tests` (done); `p6-f02-14-deadlines-and-delay-notice` (`src/app/composition.ts`, `src/worker`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -109,3 +111,4 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): see `architecture/known-issues-architecture.md` §p6-f02-map-sync round 2, finding 1: the owner alert gains the reason `capture-mismatch` (a capture of another amount or currency, held `captured`), which needs its words and a key of its own, as a held capture has no refund attempt for `alert:<provider key>:<reason>`. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `billing.refunds` there, so `ebook-app/src/worker` is added to `modules:`; §Why corrected. No criterion's behaviour changed.
 - 2026-12-30 coordinator (via s-Prashants-MacBook-Pro-f266b915): AC5's clause "two entries for one row at once send one refund (finding 3)" moves to `p6-f09-04` (its AC6): its test in `tests/f09-refund/invariants.test.ts` is named for `p6-f09-04` and needs the sweep's second entry, so it cannot pass at this card's end (`p6-f09-01-refund-tests` round 2, Medium 1). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/api/payments`, `src/app/composition.ts`; `catalogue/f09`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

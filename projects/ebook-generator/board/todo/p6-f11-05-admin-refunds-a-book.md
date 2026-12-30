@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/billing, ebook-app/src/modules/languages, ebook-app/test/admin-refund-library.test.ts]
-depends_on: [p6-f11-04-orders-and-order-page, p6-f11-02-admin-refund-tests]
+modules: [ebook-app/src/app/admin/orders, ebook-app/src/app/api/admin/orders, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/billing, ebook-app/src/modules/languages/catalogue/f11, ebook-app/test/admin-refund-library.test.ts]
+depends_on: [p6-f11-04-orders-and-order-page, p6-f11-02-admin-refund-tests, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -41,6 +41,8 @@ notice's words. The provider call is `billing.refunds`' (`p6-f09-03`), after the
 `p6-f11-04-orders-and-order-page`: the order page the action sits on; the card before this one on `src/app`, `admin`,
 `orders` and `languages`, and through it after `p6-f09-10`, the last open card on `billing`. `p6-f11-02-admin-refund-tests`:
 the failing tests this card makes pass.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin/orders`, `src/app/api/admin/orders`; `languages` is now `catalogue/f11`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f11-04-orders-and-order-page` (`admin`, `languages/catalogue/f11`, `orders`, `src/app/admin/orders`); `p6-f11-02-admin-refund-tests` (no shared entry: the need above); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -110,3 +112,4 @@ the failing tests this card makes pass.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option; the coordinator re-cut that card's `modules:` to hold this file): AC2 extended with the `refunded-by-admin` mark on the book page and in My Library, moved from B's `p6-f08-05` AC4 and `p6-f08-06` AC3, since this card makes the state and both B cards are in its closure. `modules:` adds the new test file `ebook-app/test/admin-refund-library.test.ts` (no other card names it); four Files to load rows follow. Kept in AC2 so the card stays at five criteria. depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin/orders`, `src/app/api/admin/orders`; `catalogue/f11`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

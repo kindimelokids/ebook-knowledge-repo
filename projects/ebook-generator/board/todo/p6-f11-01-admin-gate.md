@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f12-08-every-word-in-english-and-hindi, p6-f01-03-owner-is-admin]
+modules: [ebook-app/src/app/admin, ebook-app/src/app/api/admin, ebook-app/src/modules/admin, ebook-app/src/modules/languages/catalogue/f11, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f01-03-owner-is-admin, p6-f12-07-titles-in-their-own-script, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -38,7 +38,9 @@ Every later admin card's route sits under the two folders this card's test walks
 
 ## Why these dependencies
 
-`p6-f12-08-every-word-in-english-and-hindi` (D) is the card before this one on `src/app` and `languages`; through it every open screen card of A to D, `p6-f01-07` (`ui-kit`, sign-in screens) and every f02, f03, f09 screen card. `p6-f01-03-owner-is-admin`: `accounts.isAdmin` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+`p6-f12-07-titles-in-their-own-script` (D) is the card before this one on `ui-kit` (it changes the font stacks); through it every open screen card of A to D, `p6-f01-07` (`ui-kit`, sign-in screens) and every f02, f03, f09 screen card. `p6-f12-08` (D, the word sweep) no longer comes first (README §Edge list, ADR 0013): it holds A-D's route and catalogue folders, none of which this card holds, and its test reads the whole catalogue and every `page.tsx`, so an admin page is checked whichever lands first (ADR 0011 Decision 4). `p6-f01-03-owner-is-admin`: `accounts.isAdmin` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin`, `src/app/api/admin`; `languages` is now `catalogue/f11`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f01-03-owner-is-admin` (no shared entry: the need above); `p6-f12-07-titles-in-their-own-script` (`ui-kit`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -97,3 +99,4 @@ Every later admin card's route sits under the two folders this card's test walks
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f09-10` → `p6-f04-11` (D's card before it on `languages`; `p6-f09-10` stays upstream). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on `p6-f04-11` → `p6-f12-08` (D's last card on `src/app`, `languages`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin`, `src/app/api/admin`; `catalogue/f11`. depends_on: − `p6-f12-08-every-word-in-english-and-hindi`, + `p6-f12-07-titles-in-their-own-script` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

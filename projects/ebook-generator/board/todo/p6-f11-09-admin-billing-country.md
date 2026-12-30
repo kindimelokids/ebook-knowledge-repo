@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages]
-depends_on: [p6-f11-08-book-cost]
+modules: [ebook-app/src/app/admin/orders, ebook-app/src/modules/admin, ebook-app/src/modules/languages/catalogue/f11]
+depends_on: [p6-f11-08-book-cost, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -38,6 +38,8 @@ users list (later), the admin reaches a user through their order.
 ## Why these dependencies
 
 `p6-f11-08-book-cost`: the card before this one on `src/app`, `admin` and `languages`; through it this card follows `p6-f09-08` (`setBillingCountry` with `by: 'admin'`) and `p6-f11-04` (the order page).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin/orders`; `languages` is now `catalogue/f11`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f11-08-book-cost` (`admin`, `languages/catalogue/f11`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -93,3 +95,4 @@ users list (later), the admin reaches a user through their order.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f09-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f12-08` (D's last card on `src/app`, `languages`); `p6-f04-11` no longer waits on this card. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on back to `p6-f11-08` only (D is upstream through `p6-f11-01`). Why restored; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin/orders`; `catalogue/f11`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

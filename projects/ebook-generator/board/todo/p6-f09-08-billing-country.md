@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/billing, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
-depends_on: [p6-f09-07-receipt]
+modules: [ebook-app/src/app/billing, ebook-app/src/app/new, ebook-app/src/app/prices, ebook-app/src/modules/billing, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f09]
+depends_on: [p6-f09-07-receipt, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -38,6 +38,8 @@ the US-dollar payment, standing in for Razorpay's PayPal route (ADR 0001 Decisio
 
 `p6-f09-07-receipt`: the card before this one on `src/app`, `billing`, `orders` and `languages`; through it this card
 follows `p6-f02-09` (the price shown), `p6-f02-11` (paying) and `p6-f09-06` (the prices page).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/billing`, `src/app/new`, `src/app/prices`; `languages` is now `catalogue/f09`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f09-07-receipt` (`billing`, `languages/catalogue/f09`, `orders`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -95,3 +97,4 @@ follows `p6-f02-09` (the price shown), `p6-f02-11` (paying) and `p6-f09-06` (the
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/billing`, `src/app/new`, `src/app/prices`; `catalogue/f09`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

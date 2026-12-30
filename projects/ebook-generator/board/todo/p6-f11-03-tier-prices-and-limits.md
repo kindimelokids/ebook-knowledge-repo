@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/catalog, ebook-app/src/modules/languages]
-depends_on: [p6-f11-01-admin-gate]
+modules: [ebook-app/src/app/admin/prices, ebook-app/src/app/api/admin/prices, ebook-app/src/app/admin/page.tsx, ebook-app/src/modules/admin, ebook-app/src/modules/catalog, ebook-app/src/modules/languages/catalogue/f11]
+depends_on: [p6-f11-01-admin-gate, p6-languages-catalogue-per-feature]
 milestone: E
 repo: ebook-app
 claimed_by:
@@ -40,6 +40,8 @@ the admin" the map names.
 
 `p6-f11-01-admin-gate`: the guard, `admin.act` and the admin routes; the card before this one on `src/app`, `admin` and
 `languages`. Through it this card follows `p6-f09-06` (the last open card on `catalog`) and `p6-f02-06`'s dated rows.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/admin/prices`, `src/app/api/admin/prices`, `src/app/admin/page.tsx`; `languages` is now `catalogue/f11`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f11-01-admin-gate` (`admin`, `languages/catalogue/f11`, `src/app/admin/page.tsx`, `src/app/admin/prices`, `src/app/api/admin/prices`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -106,3 +108,4 @@ the admin" the map names.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC5's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/admin/prices`, `src/app/api/admin/prices`, `src/app/admin/page.tsx`; `catalogue/f11`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
