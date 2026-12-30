@@ -58,7 +58,33 @@ order's page holds it whether or not the part of a failed order is ever drawn. C
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a tsc self-reference in the new test, fixed with an exported `Say` type).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f02-08-form-complete-and-pages.m2-chapter-part-reach at `3058af1` (base `c6cbc2b`), 2026-12-30: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no payment, refund, deletion, auth or migration path.
+  The card's tests (`pre-review.sh --tests`): 2 file(s), 2 pass, 0 fail: `test/conditionals.test.ts` pass, `test/rendered-words.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `SHOWN_AS` in `test/helpers/conditionals.ts` (`order.part.chapter` as `order.failed.part` draws it: "कहाँ: अध्याय \d+।"; also the six `order.stage.*`, three `order.mark.*` as a stage row, and `order.count` after a mark); used by `wasSeen` in `test/rendered-words.test.ts`; guard test "a key whose only fixed part is a short common word..." shows each pattern matches the drawn text and not "हर अध्याय में...", "आपकी किताब तैयार है" and other sentences; test first, failed (no export `SHOWN_AS`), then green | yes |
+  | AC2 | Two local mutants, restored (`git checkout`), run with `--test-name-pattern='every conditional'`: (1) `order-screen.tsx` drops the part (`failureWords(...).slice(0, 3)`): FAILS, `state === 'ended' shows "order.failed.part"` and `"order.part.chapter"`, never seen; (2) `order-words.ts` draws the back-cover words in place of the chapter part: FAILS, `"order.part.chapter"`, never seen (`order.failed.part` still seen). Baseline passes (13 of 13 in the file). | yes |
+
+  ```
+  pre-review p6-f02-08-form-complete-and-pages.m2-chapter-part-reach: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-37/p6-f02-08-form-complete-and-pages.m2-chapter-part-reach
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 2 test file(s) are this card's: test/conditionals.test.ts test/rendered-words.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/rendered-words.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no payment, refund, deletion, auth or migration path
+  OK pre-review p6-f02-08-form-complete-and-pages.m2-chapter-part-reach: all checks passed
+  ```
+<!-- pre-review.sh: end -->
+
+Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52808136708 (head `3058af1`): Success (tsc, npm test, build).
 
 ## Review
 
@@ -69,3 +95,4 @@ order's page holds it whether or not the part of a failed order is ever drawn. C
 
 - 2026-12-30 implementer: filed from the round 1 note of `p6-f02-08-form-complete-and-pages.m1-gathered` (coordinator instruction), a Low.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: pre-review at `3058af1`: OK, all checks passed; the card's tests 2 pass, 0 fail; review tier light (effort medium).
