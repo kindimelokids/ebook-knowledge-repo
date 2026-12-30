@@ -102,7 +102,22 @@ Notes:
 - AC2 test sound: 5/5 idle, 4/4 under 36 busy loops on 12 cores (33-41 s). Its failure direction is a false red, never a false green.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| (none Critical or High) | | | | |
+
+Notes:
+- Round 2 diff `f4296b1..f8a0707` touches only `test/helpers/pg.ts` and `test/pg-shared.test.ts`; tests 2212b9d before the helper f8a0707. `tsc` exit 0; `pg-shared.test.ts` 25/25. CI run 52791670544: Success on f8a0707 (1028 tests, 917 pass, 0 fail).
+- High 1 fixed. "Low 2 (AC1)" tests: head 4/4 green on 6/6 runs; old helper (recursive `rmSync`, remover ignored or used) 0/4 green on 5/5 runs each; lock-first mutant 3/4 red on 5/5 runs (the waiter's-lock test rightly stays green).
+- The `--require` preload is not vacuous: both real exit paths are logged; a `rmdirSync(..., {recursive:true})` variant makes all 4 red.
+- No production risk: `removeOwnedRunDir` lives only in `test/helpers/pg.ts`; the default remover is unchanged.
+- AC2 unchanged from round 1 (sound).
+````
 
 ## Handoff log
 
