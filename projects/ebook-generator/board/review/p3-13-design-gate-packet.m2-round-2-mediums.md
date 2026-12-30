@@ -64,7 +64,23 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 0 Low), reviewer-design, 2026-12-30
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical, High, Medium or Low findings. | - |
+
+Notes:
+- Reviewed commit 291a51e8 after `git pull --ff-only`. This is a themed-document card, so screen-state items are not applicable. I did not edit anything.
+- AC1 holds. I counted script characters in each B20 file. Direction 1 (`b20-admin-disclaimer-wording.html`) has Devanagari that reads as Hindi only (no Marathi marker), Tamil and Arabic-script Urdu, and none of the other four. Direction 2 has Marathi, Bengali, Tamil and Telugu. Direction 3 has all six languages. "Six languages" (Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada) is correct. The Urdu caption is correct too. In d1 a07 #s8, d2 #s-urdu and d3 #s-urdu the topic is Urdu text. d2's topic textarea holds "اردو میں لکھا ہوا موضوع" ("topic written in Urdu"), which is Urdu though thin. d1 draws hive.jpg left to right, as the caption says.
+- AC2 holds. d3 `#s-hindiinstr` is in a16 and holds Devanagari. `#s-hindi` is in b08 and holds Devanagari. The other d3 Hindi cells (a01, a07, a08 #s-hindi and b20 #s-progress) exist and hold Devanagari. `grep -c 'A16 (#s-hindiinstr)'` returns 1.
+- AC3 holds. The sequencing paragraph names m4, m5 and m3. The counts match the done cards: p0f-53 has 1 Medium and 4 Low, and p3-06 m2, m3 and m4 have 4/2, 5/2 and 3/1. m5-gathered's "4 findings (3 Medium, 1 Low)" matches m4's round 1. Card states are correct at the moment I read them: m4 and m5 in progress, p3-07 m3 now in review, and the rest done or todo. I did not grade that drift, as you instructed. The card says "this card: 3 Medium, 3 Low" and I did not check that split against the round-2 verdicts.
+- Housekeeping holds. compare.md is 175 lines with 7 INDEX entries for 7 headings, plus the INDEX heading itself. design/INDEX.md says 175 for compare.md.
+````
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-30. No findings.
+- Coordinator fold, 2026-12-30: `p3-05...m4-sample-coverage` and `p3-07...m3-sample-depth` went back to `todo/` as "not run: direction 2 was picked 2026-12-24 (coordinator)"; compare.md's states for both now say exactly that (checked against `board/todo/`), still 175 lines with the INDEX true.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -73,3 +89,4 @@ review_lines: 1
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro: claimed after one LOST (board busy) and a retry. compare.md refreshed; owner-delegated 2026-12-30: recommended option: the gate pass (direction 2, 2026-12-24) is stated in a note at the top, and the page is otherwise kept as the packet it was. Board states looked up 2026-12-30. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). for review
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS; coordinator fold applied to compare.md (the two not-run cards). Released to done.
