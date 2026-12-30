@@ -4,7 +4,7 @@ title: "Fix surviving findings: the page fit works on the approved course theme,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: []
 repo: ebook-app
@@ -201,3 +201,4 @@ Closure: Passed. Findings 1-5 (3 Medium, 2 Low) gathered on `p6-f03-10-attempt-m
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 1 PASS. `chain.sh --check-base` and `--may-merge` exit 0 (rule 3); chain merged by
   `merge-card.sh` (install `npm ci --offline`, suite passed) into ebook-app master at `f5f8e38`. Chain branches deleted on origin;
   HANDOFF's chain line removed. Findings 1-5 on `.m1-gathered` AC6-AC10.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to done/. Passed; chain merged at f5f8e38; findings 1-5 to .m1-gathered
