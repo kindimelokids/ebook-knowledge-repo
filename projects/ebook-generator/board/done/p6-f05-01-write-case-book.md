@@ -4,7 +4,7 @@ title: "Write a reference / case book as valid content: chapters by category, on
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-book-model-version-time]
 milestone: B
@@ -170,3 +170,4 @@ Round 1 follow-ups (coordinator 2026-12-30): Low 4 folded (coordinator exception
   **For the coordinator (map sync, not edited: `architecture/` is outside this card's modules):** module-map `book-model` row gains `casePartsOf(set)`, `caseSectionsOf(set)`, types `CaseHeadingSet`, `SectionsType`, and "`BookType` gains the case type with `p6-f05-04`"; `writer` row: the case outline is `{title, chapters: [{title, cases: [{title}]}]}` (with `title`), a case's `Written` carries `photoDescription`, an `extras` part with none ordered is `{}` with no call. `p6-f05-04` must widen `BookType` and add the case's places to `layout`'s `PLACES`; `p6-f05-09` reads `photoDescription` for the case photo and adds `photo`, as the test's `assemble` does.
   **Residual risks:** whether DeepSeek keeps the exact chapter and case counts, the line budgets and the photo sentence in English is unverified (a paid call; ADR 0004 B1-B4, G3); page-fit measured the English case page only, so the Hindi case page's room and the contents' 0.03 a line are carried over unmeasured; an answer key for MCQs alone or QnA alone is planned at the measured 0.14 a chapter for both (a page over at most, still within N to N+2). Paid calls: none. Keys: none read.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book head 85dbfc0; CI run 52800976567 Success
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; Low 4 folded
