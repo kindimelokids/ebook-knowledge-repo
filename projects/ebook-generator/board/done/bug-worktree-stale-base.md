@@ -4,7 +4,7 @@ title: "worktree.sh create branches from the main app checkout's local HEAD, whi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/worktree.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/worktree-base.sh]
 depends_on: []
 milestone: side
@@ -81,3 +81,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: implemented (f8bf493a modules, 92f9eba4 failing tests, 8d247505 fix). New branches: fetch, then `chain_main` (FACTORY_APP_MAIN, origin/HEAD, origin/main, origin/master), `--no-track`. Existing branch reused untouched. No origin: local HEAD + WARN. Failed fetch: last-fetched origin main + WARN. New output line `base <sha> (<ref>)` between the OK line and the `cd` line. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). fix 8d247505, tests 92f9eba4 (red first); worktree-base.sh, any-tool.sh, dry-run.sh green
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: round 1 PASS; M1, L4, L5 folded; M2, M3 filed as `bug-worktree-stale-base.m1-gathered`; closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; M1 L4 L5 folded
