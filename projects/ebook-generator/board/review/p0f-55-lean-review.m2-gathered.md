@@ -91,7 +91,7 @@ Finding 6 — the decision's date is the owner's words, 2026-12-27; the HANDOFF 
 | AC4 | `factory/standards/review-loop.md:247-249` (Phase 1-5; from Phase 6 on a prototype or investigation card is any other), `:259` ("any card from Phase 6 on"); enforced by `release.sh` (phase 6-8 refused, "m2 F4" checks) | Met |
 | AC5 | `review-loop.md:255-258` (every list says the same; the edit to the document the list is about, gate packet included); `reviewer-plan.md:61-63`; `plans/known-issues-plans.md:28-29` | Met |
 | AC6 | `board/HANDOFF.md:205` Lean review row (product document card, prototypes, pointer to the term, decided 2026-12-27, correction dated); `specs/SIGN-OFF.md:10-11, :123-124` (2026-12-27, correction dated) | Met |
-| AC7 | `factory/scripts/tests/fold-scope.sh` committed first (4783db16: 25 FAIL before the fix, 0 after); on the final tree: `fold-scope.sh` 34 ok, 0 failure(s); `board-scripts.sh` 910 ok, `chain.sh` 151 ok, `session-identity.sh` 67 ok, each 0 failure(s) (rerun at 1781a26c, after the rebase that brought `p0f-65`'s `lib.sh`); `gate-records.sh`, `any-tool.sh`, `known-issues-rule.sh`, `pending-rule.sh` exit 0; review-loop 300, DoD 300, known-issues-plans 300, HANDOFF 299, SIGN-OFF 196, orchestrator 97, reviewer-plan 96, INDEX 116 lines, no heading changed (INDEXes still exact) | Met |
+| AC7 | `factory/scripts/tests/fold-scope.sh` committed first (38e317a3: 25 FAIL before the fix, 0 after; corrected 2026-12-30 at close, round 1 Low 5: it said 4783db16, the hash before the rebase); on the final tree: `fold-scope.sh` 34 ok, 0 failure(s); `board-scripts.sh` 910 ok, `chain.sh` 151 ok, `session-identity.sh` 67 ok, each 0 failure(s) (rerun at 1781a26c, after the rebase that brought `p0f-65`'s `lib.sh`); `gate-records.sh`, `any-tool.sh`, `known-issues-rule.sh`, `pending-rule.sh` exit 0; review-loop 300, DoD 300, known-issues-plans 300, HANDOFF 299, SIGN-OFF 196, orchestrator 97, reviewer-plan 96, INDEX 116 lines, no heading changed (INDEXes still exact) | Met |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -99,7 +99,28 @@ Finding 6 — the decision's date is the owner's words, 2026-12-27; the HANDOFF 
 ## Review
 
 - Reviewer agent: `reviewer-code` (Opus 5.5, high)
-- Round 1: pending
+- Round 1: `reviewer-code`, fresh agent, Opus 5.5 high, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | AGENTS.md:36-37 (rule 6), vs factory/standards/review-loop.md:247-249 | The router still calls every prototype a product document, with no Phase 1-5 limit. review-loop now says that from Phase 6 on, a prototype or investigation card counts as "any other card". This file cites review-loop §Follow-up cards, so the factory gate item "every file that cites the changed text agrees" fails. AGENTS.md was outside `modules:`, and the card's handoff does not mention it. | Phase 8: an investigation card (Prototype gate in the DoD table) gets a Medium. The session follows rule 6 of the router, which every session loads, and writes the finding into `prototypes/<slug>/known-issues-*.md`. No card is filed and no later planner reads that list. This is finding 4's failure, now reached through the router. |
+| 2 | Medium | factory/standards/review-loop.md:247-249 vs factory/agents/orchestrator.md:46-48 and factory/scripts/split.sh:63 | The texts use two different tests. review-loop asks for "a Phase 1-5 card" (card phase). The orchestrator and split.sh ask for "Prototype before its code is planned" (time). They disagree on two real cards: `todo/p4-07-vercel-pdf` and `todo/p4-09-image-consistency`. Both are phase 4 Prototype cards, deferred to milestone F, "until before launch". | p4-09 runs in milestone F and passes with a Medium (say, cost per picture over the ceiling for one tier). A coordinator following orchestrator step 4 sees code already planned and files a card. Another session following review-loop sees "Phase 1-5 card, Prototype gate" and writes it into `prototypes/image-consistency/known-issues-*.md`. Milestones A-E are already planned by then, so nobody reads that list. |
+| 3 | Low | factory/scripts/release.sh:30-45; factory/INDEX.md:82; definition-of-done.md:78 | `fold_refusal` accepts anything it does not refuse. If `phase:` is missing, quoted (`"0"`, `"6"`), ends in CRLF (`fm_get` keeps `\r`, `fm_list` strips it), or is still the template's `<0-8>`, the card folds whenever its modules are not factory ones. INDEX:82 says only phase 1-5 cards fold. Module cleanup is written by hand (one `./` and trailing slashes) instead of using `lib.sh`'s `module_tidy`, so `.//factory/x` folds. A `.claude/…` module (used by p0f-54) does not count as factory. No current card is affected: all 706 have a bare numeric phase. | A factory card filed by hand from `task-card.md` with `phase: <0-8>` left as written and `modules: []` would be folded by `--folded`. The text says that cannot happen. |
+| 4 | Low | factory/agents/planner.md:40, :58; factory/skills/plan-feature/SKILL.md:36-37 | Finding 5's outcome was generalised in review-loop:255-258, reviewer-plan:61-63 and known-issues-plans:28-29. The planner's own file and the planning skill still offer only "a spec edit". | A Phase 6 build planner following planner.md step 2 finds no outcome for an entry in the plans list that needs a gate-packet edit, although the list itself tells them to make one. The planner's file and the plan's reviewer now give different answers. |
+| 5 | Low | board/review/p0f-55-lean-review.m2-gathered.md, Pre-flight AC7 row | The failing-first evidence cites `4783db16 (25 FAIL before the fix)`. That object is not in the repo: `git cat-file` reports "Not a valid object name". It is the hash from before the rebase. The real commit is 38e317a3. | Anyone checking the failing-first evidence from the card finds no such commit. I reproduced it only by working out the real commit from the log. |
+
+Notes:
+- Tests at HEAD 885c4310: `fold-scope.sh` 34 ok, `known-issues-rule.sh` 24 ok, `pending-rule.sh` 27 ok, `any-tool.sh` 137 ok. `board-scripts.sh` not run (author reports 910 ok).
+- Failing first: at 38e317a3 `fold-scope.sh` gives 25 FAIL, the same count the card reports.
+- Dry run of `fold_refusal` over all 706 cards: all 390 knowledge-repo phase 1-5 cards fold; every phase 0, 6 and 8 card is refused. No product document card is wrongly refused.
+- Documents: the HANDOFF snapshot, the Lean review row and the SIGN-OFF note match review-loop. All files within the line limit; no heading changed.
+- Before closing: the gap at `claim-protocol.md:115` still needs its follow-up card filed.
+````
+
+Closure: Passed. Low 5 fixed at close (a coordinator exception to rule 6: a one-hash record fix); Mediums 1-2, Lows 3-4 and the `claim-protocol.md:115` gap to `p0f-55-lean-review.m3-gathered`.
 
 ## Handoff log
 
@@ -111,3 +132,4 @@ Finding 6 — the decision's date is the owner's words, 2026-12-27; the HANDOFF 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: modules widened before any other edit by one new file, `factory/scripts/tests/fold-scope.sh`: AC7 needs a check in `factory/scripts/tests/`, and `board-scripts.sh` is held by `p0f-65-claim-prefix-aware-modules.m1-gathered` (in flight). A new file overlaps no card's module.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: AC1-AC7 done (see Pre-flight; choices owner-delegated 2026-12-30: recommended option). Left for a follow-up card: `claim-protocol.md:115` (outside `modules:`) does not list the new fold refusals. To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). AC1-AC7 done; to a fresh reviewer-code (and reviewer-spec's checklist)
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: round 1 PASS pasted; Low 5 fixed (hash 38e317a3, coordinator exception to rule 6); findings 1-4 and the `claim-protocol.md:115` gap filed as `todo/p0f-55-lean-review.m3-gathered`.
