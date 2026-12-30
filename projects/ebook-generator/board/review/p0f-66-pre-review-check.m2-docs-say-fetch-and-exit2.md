@@ -71,7 +71,23 @@ also in `p0f-67-faster-card-cycle.m1-index-and-claim-rows`, so this card waits f
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/INDEX.md:85 | The row says "bad use" for exit 2. The script's header (line 13) also covers a missing card, a non-worktree and a missing main branch. The row's added clause covers the chain-tip case, and the script's own header lists the rest. | None that blocks. A reader who gets exit 2 for a missing main branch finds the cause in the error message, not in the row. |
+
+Notes:
+- **Three claims.** All three agree with `pre-review.sh`. The fetch claim holds: `chain.sh --tip` runs `chain_fetch_or_die`, and the header (lines 54-56) says it fetches only on a chain card. Exit 2 holds: lines 93-98 send every `chain.sh` exit other than 0 or 3 to `bad`, which exits 2. "Full message" holds: line 97 prints the whole stderr and drops only the leading `FAIL `. Nothing is written without `--write` (lines 356-370).
+- **Wording.** "Fetches origin (the only fetch)" and "which fetches origin" are slightly broader than the code. A chain card reads only the tip's branch, and a non-chain card (`chain.sh` exit 3) is told not to fetch.
+- **Line counts.** `factory/INDEX.md` is 118 lines and `reviewer-code.md` is 193, both under 300. I counted them from the files directly. I did not run the card's two test scripts.
+- **INDEX check.** I did not verify the INDEX of `factory/INDEX.md` or `reviewer-code.md` entry by entry. I only confirmed the edits didn't touch it, and `reviewer-code.md`'s INDEX entries still match its headings.
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`, one Low), 2026-12-31. The Low and the wording note folded on this card (coordinator exception to rule 6, 2026-12-31): exit 2 names its causes (bad use, missing card or worktree or main, a chain tip it cannot name) and "fetches origin" became "fetches the chain tip's branch", in INDEX.md and reviewer-code.md. `any-tool.sh` ok under /bin/bash 3.2. Document card, no merge.
 
 ## Handoff log
 

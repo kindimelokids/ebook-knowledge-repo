@@ -36,7 +36,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 
 The rule is `standards/review-loop.md` §Review depth; this is what each tier means here. An app code card's
 tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`: run it yourself, it writes nothing
-(on a split-code chain card it runs `chain.sh --tip`, which fetches origin; exit 2 also means the tip cannot be named, and the error shows chain.sh's message: a board fault such as a dangling `parent:`, not a typo).
+(on a split-code chain card it runs `chain.sh --tip`, which fetches the chain tip's branch; exit 2 means bad use, a missing card or worktree or main branch, or a tip it can't name, and the error shows chain.sh's message: a board fault such as a dangling `parent:`, not a typo).
 
 - **Light** (effort `medium`): at most 200 changed source lines (test files not counted), no changed path,
   module or title with a word for money, deletion, access or secrets (pay, paying, unpaid, price, quote, buy,
