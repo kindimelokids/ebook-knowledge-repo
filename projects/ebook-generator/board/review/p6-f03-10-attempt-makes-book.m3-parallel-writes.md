@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and rewrite parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T01:39:25+0530
 branch: card/p6-f03-10-attempt-makes-book.m3-parallel-writes
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -131,6 +131,8 @@ Notes:
 - AC5 (8ec4a135) arithmetic checks out.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: filed from `p4-premium-attempt-time-measured` round 1 on the coordinator's instruction (owner-delegated 2026-12-30: recommended option). Not claimed.
@@ -150,3 +152,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to in-progress/. round 1 FAIL
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `bb2e13f`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: round 1 FAIL (1 High, 3 Medium, 2 Low) answered with tests only, in `bb2e13f` (`test/generation.test.ts`; no src change). High 1: a check round's rewrites 4 at a time, through `createAttempt` with a `Verify` (8 rewrites in 1 + ceil(7/4) waves, more than 1 at once). Folded on the coordinator's exception to rule 6 (2026-12-31): M2, two writes failing, a later one first in time, the attempt naming the earlier; M3, one `styleGuide` call at concurrency 4 with a slow guide; M4, `inWaves`' upper bound widened to (waves + 4) x DELAY, the lower bound kept, and each stage checked to have more calls than waves + 4; L5, `settingsFromEnv` refuses `1e3` and `0x10`. Each new test was run against the reviewer's mutant for its finding (rewrite one part at a time; the first failure in time; await-then-assign style guide; the regex removed) and failed, src restored after. L6 (a fit change's or check round's first rewrite alone: 1 + ceil((r-1)/k) waves, about 15 s more each time at r=45, k=6) accepted as stated: it is stated in the tests and `parallel.md`, not a defect in behaviour.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 2). 
