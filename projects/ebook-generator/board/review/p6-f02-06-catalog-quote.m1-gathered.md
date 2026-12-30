@@ -72,7 +72,22 @@ Full `npm test` could not be run as one command on this machine: load average 60
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical, High, Medium or Low findings. | - |
+
+Notes:
+- Implementation card, test-only diff: `git diff f96ba0a..2dc5ab3` touches only `test/catalog.test.ts` (+49 lines, 4 tests). No failing-first commit, because the code was already right; the mutant kills are accepted as the evidence.
+- `npx tsc --noEmit` exits 0. `test/catalog.test.ts` 14 of 14.
+- Mutants, applied by hand: N06, N08, N09, N11 and M05p each fail at least one of the 4 new tests.
+- Test quality: exact assertions; the USD test first asserts that the seed's INR and USD prices differ, so N09 cannot slip through. No skipped or `.only` tests, dead code or TODOs.
+- Not verified: the author's full-suite run, `pre-review.sh` and `npm run build`.
+````
 
 ## Handoff log
 
