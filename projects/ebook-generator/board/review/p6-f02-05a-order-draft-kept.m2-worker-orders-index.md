@@ -116,7 +116,24 @@ the worker's run path, stop: record it in the handoff log and release to `todo/`
 ## Review
 
 - Reviewer agent: `reviewer-code`. Author: `implementer`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app/src/modules/orders/index.ts:4; test/worker-entry.test.ts:150 | No test checks that web and worker share one `setup`, although AC1's evidence row cites one for it ("so web and worker run one `setup` ... Proven by `test/worker-entry.test.ts:150`"). That test is named "AC2, AC3" and only checks which file the worker resolved. No test is named after AC1. I ran mutant 4: `orders/index.ts` adds `export const setup = async () => { await serverSetup(); }`, which hides the `export *` setup (`index.setup === server.setup` becomes false). It passes `tsc --noEmit` and `orders-draft` + `start-up-database` (32/32). The worker test cannot catch it, because the mutant does not change what the worker resolves. | This is the exact drift AC1's finding describes. A later card wraps `setup`, `createOrders` or `eraseUser` in `orders/index.ts`. The web runs the wrapper and the worker runs `server.ts`'s, so the two processes' tables or guards drift apart, and no test fails. Only map rule 1 ("the index ... adds only screens"), checked at review, guards it. There is no failure today, so this is Medium, not High. |
+| 2 | Low | projects/ebook-generator/architecture/module-map.md:58 (row 7) | Row 7 still says the server entry is "planned, not yet built, by `p6-f02-05a-order-draft-kept.m2-worker-orders-index`". The map's own convention names a card in review by its branch head (87a0d16) and a merged card as built. The file is outside this card's `modules:`. | After the merge, a planner reading row 7 believes `orders/server.ts` does not exist. For example, the `account-closure` queue card, choosing an entry under rule 1, could schedule it or wait for it. Opening the code fixes this in a minute. **This is a follow-up:** file a Low card in todo/ (review-loop §Follow-up cards) or fold it into the next map-sync pass. It does not block this card. |
+
+Notes:
+- Tier full (xhigh) matches; pre-review.sh --tests OK at 87a0d16 on base a4733c3; 19 card test files pass; CI 52841515530 Success; tests-first e91921d.
+- Web app unchanged: server.ts holds exactly the four lines removed from index.ts; same exports, same object identities; setup() once per process; orders/* otherwise untouched.
+- Mutants: NATIVE_FILE back to orders.ts caught; .tsx export from server.ts caught; dropped eraseUser/parseForm/setup caught; unimported types uncaught as before (not a finding).
+- Recording hook only calls nextResolve; cannot mask a failure.
+````
+
+- Round 1 folds (coordinator exception to rule 6, 2026-12-31): M1 folded test-first, `test/worker-entry.test.ts` `p6-f02-05a.m2 AC1` (app commit `d2151ca`): loads `orders/index.ts` and `orders/server.ts` under the ADR 0010 hook, as the web does, and asserts `setup`, `createOrders`, `eraseUser` and `parseForm` are the same functions; it fails under the reviewer's mutant 4 (`AssertionError: orders/index.ts's setup is not orders/server.ts's`) and passes on the code. L2 folded (coordinator exception, a doc line outside `modules:` for this closure only): `architecture/module-map.md` row 7 now says the server entry is built by this card; the file stays at 300 lines; `any-tool.sh` exit 0.
 
 ## Handoff log
 
