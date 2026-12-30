@@ -4,16 +4,16 @@ title: "The Course book's screen PDF follows the approved sample's arrangement, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: A
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05-render-screen-pdf round 1, 2026-12-30, finding 3 (coordinator decision 2026-12-30)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T05:43:04+0530
+branch: card/p6-f03-05b-match-the-approved-course-layout
 created: 2026-12-30
 ---
 
@@ -91,3 +91,4 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: seeded from `p6-f03-05-render-screen-pdf` round 1, Medium 3, by the
   coordinator's decision of 2026-12-30 (a new milestone A card beside the critical path; `p6-f03-05a` depends on it). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC3 and AC4 added, `p6-f03-05` round 2 Mediums 4 and 5 verbatim (coordinator decision 2026-12-30, owner-delegated); the former AC3 is now AC5. This card is in the `p6-f03-05` chain's held scope (`render`) until `p6-f03-05-render-screen-pdf.f1-stable-tests` passes and the chain merges.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
