@@ -36,8 +36,8 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 3, ver
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a case of a Devanagari book, when its answer is checked, then each of its seven parts is judged on its own (named by its slot in the re-ask), as well as its title.
-- [ ] AC2 — The reviewer's case is refused and asked again: a Hindi medical case whose Treatment part is an English dose table of about 40 of its 150 words (27% Latin); a test in `test/writer-case.test.ts`. A Hindi part with a dose table whose drug names are Latin among Hindi text stays accepted (the rule for code-like tokens and short bracketed Latin, as Course's).
+- [x] AC1 — Given a case of a Devanagari book, when its answer is checked, then each of its seven parts is judged on its own (named by its slot in the re-ask), as well as its title.
+- [x] AC2 — The reviewer's case is refused and asked again: a Hindi medical case whose Treatment part is an English dose table of about 40 of its 150 words (27% Latin); a test in `test/writer-case.test.ts`. A Hindi part with a dose table whose drug names are Latin among Hindi text stays accepted (the rule for code-like tokens and short bracketed Latin, as Course's).
 
 ## Files to load
 
@@ -56,7 +56,41 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 3, ver
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-31, 0 items fixed.
+- Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52862859302 on head `3aa57c5`: Success (tsc, `npm test`, build). Not run locally (coordinator rule).
+- `npx tsc --noEmit` clean at `3aa57c5`; `test/writer-case.test.ts` 54/54 locally, AI keys emptied, no paid call, no key read.
+- Known local failure, not this card's: `test/book-schema-copy.test.ts` fails on this Mac (fixed by `p6-f05-12`); not in this card's test set, not touched.
+- One existing test of `p6-f05-01-write-case-book` is edited, in this card's module `test/writer-case.test.ts`: `test/writer-case.test.ts:229` asked for "running text is not in Hindi", the group this card removes; it now asks for "the complaints part is not in Hindi" (the first part, judged alone). The card is on no `tests/PENDING` line.
+- `caseGroups(written, slots)` gains its `slots` argument; it is internal to `writer` (`checks.ts`, not re-exported by `index.ts`), so no public interface changes. Course's `chapterGroups` running text is unchanged.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-01-write-case-book.m3-per-part-language at `3aa57c5` (base `7e45251`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 11 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 6 file(s), 6 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-case.test.ts:229` AC1: an English case for a Hindi book is refused naming its first part, and asked again (pass, f5ea35a); `test/writer-case.test.ts:279` m3 AC1: a Hindi ${set} case with any one part wholly in English is refused naming that part by its slot, and asked again (pass, f5ea35a); `test/writer-case.test.ts:292` m3 AC1: a case's title is still judged on its own: one more case titled in English is refused naming its title (pass, f5ea35a) | yes |
+  | AC2 | `test/writer-case.test.ts:300` m3 AC2: the reviewer's case, a Hindi medical case whose Treatment is an English dose table (about 40 of 150 words), is refused and asked again (pass, f5ea35a); `test/writer-case.test.ts:325` m3 AC2: a Hindi Treatment whose dose table names its drugs in Latin among Hindi text is accepted in one call (pass, f5ea35a) | yes |
+
+  ```
+  pre-review p6-f05-01-write-case-book.m3-per-part-language: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-01-write-case-book.m3-per-part-language
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (f5ea35a) precedes the first commit that touches src/ (3aa57c5)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 6 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 11 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-01-write-case-book.m3-per-part-language: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -67,3 +101,5 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 3, ver
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 3 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `3aa57c5`: OK, all checks passed; the card's tests 6 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m3-per-part-language` (tests `f5ea35a`, code `3aa57c5`). `caseGroups` judges the title and each of the seven parts as its own group, `<slot> part`, so the re-ask reads "the treatment part is not in Hindi: write all of it in the Devanagari script"; the slot names are those the case prompt already uses. The per-text rules (code-like tokens, short bracketed Latin after Devanagari, quotes) are Course's, unchanged. Residual risks: a part that is short (Diagnosis or Follow-up, 2 lines) is now judged alone, so a short Hindi part holding a long Latin drug name not in brackets could be refused where it passed before; each re-ask is metered and bounded (3 answers). Paid calls: none. Keys: none read. CI run 52862859302 Success.
