@@ -3,7 +3,7 @@ id: p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order
 title: "B's `f03-15` needs C's `f02-15` failed-order handler, which now follows it"
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-04-download-a-version.md, projects/ebook-generator/board/todo/p6-f08-05-book-page.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f11-05-admin-refunds-a-book.md]
 depends_on: []
 repo: knowledge-repo
@@ -258,3 +258,4 @@ p6-f02-15-failed-order-refund.md:10:milestone: C
   remove none.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). round 1 High 1 fixed (refunded-by-admin -> f11-05 AC2); M2, M3, L4 folded; next: fresh reviewer-plan round 2
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, closing): round 2 PASS. Medium 1 and Lows 2-4 filed word for word in `plans/known-issues-plans.md` under this card's section (rule 6, a product document card); none fixed on the card. Next: `.f2-f08-07-needs-notifications` (depends on this card) is claimable; the architect owes the module map's `orders` row (G3); `f08-05`/`-06`'s known-issues-f11 loading rows (R2-1) for the next session that holds them.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. Closure: Passed (round 2). Medium 1, Lows 2-4 to plans/known-issues-plans.md
