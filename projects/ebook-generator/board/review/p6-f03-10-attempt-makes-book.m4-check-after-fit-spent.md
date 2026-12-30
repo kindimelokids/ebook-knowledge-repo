@@ -130,6 +130,10 @@ Notes:
 
 - Low 1 folded by the implementer, as a coordinator exception to rule 6 (2026-12-31): a comment at `fitSpendsCh1` says both m4
   tests hang on the fit's chapter choice through `wordTargets` in fit.ts (comment only, `65b680b`).
+- Closure: Passed (round 1 `VERDICT: PASS`, one Low folded by the implementer), 2026-12-31. Merged by `merge-card.sh` as `0ec8de6` on the
+  app's master (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run
+  https://github.com/kindimelokids/ebook-app/actions/runs/52853857187 at `edc2a17`; the narrow suite was `test/generation-rewrite.test.ts`,
+  `test/generation-one-attempt.test.ts` and `test/generation.test.ts`, 220 tests, 137 pass, 0 fail, 83 skipped).
 
 ## Handoff log
 
