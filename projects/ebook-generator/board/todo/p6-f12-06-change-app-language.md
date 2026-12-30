@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f12-05-public-pages-in-my-language]
+modules: [ebook-app/src/app/account, ebook-app/src/app/api/lang, ebook-app/src/modules/accounts, ebook-app/src/modules/languages/index.ts, ebook-app/src/modules/languages/catalogue/f12, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f12-05-public-pages-in-my-language, p6-languages-catalogue-per-feature]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -40,6 +40,8 @@ their books and their books' languages do not change (feature-12 AC4, AC6). The 
 `p6-f12-05-public-pages-in-my-language` creates `POST /api/lang`, the cookie, `pickLang` and the switcher, and holds
 `src/app`, `languages`, `ui-kit` and `accounts` before this card. The `accounts_users` language column is `p6-f01-02`'s
 (AC5), the A05 page `p6-f01-07`'s, `notify` reading the language at sending `p6-f03-09`'s (AC2): all in its closure.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/account`, `src/app/api/lang`; `languages` is now `index.ts`, `catalogue/f12`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f12-05-public-pages-in-my-language` (`accounts`, `languages/catalogue/f12`, `languages/index.ts`, `src/app/api/lang`, `ui-kit`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -106,3 +108,4 @@ Known-issues lists by the rule for `app`, `accounts`, `languages`, `ui-kit` (re-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 4 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-02`, `p6-f01-07`, `p6-f03-09`, `p6-f12-05`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/account`, `src/app/api/lang`; `index.ts`, `catalogue/f12`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

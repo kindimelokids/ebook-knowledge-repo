@@ -19,12 +19,13 @@ created: 2026-12-29
 
 ## INDEX
 1. [Goal](#goal)
-2. [Acceptance criteria](#acceptance-criteria)
-3. [Files to load](#files-to-load)
-4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -32,6 +33,10 @@ Gathered from `p6-f02-01-order-form.m1-gathered` (PASS, round 2, 2026-12-29): it
 (the rows are copied word for word below), and two coordinator items: the tsx hook moves to `module.registerHooks`
 (DEP0205; ADR 0010's follow-up; `known-issues-architecture.md` §14) and `KNOWN` moves out of `test/helpers/conditionals.ts` into
 a list each module owns, so a screen card edits only its own module.
+
+## Why these dependencies
+
+Re-module pass 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` stays whole (ADR 0013 Decisions 3 and 5: AC5 puts a list for `src/app` at a path the card leaves open, so the widest entry stays; owner-delegated 2026-12-30: recommended option). The entry behind each edge it keeps, as it now stands: `p6-f02-01-order-form.m1-gathered` (done); `p6-f02-17-local-order-makes-the-book` (done).
 
 ## Acceptance criteria
 
@@ -95,3 +100,4 @@ a list each module owns, so a screen card edits only its own module.
 - 2026-12-29 coordinator (via the implementer of `p6-f02-01-order-form.m1-gathered`): seeded at that card's closure. Implementer Sonnet `high`; reviewer-code Opus `high`. `modules:` names `src/app`, `orders` and `ui-kit` besides `ebook-app/test`, because AC5 puts a list into each; the coordinator asked for `ebook-app/test` only: trim it if AC5 is cut. `package.json` is not declared: Low 8 needs only the test. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed. AC5's removal of the screen cards' `ebook-app/test` entries now reads: remove `ebook-app/test/helpers/conditionals.ts` from them, and `explore.ts`, `rendered.ts`, `rendered-words.test.ts` where the card no longer edits them.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f02-17-local-order-makes-the-book`, the last A card on `src/app`, `orders` and the shared screen test files, so this hardening runs after A on them (collision check, `plans/milestones.md` §A); its findings do not change A's behaviour. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules unchanged: `src/app` stays whole (ADR 0013 Decisions 3 and 5, owner-delegated: recommended option). Why gains the entry behind each edge. No criterion changed.

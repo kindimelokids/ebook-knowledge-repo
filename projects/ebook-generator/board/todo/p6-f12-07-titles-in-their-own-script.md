@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/messaging]
+modules: [ebook-app/src/app/account, ebook-app/src/app/api/auth, ebook-app/src/app/api/lang, ebook-app/src/app/api/library, ebook-app/src/app/api/payments, ebook-app/src/app/billing, ebook-app/src/app/blob, ebook-app/src/app/d, ebook-app/src/app/layout.tsx, ebook-app/src/app/library, ebook-app/src/app/link-refused, ebook-app/src/app/new, ebook-app/src/app/notices, ebook-app/src/app/orders, ebook-app/src/app/page-context.ts, ebook-app/src/app/page.tsx, ebook-app/src/app/pay, ebook-app/src/app/prices, ebook-app/src/app/receipts, ebook-app/src/app/sign-in, ebook-app/src/app/sign-up, ebook-app/src/app/terms, ebook-app/src/app/refused-topics, ebook-app/src/app/not-found.tsx, ebook-app/src/app/error.tsx, ebook-app/src/app/global-error.tsx, ebook-app/src/app/error-screen.tsx, ebook-app/src/app/client-lang.ts, ebook-app/src/modules/ui-kit, ebook-app/src/modules/messaging]
 depends_on: [p6-f12-06-change-app-language]
 milestone: D
 repo: ebook-app
@@ -39,6 +39,8 @@ Devanagari in them wherever it appears, and `messaging`'s emails keep a title's 
 
 `p6-f12-06-change-app-language` holds `src/app` and `ui-kit` before this card and lets a test switch a user's app
 language; `messaging` was last changed by `p6-f01-04`, in its closure, and the screens AC1 opens are all upstream.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/account`, `src/app/api/auth`, `src/app/api/lang`, `src/app/api/library`, `src/app/api/payments`, `src/app/billing`, `src/app/blob`, `src/app/d`, `src/app/layout.tsx`, `src/app/library`, `src/app/link-refused`, `src/app/new`, `src/app/notices`, `src/app/orders`, `src/app/page-context.ts`, `src/app/page.tsx`, `src/app/pay`, `src/app/prices`, `src/app/receipts`, `src/app/sign-in`, `src/app/sign-up`, `src/app/terms`, `src/app/refused-topics`, `src/app/not-found.tsx`, `src/app/error.tsx`, `src/app/global-error.tsx`, `src/app/error-screen.tsx`, `src/app/client-lang.ts`. Where a sentence above says `src/app`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f12-06-change-app-language` (`src/app/account`, `src/app/api/lang`, `ui-kit`).
 
 ## Acceptance criteria
 
@@ -97,3 +99,4 @@ Known-issues lists by the rule for `app`, `ui-kit`, `messaging` (re-run 2026-12-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-09`, `p6-f12-06`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/account`, `src/app/api/auth`, `src/app/api/lang`, `src/app/api/library`, `src/app/api/payments`, `src/app/billing`, `src/app/blob`, `src/app/d`, `src/app/layout.tsx`, `src/app/library`, `src/app/link-refused`, `src/app/new`, `src/app/notices`, `src/app/orders`, `src/app/page-context.ts`, `src/app/page.tsx`, `src/app/pay`, `src/app/prices`, `src/app/receipts`, `src/app/sign-in`, `src/app/sign-up`, `src/app/terms`, `src/app/refused-topics`, `src/app/not-found.tsx`, `src/app/error.tsx`, `src/app/global-error.tsx`, `src/app/error-screen.tsx`, `src/app/client-lang.ts`. Why gains the entry behind each edge. No criterion changed.

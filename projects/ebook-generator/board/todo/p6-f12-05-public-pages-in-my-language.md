@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/catalog]
-depends_on: [p6-f04-11-characters-show]
+modules: [ebook-app/src/app/page.tsx, ebook-app/src/app/layout.tsx, ebook-app/src/app/page-context.ts, ebook-app/src/app/api/lang, ebook-app/src/modules/languages/index.ts, ebook-app/src/modules/languages/catalogue/f12, ebook-app/src/modules/ui-kit, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/catalog]
+depends_on: [p6-f04-11-characters-show, p6-f05-11-case-and-picture-off-sale, p6-languages-catalogue-per-feature]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -38,7 +38,9 @@ switcher on every public page lists English and हिन्दी, and the one 
 
 ## Why these dependencies
 
-`p6-f04-11-characters-show` (D) is the card before this one on `languages`; through it `p6-f05-11`, `p6-f04-12` and every open screen card of A, B and C, with the last cards on `src/app`, `ui-kit`, `accounts`, `orders` and `catalog`: every public page this card reaches is built before it (plan Risk 12; f08 plan Risk 14). E's admin screens, none public, follow `p6-f12-08` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+`p6-f04-11-characters-show` (D) is the card before this one on `languages/index.ts`. `p6-f05-11-case-and-picture-off-sale` (C), the last card before this one on `orders` and `catalog`, is a direct edge now that `p6-f04-11` no longer waits on it (README §Edge list, ADR 0013). Through them `p6-f04-12` and every open screen card of A, B and C, with the last cards on `src/app`, `ui-kit`, `accounts`, `orders` and `catalog`: every public page this card reaches is built before it (plan Risk 12; f08 plan Risk 14). E's admin screens, none public, follow `p6-f12-08` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/page-context.ts`, `src/app/api/lang`; `languages` is now `index.ts`, `catalogue/f12`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f04-11-characters-show` (`languages/index.ts`); `p6-f05-11-case-and-picture-off-sale` (`catalog`, `orders`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -111,3 +113,4 @@ eleven above.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f08-10-admin-files-not-made` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f08-10` (E) → `p6-f08-07` (B's last card on `src/app` and `languages`). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on → `p6-f04-11` (D's card before it on `languages`); E's admin screens follow D. Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/page-context.ts`, `src/app/api/lang`; `index.ts`, `catalogue/f12`. depends_on: + `p6-f05-11-case-and-picture-off-sale` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
