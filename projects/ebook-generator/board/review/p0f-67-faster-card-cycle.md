@@ -196,7 +196,24 @@ Notes:
   Mediums 4 and 5 and Low 6 are follow-up cards (review-loop.md §Follow-up cards), each with its finding word for word:
   `p0f-67-faster-card-cycle.m2-light-tier-module-map`, `.m3-measure-the-cycle`, `.m4-merge-refusal-tests`.
 
-- Round 2: pending
+- Round 2: FAIL, 2026-12-30 (a fresh `reviewer-code`, Opus 5.5 high): 2 High, 2 Medium.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/pre-review.sh:241 (`XHIGH_RE`) | Round 1 High 1 is not fully fixed: a risky card can still come out light. The money words match `pay`, `pays` and `paid`, but not `paying`. They also miss this project's own money words `price`, `quote`, `unpaid`, `buy` and `credits`. Meanwhile `src/modules/orders` holds "quote, pay, refund" (module-map.md:173), plus the local-mode guard that stops a book being made unpaid (`orders.ts:256-257`), and orders is not an always-full module. | The real todo card `p6-f02-09-price-shown-and-held` sets the price the user is charged. Its title is "See the order's per-book price before paying, held while the order is unchanged", with modules `src/app/new`, `languages/catalogue/f02` and `src/modules/orders`. I ran the real `pre-review.sh` on a scratch app clone with a 5-line change to `orders.ts` and `new/actions.ts`. It printed `REVIEW light (effort medium): ... no payment, deletion, auth, admin, secret or migration word or module`. AC4 says a payment path is reviewed full at `xhigh`. A medium-effort light review of the held price is exactly the case AC4 rules out. `p6-f02-10` ("before paying") is light too. |
+| 2 | High | factory/standards/definition-of-done.md:59-60 vs factory/scripts/split.sh:33 and release.sh:301 | Round 1 High 3 is fixed only for a round-1 PASS. The fix added "after a round-2 PASS it is a split". But `split.sh` refuses unless the round's verdict is FAIL, and `release.sh <id> in-progress` refuses a third round. review-loop.md:119 and implementer.md:67 say "the fix goes back to review as a new round", with no exception for round 2. | Take a card with a round-2 PASS (like this one). `release.sh X done --merge` exits 5 because main moved after the CI run. The documented split is refused ("the verdict of this round ... is not a FAIL"), and going back to in-progress is refused ("no third round"). That leaves two ways out. One is `release.sh X done` without `--merge`: the card is done and its branch is unmerged. The other is to fix `card/X` and run `merge-card.sh X` directly: unreviewed code reaches main, the exact failure in round 1 High 3. |
+| 3 | Medium | factory/scripts/merge-card.sh:73; definition-of-done.md:51-53 | Only `release.sh` makes a narrower suite need a CI run. `merge-card.sh --suite '<cmd>'` still merges with any suite and no CI or `--tested` check. DoD says "Run `merge-card.sh <id>`, or `release.sh --merge`", and then that `--suite` needs `--ci`, a flag `merge-card.sh` rejects. Chain cards must use `merge-card.sh` directly. At least 6 done cards' closures record exactly `merge-card.sh --suite <narrow>`. This is Medium, not High: the head's full-suite CI run before review is now required, so what is left is only drift from main. | `merge-card.sh X --suite 'npx tsc --noEmit'` merges and pushes a merge result whose full suite never ran. A test broken by the card combined with main's newer commits is first seen when CI turns master red. |
+| 4 | Medium | factory/scripts/lib.sh:343-403 (`app_tests_reaching`) | Imports are followed only through files under `test/` and `tests/`. A test that reaches the module through another source file is not found. | For `src/modules/orders`, `test/library-download-local.test.ts` imports `src/app/composition.ts`, which imports `../modules/orders/index.ts`. It is not selected. The branch's CI run before review would catch it, hence Medium. |
+
+Notes:
+- Round 1 High 2 (`release.sh` path) resolved: `--suite` needs `--ci`; one `/commit/<sha>` equal to `card/<id>`; `Status Success`; head contains main; `--tested` rechecked on retries; closure names the suite actually run. Parser checked on real run page 52800912147.
+- Round 1 High 3 selection part resolved: helper imports followed however deep; `src/modules/orders` selects 14 including the four named; documents require a Success CI run on the head before review. The "fix after PASS" rule holds for round 1 only (#2).
+- `tests/pre-review.sh` 222 ok; `tests/merge-card.sh` 231 ok under bash 3.2. board-scripts.sh not run.
+- Not verified: a live `release.sh --merge --ci`; #2 is from reading the scripts.
+````
 
 ## Handoff log
 
