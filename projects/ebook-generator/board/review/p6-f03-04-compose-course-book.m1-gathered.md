@@ -4,7 +4,7 @@ title: "Course layout follow-ups: the map's compose row takes pictures, a conten
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/test/layout.test.ts]
 depends_on: [p6-f03-04-compose-course-book, p6-f03-04-compose-course-book.m2-gathered]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-30T21:20:08+0530
 branch: card/p6-f03-04-compose-course-book.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-04-compose-course-book.m1-gathered — Course layout follow-ups
@@ -127,3 +129,4 @@ Why Course now composes more (recorded per the brief): the contents need a row f
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, closing; coordinator decision, owner-delegated): round 2 (PASS) findings 1, 4 and 5 appended word for word as AC4-AC6; now depends on `.m2-gathered`, which also holds `layout`.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (implementer): AC2-AC6 done on the branch; AC1 is a module-map row in the knowledge repo, outside this card's modules, left to the architect via the coordinator; AC3 closed by the recorded alternative; `render` not touched, and it does not yet draw the new extras row from the entry field.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). 
