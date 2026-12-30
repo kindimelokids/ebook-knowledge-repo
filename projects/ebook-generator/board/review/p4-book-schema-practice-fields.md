@@ -4,7 +4,7 @@ title: "Book schema: practice counts per book, exam formats with marks, worked e
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema-notes.md]
 depends_on: [p2-q4-practice-mix-by-type.f1-book-schema-practice]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-31T01:13:01+0530
 branch: 
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p4-book-schema-practice-fields — Book schema: practice counts per book, exam formats with marks, worked examples, worksheet answers
@@ -113,3 +115,4 @@ After this card the `book-model` planning card can copy one reviewed schema into
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: created by the spec-writer of
   `p2-q4-practice-mix-by-type.f1-book-schema-practice` (its §Changes other files need's book-schema row).
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). schema 2.0 written and validated; awaiting reviewer-architecture round 1
