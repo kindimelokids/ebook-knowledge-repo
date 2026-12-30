@@ -135,7 +135,28 @@ VERDICT: FAIL
 Notes: Reviewed `d05d0e83` (12 files) against `73c794f8`/`7bae7a92`, the cards `f02-15`, `f03-15`, `f08-04`/`-05`/`-06`, `f11-05`, plans 02/03/08, milestones.md, known-issues-plans.md and module-map.md, plus ebook-app origin/master (`library.dropUnmade` and its `has-version` answer exist; `orders` has three states). I measured with my own script over todo, in-progress, review and blocked, with overlap by whole path segment. Direct backward edges 0 → 0, cards waiting on a later milestone 0 → 0, no cycle. Chains are B 10, C 33, D 38, E 51 and 155 cards are open, at all three refs. `f02-15` reaches `f03-15`: True. The closures of `f08-04`/`-05`/`-06` hold no C, D or E card. This commit adds 0 collision pairs and no `depends_on` or `modules:` changed. Coverage holds: the old `f03-15` AC3/AC4 clauses are all in `f02-15` AC2, which still has 5 criteria. The suites dropped from `f08-04`/`-06` AC1 are run by their own cards when they land. My class sweep over B's Goal, Why and criteria agrees with the author's hit list apart from my own false positives (`f03-01`, `f03-05` vs `05a`). Stale text outside this card's modules is the parent's known-issues finding 4: `f05-09`'s Out of scope says `f04-05` is "done before this card".
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-plan`; graded neither round 1 of this card nor either round of the parent)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p6-f08-05-book-page.md:68; board/todo/p6-f08-06-my-library-list.md:68 | The fix moved known-issues-f11 §4 finding 4 (the `refunded-by-admin` mark on earlier screens) to `p6-f11-05` AC2, and feature-08 plan's accounting row (f11 §4 f4) now says so. But each B card's known-issues-f11 loading row still says "§4 finding 4 is AC4" (f08-05) and "§4 finding 4 is AC3" (f08-06). | An f08-05 implementer loads known-issues-f11 §4. The card's Files to load says the admin-refunded mark is its AC4, while AC4 and Out of scope say it is E's. The criteria win, so nothing in E gets built in B, but the card contradicts itself and the plan's accounting. Its code reviewer may also look for finding 4 under AC4. |
+| 2 | Low | plans/feature-11-admin.md:35 (phase-table row 4, `p6-f11-05`) | The row's modules column has no `test/admin-refund-library.test.ts`, and its coverage column has no feature-08 AC6 / D7. The author's log says so, and the file is outside this card's `modules:`, but neither G3 nor any other known-issues row records it. | Someone reading feature-11's plan to size or re-order `f11-05` misses the book-page and My Library work now in its AC2, and the module it declares. |
+| 3 | Low | the review card:116 (Pre-flight, AC2 evidence) | The Pre-flight row says "`grep -c refunded-by-admin` over B's todo cards' criteria: 0". I count 1: f08-05 AC4's pointer "`refunded-by-admin` comes with E's `p6-f11-05`". The round-2 log line (:224-225) states this correctly. | Someone who re-runs the stated check gets 1, not 0, and may think the fix was incomplete. |
+| 4 | Low | plans/feature-08-library.md:219 (Risk 13) | Risk 13 still ends "(…, for the coordinator)", which reads as an open hand-off. It was resolved by moving the clause into `f11-05` AC2. | Someone may raise the `refunded-by-admin` hand-off again as open. |
+
+Notes: I reviewed 4154b529 (8 files) against a484588f, plus the current HEAD.
+- High 1: I grepped every todo B card's criteria for `refunded-by-admin`, `#s-refunded`, `adminRefund` and D7. The only hit in criteria is f08-05 AC4's pointer, which is not a need. Both Goals and both Out of scope sections point to f11-05. f08-05's A12 loading row dropped `#s-refunded`. f11-05 reaches f08-05 and f08-06: True, True.
+- M2: plan row 6, Risk 13, f08-05's Goal and AC4 all name f08-05 as `listFor`'s builder, and the 2026-12-29 log lines are marked superseded. The module map's row and f02-11's log are outside `modules:` and recorded in G3, now Medium. f02-11 reaches f08-05, so its pay tests find `listFor` built.
+- M3: G2 and milestones.md §B now describe the double listing and that no refund is made until C. L4: the 467/468 note is in milestones.md and the log.
+- Nothing new broke. My own script over todo, in-progress, review and blocked (155 open cards) matches the author at a484588f, 4154b529 and HEAD: no cycle, 0 cards waiting on a later milestone, 0 direct later-milestone edges, 467 collision pairs, 0 added and 0 removed by `comm`. Only f11-05 overlaps `ebook-app/test/admin-refund-library.test.ts`. f11-05 still has 5 criteria. milestones.md is 295 lines, known-issues-plans.md 281.
+- The class sweep holds: the remaining B hits on C, D or E ids are mentions, `.f2`'s scope, or prefix false positives (`f03-01…m1` subcards, `f03-08…m1`, `f03-05a`).
+- Not verified: whether f11-05, already `xhigh` refund code, still fits one day with the two screen marks added. I have no concrete failure, so this is not a finding; the orchestrator may judge.
+````
+
+Closure: Passed. Medium 1 and Lows 2-4 to `plans/known-issues-plans.md` §p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order (rows R2-1 to R2-4).
 
 ## Handoff log
 
@@ -236,3 +257,4 @@ p6-f02-15-failed-order-refund.md:10:milestone: C
   467 since another session's `c370db5c` (`f03-05b…m1-gathered` × `f04-02` ordered); this card's own diffs add and
   remove none.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). round 1 High 1 fixed (refunded-by-admin -> f11-05 AC2); M2, M3, L4 folded; next: fresh reviewer-plan round 2
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, closing): round 2 PASS. Medium 1 and Lows 2-4 filed word for word in `plans/known-issues-plans.md` under this card's section (rule 6, a product document card); none fixed on the card. Next: `.f2-f08-07-needs-notifications` (depends on this card) is claimable; the architect owes the module map's `orders` row (G3); `f08-05`/`-06`'s known-issues-f11 loading rows (R2-1) for the next session that holds them.
