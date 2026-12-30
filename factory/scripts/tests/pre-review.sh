@@ -311,9 +311,9 @@ rm "$W/dirty.txt"
 
 echo "== p0f-67 AC1 (t): only the card's tests run =="
 # The runner stands for the app's test command: it logs each file it is given, and fails a
-# file that says FAILME. FACTORY_CARD_TESTS gets the file's path appended.
+# file that says FAILME. --runner '<command>' gets the file's path appended.
 printf '#!/bin/sh\necho "$1" >> "%s/ran"\n! grep -q FAILME "$1"\n' "$TMP" > "$TMP/runner"; chmod +x "$TMP/runner"
-export FACTORY_CARD_TESTS="$TMP/runner"
+RUNNER="$TMP/runner"
 ran() { [ -f "$TMP/ran" ] && grep -qx -- "$1" "$TMP/ran"; }
 nothing_ran() { [ ! -s "$TMP/ran" ]; }
 branch t-good
@@ -324,7 +324,7 @@ rm -f "$TMP/ran"
 check "AC1 without --tests: exits 0"                   exits 0 "$A" pre-review pt "$W"
 check "AC1 ... lists the card's tests"                 says "TESTS (t)"
 check "AC1 ... and runs none of them"                  nothing_ran
-check "AC1 --tests: exits 0"                           exits 0 "$A" pre-review pt "$W" --tests
+check "AC1 --tests: exits 0"                           exits 0 "$A" pre-review pt "$W" --tests --runner "$RUNNER"
 check "AC1 ... a changed test file runs"               ran test/mod/new.test.ts
 check "AC1 ... a test under a declared module runs"    ran test/mod/old.test.ts
 check "AC1 ... a test that imports a declared module runs" ran test/reach.test.ts
@@ -338,7 +338,7 @@ check "AC1 ... a non-test file is never run"           bash -c '! grep -q helper
 branch t-fail
 printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
-check "AC1 a failing test of the card: exits 1"        exits 1 "$A" pre-review pt "$W" --tests
+check "AC1 a failing test of the card: exits 1"        exits 1 "$A" pre-review pt "$W" --tests --runner "$RUNNER"
 check "AC1 ... names it"                               says "FAIL (t) test/mod/new.test.ts"
 
 echo "== p0f-67 AC2: the AC table is written from the run =="
@@ -347,7 +347,7 @@ printf '%s\n' "test('AC1 — the words show', () => {});" "it('AC2 (error) refus
   "it('AC12 is another criterion', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
 TC="$(git -C "$W" rev-parse --short HEAD~1)"; HC="$(git -C "$W" rev-parse --short HEAD)"
-run "$A" pre-review pt "$W" --tests || true
+run "$A" pre-review pt "$W" --tests --runner "$RUNNER" || true
 check "AC2 the table's header"                         says "| AC | Evidence (file:line or command) | Met? |"
 check "AC2 AC1: its test, file:line, passed, and the commit that added it" says "| AC1 | \`test/mod/new.test.ts:1\` AC1 — the words show (pass, $TC) | yes |"
 check "AC2 AC2: found by its id, though more follows it" says "| AC2 | \`test/mod/new.test.ts:2\`"
@@ -360,30 +360,30 @@ branch t-own
 printf '%s\n' "test('AC1 — the card\\'s words show', () => {});" "test('p6-f99-01 AC2: it refuses', () => {});" \
   "test('AC2 — another card in the same file', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
-run "$A" pre-review p6-f99-01-words "$W" --tests || true
+run "$A" pre-review p6-f99-01-words "$W" --tests --runner "$RUNNER" || true
 check "AC2 a name with an escaped quote is read whole"  says "AC1 — the card's words show (pass,"
 check "AC2 a name with the card's short id is evidence" says "\`test/mod/new.test.ts:2\` p6-f99-01 AC2: it refuses"
 check "  ... and then only such names"                  silent "test/mod/new.test.ts:3"
 branch t-fail2
 printf '%s\n' "test('AC1 — the words show', () => {}); // FAILME" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
-run "$A" pre-review pt "$W" --tests || true
+run "$A" pre-review pt "$W" --tests --runner "$RUNNER" || true
 check "AC2 a failing test is never ticked"             says "(fail, "
 check "  its row says no"                              bash -c 'grep -F "| AC1 |" "$1/out" | grep -q "| no |$"' _ "$TMP"
 CARD="$A/$BOARD_REL/in-progress/pt.md"
 branch t-good3
 printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
 put src/mod/a.ts 'export const a = 1;'; commit "implement"
-check "AC2 --write: exits 0"                           exits 0 "$A" pre-review pt "$W" --write
+check "AC2 --write: exits 0"                           exits 0 "$A" pre-review pt "$W" --write --runner "$RUNNER"
 check "AC2 ... the table is in the card's Pre-flight"  bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -qF "| AC1 | \`test/mod/new.test.ts:1\`"' _ "$CARD"
 check "AC2 ... with the pre-review output"             bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -q "OK pre-review pt"' _ "$CARD"
 check "AC2 ... and a handoff line"                     bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "pre-review at"' _ "$CARD"
 check "AC2 ... the checklist line is left to the author" grep -q '^- \[ \] Checked against the checklist' "$CARD"
 check "AC2 ... and nothing release.sh takes for a pre-flight" bash -c '! grep -q "^Pre-flight:" "$1"' _ "$CARD"
-run "$A" pre-review pt "$W" --write || true
+run "$A" pre-review pt "$W" --write --runner "$RUNNER" || true
 check "AC2 a second --write replaces the block"        test "$(grep -c 'pre-review.sh: begin' "$CARD")" = 1
 check "AC2 ... the card's other text is kept"          grep -q 'AC3 — Given a phone' "$CARD"
-check "AC2 --write on a card in review/: exits 2"      exits 2 "$A" pre-review pt-review "$W" --write
+check "AC2 --write on a card in review/: exits 2"      exits 2 "$A" pre-review pt-review "$W" --write --runner "$RUNNER"
 check "AC2 the board checkout is not committed by it"  test -n "$(git -C "$A" status --porcelain)"
 git -C "$A" checkout -q -- "$BOARD_REL"
 
@@ -440,10 +440,11 @@ check "AC4 the limit in the script is the one review-loop.md states" bash -c '
   n="$(sed -n "s/^LIGHT_MAX_LINES=\([0-9]*\).*/\1/p" "$1/scripts/pre-review.sh")"
   [ -n "$n" ] && grep -q "$n changed source lines" "$1/standards/review-loop.md" && grep -q "$n changed source lines" "$1/agents/reviewer-code.md"' _ "$FACTORY_DIR"
 check "AC4 review-loop.md names the tiers"             bash -c 'grep -q "^## Review depth" "$1" && grep -q "light" "$1" && grep -q "xhigh" "$1"' _ "$FACTORY_DIR/standards/review-loop.md"
-unset FACTORY_CARD_TESTS
 
 echo "== bad use =="
 check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope
+check "--runner with no command: exits 2"              exits 2 "$A" pre-review pr "$W" --tests --runner
+check "  ... or an empty one: exits 2"                 exits 2 "$A" pre-review pr "$W" --tests --runner ''
 check "no such card: exits 2"                          exits 2 "$A" pre-review no-such-card "$W"
 check "not a git worktree: exits 2"                    exits 2 "$A" pre-review pr "$TMP"
 check "one argument: exits 2"                          exits 2 "$A" pre-review pr

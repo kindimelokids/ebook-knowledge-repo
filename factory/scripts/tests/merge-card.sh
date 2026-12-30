@@ -5,7 +5,7 @@
 # Usage: factory/scripts/tests/merge-card.sh      exit 0 = all passed
 
 source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
-unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_RACES FACTORY_MERGE_JITTER FACTORY_MERGE_RESULT
+unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_RACES FACTORY_MERGE_JITTER
 
 make_card in-progress c1 repo=ebook-app </dev/null
 # p0f-67 AC3: cards in review/ that release.sh --merge closes, or refuses to
@@ -366,14 +366,13 @@ mkapp
 check "p0f-67 AC1 without the breaking test the same suite passes: exit 0" code 0 c1 --suite "$TMP/fullsuite.sh"
 
 # --- p0f-67 AC3: merge, record and release in one command ---------------------------------------
-export FACTORY_MERGE_RESULT="$TMP/result"
 mkapp; mksuite 0; rm -f "$TMP/result"
-check "p0f-67 AC3 FACTORY_MERGE_RESULT: exit 0"        code 0 c1 --suite "$SUITE"
+check "p0f-67 AC3 --result <file>: exit 0"            code 0 c1 --suite "$SUITE" --result "$TMP/result"
 check "  it holds the merge commit pushed and main"   equal "$(cat "$TMP/result" 2>/dev/null)" "$(origin_master) master"
 MERGED="$(origin_master)"; rm -f "$TMP/result"
-check "  already merged: exit 0"                      code 0 c1 --suite "$SUITE"
+check "  already merged: exit 0"                      code 0 c1 --suite "$SUITE" --result "$TMP/result"
 check "  it holds the merge commit that brought it in" equal "$(cat "$TMP/result" 2>/dev/null)" "$MERGED master"
-unset FACTORY_MERGE_RESULT
+check "p0f-67 AC3 --result with no file: exit 1"      code 1 c1 --result
 
 # mkcard <id>: a branch card/<id> on origin and in the app repo, adding <id>.txt to master's tip
 mkcard() {
