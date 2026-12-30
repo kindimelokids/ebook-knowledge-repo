@@ -4,14 +4,14 @@ title: "Ask for the author name on the order form, keep it with the draft, and r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/new, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f08-12-download-the-pdf-locally]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-30T07:28:39+0530
+branch: card/p6-f02-18-author-name-on-the-form
 created: 2026-12-30
 ---
 
@@ -90,3 +90,4 @@ the field is tested on the form and the draft alone.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30:
   recommended option): seeded for milestone A, beside the path, so `p6-f02-17` (step 5) stays the size it was. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 3: AC2 keeps only "starts empty"; the account's name stays `p6-f01-06` AC3's. Finding 2: AC3 is tested through `goOn`.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
