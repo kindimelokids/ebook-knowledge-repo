@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -164,3 +164,4 @@ rather than parked. This card is closed; the work proceeds.
 See standards/review-loop.md#depth-guard. On a code card the chain's passed scope stays off main until the `risk-` card passes.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL (High 1), accepted at depth 2: `split.sh --accept` filed `risk-006-operator-pseudocode-heads`, filled in and listed under HANDOFF Known gaps. No new Medium or Low. AC2 unticked. Closed unmerged: branch head 9c37d57 kept, the chain tip. This session claims the risk card next.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to done/. round 2 accepted at depth 2
