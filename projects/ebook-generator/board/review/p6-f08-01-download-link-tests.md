@@ -88,7 +88,22 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `test-writer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`). High 1 fixed for round 2; no Medium or Low.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | tests/f08-download/link.test.ts:98 (used at :117) | The "real token with its last character changed" fixture gives a different result from run to run. A 43-character base64url token carries 2 unused bits in its last character. When the random real token ends in `A` (1 run in 16), the fixture becomes `…B`, and `Buffer.from(bad, 'base64url')` decodes to the same 32 bytes as the real token. VERIFY.md §Settled interfaces and `support.ts` `tokenHashForms` (:275) both allow `token_hash` to be the SHA-256 of the token's 32 decoded bytes. | p6-f08-04 hashes the decoded bytes, which the suite allows. In about 1 run in 16 (measured: 1268 of 20,000 random tokens), `GET /d/<…B>` finds the real link's row and answers 302 to `/blob/library/…`. `refusedReason` then fails with "expected /link-refused, got /blob/library/…". The implementer most likely sees 24 of 24 pass and merges, and from then on `npm test` fails intermittently for every later card. If the intent is to refuse non-canonical encodings instead, the suite only checks that in 1 run of 16 and no criterion asks for it. Either way, the same implementation gets a different result on each run. |
+
+Notes:
+- Suite run by hand on a trial merge onto origin/master c969741: 24 tests, 0 pass, 24 fail. 22 fail with "POST /api/library/download (the 15-minute link) is not implemented yet: src/app/api/library/download/route.ts does not exist", 2 with "library does not export download(...)". No import or setup errors.
+- The four fixed choices are sound for p6-f08-04: the route files, `library.download`, the clock (mocked `Date`, T0 in 2027) and the store wiring.
+- Coverage: every criterion has its tests. The 900 s boundary is checked at 898.999, 899, 899.999, 900, 900.001 and 901 s.
+- The `tests/PENDING` line is correct; the diff touches only the two declared modules and is a single test-only commit. `tsc --noEmit` exits 0.
+- `npm test` on the trial merge: every failure is environmental (Postgres shared memory, Chrome did not start) and in files this diff does not touch.
+````
 
 ## Handoff log
 
