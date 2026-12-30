@@ -121,7 +121,8 @@ VERDICT: PASS
 Notes: Scope: app 0df2f74 and 93e4570 (test/render.test.ts only) and knowledge 64469baa (the map); only declared modules. AC3: a2, a3, a6 and a8 each end in a named failure, with 0 stand-ins left; a run killed from outside is gone within 2 s; the ps guard cannot reach unrelated processes. AC4: a5 killed. AC2: clip tracking is correct and not vacuous (62 of 93 runs below the edge), and m15 is killed. AC1: the map rows match origin/master. Real Typst: 49/49 alone, and 49/49 in each of 3 copies at once. Trial merge onto 20b166c (already up to date): 668 tests, 647 pass, 0 fail, 21 skip; tsc 0; build 0.
 ````
 
-- Round 2: pending — fresh
+- Round 2: not needed (round 1 passed)
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `eabbdb5` on the app's master (suite 668: 647 pass, 21 skip, 0 fail). Lows 1-2 filed as `p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered`.
 
 ## Handoff log
 
@@ -133,3 +134,4 @@ Notes: Scope: app 0df2f74 and 93e4570 (test/render.test.ts only) and knowledge 6
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-30 implementer (session of claim s-Prashants-MacBook-Pro-a20c58c3): built all four ACs, AC3 first; released to review. AC3: each test in `render.test.ts` is bounded by `node:test`'s `timeout` (60 s; real-engine tests 180 s). `afterEach` SIGKILLs only the stand-in pids that the test's stand-ins wrote, and only while `ps` shows the pid still runs that stand-in's script. If the file's process or a hanging stand-in finds its parent gone, it exits. AC4: `timeoutMs` 3 600 000 with the hand limit. AC2: `pageMarks` keeps each run's clip box (W/W* then a path end). AC1 by the architect role: map rows only. `npm test`'s spawnSync still has no timeout (package.json, not this card's module); the per-test bounds make that moot for this file.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). all four ACs built; full suite, tsc, build green; real Typst 49/49, three copies at once
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS pasted; Lows 1-2 into `p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered`; merged as eabbdb5; closed.
