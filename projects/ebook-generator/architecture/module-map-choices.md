@@ -6,7 +6,7 @@
 
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
-2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (`languages` amended by ADR 0011 once accepted)
+2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (`languages` per feature by ADR 0011, accepted; `src/app` per route by ADR 0013, pending the owner)
 3. [A23-A27: the second map sync](#a23-a27-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, `orders.draft`, or `catalog`'s page span
 4. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
@@ -64,14 +64,21 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   module owns is held apart from a parallel card only when each card names it; one name for the folder is simpler.
   Would change: a piece of glue that decides something (a rule, a price, a refusal) moves into its module.
 - **A22, amended by [ADR 0011](../adr/0011-app-route-split.md)** (`p4-a22-app-route-split`, narrowed by
-  `p4-a22-languages-only`, 2026-12-29; **takes effect when ADR 0011 is accepted**, and a card is re-moduled only once
-  `p0f-65-claim-prefix-aware-modules` is done; until both, every card keeps `languages` whole). `src/app` stays whole as
-  the bullet above says. `languages` is held per feature: a card names `…/languages/catalogue/<fNN>` for its words
-  (`index.ts` too for `languages`' code), and `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features'
-  folders; `ui-kit` stays whole. Beat, measured on `depends_on` with each variant's exact edge list (ADR 0011 E1, E5):
-  keeping A22 (52-card chain; 28 among M1-M3 cards); `src/app` per route folder (52 alone, 47 with this split: no gain,
-  42 cards to re-module); `ui-kit` per component (47 with `src/app` whole); this split: 47 (25 among M1-M3).
-  Would change: `p0f-65` rejected.
+  `p4-a22-languages-only`, 2026-12-29; **accepted by the owner 2026-12-30**; `p0f-65-claim-prefix-aware-modules` has
+  landed; `p5-a22-remodule-screens` re-modules the cards). `languages` is held per feature: a card names
+  `…/languages/catalogue/<fNN>` for its words (`index.ts` too for `languages`' code), and `p6-f12-08` names `index.ts`,
+  `catalogue/core` and the A-D features' folders; `ui-kit` stays whole. Measured again on the milestone A-F board
+  (`p4-a24`, README §Results): chains to finish B, C, D, E 9/33/38/51 today, 7/29/33/46 with this split.
+  Would change: `p0f-65` reverted.
+- **A22, amended by [ADR 0013](../adr/0013-app-route-split-per-route.md)** (`p4-a24-app-route-split-remeasured`,
+  2026-12-30; **ADR 0013 pending the owner**; until accepted, `src/app` stays whole as the first bullet says). A card
+  names the route folders it edits (`ebook-app/src/app/new`; `admin/<area>`, `api/<area>`, `api/admin/<area>`) and each
+  root file by path (`layout.tsx`, `page.tsx`, the glue, `composition.ts`, `ai.ts`, `local-ai.ts`); `src/app` whole only
+  for a change under every route; `p6-f12-07` and `-08` name A-D's route folders; a route a card did not name is a
+  stop-and-release. Beat (ADR 0013 E1): `src/app` whole (7/29/33/46, against 7/26/30/42); every file named, composition
+  per module, route groups per feature, `ui-kit` per component and shared test files per feature (no gain: 42 each).
+  Would change: fewer than 3 cards gained on E at the re-module pass, or more than 2 of the first 10 re-moduled route
+  cards stopping for an unnamed `src/app` path.
 
 ## A23-A27: the second map sync
 

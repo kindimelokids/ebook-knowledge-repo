@@ -8,7 +8,7 @@
 | 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 299 |
 | 2 | [module-map-surface.md](module-map-surface.md) | You send a notice, read a setting, write a route or a command, or need a table's or queue's columns: what the Phase 5 plans fixed beside the map | 89 |
 | 3 | [module-map-gaps.md](module-map-gaps.md) | You supersede an ADR the map extends, or build a call the map marks open (moved out of the map by `p5-10`) | 46 |
-| 3a | [module-map-choices.md](module-map-choices.md) | A map row cites "A<n>", or you change a boundary one of the author's choices set (moved out of the map by `p6-f02-map-sync`) | 175 |
+| 3a | [module-map-choices.md](module-map-choices.md) | A map row cites "A<n>", or you change a boundary one of the author's choices set (moved out of the map by `p6-f02-map-sync`) | 182 |
 | 4 | [account-deletion.md](account-deletion.md) | You build F1's deletion, add a table, prefix or queue, or write the restore runbook | 285 |
 | 5 | [deletion-payments.md](deletion-payments.md) | You build `billing`'s provider events, `orders`' payment handler, the restore of payments, or mandate cancels around a deletion | 227 |
 | 6 | [provider-calls.md](provider-calls.md) | You build any call to the payment provider: refunds and their queue, a refused refund's retry, the owner's close, debits, mandate cancels | 274 |
