@@ -63,7 +63,7 @@ gates, does not ask for it. This card closes both. `reviewer-code.md` is held by
 
 ## Pre-flight
 
-Checked against `factory/agents/reviewer-code.md`'s factory-script checklist and `reviewer-spec.md` for the agent file, 2026-12-30. Self-tests were committed first (a8d16cd0, 14 red against stubs), then the checks.
+- [x] Checked against `factory/agents/reviewer-code.md`'s factory-script checklist and `reviewer-spec.md` for the agent file on 2026-12-30, 1 item fixed (the wording of two reviewer-code.md items). Self-tests were committed first (19bf3a74, 14 red against stubs), then the checks.
 
 | AC | Evidence | Met? |
 |---|---|---|
@@ -86,4 +86,4 @@ Other scripts: `any-tool.sh`, `known-issues-rule.sh`, `gate-records.sh` exit 0. 
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: seeded from round 1 findings 3 and 4 of `p0f-63-test-first-branches-merge-with-implementer` (the script check AC5 asked for, and the reviewer-code.md checklists). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: AC4-AC6 added from round 2 findings 1-3 of `p0f-63-test-first-branches-merge-with-implementer` (PASS), on the coordinator's instruction.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
-- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: self-tests first (a8d16cd0), then the checks; `reviewer-code.md` items added. Found: app master has TWO lines naming a done card, not one (`tests/f02-pay` names `p6-f02-07-per-book-payment` too). Both are in `LEFTOVERS` (owner-delegated 2026-12-30: recommended option: ship the check green with an explicit two-pair exemption, not edit the app, since the card's modules exclude `tests/PENDING`), and card `...f1-clean-pending-leftovers` is filed. Card `...f2-done-id-rule-and-index-row` is filed for `implementer.md`, `definition-of-done.md` and `factory/INDEX.md`, which AC4/AC5's fix text names and this card's modules do not include. Releasing to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: self-tests first (19bf3a74), then the checks; `reviewer-code.md` items added. Found: app master has TWO lines naming a done card, not one (`tests/f02-pay` names `p6-f02-07-per-book-payment` too). Both are in `LEFTOVERS` (owner-delegated 2026-12-30: recommended option: ship the check green with an explicit two-pair exemption, not edit the app, since the card's modules exclude `tests/PENDING`), and card `...f1-clean-pending-leftovers` is filed. Card `...f2-done-id-rule-and-index-row` is filed for `implementer.md`, `definition-of-done.md` and `factory/INDEX.md`, which AC4/AC5's fix text names and this card's modules do not include. Releasing to review.
