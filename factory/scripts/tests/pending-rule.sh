@@ -87,10 +87,11 @@ EOP
 }
 
 fail=0
-# app_fetch <app repo>: fetch origin without a prompt or a stall (no passphrase, no host-key question)
+# app_fetch <app repo>: fetch origin without a prompt or a stall (no passphrase, no host-key question),
+# keeping the repo's own ssh command ($GIT_SSH_COMMAND, else core.sshCommand, else ssh)
 app_fetch() {
-  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh} -o BatchMode=yes -o ConnectTimeout=20" \
-    git -C "$1" fetch -q origin
+  local ssh="${GIT_SSH_COMMAND:-$(git -C "$1" config core.sshCommand || echo ssh)}"
+  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="$ssh -o BatchMode=yes -o ConnectTimeout=20" git -C "$1" fetch -q origin
 }
 # expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
 # defect line matches the ERE, so a self-test passes only for the defect it plants.
@@ -231,6 +232,19 @@ seen="$(cat "$T/ssh-seen" 2>/dev/null)"
 want=no; case "$seen" in ("prompt=0 args="*BatchMode=yes*ConnectTimeout=*) want=yes ;; esac
 expect "self-test: the app fetch runs with prompts off and ssh in batch mode" \
   "$([ "$want" = yes ] || echo "ssh saw: ${seen:-nothing}")" none
+
+# a repo's own core.sshCommand must survive: the stub is the repo's ssh, and it must see its own options and ours
+printf '#!/bin/sh\necho "prompt=$GIT_TERMINAL_PROMPT args=$*" > "%s/ssh-seen2"\nexit 1\n' "$T" > "$T/ssh-cfg"; chmod +x "$T/ssh-cfg"
+git -C "$A" config core.sshCommand "$T/ssh-cfg -i mykey -o IdentitiesOnly=yes"
+( unset GIT_SSH_COMMAND; app_fetch "$A" > /dev/null 2>&1 )
+seen="$(cat "$T/ssh-seen2" 2>/dev/null)"
+want=no; case "$seen" in ("prompt=0 args=-i mykey -o IdentitiesOnly=yes "*BatchMode=yes*ConnectTimeout=*) want=yes ;; esac
+expect "self-test: the app fetch keeps the repo's core.sshCommand and its options" \
+  "$([ "$want" = yes ] || echo "ssh saw: ${seen:-nothing}")" none
+git -C "$A" config --unset core.sshCommand
+# the real path goes through app_fetch, not a bare git fetch
+bare="$(grep -c -E 'git -C "\$APP"[[:space:]]+fetch' "$0")"; via="$(grep -c 'app_fetch "\$APP"' "$0")"
+expect "the real path fetches through app_fetch, never a bare git fetch"        "$([ "$bare" = 0 ] && [ "$via" -ge 1 ] || echo "bare fetches: $bare, app_fetch calls: $via")" none
 
 # --- the real board and app --------------------------------------------------------
 expect "LEFTOVERS is empty: no tests/PENDING line is exempt from (b)"            "$LEFTOVERS" none

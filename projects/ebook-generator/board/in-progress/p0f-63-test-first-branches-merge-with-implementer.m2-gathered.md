@@ -45,7 +45,9 @@ Its Lows 3-6 are here, verbatim. It depends on the `.f1` card, which also holds 
 | Path | Why |
 |---|---|
 | `factory/scripts/tests/pending-rule.sh` | AC2, AC3 |
-| `factory/agents/test-writer.md` §Never | AC4 |
+| `factory/agents/test-writer.md` §Never | R1 High 1 | `app_fetch` builds its ssh from `$GIT_SSH_COMMAND`, else the repo's `core.sshCommand`, else `ssh`, plus BatchMode/ConnectTimeout; a self-test with a `core.sshCommand` stub sees its own options and ours (failed first); against the real app the "could not fetch" note is gone | yes |
+| R1 Low 2 | self-test that the real path calls `app_fetch` and no bare `git -C "$APP" fetch` remains; mutant M6 now fails it | yes |
+| AC4 |
 | `factory/agents/implementer.md` §Method 5, §Never (as `.f2` leaves them) | the wording to match |
 
 ## Out of scope
@@ -88,5 +90,6 @@ Notes:
 
 - 2026-12-30 coordinator: seeded from round 1 Lows 3-6 of `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (PASS). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: round 1 FAIL (High 1, Low 2) fixed; pending-rule.sh, any-tool.sh, tests/pre-review.sh (0 failures) green under /bin/bash 3.2.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to in-progress/. round 1 FAIL
