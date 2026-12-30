@@ -4,7 +4,7 @@ title: "Module map: a module whose index re-exports .tsx screens may have one .t
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f02-05a-order-draft-kept.m1-gathered]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T00:46:05+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule — Map rule for a .tsx-free server entry
@@ -84,3 +86,4 @@ can import it without breaking rule 1.
   in-progress or review card holds `module-map.md` at creation. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851 (architect): module-map.md rule 1 (one `.tsx`-free `server.ts` per module whose index re-exports `.tsx` screens; only Node-only processes with no `.tsx` hook import it), rule 10 (index under `node --test` with ADR 0010's hook; `server.ts` under plain `node`), `orders` row (its entries, planned by the m2 card) and the header provenance line. 300 lines; no fact dropped; ADR 0010 needs no change. Ready for review.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). rule 1, rule 10 and orders row amended for orders/server.ts; map at 300 lines
