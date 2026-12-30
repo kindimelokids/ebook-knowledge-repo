@@ -51,7 +51,7 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 ## Acceptance criteria
 
-- [x] AC1 — feature-05 AC19 is rewritten with the owner's answers 1 and 2, as testable counts and formats per type.
+- [ ] AC1 — feature-05 AC19 is rewritten with the owner's answers 1 and 2, as testable counts and formats per type. (Schema and `book-model` rows → `p2-q4-practice-mix-by-type.f1-book-schema-practice`.)
 - [x] AC2 — Worked examples per owner answer 3 are an AC, with their parts named so `p2-q2`'s solver can check them.
 - [x] AC3 — The worksheet per owner answer 4; every practice item has its answer in the key (feature-05 AC20 kept).
 - [x] AC4 — Layout text printed in every chapter regardless of content (the repeated tip box, the self-check prompt) is
