@@ -4,7 +4,7 @@ title: "review-loop.md and fix-card.md name the reviewer: field that split.sh no
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/review-loop.md, factory/templates/fix-card.md]
 depends_on: [bug-split-sh-reviewer-field]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-77b1158a
 claimed_at: 2026-12-31T01:36:57+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # bug-split-sh-reviewer-field.m1-docs-three-places — the docs name the new card's reviewer: field
@@ -66,3 +68,4 @@ still name two places, so an author can fix two and leave the field wrong.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer of bug-split-sh-reviewer-field): filed. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). 
