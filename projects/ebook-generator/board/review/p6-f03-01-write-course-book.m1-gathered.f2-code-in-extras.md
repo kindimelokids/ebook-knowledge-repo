@@ -156,3 +156,16 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: Critical 1, Highs 2-3 to fix; Medium 4, Low 5 to a follow-up card
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 FAIL fixed as above (Critical 1, Highs 2-3); Medium 4 and Low 5 to `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.m1-gathered`. Scoped to `extras.worksheet` and `extras.mcqs` only (the coordinator's words), not tips, Q&A or checklist. Known limits: a Python `for x in y:` or `if x is y:` header counts its words (a few letters); a lone keyword-like English option (`set`, `pass`, `list`) counts as code; English in string literals and comments is counted (Medium 4, follow-up card). Released to review/ for round 2; not merged (the chain merges at this card's closure).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 Critical 1, Highs 2-3 fixed; 451 tests green locally; check-base ok
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| colon-lines-and-property-reads | `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
