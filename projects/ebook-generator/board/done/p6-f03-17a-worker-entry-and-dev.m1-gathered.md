@@ -4,7 +4,7 @@ title: "Worker entry follow-ups: settings read before the database, the runner's
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
@@ -137,3 +137,4 @@ Notes:
 - 2026-12-30 implementer: tests in `8ff9757`, comment fix `84ada3e`; CI run 52786257047 Success; pre-review passed; released to review. No merge.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). worker-entry follow-ups: tests for AC1-AC5, comment fix; CI Success
 - Closure: Passed (round 1 `VERDICT: PASS`, two Lows), 2026-12-30. Lows 1-2 folded (coordinator exception to rule 6). Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `a7e123f` on the app's master, branch head `6dd7ab2`. coordinator 2026-12-30: narrow merge suite (`npx tsc --noEmit` and `test/worker-entry.test.ts`, 23 of 23); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52790454265 (`6dd7ab2`, Success).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; Lows folded
