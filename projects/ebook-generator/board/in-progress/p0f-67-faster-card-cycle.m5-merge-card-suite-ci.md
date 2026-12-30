@@ -4,7 +4,7 @@ title: "merge-card.sh --suite narrows the merge suite only with the branch head'
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-67-faster-card-cycle round 2, finding 3, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T00:12:05+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m5-merge-card-suite-ci — merge-card.sh --suite narrows the merge suite only with the branch head's passing CI run, as release.sh does
@@ -77,3 +77,4 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, at its round-2 split; owner-delegated 2026-12-30:
   recommended option): filed from the round 2 review. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
