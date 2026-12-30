@@ -4,7 +4,7 @@ title: "Plan whose name is on the book: an author name from the order to cover.a
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/INDEX.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f02-18-author-name-on-the-form.md, projects/ebook-generator/board/todo/p6-f02-17-local-order-makes-the-book.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-12-order-record.md, projects/ebook-generator/board/todo/p6-f01-02-google-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f08-12-download-the-pdf-locally.m1-gathered.md, projects/ebook-generator/board/todo/p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered.md, projects/ebook-generator/specs/features/known-issues-f01.md, projects/ebook-generator/specs/features/known-issues-f02.md]
 depends_on: []
 milestone: A
@@ -135,3 +135,4 @@ to `specs/features/known-issues-f02.md` §6; 6 and 10 to `plans/known-issues-pla
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). planning done; pre-flight and plan on the card
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: round 1 PASS; findings 1-3, 7, 9, 11 fixed in the loop (coordinator
   decision), 4, 5, 6, 8, 10 filed verbatim; `modules:` adds `known-issues-f01.md`, `known-issues-f02.md`. Closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 1 VERDICT: PASS
