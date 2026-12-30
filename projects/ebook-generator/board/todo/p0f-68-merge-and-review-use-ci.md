@@ -47,6 +47,8 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
 - [ ] AC4 — the reading recipe in `ebook-app/.github/README-ci.md` is linked from `implementer.md` and `reviewer-code.md`, not copied.
 - [ ] AC5 — `bash factory/scripts/tests/merge-card.sh` and `any-tool.sh` pass. The Pre-flight lists every `.sh` file under `factory/scripts/tests/` by name, with its result.
 
+- [ ] AC6 — the unauthenticated GitHub API allows 60 calls an hour per IP, shared by every agent on the Mac. A reviewer already hit "API rate limit exceeded" on 2026-12-30. The CI gate and the documented recipe must stay within that budget: poll at most every 3 minutes, read `X-RateLimit-Remaining`, and on exhaustion wait until `X-RateLimit-Reset` instead of failing. A test stubs a 403 rate-limit answer and shows the wait.
+
 ## Files to load
 
 - `factory/scripts/merge-card.sh`, `factory/scripts/tests/merge-card.sh`
