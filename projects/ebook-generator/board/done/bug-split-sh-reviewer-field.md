@@ -5,7 +5,7 @@ phase: 8
 agent: implementer
 reviewer: reviewer-code
 milestone: side
-status: review
+status: done
 severity: Medium    # per standards/severity-rubric.md
 modules: [factory/scripts/split.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
@@ -120,3 +120,4 @@ Notes:
   session-identity 67/0, fold-scope 34/0, pending-rule 27/0, worktree-base 26/0, known-issues-rule 24/0,
   gate-records 1/0, dry-run 0 unexpected steps.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). split.sh takes the parent's reviewer: field into all three places; tests first; board-scripts 941/1 (unrelated 17 AC1 timing flake, 0 on rerun)
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; 1 follow-up
