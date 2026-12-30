@@ -74,7 +74,22 @@ Noted: the old reach check matched across readings; per reading, `form.make.stan
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `src/modules/orders/form-model.ts:117` (`wholeDigits`, called by `asKept`) | The new regex `/^(-?)0*(\d+)$/` backtracks in quadratic time. `0*` and `\d+` overlap, so a long run of zeros followed by a non-digit takes O(n²) steps. The old `readPages` regex `/^-?\d+$/` was linear. `asKept` runs on raw user input at `orders.ts:156` (`draft`) before any length check. `parseForm` caps nothing on `pages`, and `goOn` / `makeBook` pass it straight through. So the card added an unbounded-input slowdown on a server-action path. | Input `pages = "0".repeat(n) + "x"` (or `"-" + zeros + "5."`) sent to `goOn` by a signed-in user. I timed `asKept` directly: 10k zeros took 143 ms, 40k took 2.3 s, 80k took 9.1 s. The old regex took 0.2 ms at 80k. A 1 MB body (Next's default action limit) extrapolates to about 24 minutes of blocked Node event loop, for every user. The same 40k digits of 9s and no trailing junk took 6 ms, so only the zeros-then-junk shape triggers it. The card's tests use 400 digits, so none catches it. |
+
+Notes:
+- Diff `cbb7091..d898097`, declared files only; tests 6763e9d, 18191ab before source d898097. `tsc` clean; card test files green at head; `m1 AC1` and `m1 AC2` fail at 18191ab on behaviour. CI run 52787089605: Success on d898097.
+- Mutants killed: `typeError`/`tierError` swap; the `explore.ts` sort drop; `problem-words.ts:7` returning `form.error.pages.whole`.
+- No open redirect: `sign-in/page.tsx` never reads `next`; 12 hostile `?order=` probes all gave `/sign-in?next=` + an encoded `/new…`. Feature 01 must validate `next` when it reads it.
+- `asKept` maps Devanagari, Bengali, Tamil, Telugu, Kannada, Malayalam, Arabic-Indic and Persian digits; agrees with `readPages` on what is whole.
+- AC4 trim does not hide a missing `form.error.pages.min`. Pre-existing weakness: `order.part.chapter`'s reach check is met trivially by "हर अध्याय में…" (possible Low follow-up).
+````
 
 ## Handoff log
 
