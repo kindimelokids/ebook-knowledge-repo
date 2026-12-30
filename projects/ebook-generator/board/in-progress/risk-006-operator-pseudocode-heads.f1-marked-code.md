@@ -3,7 +3,7 @@ id: risk-006-operator-pseudocode-heads.f1-marked-code
 title: "Fix risk-006 round 2 Highs 1-2 by marked code: the model puts code in backticks and the check drops only what is marked"
 phase: 6
 agent: implementer
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -14,9 +14,9 @@ parent: risk-006-operator-pseudocode-heads
 depth: 1
 source: review of risk-006-operator-pseudocode-heads round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-30T20:30:34+0530
+branch: card/risk-006-operator-pseudocode-heads.f1-marked-code
 ---
 
 # risk-006-operator-pseudocode-heads.f1-marked-code — marked code: the model marks its code, the check stops guessing
@@ -122,3 +122,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: created by split.sh from risk-006-operator-pseudocode-heads round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: Highs 1-2 verbatim, reproduction, the marked-code approach and its ACs (coordinator direction, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
