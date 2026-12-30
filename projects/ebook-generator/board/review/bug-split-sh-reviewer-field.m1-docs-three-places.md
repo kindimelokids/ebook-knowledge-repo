@@ -62,7 +62,24 @@ still name two places, so an author can fix two and leave the field wrong.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/standards/review-loop.md:187 and factory/templates/fix-card.md:16,27 | Both documents say the script "copies the parent's `reviewer:` field". `split.sh` lines 53-55 take the field only when it holds a valid `reviewer-<kind>` name. Otherwise it uses the first backticked word of the parent's `Reviewer agent:` line, and then `reviewer-code`. | The documents never mention these fallbacks. The effect is limited, because the script prints "Their reviewer was copied from this card's reviewer: field. Name the one for what the finding is about". The author is told to check the value, and the all-three-places rule is still correct. |
+| 2 | Low | factory/standards/review-loop.md:208-218 | `split.sh --accept` also writes `reviewer:`, the Pre-flight line and `Reviewer agent:` on the `risk-` card (lines 108, 163, 167). The card's scope covered only §The split, so §Depth guard says nothing about the three places. | An author filling in a `risk-` card is not told that all three places must change together. The script's printed steps do say so, which limits the harm. |
+
+Notes:
+- Wording matches split.sh: one value written to the field (line 214), the Pre-flight line (280) and `Reviewer agent:` (284).
+- Template frontmatter order matches the script.
+- review-loop.md exactly 300 lines; INDEX of 11 entries exact.
+- Not verified: self-tests not run by the reviewer.
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. Both Lows folded as a coordinator exception to rule 6 (2026-12-31): the parent-reviewer fallbacks named in review-loop.md and fix-card.md, and the three places named in §Depth guard. Self-tests `any-tool.sh`, `fold-scope.sh`, `known-issues-rule.sh` exit 0.
 
 ## Handoff log
 

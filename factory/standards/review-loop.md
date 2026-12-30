@@ -184,9 +184,9 @@ It:
    findings (the known-issues list on a product document card, cards on any other: [Follow-up cards](#follow-up-cards)),
    then release the parent to `done/`.
 
-The script copies the parent's `reviewer:` field into the new card. Name the one for what the finding is about
-([which gate applies](definition-of-done.md#which-gate-applies)), in all three places of the new card: the `reviewer:`
-field, the Pre-flight line and `Reviewer agent:`.
+The script copies the parent's reviewer (its `reviewer:` field, else its `Reviewer agent:` line, else reviewer-code).
+Name the one for what the finding is about ([which gate applies](definition-of-done.md#which-gate-applies)), in all
+three places of the new card: the `reviewer:` field, the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it. On a code card the
 parent's branch is **not merged**. Every fix card starts from the chain's tip, the branch `chain.sh --tip <card-id>`
@@ -206,8 +206,8 @@ A fix card carries `depth`. Decomposition stops at **depth 2**: three bounded lo
 statements of one problem means further splitting will not help.
 
 At that point the work still does **not** park. `split.sh --accept <card-id> <slug>` files a `risk-<nnn>-<slug>`
-card in `todo/`, writes the `ACCEPTED LIMITATION` record onto the parent, and prints the steps that are yours, in
-order:
+card in `todo/` (its reviewer in the same three places), writes the `ACCEPTED LIMITATION` record onto the parent, and
+prints the steps that are yours, in order:
 
 1. fill in the `risk-` card: the finding word for word, its severity, its reproduction, and
    what it costs to live with. Anyone may claim it later;
