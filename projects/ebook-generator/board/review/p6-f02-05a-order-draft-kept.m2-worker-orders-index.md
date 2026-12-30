@@ -134,6 +134,7 @@ Notes:
 ````
 
 - Round 1 folds (coordinator exception to rule 6, 2026-12-31): M1 folded test-first, `test/worker-entry.test.ts` `p6-f02-05a.m2 AC1` (app commit `d2151ca`): loads `orders/index.ts` and `orders/server.ts` under the ADR 0010 hook, as the web does, and asserts `setup`, `createOrders`, `eraseUser` and `parseForm` are the same functions; it fails under the reviewer's mutant 4 (`AssertionError: orders/index.ts's setup is not orders/server.ts's`) and passes on the code. L2 folded (coordinator exception, a doc line outside `modules:` for this closure only): `architecture/module-map.md` row 7 now says the server entry is built by this card; the file stays at 300 lines; `any-tool.sh` exit 0.
+- Closure: Passed (round 1 `VERDICT: PASS`, M1 and L2 folded under a coordinator exception to rule 6), 2026-12-31. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `1f02336` on the app's master, branch head `7f01bb0`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52857818268 (`7f01bb0`, Success, 1311 tests, 1191 pass, 0 fail, 120 skipped). Merge suite: `test/worker-entry.test.ts`, 25 of 25.
 
 ## Handoff log
 
