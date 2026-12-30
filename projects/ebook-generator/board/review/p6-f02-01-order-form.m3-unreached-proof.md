@@ -4,7 +4,7 @@ title: "Rendered check: an unreached conditional names a test that reads its wor
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts, ebook-app/src/modules/orders/conditionals.known.ts]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-999d211c
 claimed_at: 2026-12-31T02:44:57+0530
 branch: card/p6-f02-01-order-form.m3-unreached-proof
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-01-order-form.m3-unreached-proof — An unreached conditional's reason is proof, and the draws cache is sound
@@ -113,3 +115,4 @@ word below. An `unreached` entry must carry a proof, not only a sentence, so it 
 - 2026-12-31 coordinator: re-cut per the stop above (owner-delegated 2026-12-31: recommended option). Added `ebook-app/src/modules/orders/conditionals.known.ts` to `modules` and Files to load; the new en/hi words test for the two messages goes in `test/conditionals.test.ts` and both reasons name it. No clash: no open card holds that file.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: pre-review at `ea14d38`: OK, all checks passed; the card's tests 10 pass, 0 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). head ea14d38, CI success
