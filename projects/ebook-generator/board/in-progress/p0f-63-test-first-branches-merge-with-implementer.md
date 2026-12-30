@@ -4,7 +4,7 @@ title: "A test-first suite merges at closure; npm test skips the directories in 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
 milestone: side
@@ -135,3 +135,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: wrote the rule into definition-of-done.md, test-writer.md and implementer.md; scripts untouched (AC4). AC5 script follow-up, not filed as a card here: no check in `factory/scripts/tests/` yet fails when a test-first card's diff lacks its `tests/PENDING` line, or when an implementer card's suite passes while its id is still on the line. The coordinator should file it if wanted (modules would be a `factory/scripts/tests/` check, not `claim.sh`/`cleanup.sh`). Residual: two implementer cards named on one line that merge close together edit the same line; the later one resolves the conflict by removing its own id.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to in-progress/. round 1 FAIL: fixing High 1
