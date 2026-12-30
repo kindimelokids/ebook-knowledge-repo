@@ -88,12 +88,28 @@ A test that fails by chance costs every later card a re-run.
 
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
 - pre-review.sh: `PASS (a)` to `(e)`, `TESTS (t)` 26 files, `REVIEW light (effort medium): 0 changed source lines`, `OK pre-review: all checks passed`.
-- Residual risk, not fixed (outside this test's cause): a waiter that is a peer process, not the owner's parent, could read `lock/error` as missing just before the owner writes it and exits, then see the owner dead and treat the folder as stale. Reading the failure after the owner's liveness check would close it; no card filed, the coordinator decides.
+- Residual risk (closed in round 1 by the fold of Low 1, see Review): a waiter that is a peer process, not the owner's parent, could read `lock/error` as missing just before the owner writes it and exits, then see the owner dead and treat the folder as stale. Reading the failure after the owner's liveness check would close it; no card filed, the coordinator decides.
 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/helpers/pg.ts:90-102 (`ensureCluster`) | Residual peer-waiter race, as the author describes. It is real but narrow and it predates this card. A waiter that is not the owner's parent reads `lock/error` as missing (`failure === null`) at line 90. The owner then writes and renames the error and exits. The waiter then sees `starter` dead at line 98, treats the folder as stale and removes it, so the error is lost. | The failure message is lost and a new owner is started. That owner fails the same way, so the next waiter round reports `could not start`. The cost is one extra start attempt, bounded by the 90 s deadline. It is not wrong behaviour or lost user work. Low, not High. The author did not file a card, so I suggest filing one. Reading the failure after the liveness check would close it. |
+
+Notes:
+- Root cause confirmed: an empty or partial `lock/error` was read as an old run's error and the run folder removed under the owner.
+- The fix is atomic: `error.tmp` and `error` share `lock/`; `renameSync` is atomic there. A leftover `.tmp` is ignored by `readFailure` and removed with a stale folder.
+- With the fix reverted, `Medium 2 (flake)` failed 2 of 2; with it, `pg-shared.test.ts` 26/26. `tsc` exit 0. CI run 52799571677: Success.
+- AC3's 10 of 10 not independently re-run (1 run). `pre-review.sh`: REVIEW light, acceptable.
+````
+
+- Round 1 Low 1 folded (coordinator exception to rule 6, 2026-12-30), chosen over filing `m4-peer-waiter-race`: `ensureCluster` now reads the owner's liveness first, then `cluster.json`, then whether `lock/error` exists, then its text, so a waiter that is not the owner's parent cannot take the owner's error for a dead run's. This closes a third path the verdict did not name: the file appearing between the failed read and the `modified()` check. Test first, `99a0256`'s successor `f00468b`: `Low 1 (flake)` stages a peer (an owner whose rename of `lock/error` waits for a gate; a waiter whose first read of `lock/error` opens the gate, waits for the owner to exit and answers "not there"); red on the old helper (the call returned a database URL), green after `6d66ece`. `pg-shared.test.ts` 27 of 27, 10 runs in a row, all exit 0; `npx tsc --noEmit` exit 0. Branch head `0fb19ee` (origin/master merged in), GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52804164462 Success (tests 1111, pass 999, fail 0, skipped 112).
 
 ## Handoff log
 
