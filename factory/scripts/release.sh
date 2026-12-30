@@ -383,7 +383,7 @@ else
   what="released to $DEST/"
   [ "$DEST" != "review" ] || what="$what (round $rounds)"
   [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
-  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on ${MERGED#* } (merge-card.sh)."
+  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on ${MERGED#* } (merge-card.sh)"
   handoff_append "$dst" "$what. ${NOTE:-}"
 fi
 
