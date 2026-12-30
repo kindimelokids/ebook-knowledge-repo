@@ -4,7 +4,7 @@ title: "Render follow-ups: the map's render row gains its third argument, and an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05b-match-the-approved-course-layout]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T08:14:26+0530
 branch: card/p6-f03-05-render-screen-pdf.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05-render-screen-pdf.m1-gathered — Render follow-ups
@@ -118,3 +120,4 @@ The real-engine test needs Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC3, AC4 added from `p6-f03-05-render-screen-pdf.f1-stable-tests` round 1 PASS, its Mediums 2 and 1 verbatim, by the coordinator's instruction (Medium 2 first: a regression in the stop path hangs `npm test`).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-30 implementer (session of claim s-Prashants-MacBook-Pro-a20c58c3): built all four ACs, AC3 first; released to review. AC3: each test in `render.test.ts` is bounded by `node:test`'s `timeout` (60 s; real-engine tests 180 s). `afterEach` SIGKILLs only the stand-in pids that the test's stand-ins wrote, and only while `ps` shows the pid still runs that stand-in's script. If the file's process or a hanging stand-in finds its parent gone, it exits. AC4: `timeoutMs` 3 600 000 with the hand limit. AC2: `pageMarks` keeps each run's clip box (W/W* then a path end). AC1 by the architect role: map rows only. `npm test`'s spawnSync still has no timeout (package.json, not this card's module); the per-test bounds make that moot for this file.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). all four ACs built; full suite, tsc, build green; real Typst 49/49, three copies at once
