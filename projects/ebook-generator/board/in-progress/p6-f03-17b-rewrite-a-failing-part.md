@@ -4,14 +4,14 @@ title: "A part that fails a check is written again, at most twice with its fit c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-rewrite.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-30T12:22:57+0530
+branch: card/p6-f03-17b-rewrite-a-failing-part
 created: 2026-12-30
 ---
 
@@ -83,3 +83,4 @@ follows it on `generation`.
   `p6-f03-17` so that neither exceeds a day. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer, `p6-f03-08-attempt-policy-tests` round 2, reviewer note "outside this card"): master's writer `Feedback` is `{targetWords?}` only, but `p6-f03-11` AC2 (and `tests/f03-generation/save.test.ts:34`) pass the judge's reason as feedback, and `p6-f03-11` declares only `generation`. This card (A) rewrites a failing part, so it hits the same gap first; its `modules:` lacks `ebook-app/src/modules/writer`. Not edited here; the planner or coordinator decides. No criterion changed.
 - 2026-12-30 coordinator decision (owner-delegated: recommended option): in milestone A the writer stays unchanged. A part that fails the judge or a free check is written again with only the writer's existing `Feedback` (`{targetWords?}`, its fit changes); the judge's reason is not passed to the writer. Carrying that reason into the writer's `Feedback` is `p6-f03-11` (C), which now holds `ebook-app/src/modules/writer`. Reason: `writer` is held by the open `p6-f03-01…m1-gathered` chain (D), and A must not wait on it.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
