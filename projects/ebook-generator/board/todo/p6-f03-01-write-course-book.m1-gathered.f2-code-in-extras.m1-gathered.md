@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads]
+depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
 repo: ebook-app
 created: 2026-12-30
@@ -73,3 +73,4 @@ Gathered from `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` round 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: written from `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` round 1 FAIL, findings 4 and 5 (review-loop rule 6; coordinator direction, owner-delegated 2026-12-30). Not claimed. `depends_on` the fix card, so its tests and `checks.ts` are the base.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: depends_on re-pointed from the closed chain card `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` to the chain's open card `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` (split-code-cards.md §The held scope, step 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: checked after the chain merged (app master `20cd46d`). Finding 4: closed: `name = input("Enter your name: ")`, `print("Hello, " + name)`, `print("Welcome to the course")`, `x = 2 + 3  # add two numbers` and `print(x)`, marked `⟦ ⟧`, are each accepted (test `AC5 (marked code): every line of code from the reviews…`); English laid out as code, unmarked, is still refused. Finding 5: closed in behaviour: a lone `True`/`False` option is code only when marked (`⟦True⟧`); unmarked it is counted as written (no shape guessing in a worksheet or MCQs). No test names a lone unmarked `True` option yet: AC2's test is what is left. `depends_on` names a done card of a merged chain, so it is met.
+- 2026-12-31 planner: `depends_on` + `p6-f05-12-app-on-book-schema-2` (B), which shares `writer`/`book-model` with this card: the pair is ordered B first, not by a B card waiting on a later milestone (`plans/milestones.md` §Dependency conflicts). No criterion changed.

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [risk-006-operator-pseudocode-heads.f1-marked-code]
+depends_on: [risk-006-operator-pseudocode-heads.f1-marked-code, p6-f05-12-app-on-book-schema-2]
 milestone: D
 repo: ebook-app
 created: 2026-12-30
@@ -69,3 +69,4 @@ Gathered from `risk-006-operator-pseudocode-heads.f1-marked-code` round 2 (PASS,
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: written from `risk-006-operator-pseudocode-heads.f1-marked-code` round 2 PASS, findings 1-3 (review-loop §Follow-up cards; coordinator direction, owner-delegated 2026-12-30: recommended option). Not claimed.
+- 2026-12-31 planner: `depends_on` + `p6-f05-12-app-on-book-schema-2` (B), which shares `writer`/`book-model` with this card: the pair is ordered B first, not by a B card waiting on a later milestone (`plans/milestones.md` §Dependency conflicts). No criterion changed.

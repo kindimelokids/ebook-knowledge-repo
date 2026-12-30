@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads]
+depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
 repo: ebook-app
 source: review of p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english round 2, 2026-12-30
@@ -75,3 +75,4 @@ This is a follow-up card (`.m<n>`), so it is not a member of the split-code chai
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4 (coordinator's direction, owner-delegated 2026-12-30: recommended option): AC5 added, Medium 2 of `.f1-all-caps-code-only` round 1, verbatim (rule 6: a Medium is not fixed in that card). At `.f1-all-caps-code-only`'s 841a18a (the fallback moved to the group level) the section-headings example is accepted again, since its group has Hindi letters; a lone `CTRL+SHIFT+ENTER` title is still refused.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4 (coordinator's direction, owner-delegated 2026-12-30: recommended option): AC6 and AC7 added, Medium 1 and Low 2 of `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only` round 2 (PASS), verbatim (rule 6, code card). Files to load gains that card's done path, for its verdicts.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: depends_on re-pointed from the closed chain card `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only` to the chain's open card `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` (split-code-cards.md §The held scope, step 2).
+- 2026-12-31 planner: `depends_on` + `p6-f05-12-app-on-book-schema-2` (B), which shares `writer`/`book-model` with this card: the pair is ordered B first, not by a B card waiting on a later milestone (`plans/milestones.md` §Dependency conflicts). No criterion changed.
