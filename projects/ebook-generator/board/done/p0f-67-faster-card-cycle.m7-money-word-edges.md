@@ -4,7 +4,7 @@ title: "The money words the tier still misses (buyer, payer, purchase, checkout,
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: [p0f-67-faster-card-cycle.f1-money-words]
 milestone: side
@@ -135,3 +135,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: tests first (`1f30bba5`), then `XHIGH_RE` widened; the three test files green under /bin/bash 3.2; the always-full module list is unchanged (only `catalog` pinned). To review.
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to done/. round 1 PASS; Lows folded
