@@ -183,6 +183,8 @@ Notes:
 - Out of scope: `architecture/module-map.md:71` (c) and ADR 0010:77 still name `test/helpers/conditionals.ts` (`KNOWN`) as a shared screen file.
 ````
 
+Closure: Passed round 1 (1 Medium, 1 Low). Findings 1-2 to `p6-f02-01-order-form.m3-unreached-proof`; the out-of-scope map note to `p6-f02-01-order-form.m4-map-names-known-lists`; the Chrome `ENOTEMPTY` flake to `bug-chrome-profile-rm-enotempty`; merged at `165471b` (tested head `3dc06f8`, GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52838133513: Success).
+
 ## Handoff log
 
 - 2026-12-29 coordinator (via the implementer of `p6-f02-01-order-form.m1-gathered`): seeded at that card's closure. Implementer Sonnet `high`; reviewer-code Opus `high`. `modules:` names `src/app`, `orders` and `ui-kit` besides `ebook-app/test`, because AC5 puts a list into each; the coordinator asked for `ebook-app/test` only: trim it if AC5 is cut. `package.json` is not declared: Low 8 needs only the test. Not claimed.
@@ -200,3 +202,4 @@ Notes:
   branches draw proves only one reached. (3) The `order-form-app.test.ts` Chrome `ENOTEMPTY` flake hit run 52827477569; a bug card for
   `test/helpers/chrome.ts`'s `rmSync` (retry on ENOTEMPTY) would stop it, if none is filed yet.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52838133513 (head `3dc06f8`). `merge-card.sh --tested 3dc06f8`, suite `tsc` + conditionals, tsx-modules, package-scripts, orders-local-make (90 pass): merged at `165471b`.
