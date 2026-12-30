@@ -7,6 +7,15 @@
 #   --force-stale         break a claim older than FACTORY_STALE_HOURS; needs -m
 #   --ungraded            leaving review/: nobody graded this round, so give it back; needs -m
 #   --claimed-as <name>   release your own card under the exact name in claimed_by
+#   --merge               done/ only, a code card whose round has VERDICT: PASS: first merge
+#                         card/<id> with merge-card.sh (the card's one full-suite run, on the
+#                         merge result), then write the closure line with the merge commit
+#                         in its Review section and release, in one knowledge-repo commit.
+#                         Never a split-code chain card (split-code-cards.md) or a split or
+#                         accepted closure, whose branches do not merge this way. A merge that
+#                         fails releases nothing and exits with merge-card.sh's code
+#                         (1, or 4-7: definition-of-done.md, Merging in your own worktree)
+#   --suite '<command>'   with --merge: the suite merge-card.sh runs (default `npm test`)
 #   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL; author fixes Critical/High. Refused once
 #                               both rounds are graded: split instead
@@ -124,9 +133,9 @@ $KR_PUSH_ERR"
   exit 0
 fi
 
-[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name]"
+[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name] [--merge [--suite cmd]]"
 ID="$1"; DEST="$2"; shift 2
-NOTE=""; FORCE_STALE=0; EXTERNAL=0; UNGRADED=0; CLAIMED_AS=""
+NOTE=""; FORCE_STALE=0; EXTERNAL=0; UNGRADED=0; CLAIMED_AS=""; MERGE=0; SUITE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     -m) [ $# -ge 2 ] || die "-m needs a note: -m \"why\""; NOTE="$2"; shift 2 ;;
@@ -135,6 +144,8 @@ while [ $# -gt 0 ]; do
     --ungraded) UNGRADED=1; shift ;;
     --claimed-as) [ $# -ge 2 ] && [ -n "$2" ] || die "--claimed-as needs the name in claimed_by: --claimed-as '<name>'"
       CLAIMED_AS="$2"; shift 2 ;;
+    --merge) MERGE=1; shift ;;
+    --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command: --suite 'npm test'"; SUITE="$2"; shift 2 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -142,6 +153,8 @@ done
 [ -z "$CLAIMED_AS" ] || [ "$FORCE_STALE" -eq 0 ] || die "--claimed-as and --force-stale exclude each other: the first is for your own
   card under its earlier name, the second breaks somebody else's old claim"
 case "$DEST" in todo|in-progress|review|blocked|done) ;; *) die "destination must be todo|in-progress|review|blocked|done" ;; esac
+[ "$MERGE" -eq 0 ] || [ "$DEST" = done ] || die "--merge merges a card that passed review, on its way to done/ (not $DEST/)"
+[ -z "$SUITE" ] || [ "$MERGE" -eq 1 ] || die "--suite is the suite of --merge's merge: release.sh $ID done --merge --suite '<command>'"
 
 SESSION="$(session_id)"
 STALE_HOURS="$(env_int FACTORY_STALE_HOURS 24 0)"
@@ -236,6 +249,21 @@ VERDICT: PASS
   See factory/standards/review-loop.md#the-verdict"
 fi
 
+# --merge: a code card that passed, and is no card of a split-code chain, whose branches merge by
+# their own rules. Refused here, before anything is merged.
+if [ "$MERGE" -eq 1 ]; then
+  is_code_card "$src" || die "--merge merges card/$ID into the app, but card '$ID' changes no app repo (repo: $(fm_get "$src" repo)).
+  Release it without --merge."
+  case "$closing" in SPLIT|ACCEPTED)
+    die "card '$ID' closed by a split or an accepted limitation; its branch never merges this way
+  (definition-of-done.md, Split code cards). Release it without --merge." ;; esac
+  chain_load
+  if [ -n "$(chain_parent_of "$ID")" ] || printf '%s' "$CHAIN_IDX" | awk -v id="$ID" '$2 == id { f = 1 } END { exit !f }'; then
+    die "card '$ID' is a card of a split-code chain, which merges by its own rules: chain.sh --may-merge,
+  then merge-card.sh (split-code-cards.md, Closing a chain card). Release it without --merge."
+  fi
+fi
+
 # Two rounds per card, counted on the card. A round that ends without a PASS or FAIL
 # was not spent, so it is given back. But a round whose FAIL is not pasted, or not where
 # the scripts read it, looks the same, and giving that one back would allow a third. So
@@ -304,6 +332,25 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   require_committed_output "$ID" "$src"
 fi
 
+# --merge: merge first. Nothing on the board has changed yet, so a failure leaves nothing to undo.
+MERGED=""
+if [ "$MERGE" -eq 1 ]; then
+  rfile="$(mktemp)"
+  say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"
+  rc=0
+  if [ -n "$SUITE" ]; then FACTORY_MERGE_RESULT="$rfile" "$LIB_DIR/merge-card.sh" "$ID" --suite "$SUITE" || rc=$?
+  else FACTORY_MERGE_RESULT="$rfile" "$LIB_DIR/merge-card.sh" "$ID" || rc=$?; fi
+  MERGED="$(cat "$rfile")"; rm -f "$rfile"
+  if [ "$rc" -ne 0 ] || [ -z "$MERGED" ]; then
+    printf 'FAIL %s\n' "merge-card.sh exited $rc, so card '$ID' was not released and stays in $col/.
+  Its message above says what failed and what to do (definition-of-done.md, Merging in your own
+  worktree); then run this again." >&2
+    [ "$rc" -ne 0 ] || rc=1
+    exit "$rc"
+  fi
+  MERGED_SHORT="$(app_git rev-parse --short "${MERGED%% *}")"
+fi
+
 dst="$BOARD/$DEST/$ID.md"
 kr_begin_move "$src" "$dst"                 # undone if anything below fails
 kr_git mv "$src" "$dst"
@@ -321,6 +368,9 @@ VERDICT: BLOCKED
 Not graded: $NOTE
 A verdict that comes later is no round. Paste it below this line as input for the next one."
 fi
+if [ -n "$MERGED" ]; then                     # the closure, in the commit that closes the card
+  insert_after "$dst" "$(card_verdicts "$dst" end)" "- Closure: Passed (round $rounds, \`VERDICT: PASS\`), $(today). Merged by \`release.sh --merge\` (\`merge-card.sh\`, the full suite on the merge result) as \`$MERGED_SHORT\` on the app's ${MERGED#* }."
+fi
 if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""
   fm_set "$dst" claimed_at ""
@@ -333,6 +383,7 @@ else
   what="released to $DEST/"
   [ "$DEST" != "review" ] || what="$what (round $rounds)"
   [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
+  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on ${MERGED#* } (merge-card.sh)."
   handoff_append "$dst" "$what. ${NOTE:-}"
 fi
 

@@ -9,12 +9,56 @@
 #   in-progress/ or review/. A chain counts as merged only when origin shows it (its root in
 #   main, or its branch gone after a fetch that worked); with no origin, or a fetch that
 #   fails, the card is held. The refusal says what to do.
+# A code card is also checked for paths outside its modules (p0f-67), before the claim, so they
+# can be settled before work starts rather than by a claim, a release and a claim again:
+#   - an app path it names in backticks in its Files to load, or a test file (tests/PENDING
+#     included) in its acceptance criteria, that no module in modules: holds;
+#   - a test file on the app's origin main (as it was last fetched) that imports a module it
+#     declares (lib.sh's app_tests_reaching) and that modules: does not hold; skipped when the
+#     app repo or its main cannot be read.
+#   Each prints a WARN naming the paths "outside its modules" and how to settle it. A warning
+#   does not stop the claim and does not change the exit code: exit 0, claimed.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [ $# -eq 1 ] || die "usage: claim.sh <card-id>"
 ID="$1"; SESSION="$(session_id)"
 ATTEMPTS="$(env_int FACTORY_CLAIM_ATTEMPTS 4 1)"
+
+# scope_warnings <card-file>: the WARNs of the header's scope check. Never fails the claim.
+scope_warnings() {
+  local f="$1" mods where p m held named="" main reach="" n=0
+  mods="$(fm_list "$f" modules | sed "s|^$APP_NAME/||")"
+  while read -r where p; do
+    [ -n "$p" ] || continue
+    [ "$where" = load ] || app_is_test "$p" || continue
+    held=1; for m in $mods; do module_overlap "$p" "$m" && { held=0; break; }; done
+    [ "$held" -eq 1 ] || continue
+    if [ "$where" = load ]; then where="Files to load"; else where="acceptance criteria"; fi
+    named="$named
+    $p ($where)"
+  done <<EOT
+$(card_named_app_paths "$f")
+EOT
+  [ -z "$named" ] || warn "card '$ID' names paths outside its modules:$named
+  If the card must change one, widen modules: now, before work starts (no card in flight may hold
+  it), or release the card to todo/ for a re-cut. A file it only reads needs nothing."
+  if [ -e "$APP_ROOT/.git" ] && main="$(chain_main 2>/dev/null)" && chain_has_ref "$main"; then
+    # shellcheck disable=SC2086
+    for p in $(app_tests_reaching "$APP_ROOT" "$main" $mods); do
+      held=1; for m in $mods; do module_overlap "$p" "$m" && { held=0; break; }; done
+      [ "$held" -eq 1 ] || continue
+      n=$((n+1)); [ "$n" -gt 15 ] || reach="$reach
+    $p"
+    done
+    [ "$n" -le 15 ] || reach="$reach
+    ... and $((n-15)) more"
+    [ "$n" -eq 0 ] || warn "card '$ID': $n test file(s) on $main import a module it declares and lie outside its modules:$reach
+  If the card changes what that module does, they may need changing too: widen modules: now
+  (no card in flight may hold them), or release the card to todo/ for a re-cut."
+  fi
+  return 0
+}
 
 require_clean_board
 
@@ -57,6 +101,7 @@ while :; do
   esac
 
   BRANCH=""; is_code_card "$src" && BRANCH="card/$ID"
+  [ -z "$BRANCH" ] || [ "$attempt" -gt 1 ] || scope_warnings "$src"
   dst="$BOARD/in-progress/$ID.md"
 
   kr_begin_move "$src" "$dst"                        # undone if anything below fails

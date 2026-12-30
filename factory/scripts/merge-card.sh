@@ -33,6 +33,12 @@
 # the worktree after the install, FACTORY_MERGE_INSTALL (default `npm ci`; a fresh worktree
 # has no node_modules). Main is FACTORY_APP_MAIN, else origin's HEAD, else the one of main and
 # master that origin has; if it has both and its HEAD does not say, it stops (exit 1).
+# This suite run is the card's one full-suite run: the implementer and the reviewer run only
+# the card's own tests (pre-review.sh --tests), so a test of a module the card never touched
+# that the merge breaks is caught here, and nothing is pushed (p0f-67).
+# FACTORY_MERGE_RESULT, if set, names a file that gets "<merge commit> <main>" on exit 0: the
+# commit pushed, or, when the card was already merged, the oldest merge commit on main that has
+# card/<id> in it (its tip, if it came in with no merge commit). release.sh --merge reads it.
 #
 # Exit codes
 #   0  merged and pushed, or already merged
@@ -190,8 +196,14 @@ test_head() {
     return 5
   fi
 }
-done_merged() {
+done_merged() { # done_merged <message> [<merge commit>]
+  local at="${2:-}"
   SETTLED=1
+  if [ -n "${FACTORY_MERGE_RESULT:-}" ]; then
+    [ -n "$at" ] || at="$(wt rev-list --merges --ancestry-path --reverse "$BRANCH..HEAD" | sed -n 1p)"
+    [ -n "$at" ] || at="$(wt rev-parse "$BRANCH")"
+    printf '%s %s\n' "$at" "$MAIN" > "$FACTORY_MERGE_RESULT" || warn "could not write $FACTORY_MERGE_RESULT"
+  fi
   app_git worktree remove --force "$M" || warn "could not remove $M"
   rmdir "$(dirname "$M")" 2>/dev/null || true
   ok "$1"
@@ -207,7 +219,7 @@ while :; do
   rc=0; test_head "$mc" || rc=$?
   [ "$rc" -eq 0 ] || keep 5 card "install or suite failed on the merge of $BRANCH; nothing pushed"
   if push_out="$(wt push -q origin "$mc:refs/heads/$MAIN" 2>&1)"; then
-    done_merged "merged $BRANCH into $MAIN ($mc) and pushed"
+    done_merged "merged $BRANCH into $MAIN ($mc) and pushed" "$mc"
   fi
   fetch_origin || keep 7 elsewhere "the push was refused, and it cannot fetch origin to see why (tried $FETCH_TRIES times): $FETCH_ERR"
   if [ "$(app_git rev-parse "origin/$MAIN")" != "$(wt rev-parse HEAD^1)" ]; then   # origin moved: a lost race

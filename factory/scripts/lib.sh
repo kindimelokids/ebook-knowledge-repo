@@ -303,6 +303,64 @@ module_holder() {
   return 1
 }
 
+# --- a code card's paths in the app (p0f-67) ------------------------------------
+# app_is_test <path>: test code, to pre-review.sh's check (c) and claim.sh's warning.
+app_is_test() { case "$1" in test/*|tests/*|demo/test/*|*.test.*|*.spec.*|*/__tests__/*) return 0 ;; esac; return 1; }
+# app_runnable_test <path>: a file a test runner is given, "*.test.*" or "*.spec.*".
+app_runnable_test() { case "${1##*/}" in *.test.*|*.spec.*) return 0 ;; esac; return 1; }
+
+# card_named_app_paths <card-file> -> "<criteria|load> <path>" per app path the card names in
+# backticks in its "## Acceptance criteria" or "## Files to load" section: one written
+# "<app name>/<path>", or starting src/, test/ or tests/, read from the app's root, with a
+# ":<line>" or "#<anchor>" after it cut off. A pattern ("<id>", "*", a space) is no path.
+card_named_app_paths() {
+  awk -v app="$APP_NAME/" '
+    /^## / { sec = ""
+             if ($0 ~ /^## Acceptance criteria/) sec = "criteria"; else if ($0 ~ /^## Files to load/) sec = "load"
+             next }
+    sec != "" { line = $0
+      while (match(line, /`[^`]+`/)) {
+        tok = substr(line, RSTART + 1, RLENGTH - 2); line = substr(line, RSTART + RLENGTH)
+        if (index(tok, app) == 1) tok = substr(tok, length(app) + 1)
+        else if (tok !~ /^(src|test|tests)\//) continue
+        sub(/:[0-9].*$/, "", tok); sub(/#.*$/, "", tok)
+        if (tok == "" || tok ~ /[][ <>*?{}()|,;:]/) continue
+        print sec " " tok } }' "$1" | sort -u
+}
+
+# module_ref_pattern <module> -> an ERE that finds the module's path in an import, whatever
+# relative prefix leads to it: the path without its first segment ("src/modules/orders" is
+# "modules/orders", "test/helpers/h.ts" is "helpers/h"), with a path boundary on each side,
+# so "modules/orders" is not found in "modules/ordersx".
+module_ref_pattern() {
+  local m="$1" t
+  module_tidy m
+  case "$m" in */*) t="${m#*/}" ;; *) t="$m" ;; esac
+  case "${t##*/}" in ?*.*) t="${t%.*}" ;; esac
+  t="$(printf '%s' "$t" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
+  printf "(^|[/\"'\`@])%s([/.\"'\`]|\$)" "$t"
+}
+# app_tests_reaching <repo> <rev> <module>... -> the runnable test files under test/ and
+# tests/ at <rev> that name one of the modules by its path (module_ref_pattern), one per
+# line. A module that is not on <rev>, or is a file of no code (tests/PENDING), names none.
+app_tests_reaching() {
+  local repo="$1" rev="$2" m kind re=""
+  shift 2
+  for m in "$@"; do
+    module_tidy m
+    kind="$(git -C "$repo" cat-file -t "$rev:$m" 2>/dev/null || true)"
+    case "$kind" in
+      tree) ;;
+      blob) case "$m" in *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.mts|*.cts) ;; *) continue ;; esac ;;
+      *) continue ;;
+    esac
+    re="$re${re:+|}($(module_ref_pattern "$m"))"
+  done
+  [ -n "$re" ] || return 0
+  { git -C "$repo" grep -l -E -e "$re" "$rev" -- test tests 2>/dev/null || true; } | sed "s|^$rev:||" \
+    | while IFS= read -r f; do if app_runnable_test "$f"; then printf '%s\n' "$f"; fi; done
+}
+
 # --- review record -----------------------------------------------------------
 # card_verdicts <card-file> -> one word per line, in order: PASS, FAIL or BLOCKED
 # for each review round, SPLIT or ACCEPTED for split.sh's markers.

@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 # Run before release.sh: catches, mechanically, the defects that most often fail a code
-# card's round 1. The review stays as strict as before; this only spares it the easy ones.
-# Usage: pre-review.sh <card-id> <app-worktree>
+# card's round 1, runs the card's own tests, and writes the Pre-flight's AC table from them.
+# The review stays as strict as before; this only spares it the easy ones.
+# Usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write]
+#   --tests  also run the card's tests (t), one file at a time, and print the AC table
+#   --write  --tests, then write the result into the card's Pre-flight section, between
+#            "<!-- pre-review.sh: begin" and "<!-- pre-review.sh: end -->" (a block written
+#            earlier is replaced), and add a handoff line. Only a card in in-progress/. It
+#            commits nothing: fill every "?" in the table, tick the checklist line, commit.
 # Exit 0: every check passed. 1: a check failed (each failure is named). 2: bad usage or
 # something that could not be read (no such card, not a git worktree, no main branch).
 # Checks, on the diff <origin main>...HEAD of the worktree:
@@ -17,27 +23,64 @@
 #   (d) no `.only(`, `.skip(`, `.todo(`, `.only.each`-style call, `{ only: true }`-style
 #       option, TODO or FIXME is added under src/, test/ or tests/
 #   (e) `git status --porcelain` is empty
+#   (t) with --tests: each of the card's tests passes. The card's tests are the test files
+#       ("*.test.*", "*.spec.*") at HEAD that the diff changed, that lie under a module in
+#       `modules:`, or that name such a module's path in test/ or tests/ (lib.sh's
+#       app_tests_reaching: an import of src/modules/orders/x.ts reaches src/modules/orders),
+#       less any under a directory tests/PENDING lists. They run with FACTORY_CARD_TESTS (default
+#       the app's runner, `node --import ./test/helpers/tsx-register.ts --test
+#       --test-concurrency=1`) and the file's path after it, from the worktree's root. The full
+#       suite runs once, on the merge, in merge-card.sh (definition-of-done.md, Closing order).
+# Always printed, never a failure: the card's tests (TESTS) and the review tier (REVIEW), by the
+# rule of review-loop.md, Review depth: "full" if a changed path, a module or the card's title
+# names payment, refund or deletion (effort xhigh), or auth, an account, a session or a migration
+# (effort high), or if over LIGHT_MAX_LINES lines of non-test files changed (high); else "light"
+# (effort medium).
+# The AC table: one row per "AC<n>" in the card's Acceptance criteria. Its evidence is each test
+# (it/test/describe) in the card's tests whose name holds that id, with file:line, its file's
+# result and the commit that added the line. Met is "yes" only if such a test's file passed, "no"
+# if all failed, and "?" with no evidence if no test names it: the author fills that in.
 # The app's main branch is the one chain_main finds (FACTORY_APP_MAIN, else origin's HEAD).
-# Reads only: it fetches nothing and writes nothing.
+# It fetches nothing, and writes nothing but the card, with --write.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-usage() { printf 'usage: pre-review.sh <card-id> <app-worktree>\n' >&2; exit 2; }
+LIGHT_MAX_LINES=200     # review-loop.md, Review depth: "200 changed source lines"
+usage() { printf 'usage: pre-review.sh <card-id> <app-worktree> [--tests] [--write]\n' >&2; exit 2; }
 bad() { printf 'ERROR %s\n' "$*" >&2; exit 2; }
-[ $# -eq 2 ] || usage
-id="$1"; wt="$2"
+id=""; wt=""; RUN=0; WRITE=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --tests) RUN=1 ;;
+    --write) RUN=1; WRITE=1 ;;
+    -*) usage ;;
+    *) if [ -z "$id" ]; then id="$1"; elif [ -z "$wt" ]; then wt="$1"; else usage; fi ;;
+  esac
+  shift
+done
+[ -n "$id" ] && [ -n "$wt" ] || usage
 
-card="$(card_file "$id")" || bad "no card '$id' on the board"
+loc="$(card_path "$id")" || bad "no card '$id' on the board"
+card="${loc#*:}"
+[ "$WRITE" -eq 0 ] || [ "${loc%%:*}" = in-progress ] \
+  || bad "--write fills the Pre-flight of a card in in-progress/; '$id' is in ${loc%%:*}/"
+[ "$WRITE" -eq 0 ] || grep -q '^## Pre-flight' "$card" \
+  || bad "card '$id' has no '## Pre-flight' section to write into (factory/templates/task-card.md has one)"
 [ -d "$wt" ] && git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || bad "'$wt' is not a git worktree"
 g() { git -C "$wt" "$@"; }
 CHAIN_REPO="$wt"
 base="$(chain_main)" || bad "no main branch found in '$wt': set FACTORY_APP_MAIN"
 chain_has_ref "$base" || bad "'$base' does not exist in '$wt'"
+CARD_TESTS="${FACTORY_CARD_TESTS:-node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1}"
 
+TMPD="$(mktemp -d)" || bad "cannot make a temp directory"
+trap 'rm -rf "$TMPD"' EXIT
+LOG="$TMPD/out"; : > "$LOG"
 fails=0
-pass() { printf 'PASS (%s) %s\n' "$1" "$2"; }
-flag() { printf 'FAIL (%s) %s\n' "$1" "$2"; fails=$((fails+1)); }
-is_test() { case "$1" in test/*|tests/*|demo/test/*|*.test.*|*.spec.*|*/__tests__/*) return 0 ;; esac; return 1; }
+emit() { printf '%s\n' "$1"; printf '%s\n' "$1" >> "$LOG"; }    # printed, and kept for --write
+pass() { emit "PASS ($1) $2"; }
+flag() { emit "FAIL ($1) $2"; fails=$((fails+1)); }
+short() { g rev-parse --short "$1"; }
 
 changed="$(g diff --name-only --no-renames "$base...HEAD")"
 mods="$(fm_list "$card" modules)" || bad "the card's modules: list cannot be read"
@@ -45,7 +88,7 @@ mods="$(fm_list "$card" modules)" || bad "the card's modules: list cannot be rea
 mods="$(printf '%s\n' "$mods" | sed "s|^$APP_NAME/||")"
 shown="$(printf '%s' "$mods" | tr '\n' ' ')"
 
-printf 'pre-review %s: %s...HEAD in %s\n' "$id" "$base" "$wt"
+emit "pre-review $id: $base...HEAD in $wt"
 
 # (a) modules
 n=0
@@ -108,21 +151,21 @@ for d in $(fm_list "$card" depends_on || true); do
   cp="$(card_path "$d")" || continue
   [ "${cp%%:*}" = done ] && [ "$(fm_get "${cp#*:}" agent)" = test-writer ] && { tw="$d"; break; }
 done
-seen_test_only=1; first_src=""
+seen_test_only=1; first_src=""; first_test=""
 for c in $(g log --reverse --no-merges --format=%H "$base..HEAD"); do
   # tests/PENDING lists tests still to pass: emptying it is not writing a test
   files="$(g diff-tree --no-commit-id --name-only --no-renames -r "$c" | grep -vx 'tests/PENDING' || true)"
   [ -n "$files" ] || continue
   if printf '%s\n' "$files" | grep -q '^src/'; then first_src="$c"; break; fi
   only=0
-  while IFS= read -r f; do is_test "$f" || { only=1; break; }; done <<EOT
+  while IFS= read -r f; do app_is_test "$f" || { only=1; break; }; done <<EOT
 $files
 EOT
-  [ "$only" -ne 0 ] || seen_test_only=0
+  [ "$only" -ne 0 ] || { seen_test_only=0; [ -n "$first_test" ] || first_test="$c"; }
 done
 if [ -n "$tw" ]; then pass c "the failing tests came from $tw, a done test-writer card this card depends on"
 elif [ -z "$first_src" ]; then pass c "no commit touches src/, so there is nothing the tests must precede"
-elif [ "$seen_test_only" -eq 0 ]; then pass c "a test-only commit precedes the first commit that touches src/"
+elif [ "$seen_test_only" -eq 0 ]; then pass c "a test-only commit ($(short "$first_test")) precedes the first commit that touches src/ ($(short "$first_src"))"
 else flag c "no commit touching only test files precedes the first commit that touches src/ ($(printf '%.7s' "$first_src")): commit the failing tests first (tests/PENDING does not count; tests a done test-writer card in depends_on put on main do)"; fi
 
 # (d) skipped, exclusive or unfinished tests, TODO and FIXME added under src/ test/ tests/
@@ -146,5 +189,121 @@ $dirty
 EOT
 else pass e "the working tree is clean"; fi
 
-if [ "$fails" -gt 0 ]; then printf 'FAIL pre-review %s: %s problem(s)\n' "$id" "$fails"; exit 1; fi
-printf 'OK pre-review %s: all checks passed\n' "$id"
+# (t) the card's tests: changed, under a module, or reaching a module; not pending
+pending="$(g show HEAD:tests/PENDING 2>/dev/null | awk '!/^[[:space:]]*(#|$)/ { d = $1; sub(/\/+$/, "", d); print d }' || true)"
+is_pending() { local d; for d in $pending; do case "$1" in "$d"/*) return 0 ;; esac; done; return 1; }
+at_head="$(g ls-tree -r --name-only HEAD)"
+{
+  while IFS= read -r f; do
+    [ -n "$f" ] && app_runnable_test "$f" || continue
+    in_mod=1; for m in $mods; do module_overlap "$f" "$m" && { in_mod=0; break; }; done
+    if [ "$in_mod" -eq 0 ] || printf '%s\n' "$changed" | grep -qxF -- "$f"; then printf '%s\n' "$f"; fi
+  done <<EOT
+$at_head
+EOT
+  # shellcheck disable=SC2086
+  app_tests_reaching "$wt" HEAD $mods
+} | sort -u > "$TMPD/all"
+tests=""; skipped=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if is_pending "$f"; then skipped="$skipped $f"; else tests="$tests $f"; fi
+done < "$TMPD/all"
+ntests=0; for f in $tests; do ntests=$((ntests+1)); done
+emit "TESTS (t) $ntests test file(s) are this card's:${tests:- none}"
+[ -z "$skipped" ] || emit "TESTS (t) skipped, under a directory tests/PENDING lists:$skipped"
+npass=0; nfail=0; results=""
+if [ "$RUN" -eq 1 ]; then
+  for f in $tests; do
+    if ( cd "$wt" && bash -c "$CARD_TESTS \"\$1\"" _ "$f" ) > "$TMPD/run" 2>&1; then
+      pass t "$f"; npass=$((npass+1)); results="$results$f pass
+"
+    else
+      flag t "$f failed: run it alone with: $CARD_TESTS $f"; nfail=$((nfail+1)); results="$results$f fail
+"
+      tail -n 15 "$TMPD/run" | sed 's/^/    /'
+    fi
+  done
+  [ "$ntests" -gt 0 ] || pass t "no test file is this card's, so none ran"
+fi
+
+# The review tier (review-loop.md, Review depth): set by paths and size, not by the author.
+lc() { tr '[:upper:]' '[:lower:]'; }
+XHIGH_RE='(^|[^a-z])(pay|pays|paid|payments?|refunds?|refunded|refunding|billing|metering|delet[a-z]*|erase[sd]?|purge[sd]?)([^a-z]|$)'
+FULL_RE='(^|[^a-z])(auth|authn|authz|authenticat[a-z]*|authori[sz][a-z]*|login|logout|sign-?in|passwords?|sessions?|accounts?|migrat[a-z]*)([^a-z]|$)|\.sql$|(^|/)db(/|$)'
+names="$(printf '%s\n%s\n' "$changed" "$mods" | sed '/^$/d')"
+title="$(fm_get "$card" title)"
+srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
+  $3 ~ /^(test|tests|demo\/test)\// || $3 ~ /\.(test|spec)\./ || $3 ~ /\/__tests__\// { next }
+  $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"
+hit() { { printf '%s\n' "$names" | lc | grep -E "$1" | sed -n 1p; printf '%s\n' "$title" | lc | grep -qE "$1" && echo "the title" || true; } | sed -n 1p; }
+x="$(hit "$XHIGH_RE" || true)"; f="$(hit "$FULL_RE" || true)"
+if [ -n "$x" ]; then tier="full (effort xhigh)"; why="payment, refund or deletion: $x"
+elif [ -n "$f" ]; then tier="full (effort high)"; why="auth, account, session or migration: $f"
+elif [ "$srclines" -gt "$LIGHT_MAX_LINES" ]; then tier="full (effort high)"; why="$srclines changed source lines, over $LIGHT_MAX_LINES"
+else tier="light (effort medium)"; why="$srclines changed source lines (at most $LIGHT_MAX_LINES), no payment, refund, deletion, auth or migration path"; fi
+emit "REVIEW $tier: $why"
+
+if [ "$fails" -gt 0 ]; then verdict="FAIL pre-review $id: $fails problem(s)"; else verdict="OK pre-review $id: all checks passed"; fi
+emit "$verdict"
+summary="${verdict%% *},${verdict#*:}"          # "OK, all checks passed" or "FAIL, 2 problem(s)"
+[ "$RUN" -eq 1 ] || { [ "$fails" -eq 0 ] || exit 1; exit 0; }
+
+# The Pre-flight block: what the run shows, and the AC table from it. Nothing is ticked
+# without a passing test that names the criterion.
+acs="$(awk '/^## /{p=($0 ~ /^## Acceptance criteria/); next}
+  p && match($0, /^[[:space:]]*- \[[ xX]\][[:space:]]+AC[0-9]+[a-z]?/) { s = substr($0, RSTART, RLENGTH); sub(/.*[[:space:]]/, "", s); print s }' "$card")"
+evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
+  local f
+  for f in $tests; do
+    g show "HEAD:$f" 2>/dev/null | awk -v f="$f" -v id="$1" '
+      BEGIN { sq = "\047"; bt = sprintf("%c", 96) }
+      /(^|[^A-Za-z0-9_.])(it|test|describe)(\.[a-z]+)*[[:space:]]*\(/ {
+        if (!match($0, "(^|[^A-Za-z0-9])" id "([^0-9A-Za-z]|$)")) next
+        s = $0; if (!match(s, "\\([[:space:]]*[\"" sq bt "]")) next
+        q = substr(s, RSTART + RLENGTH - 1, 1); s = substr(s, RSTART + RLENGTH)
+        e = index(s, q); name = (e ? substr(s, 1, e - 1) : s)
+        gsub(/\|/, "\\|", name); gsub(bt, sq, name)
+        printf "%s:%d\t%s\n", f, NR, name }'
+  done
+}
+{
+  printf -- '- pre-review %s at `%s` (base `%s`), %s: %s. Review tier: %s: %s.\n' \
+    "$id" "$(short HEAD)" "$(short "$base")" "$(today)" "$summary" "$tier" "$why"
+  printf '  The card'"'"'s tests (`pre-review.sh --tests`): %s file(s), %s pass, %s fail' "$ntests" "$npass" "$nfail"
+  printf '%s' "$results" | awk 'NF { printf "%s `%s` %s", (n++ ? "," : ":"), $1, $2 } END { print "." }'
+  printf '\n  | AC | Evidence (file:line or command) | Met? |\n  |---|---|---|\n'
+  for a in $acs; do
+    ev=""; met="?"
+    while IFS="$(printf '\t')" read -r at name; do
+      [ -n "$at" ] || continue
+      r="$(printf '%s' "$results" | awk -v f="${at%:*}" '$1 == f { print $2 }')"
+      c="$(g blame -L "${at##*:},${at##*:}" --porcelain HEAD -- "${at%:*}" 2>/dev/null | sed -n '1s/ .*//p' || true)"
+      if [ -n "$c" ]; then c="$(short "$c")"; else c="?"; fi
+      ev="$ev${ev:+; }\`$at\` $name ($r, $c)"
+      if [ "$r" = pass ]; then met=yes; elif [ "$met" != yes ]; then met=no; fi
+    done <<EOT
+$(evidence "$a")
+EOT
+    printf '  | %s | %s | %s |\n' "$a" "${ev:-?}" "$met"
+  done
+  printf '\n  ```\n'; sed 's/^/  /' "$LOG"; printf '  ```\n'
+} > "$TMPD/block"
+printf '\n'; cat "$TMPD/block"
+
+if [ "$WRITE" -eq 1 ]; then
+  # Replace the block written before, or put it at the end of the Pre-flight section.
+  awk -v blk="$TMPD/block" '
+    function put() { print "<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->"
+                     while ((getline l < blk) > 0) print l; close(blk); print "<!-- pre-review.sh: end -->"; done = 1 }
+    /^<!-- pre-review.sh: begin/ { skip = 1; next }
+    skip { if (/^<!-- pre-review.sh: end -->/) { skip = 0; after = 1 } next }
+    after { after = 0; if ($0 == "") next }          # the blank line put() wrote after it
+    /^## / { if (inpf && !done) { put(); print "" } inpf = ($0 ~ /^## Pre-flight/) }
+    { print }
+    END { if (!done) { print ""; put() } }' "$card" > "$TMPD/card"
+  cat "$TMPD/card" > "$card"
+  handoff_append "$card" "pre-review at \`$(short HEAD)\`: $summary; the card's tests $npass pass, $nfail fail; review tier $tier."
+  say "wrote the Pre-flight block and a handoff line into $card; fill every ?, tick the checklist line, commit"
+fi
+[ "$fails" -eq 0 ] || exit 1
