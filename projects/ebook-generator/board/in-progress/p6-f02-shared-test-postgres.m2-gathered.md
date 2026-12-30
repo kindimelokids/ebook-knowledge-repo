@@ -4,15 +4,15 @@ title: "Shared test Postgres: the owner's cleanup keeps its lock until the folde
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Low
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres.m1-gathered]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T21:21:27+0530
+branch: card/p6-f02-shared-test-postgres.m2-gathered
 created: 2026-12-30
 ---
 
@@ -76,3 +76,4 @@ Test first for both: commit the failing test, then the change.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: filed from `p6-f02-shared-test-postgres.m1-gathered` round 1 findings 2 and 3.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
