@@ -4,14 +4,14 @@ title: "Refund suite: alert-once checks, the nudge count, the reissue trigger, t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests]
 milestone: C
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-99bafb33
+claimed_at: 2026-12-30T17:44:08+0530
+branch: card/p6-f09-01-refund-tests.m1-gathered
 created: 2026-12-30
 ---
 
@@ -75,3 +75,4 @@ depends on it. A test-first card: the suite still fails at the end, for the righ
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: seeded from `p6-f09-01-refund-tests` round 1, findings 3-12 (coordinator's instruction). Not claimed.
 - 2026-12-30 coordinator (via s-Prashants-MacBook-Pro-f266b915): the refusal reason `in-flight` (a refund entry of the row is past its read and its answer not yet recorded) is now settled, in `ebook-app/tests/f09-refund/VERIFY.md` §Settled interfaces and HANDOFF §Decisions made since KICKOFF (2026-12-30); finding 6 (AC4) defines its window against that name, not a new one. AC11 added: round 2's Low 3, word for word. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: claimed.
