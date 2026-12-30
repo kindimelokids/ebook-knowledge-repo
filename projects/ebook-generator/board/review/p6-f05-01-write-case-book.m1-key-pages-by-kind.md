@@ -4,7 +4,7 @@ title: "The case plan counts the answer key at 0.14 a chapter for MCQs alone or 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts, projects/ebook-generator/prototypes/page-fit]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
@@ -13,7 +13,7 @@ claimed_at: 2026-12-31T03:44:22+0530
 branch: card/p6-f05-01-write-case-book.m1-key-pages-by-kind
 created: 2026-12-30
 milestone: B
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -114,6 +114,8 @@ Notes:
 
 Round 1 follow-ups (coordinator 2026-12-31): High 1 fixed; Medium 2 and Lows 3, 4 folded (coordinator exception to rule 6, 2026-12-31).
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
@@ -127,3 +129,4 @@ Round 1 follow-ups (coordinator 2026-12-31): High 1 fixed; Medium 2 and Lows 3, 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `35137e4`: OK, all checks passed; the card's tests 6 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: round 1 FAIL fixed (coordinator 2026-12-31). High 1: the key re-measured as the app prints it (one explanation line per MCQ, writer `explainedDefs`, render `book.typ` `answer-key`), knowledge repo `61bbcf23`; plan 0.20 / 0.13 / 0.27 (MCQs only / QnA only / both). Both changed too: page-fit's 0.14 was the design sample's key, which prints MCQ letters only. Figure rule (owner-delegated 2026-12-31: recommended option): the smallest hundredth at or above the 6-, 25- and 38-chapter ratios, not the 6-chapter one rounded (that gave QnA 0.12, under 25 chapters' measured 3.003 pages). Medium 2 (folded): every chapter count 3-38 at N=300 per kind (`:370-384`); all six ±0.01 mutants killed. Low 3 (folded): §Re-run it points to §AC1's recipe. Low 4 (folded): `:355` asserts 8, 5 and 11 key pages against a tips-only book. Tests `503b2ae` before code `35137e4`.
   **Residual risks:** page-fit lays the key in the sample's one column; the app's `answer-key` sets two balanced columns (narrower lines, two a page), not measured here (Typst is not installed); English only; the explanation's length is the sample's QnA sentences, a real model's is unmeasured (paid call). Paid calls: none. Keys: none read.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 2). round 1 fixes
