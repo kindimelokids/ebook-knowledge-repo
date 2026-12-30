@@ -38,7 +38,9 @@ origin/master into a copy of the card's head on the scratch branch `ci-scratch/<
 run overlaps the review. It never writes `card/<id>` or the card's worktree while a round is open, so the head the
 reviewer grades, and that head's CI run, stay as they were sent to review. After the PASS, `merge-up.sh <id> --land`
 fast-forwards `card/<id>` to the tested copy, and `release.sh <id> done --merge --ci` takes the run already done. Every
-check is kept: `merge-card.sh` still refuses unless the full CI run passed on a head that contains main.
+check is kept: `merge-card.sh` still refuses unless the full CI run passed on a head that contains main. A split-code
+chain card is not served: `merge-up.sh` refuses it (§Design, AC1 (d2)), and it closes as `split-code-cards.md` §Closing
+a chain card says.
 
 ## Design
 
@@ -64,13 +66,29 @@ the overlap and still never moves the head under review:
 - **What it lands is what passed.** `--land` fast-forwards only if U's tree equals the tree of merging origin's main into
   `card/<id>`'s head. Otherwise it falls back to that direct merge. So the reviewed diff, plus main, is exactly what lands.
 
+**Split-code chain cards are refused.** Settled by `.f2-chain-cards-merge-up` (m10 round 2, finding 2; owner-delegated
+2026-12-31: recommended option). Everything above assumes the reviewer's base is main, and for a chain card it is not:
+`pre-review.sh:92-97` grades it against the chain's tip (`chain.sh --tip <id>`). Main merged into its head (by `--land`,
+or into the head of a later round or a later chain card started from it) would put every main commit since the tip into
+the `<tip>...HEAD` diff: false "outside its modules" FAILs and a wrong tier. Nor does a chain card take main today: it
+closes by "only push it", and the chain merges as one, by the card that passes last (`split-code-cards.md` §Closing a
+chain card, rules 1, 3-5). So `merge-up.sh` asks what `pre-review.sh` asks, `chain.sh --tip <id>`, before it does anything:
+- exit 3 (in no chain): it goes on;
+- exit 0 (a chain card): it exits 1, nothing done, and says that a split-code chain card closes by
+  `split-code-cards.md` §Closing a chain card, without merge-up;
+- any other exit (the chain cannot be read): it exits 1 the same way, with `chain.sh`'s message. It cannot tell, so it
+  never merges on a guess.
+
+The default mode, `--watch` and `--land` ask. `--clean` does not: it only deletes `ci-scratch/<id>` once `card/<id>` is
+in main, and a card served while in no chain may have split since (its branch then reaches main with the chain).
+
 **Every place that tells a reviewer which head and CI run to read:**
 
 | Place | What it says | m11 |
 |---|---|---|
 | `factory/agents/reviewer-code.md:107-111` | run `pre-review.sh <id> <app-worktree> --tests`; CI "Success on the head under review"; missing or failed is a High | **edits** (AC4): names the head and the branch whose run to read |
 | `factory/standards/review-loop.md:116-117` | "Success on the head sent to review (the reviewer reads its page)" | **edits** (AC4): the same, one sentence |
-| `factory/scripts/pre-review.sh` usage (line 5), `<app-worktree>` | grades `<base>...HEAD` of the worktree it is given | **no change**: nothing writes the card's worktree or `card/<id>` during a round (AC1 (a), (f)), so the worktree the reviewer passes still holds the head sent to review |
+| `factory/scripts/pre-review.sh` usage (line 5), `<app-worktree>` | grades `<base>...HEAD` of the worktree it is given; `<base>` is main, or the chain's tip for a split-code chain card (`pre-review.sh:92-97`) | **no change**: nothing writes the card's worktree or `card/<id>` during a round (AC1 (a), (f)), so the worktree the reviewer passes still holds the head sent to review; a chain card is refused (AC1 (d2)), so its `<tip>...HEAD` never takes main's commits |
 | `release.sh:367`, `merge-card.sh:176` hint "Give the run of that head: `actions?query=branch%3Acard%2F<id>`" | a closer's hint after a refusal, not a reviewer's instruction | **no change**: the check is by commit; `--land` prints the URL to give |
 | `factory/standards/definition-of-done.md` §Closing order | the closer's steps | **edits** (AC3) |
 
@@ -89,7 +107,7 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   `merge-up.sh` exists. "The card's worktree" is the one `git worktree list` shows with `card/<id>` checked out, made
   by whichever knowledge-repo checkout (`WT_ROOT` differs per checkout, lib.sh:15). In every case, the test records
   `card/<id>` (local and origin) and the card's worktree (HEAD, index, `git status --porcelain`, a file checksum) before
-  the run, and checks them after. For a card in `review/`:
+  the run, and checks them after. For a card in `review/` and in no split-code chain (all but (d2)):
   - (a) `ci-scratch/<id>` (or, if it is absent, `card/<id>`'s head) lacks a commit of origin's main or of `card/<id>`'s
     head, and the merge is clean. A merge commit U is pushed to `origin ci-scratch/<id>`. It contains `card/<id>`'s
     head and origin's main. `card/<id>` and the card's worktree are unchanged, and no scratch worktree is left. It
@@ -101,6 +119,13 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   - (c) A conflict: nothing is pushed or left behind, `card/<id>` and the card's worktree are unchanged, and the card
     stays in `review/`. It exits 4.
   - (d) Bad usage, or a card not in `review/`: exit 1, nothing done.
+  - (d2) A split-code chain card (`.f2-chain-cards-merge-up`). The fixture, in the style of `tests/chain.sh` (`code()`,
+    `branch()`): a closed code card `r` in `done/` with `card/r` on the app origin, and its fix card `r.f1-x`
+    (`parent: r`) in `review/`, its `card/r.f1-x` started from `card/r`, with a PASS recorded; origin's main has moved.
+    `merge-up.sh r.f1-x`, `--watch` and `--land` each exit 1 and name `split-code-cards.md` §Closing a chain card;
+    nothing is pushed (no `ci-scratch/r.f1-x` on origin), and `card/r.f1-x` and its worktree are unchanged. A card in
+    `review/` whose `parent:` names a card on no column (`chain.sh --tip` exit 1) is refused the same way. The (a)
+    card, in no chain (`chain.sh --tip` exit 3), is served in the same fixture.
   - (e) Main moves twice: the second push fast-forwards `ci-scratch/<id>`. If origin's `ci-scratch/<id>` moved under it,
     nothing is pushed and it exits 7.
   - (f) `--watch` (poll interval `FACTORY_MERGE_UP_POLL`, which the test sets short): two moves of main during one watch
@@ -134,8 +159,11 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
     runs `merge-up.sh <id> --watch` in the background. It writes only `ci-scratch/<id>`. If no session is watching,
     `--land` falls back to the direct merge-up, and nothing is lost but the gain;
   - after step 1's PASS and before step 2, run `merge-up.sh <id> --land`, then give `release.sh --merge --ci` the run
-    it prints, waiting for that run if it is still going. A land is not a fix to `card/<id>`: its diff against main is
-    the PASSed diff, so it does not reopen review;
+    it prints, waiting for that run if it is still going. A land is not a fix to `card/<id>`: the card is in no chain,
+    so the base `pre-review.sh` graded is main, and the land's diff against main is the PASSed diff; it does not reopen
+    review;
+  - a split-code chain card has no merge-up step (`merge-up.sh` refuses it): it closes as `split-code-cards.md`
+    §Closing a chain card says, and its reviewed diff stays `<chain tip>...card/<id>`;
   - a conflict (exit 4) goes back to the author as a new round, never resolved by the closer;
   - after step 5, run `merge-up.sh <id> --clean`.
 
@@ -161,6 +189,10 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
 | `factory/scripts/release.sh` lines 351-371 | the `--ci` check by commit that `--land` feeds; read only |
 | `factory/scripts/tests/merge-card.sh` (its scratch-repo setup, the fake curl at 42-45) | the fixture pattern to copy; read only |
 | `factory/scripts/lib.sh` (`WT_ROOT`, `card_column`, `app_git`, `this_round`) | worktree path, board lookup, verdict reader; read only |
+| `factory/scripts/chain.sh` lines 1-48 (usage, exit codes) | the chain check, AC1 (d2); read only |
+| `factory/scripts/pre-review.sh` lines 91-97 | how it calls `chain.sh --tip` and reads its exit; copy it; read only |
+| `factory/standards/split-code-cards.md` §Closing a chain card | why chain cards are refused; the message names it |
+| `factory/scripts/tests/chain.sh` lines 11-19, 119-130 (`code()`, `branch()`) | the chain fixture for (d2); read only |
 | `../ebook-app/.github/workflows/test.yml` lines 1-13 | the `ci-scratch/**` trigger and the per-ref concurrency; read only |
 | `factory/standards/definition-of-done.md` §Closing order | where the steps go |
 | `factory/agents/reviewer-code.md` lines 105-112 | AC4's sentence |
@@ -173,7 +205,8 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
 - Moving any check after the push (option C): rejected in m10 §Design, by the owner's p0f-67 rule.
 - The re-measure: `p0f-67-faster-card-cycle.m12-remeasure-after-m11`.
 - A merge queue (option B), batch merges (option D): rejected in m10 §Design.
-- Split-code chain cards: `p0f-67-faster-card-cycle.m10-post-review-merge-wait.f2-chain-cards-merge-up`.
+- Serving a split-code chain card (the chain's last card, say, which merges the chain): refused, §Design and AC1 (d2).
+  Its diff base is the chain's tip, and the chain merges as one (`split-code-cards.md` §Closing a chain card).
 - `ebook-app/.github/README-ci.md:37` names only the red-run use of `ci-scratch/**`. This use keeps its rule (never
   merged, deleted after), and rewording it is an app-repo edit.
 - `cleanup.sh` reporting a `ci-scratch/<id>` left by a skipped `--clean`. It is held by `p0f-64…m2` and `p0f-53`; the
@@ -206,3 +239,7 @@ same commit at `--land`, which nobody waits for. Standard GitHub-hosted runners 
   scratch one (AC1 (g), tests). M2: the round-2 case (a2). M3: `--watch` reads origin/master's board on each poll (AC1 (f), test). L4: the
   force grep is narrowed to push lines (AC2). L5: `implementer.md` added to modules (AC3 line); its open holders, p0f-54.m1
   (`factory/agents`), f2-round2-merge-path and p0f-68, are already in `depends_on`. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef (`.f2-chain-cards-merge-up`): split-code chain cards are refused (owner-delegated 2026-12-31:
+  recommended option). §Design says why and how (`chain.sh --tip`, as `pre-review.sh` asks); AC1 (d2) tests it; AC3's land sentence is
+  limited to cards in no chain, and a chain card has no merge-up step; the pre-review table row names both bases; Goal and Out of scope
+  updated; four read-only Files to load added. Modules and `depends_on` unchanged. Not claimed.
