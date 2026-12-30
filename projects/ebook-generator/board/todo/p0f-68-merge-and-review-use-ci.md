@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 severity: High
-modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
+modules: [factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
 milestone: side
 repo: knowledge-repo
@@ -36,7 +36,7 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
 ## Acceptance criteria
 
 - [ ] AC1 — `merge-card.sh` gains a CI gate, test first in `factory/scripts/tests/merge-card.sh`.
-  - After the trial merge, and before the push, it pushes the trial merge commit to a throwaway branch, `ci/merge-<card-id>`. It waits for that commit's workflow run through the public API (`curl`, no token). It refuses to push master unless the run's conclusion is `success`. Afterwards it deletes the throwaway branch.
+  - After the trial merge, and before the push, it pushes the trial merge commit to a throwaway branch, `ci-scratch/merge-<card-id>` (test.yml runs on `ci-scratch/**`; coordinator re-cut 2026-12-31). It waits for that commit's workflow run through the public API (`curl`, no token). It refuses to push master unless the run's conclusion is `success`. Afterwards it deletes the throwaway branch.
   - The local `--suite` stays as a fast pre-check, and it defaults to `npx tsc --noEmit`.
   - The run URL is printed and written to the card's handoff log line.
   - A test stubs the API: `success` merges; `failure`, `cancelled` or a timeout refuses with exit 5 and names the run URL.
@@ -81,3 +81,4 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
   4. Design notes for the next implementer: query `GET /repos/<o>/<r>/actions/workflows/test.yml/runs?head_sha=<merge-commit>&per_page=1`, which finds this commit's run of the test workflow only. Get `<o>/<r>` from the raw `remote.origin.url`. The tests can give a local origin a GitHub-looking raw URL with `url.<path>.insteadOf`, so no new FACTORY_ variable is needed. With no jq, grep the run's first `"status"`, `"conclusion"` and `https://github.com/.../actions/runs/<id>`. Count both the 180 s polls and any wait until `X-RateLimit-Reset` (after a 403 or 429 with remaining 0) against `FACTORY_CI_TIMEOUT`, using the fake-`sleep` total rather than the wall clock, so the tests stay instant. Delete the throwaway branch before each push and after each gate, with no force-push. A lost race means a new merge commit and a new gate run.
   Proposed modules: those above, plus `factory/scripts/release.sh`. Its release.sh tests already live in `tests/merge-card.sh`.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to todo/. stopped by scope discipline: the ACs need factory/scripts/release.sh, which the card does not declare; re-cut notes are in the handoff log
+- coordinator 2026-12-31: re-cut per the implementer's stop. Added `factory/scripts/release.sh` to modules (findings 1-2: release.sh writes the run URL and its closure line). The throwaway branch is now `ci-scratch/merge-<card-id>`, so the existing workflow runs on it. Removing the `--suite`-needs-`--ci` refusal in both scripts is in scope.
