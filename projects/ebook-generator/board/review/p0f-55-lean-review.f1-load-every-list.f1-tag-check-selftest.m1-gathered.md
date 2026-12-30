@@ -4,7 +4,7 @@ title: "known-issues-rule.sh: a malformed only: pattern must fail, the board exc
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: [p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-30T15:13:58+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered — known-issues-rule.sh follow-ups
@@ -87,3 +89,4 @@ Test first: commit `41c28a20` added the AC1 self-test (red: "expect did not fail
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: gathered from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 findings 1-3.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: findings 1-3 fixed in `factory/scripts/tests/known-issues-rule.sh` (commits 41c28a20, 51c07d84); released to review/.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). findings 1-3 fixed
