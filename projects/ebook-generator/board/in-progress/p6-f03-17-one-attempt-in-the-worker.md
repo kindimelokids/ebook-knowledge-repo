@@ -107,7 +107,56 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Code — an implementation card) on 2026-12-30, 2 items fixed:
+  a refusal case the test's default parameter hid (`null` policy), and the worker connecting `images` and `blob-store` only after
+  `jobs.start()`, so an attempt taken at once could find them unconnected (moved before it, `cd91325`).
+
+Branch `card/p6-f03-17-one-attempt-in-the-worker`, head `cd91325`, on origin/master `f5f8e38`. Tests first: `3666cce` (tests only,
+failing: 23 of 24 in `test/generation-one-attempt.test.ts`, 2 in `test/generation.test.ts`), then `26296dd` (two test corrections),
+`7503015` (code), `cd91325` (worker order). Test files are `test/…` in the app worktree.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/generation-one-attempt.test.ts:198` (real `jobs`, web role: a rolled-back `db.tx` leaves no job, attempt or `pgboss.job` row; a committed one leaves one of each, payload `{jobId, attempt: 1}`), `:227` (12 refusals: no/invalid/non-Date time, `lateAt >= endAt`, `maxAttempts` 0 and 1.5, no policy, no/empty/blank author; nothing recorded or enqueued), `:253` (one entry, key `generation:<id>:attempt:1`, in the caller's tx; two runs start no attempt 2 with `maxAttempts` 4; `late_at`, `end_at` kept; `late` false after both passed), `:276` (kept version's `cover.author` is `jobSpec.author`). Code `src/modules/generation/index.ts:36` (`refuse`), `:55` (`start`), `job.ts:13`, `attempt.ts:42` | Met |
+| AC2 | `test/generation-one-attempt.test.ts:290` (render, then `freeChecks` with `ctx.createdAt` = `versionTime(now)`, then `judge` with each place's `standIn`; none in a `db.tx`), `:311` (`addVersion`: origin `order`, check record with both reports, `origin_job`/`origin_attempt`, same `created_at`; status `succeeded`, `ready`, `versionId`); `test/worker-entry.test.ts:480` (`startWorker` on a fresh `startTestPg` database, fake provider behind `fetch`, placeholder pictures: one job to a kept version, `cover.author` set, no network). Code `src/modules/generation/run.ts:35` (`check`), `:86` (`run`) | Met |
+| AC3 | `test/generation-one-attempt.test.ts:354` (writer; full `status` shape plus `failure`), `:373` (picture after its retries), `:377` (page fit), `:381` (free check: `check` `overflow`, the part, the report's `failures`; the judge not called), `:391` (judge fails a chapter), `:398` (judge `unavailable`), `:407` (last crash retry: `giveUp` ends it, `kind` `crash`, stage reached), `:429` (a run still going after `giveUp` keeps nothing: `seal`). Each asserts no `library_versions` row and no new file under `library/`. Code `src/modules/generation/job.ts:49` (`end`), `:61` (`statusOf`), `types.ts` `AttemptFailure` | Met |
+| AC4 | `test/generation-one-attempt.test.ts:459` (queue `generation.attempts`, owner `generation`, `{retryLimit: 2, retryDelaySeconds: 0, expireSeconds: 3600, concurrency: 2}` + `giveUp`; no other queue), `:469` (crash retry resumes: no step run twice), `:489` (crash after the version commits, before the mark: `giveUp` → `library.seal` answers `kept` → succeeded with it), `:505` (the retry instead: `addVersion` answers the kept version, no second file, judge not called again), `:519` (two runs at once: one version, one outcome), `:532`; `test/start-up-database.test.ts:66` and `test/worker-entry.test.ts:128` (setup order ends `…, images, generation`); `test/worker-entry.test.ts:480` (`pgboss.queue` row: retry 2, delay 0, expiry 3600, dead letter `jobs.giveup`), `:515` (no `render` given: the worker's own Typst adapter, the stub's 2 pages end the job `page-fit`, "has 2 pages"). Code `src/modules/generation/run.ts:14`, `index.ts:52`, `src/worker/index.ts:80-86`, `src/instrumentation.ts:135` | Met |
+| AC5 | `test/generation-one-attempt.test.ts:545` (×3: `medical`, `legal`, `financial` on chapter 2: ended, `check` `sensitive`, the part, reason "…not offered yet" naming the kind; nothing kept). Code `src/modules/generation/run.ts:20`, `:59-70` | Met |
+| AC6 | `test/generation.test.ts`: every `JobSpec` carries `author` (the `world` spec, and the two built inline); `author` required in `src/modules/generation/types.ts` `JobSpec`. `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (only the 4 known edge-runtime warnings of `instrumentation.ts`) | Met |
+
+Runs at `cd91325`: `npm test` 832 tests, 729 pass, 0 fail, 103 skipped (the real-engine tests with no Typst set), exit 0. Real
+Typst 0.15.1 (the verified binary and font copies in the session scratchpad): `RENDER_TYPST_PATH=… RENDER_FONT_DIR=… node --test
+test/generation.test.ts` 138 of 138 pass, none skipped. Also, by a scratch script (not committed), one order job through
+`startWorker` on the real Typst with the pinned sha256 and a fake provider writing to the asked words: `succeeded`, `ready`, 4
+chapters, 5 pictures, `cover.author` "Asha Rao", origin `order`, 1 file, check record passed, 7 s.
+
+`pre-review.sh` at `cd91325`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-17-one-attempt-in-the-worker: all checks passed
+```
+
+Choices the reviewer should know:
+- `createGeneration` is now `async` (it awaits `jobs.defineQueue`, as `createBilling` does); `setup()` stays the migrations only, in
+  the start-up list; the queue is defined by `createGeneration`, which holds `jobs` (plan §Generation interface's `createGeneration`
+  row). `attempt` stays on the returned object (p6-f03-10's tests call it).
+- `status` now needs a started job (`null` otherwise), so p6-f03-10's three status tests start their job with `start` first.
+- A failing end and the last step both go through `end`: under the job's row lock, `library.seal` first (a version kept → succeeded
+  with it; else the seal, so a save still under way keeps nothing), then the failure and `attempts-failed`. The free checks and the
+  judge are recorded steps, so a retry does not pay for the judge again.
+- `addVersion` gets `disclaimerRev` 0: A makes no disclaimer page; a refusal by the library ends the job (`kind` `save`).
+- `StartOptions.render` (tests only, like `engineSha256`) lets the worker test fit a book the stub Typst's 2 pages cannot.
+
+Not in this card, for the map and follow-ups: the map's `generation` row (`createGeneration` async, `Policy`, `status`'s `failure`,
+`AttemptFailure`'s `check`/`crash`/`save`, `start` acting on attempt 1 only) is the next card holding `architecture/module-map.md`
+(Out of scope). `generation_jobs` holds the user's id and author name: `account-deletion.md` has no row for it and `generation` no
+`eraseUser` yet (rule 8). The local text AI (`src/app/local-ai.ts`) answers topic checks only, so a job on it fails at writing
+(`p6-f02-17` refuses on the fake AI).
 
 ## Review
 
