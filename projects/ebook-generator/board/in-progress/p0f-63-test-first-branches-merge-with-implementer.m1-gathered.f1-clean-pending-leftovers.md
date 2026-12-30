@@ -4,14 +4,14 @@ title: "Take the done cards' ids off the live tests/PENDING lines, and drop thei
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/PENDING, factory/scripts/tests/pending-rule.sh]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered]
 milestone: side
 repo: both
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T00:33:38+0530
+branch: card/p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers
 created: 2026-12-30
 ---
 
@@ -65,3 +65,4 @@ card (p6-f02-09, p6-f02-11) removes an id first makes this card's edit of that l
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: seeded by the parent's AC6 (owner-delegated 2026-12-30: recommended option: ship the check with a two-entry exemption list now, clean the app by this card). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
