@@ -4,7 +4,7 @@ title: "A part that fails a check is written again, at most twice with its fit c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-rewrite.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker]
 milestone: A
@@ -154,3 +154,4 @@ Notes:
 - 2026-12-30 coordinator decision (owner-delegated: recommended option): in milestone A the writer stays unchanged. A part that fails the judge or a free check is written again with only the writer's existing `Feedback` (`{targetWords?}`, its fit changes); the judge's reason is not passed to the writer. Carrying that reason into the writer's `Feedback` is `p6-f03-11` (C), which now holds `ebook-app/src/modules/writer`. Reason: `writer` is held by the open `p6-f03-01…m1-gathered` chain (D), and A must not wait on it.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). done: a part failing a free check or the judge is written again within its 2 regenerations (fit changes among them), refitted and checked again; branch card/p6-f03-17b-rewrite-a-failing-part at 395d5e6; npm test 853, 750 pass, 0 fail, 103 skipped; real-Typst generation tests 138/138; tsc and build green; next: reviewer-code round 1
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed round 1; merged 91c8f4d; Lows 1-2 to .m1-gathered AC7, AC8
