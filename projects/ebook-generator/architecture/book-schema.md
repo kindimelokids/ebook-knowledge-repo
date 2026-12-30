@@ -193,24 +193,35 @@ with AI (F7), fix (F10), image swap (F6, F7), file remake (F8 AC22). Order-time 
   samples validate unchanged ([run](book-schema-notes.md#validation-run)). `$id` ends `:2`; `schemaVersion` takes `2.x`.
 - **`book-model`'s upgrade for 2.0** reads every 1.x document as stored, rewriting none (F07 AC2): (1) no `curriculum`
   is no curriculum book, no marks; (2) its stored counts (5 MCQs, 3 QnA a chapter) stand, and a version made from it
-  later follows F05P AC32 to AC34; (3) a worksheet of `items` (write, choose, table, draw) is laid out as in 1.x,
-  with no answer in the key, as none is stored; (4) no worked example; (5) a version added to a 1.x book is written in
-  2.0's shapes, while the document keeps its `schemaVersion`, so `CourseIntrosFrom11` and `WorksheetTasksFrom20`
-  judge it by its first version. In the same rollout, every reader takes the new fields (known-issues-f05 bullets 10,
-  11): `writer`'s schemas clone the course section and `Extras.properties` whole, so `workedExamples` and the
-  exam-format arrays reach them, required in strict mode, unless that card strips or fills them as ADR 0014 strips `diagram`.
+  later follows F05P AC32 to AC34; (3) a worksheet of `items` (write, choose, table, draw) is laid out as in 1.x, with
+  no answer in the key, as none is stored; (4) no worked example; (5) a version added to a 1.x book is written in
+  2.0's shapes, while the document keeps its `schemaVersion`, so `CourseIntrosFrom11` and `WorksheetTasksFrom20` judge
+  it by its first version; every reader takes the new fields in the same rollout.
+- **What reaches `writer`** (app `writer/schemas.ts` at `751642e`, read 2026-12-31; known-issues-f05 bullets 10, 11):
+  `chapterSchema` clones the course section, and `orderedExtras` copies the ordered names of `EXTRAS` (:5, :64-72)
+  with the `$defs` they reach. So a section's `workedExamples`, `Mcq.marks`, the `AssertionReason` branch of `mcqs`'
+  items and `Worksheet.tasks` beside `items` reach the chapter writers' schemas; a step's `workedExamples` does not
+  (`howToSchema` keeps `title` and `text`, :146-159), nor do the four exam-format arrays (not in `EXTRAS`).
+  `strictSchema` requires every property, so in strict mode each MCQ carries `marks` (refused by
+  `ExamFormatsMatchOrder` unless MCQ is recorded), each worksheet both `items` and `tasks` (refused by `Worksheet`'s
+  `oneOf`) and each section a worked example (F05P AC36: formula sections only): any chapter with MCQs or a worksheet
+  is refused, regenerated and refused. JSON mode offers the same shapes and refuses any the model uses. So with the
+  app's 2.0 copy, the writer's `$defs` copy strips `Mcq.marks`, the `AssertionReason` branch, `Worksheet.items` (a 2.0
+  book's worksheet is `tasks`, `WorksheetTasksFrom20`) and `workedExamples`; the writer card then puts back per book
+  `marks` and assertion-reason items when `profile.curriculum` records them, worked examples in formula sections and
+  steps, and the four arrays in `orderedExtras` when recorded (a curriculum book asked for `qna` alone is refused).
 - **Numbered with ADR 0014** (proposed, round 1 finding 6 of `p2-q4-practice-mix-by-type`): ADR 0014 names its
   `diagram` addition 1.2, minor. This bump took the next number, so **1.2 is never issued**: `diagram` lands on 2.0
   as **2.1**, still minor by the same rule (it only adds an optional field), whenever its schema card runs. Read the
   ADR's "1.2" as 2.1; the ADR is not edited here (accepted or superseded, its schema card writes 2.1). Its E14
-  prototype (`writer-strip.test.mjs`) reads this file: on 2.0, tests 3, 6 and 7 of 8 fail, each because the writer's
-  clone of a section or step now holds `workedExamples` (the leak above), none on `diagram`; its schema card re-bases them.
+  prototype fails 3 of 8 tests on 2.0, none on `diagram`: [known-issues-architecture-part3.md](known-issues-architecture-part3.md).
 - **May change with no schema change:** the caps (`layout`), the template's fixed words and heading words
   (`languages`), image counts and maximum pages per tier (`catalog`), readability limits (`validator`).
 
 ## Choices this card made
 
-None is the owner's. C1 to C20 are `p4-02-book-schema`'s (m1 to m4, 2026-12-24), each with the alternative it beat.
+None is the owner's. C1 to C20 are `p4-02-book-schema`'s (m1 to m4, 2026-12-24), C21 to C27
+`p4-book-schema-practice-fields`' (2026-12-31); each names the alternative it beat.
 
 - **C1** Samples in the schema's `examples`, because the card may write only two files. Beat: one fixture file per
   sample (needs a change to the card's modules). Revisit when app tests need the fixtures as files.
@@ -249,8 +260,6 @@ None is the owner's. C1 to C20 are `p4-02-book-schema`'s (m1 to m4, 2026-12-24),
 - **C20** The author's reading, not the owner's words: picture-book parts are fixed as the book's chapters (F07 AC8),
   not under D-Q4. Beat: free parts (AC8 bars a change in the number of chapters). Revisit if F07 AC8 lets a user add
   a part, or if Rewrite with AI may change the part count.
-
-C21 to C27 are `p4-book-schema-practice-fields`' (2026-12-31), each with the alternative it beat.
 - **C21** 2.0 is major. Beat: 1.2, minor, since "loosens a limit" is minor by 1.1's own rule (but the reliance list
   names the fixed counts, and a 1.x reader sized for 5 MCQs or switching on four item kinds misreads a 1.2 book);
   5 and 3 kept for 1.x documents by a `schemaVersion` rule (it guards nothing: no 2.0 writer makes a 1.x document).

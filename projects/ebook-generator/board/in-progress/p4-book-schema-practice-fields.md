@@ -104,6 +104,14 @@ After this card the `book-model` planning card can copy one reviewed schema into
   (recorded in §Versioning; its schema card re-bases them). (2) `board/todo/p6-f05-05-write-picture-book.md` loads
   "book-schema.json lines 1-936"; the schema is now lines 1 to 1395. (3) The 2.0 sample's physics and wording are
   this card's own, not checked by a teacher.
+- Round 1 fixes (2026-12-31): **High 1**: book-schema.md §Versioning's leak note rewritten as "What reaches
+  `writer`", checked against app `writer/schemas.ts` at `751642e` (read only): a section's `workedExamples`,
+  `Mcq.marks`, the `AssertionReason` branch and `Worksheet.tasks` reach the chapter writers; the four exam-format arrays
+  do not (`EXTRAS`, :5, :64-72), nor a step's `workedExamples` (`howToSchema`'s allow-list, :146-159); what the writer
+  strips and later puts back, and why strict mode fails otherwise. **Mediums 2, 3** copied word for word to
+  `architecture/known-issues-architecture-part3.md` (M2 also pointed to from `adr/known-issues-adr-part2.md` §ADR 0014).
+  **Lows 4, 5** folded (coordinator exception to rule 6, 2026-12-31): typing_extensions 4.15.0 in the notes' route;
+  `p6-f05-05-write-picture-book`'s schema range now lines 1-1395 with `WorksheetTasksFrom20`. book-schema.md 300 lines.
 
 ## Review
 

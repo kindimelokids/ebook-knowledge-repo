@@ -71,7 +71,7 @@ type to `book-model` (`sectionsOf`) and `writer`. A surface split (`task-sizing.
 | `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 5, 6 | the outline shape, `partRef`, K |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §Terms used here (Content page), §E. Children's picture book, §F. Extras and the answer key | the picture template |
 | `projects/ebook-generator/architecture/book-schema.md` §How to read the schema, §Field trace (rows `PictureBody.parts`, `PictureBody.letsTalkAndPlay`, `Extras.*`) | what valid content is |
-| `projects/ebook-generator/architecture/book-schema.json` lines 1-936 (`$defs` `PictureBody`, `Extras`, `Profile`) | the schema |
+| `projects/ebook-generator/architecture/book-schema.json` lines 1-1395, the whole schema 2.0 (`$defs` `PictureBody`, `Extras`, `Worksheet`, `WorksheetTask`, `Profile`, and the root rules `CourseIntrosFrom11` and `WorksheetTasksFrom20`, :1371: a 2.0 Let's talk and play worksheet holds `tasks`, never `items`); samples after | the schema |
 | `projects/ebook-generator/prototypes/page-fit/README.md` §AC1: words per page and pages per extra | story lines and pages per extra |
 | `projects/ebook-generator/design/book-themes/picture-book/STYLE.md` §Story page, §Validator and spec checks | the page's limits |
 | `projects/ebook-generator/adr/0004-text-ai.md` §Decision, §Settings, §The release bar, and what must change to clear it (B2, B3) | routing, retries, length |

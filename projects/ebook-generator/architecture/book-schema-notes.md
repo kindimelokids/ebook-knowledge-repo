@@ -108,7 +108,8 @@ EOF
 **Output, run 2026-12-31** with `jsonschema` 4.26.0 (`Draft202012Validator`) on CPython 3.12.13, after
 `p4-book-schema-practice-fields`. Nothing was installed: the 2026-12-24 scratch venv had lost its package files, so
 the run took `uv`'s cache, already unpacked (jsonschema 4.26.0, referencing 0.37.0, rpds-py 0.30.0, attrs 25.4.0,
-jsonschema-specifications 2025.9.1), on `PYTHONPATH`, without `-I` (which drops it), from this folder, which holds no
+jsonschema-specifications 2025.9.1, and typing_extensions 4.15.0, which referencing 0.37.0 needs on CPython 3.12: without
+it the run stops at `TypeError: 'default' is an invalid keyword argument for typevar()`), on `PYTHONPATH`, without `-I` (which drops it), from this folder, which holds no
 `.py` file. `check_schema` raised nothing:
 
 ```
