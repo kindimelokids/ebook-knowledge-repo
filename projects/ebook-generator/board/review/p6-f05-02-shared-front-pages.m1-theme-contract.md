@@ -128,6 +128,8 @@ Notes:
 ````
 
 - Follow-up card (review-loop.md §Follow-up cards): Medium 1 and Low 2 → `p6-f05-02-shared-front-pages.m2-render-styles-checked`.
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52764979529
+- Closure: Passed (round 1, `VERDICT: PASS`, Medium 1 and Low 2 filed as follow-up card `p6-f05-02-shared-front-pages.m2-render-styles-checked`). Merged to ebook-app master at `61cab360f878fc350abe4785b2f90071b0223399` (`merge-card.sh`, `npm ci --offline`, AI keys empty, suite `npx tsc --noEmit` + `test/layout.test.ts` 41/41).
 
 ## Handoff log
 
