@@ -122,6 +122,8 @@ Notes:
 - Light tier matches the REVIEW line (0 changed source lines).
 ````
 
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. Both Lows folded (L1: `close()` goes through `removeProfile`, tested by an injected rm; L2: a `console.warn` names the profile and error code). Merged as 2c81cf0. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52846313252
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): filed from that card's CI run 52827477569. Not claimed. `test/chrome-close.test.ts` is not in `modules:`: the claimer adds it if the regression test goes there.
