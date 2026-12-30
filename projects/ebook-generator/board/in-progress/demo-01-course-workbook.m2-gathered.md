@@ -4,16 +4,16 @@ title: "Demo: no way for a test to reach the real fillOrder by leaving deps out"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/demo]
 depends_on: []
 milestone: side
 repo: ebook-app
 severity: Low
 source: review of demo-01-course-workbook.m1-gathered round 2, 2026-12-30 (finding 1)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T21:45:02+0530
+branch: card/demo-01-course-workbook.m2-gathered
 created: 2026-12-30
 ---
 
@@ -71,3 +71,4 @@ Gathered: the one Low finding of `demo-01-course-workbook.m1-gathered` round 2. 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: filed from `demo-01-course-workbook.m1-gathered` round 2 finding 1.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
