@@ -4,7 +4,7 @@ title: "Demo: tokens of in-flight calls, fillOrder and download tests, README an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/demo]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-30T14:59:52+0530
 branch: card/demo-01-course-workbook.m1-gathered
 created: 2026-12-28
+review_round: 1
+review_lines: 1
 ---
 
 # demo-01-course-workbook.m1-gathered — Demo: tokens of in-flight calls, fillOrder and download tests, README and naming leftovers
@@ -91,3 +93,4 @@ No live AI call in any test (every one takes a fake client, writer and render). 
   made 2 small live DeepSeek books (about $0.02 by the records, 10 calls in all) from the key in `.env.local`; I killed it,
   deleted the `out/` files, and ran the suite with the key variables emptied until the seam existed. The final tests make no live call.
   Also: this board checkout had no `core.sshCommand`, so `git pull` failed; I set the same one the main checkout has.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). AC1-AC4 met; 52 of 52 demo tests; branch card/demo-01-course-workbook.m1-gathered fd2ebbd
