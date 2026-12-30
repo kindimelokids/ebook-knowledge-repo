@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
+modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts, projects/ebook-generator/prototypes/page-fit]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
 claimed_by:
