@@ -4,7 +4,7 @@ title: "reviewer-code.md: the light tier's load rule and the checklist item that
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/agents/reviewer-code.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T01:06:17+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -92,6 +92,8 @@ Notes:
 - any-tool.sh exit 0; pre-review.sh 320 ok, 0 failures.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, round 1 fix; owner-delegated 2026-12-30:
@@ -127,3 +129,4 @@ Notes:
   - The light bullet in §Review depth now names exactly the reads beyond diff, card and tests. reviewer-code.md 190
     lines, INDEX unchanged. `pre-review.sh` and `any-tool.sh` self-tests run under /bin/bash 3.2.
 
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). round 1 fixes, ready for round 2
