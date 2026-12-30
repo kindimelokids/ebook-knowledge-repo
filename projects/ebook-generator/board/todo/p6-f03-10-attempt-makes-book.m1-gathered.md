@@ -68,6 +68,36 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 |---|----------|-----------|---------|------------------|
 | 6 | Low | src/modules/generation/store.ts:52 | `images_done` written without `greatest` survives the suite (the pre-flight's own known survivor). | During a crash replay in the middle of the images stage, `status` could briefly show fewer pictures done than it showed before. |
 
+- [ ] AC6 — Round 1 finding 1 (Medium) of `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`, verbatim, below (PASS, 2026-12-30). Done when a fit change that loses pages never rewrites a chapter whose cut cannot move a page (on the approved theme, a chapter under about 800 words), shown by a test on the finding's inputs.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/generation/fit.ts:58, :73 | To lose pages, the fit takes chapters with the most regenerations left first, before the longest. `canLose` also counts any cut above 490 words as a whole page. On the approved theme a chapter is 4 pages up to about 800 words. So chapters under 800 words get cut to 490 and no page moves. The rewrites are wasted, and the book uses 5 of its 6 renders. | Real Typst, N=34 in 6 chapters (suggested + 1), a writer that writes what it is asked. Renders: 31, 37, 37, 37, 35. Chapters 1 to 4 are rewritten from 773 to 490 words over two renders and the page count does not move: 4 of 7 rewrites wasted. The same pattern: N=39 in 7 (36, 42, 42, 42, 41); N=54 in 9, 30% short (44, 57, 57, 57, 56); N=200 in 30, 568 words first (133, 204, 204, 204, 202). 16 of 1,156 books took 5 renders; none took 6. |
+
+- [ ] AC7 — Round 1 finding 2 (Medium) of `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`, verbatim, below (PASS, 2026-12-30). Done when the first fit change allows for the bias the first writes showed, or a test records why it does not; the finding's N=50 in 1 chapter, 30% over, is the reproduction.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | src/modules/generation/attempt.ts:203, fit.ts:113 | The first fit change ignores the bias the first writes already showed. `askFor` learns only from fit changes, while `wordTargets` aims from the words actually written. With one chapter, which has only 2 regenerations, a writer 30% over runs out of changes. | Real Typst, N=50 in 1 chapter, 30% over. Asked 24,070 words, got 31,291 (66 pages). Asked 22,591, got 29,368 (62). Then 53 pages: "53 pages after 3 renders ... no chapter has a regeneration left". One chapter at N=50 is far from the suggested 7, so this is not a realistic outline. One chapter at N=24, 30 and 40 fits with every realistic writer. |
+
+- [ ] AC8 — Round 1 finding 3 (Medium) of `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`, verbatim, below (PASS, 2026-12-30). Done when committed tests kill F20 (`open.every` to `open.some`), F3 (words a page from the last change only) and F24 (the lower threefold clamp removed), or the card records why a survivor is equivalent.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | attempt.ts:190; fit.ts:48, :52 | 3 of my 30 mutants survive the committed suite. F20: `open.every` changed to `open.some` in the guard of the "as short as they can be" branch. F3: words a page from the last change only, instead of least squares. F24: the lower threefold clamp removed. | F20 survives the suite without Typst. I did not run it against the committed real matrix, but none of my real cases at that matrix's chapter counts changed under it. On my real cases it makes N=32 in 5 chapters (30% short) fail with "no chapter has a regeneration left" (26, 35, 35, 26, 31). It also makes N=29 in 5 (exact) need all 6 renders. F3 survives the committed real matrix as well (checked). It needs one more render in 3 of 124 multi-render books, with no miss. F24: no failure scenario identified. |
+
+- [ ] AC9 — Round 1 finding 4 (Low) of `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`, verbatim, below (PASS, 2026-12-30). Done when the fix card's Pre-flight carries the `| AC | Evidence | Met? |` table (or, the card being closed, the template or the next chain card's Pre-flight does).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | board card, §Pre-flight | The pre-flight has a bullet for each AC but not the `\| AC \| Evidence \| Met? \|` table that review-loop.md §Pre-flight requires. | A reviewer has to find the evidence in the bullets. Nothing is wrong in the evidence itself. |
+
+- [ ] AC10 — Round 1 finding 5 (Low) of `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme`, verbatim, below (PASS, 2026-12-30). Done when `generation`'s tolerance is tied to the writer's `LENGTH_TOLERANCE` through the writer's public interface, or the coupling is recorded in the module map.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Low | src/modules/generation/fit.ts:12 | `TOLERANCE = 0.2` copies the writer's `LENGTH_TOLERANCE` (writer/checks.ts:5) instead of being tied to it. | If the writer's tolerance changes, `shortest` disagrees with the writer. A chapter is then either asked again for nothing, or judged as short as it can be too early. Nothing fails today. |
+
 ## Files to load
 
 | Path | Why |
@@ -99,3 +129,5 @@ planned from them. Line numbers refer to the map at that review; re-find each on
   `p6-f03-10-attempt-makes-book` verbatim, by coordinator decision of 2026-12-30; `modules:` gains the app's `generation` and
   its test, and `depends_on` names the chain's open fix card. Not claimed.
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold `generation` ahead of milestone A step 4.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: AC6-AC10 added, round 1 findings 1-5 of
+  `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme` verbatim (coordinator decision). Not claimed.
