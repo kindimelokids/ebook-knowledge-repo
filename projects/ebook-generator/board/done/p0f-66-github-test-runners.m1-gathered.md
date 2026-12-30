@@ -4,7 +4,7 @@ title: "GitHub test runner follow-ups: failed tests readable without a login, te
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/.github]
 depends_on: [p0f-66-github-test-runners]
 milestone: side
@@ -115,3 +115,4 @@ VERDICT: PASS (closure marker)
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review; CI run 52750713006 green
 - 2026-12-30 coordinator: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52757481778
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; M1 L2 L3 folded
