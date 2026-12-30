@@ -4,14 +4,14 @@ title: "Make the f03 suite's image-total check real, give its jobs an author, an
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f03-generation, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: C
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b1f31906
+claimed_at: 2026-12-30T17:45:08+0530
+branch: card/p6-f03-08a-suite-author-image-total-start-up
 created: 2026-12-30
 ---
 
@@ -68,3 +68,4 @@ Three edits to `ebook-app/tests/f03-generation`, none of which changes what the 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): written for AC3 (finding 3 and the `author` line) and AC5 (`p6-f03-17c` Medium 1) of that card. AC5's coordinator decision allowed the files to go to `p6-f03-12` or to a new card after it; a new card keeps `p6-f03-12`, already at the edge of a day (plan Risk 16), to its own work, and leaves its AC1 ("passes, unchanged") true. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: claimed.
