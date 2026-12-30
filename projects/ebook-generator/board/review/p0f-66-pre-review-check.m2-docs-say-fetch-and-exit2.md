@@ -4,7 +4,7 @@ title: "pre-review.sh docs: INDEX.md and reviewer-code.md say it fetches on a ch
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/INDEX.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-pre-review-check.m1-gathered, p0f-67-faster-card-cycle.m1-index-and-claim-rows]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T02:17:11+0530
 branch: 
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2 — pre-review.sh docs: fetch and exit 2
@@ -75,3 +77,4 @@ also in `p0f-67-faster-card-cycle.m1-index-and-claim-rows`, so this card waits f
 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-66-pre-review-check.m1-gathered` round 1, finding 1, on the coordinator's instruction. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
