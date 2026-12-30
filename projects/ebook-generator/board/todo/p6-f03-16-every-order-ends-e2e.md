@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f03-e2e]
 depends_on: [p6-f03-worker-adapters, p6-f03-15-library-being-made, p6-f02-15-failed-order-refund, p6-f04-05-disclaimer-page-added, p6-f03-05a-render-hindi]
-milestone: E
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -80,4 +80,4 @@ Known-issues lists by the rule: the suite is no module of the map; none applies 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) must be settled by this card's author and reviewer.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC4 "My Library holds nothing from it" → "holds no book, version or file from it" (`plans/feature-08-library.md` Risk 6; known-issues-f08 §4 finding 4): `p6-f08-06` lists the failed order as "refunded". `depends_on` gains `p6-f04-05` (f04 plan Risk 7, its option "add 05"; owner-delegated 2026-12-29: recommended option, no criterion text changes for it). No other criterion changed; the walk in p5-10's Pre-flight finds no cycle.
 - 2026-12-29 coordinator: depends on `p6-f03-worker-adapters` (worker wiring, recut-05 round 2 finding 7).
-- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f03-05a-render-hindi`: AC2's Hindi order needs Hindi book PDFs, and the card was not upstream. The edge from `p6-f01-06` (C) to this card is kept as a real test need (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f03-05a-render-hindi`: AC2's Hindi order needs Hindi book PDFs, and the card was not upstream. Milestone E → D: every card it waits on is D or earlier, and `p6-f01-06` (C) needs it first. The edge from `p6-f01-06` to this card is kept as a real test need (`plans/milestones.md` §Dependency conflicts). No criterion changed.
