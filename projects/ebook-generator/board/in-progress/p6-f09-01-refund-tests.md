@@ -4,7 +4,7 @@ title: "Failing tests: a refund decided in the caller's transaction is issued on
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/tests/f09-refund, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
@@ -132,3 +132,4 @@ Notes: Trial merge onto origin/master 8be3cac (clean merge, `--no-commit`, then 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). 
 - 2026-12-30 coordinator: added `ebook-app/tests/PENDING` to modules; a test-first card writes its own PENDING line. `p6-f08-01` (also in review) adds a different line to the same file: whichever merges second rebases and keeps both lines.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: `tests/PENDING` now lists `tests/f09-refund  p6-f09-03-refund-decided-and-issued p6-f09-04-refund-sweep-and-stop p6-f09-05-owner-resolves-refund` (its own commit; module added to the card by the coordinator). New head `6179c8d` (pushed). Checked without a full run: the `npm test` script's file selection prints "tests/PENDING: skipping … tests/f09-refund/" and keeps 53 files, 0 under tests/f09-refund. `pre-review.sh` passes (a)-(e). The branch is 4 commits behind origin/master, none touching `tests/PENDING`.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. 
