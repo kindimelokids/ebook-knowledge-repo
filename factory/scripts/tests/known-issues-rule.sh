@@ -149,14 +149,24 @@ mk "$T/b2"; rm "$T/b2/factory/agents/planner.md"
 expect "self-test: a missing planning file fails"                    "$(defects "$T/b2")" \
   'only:^factory/agents/planner\.md: missing$'
 mk "$T/c1"; printf "## Follow-up cards\n\n\`find projects/<project> -name 'known-issues-*.md' -not -path '*/board/*'\`\n" > "$T/c1/factory/standards/review-loop.md"
-expect "self-test: a review-loop.md without the rule's heading fails" "$(defects "$T/c1")" \
-  "only:^$RT/c1/factory/standards/review-loop\.md: no '### Finding every list' section\$"
+P1="only:^$RT/c1/factory/standards/review-loop\.md: no '### Finding every list' section\$"
+expect "self-test: a review-loop.md without the rule's heading fails" "$(defects "$T/c1")" "$P1"
 mk "$T/c2"; printf '## Follow-up cards\n\n### Finding every list\n\nFind the lists.\n' > "$T/c2/factory/standards/review-loop.md"
-expect "self-test: a review-loop.md without the find command fails"  "$(defects "$T/c2")" \
-  "only:^$RT/c2/factory/standards/review-loop\.md: the rule's find command is missing\$"
+P2="only:^$RT/c2/factory/standards/review-loop\.md: the rule's find command is missing\$"
+expect "self-test: a review-loop.md without the find command fails"  "$(defects "$T/c2")" "$P2"
 mk "$T/c3"; rm "$T/c3/factory/standards/review-loop.md"
-expect "self-test: a missing review-loop.md fails"                   "$(defects "$T/c3")" \
-  "only:^$RT/c3/factory/standards/review-loop\.md: missing\$"
+P3="only:^$RT/c3/factory/standards/review-loop\.md: missing\$"
+expect "self-test: a missing review-loop.md fails"                   "$(defects "$T/c3")" "$P3"
+# The `^` before $RT (round 1 Low 2): a message with a prefix before the scratch path must not match
+# the c1-c3 patterns; with the `^` dropped it would, and these go red. expect runs in a subshell.
+for n in 1 2 3; do
+  case $n in 1) pat="$P1"; msg="no '### Finding every list' section" ;;
+             2) pat="$P2"; msg="the rule's find command is missing" ;;
+             3) pat="$P3"; msg="missing" ;; esac
+  probe="$( fail=0; expect 'probe' "prefix $T/c$n/factory/standards/review-loop.md: $msg" "$pat" 2>&1; echo "rc=$fail" )"
+  expect "self-test: the c$n pattern is anchored at the start of the path" \
+    "$([[ $probe == *FAIL*rc=1 ]] || echo "a prefixed message matched the c$n pattern: $probe")" none
+done
 mk "$T/d"; mkdir -p "$T/d/factory/notes"; printf '## INDEX\n' > "$T/d/factory/notes/known-issues-x.md"
 expect "self-test: a list outside projects/ fails"                   "$(defects "$T/d")" \
   "only:^factory/notes/known-issues-x\.md: a list the rule's find does not return \(it must be projects/<project>/\*\*/known-issues-\*\.md\)\$"
