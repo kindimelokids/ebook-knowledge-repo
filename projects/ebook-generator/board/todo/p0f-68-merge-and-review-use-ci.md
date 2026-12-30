@@ -4,15 +4,15 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 severity: High
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by: s-Prashants-MacBook-Pro-7bb55926
-claimed_at: 2026-12-31T04:16:41+0530
+claimed_by: 
+claimed_at: 
 branch: 
 ---
 
@@ -80,3 +80,4 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
   3. AC1, branch `ci/merge-<card-id>`: ebook-app's `.github/workflows/test.yml` runs on pushes to `master`, `card/**` and `ci-scratch/**` only, so a push to `ci/merge-<id>` starts no run and the gate would always time out. Changing the workflow is out of scope here. Either name the branch `ci-scratch/merge-<id>` (README-ci.md: those branches are never merged and are deleted after) or add `ci/**` in p0f-66-github-test-runners.m1-gathered first.
   4. Design notes for the next implementer: query `GET /repos/<o>/<r>/actions/workflows/test.yml/runs?head_sha=<merge-commit>&per_page=1`, which finds this commit's run of the test workflow only. Get `<o>/<r>` from the raw `remote.origin.url`. The tests can give a local origin a GitHub-looking raw URL with `url.<path>.insteadOf`, so no new FACTORY_ variable is needed. With no jq, grep the run's first `"status"`, `"conclusion"` and `https://github.com/.../actions/runs/<id>`. Count both the 180 s polls and any wait until `X-RateLimit-Reset` (after a 403 or 429 with remaining 0) against `FACTORY_CI_TIMEOUT`, using the fake-`sleep` total rather than the wall clock, so the tests stay instant. Delete the throwaway branch before each push and after each gate, with no force-push. A lost race means a new merge commit and a new gate run.
   Proposed modules: those above, plus `factory/scripts/release.sh`. Its release.sh tests already live in `tests/merge-card.sh`.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to todo/. stopped by scope discipline: the ACs need factory/scripts/release.sh, which the card does not declare; re-cut notes are in the handoff log
