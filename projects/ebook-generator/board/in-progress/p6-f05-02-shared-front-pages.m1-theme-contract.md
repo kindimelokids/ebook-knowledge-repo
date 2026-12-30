@@ -67,7 +67,41 @@ only its body.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Implementation card) on 2026-12-30, 1 item fixed (`runningHead` joined the contract: `render`'s `part-page` reads it on every page, the front pages' too; a real Typst compile of a front-only book without it fails `dictionary does not contain key "runningHead"`).
+
+Branch `card/p6-f05-02-shared-front-pages.m1-theme-contract`, head `2679c57`, cut from origin/master `7c6cd1d`. Tests first: `0528308` (tests only; on it `npx tsc --noEmit` fails with 6 errors, among them `Type 'Theme' is not generic` and a front-only theme `missing ... "chapter-opener", "section-figure"`, and `test/layout.test.ts` does not load: `does not provide an export named 'FRONT_STYLES'`), then `2679c57` (code).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `src/modules/layout/front-matter.ts:11-43`: `FrontPlace = 'cover'`, `FRONT_STYLES` (cover, title page, copyright, disclaimer `sectionHeading` and `body`, `contentsTitle`, back cover, `runningHead`; `satisfies readonly StyleName[]`), `Theme<P = never, S = never>` with `frames: Record<FrontPlace \| P, Frame>`, `stylesFor → Record<FrontStyle \| S, TextStyle>`. `test/layout.test.ts:766` (en, hi, with subtitle and a disclaimer page: every style the front pages and back cover set is in `FRONT_STYLES`, the only one they leave unused is `runningHead`, the only place they draw is `cover`; no Course-only style such as `chapterNumeral`, `calloutLabel`, `contentsChapter`, `folio` is in it); `test/layout.test.ts:750` the fixture typed as the bare `Theme` holds only `cover` and `FRONT_STYLES`, and type-checks | Yes |
+| AC2 | `src/modules/layout/themes/course.ts:34-45` `CoursePlace`, `CourseStyle` (the Course body's own), `:74` `specs`, `:144` `frames`, `:151` `course: Theme<CoursePlace, CourseStyle>`; `front-matter.ts:49` `Kit<P, S>` and `:73` `composeBook<P, S>(…, theme: Theme<P, S>, …, body: (kit: Kit<FrontPlace \| P, FrontStyle \| S>) => Body)`: a body can ask only its own theme's places and styles. `test/layout.test.ts:807` (a `Theme<'section-figure', 'caption'>` fixture with no chapter opener and no other Course style: its body's picture comes in that theme's 64 x 48 mm frame with its bytes, its run in its own style, the book's styles are its theme's; the course theme keeps its three frames and `theme.css`'s styles). Adding a type's place or style now means its name in `types.ts` and its own theme; `front-matter.ts` and the course theme are untouched | Yes |
+| AC3 | `test/layout.test.ts:785` (en and hi with a two-wording disclaimer page, in the front-only fixture: the same parts, text and styles as in the course theme; `styles`, `page`, `colours`, `fonts`, `spacingMm` and the 100 x 75 mm cover frame are the fixture's; no course face, font path or colour in the JSON). `npx tsc --noEmit`: exit 0. `test/layout.test.ts`: 41 tests, 41 pass. Course `compose` byte-identical: 12 inputs (en, hi x plain, no subtitle, one wording, three wordings out of order, a cover picture, 40 chapters) plus `imagePlaces('course')`: sha1 `ee0ba7ea7b84718e29d047be36e37eec97f66618`, 1,436,926 bytes, at `7c6cd1d` and at `2679c57` | Yes |
+
+Runs (2026-12-30):
+- `npx tsc --noEmit`: exit 0. `test/layout.test.ts`: 41/41 pass, 0 skipped.
+- `test/render.test.ts`: not run. `render` is unchanged, the test does not import `front-matter.ts` or a theme, and every Course `RenderInput` is byte-identical.
+- Real Typst 0.15.1 (the existing scratch binary and font folder, nothing downloaded), a scratch script, not committed: a book composed by `composeBook` in a theme holding only `FRONT_STYLES` (course values) and the cover frame renders (26,258-byte PDF); the same theme without `runningHead` fails to compile.
+- Full suite (`npx tsc --noEmit`, `npm test`, `npm run build`): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52764979529 on `2679c57`: Success (real-engine tests skip there: no Typst on the runner).
+- `factory/scripts/pre-review.sh p6-f05-02-shared-front-pages.m1-theme-contract <worktree>`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f05-02-shared-front-pages.m1-theme-contract: all checks passed
+```
+
+Choices (owner-delegated 2026-12-30: recommended option):
+1. `runningHead` is in the front contract although no front page shows a running head: `render`'s `book.typ` `part-page` sizes every page's head box from it, so a theme without it cannot render even its cover (measured above). `folio` is not: `render` reads it only on a part with a page number, which is a type's body.
+2. `Theme`'s parameters default to `never`, so the bare `Theme` is exactly the front pages' contract; `Kit`'s default to the full `PlaceRef` and `StyleName`, so `templates/course.ts` (outside `modules:`) compiles unchanged. `composeBook` hands a body `Kit<FrontPlace | P, FrontStyle | S>`, its own theme's only.
+3. `RenderInput.styles` stays `Record<StyleName, TextStyle>` (`types.ts`, outside `modules:`), so `composeBook` casts the theme's styles to it, with a comment: a book carries its own type's styles, all its runs name and all `render` reads.
+4. `PlaceRef` and `StyleName` stay the shared name lists in `types.ts`; a type card adds its names there (the engine-neutral `RenderInput` carries them) and its frames and styles only in its own theme. The AC2 fixture stands a type's own place and style in with `section-figure` and `caption`, since `case-photo` is not a name yet.
+
+Residual risks:
+- The cast in choice 3: the type of `RenderInput.styles` claims every style for every type. A type whose `render` path reads a style its theme lacks (as `part-page` reads `runningHead`, or a folio page reads `folio`) type-checks and fails only in Typst. Narrowing `RenderInput.styles` needs `types.ts`, outside this card.
+- `templates/course.ts` annotates `courseBody`'s kit as the bare `Kit` (every place and style), not `Kit<…course's…>`, so tsc would not stop it asking a place the course theme lacks. Today the two sets are equal.
 
 ## Review
 
@@ -78,3 +112,4 @@ only its body.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: filed from `p6-f05-02-shared-front-pages` round 1, Medium 1 (coordinator's instruction). Added to `depends_on` of `p6-f05-04`, `-06`, `-07` (owner-delegated 2026-12-30: recommended option). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: implemented on `card/p6-f05-02-shared-front-pages.m1-theme-contract` (head `2679c57`, tests first `0528308`); CI run 52764979529 Success; pre-review all PASS; four choices recorded in Pre-flight (owner-delegated 2026-12-30: recommended option). Released to review, not merged.
