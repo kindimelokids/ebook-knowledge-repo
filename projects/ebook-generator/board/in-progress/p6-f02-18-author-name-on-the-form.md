@@ -91,3 +91,13 @@ the field is tested on the form and the draft alone.
   recommended option): seeded for milestone A, beside the path, so `p6-f02-17` (step 5) stays the size it was. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 3: AC2 keeps only "starts empty"; the account's name stays `p6-f01-06` AC3's. Finding 2: AC3 is tested through `goOn`.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-30 implementer (claimed, nothing written to the app; scope discipline, `implementer.md` §Scope discipline): the
+  card's `modules:` miss two test files that a required author breaks, so the full suite cannot pass inside them.
+  `test/orders-not-offered-yet.test.ts` (p6-f02-16) builds `FormState` with no `author` (a `tsc` error once the field is
+  required) and expects `orders.draft(form())` to go on, which AC3 now refuses as `incomplete` (author missing);
+  `test/orders-topic-refusal.test.ts` (p6-f02-05) has its own `askToGoOn` (line 80) that fills no author, so its browser
+  tests that expect `form[data-order-id]` fail, and its `parseForm` test asserts `deepEqual(parseForm(ok), ok)` on a form
+  with no author. No honest design avoids both: AC3 refuses a blank author at `goOn` and in `orders`. Re-cut: add both
+  files to `modules:`. Also noted, not this card's to fix: the pending suites `tests/f02-quote` (`support.ts` `formOf`)
+  and `tests/f02-pay` (`orders-pay.test.ts` `form`) draft forms with no author; their cards (`p6-f02-06`/`-09`,
+  `p6-f02-07`/`-11`) will meet the refusal when they unpend them, and `tsc` reads them now. Released to `todo/`.
