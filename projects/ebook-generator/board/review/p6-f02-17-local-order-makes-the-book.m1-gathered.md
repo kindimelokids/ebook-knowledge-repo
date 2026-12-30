@@ -4,7 +4,7 @@ title: "Local order: owner check inside orders.order, web generation, translate=
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders, ebook-app/src/app/composition.ts, ebook-app/src/app/orders, ebook-app/test/orders-local-make.test.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T14:31:49+0530
 branch: card/p6-f02-17-local-order-makes-the-book.m1-gathered
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -147,6 +147,8 @@ Round 1 fix (High 1 only; Mediums 2-3 and Lows 4-5 are `todo/p6-f02-17-local-ord
   the runner. After: mutant fails with `loading copy 2 did not stop copy 1's composition (its web jobs instance)` in 24.6 s and the runner exits;
   the real code passes (15.4 s). Details in the handoff log.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer of `p6-f02-17-local-order-makes-the-book`, coordinator's
@@ -178,3 +180,4 @@ Round 1 fix (High 1 only; Mediums 2-3 and Lows 4-5 are `todo/p6-f02-17-local-ord
   Postgres first failed three times with `could not create shared memory segment` (machine-wide); each retry came after a 5 minute wait, with no
   ipcrm. Mediums 2-3 and Lows 4-5 were seeded as `todo/p6-f02-17-local-order-makes-the-book.m2-gathered.md`, milestone A, with finding 2 first.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL; fixing High 1
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: High 1, head 501352d; ready for review round 2
