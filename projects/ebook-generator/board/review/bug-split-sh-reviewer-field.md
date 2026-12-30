@@ -77,7 +77,25 @@ Note: no `tests/split.sh` exists. The split self-tests are in `factory/scripts/t
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/split.sh:54 | The fallback uses `grep -m1 'Reviewer agent:'` with no anchor, so it takes the first line anywhere in the card that contains the phrase, not the `- Reviewer agent:` line in `## Review`. This only matters when a card has no valid frontmatter `reviewer:`. | If such a card's body quoted the line, as this bug card's own Reproduction section does (``` ``- Reviewer agent: `reviewer-code`... ``` ```), the first backtick pair would be empty. The script would then quietly fall back to `reviewer-code` instead of using the card's real reviewer. On today's board this changes nothing: every one of the 279 cards without a `reviewer:` field resolves the same way, and none hits this case. |
+
+Notes:
+- Commits after rebase: 34cb0b0a (tests first) and 259a4426 (fix); only the two declared modules.
+- Lookup run over every board card: 445 with valid `reviewer:` fields, field and line never disagree; of 279 without a field, 276 resolve from the line, 3 get `reviewer-code`.
+- `set -e` safe; rv-bare and rv-nofield checks catch removal of the `|| true` guards.
+- Direct sandbox test on the real parent from the bug evidence: old script writes `high`, new writes `reviewer-code` in all three places across four variants.
+- tests/chain.sh 195 ok, 0 failures. board-scripts.sh not run by the reviewer (no single-check selection); the author logged it passing.
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. Its one Low filed as `bug-split-sh-reviewer-field.m2-anchor-fallback-grep`
+  in `todo/`; the docs follow-up `bug-split-sh-reviewer-field.m1-docs-three-places` is in `todo/` too.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
