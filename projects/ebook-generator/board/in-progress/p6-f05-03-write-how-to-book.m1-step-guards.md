@@ -4,13 +4,13 @@ title: "How-to step guards: a step-text-only English chapter, a colon quantity, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-03-write-how-to-book]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-31T01:02:25+0530
+branch: card/p6-f05-03-write-how-to-book.m1-step-guards
 created: 2026-12-31
 milestone: B
 ---
@@ -76,3 +76,4 @@ The reviewer's scripts (mutants, probes, sweep): `/private/tmp/claude-501/s/9111
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Mediums 1-2 and Low 3 of `p6-f05-03-write-how-to-book` round 2 (coordinator instruction; rule 6 follow-up card).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
