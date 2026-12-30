@@ -4,7 +4,7 @@ title: "Local download: pin the file name's safety, the web's and worker's blob 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/library/versions, ebook-app/src/app/composition.ts, ebook-app/test/library-download-local.test.ts]
 depends_on: [p6-f03-17a-worker-entry-and-dev, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -13,6 +13,8 @@ claimed_at: 2026-12-30T20:13:57+0530
 branch: card/p6-f08-12-download-the-pdf-locally.m1-gathered
 created: 2026-12-30
 milestone: side
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f08-12-download-the-pdf-locally.m1-gathered — Local download: pin the file name's safety, the web's and worker's blob folder, and the surviving mutants
@@ -89,3 +91,4 @@ Head `be1eedb45f76deeae2778e50ae866d1423b8aeb2` on `card/p6-f08-12-download-the-
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/library/versions`, `src/app/composition.ts`. Why gains the entry behind each edge. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-30T20:26:07+0530 s-Prashants-MacBook-Pro-999d211c (implementer; owner-delegated 2026-12-30: recommended option): tests only, no src change; head be1eedb; CI run 52773636405 Success. Not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). 
