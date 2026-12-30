@@ -4,14 +4,14 @@ title: "Write a children's picture book as valid content: titled parts, 1 to 3 s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
 depends_on: [p6-f05-03-write-how-to-book]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-31T02:22:01+0530
+branch: card/p6-f05-05-write-picture-book
 created: 2026-12-29
 ---
 
@@ -101,3 +101,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
