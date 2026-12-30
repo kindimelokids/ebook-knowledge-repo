@@ -70,7 +70,51 @@ follows it on `generation`.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Code — an implementation card) on 2026-12-30, 2 items fixed:
+  a parameter of the back cover's write that shadowed the chapters' `revision`, and a non-null assertion on the check record
+  (now an error naming the broken invariant), `395d5e6`.
+
+Branch `card/p6-f03-17b-rewrite-a-failing-part`, head `395d5e6`, on origin/master `b75b469`. Tests first: `96856c6` (tests only,
+failing: 14 of 21 in `test/generation-rewrite.test.ts`, every one for missing behaviour, no part written again; the 7 that pass
+guard what must not be rewritten), then `0653566` (a test type correction for `tsc`), `674a8c7` (code), `395d5e6` (the two fixes
+above). Test files are `test/…` in the app worktree; code in `src/modules/generation/`.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/generation-rewrite.test.ts:201` (the judge fails chapter 2 once: written again, rendered, free checks and judge again in that order; kept with the passing check record), `:215` (the rewrite's feedback is `{targetWords}` only, its last target), `:222` (a free check fails chapter 1: written again before the judge is asked), `:230` (the back cover), `:237` (two failing chapters in one round, one render), `:247` (two rewrites, kept at the third write), `:254` (a chapter fitted once has one rewrite left; with two failing judge rounds it is not written a third time and the attempt fails), `:272` (a rewrite leaving N to N+2 is fitted again before it is checked). Code `src/modules/generation/attempt.ts:181` (`rewrite`, shared `left` with the fit), `:200-228` (check each fitting book; a rewrite starts a new fit pass), `run.ts:80` (`check` by round), `:96` | Met |
+| AC2 | `test/generation-rewrite.test.ts:283` (judge still failing after 2 rewrites: ended `attempts-failed`, `check` `judge`, the part, the last report's reason, "no regeneration left", no version, no file), `:293` (free check: `check` `overflow`, the part, the report's `failures`), `:302` (×3 sensitive kinds: no rewrite), `:310` (a sensitive kind beside a failing chapter), `:316` (judge unavailable), `:323` (free checks that cannot run), `:330` (a failure on `cover`, which no writer call makes), `:337` (one failing part spent: fails naming it, the other not written again). Code `attempt.ts:181-185`, `run.ts:34` (`freeVerdict`), `:56` (`judgeVerdict`) | Met |
+| AC3 | `test/generation-rewrite.test.ts:350` (status read from inside the rewrite's writer call: `running`, stage `checking`, chapters 2/2, images 3/3), `:367` (outline, every part write, picture, render, free check and judge call carry `{bookId, jobId, attempt: 1}`; none in a `db.tx`), `:376` (a crash at the re-render resumes: the rewrite, the first checks and the first render not run again). Each check round is a step (`run.ts:84`, `:88`; round 0 keeps the names `free-checks` and `judge`) | Met |
+
+Runs at `395d5e6`: `npm test` 853 tests, 750 pass, 0 fail, 103 skipped (the real-engine tests with no Typst set), exit 0;
+`test/generation-one-attempt.test.ts` and `test/generation.test.ts` unchanged and green. Real Typst 0.15.1 (the verified binary and
+fonts in the session scratchpad): `RENDER_TYPST_PATH=… RENDER_FONT_DIR=… node --test test/generation.test.ts` 138 of 138 pass, none
+skipped. `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (only the 4 known edge-runtime warnings of `instrumentation.ts`).
+
+`pre-review.sh` at `395d5e6`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-17b-rewrite-a-failing-part: all checks passed
+```
+
+Choices the reviewer should know:
+- AC1's "with the report's reason": per the coordinator's decision in the handoff log, the writer gets only its existing `Feedback`
+  (`{targetWords}`, the part's last target, corrected by the attempt's writer bias as the fit does); the reason is in the failure
+  record, not the prompt. Carrying it is `p6-f03-11` (C).
+- The attempt runs the checks: `run.ts` hands `attempt` a `verify` (`types.ts` `Verify`, `Verdict`, `Rewrite`), so the rewrite shares
+  the fit's per-part budget (`left`) and steps. The public `generation.attempt(job)` stays unchecked, as `p6-f03-10`'s tests use it.
+- The judge judges the whole book again each round (`parts` undefined), not only the rewritten parts: a fit change after a rewrite can
+  change other chapters, and judging only a rewritten part is F7's (map §Core-first slice). Up to 3 judge passes a book.
+- Each rewritten book gets the fit's `MAX_RENDERS` afresh; the per-part budget bounds the rounds (at most 2 × (n + 1)).
+- A free-check report with any failure on a part no writer call makes (`cover`, `copyrightPage`, `createdAt`, `book`), or with no
+  failures, is final. All failing parts must have a regeneration left, or none is written again.
+- A check failure is now recorded on the attempt by the attempt itself (`fail`) before `end`, so `giveUp` after `end` crashes names
+  the check (bears on `p6-f03-17` round 1, Low 2).
+- Not this card: the disclaimer page's rebuild (`known-issues-f04.md` finding 12) is C's (`p6-f04-05`); A makes no page.
 
 ## Review
 
