@@ -140,8 +140,8 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    most one render per remake step), and only then erases files, its stray files through `eraseStrayFiles(userId)`
    (it throws while the store refuses one, so this step runs again). Known gap, accepted: a row recorded before migration
    003 whose book was already gone keeps `user_id` null, and neither `eraseStrayFiles` nor `deleteBook` finds it; none can
-   exist, as nothing was deployed before 003 (`p6-f03-02-first-version-in-library.m3-docs` round 1 Low 1). So a remake's render and its `metering` record land
-   before `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its download lost
+   exist, as nothing was deployed before 003 (`p6-f03-02-first-version-in-library.m3-docs` round 1 Low 1).
+   So a remake's render and its `metering` record land before `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its download lost
    (author's choice: the account is being erased). **No write lands after its module's `eraseUser`**:
    running work ended in step 3, admin actions are refused from step 4, and a remake ends inside `library.eraseUser`.
 7. `messaging.send(contact, lang, "accountDeleted", facts, {key: "final:<closureId>", pool, ref: userId})` (AC28, with AC22 and
