@@ -26,8 +26,8 @@
 
 ## How to use this list
 
-- An entry that still applies becomes a criterion of a code card or an edit to the gate packet, citing this list; one
-  that no longer applies is dropped with a line why. No card is filed per entry.
+- An entry that still applies becomes a code card's criterion or an edit to the gate packet (review-loop's second
+  outcome: the document this list is about), citing this list; one that no longer applies is dropped with a line why. No card is filed per entry.
 
 ## p5-11-planning-gate round 1, findings 6-11
 

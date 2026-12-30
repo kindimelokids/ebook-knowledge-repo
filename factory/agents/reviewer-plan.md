@@ -59,7 +59,8 @@ Nothing else, except what the other agent file lists when the card has two kinds
       feature or a module the plan schedules, is a finding.
 - [ ] Every entry the rule selects (the feature's list, and each entry tagged with the feature
       or a module the plan schedules, in any list) is accounted for in the plan: a named
-      card's criterion, a spec edit the planning card made, or dropped with a reason.
+      card's criterion, an edit the planning card made to the document the list is about (a spec
+      or feature file; the gate packet, for the plans list), or dropped with a reason.
 - [ ] Every card is a vertical slice (or is labelled research / prototype / cleanup).
 - [ ] Every card has: id, agent, modules, depends_on, ≤5 observable acceptance criteria, exact `Files to load`, handoff log.
 - [ ] `modules: []` appears only on research/docs/planning cards.

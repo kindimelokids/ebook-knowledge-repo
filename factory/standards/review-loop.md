@@ -244,20 +244,20 @@ own card, never by a standoff that parks the work.
 Where a Medium or Low finding goes depends on the kind of card it was found on (owner's
 decision of 2026-12-27, `p0f-55-lean-review`):
 
-- **A product document card** files **no card**: one whose gate ([which gate applies](definition-of-done.md#which-gate-applies))
-  is Research, Spec / feature file, Design, Architecture, Plan or Prototype. The finding goes, word for word
-  with its severity and `Source: review of <card-id> round <n>`, into `known-issues-<name>.md` in the directory
-  of the document reviewed (a prototype's: `prototypes/<slug>/`, beside its README), where `<name>` is the
-  feature (`f01` to `f12`), the module, the prototype's slug, or `spec`, `research`, `design` or `architecture`
-  when it spans several. INDEX first, at most 300 lines; a full one continues in `known-issues-<name>-part2.md`.
+- **A product document card** files **no card**: a Phase 1-5 card whose gate ([which gate applies](definition-of-done.md#which-gate-applies))
+  is Research, Spec / feature file, Design, Architecture, Plan or Prototype (from Phase 6 on, once code is planned,
+  a prototype or an investigation card for a bug is any other card). The finding goes, word for word with its
+  severity and `Source: review of <card-id> round <n>`, into `known-issues-<name>.md` in the reviewed document's
+  directory (a prototype's: `prototypes/<slug>/`, beside its README); `<name>` is the feature (`f01` to `f12`), the
+  module, the prototype's slug, or `spec`, `research`, `design` or `architecture` when it spans several. INDEX first, ≤300 lines; a full one goes on in `known-issues-<name>-part2.md`.
 - **The list is read, not worked.** Phase 5 planning cards, and each Phase 6 build card's planner when it
   writes `Files to load`, find their lists by [Finding every list](#finding-every-list), never by a fixed
-  path; the plan's reviewer checks it. **An entry ends up** (the spec and feature lists say the same) as a code card's
-  criterion, as a spec edit the planning card makes (its second kind of output: pre-flight and review also
-  walk `reviewer-spec`'s checklist, and a choice only the owner can make is asked, not edited in), or
-  dropped with a line why.
-- **Any other card** keeps the rule: code in `../ebook-app`, end-to-end and operations cards, a factory
-  script or test, and a **factory document card** (gate "Factory — a document card": a standard, agent file,
+  path; the plan's reviewer checks it. **An entry ends up** (every list says the same) as a code card's criterion,
+  as an edit the planning card makes to the document the list is about (a spec or feature file: its second kind
+  of output, so pre-flight and review also walk `reviewer-spec`'s checklist, and a choice only the owner can make
+  is asked, not edited in; the gate packet, for the plans list: a plan, like the card), or dropped with a line why.
+- **Any other card** keeps the rule: code in `../ebook-app`, any card from Phase 6 on, end-to-end and operations
+  cards, a factory script or test, and a **factory document card** (gate "Factory — a document card": a standard, agent file,
   skill, template, guide, router, index or board record). One card per Medium/Low finding or per coherent
   cluster (`.m<n>-gathered`), citing `Source: review of <card-id> round <n>`, so the trail survives. A bare
   "document card" in [split-code-cards.md](split-code-cards.md) and `chain.sh` means one with no app branch.
