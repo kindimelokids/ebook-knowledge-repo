@@ -85,7 +85,23 @@ card (p6-f02-09, p6-f02-11) removes an id first makes this card's edit of that l
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | knowledge-repo card's handoff log (closing order entry) | The second closing step (merge the knowledge-repo branch after `release.sh <id> done --merge`) is manual and happens after the card is already in `done/`. No script ties the two together. | If the closing session stops after step 1, the card sits in `done/` while master still has the two-entry `LEFTOVERS`, so AC2 never lands on master. Nothing turns red, because the unused exemptions match nothing. The risk is lower because the order is written down on the card. |
+| 2 | Low | factory/scripts/tests/pending-rule.sh:12-13 (branch) | The new header comment breaks the card id across two lines (`...-implementer` / `# .m1-gathered...`). | Searching the repo for the full card id will not find this comment. Wording only. |
+
+Notes:
+- Scope: app 2986069 changes only `tests/PENDING` lines 10-11; knowledge repo 19a287ac and fd3f5ea7 change only `pending-rule.sh`. Light tier.
+- All 8 PENDING ids left are in todo/; both done ids gone; no conflicts expected.
+- pending-rule.sh against a scratch app at 2986069: branch script exit 0; against the real app exit 1 on lines 10-11 as predicted; master's script against the scratch app exit 0. App-first order is sound.
+- Self-test catches a future exemption (exit 1).
+- CI run 52820087149 success on 2986069; the worker-entry SIGTERM failure is outside the diff.
+````
 
 ## Handoff log
 
