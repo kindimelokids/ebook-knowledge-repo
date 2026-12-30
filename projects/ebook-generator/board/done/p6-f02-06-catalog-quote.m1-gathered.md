@@ -4,7 +4,7 @@ title: "Catalog tests that npm test runs: USD price, stored quote price, page-ra
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/catalog, ebook-app/test/catalog.test.ts]
 depends_on: [p6-f02-06-catalog-quote]
 milestone: side
@@ -99,3 +99,4 @@ Closure: Passed; no findings; merged at a99ea0b
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: three tests added to `test/catalog.test.ts` (the code was already right, so they pass at once; each of N08, N09, N11, N06, M05p was applied by hand and failed a test). Branch `card/p6-f02-06-catalog-quote.m1-gathered`, head `2dc5ab3`, pushed. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-30 coordinator: closed. Round 1 PASS. Merged `--no-ff` at `a99ea0b` with `npm ci --offline`, AI keys emptied, narrow merge suite (`tsc --noEmit` and `test/catalog.test.ts`, 14 of 14): coordinator 2026-12-30: narrow merge suite under host load.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to done/. round 1 PASS
