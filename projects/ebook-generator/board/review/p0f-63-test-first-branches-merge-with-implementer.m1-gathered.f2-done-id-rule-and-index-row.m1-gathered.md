@@ -4,7 +4,7 @@ title: "tests/PENDING id rule: who removes the id of a card that closes by split
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/agents/implementer.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T16:50:21+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row.m1-gathered — the two gaps round 1 found in the PENDING id rule
@@ -71,3 +73,4 @@ Note: `factory/standards/definition-of-done.md` is at exactly 300 lines, so this
 - 2026-12-30: filed from round 1 of `p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f2-done-id-rule-and-index-row` (review-loop.md §Follow-up cards). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: done. Coordinator direction taken as given (owner-delegated 2026-12-30: recommended option). definition-of-done.md grew by 4 lines (the one gate item) and was held at 300 by tightening wording only, no rule dropped, in: Closing order ("Cleanup comes last" paragraph, 3 lines to 2); The gate rules (closing paragraph, 3 lines to 2); Prototype card (first item, 2 lines to 1); Research verification card (last two items, 5 lines to 3); and a few words in "Split code cards" and "Which gate applies" (line count unchanged). Search for other citers of the old text: `grep -rn "next implementer\|no open id" factory projects`; only comments in pending-rule.sh (out of scope) say "no open id".
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
