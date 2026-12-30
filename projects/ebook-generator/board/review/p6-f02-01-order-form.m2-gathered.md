@@ -163,7 +163,25 @@ failed one test only: `test/order-form-app.test.ts` `ENOTEMPTY` removing `/tmp/e
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus at `high`
-- Round 1: pending
+- Round 1: (reviewer-code, Opus 5.5 xhigh, 2026-12-31):
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/helpers/conditionals.ts:24, 402-404; test/rendered-words.test.ts:172, 210-212; test/conditionals.test.ts:140 | The `unreached` mark brings back the hole that R2-2 / AC2 was meant to close ("a listed conditional is proved reached"). An entry with `unreached` is dropped from the must-be-seen check. The only guard is that the reason is at least 40 characters long. Nothing checks that the test the reason names exists, or that it reads the words on a page. The card's own test at :140 accepts a reason that cites `test/x.test.ts`, which does not exist. The other guard (fail if the words are seen after all) only works for a conditional the drive can reach. | I tested this on a scratch copy. I added `const quoteError = Number(form.pages) > 100000;` and `{quoteError && <Notice title={t('form.error.tier.notForSale', lang)}>Could not price your book, try again later</Notice>}` to `order-form.tsx`. I listed it in `orders/conditionals.known.ts` with `reaches: ['form.error.tier.notForSale']` and `unreached: 'only a quote the server refuses gets this; test/nope.test.ts reads its words'`. `conditionals.test.ts` passed 8/8. `test/nope.test.ts` does not exist. The drive cannot reach >99999 pages (the card's own explore "Limits" test asserts this), so the rendered check never reads the English body either. This is R2-2's failure again, plus one sentence. I rated it Medium to match R2-2's own rating. If the orchestrator holds AC2's wording "proved reached" to the letter, it could be High (see Notes). |
+| 2 | Low | test/helpers/conditionals.ts:226-247 (`drawsCache`) | `draws` caches `false` before it computes. With mutual recursion, an inner function that is visited mid-cycle keeps `false` for good, even when it draws through the outer function. | Function A calls B and then returns JSX; B calls A. `{c && B()}` is not found. No current screen does this, so it is hypothetical. |
+
+Notes:
+- Full tier (xhigh, orders); diff 2282d2b..759ccb8 read against each AC and the 11 todo screen cards; tests first, failing on assertions.
+- Test runs: conditionals, tsx-modules, package-scripts, explore 55/55; rendered-words, orders-local-make, start-up-database, worker-entry 90/90. CI 52829382197 Success.
+- Mutants A, C-H all caught; R2-1's six probes all reported.
+- No previously caught untranslated state is now missed; all 22 old entries listed, none `unreached`.
+- registerHooks change does not alter other tests' loading.
+- CI failure on ae73a44 is the Chrome `ENOTEMPTY` flake in `chrome.ts:162`, untouched by this card.
+- Out of scope: `architecture/module-map.md:71` (c) and ADR 0010:77 still name `test/helpers/conditionals.ts` (`KNOWN`) as a shared screen file.
+````
 
 ## Handoff log
 

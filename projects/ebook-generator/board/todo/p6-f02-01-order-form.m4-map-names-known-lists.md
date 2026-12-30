@@ -1,0 +1,70 @@
+---
+id: p6-f02-01-order-form.m4-map-names-known-lists
+title: "Module map names the per-module conditionals.known.ts lists, not test/helpers/conditionals.ts KNOWN"
+phase: 6
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/architecture/module-map.md]
+depends_on: [p6-f02-01-order-form.m2-gathered]
+milestone: side
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-31
+---
+
+# p6-f02-01-order-form.m4-map-names-known-lists — The map names where the conditionals are listed
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered from `p6-f02-01-order-form.m2-gathered` (PASS, round 1, 2026-12-31), its reviewer's out-of-scope note, word for word:
+"`architecture/module-map.md:71` (c) and ADR 0010:77 still name `test/helpers/conditionals.ts` (`KNOWN`) as a shared screen file."
+That card moved `KNOWN` into a list each module owns: `src/modules/<m>/conditionals.known.ts`, and for `src/app` one
+`src/app/<route>/conditionals.known.ts` per route folder (never at `src/app`'s root). A screen card now edits only its own module's
+or route folder's list.
+
+## Acceptance criteria
+
+- [ ] AC1 — `architecture/module-map.md:71` (c) no longer names `test/helpers/conditionals.ts` as where a screen card lists its
+  conditionals; it names the module's or route folder's `conditionals.known.ts`, held through the card's own module entry.
+- [ ] AC2 — ADR 0010 is accepted and is not edited: a superseding note for its line 77 is recorded in
+  `architecture/known-issues-architecture.md` (the module `app`), citing `p6-f02-01-order-form.m2-gathered` AC5.
+- [ ] AC3 — No other line of the map or the index counts contradicts the move (`grep -n conditionals` over `architecture/`).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `architecture/module-map.md` §line 71 | the row |
+| `adr/0010-test-tooling.md` §line 77 | what is superseded |
+| `architecture/known-issues-architecture.md` INDEX | where the note goes |
+| `board/done/p6-f02-01-order-form.m2-gathered.md` §AC evidence row 5 | the move |
+
+## Out of scope
+
+- Editing ADR 0010; the test helpers.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): seeded at that card's closure from its reviewer's out-of-scope note. `modules:` names the map only; the known-issues note is the rule-6 record of the ADR's superseded line. Not claimed.
