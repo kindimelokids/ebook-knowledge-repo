@@ -3,15 +3,15 @@ id: p0f-49-claude-lists-skills-in-app
 title: See a Claude Code session in ebook-app list the six skills, and correct p0f-47's AC6 record
 phase: 0
 agent: e2e-tester
-status: in-progress
+status: todo
 modules: [projects/ebook-generator/board/any-tool-dry-run-report.md, projects/ebook-generator/board/done/p0f-47-any-agent-setup.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-47 round 1, 2026-12-21 (finding 3, Medium), and round 2 (finding 3, Low)
-claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
-claimed_at: 2026-12-30T20:15:09+0530
+claimed_by: 
+claimed_at: 
 branch: 
 created: 2026-12-22
 ---
@@ -67,3 +67,4 @@ created: 2026-12-22
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `projects/ebook-generator/board/any-tool-dry-run-report.md`, `projects/ebook-generator/board/done/p0f-47-any-agent-setup.md`, because AC1-AC4 write the dry-run report and correct p0f-47's AC6 tick. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: held: AC1/AC2 need a real Claude Code session in ebook-app; `claude -p` fails with 'Credit balance is too low'. Do not run `claude -p` again (it spends paid API credit); take this card only when the owner opens an interactive session in ebook-app or tops up credit. Owner-delegated 2026-12-30: recommended option.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to todo/. held: headless session needs API credit
