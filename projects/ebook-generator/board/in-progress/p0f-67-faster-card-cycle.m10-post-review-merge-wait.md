@@ -44,8 +44,8 @@ Find what forces the second CI wait, and cut it where the safety check stays.
 
 Re-scoped 2026-12-31 by the coordinator (owner-delegated 2026-12-31: recommended option). `merge-card.sh`, its tests
 and `definition-of-done.md` are held by open cards: m7 is in progress, and m4, m9, f2, p0f-64.m2, p0f-68 and p0f-55.m3
-are open. So this card designs the change and files it, and edits no script. AC2's change and AC3's re-measure are
-ACs of the new card.
+are open. So this card designs the change and files it, and edits no script. AC2's change is the new card m11; AC3's re-measure is
+its own card m12.
 
 - [x] AC1 — The card names, from `factory/scripts/merge-card.sh` and `factory/standards/definition-of-done.md`, which
   rule or check forces the merge-up and the second CI run. For each of the three measured cards it says whether the
@@ -53,9 +53,9 @@ ACs of the new card.
 - [x] AC2 — A change that shortens the wait for a light-tier card without dropping a check is designed. The options are
   weighed, the checks each keeps or moves are named, and one is recommended. It is filed as one todo card with its real
   modules, `depends_on` on the open cards holding them, and a test-first AC:
-  `p0f-67-faster-card-cycle.m11-disjoint-merge-no-ci-rerun`. See [§Design](#design).
-- [x] AC3 — The re-measure is the new card's AC4: three light-tier `p6-` code cards after the change merges, against
-  15.2 / 45.3 / 12.6 min. Nothing changes until that card merges.
+  `p0f-67-faster-card-cycle.m11-merge-up-during-review`. See [§Design](#design).
+- [x] AC3 — The re-measure is its own card, `p0f-67-faster-card-cycle.m12-remeasure-after-m11` (depends on m11): three
+  light-tier `p6-` code cards after m11 merges, against 15.2 / 45.3 / 12.6 min. Nothing changes until m11 merges.
 
 ## Finding
 
@@ -64,10 +64,9 @@ ACs of the new card.
 1. The full suite must pass on the merge result before anything is pushed. `merge-card.sh` header, lines 36-43:
    "the full suite runs in CI on the branch head before review, and here again on the merge result". The same text is in
    `definition-of-done.md` §Merging in your own worktree, lines 50-54.
-2. The full suite is not run locally. `factory/agents/implementer.md` step 4 (line 43) says to run the card's tests,
-   not the full suite. The coordinator's start brief §5 says not to run the full `npm test` on this Mac when
-   `.github/workflows/test.yml` is on origin/master. So closers use the narrow path, `--suite '<cmd>'`, which then needs
-   a CI run (`merge-card.sh` 147-160, refused before the fetch).
+2. The full suite is not run locally. `factory/agents/implementer.md`:43 has the implementer run the card's tests, not
+   the full suite; the full suite runs in CI. So closers use the narrow path, `--suite '<cmd>'`, which then needs a CI
+   run (`merge-card.sh` 147-160, refused before the fetch).
 3. The CI run must be of a tree that already holds main:
    - `--ci`: `merge-card.sh` 171-172 (and `release.sh` 362, until m7 removes that copy) refuses unless the head contains
      origin's main: "Merge origin/$MAIN into $BRANCH, push, wait for that head's CI run to show Success".
@@ -96,8 +95,8 @@ Of the 27.7 min of re-run waits (7.6 + 13.7 + 6.4), 12.8 (B2, C) guarded nothing
 14.9 (A, B1) guarded one test file each, which could have run on its own on the merge.
 
 Limit: the reach is static imports only. It does not follow a spawned process (`book-model.test.ts` uses
-`child_process`) or a file read by path. The new card's AC1(c) covers that by treating every non-`src/`,
-non-`test/` file except `tests/PENDING` as global.
+`child_process`) or a file read by path, so "no overlap" here is evidence about these four merge-ups, not a guard
+a script could rely on (round 1 finding 2: `lib.sh` `app_tests_reaching` does not even follow `src/` imports).
 
 ## Design
 
@@ -107,23 +106,36 @@ roughly every 15-30 min that night (`git log --first-parent origin/master`: 00:1
 
 | Option | What it keeps | What it drops or moves | Gain on A / B / C |
 |---|---|---|---|
-| **A. Closer merges main into the branch before review ends** (at release, and again when main moves), so the re-run overlaps review | all: full suite on the exact merged tree before push | nothing | About 7 / unclear / 3 min. A: `f9a2b3e` landed 00:34, before release at 00:36, so a merge-up at release would have finished by about 00:44 instead of 00:51. C: main moved 01:46, merge-up 01:54, saves only the 3-min gap. A race after the last merge-up still costs a full run (B). It doubles CI runs per card and adds a step for the author. |
-| **B. GitHub merge queue** | all: CI on the exact queued merge | the closer's direct push; needs PRs, branch protection "Require merge queue" and a `merge_group` trigger in `test.yml` ([docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)) | Removes the closer's merge-up, but each card still waits one queued CI run (~7 min) after the PASS. Repo is user-owned and public (API `users/kindimelokids` type User). Whether a user-owned repo can enable a merge queue is UNVERIFIED (the docs page does not say). It needs owner settings, PRs, and a rewrite of `merge-card.sh`/`release.sh`. |
-| **C. Accept the branch-head CI run when main's new commits are disjoint from the card, with the narrow suite on the merge** | full suite on the branch head (pre-review); `tsc`, the card's tests **and the tests main changed** on the exact merged tree before push; exact tree pushed; a full suite on that exact commit, by master's own CI (`test.yml` runs on every push to `master`, never cancelled) | moves the full suite on the merged tree from **before** push to **after** push, only when disjoint (no file changed on both sides, no global file, main's last run not red), and then also runs on the merge every test in F and every test that reaches both sides | B2, C: 6.4 each, always. A, B1: 7.6 and 7.3, if F's reaching test runs locally (A's starts embedded Postgres). Best case 15.2 → ~7.6, 45.3 → ~31.6, 12.6 → ~6.2 |
-| **D. Batch merges**: one closer merges several PASSed cards, one CI run | full suite on the exact pushed tree | per-card attribution of a failure (needs a bisect) | Small. In the measured window two PASSed cards were rarely waiting at once, so a batch adds queueing wait and still costs ~7 min per batch. |
+| **A. The closer keeps the branch current during review**: it merges origin/master into `card/<id>` as soon as master moves, so the CI re-run overlaps review, and re-checks once more just before the merge | all: the full CI run (`tsc`, `npm test`, `next build`) on a head that contains main, before anything is pushed to app master; `merge-card.sh`'s `--ci`/`--tested` refusals unchanged | nothing | A: about 7 min (`f9a2b3e` landed 00:34, before release at 00:36; a merge-up then finishes CI by about 00:44, merge at 00:44 instead of 00:51). B: its last master move was 01:15:11; a merge-up then finishes CI by about 01:22 instead of 01:29, so about 7 min if the verdict was in by then (not readable, m3). C: about 3 min (main moved 01:46, merge-up was 01:54). A move after the last merge-up still costs one full run. More branch CI runs (a newer push cancels the older run, `test.yml` concurrency). |
+| **B. GitHub merge queue** | all: CI on the exact queued merge | the closer's direct push; needs PRs, branch protection "Require merge queue" and a `merge_group` trigger in `test.yml` ([docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)) | Each card still waits one queued CI run (~7 min) after the PASS. Repo is user-owned and public (API `users/kindimelokids` type User); whether it can enable a merge queue is UNVERIFIED (the docs page does not say). Needs owner settings, PRs, and a rewrite of `merge-card.sh`/`release.sh`. |
+| **C. Accept the branch-head CI run when main's new commits are disjoint, with a narrow suite on the merge** | the full suite on the branch head; a narrow suite on the merged tree | **moves** the full suite, `tsc` and `next build` on the merged tree from before the push to after it (master's CI) | 6.4-7.6 per merge-up, if its guards held |
+| **D. Batch merges**: one closer merges several PASSed cards, one CI run | full suite on the exact pushed tree | per-card attribution of a failure (needs a bisect) | Small: two PASSed cards were rarely waiting at once; a batch adds queueing and still costs ~7 min. |
 
-**Recommended: C** (owner-delegated 2026-12-31: recommended option). It is the only option that removes the wait from the merge path:
-always for B2 and C, and for A and B1 when F's reaching test runs locally. It keeps every check: the one it moves still runs on the exact pushed commit, by master's CI.
-A non-disjoint merge keeps today's path unchanged. Residual risk: a coupling that no file or import shows (database
-state, environment, a spawned script) breaks the merged commit. It is then caught by master's CI after push, not
-before, and fixed through a Critical bug card. Two guards limit this: global files force the old path, and a red
-master run blocks the disjoint path (new card AC1(c), (d)). A test that reaches both sides is run, not trusted. A could be layered on later. It is not filed, because C
-removes the wait that A only overlaps.
+**Recommended: A** (coordinator 2026-12-31: owner's p0f-67 rule applied (every check before push)). It is the only
+option that shortens the wait and keeps every check where it is: the full CI run on a head containing main still gates
+the push to app master, and `merge-card.sh` is unchanged. The closer runs the merge-up, not the author, so nothing is
+added to the implementer's steps; a conflict stops the merge-up and goes back to the author as today.
 
-Filed: `p0f-67-faster-card-cycle.m11-disjoint-merge-no-ci-rerun` (todo). Modules: `merge-card.sh`, its tests,
-`definition-of-done.md`. `depends_on`: m7, m4, m9, f2, p0f-64.m2, p0f-68, p0f-55.m3, the open cards holding those modules.
-`release.sh` is not a module because m7 makes it pass `--ci` through. It reads `lib.sh` `app_tests_reaching`, which m6
-may change, but does not edit it.
+**Rejected:**
+- **C**, for round 1's findings 1-4:
+  1. It does not keep every check. It turns the pre-push full suite (`merge-card.sh` 36-38, "caught before anything is
+     pushed (p0f-67)") into a check that only reports after the push. That reverses the owner's p0f-67 rule (HANDOFF.md:53,
+     done/p0f-67-faster-card-cycle.md:97), which a delegated "recommended option" cannot do.
+  2. Its safeguard, "every test reaching both sides", rests on `lib.sh` `app_tests_reaching` (lib.sh:351). That follows
+     imports only through `test/`, not `src/`. At `fc98a3c` it does not find `start-up-database.test.ts` → `writer`, and
+     at `cd08ab4` it finds 0 tests for `schema-check.ts`.
+  3. Nothing would watch master's run of the pushed commit. A red master would stall every later merge, and no one owns it.
+  4. "Main's head's last completed run" is undefined while that run is still going, a third to a half of the time. Read
+     one way it waits anyway; read the other it stacks merges on an unchecked head.
+- **B**: an owner-settings and PR-flow change, its availability is UNVERIFIED, and it still costs one run per card.
+- **D**: little gain at this merge rate.
+
+Filed (todo):
+- `p0f-67-faster-card-cycle.m11-merge-up-during-review`. Modules: `factory/scripts/merge-up.sh` (new), its test
+  `factory/scripts/tests/merge-up.sh` (new), `factory/standards/definition-of-done.md` §Closing order, and
+  `factory/INDEX.md`. `depends_on`: every open card holding them (p0f-54.m1, p0f-55.m3, p0f-64.m2, p0f-66.m2,
+  p0f-67.f2, m9, p0f-68). `merge-card.sh` is not a module: its pre-push checks stay as they are (m11 AC2).
+- `p0f-67-faster-card-cycle.m12-remeasure-after-m11` (reviewer-plan, `modules: []`, depends on m11): the AC3 re-measure.
 
 ## Files to load
 
@@ -140,14 +152,15 @@ may change, but does not edit it.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-31, 1 item fixed: the first draft said
-  F's tests never reach the card's change, but A and B1 do. The table, the gains and m11's AC1(e) were corrected.
-  The filed card has id, agent, modules, depends_on, 4 observable ACs and exact Files to load. Its modules
-  (`merge-card.sh`, `tests/merge-card.sh`, `definition-of-done.md`) are held only by the cards in its `depends_on`, so
-  `claim.sh` cannot run it alongside them. No script was edited; the card has no app branch and no CI run.
-- AC1: §Finding, rule in `merge-card.sh` 36-43, 147-160, 171-172, 289-291, `release.sh` 362, DoD 50-54, `implementer.md` 43. Four merge-ups checked with `git diff --stat` and the import reach. Met.
-- AC2: §Design, options A-D, C recommended; m11 filed in `todo/`. Met.
-- AC3: m11 AC4. Met (moved).
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-31 (round 2), 7 items fixed: round 1's
+  findings 1-4 (option C rejected, A recommended, coordinator 2026-12-31: owner's p0f-67 rule applied (every check before
+  push)), 5 (m11 AC2 keeps `tsc`, `npm test` and `next build` before the push), 6 (re-measure split to m12), 7 (citation
+  now `implementer.md`:43). m11 and m12 each have id, agent, modules, depends_on, ≤5 observable ACs, exact Files to load.
+  m11's modules are held only by cards in its `depends_on`. No script was edited; no app branch, no CI run.
+- AC1: §Finding: `merge-card.sh` 36-43, 147-160, 171-172, 289-291, `release.sh` 362, DoD 50-54, `implementer.md`:43.
+  Four merge-ups checked with `git diff --stat` and the import reach. Met.
+- AC2: §Design, options A-D, A recommended, C/B/D rejected with reasons; `m11-merge-up-during-review` filed in `todo/`. Met.
+- AC3: `m12-remeasure-after-m11` filed in `todo/`. Met (moved).
 
 ## Review
 
@@ -183,3 +196,6 @@ Notes:
   filed in todo/. No script edited. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to in-progress/. round 1 FAIL
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 1 FAIL (4 High, 2 Medium, 1 Low). Coordinator decision applied: option A
+  recommended, C rejected for findings 1-4; m11 rewritten as `m11-merge-up-during-review` (file renamed), m12 filed for the
+  re-measure, citation fixed. Released to review for round 2.
