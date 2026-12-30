@@ -87,7 +87,21 @@ pre-review.sh (final output): `PASS (a)` files under declared modules, `PASS (b)
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: FAIL, 2026-12-30
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/pg-shared.test.ts:472-499 (AC1 test "Low 2: while an owner deletes its run folder, the lock stays until nothing else is left in it"), with test/helpers/pg.ts:154-162 | The AC1 test does not reliably fail without the fix, so AC1's "it fails on the helper as it is" is not met. It passes against the old helper most of the time, and it passes against a helper that removes `lock` first, which is the fault it is named for. The 6000 pad files are in `data/pad`, but embedded-postgres deletes `data/` itself before the helper's cleanup runs. With `persistent: false`, `stop()` runs `fs.rm(databaseDir, {recursive})` at node_modules/embedded-postgres/dist/index.js:267-270. So `lock` is still held while the slow deletion happens. When `removeOwnedRunDir` or the old `rmSync` runs, only `cluster.json` and `lock` are left. That window is a few microseconds, and the sampler hits it by luck. The card's pre-flight claim "fails on `ab3d891`" rests on one lucky run. The finding's own scenario (about 1000 files in `data/` deleted after `lock` is gone) does not happen in this flow. | At ab3d891 (old helper), only that test, repeated 14 times in a scratch copy: it failed 3 times and passed 11 times. Every failure said "...with 1 sample(s) still holding cluster.json". Mutant (the head helper with `rmSync(lock)` first, then everything else): failed 2 of 7 runs, and passed the other 5. The debug output showed about 3000 samples and `unlocked` was 0 or a single `["cluster.json"]`, never `["data","cluster.json"]`. A refactor that reintroduces lock-first deletion would therefore pass this test most of the time, so the guard is mostly decoration. |
+
+Notes:
+- Tests ab3d891 before code f035671; diff touches only `test/helpers/pg.ts` and `test/pg-shared.test.ts`. `tsc` exit 0 at both. `pg-shared.test.ts` 22/22 at head. CI run 52785909444: Success on f035671.
+- `removeOwnedRunDir` cannot delete a waiter's new lock in the normal path and cannot leave a folder that blocks the next runner. Two pre-existing edge cases (the early-exit branch calling it twice; a waiter's mkdir pair racing `rmdirSync`) are not findings.
+- `readdirSync` here lists `cluster.json, data, lock`, so the old `rmSync` did not delete `lock` first on this disk.
+- AC2 test sound: 5/5 idle, 4/4 under 36 busy loops on 12 cores (33-41 s). Its failure direction is a false red, never a false green.
+````
 
 ## Handoff log
 
