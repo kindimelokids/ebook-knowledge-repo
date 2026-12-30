@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings
 title: "Amend ADR 0015 so its open check reads probe records and settings from the shared database, because the web and the worker can hold different settings"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-adr-judge-different-model
 depth: 1
 source: review of p4-adr-judge-different-model round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T00:01:11+0530
+branch: 
 ---
 
 # p4-adr-judge-different-model.f1-two-process-settings — fix surviving finding: two-process-settings
@@ -118,3 +118,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: created by split.sh from p4-adr-judge-different-model round 2 (depth 1).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
