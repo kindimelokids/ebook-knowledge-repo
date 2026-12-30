@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests
 title: "tests/chain.sh: kill mutants mB and mH; separate fetch flags for chain_fetch and chain_fetch_or_die"
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-61-claim-respects-open-chains.m1-gathered]
 milestone: side
@@ -11,9 +11,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-61-claim-respects-open-chains.m1-gathered round 1, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T03:08:31+0530
+branch: 
 ---
 
 # p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests — the chain guard's fetch and merge-base checks, isolated
@@ -78,3 +78,4 @@ Findings 2-4, verbatim (review of p0f-61-claim-respects-open-chains.m1-gathered 
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: filed from `p0f-61-claim-respects-open-chains.m1-gathered` round 1, findings 2-4 (coordinator's instruction).
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
