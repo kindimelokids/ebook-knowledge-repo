@@ -73,7 +73,7 @@ with measured evidence and rejected alternatives.
   a sibling optional `diagram` (minor by §Versioning), the six app readers of `figure` listed with their upgrades; H2
   `diagrams` (rank 1) owns the catalogue, `book-model` generic, `writer → diagrams` named, kinds versioned in `diagrams`;
   M3 AC18's outcome in the spec line, `generation` and `images` under Code; M4 per-language unit words from `languages`,
-  Hindi listed and tested; M5 tests first (`cff11a18`), then the infinity case and the at-F drawing; L6 memo in
+  Hindi listed and tested; M5 tests first (`335e381a`), then the infinity case and the at-F drawing; L6 memo in
   `diagrams`, LRU 256, 14,546 bytes largest drawing measured; L7 ICC wording and per-`/N` columns.
 
 | AC | Evidence | Met |
@@ -108,7 +108,23 @@ Notes:
 - Judged sound: rejected alternatives, `layout` token rule, `render` holding Typst alone, fallback never using the image model, judge getting facts as text. O1-O5 not re-litigated.
 ````
 
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: FAIL, 2026-12-30 (`reviewer-architecture`, Opus 5.5 high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/adr/0014-drawn-diagrams.md:67-68, :90, :92 (against ebook-app origin/master `src/modules/writer/schemas.ts:44-53`, `src/modules/book-model/schema-check.ts:345-372`, `src/modules/ai-text/adapters/openai.ts:38-40`) | The H1 fix puts `diagram` on the course `sections` items. But the writer builds its chapter schema by cloning those same items from `bookSchema` and deletes only `figure` (`delete section.properties.figure`). So when the schema card ships 1.2, the writer offers `diagram` at once, whatever upgrade order is followed. The readers table describes `writer/schemas.ts` only as "removes `figure`". The rollout rule ("those readers first, the writer last, so no stored 1.2 document meets a reader that ignores it") does not say where the schema card sits, and does not say the writer must strip `diagram` until its own card. That rule is false as written. | Schema 1.2 merges before the `diagrams` and writer cards. **JSON mode (the default):** the full chapter schema is pasted into the prompt, with `diagram` optional and `params` any object. A mirror chapter's section comes back holding a `diagram`. `generation/attempt.ts:55` then sets `figure` to a picture. Either the figure-must-be-null rule makes `book-model.validate` refuse the version, or, if that rule is not enforced, an unvalidated diagram is stored that `layout` silently ignores. That is the exact case the rollout rule says cannot happen. **Strict mode:** `strictSchema` marks every property required (`out.required = Object.keys(out.properties)`). Every section of every Course book must then carry a `diagram` with free-form params. |
+| 2 | Medium | adr/0014-drawn-diagrams.md:67-68 | The shape the ADR fixes uses `dependentSchemas`. The app's only schema checker does not support that keyword: `schema-check.ts` lists it in neither ENFORCED nor NOTES. `unsupportedKeyword` refuses it, and `schemaProblems` (which `book-model.validate` uses) would not enforce it. The `if`/`then` keywords, which the checker does support, express the same rule. | The existing test `test/schema-check.test.ts:146` (`unsupportedKeyword(bookSchema) === null`) fails on the schema card, so the schema card has to depart from "this ADR fixes its shape". The test catches it at low cost, which is why this is Medium and not High. |
+| 3 | Low | board/review/p4-adr-drawn-diagrams.md:76 | The Pre-flight line cites the tests-first commit as `cff11a18`, which is not a valid object in the repo. The real commit is `335e381a`. | Anyone checking the tests-first claim from the hash finds nothing. |
+
+Notes:
+- H1 partly resolved: 1.2 is truly minor; all six readers match `git grep` at f8c2f1e and c6cbc2b; the rollout order is not safe (finding 1).
+- H2 resolved: `diagrams` at rank 1, every edge points down, adding a kind touches only `diagrams`, kind versioning sound.
+- M3-M5 and L6-L7 fixed. `node --test test.mjs` 9/9; build reproduces byte for byte. At-infinity physics correct (concave and convex).
+- ADR 253 lines, INDEX first. O1-O6 taken as fixed.
+````
 
 ## Handoff log
 

@@ -18,6 +18,7 @@
 10. [ADR 0002 Decision 4, `jobs.step` not built](#adr-0002-decision-4-jobsstep-not-built) — `jobs`, `generation`, `account-closure`: steps are kept by their owner; `generation_steps`; no `jobs_steps`
 11. [ADR 0015 round 1, findings 6 and 7](#adr-0015-round-1-findings-6-and-7) — `validator`, `ai-text`: the sample may drift from what the writer produces; feature-04 AC16b, AC16c, AC28 need a matching spec edit
 12. [ADR 0015 round 2, findings 2-6](#adr-0015-round-2-findings-2-6) — `ai-text`, `validator`, `catalog`: the probe's id may differ from a live call's; no probe retry or admin notice; the duty to re-run names only the judge's files; serverless probe records; `no-pass` or `identity-unknown`
+13. [ADR 0014 round 2, finding 2](#adr-0014-round-2-finding-2) — `book-model`, `diagrams`: the schema shape uses `dependentSchemas`, which the app's checker neither enforces nor allows; `if`/`then` does (folded into `.f1-writer-rollout`)
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -263,3 +264,14 @@ which `split.sh` filed as `p4-adr-judge-different-model.f1-two-process-settings`
 | 4 | Medium | 0015:111-116, :196-197, :209 | C5 (ii) and (v) now hash code outside the judge files (`strictSchema`, the adapter, the shared chapter-to-text path, which the writer also uses). That is right, but the duty to re-run the sample (:209) and the accepted cost (:196) still name only "the judge's files". | An `ai-text` adapter card or a `book-model` `strictSchema` card for the writer deploys. Every paying tier closes with `no-pass` in every language, and no card's criteria say to re-run the sample or who runs it. The tiers stay closed until someone notices. Fingerprint churn arrives from deploys that never touched the judge. |
 | 5 | Medium | 0015:75-77 (with ADR 0002 / SPEC C1: web on Vercel) | "At start-up" in a serverless web process means at each cold start. The ADR does not say whether probe records are shared, or whether a fresh instance answers `identity-unknown` until its own probe returns. No failure is certain: the planner can persist the records. | If records are per instance, quotes on a cold instance fail intermittently. The nine probes also repeat on every cold start, which is outside the "each start-up" cost (:203). |
 | 6 | Low | 0015:98-100 vs :105 | Case (b) says `no-pass` comes "at once, before any probe". But the fingerprint's part (i) includes the reported id, which is unknown before the probe, so `identity-unknown` also applies. Both close the tier. | The planner has to choose which of the two reasons to show. The result is the same. |
+
+## ADR 0014 round 2, finding 2
+
+Source: `board/*/p4-adr-drawn-diagrams.md` §Review, round 2 (2026-12-30, `reviewer-architecture`, FAIL on High 1, which
+`split.sh` filed as `p4-adr-drawn-diagrams.f1-writer-rollout`; Low 3 was fixed on the card). Copied word for word
+(`review-loop.md` §Follow-up cards); its line numbers are those of the ADR as reviewed. Modules: `book-model` (the schema
+checker), `diagrams` (`module-map.md`). Folded into the `.f1` card's direction (use `if`/`then`, which the checker supports).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | adr/0014-drawn-diagrams.md:67-68 | The shape the ADR fixes uses `dependentSchemas`. The app's only schema checker does not support that keyword: `schema-check.ts` lists it in neither ENFORCED nor NOTES. `unsupportedKeyword` refuses it, and `schemaProblems` (which `book-model.validate` uses) would not enforce it. The `if`/`then` keywords, which the checker does support, express the same rule. | The existing test `test/schema-check.test.ts:146` (`unsupportedKeyword(bookSchema) === null`) fails on the schema card, so the schema card has to depart from "this ADR fixes its shape". The test catches it at low cost, which is why this is Medium and not High. |
