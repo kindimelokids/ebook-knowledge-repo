@@ -35,7 +35,7 @@ Phase numbers continue the f03 plan's (its last is 12); a phase starts when the 
 | 7 | p6-f01-03-owner-is-admin | The owner's configured address is the admin; nobody else, by any request | implementer (medium) | high | m/accounts | 02 | SPEC §Users and roles; map `accounts`, `admin` |
 | 13 | p6-f01-04-email-link-sign-in | Ask for an email link (written to the local log) and, opening it within an hour, be signed in | implementer (medium) | high | m/accounts, m/messaging, m/languages | 01, 03, f03-15 | ADR 0007 §Decision 3-4; ADR 0008 §Decision 1, 4, 6; ADR 0002 row `messaging.signin`; adr KI §5 |
 | 14 | p6-f01-05-limits-on-link-requests | Link requests pass a bot check and per-address and per-requester limits, even all at once | implementer (medium) | high | m/accounts | 04 | ADR 0007 §Limits (L1-L3), §Consequences |
-| 15 | p6-f01-06-sign-in-screens | Sign up or in from the sign-in screens by Google or email link, in my language, and land where I was going | implementer (medium) | high | src/app, m/accounts, m/orders, m/languages, m/ui-kit | 05, f03-16 | A02, A03, A01 `#s-recov`; f01 AC1-AC3, AC11; KI f03 §4 f4, f12 m7; the stand-in switched off in local development (Risk 3) |
+| 15 | p6-f01-06-sign-in-screens | Sign up or in from the sign-in screens by Google or email link, in my language, and land where I was going | implementer (medium) | high | src/app, m/accounts, m/orders, m/languages, m/ui-kit | 05, f03-14, f03-16 | A02, A03, A01 `#s-recov`; f01 AC1-AC3, AC11; KI f03 §4 f4, f12 m7; the stand-in switched off in local development (Risk 3) |
 | 16 | p6-f01-07-refusals-and-sign-out | A refused link, a cancelled Google sign-in or a limit says why and offers a way on (a new link to the same address, Risk 16); sign out | implementer (medium) | high | src/app, m/accounts, m/languages, m/ui-kit | 06 | A03 `#s-recov`, A05 `#s-success`; f01 AC13, AC16 |
 
 Test-first pair: 01 → 02, 04 and 05 (one-time links, one account per address, limits under concurrency). 01's tests
@@ -79,11 +79,11 @@ among the `p6-` cards, no cycle, no dependency missing from the board.
 | ebook-app/package.json | f02-01, f02-02, f02-07, f03-03, 02 | —, 6 | No — 02 depends on f03-03, the chain's tail (03 → 02 → 01 and f02-07) |
 | m/accounts | f02-01, f03-09, 02, 03, 04, 05, 06, 07 | —, 6, 7, 13-16 | No — 01 → f03-09 → f02-12 → … → f02-01; then 02 → 03 → 04 → 05 → 06 → 07 |
 | m/messaging | f03-09, 04 | —, 13 | No — 04 → 03 → 02 → 01 → f03-09 |
-| m/languages | f02-01 … f02-15, f03-04, f03-13, f03-14, f03-15, 04, 06, 07, f09-06 … f09-10 | —, 13, 15, 16, — | No — 04 depends on f03-15; 06 → 05 → 04; 07 → 06; f09-06 … f09-10 after f09-04 → 07 |
-| src/app | f02-01 … f02-15, f03-09, f03-12 … f03-15, f09-03, 06, 07, f09-04, f09-06, f09-07, f09-08, f09-10 | —, 15, 16, — | No — 06 reaches f03-15 (and f09-03 before it) through 05 → 04; f09-04 depends on 07 (p5-05's order), the rest of f09 after f09-04 |
+| m/languages | f02-01 … f02-15, f03-04, f03-13, f05-11, f05-04, f05-06, f05-07, f03-15, 04, f03-14, 06, 07, f09-06 … f09-10 | —, 13, 15, 16, — | No — 04 depends on f03-15, which follows B's f05-07 … f05-11 → f03-13; f03-14 → 04; 06 → 05, f03-14; 07 → 06; f09-06 … f09-10 after f09-04 → 07 (`p5-reorder-milestones-b-to-e`) |
+| src/app | f02-01 … f02-15, f03-09, f03-12, f03-13, f05-11, f03-15, f03-14, f09-03, 06, 07, f09-04, f09-06, f09-07, f09-08, f09-10 | —, 15, 16, — | No — 06 depends on f03-14, which follows 04 → f03-15 → f05-07 … f05-11 → f03-13 (and f09-03 before it); f09-04 depends on 07 (p5-05's order), the rest of f09 after f09-04 (`p5-reorder-milestones-b-to-e`) |
 | m/ui-kit | f02-01, f03-13, f03-14, f03-15, 06, 07 | —, 15, 16 | No — as `src/app` |
 | m/orders | f02-01 … f02-15, f03-13, f03-14, f03-15, 06, f09-07 … f09-10 | —, 15, — | No — as `src/app` |
-| ebook-app/tests/f03-e2e | f03-16 (not edited here) | — | 06 depends on f03-16, the last run on `p6-f02-01`'s stand-in in local development (Risk 3) |
+| ebook-app/tests/f03-e2e | f03-16 (not edited here) | — | 06 depends on f03-16, the last run on `p6-f02-01`'s stand-in in local development (Risk 3): a real test need, kept; f03-16 also waits on f03-05a (D, its Hindi order) (`plans/milestones.md` §Dependency conflicts) |
 
 Cards 02-07 call `db` (`tx`, `query`, `migrate`) and `jobs` (`defineQueue`, `enqueue`) but edit neither. The script's
 only pair naming this plan (of 13 in all, the rest among factory cards) is `p0f-55-lean-review.m1-gathered` (`projects/ebook-generator/specs`) against this

@@ -34,11 +34,11 @@ All `repo: ebook-app`, `phase: 6`. Reviews (HANDOFF §Decisions 2026-12-27, 2026
 | 4 | p6-f04-06-named-content-checks | Report each free check by name; fail an MCQ with no correct option and an empty model answer | implementer (medium) | m/validator | 04 | f04 AC8-AC10, D6; schema §What the schema does not check |
 | 5 | p6-f04-08-readability-check | Check each chapter's sentence and word length against its level and language's limits, English and Hindi | implementer (medium) | m/validator | 06 | f04 AC11, D8; SPEC Left to Phase 4 |
 | 6 | p6-f04-09-template-check | Fail a screen PDF page whose fonts, colours or spacing differ from the template; a fake's bytes are `not-checked` | implementer (medium) | m/validator, package.json | 08, 05, f03-05, f01-02 | f04 AC14, D10; SPEC N5; ADR 0003 D2; adr KI §6; f03-08, 03 (the suites kept passing) |
-| 7 | p6-f04-07-version-validation-record | Keep with the version its full validation record; a failed attempt keeps which check each part failed; a template failure ends the attempt | implementer (medium) | m/generation | 05, 09 | f04 AC22, AC28, D10; map rule 6; §Validator interface (record); 09 AC |
+| 7 | p6-f04-07-version-validation-record | Keep with the version its full validation record; a failed attempt keeps which check each part failed; a template failure ends the attempt | implementer (medium) | m/generation | 05, 09, f05-09 | f04 AC22, AC28, D10; map rule 6; §Validator interface (record); 09 AC |
 | 7 | p6-f04-10-readability-calibration | Derive a level and language's readability limits from judged chapters, with AC30's stop and record | implementer (medium) | m/validator, package.json | 09 | f04 AC30, D9; ADR 0004 §Settings; cost-model §Text per book |
-| 8 | p6-f04-11-characters-show | Fail a part holding a character its book cannot show: by the theme fonts' glyphs, plus never-shown classes, English and Hindi | implementer (medium) | m/validator, m/languages, package.json | 10, 07, f11-09 | f04 AC15; f12 KI m5; map `languages`; ADR 0003 D2, D3 |
-| 9 | p6-f04-12-passed-and-disclaimer-shown | See that the book passed, and be told why a disclaimer page was added | implementer (medium) | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 07, 11 | f04 AC24, AC28; A10 `#s-success`; A18 F3.12 |
-| 10 | p6-f04-13-validator-e2e | End to end on fakes: ticked, judged sensitive, confirmed not; a failing check regenerated; the record kept | e2e-tester (medium) | tests/f04-e2e | 12 | f04 §AC; SPEC N7 |
+| 8 | p6-f04-12-passed-and-disclaimer-shown | See that the book passed, and be told why a disclaimer page was added | implementer (medium) | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 07, f09-10 | f04 AC24, AC28; A10 `#s-success`; A18 F3.12 |
+| 9 | p6-f04-11-characters-show | Fail a part holding a character its book cannot show: by the theme fonts' glyphs, plus never-shown classes, English and Hindi | implementer (medium) | m/validator, m/languages, package.json | 10, 07, 12, f12-04 | f04 AC15; f12 KI m5; map `languages`; ADR 0003 D2, D3 |
+| 10 | p6-f04-13-validator-e2e | End to end on fakes: ticked, judged sensitive, confirmed not; a failing check regenerated; the record kept | e2e-tester (medium) | tests/f04-e2e | 11, f03-05a | f04 §AC; SPEC N7 |
 
 Test-first pair: 03 → 04 (its group G1) and 05 (group G2); each passes only its own group, and every group's code is
 in that card or before it. Every other implementer card writes its own failing tests first.
@@ -67,14 +67,14 @@ This plan's shapes (map §Modules names the calls; Risk 8 asks the coordinator t
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
 | m/content-policy | f02-02, 01 | —, 1 | No — 01 depends on f02-02 (the only other card on it) |
-| m/layout | f03-04, 02, f05-02, -04, -06, -07 | —, 1, (f05) | No — 02 depends on f03-05, which depends on f03-04; `p5-04`'s f05-02 depends on 02, and -04, -06, -07 follow it |
+| m/layout | f03-04, 02, f05-02, -04, -06, -07, f12-04 | —, 1, (f05) | No — 02 depends on f03-05, which depends on f03-04; `p5-04`'s f05-02 depends on 02, and -04, -06, -07 follow it; f12-04 waits only on f05-07, so 02 is B's since 2026-12-30 (`p5-reorder-milestones-b-to-e`) |
 | tests/f04-disclaimer | 03 | 2 | No — single card |
 | m/validator | f03-06, f03-07, 04, 06, 08, 09, 10, 11 | —, 3, 4, 5, 6, 7, 8 | No — chain 11 → 10 → 09 → 08 → 06 → 04 → f03-07 → f03-06 |
-| m/generation | f03-10, f03-11, f03-12, 05, 07, f05-09 | —, 4, 7, (f05) | No — 07 → 05 → f03-12 → f03-11 → f03-10; `p5-04`'s f05-09 depends on 07 |
-| ebook-app/package.json | f02-01, f02-02, f02-07, f03-03, f01-02, 09, 10, 11 | —, 6, 7, 8 | No — 11 → 10 → 09 → f01-02 (the chain's tail) |
-| m/languages | 30 open cards (f02, f03, f01, f09, f11), 11, 12 | —, 8, 9 | No — 11 depends on f11-09, the tail of all 30 (it follows f09-10); 12 on 11 |
-| src/app, m/orders, m/ui-kit, m/notifications | f02, f03, f01, f09, f11 cards; 12 | —, 9 | No — 12 reaches f11-09 through 11, the tail of `src/app`, `orders`, `ui-kit` (f11-09 → … → f11-01 → f09-10); f03-14 is the last on `notifications` |
-| tests/f04-e2e | 13 | 10 | No — single card |
+| m/generation | f03-10, f03-11, f03-12, 05, f05-09, 07 | —, 4, (f05), 7 | No — 05 → f03-12 → f03-11 → f03-10; `p5-04`'s f05-09 depends on 05; 07 on f05-09 (`p5-reorder-milestones-b-to-e`) |
+| ebook-app/package.json | f02-01, f02-02, f02-07, f03-03, f01-02, 09, 10, f12-04, 11 | —, 6, 7, —, 9 | No — 10 → 09 → f01-02; f12-04 → f05-07 → … → f05-04 → 10; 11 → f12-04 (`p5-reorder-milestones-b-to-e`) |
+| m/languages | open f02, f03, B's type cards, f01, f09 cards; 12, 11; then the f11, f08, f12 cards | —, 8, 9, — | No — 12 depends on f09-10, the tail of the cards before it (B's also through 07 → f05-09); 11 on 12; f11-01 on 11 (`p5-reorder-milestones-b-to-e`) |
+| src/app, m/orders, m/ui-kit, m/notifications | f02, f03, f05-11, f01, f09 cards; 12; then the f11, f08, f12 cards | —, 8, — | No — 12 depends on f09-10, the tail of `src/app`, `orders`, `ui-kit` before it; f03-14 is the card before it on `notifications`; f11-01 follows 12 through 11 (`p5-reorder-milestones-b-to-e`) |
+| tests/f04-e2e | 13 | 10 | No — single card (milestone D since 2026-12-30: f12-02 re-runs it) |
 
 Checked by script over every card in `todo/`, `in-progress/` and `review/` (100 with this plan and `p5-09`'s ten
 `p6-f11-…` cards, at `e97d19c8`, 2026-12-29), counting a parent path and its child as one module and any `depends_on` chain as ordering: no unordered

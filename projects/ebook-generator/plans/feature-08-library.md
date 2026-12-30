@@ -25,9 +25,9 @@ at Opus 5.5 `high`; `xhigh` for 08, which edits `addVersion`'s locked step that 
 
 | Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
 |---|---|---|---|---|---|---|---|
-| 1 | p6-f08-01-download-link-tests | Failing tests: a version's screen PDF through a 15-minute link; expired, another user's, a visitor | test-writer (medium) | high | tests/f08-download | f11-01 | §Library interface 1-5; f08 AC7-AC12, D6; ADR 0006 D3 |
+| 1 | p6-f08-01-download-link-tests | Failing tests: a version's screen PDF through a 15-minute link; expired, another user's, a visitor | test-writer (medium) | high | tests/f08-download | f11-01, f11-08 | §Library interface 1-5; f08 AC7-AC12, D6; ADR 0006 D3 |
 | 1 | p6-f08-02-remake-tests | Failing tests: a missing file made again in 5 minutes, 3 more attempts, reported by 30 minutes | test-writer (medium) | high | tests/f08-remake | f03-15 | §Library interface 8-11; f08 AC14, AC22, AC23, D4; ADR 0002 §Queues |
-| 1 | p6-f08-03-version-rules-tests | Failing tests: rule 6 over all of a book's versions, and a raced disclaimer kind | test-writer (high) | high | tests/f08-versions | f04-12 | §Library interface 12-13; map rule 6, A11; f04 §Validator interface |
+| 1 | p6-f08-03-version-rules-tests | Failing tests: rule 6 over all of a book's versions, and a raced disclaimer kind | test-writer (high) | high | tests/f08-versions | f04-07 | §Library interface 12-13; map rule 6, A11; f04 §Validator interface |
 | 2 | p6-f08-04-download-a-version | Download a version's screen PDF through a 15-minute link; refused or expired otherwise | implementer (high) | high | src/app, m/library, m/blob-store, m/languages, m/ui-kit | 01, f05-07 | §Library interface 1-5; ADR 0006 D3, D5; A13 |
 | 3 | p6-f08-05-book-page | A book's page: its versions, what made each, its check, a download per version | implementer (medium) | high | src/app, m/library, m/orders, m/languages, m/ui-kit | 04 | §Library interface 4, 6, 7; A12; f04 AC24, AC28 |
 | 4 | p6-f08-06-my-library-list | My Library: every book with its versions, refunded entries, the terms, the empty state | implementer (medium) | high | src/app, m/library, m/orders, m/languages, m/ui-kit | 05 | §Library interface 4, 6; A11; f08 AC1-AC4, AC21 |
@@ -66,12 +66,12 @@ their tests use exactly these shapes; the card that creates each is in brackets.
 | Module key | Cards that touch it (in chain order) | Phases | Collision? |
 |---|---|---|---|
 | tests/f08-download, tests/f08-remake, tests/f08-versions, tests/f08-e2e | 01, 02, 03, 11 | 1, 1, 1, 8 | No — one card each |
-| src/app | open chain ending `f05-11`, then 04, 05, 06, 07, 09, 10 | 2-7 | No — 04 → f05-07 → … → f05-11; each later card depends on the one before |
+| src/app | open chain ending `f11-08` (A, C, B's type cards, f04-12, f11-01 … f11-08), then 04, 05, 06, 07; then f12-05 … f12-08, f11-09, 09, 10 | 2-7 | No — 04 → 01 → f11-08 (and 04 → f05-07); each later card depends on the one before; f12-05 → 07; 09 → f11-10 → f11-09 → f12-08 (`p5-reorder-milestones-b-to-e`) |
 | m/languages | open chain ending `f05-07`, then 04, 05, 06, 07, 09, 10 | 2-7 | No — 04 depends on f05-07 |
 | m/ui-kit | open chain ending `f04-12`, then 04, 05, 06 | 2-4 | No — f04-12 is in 04's closure |
 | m/library | f03-02, f03-15, 04, 05, 06, 07, 08 | 2-6 | No — chain 08 → 07 → 06 → 05 → 04 → … → f03-15 |
 | m/blob-store | f03-02, 04, 07 | 2, 5 | No — 07 → … → 04 → … → f03-02 |
-| m/orders | open chain ending `f05-11`, then 05, 06 | 3, 4 | No — f05-11 is in 04's closure |
+| m/orders | open chain ending `f11-07`, then 05, 06 | 3, 4 | No — f11-07 is in 04's closure (through 01 → f11-08) (`p5-reorder-milestones-b-to-e`) |
 | m/images | f03-03, 07 | 5 | No — f03-03 in 07's closure |
 | m/notifications | open chain ending `f04-12`, then 07 | 5 | No |
 | m/admin | open chain ending `f11-09`, then 09, 10 | 6, 7 | No — 09 depends on f11-10 → f11-09 |

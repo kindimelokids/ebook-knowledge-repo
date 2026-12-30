@@ -39,9 +39,9 @@ Cards in one phase are parallel-safe. All are `repo: ebook-app`, `phase: 6`. Rev
 | 8 | p6-f03-12-attempts-to-the-callers-policy | Attempts to the caller's policy; late; delivered or ended, never both | implementer (high) | **xhigh** | src/app, m/generation | 11, 08, 09 | ADR 0002; f03 D6; adr KI §3, §5 |
 | — | *f02-14, f02-15* (feature 02's plan) | *the delay notice; the failed order's refund* | | | | *f02-14 → 12 after the swap (Risk 1)* | |
 | 9 | p6-f03-13-progress-page | Watch the book being made: stages, counts, attempts, delay, ready or ended | implementer (medium) | high | src/app, m/orders, m/languages, m/ui-kit | 12, f02-15 | A10; f03 D1-D4; KI f02, f12 |
-| 10 | p6-f03-14-ready-notice | Get the ready notice by email and in the app; the notices list | implementer (medium) | high | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 13 | A18; f02-14 AC4; KI f02, f12 |
-| 11 | p6-f03-15-library-being-made | My Library lists a book being made; nothing left from an ended order | implementer (high) | **xhigh** | src/app, m/library, m/orders, m/languages, m/ui-kit | 14 | A11; f02-15; provider-calls §The rule |
-| 12 | p6-f03-16-every-order-ends-e2e | End to end: every order ends delivered or refunded; one in time | e2e-tester (medium) | high | tests/f03-e2e | 15, f02-15 | f03 §AC; SPEC N2, N4 |
+| 10 | p6-f03-15-library-being-made | My Library lists a book being made; nothing left from an ended order | implementer (high) | **xhigh** | src/app, m/library, m/orders, m/languages, m/ui-kit | f05-07 | A11; f02-15; provider-calls §The rule |
+| 11 | p6-f03-14-ready-notice | Get the ready notice by email and in the app; the notices list | implementer (medium) | high | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 13, f01-04 | A18; f02-14 AC4; KI f02, f12 |
+| 12 | p6-f03-16-every-order-ends-e2e | End to end: every order ends delivered or refunded; one in time | e2e-tester (medium) | high | tests/f03-e2e | 15, f02-15, f03-05a | f03 §AC; SPEC N2, N4 |
 
 Test-first pair: 08 → 11 and 12. Every other implementer card writes its own failing tests first.
 
@@ -79,22 +79,22 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 | m/book-model, m/writer | 01 | 1 | No — single card |
 | m/ai-text | f02-02, 01, 07 | —, 1, 3 | No — 01 depends on f02-02; 07 on 06 on 01 |
 | tests/f03-generation | 08 | 1 | No — single card |
-| m/library | 02, 15 | 2, 11 | No — chain 15 → 14 → 13 → 12 → 11 → 02 |
+| m/library | 02, 15 | 2, 10 | No — 15 → f05-07 → … → f05-11 → 13 → 12 → 11 → 02 (`p5-reorder-milestones-b-to-e`) |
 | m/blob-store | 02 | 2 | No — single card |
 | m/validator | 06, 07 | 2, 3 | No — 07 depends on 06 |
 | m/images | 03 | 3 | No — single card |
 | ebook-app/package.json | f02-01, f02-02, f02-07, 03 | —, 3 | No — 03 depends on f02-07 (chain 07 → 02 → 01) |
 | m/layout | 04 | 4 | No — single card |
-| m/languages | f02-01 … f02-12, 04, f02-14, f02-15, 13, 14, 15 | —, 4, —, 9-11 | No — 04 after f02-12; f02-14 after 12 → … → 04 (swap); 13 after f02-15 |
-| src/app | f02-01 … f02-12, 09, 12, f02-14, f02-15, 13, 14, 15 | —, 4, 8, —, 9-11 | No — 09 after f02-12; 12 after 09; f02-14 after 12 (swap); 13 after f02-15 |
-| m/notifications | 09, 14 | 4, 10 | No — 14 → 13 → 12 → 09 |
+| m/languages | f02-01 … f02-12, 04, f02-14, f02-15, 13, f05-11 … f05-07, 15, f01-04, 14 | —, 4, —, 9, —, 10, —, 11 | No — 04 after f02-12; f02-14 after 12 → … → 04 (swap); 13 after f02-15; B's f05-11 after 13; 15 after f05-07; f01-04 after 15; 14 after f01-04 (`p5-reorder-milestones-b-to-e`) |
+| src/app | f02-01 … f02-12, 09, 12, f02-14, f02-15, 13, f05-11, 15, 14 | —, 4, 8, —, 9, —, 10, 11 | No — 09 after f02-12; 12 after 09; f02-14 after 12 (swap); 13 after f02-15; f05-11 after 13; 15 after it through f05-07; 14 after 15 through f01-04 (`p5-reorder-milestones-b-to-e`) |
+| m/notifications | 09, 14 | 4, 11 | No — 14 → 13 → 12 → 09 |
 | m/messaging | 09 | 4 | No — single card |
 | m/accounts | f02-01, 09 | —, 4 | No — 09 after f02-12, which follows f02-01 |
 | m/render | 05 | 5 | No — single card |
 | m/generation | 10, 11, 12 | 6, 7, 8 | No — one per phase |
-| m/orders | f02-01 … f02-15, 13, 14, 15 | —, 9-11 | No — 13 after f02-15 |
-| m/ui-kit | f02-01, 13, 14, 15 | —, 9-11 | No — 13 after f02-15, which follows f02-01 |
-| tests/f03-e2e | 16 | 12 | No — single card |
+| m/orders | f02-01 … f02-15, 13, f05-11, 15, 14 | —, 9, —, 10, 11 | No — 13 after f02-15; then as `src/app` |
+| m/ui-kit | f02-01, 13, 15, 14 | —, 9-11 | No — 13 after f02-15, which follows f02-01; then as `src/app` |
+| tests/f03-e2e | 16 | 12 | No — single card; it also waits on f03-05a (D: AC2's Hindi order), and f01-06 (C) on it: kept, `plans/milestones.md` §Dependency conflicts |
 
 Checked by script over every card in `todo/`, `in-progress/` and `review/` (61, 2026-12-29), pairs sharing a module key
 must reach each other through `depends_on`. Today it reports p6-f02-14 and -15 against 04, 09 and 12 (`languages`,

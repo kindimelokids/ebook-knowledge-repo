@@ -31,7 +31,7 @@ for every card (none is payment, refund, deletion or page-fit code); authors Son
 | 1 | p6-f12-01-language-check-tests | Failing tests: which sentences of generated text are in another script than the book's, and what counts as set apart | test-writer (medium) | tests/f12-language | f04-11 | f12 AC22, AC22a, AC15; §Languages interface `language`; f04 §Validator interface; schema `BookContent` |
 | 1 | p6-f12-03-writer-keeps-the-book-language | The book is written in its book language whatever the topic's, with terms in its script and 0-9 digits | implementer (medium) | m/writer | f05-05 | f12 AC9, AC13, AC15; §Languages interface writer rules; ADR 0004; f03-01, f05-01/03/05 AC |
 | 1 | p6-f12-04-theme-fonts-draw-every-character | Every theme's fonts draw English, Hindi and ₹ % × ° ±; Devanagari conjuncts join on a real render; bidi controls never reorder a page | implementer (medium) | m/layout, tests/f12-fonts, package.json | f05-07 | f12 AC18, AC19; ADR 0003 D2, D3, D6; f04 §Validator interface (`badChars`, `characters`); KI f04 §8 |
-| 1 | p6-f12-05-public-pages-in-my-language | A visitor's public pages are in their browser's language or the one they pick, carried into sign-up | implementer (medium) | src/app, m/languages, m/ui-kit, m/accounts, m/orders, m/catalog | f08-10 | f12 AC1-AC3; A01, A02, A03; f01 plan §Accounts interface; f02-01, f01-06 AC |
+| 1 | p6-f12-05-public-pages-in-my-language | A visitor's public pages are in their browser's language or the one they pick, carried into sign-up | implementer (medium) | src/app, m/languages, m/ui-kit, m/accounts, m/orders, m/catalog | f08-07 | f12 AC1-AC3; A01, A02, A03; f01 plan §Accounts interface; f02-01, f01-06 AC |
 | 2 | p6-f12-02-book-text-in-its-language | Fail a part whose running text holds a whole sentence in another script than the book's, unless set apart | implementer (medium) | m/validator | 01, f04-13 | f12 AC22, AC22a; §Languages interface `language`; f04 §Validator interface; 01's tests |
 | 2 | p6-f12-06-change-app-language | A signed-in user changes the app language; every screen and message after is in it, books unchanged | implementer (medium) | src/app, m/accounts, m/languages, m/ui-kit | 05 | f12 AC4, AC6; A05; f01 plan §Accounts interface; f03-09 AC |
 | 3 | p6-f12-07-titles-in-their-own-script | A Hindi title shows in Devanagari in an English app, on screens and in emails, and the other way round | implementer (medium) | src/app, m/ui-kit, m/messaging | 06 | f12 AC7; design tokens §Fonts; ADR 0008 D2 |
@@ -64,12 +64,12 @@ to copy these rows into the map). `Lang` is `'en' | 'hi'` in the core: the codes
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
 | tests/f12-language, tests/f12-catalogue, tests/f12-e2e | 01; 08; 09 | 1; 4; 5 | No — one card each |
-| m/validator | f03-06, f03-07, f04-04, -06, -08, -09, -10, -11, 02 | —, 2 | No — 02 → f04-13 → f04-12 → f04-11, the chain's tail |
+| m/validator | f03-06, f03-07, f04-04, -06, -08, -09, -10, -11, 02 | —, 2 | No — 02 → f04-13 → f04-11, the chain's tail (f04-11 → f04-12) (`p5-reorder-milestones-b-to-e`) |
 | m/writer | f03-01, f05-01, -03, -05, 03 | —, 1 | No — 03 → f05-05, the tail |
 | m/layout | f03-04, f04-02, f05-02, -04, -06, -07, 04 | —, 1 | No — 04 → f05-07, the tail |
-| package.json | f02-01, -02, -07, f03-03, f01-02, f04-09, -10, -11, 04, 08 | —, 1, 4 | No — 04 → f05-07 → … → f04-11 (the tail); 08 → 04 |
+| package.json | f02-01, -02, -07, f03-03, f01-02, f04-09, -10, 04, f04-11, 08 | —, 1, 4 | No — 04 → f05-07 → … → f05-04 → f04-10 (→ f04-09 → … → f01-02); f04-11 → 04; 08 → 07 → … → f04-11 (`p5-reorder-milestones-b-to-e`) |
 | tests/f12-fonts | 04 | 1 | No — single card |
-| src/app, m/languages, m/ui-kit, m/accounts, m/orders, m/catalog, m/messaging | 49 open f01, f02, f03, f04, f05, f08, f09, f11 cards; 05, 06, 07, 08 | —, 1-4 | No — 05 → f08-10, the tail of every one of them; 06 → 05, 07 → 06, 08 → 07 |
+| src/app, m/languages, m/ui-kit, m/accounts, m/orders, m/catalog, m/messaging | open f01, f02, f03, f04, f05, f09 cards, f11-01 … -08, f08-04 … -07; 05, 06, 07, 08; then f11-09, f08-09, f08-10 | —, 1-4, — | No — 05 → f08-07, the tail of every one of them before it; 06 → 05, 07 → 06, 08 → 07; f11-09 → 08, and f08-09, f08-10 after it (`p5-reorder-milestones-b-to-e`) |
 
 Checked by script over every card in `todo/`, `in-progress/` and `review/` (126 with these 9, on 2026-12-29 after `p5-06` closed), counting a parent path and its
 child as one module and a `depends_on` chain as ordering: no unordered pair with a `p6-` card, no cycle, no dependency
