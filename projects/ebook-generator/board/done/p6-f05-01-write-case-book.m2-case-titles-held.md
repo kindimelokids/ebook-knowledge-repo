@@ -4,7 +4,7 @@ title: "A rewritten case can take a new title, and one more case is checked agai
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 repo: ebook-app
@@ -120,3 +120,4 @@ Round 1 follow-ups (coordinator 2026-12-31): Medium 1 is a coordinator exception
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book.m2-case-titles-held` (tests `4d55961`, code `ce264a2`). Choices, each owner-delegated 2026-12-30: recommended option: (1) AC1: an existing case's answer title is **set to the outline's title**, not refused: the outline judge already held that title to the book's language and to no other case's; the prompt names it ("Write the case titled ..."), so a different answer title is a cosmetic slip, and refusing it would spend up to two more paid calls and could fail a case whose seven parts are valid. The words are counted with the outline title. (2) AC2: with (1), every existing case's written title is its outline title, so the outline is the book's written titles once generation keeps one more case in it. **Shape for `p6-f05-09`:** after writing one more case (`case` equal to the chapter's count), generation pushes `{title: written.part.title}` onto `spec.outline.chapters[chapter].cases` before writing the next part; that case is then an existing one, held to its title by (1). No `generation` code changed; the contract is in `writeCase`'s JSDoc. (3) Two existing tests change with (1): "an existing case ... may not take another case's" now expects the outline title in one call, not a second call; "a case title in English for a Hindi book is refused" now writes one more case (`case: 2`), where the answer's title is still language-checked. Residual risk: if `p6-f05-09` does not add one more case to the outline, two one-more cases could share a title (the writer is stateless). Paid calls: none. Keys: none read.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: full suite on GitHub: https://github.com/kindimelokids/ebook-app/actions/runs/52817926557 (`ce264a2`, Success). Locally: `npx tsc --noEmit` clean; writer-case 38/38; with writer and book-model 161/161.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book.m2-case-titles-held head ce264a2; CI run 52817926557 Success
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; 1 follow-up
