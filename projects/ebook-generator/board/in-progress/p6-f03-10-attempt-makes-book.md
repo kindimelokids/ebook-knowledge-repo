@@ -96,6 +96,18 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
   OK pre-review p6-f03-10-attempt-makes-book: all checks passed
   ```
 
+- Round 1 fix, 2026-12-30: branch at `2e7f911` (pushed, not merged), base `2088475` (origin/master unchanged). Tests first:
+  `71fbc76` (round 1 tests, failing: first plan, 269 start, unchanged-count change, real fit matrix, new pictures for a
+  rewritten chapter, one kept PDF, monotone progress, lost insert race), `cac8952` (settled), then the code `12f7965`,
+  then `2e7f911` (a quote in a test name). Full `npm test`: 681 tests, 666 pass, 0 fail, 15 skipped (real-engine tests
+  without Typst); `tsc --noEmit` exit 0; `npm run build` exit 0. `test/generation.test.ts`: 34 pass, 7 real-engine skips;
+  with the verified Typst 0.15.1 set, the 7 real-engine cases pass too.
+- Mutants on `test/generation.test.ts`, each reverted: R6, R7, R8, R14, the 269 start undone (H1), no first plan (H2),
+  section pictures keyed by place only (M3), every render's PDF kept (M4), no bias learning, no change cap, no 150-word
+  floor: all killed. The secant (words a page between the last two renders) survives the fakes and is killed by the real
+  matrix (N = 40 in 4 chapters first written with 568 words fails without it).
+- `pre-review.sh` at `2e7f911`: PASS (a)-(e), "OK pre-review p6-f03-10-attempt-makes-book: all checks passed".
+
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (page fit, HANDOFF §Decisions 2026-12-27).
@@ -164,3 +176,19 @@ Notes: Trial merge onto 2088475: 667 tests, 657 pass, 0 fail, 10 skip; tsc 0; bu
      meets it.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to in-progress/. round 1 FAIL: fixing H1, H2 and M3, M4, M7
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer, round 1 fix, ready for round 2): H1, H2 and, by coordinator
+  decision of 2026-12-30 (a recorded exception to rule 6), M3, M4, M7 fixed at `2e7f911`. H1: the fit starts at the course
+  body's 269 words a page (page-fit §AC1), and a change that moves no page keeps that figure. H2: `fit.ts` holds the first
+  plan (§AC1: 6 front pages, 3 a chapter: opener 1, extras about 2), and each chapter's first write asks for
+  ((N+1) - (6 + 3n)) x 269 / n words, at least 150 (one section), so the back cover and the bias learning are unchanged
+  (the writer's length error is learnt from fit changes only: a writer that ignored its first target misled it).
+  M3: a section picture's step is keyed by its place and its chapter's revision, so a rewritten chapter's sections get
+  pictures drawn for their new headings (more image calls on a fit rewrite). M4: only the render in N to N+2 keeps its PDF
+  in `generation_steps`. M7: tests kill R6, R7 (a trigger logs every progress write across two crashes), R8 (two runs of
+  one attempt at once, with different outlines) and R14; `step` already answered the kept result on a lost race. M5 →
+  `p6-f03-10-attempt-makes-book.m1-gathered`, M6 → `p5-author-name-on-the-book`. Real Typst 0.15.1, placeholder pictures,
+  a writer that writes about what it is asked (N, chapters, first write): 28/4/568 words → 28 pages in 2 renders; 28/2 →
+  29 in 3; 24/2 → 25 in 4; 24/3 → 24 in 2; 30/4 → 30 in 2; 40/4/568 → 41 in 3; 50/6 → 51 in 3. Dropped my own synthetic
+  fake case (20 fixed pages, 400 words a page, chapters first at 600, N = 34): with the first plan it ends 1 page over
+  (37), as chapter page rounding misleads the secant; the real matrix holds. The real model's unasked and asked chapter
+  lengths stay UNVERIFIED.
