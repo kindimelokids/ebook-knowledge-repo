@@ -76,3 +76,4 @@ The card `p3-07-direction-3-money-admin-screens.m2-sample-agreement` passed with
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: written by a ui-designer agent, for review. Ten findings closed and the class widened per AC2; agree.py 22/22 (631 tests). Residual: Asha's ledger does not sum to her stated 12 + 40 (the sheet says so); B16 rows, A11 progress rows and B09/B11/B17/A10 text edits were checked by script, not looked at one by one. Branch: none (design card, board only).
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). for review
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: not run: direction 2 was picked 2026-12-24 (coordinator)
