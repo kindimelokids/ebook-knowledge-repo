@@ -108,7 +108,27 @@ After this card the `book-model` planning card can copy one reviewed schema into
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/architecture/book-schema.md:199-201 | The leak note sends the `book-model` and `writer` cards after the wrong fields. It says the writer's schemas take "`Extras.properties` whole, so `workedExamples` and the exam-format arrays reach them". That is wrong for the arrays: app `writer/schemas.ts` `orderedExtras` copies only the five 1.x names (`EXTRAS`, :5, :64-72), so `shortAnswers`, `numericals`, `caseBased` and `longAnswers` never reach the writer. The note also leaves out three 2.0 shapes that do reach it through `mcqs` and `worksheet`: `Mcq.marks`, the `AssertionReason` branch of `mcqs` items, and `Worksheet.tasks` beside `items`. | I checked this in a temp copy of app `origin/master` (751642e) with the 2.0 schema in place of `book-model/book-schema.json`, then ran `strictSchema(chapterSchema(profile of sample-course-en))`. MCQ items come back with `required: [question, options, answer, explanation, marks]`. The worksheet comes back with `required: [title, instructions, items, tasks]`. Section `required` includes `workedExamples`. Then the 2.0 schema itself, via jsonschema, refuses a plain MCQ with `marks` in a book with no curriculum (`ExamFormatsMatchOrder`, `not`). It also refuses a worksheet holding both `items` and `tasks` (`oneOf`). So with `AI_SCHEMA_MODE=strict`, every chapter of a course book with MCQs or a worksheet ordered is refused, regenerated and refused again: the attempt fails. In JSON mode (the default) the model is still offered these shapes, and any it uses is refused. A card that strips only what this note names ships that failure. |
+| 2 | Medium | projects/ebook-generator/architecture/book-schema.md:205-207 | The note that ADR 0014's E14 prototype now fails 3 of 8 tests is written only here. It is not in `prototypes/drawn-diagrams/README.md:105`, which still says "8 pass", nor in `writer-strip.test.mjs:2`, which still says "byte-identical to the app's" schema. It is not under `adr/known-issues-adr.md` §ADR 0014 either, and no ADR 0014 schema or acceptance card exists on the board to "re-base them". | I re-ran the prototype in a temp copy: 8/8 pass on the parent commit's schema, and 3 fail on 2.0, all on `workedExamples`. Whoever next grades or accepts ADR 0014 re-runs the prototype as reviewer-architecture requires. They see its evidence broken, with nothing in the ADR's own files that explains why. |
+| 3 | Medium | projects/ebook-generator/architecture/book-schema.md:180-182 vs :194-199 (rule 5); book-schema-notes.md must-pass "chapter 1 has 7 MCQs and 4 QnA" and "a 1.1 book's version 2 with 2.0 tasks" | The reliance list says a consumer may rely on the fixed counts "within one major version". But 2.0 accepts a document labelled 1.1 that has 7 MCQs, or a 2.0 worksheet with `tasks`, and rule 5 tells writers to produce exactly that. The schema also still lets a new version of a 1.x book hold 1.x `items`, `write` included, which is the shape of the name and date fields AC37 forbids. | A `book-model` upgrade that picks the 1.x path from `schemaVersion`, as the reliance list invites, gets a 2.0-shaped version under a "1.1" label and handles it wrongly. A rewrite of a 1.x book can store a `write` name field, and the schema accepts it. |
+| 4 | Low | projects/ebook-generator/architecture/book-schema-notes.md:110 | The documented route leaves out `typing_extensions`. On CPython 3.12, referencing 0.37.0 needs it (`TypeVar(default=...)`). | With exactly the five listed packages on `PYTHONPATH`, the run stops at `TypeError: 'default' is an invalid keyword argument for typevar()`. It works once uv's cached typing_extensions 4.15.0 is added. |
+| 5 | Low | board/todo/p6-f05-05-write-picture-book.md:74 | The stale "lines 1-936" range is noted only in this card's residual risks; nothing reaches that card. The cost is small: the defs it names are still inside 1-936, and the card also loads §How to read the schema, which now says 1 to 1395. | The picture-book writer does not see `WorksheetTasksFrom20` (:1371). In a 2.0 document it may write a Let's talk and play worksheet with `items`, which the schema refuses. |
+
+Notes:
+- Scope: commit 87838f6d; feature-05 AC32-AC41 and §Changes; ADR 0014 (proposed); known-issues-f05 §7.
+- Versioning: major is right; 1.2 never issued and diagram as 2.1 consistent.
+- Fields: every §Changes field present. Rules: 20 own probes against AC33/AC35/AC37/AC41 behave as the spec says.
+- Validation re-run (typing_extensions added): 7 samples valid, 42 must-fail refused, 11 must-pass accepted; output matches committed output line for line.
+- Routing: strict-mode leak routed but described wrongly (1); prototype breakage and stale range not routed (2, 5).
+````
+
 
 ## Handoff log
 
