@@ -122,7 +122,23 @@ Notes:
 ````
 
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-code`).
+- Closure: Passed round 2; round 1 High 1 fixed, Medium 2 folded (coordinator exception to rule 6, owner-delegated 2026-12-30), Lows 3, 4 to `p6-f09-01-refund-tests.m2-gathered`; merged at 9744ac0 (app master).
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No Critical or High findings. Round 1 High 1 is fixed and Medium 2 is closed. | — |
+
+Notes:
+- Round 2 diff dd3e950..1b98650 touches only 4 files under `tests/f09-refund/`. Not a chain card.
+- High 1 fixed: a harness on embedded PG 17 using the suite's own `failWrites`/`dropFault`/`faultName`, 60 trials in each of 6 timing variants, had 0 null or unarmed asserts and left 0 triggers behind. The old dd3e950 form had `unfault` null in 54 of 60, so the harness reproduces the race. A fake that never calls `onCall` fails the named assert with nothing left behind.
+- Medium 2 closed: VERIFY §Settled defines "oldest" as the earliest refund-row `created_at`; the `capture-nudge` rows are an hour apart. The HANDOFF §Decisions row does not mention the definition yet (outside this card's modules).
+- `tsc` exit 0. VERIFY's command: 59 tests, 0 pass, 59 fail, each on a named missing piece; no import, TypeError or setup failure. `pending-rule.sh` exit 0.
+- CI run 52753573912: Success on 1b9865021d2b….
+````
 
 ## Handoff log
 
@@ -145,3 +161,4 @@ Notes:
   Run by hand (VERIFY's command): 59 tests, 0 pass, 59 fail, 19 s; the same named first messages as before (41 / 8 / 3 / 3 / 1 / 1 / 1 / 1), no import, TypeError or setup failure. `tsc --noEmit` clean; `pending-rule.sh --card` and `pre-review.sh` pass.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run https://github.com/kindimelokids/ebook-app/actions/runs/52753573912 (`1b98650`): success (type check, `npm test`, build). Released to review/ for round 2; not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 2). round 2: High 1 fixed, Medium 2 folded; CI run 52753573912 success
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52753573912. `merge-card.sh p6-f09-01-refund-tests.m1-gathered` with `FACTORY_MERGE_INSTALL='npm ci --offline'`, the AI keys emptied and `--suite 'npx tsc --noEmit'`: exit 0, merged and pushed as app master `9744ac047da205a95cf24cc2c3780688e5c75f0e`; the `tests/f09-refund` line of `tests/PENDING` in place. HANDOFF Decisions refund-suite row gains "oldest refused row = earliest refund-row `created_at`" (owner-delegated).
