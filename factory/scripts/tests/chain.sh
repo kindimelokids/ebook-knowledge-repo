@@ -109,6 +109,13 @@ code done np "" core/np
 code todo np.f1-a np core/np
 # p0f-61…m1 AC5: a card in no chain, claimed after a dangling parent: is put on the board
 make_card todo free3 repo=ebook-app 'modules=[core/free3]' </dev/null
+# p0f-61…m3: a closed chain only origin has, asked --tip (mt) and --check-base (ib) of
+# a clone whose refspec leaves out refs/heads/card/*
+for k in mt ib; do
+  code done "$k" "" "core/$k"
+  code done "$k.f1-a" "$k" "core/$k"
+  code todo "$k.f2-b" "$k.f1-a" "core/$k"
+done
 # AC7: cards to split
 for c in to-accept to-split; do
   { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
@@ -419,6 +426,47 @@ git -C "$APP" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
 check "AC11 an open card, no root branch on origin: not merged" exits 2 "$A" chain --merged np.f1-a
 check "AC11 ... said"                                   says "not merged"
 check "AC11 ... naming the open card"                   says "np.f1-a"
+
+# --- p0f-61…m3 AC2: --tip and --check-base fetch every branch, whatever the clone's refspec -----
+# Nothing before these checks has fetched card/mt or the new commit of card/ib.f1-a, so only the
+# fetch of --tip and --check-base themselves can show them (the claim in AC6n fetched card/fe first).
+git -C "$APP" config remote.origin.fetch '+refs/heads/master:refs/remotes/origin/master'
+push2 ib origin/master; push2 ib.f1-a card/ib
+git -C "$APP" fetch -q origin '+refs/heads/*:refs/remotes/origin/*' || abort "fetch ib"
+git -C "$APP" worktree add -q --detach "$TMP/wt-ib" origin/card/ib.f1-a || abort "wt-ib"
+echo newer > "$APP2/g-ib-newer.txt"; git -C "$APP2" add -A && git -C "$APP2" commit -qm "ib newer" \
+  && git -C "$APP2" push -q origin card/ib.f1-a || abort "push2 ib newer"
+push2 mt origin/master; push2 mt.f1-a card/mt     # after the full fetch above: mt is not here
+check "AC2m the narrowed clone has not seen mt"          bash -c '! git -C "$1" rev-parse -q --verify refs/remotes/origin/card/mt >/dev/null' _ "$APP"
+check "AC2m --tip finds a branch no earlier call fetched" exits 0 "$A" chain --tip mt.f2-b
+check "AC2m ... the closed card's branch"               equal "$(cat "$TMP/out")" "origin/card/mt.f1-a"
+check "AC2m --check-base reads a branch updated on origin since the last fetch" exits_in 2 "$TMP/wt-ib" "$A" chain --check-base ib.f2-b
+check "AC2m ... naming the branch the base lacks"       says "missing origin/card/ib.f1-a"
+check "AC2m ... and never says the base is sound"       silent "ok: HEAD holds"
+git -C "$APP" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+
+# --- p0f-61…m3 AC1: a merge-base error is never read as "not on main" ----------------------------
+# origin/HEAD points at a branch that origin no longer has (its main was renamed and pruned);
+# chain_main returns it without looking, so only chain_in can see the error.
+git -C "$APP" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/renamed-away || abort "dangling HEAD"
+check "AC1b a dangling origin/HEAD fails the base check closed" exits_in 1 "$TMP/wt-tip" "$A" chain --check-base t1.f3-c
+check "AC1b ... naming the git question that failed"    says "git cannot tell whether origin/card/t1 is in origin/renamed-away"
+check "AC1b ... and never says the base is sound"       silent "ok: HEAD holds"
+check "AC1b --merged gives no answer either"            exits 1 "$A" chain --merged cm1.f1-a
+check "AC1b ... naming the git question that failed"    says "git cannot tell whether origin/card/cm1 is in origin/renamed-away"
+git -C "$APP" symbolic-ref --delete refs/remotes/origin/HEAD || abort "delete dangling HEAD"
+
+# --- p0f-61…m3 AC3: a failed lenient fetch never stops the strict one -----------------------------
+# chain_fetch only warns; chain_fetch_or_die, run after it in the same shell, must still fetch and fail.
+git -C "$APP" remote set-url origin "$TMP/no-such-origin.git"
+not() { ! "$@"; }
+lenient_then_strict() {
+  FACTORY_APP_ROOT="$APP" bash -c 'source "$1/factory/scripts/lib.sh"; chain_fetch; chain_fetch_or_die "the branches of a chain"' _ "$A" >"$TMP/out" 2>&1
+}
+check "AC3f a failed chain_fetch does not stop chain_fetch_or_die failing" not lenient_then_strict
+check "AC3f ... the lenient fetch warned"               says "WARN could not fetch origin"
+check "AC3f ... and the strict one named the failed fetch" says "cannot fetch origin in $APP, so the branches of a chain cannot be read"
+git -C "$APP" remote set-url origin "$good_url"
 
 # --- AC7: what split.sh writes -----------------------------------------------------
 export FACTORY_SESSION=me
