@@ -57,9 +57,9 @@ Observed 2026-12-30: each is accepted in 1 call (the review reproduced them).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given each text in the reproduction, when the writer judges it for a Hindi book, then it is refused and asked again, shown by `refusedTitle` and the chapter-title and back-cover equivalents passing. Guidance: a text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi (`VLOOKUP फ़ंक्शन ...` still passes).
-- [ ] AC2 — The class: any rule that removes words from a text (quotes, bracketed terms, `=` formulas, `#` errors, ALL-CAPS) must leave a text that is mostly or wholly made of what it removes counted whole. State in the handoff log which of the other exclusions were checked for the same hole, and add a test for each one that has it.
-- [ ] AC3 — Each test fails without the fix (checked by reverting the code).
+- [x] AC1 — Given each text in the reproduction, when the writer judges it for a Hindi book, then it is refused and asked again, shown by `refusedTitle` and the chapter-title and back-cover equivalents passing. Guidance: a text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi (`VLOOKUP फ़ंक्शन ...` still passes).
+- [ ] AC2 — The class: any rule that removes words from a text (quotes, bracketed terms, `=` formulas, `#` errors, ALL-CAPS) must leave a text that is mostly or wholly made of what it removes counted whole. State in the handoff log which of the other exclusions were checked for the same hole, and add a test for each one that has it. **Not met; carried by `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`** (round 2 High 1: an ALL-CAPS text made only of `CODE_WORDS` counts for nothing).
+- [x] AC3 — Each test fails without the fix (checked by reverting the code).
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -177,3 +177,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 closed by split. Fix card `.f1-all-caps-code-only` filled in (finding verbatim, reproduction, the coordinator's owner-delegated AC). Mediums 2-4 gathered verbatim into `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered`; Medium 2 left as recorded (coordinator: same shape as the accepted `IF AND OR फ़ंक्शन`). AC1 and AC3 met (round 2 notes); AC2 carried by the fix card. Merge item unticked: not merged under split-code-cards rule 1, `chain.sh --may-merge` exit 2 (open: `.f2-code-in-extras`, `.f3-masking-test`, `.f1-all-caps-english.f1-all-caps-code-only`). Branch `card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` pushed at 3ed7475. HANDOFF chain line updated.

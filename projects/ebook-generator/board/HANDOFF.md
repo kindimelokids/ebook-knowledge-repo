@@ -62,7 +62,7 @@ fixes made in `review/` leave `review_round: 1`; release the card back first, an
 no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
 (and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
 **In flight, not A:** `p6-f03-08` (C) is done; the `p6-f03-01…m1-gathered` chain (D): `.f1`
-in progress, then `.f3`, `.f2` (both in `todo/`) in side slots. Side cards only when nothing on A's path is claimable.
+split in round 2 (done, unmerged); next `.f1.f1-all-caps-code-only`, then `.f3`, `.f2` (all in `todo/`), one at a time, in side slots; follow-up `.f1.m1-gathered` waits on `.f1.f1`. Side cards only when nothing on A's path is claimable.
 `claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on whole path
 segments, and a trailing `/` changes nothing. A card names the narrowest paths it edits, test files by path, never `ebook-app/test`.
 

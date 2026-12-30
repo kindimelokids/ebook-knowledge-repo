@@ -1,0 +1,70 @@
+---
+id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered
+title: "Writer language check follow-ups: Hindi plus code-word English, runs of #/_/. tokens, ALL-CAPS product names"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
+depends_on: [p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only]
+milestone: D
+repo: ebook-app
+source: review of p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english round 2, 2026-12-30
+created: 2026-12-30
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered — Writer language check follow-ups: Hindi plus code-word English, runs of #/_/. tokens, ALL-CAPS product names
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered from `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` round 2 (FAIL, 2026-12-30): its Mediums 2-4, each row verbatim as the reviewer wrote it (the verdict is on that card's `## Review`). Its High 1 split into `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`, which this card waits on: both edit `checks.ts` and `writer.test.ts`.
+
+This is a follow-up card (`.m<n>`), so it is not a member of the split-code chain (`split-code-cards.md` §The chain and its tip). Its branch starts from main once the chain has merged.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 2 (Medium), `src/modules/writer/checks.ts:64-65; code-words.ts`: "Hindi plus English made of words that are also function names or keys is still judged on its Hindi letters alone. Here the author's same-shape conflict is real: `अध्याय 4: FIND AND REPLACE` has the shape of the accepted `IF AND OR फ़ंक्शन`. So the orchestrator should decide this one, not the author." Concrete failure: "`एक्सेल: DATE AND TIME`, `अध्याय 4: FIND AND REPLACE`, `अध्याय 5: INSERT, DELETE AND SORT`, and the outline `अध्याय 1: ROWS AND COLUMNS` ... `अध्याय 4: DATE AND TIME` as a chapter-titles group are all accepted. Round 0 and master refuse them." **Coordinator decision, 2026-12-30: leave as recorded.** These texts have the same shape as the accepted `IF AND OR फ़ंक्शन` (a little Hindi beside ALL-CAPS words that are all function names), and refusing them would refuse real Excel content too. Done when: the handoff log records this decision, and a test pins the current behaviour, so that a later change to it is a deliberate one: `अध्याय 4: FIND AND REPLACE` accepted, alongside `IF AND OR फ़ंक्शन`.
+- [ ] AC2 — Finding 3 (Medium), `checks.ts:56 (#[A-Z0-9/!?]+), :65 (a digit, . or _ makes a word code)`: "The handoff log says no English sentence fits in a `#` token. A run of tokens does fit, and a text made wholly of them counts for nothing. The same holds for words joined by underscores or dots. No realistic model output was found, hence Medium." Concrete failure: "`#EXCEL #MADE #EASY #FOR #BEGINNERS`, `EXCEL_MADE_EASY_FOR_BEGINNERS`, `EXCEL.MADE.EASY` and `STEP1 STEP2 STEP3` are accepted as a title. Round 0 refused all of them except the `#` one, which it also accepted." Done when: each of the four is refused as a book title and as a chapter title for a Hindi book, while `#N/A`, `#DIV/0!`, `A1`, `F4`, `STDEV.S` and `NETWORKDAYS.INTL` beside Hindi stay accepted (for example: only a known error is an error token; a dotted or underscored word is code only when its parts are not all English words).
+- [ ] AC3 — Finding 4 (Medium), `checks.ts:64-65`: "New false refusals of realistic Hindi Excel titles that contain an ALL-CAPS product name or UI term. These are not function names and not covered by residual (b), which names SQL keywords and missing functions. Master refuses them too. Round 0 and the parent accepted them. Each refusal costs a paid retry, and a repeat ends in a `WriterError`." Concrete failure: "`MS EXCEL सीखें` and `एक्सेल में PIVOT TABLE` are refused. `GST बिल बनाना`, `VBA और मैक्रो` and `PDF और CSV में सेव करें` still pass." Done when: `MS EXCEL सीखें` and `एक्सेल में PIVOT TABLE` are accepted for a Hindi book, the three that pass still pass, and `एक्सेल MADE EASY` and the other refusals of the `.f1-all-caps-code-only` card stay refused.
+- [ ] AC4 — Every new test fails first on the head it starts from, and the full `npm test`, `tsc --noEmit` and `npm run build` pass.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `ebook-app/src/modules/writer/checks.ts` | the rules |
+| `ebook-app/src/modules/writer/code-words.ts` | the names left out |
+| `ebook-app/test/writer.test.ts` | the tests to extend |
+| `projects/ebook-generator/board/done/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.md` | the round-2 verdict, its handoff log and residuals |
+
+## Out of scope
+
+- High 1 of the same verdict: `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only`.
+- The bracket exclusion (`एक्सेल (Excel made easy for all the beginners and experts)` accepted): left to the orchestrator by both reviews, not a finding.
+- `p6-f03-01-write-course-book.m1-gathered`'s other fix cards (`.f2-code-in-extras`, `.f3-masking-test`).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created from `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` round 2, Mediums 2-4 verbatim (`review-loop.md` §Follow-up cards). Medium 2 left as recorded by the coordinator's decision: it has the same shape as the accepted `IF AND OR फ़ंक्शन`.
