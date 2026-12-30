@@ -46,25 +46,25 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `langua
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given valid case content in English and in Hindi, when it is composed and rendered, then its pages come in
+- [x] AC1 — Given valid case content in English and in Hindi, when it is composed and rendered, then its pages come in
   feature-05 AC1's order, the disclaimer page in the case theme when the content holds one (AC8;
   the theme's §Disclaimer page); the contents lists every chapter and every case under it with its page (D9); each chapter's
   title sits in a bar at the top of its first case page with no opener page, its extras after its last case (D2,
   AC18's order); each case fills exactly one page: its title, one photo and the seven parts in order; the answer key
   groups each chapter's answers under its title (AC20); the page is A4 (AC24) and no page is blank (AC2).
-- [ ] AC2 — Given `caseHeadingSet` `medical` and `general`, then the seven headings are feature-05 AC13's set, in the
+- [x] AC2 — Given `caseHeadingSet` `medical` and `general`, then the seven headings are feature-05 AC13's set, in the
   book's language, from `languages` (English and Hindi added by this card); a heading key with no wording for the
   book's language fails naming the key, never falling back to another language.
-- [ ] AC3 — Given a case whose part is taller than its box, when it is rendered, then `overflows` lists
+- [x] AC3 — Given a case whose part is taller than its box, when it is rendered, then `overflows` lists
   `{partRef, neededPt, boxPt}` for that part (and for a too-long title), the text is clipped to its box and the page
   count is unchanged (ADR 0003 Decision 5; `known-issues-adr.md` §ADR 0003 round 1, finding 3); given a required photo
   not made yet, its frame is drawn empty at its size with the same page count (plan Risk 6); `imagePlaces('reference-case-book', 'screen')`
   lists `cover` and `case-photo` with their pixel sizes at 300 ppi (plan §Type interface).
-- [ ] AC4 — Given the case theme, then every text style of 24 pt or below resolves to 100% black ink (owner G8,
+- [x] AC4 — Given the case theme, then every text style of 24 pt or below resolves to 100% black ink (owner G8,
   2026-12-29; feature-05 D12: the navy headings turn black, text reversed out of a ground stays), each colour with an
   RGB and a CMYK value; two case books in the same language compose with identical style values, the theme's tokens
   (AC9, N5).
-- [ ] AC5 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book
+- [x] AC5 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book
   level (as `p6-f03-04` AC2), Hindi is set in the faces `indian-languages/tokens.md` §Hindi names, applied to the case
   theme's two font tokens, and the PDF embeds the heading face at the theme's weight (`known-issues-renderer-bench.md`
   finding 2); a case fixture that fits in English and in Hindi reports no overflow.
@@ -106,7 +106,53 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card that wrote its own tests first; not a
+  chain card) on 2026-12-31, 3 items fixed before release: a comment line over the width (book.typ `case-extra`); `ExtraBody`
+  written as a parenthesised union; the case extras' optional note kept out of the course `Extra` type (a `CaseExtra` type of
+  its own, so `test/render.test.ts` and the course path are untouched). No `tests/PENDING` line names this card.
+- Real engine (local, the (t) run below had `RENDER_TYPST_PATH` set): Typst 0.15.1 at `scratchpad/typst-verify` (sha256
+  `a6fb5786…`, the pinned one). Fonts: `typst-verify/fonts` holds Avenir Next and Charter but not Georgia nor a Devanagari face,
+  so `RENDER_FONT_DIR` was a scratch folder with those two files plus symlinks to the macOS system Georgia (4 files),
+  `Kohinoor.ttc` and `Devanagari Sangam MN.ttc` (nothing downloaded or installed). `test/render-case.test.ts` 27/27 pass, 0
+  skipped; `test/render.test.ts` 66/66 pass, 0 skipped (the recorded course PDFs byte-identical); `test/layout.test.ts` +
+  `test/layout-case.test.ts` pass; course `compose` output for five books and `imagePlaces` byte-identical before and after
+  the extras refactor (sha1 `7656c5ed…`, 204 534 bytes). GitHub CI has no Typst, so there the real-engine tests skip.
+- Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52838892229 (Run 146 of `test`) on
+  `4137426`: Success (tsc, `npm test`, build).
+- The schema's English sample (`caseSample('en')`) overflows the Treatment row on most cases: its dose tables wrap to two-line
+  rows, over the five lines page-fit measured for that row. The render tests that assert no overflow (AC1 real engine, AC5)
+  use `withShortTables(caseSample('en'))` (each table cell cut to three words); AC5 asks only for "a case fixture that fits".
+  The overflow is reported, as AC3 wants; whether the writer must keep dose cells short is follow-up card material.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-04-lay-out-case-book at `4137426` (base `a4733c3`), 2026-12-31: OK, all checks passed. Review tier: full (effort high): 1087 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 5 file(s), 5 pass, 0 fail: `test/generation.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout.test.ts` pass, `test/render-case.test.ts` pass, `test/render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/layout-case.test.ts:45` AC1: the parts come in feature-05 AC1 order, the disclaimer page when the content holds one, in English and in Hindi (pass, 1cf1c2b); `test/layout-case.test.ts:57` AC1: the disclaimer page carries the content's wording, in the case theme's heading and body styles (pass, 1cf1c2b); `test/layout-case.test.ts:67` AC1: each chapter is one part, its title for the bar on its first case page, no opener and no opener picture; its cases then its extras (pass, 1cf1c2b); `test/layout-case.test.ts:84` AC1: a case is its title, one photo and the seven parts in order, each with its blocks as the content holds them (pass, 1cf1c2b); `test/layout-case.test.ts:104` AC1: the contents list every chapter and every case under it, then the answer key, each pointing at a part that is there (pass, 1cf1c2b); `test/layout-case.test.ts:123` AC1: no answer is printed with its question; the answer key groups each chapter's answers under its title (pass, 1cf1c2b); `test/layout-case.test.ts:147` AC1: the page is A4, and the running heads name the book and the chapter, or the answer key (pass, 1cf1c2b); `test/render-case.test.ts:266` real engine, AC1, AC2: the English case book: front pages, a chapter bar on each first case page, one page a case, extras after the last case, the key, A4, no blank page (pass, 1cf1c2b) | yes |
+  | AC2 | `test/layout-case.test.ts:156` AC2: the seven headings are feature-05 AC13's set, medical or general, in the book's language, from languages (pass, 1cf1c2b); `test/layout-case.test.ts:174` AC2: a heading with no wording for the book's language fails naming the key; it never falls back to another language (pass, 1cf1c2b); `test/render-case.test.ts:266` real engine, AC1, AC2: the English case book: front pages, a chapter bar on each first case page, one page a case, extras after the last case, the key, A4, no blank page (pass, 1cf1c2b); `test/render-case.test.ts:322` real engine, AC2: a general book shows the general headings on every case page, in English and in Hindi (pass, 1cf1c2b) | yes |
+  | AC3 | `test/layout-case.test.ts:182` AC3: imagePlaces lists the case template's cover and case photo with their pixel sizes at 300 ppi (pass, 1cf1c2b); `test/layout-case.test.ts:191` AC3: each case photo is in its place at the place's size; given, its bytes are carried; not made yet, it is an empty frame of that size (pass, 1cf1c2b); `test/layout-case.test.ts:205` AC3: each case names its part in the book for an overflow, and carries the template's fixed boxes: the title's and the seven rows' (pass, 1cf1c2b); `test/render-case.test.ts:65` AC3: a case's overflow mark comes back as {partRef, neededPt, boxPt}, the case named as the book model names it (pass, 1cf1c2b); `test/render-case.test.ts:77` AC3: a malformed case mark fails the render, saying so (pass, 1cf1c2b); `test/render-case.test.ts:338` real engine, AC3: a part taller than its box is reported and clipped to it; a too-long title too; the page count is unchanged (pass, 1cf1c2b); `test/render-case.test.ts:369` real engine, AC3: a photo not made yet is an empty frame of its size; with every photo given the book has the same pages (pass, 1cf1c2b) | yes |
+  | AC4 | `test/layout-case.test.ts:218` AC4: every text style of 24 pt or below is 100% black ink, or white reversed out of a ground; each colour has an RGB and a CMYK value (pass, 1cf1c2b); `test/layout-case.test.ts:235` AC4: the case theme's colours are the tokens' (navy ground, orange mark, red alert), none of the course theme's (pass, 1cf1c2b); `test/layout-case.test.ts:245` AC4: two case books in the same language compose with identical style values: the theme's tokens (pass, 1cf1c2b) | yes |
+  | AC5 | `test/layout-case.test.ts:253` AC5: the RenderInput carries the book's language and direction at book level and on every run (pass, 1cf1c2b); `test/layout-case.test.ts:263` AC5: Hindi is set in the faces the Indian-language tokens name, before the case theme's two faces; English in those two (pass, 1cf1c2b); `test/render-case.test.ts:380` real engine, AC5: English embeds the heading face at the theme's weight; Hindi is set in the Hindi faces; /Lang is the book's; neither overflows (pass, 1cf1c2b) | yes |
+
+  ```
+  pre-review p6-f05-04-lay-out-case-book: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f05-04-lay-out-case-book
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (1cf1c2b) precedes the first commit that touches src/ (3b6ef0b)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 5 test file(s) are this card's: test/generation.test.ts test/layout-case.test.ts test/layout.test.ts test/render-case.test.ts test/render.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render.test.ts
+  REVIEW full (effort high): 1087 changed source lines, over 200
+  OK pre-review p6-f05-04-lay-out-case-book: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -124,3 +170,5 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (coordinator exception to rule 6, 2026-12-30): a `chapter` part's theme must carry `contentsSection`, `calloutLabel`, `calloutText` (`KIND_STYLES`, front-matter.ts:68-83), even without extras; see p6-f05-02.m2 round 1 Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened, before any work, by three new test files no card in flight declares (`test/layout-case.test.ts`, `test/render-case.test.ts`, `test/helpers/case-book.ts`): the card declared no test path, and `npm test` reads only `test/` and `tests/`, so its own tests-first files would fail `pre-review.sh` (a). claim-protocol.md exit 0 row: widen `modules:` before work starts. No existing test file is edited.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `4137426`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): released to review at app `4137426` (CI run 52838892229 Success). Residual risks for the reviewer: a chapter title too long for the band is clipped with no overflow mark (the band is not one of AC3's fixed boxes); `checkEngine` checks only the course theme's font files at start-up, not the case theme's (Georgia, Kohinoor, Devanagari Sangam MN), and `typst-verify/fonts` holds neither Georgia nor a Devanagari face; book-model's `BookType` is still `'course'` only, so layout names its own `LaidOutType` (book-model is outside this card); `test/render-case.test.ts` copies the PDF text reader of `test/render.test.ts` (that file is not this card's) and extends it with `/ActualText` for Devanagari; the Hindi pages have no approved sample to match.
