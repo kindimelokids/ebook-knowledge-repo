@@ -4,7 +4,7 @@ title: "Render's tests are deterministic: no timing race in the work-folder and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
 milestone: A
@@ -151,3 +151,4 @@ Notes: Fix diff 8beb441..508d973, tests first; only declared modules touched; no
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built; 30/30 isolated and 6/6 parallel for both tests; mutants m31 m32 m34 m40 killed
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: round 1 PASS; its Mediums 2 and 1 verbatim to `p6-f03-05-render-screen-pdf.m1-gathered` AC3, AC4. `chain.sh --may-merge` exit 0 (re-run by the closer); the chain merged by `merge-card.sh` (install `npm ci --offline`; suite 631 pass, 0 fail): `card/p6-f03-05-render-screen-pdf.f1-stable-tests`, holding the root, as `2088475` on the app's master. Chain branches deleted on origin; HANDOFF chain line removed.
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `2088475` on the app's master, with the chain root `p6-f03-05-render-screen-pdf` (split-code-cards.md §Closing a chain card, rule 3).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
