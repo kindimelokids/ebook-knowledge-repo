@@ -4,7 +4,7 @@ title: "A test's Chrome close fails CI with ENOTEMPTY while removing its tempora
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
@@ -130,3 +130,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: pre-review at `f58e60b`: OK, all checks passed; the card's tests 8 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; Lows folded
