@@ -11,7 +11,7 @@
 4. [p5-04-plan-f05-book-types round 1, findings 3-10](#p5-04-plan-f05-book-types-round-1-findings-3-10) — `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`: C quoted as a floor, the free bias runs on no card, card 08's Course test against its AC5, two Course-only image-count texts, the heading set with no ordering; Lows: a test suite on the generation row, f08 m1 unaccounted, the render line left out of the make cost
 5. [p5-04-plan-f05-book-types round 2, findings 2-5](#p5-04-plan-f05-book-types-round-2-findings-2-5) — `generation`, `app`, `orders`, `catalog`, `billing`, `ai-text`: known-issues-f04 §4 unaccounted, the pay-again path and books with no quote unrouted, card 11's earlier groups, its tests against DoD; Low: the topic check spent on an off-sale type
 6. [p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2](#p5-04-plan-f05-book-typesf1-off-sale-card-payment-depth-round-1-findings-1-2) — `orders`, `billing`, `catalog`: the Phase-table preamble still says no payment code and Sonnet `medium`; card 11 cites a parallel card's AC5 and pins its `todo/` path
-7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`: feature-05's practice rules (D13 to D19) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
+7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`, `book-model`, `render`: feature-05's practice rules (D13 to D19) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
 
 ## How to use this list
 
@@ -181,9 +181,9 @@ added [feature-05-practice.md](feature-05-practice.md) (AC32 to AC41, D13 to D19
 file, so the changes below are recorded here for the planners and for each file's next spec edit; the full table is
 feature-05-practice.md §Changes other files need. Not review findings; no severity, except the sizing card (round 1
 finding 7, Medium), folded here by the coordinator's exception to rule 6 (2026-12-31).
-Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`
+Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`, `book-model`, `render`
 (`module-map.md`; bullets 1-4 `validator`, 4 also `ai-text`; 5 `admin`; 6 `writer`, `generation`; 7 `orders`; 8 `edits`;
-9 `writer`, `layout`, `generation`).
+9 `writer`, `layout`, `generation`; 10 `book-model`; 11 `writer`, `layout`, `render`).
 
 1. feature-04 AC8 defers to "the number its type's template sets (feature-05)", so its words need no new number; its
    check needs s (from N and c), the exam formats with their marks, and AC37's exactly 1 worksheet a chapter when
@@ -209,3 +209,13 @@ Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `ord
    a worksheet, and a worked example in every formula section. Concrete failure if skipped: the book overruns N+2,
    fails AC27, and the order is refunded, with nothing on the board to see it before launch. If it does not fit, the
    floors (D13) or feature-02 D9's page figures change, by a spec edit with the owner.
+10. The book schema and `book-model` (`p2-q4-practice-mix-by-type.f1-book-schema-practice`, 2026-12-31): the schema
+   fixes `mcqs` at 5 and `qna` at 3 (architecture and the built copy) and has no field for the exam formats, their
+   marks, a case passage, a worked example's five parts, AC37's matching and graph tasks or a task's answer, nor for a
+   curriculum book's formats in `Profile`. The full need is feature-05-practice.md §Changes other files need's
+   book-schema row; it is a book-schema version bump through the architecture card `p4-book-schema-practice-fields`,
+   which the `book-model` planning card follows (its built copy, and the upgrade if the bump is major).
+11. After that bump: `writer`'s strict schemas ask for each book's counts and exam-format items, `howToSchema` keeps a
+   step's worked example, and `prompts/shared.ts` stops saying "exactly 5" MCQs and "exactly 3" QnA; `layout`'s `Extra`,
+   `Section` and `WorksheetItem`, and `render`, give each exam format, its marks, AC36's parts and AC37's task kinds a
+   place.

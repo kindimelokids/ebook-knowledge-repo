@@ -64,16 +64,16 @@ line names no `book-model`; book-schema.json fixes `mcqs` at 5 and `qna` at 3 it
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction, when it is run, then the first grep prints the new schema and `book-model` rows of
+- [x] AC1 — Given the reproduction, when it is run, then the first grep prints the new schema and `book-model` rows of
       feature-05-practice.md §Changes other files need, which name: counts set per book by AC32 to AC34 and AC37,
       not fixed; one item kind per exam format, each with its marks; a case-based passage; a worked example's five
       labelled parts; and the book-schema version bump through an architecture card.
-- [ ] AC2 — The second command's Modules line names `book-model`, the section's INDEX line names it too, and
+- [x] AC2 — The second command's Modules line names `book-model`, the section's INDEX line names it too, and
       `factory/scripts/tests/known-issues-rule.sh` passes.
-- [ ] AC3 — The class: every module whose schema or stored shape fixes a practice count or lacks a field the
+- [x] AC3 — The class: every module whose schema or stored shape fixes a practice count or lacks a field the
       practice file needs (at least `writer/schemas.ts`, which copies the schema's definitions, per the verdict) is
       checked and named in the table or stated as unaffected, with the file read.
-- [ ] AC4 — The practice file stays at or under 300 lines; anything that will not fit goes into known-issues-f05.md;
+- [x] AC4 — The practice file stays at or under 300 lines; anything that will not fit goes into known-issues-f05.md;
       specs/INDEX.md's line counts match the files.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -99,7 +99,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 1 item fixed (the unaffected
+      paragraph had split the changes table in two; moved below it).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | feature-05-practice.md §Changes other files need: new rows "architecture/book-schema.md and book-schema.json (`book-model`)" (counts per book by AC32 to AC34 and AC37, no 5/3 `minItems`/`maxItems`; one item kind per exam format with marks; case passage; worked example's five parts; version bump through an architecture card, `reviewer-architecture`) and "`book-model`"; the reproduction's first grep prints both | yes |
+| AC2 | known-issues-f05.md §p2-q4-practice-mix-by-type: Modules line and INDEX line 7 name `book-model` (and `render`); bullets 10 and 11 added; `factory/scripts/tests/known-issues-rule.sh` prints "the rule, every list and the four planning files agree" | yes |
+| AC3 | Read at app master `2282d2b`: `writer/schemas.ts` (copies `$defs`; `howToSchema` keeps only step `title`/`text`), `writer/prompts/shared.ts:45-46` ("exactly 5" MCQs, "exactly 3" QnA), `book-model` (`book-schema.json:381`, `schema-check.ts`, `types.ts`), `layout/types.ts` `Extra`/`Section`/`WorksheetItem`, `render` book.typ: named in the table. `orders/form-model.ts`, `validator`, `generation/fit.ts`: stated unaffected below the table. Also found: `WorksheetItem` has no answer and no matching/graph kind, `Profile` no curriculum or exam formats: in the book-schema row | yes |
+| AC4 | feature-05-practice.md 255 lines, known-issues-f05.md 221; specs/INDEX.md rows 05b and 05 say 255 and 221 | yes |
+
+Architecture card filed: `board/todo/p4-book-schema-practice-fields.md` (architect, `reviewer-architecture`, depends on
+this card).
 
 ## Review
 
@@ -111,3 +122,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: created by split.sh from p2-q4-practice-mix-by-type round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (spec-writer): AC1-AC4 met as the Pre-flight shows; filed
+  `p4-book-schema-practice-fields`. Next: round 1, `reviewer-spec`.
