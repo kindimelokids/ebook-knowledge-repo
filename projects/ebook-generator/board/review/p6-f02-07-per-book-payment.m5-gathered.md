@@ -105,7 +105,26 @@ OK pre-review p6-f02-07-per-book-payment.m5-gathered: all checks passed
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/jobs/adapters/pg-boss/index.ts:94-98 | The doc comment says that "a write locks the table before" it reads the dead letter, so the lock "waits for every transaction that wrote an entry under the old dead letter" and "a write after it reads the new dead letter". That is not true for an insert through the parent `pgboss.job`. Postgres locks the `job_common` partition only when it routes the row, which is after the statement took its snapshot. pg-boss inserts this way in `sendScheduledJobs` and in the dead-letter copy (`dlq_jobs`). The card's residual risk 2 records this. The code comment does not. | Reproduced with a probe on PG 17, using plain tables shaped like pg-boss's. `insert into job select q.name, q.dl from q, pg_sleep(1)` started first. While it ran, the queue row changed, then `lock table job_common in share row exclusive mode` and the UPDATE ran and committed. The routed row arrived after that with `dl` null. No path hits this today, as the card says. Someone who adds a parent-routed insert for a queue whose dead letter changes would trust the comment and miss it. |
+
+Notes:
+- Diff 9cbfe9e..acb9494 touches only the two declared files; b947a70 is test-only.
+- At b947a70: `tsc` exit 0; jobs + billing 39/40, the new test failing as expected. At acb9494: 40/40; both race tests 5/5; deleting the lock fails both. CI run 52755833109: Success on acb949436c7e….
+- Removing the loop is safe: the lock waits for pg-boss's retry move, and the UPDATE then takes a fresh snapshot.
+- Deadlock: none; at most about a 1 s delay when the wait queue reorders.
+- Stall: writes to `job_common` wait while the lock is held (milliseconds today); with no `lock_timeout`, a transaction stuck idle stalls the start (residual risk 1).
+- Injection: none; the table name is quoted as an identifier and values are bound parameters.
+- Both residual risks are real (risk 2 reproduced as finding 1).
+````
+
+- Low 1: fixed at close in `75fd526` (the backfill's doc comment names the parent-routed inserts the lock does not cover; comment only), coordinator exception to rule 6, 2026-12-30.
 
 ## Handoff log
 
