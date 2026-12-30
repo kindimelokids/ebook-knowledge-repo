@@ -95,7 +95,24 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`.
-- Round 1: pending
+- Round 1: FAIL (reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/program-code.ts:126 (`for` shape needs a bare `IDENT` after `in`), :102-111 (`residueOf` takes out calls and indexes before `EXPRESSION`, so `count < len(nums)` leaves `count <` and `arr[mid] == target` leaves `target`), :148-150 (the head is code only if every word left is one letter or `is/not/in/and/or`); `STRONG_MARK` removed | **This card brings back the old failure in the other direction: realistic Python heads are counted as English again.** When a head has a call, an index or a dotted name next to a variable name of two or more letters, it is no longer code. These heads were accepted at 9c37d57, the chain tip this card was cut from, and are refused again at head, as they were at 9cac5f9. This breaks the chain's AC1 ("Correct Hindi Python and JS worksheets and MCQs must pass"; the direction lists `for item in items:` and other heads). It also contradicts this card's own claim "Real Hindi Python and JS extras are accepted". No test covers a loop or comparison name longer than one letter next to a call or index. | Tested through the writer in a Hindi book (`script: Deva`). Each text alone in a worksheet was accepted at 9c37d57 and is refused at 56c9a61: `for index, value in enumerate(items):` (29→15 letters counted), `for word in text.split():` (18→9), `for key, value in data.items():` (22→13), `for i, ch in enumerate(word):` (21→8), `for row in range(rows):` (17→8), `for name, marks in zip(names, scores):` (28→14), `for item in cart.items:` (18→9), `while count < len(nums):` (17→10), `if arr[mid] == target:` (14→14), `if total > max(values):` (16→7), `while head is not None:` (18→18). **Worksheet** "लूप का अभ्यास" / "हर पंक्ति का आउटपुट लिखें।" with the first four loop items plus `for student in students[:3]:` and `while count < len(nums):`: 1 call at 9c37d57, refused at head. **Worksheet** "खोज" / "हर पंक्ति समझाइए।" with `if arr[mid] == target:`, `while low <= high:`, `if len(name) > limit:`, `if total > max(values):`, `elif score >= 75:`, `else:`: 1 call at 9c37d57, refused at head. **MCQs**: 5 Hindi questions ("अक्षर और स्थान?", "कुंजी और मान?", ...) with options `for i, ch in enumerate(word):`/`for ch in word:`, `for key, value in data.items():`/`for key in data:`, `for word in text.split():`/..., `while head is not None:`/`while head:`, `for row in range(rows):`/...: accepted in 1 call at 9c37d57. At head, when the model answers the same each time, it takes 3 paid calls and ends in `WriterError` "the extras.mcqs is not in Hindi". The re-ask asks for Python in Devanagari, which cannot be done. A second Hindi set (binary search, `len(name) > limit`, `max(values)`) is also refused at head and accepted at 9c37d57. |
+
+Notes:
+- Diff 9c37d57..56c9a61 touches only `program-code.ts` and `writer.test.ts`; tests (3ad613d, a71b7dd) before code (56c9a61); no existing test edited. `tsc` exit 0 at a71b7dd and head. `writer.test.ts`: 5 failing at a71b7dd, 118/118 at head.
+- Full suite in the reviewer's scratch clone: 34 failures in app-server and render tests, none importing the writer; counted as scratch-setup noise. Author reports 470/470.
+- The accepted finding is fixed: 64 of 65 new English pseudocode heads keep their English counted (56 of them were accepted at 9c37d57). The one accepted, `if is_raining take_umbrella:`, is fair to call code.
+- All listed realistic texts accepted alone at head (`else:`, `for i in range(3):`, `except ValueError:`, `if x > 5:`, `while i < len(arr):`, `if a == b and c != d:`, `def add(a, b):`, `arr.length`, `Math.PI`, `a === b`, `print(x)`, `if speed > limit:`, `if word in stop_words:`, `class Dog(Animal):`, `except ZeroDivisionError as e:`, `if node.left is None:`).
+- Residual (refused at 9c37d57 too): `while not done:`, `while queue:`, `if not found:`, `for line in open("data.txt"):`, `for student in students[:3]:`, `with open("data.txt") as file:`.
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0. No Mediums.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
