@@ -118,7 +118,7 @@ Notes:
 ````
 
 - Round 2: not needed (round 1 PASS).
-- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`94ab9b80`), then the script: **L1**, `MONEY_WORDS_M7` gains
+- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`897d29cb`), then the script: **L1**, `MONEY_WORDS_M7` gains
   `settles`, `settling`, `settlements`, `cent`, so each stem of `XHIGH_RE` has a self-test; the reviewer's observed words `fee(s)`,
   `wallet(s)`, `mandate`/`mandates`/`mandated`, `renewal(s)`, `gst` and `discount`/`discounts`/`discounted`/`discounting` are in `XHIGH_RE`
   and the tests (each in a title, a module and a changed path), with 8 more near-miss titles that stay light (feedback, coffee, feet,
