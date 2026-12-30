@@ -92,7 +92,7 @@ dependency; 9 factory and planning pairs, none with a `p6-` card (Risk 8).
 | `render` (Typst adapter, font path, pin) | 02, 04, 06, 07, 09 | `p6-f03-05` |
 | `images` (placeholder adapter, style guide) | 09 (calls only) | `p6-f03-03` |
 | `generation`, its tables; queues `generation.attempts`, `generation.events` | 09 | `p6-f03-10`; queues and worker wiring `p6-f03-12` |
-| `jobs` (`step`) | 09 | `p6-f02-07` |
+| `generation`'s own `step` and `generation_steps` (`jobs` has no `step`: map row `jobs`) | 09 | `p6-f03-10` |
 | `catalog.tier` (T, K) | 09 (through `jobSpec`) | `p6-f02-06` |
 | the order flow, the e2e harness | 10 | `p6-f02-*`, `p6-f03-16` |
 | `catalog`'s dated rows, seed file and admin setters; the form, summary and pay routes | 11 | `p6-f02-06`, `p6-f11-03`; `p6-f02-01`, `-09`, `-11` |

@@ -32,7 +32,7 @@ created: 2026-12-29
 `generation`'s attempt, built for Course by `p6-f03-10`, makes the other three types: it asks `writer` for the type's
 outline and parts, makes m = max(T, R) pictures with R the type's required places, fits a case or picture book to N to
 N+2 pages by whole cases or story pages before its pictures are made, and fits a how-to book by words as Course is.
-Each new step is a resumable `jobs.step` that records its stage and counts for `status`. It changes no save, end or
+Each new step is a resumable step of `generation`'s own (`step` in `generation/store.ts`, its result kept in `generation_steps`; `jobs` has no `step`: map row `jobs`) that records its stage and counts for `status`. It changes no save, end or
 policy path (`p6-f03-11`, `-12`).
 
 ## Why these dependencies
