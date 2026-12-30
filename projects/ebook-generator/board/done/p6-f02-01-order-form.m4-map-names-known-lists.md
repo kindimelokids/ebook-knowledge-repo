@@ -4,7 +4,7 @@ title: "Module map names the per-module conditionals.known.ts lists, not test/he
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -95,3 +95,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: round 1 PASS (2 Lows). L1 recorded in `architecture/known-issues-architecture-part3.md`. L2 acknowledged: AC2 names the base file, the note is in part3 because the base file and part2 are full; the pre-flight says so, no change.
 
 Closure: Passed round 1 (2 Low). L1 to `known-issues-architecture-part3.md`; L2 acknowledged, no action.
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to done/. round 1 PASS
