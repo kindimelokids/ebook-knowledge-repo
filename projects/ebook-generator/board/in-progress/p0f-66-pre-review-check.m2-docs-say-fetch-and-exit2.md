@@ -4,16 +4,16 @@ title: "pre-review.sh docs: INDEX.md and reviewer-code.md say it fetches on a ch
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/INDEX.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-pre-review-check.m1-gathered, p0f-67-faster-card-cycle.m1-index-and-claim-rows]
 milestone: side
 repo: knowledge-repo
 severity: Low
 source: review of p0f-66-pre-review-check.m1-gathered round 1, 2026-12-31 (finding 1)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T02:17:11+0530
+branch: 
 created: 2026-12-31
 ---
 
@@ -72,3 +72,4 @@ also in `p0f-67-faster-card-cycle.m1-index-and-claim-rows`, so this card waits f
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-66-pre-review-check.m1-gathered` round 1, finding 1, on the coordinator's instruction. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
