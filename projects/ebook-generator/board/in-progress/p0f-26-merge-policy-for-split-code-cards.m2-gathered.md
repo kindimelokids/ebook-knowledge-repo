@@ -3,16 +3,16 @@ id: p0f-26-merge-policy-for-split-code-cards.m2-gathered
 title: "Split code cards, text gaps after the m1 review: stale split.sh text, merge-first fallback, one card at a time on the claim path, snippet, exit 1, citing search"
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: [factory/standards/review-loop.md, factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: [p0f-62-chain-guard-script-gaps, p0f-46-quoted-markers-and-kept-copies]
 milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1, 2026-12-29 (findings 1-7 and that card's AC20)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0425fc14
+claimed_at: 2026-12-30T15:17:29+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -103,3 +103,4 @@ Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-ga
   Modules overlap `p0f-50`, `p0f-54…m1`, `p0f-55…m1` (`review-loop.md`) and `p0f-56…m1`,
   `p0f-61…m1` (`claim-protocol.md`); `claim.sh` serializes them at claim time.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC10 appended (coordinator's instruction; first real chain merge, p6-f02-01). `chain.sh` stays out of the modules: `p0f-61…m1-gathered` holds it.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
