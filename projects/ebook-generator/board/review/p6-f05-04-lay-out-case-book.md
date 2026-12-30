@@ -4,7 +4,7 @@ title: "Lay out a reference / case book in its theme on A4: title bars, one page
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f02-17-local-order-makes-the-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T01:53:14+0530
 branch: card/p6-f05-04-lay-out-case-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -206,6 +206,8 @@ Notes:
 - Deviations (1) and (3) acceptable; (2) see finding 1. `LaidOutType` local: Low, not a finding.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
@@ -223,3 +225,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: fixing H1, H2, M4
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `ff25f06`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): round 1 fixes at app `ff25f06` (CI run 52855860145 Success): High 1 (case tables as the Treatment row's numbered lines, a row a line; page-fit budget unchanged), High 2 (two-line long style for the band title, overflow mark on the bar), Medium 4 folded (alert row pinned); Mediums 3 and 5 filed as `p6-f05-04-lay-out-case-book.m1-hindi-caps-and-font-check`. Released to review for round 2.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 1 fixes
