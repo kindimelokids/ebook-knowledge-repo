@@ -110,7 +110,28 @@ Notes:
 - `known-issues-adr.md` INDEX matches its 9 headings; `known-issues-rule.sh` passes; files within 300 lines.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `prototypes/render-time/README.md:41` | "At the same load, 3x the pages cost about 9x the compile" is left over from the dropped probe, which gave 9.3x. No committed row gives 9x. `runs.csv` gives 6.6-8.6x (101 to 302 pages, mean no-pictures compile 7.6 s to 63.3 s = 8.3x). `traces.jsonl` gives 10.1x. `ablate.csv` gives 11x. | A reader looking for the "about 9x" row will not find one. The conclusion (faster than linear) holds with every committed source. |
+| 2 | Low | `README.md:40`; `adr/known-issues-adr.md:~170` ("with or without pictures alike") | The 302-page whole renders run 122-131 s without pictures and 83-89 s with them. `ablate.csv` has the opposite direction: base compile 105.9 s with pictures against 88-90 s without. The runs were at different loads (23.5 for the first no-pictures run). The data shows only that pictures are not distinguishable from load noise, not that the times are alike. | A planner reads "alike" and takes one time for both cases. The 106.4 s mean and the 130.9 s high band already cover both. |
+
+Notes:
+- AC4 recomputed from `runs.csv`: mean 106.38 s, high 130.9 s; 6 renders 10.6-13.1 min (35-44%), 12 renders 21.3-26.2 min (71-87%), 18 renders 31.9-39.3 min, 24 renders 42.6-52.4 min. Dropped probe figures are gone.
+- Every checked number traces to a committed row in `runs.csv`, `ablate.csv`, `bench301_runs.csv` or `traces.jsonl`.
+- Folds done: M2 (`ablate.sh` exits 1 on a mismatch, tested with a stub engine; `identical` column present), M3 (commit ids and run overlap stated; recipe keeps the work folder), L4, L5, L6.
+- Known-issues INDEX 9 for 9; `known-issues-rule.sh` passes; files within 300 lines. No renders re-run.
+````
+
+- Lows folded as the coordinator's exception to rule 6 (2026-12-30): L1 README "about 9x" replaced by the committed range
+  (`runs.csv` 6.6-8.6x, `traces.jsonl` 10.1x, `ablate.csv` 11x); L2 "alike" replaced by "not distinguishable from load
+  noise" in the README and the known-issues entry. Follow-up card filed: `p4-premium-attempt-time-measured` (todo).
+- Closure: Passed (round 2, `VERDICT: PASS`; round 1 FAIL, High 1 fixed, M2, M3, L4-L6 folded; round 2's two Lows folded,
+  coordinator exception 2026-12-30). Knowledge-repo only; no app branch. Follow-up: `p4-premium-attempt-time-measured`.
 
 ## Handoff log
 
@@ -147,3 +168,5 @@ Notes:
   for a single Typst run would change ADR 0003 Decision 5 (accepted), so it needs a superseding ADR, not only a code card.
   The 14.7 min upper band in the note above is replaced by 13.1 min.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 2). round 1 fixes done: High 1 fixed; M2, M3, L4-L6 folded (coordinator exception); awaiting round 2
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 PASS; both Lows folded; filed `p4-premium-attempt-time-measured`
+  (todo, depends on `p4-render-speed-theme-dict`); closing.

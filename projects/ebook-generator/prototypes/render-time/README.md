@@ -37,8 +37,11 @@ the parts.
 
 - **Typst is the render step.** Compose took ≤ 0.02 s, writing the work folder ≤ 0.07 s, reading the page count and marks
   ≤ 0.19 s, the free checks ≤ 0.04 s (`runs.csv`): Typst's two runs are over 99% of the step at every size.
-- **Pictures change little.** They add memory (2.2 GB at 302 pages, against ADR 0003's 1.2 GB) and file size, not layout time.
-- **The time grows faster than the pages.** At the same load, 3x the pages cost about 9x the compile (§The cause).
+- **Pictures' effect on time is not distinguishable from load noise** (302 pages: whole render 83-89 s with them, 122-131 s
+  without, at different loads; `ablate.csv`'s base compile the other way, 105.9 s against 88-90 s). They add memory (2.2 GB at
+  302 pages, against ADR 0003's 1.2 GB) and file size.
+- **The time grows faster than the pages.** 3x the pages cost 6.6-8.6x the compile in `runs.csv`, 10.1x in `traces.jsonl` and 11x in
+  `ablate.csv` (§The cause).
 - Earlier measurements of the same book: 127 s at load 10 (`p6-f05-02` author), about 140 s at load 5-7 (its reviewer).
 - Every number in this README traces to a committed row of `runs.csv`, `ablate.csv`, `bench301_runs.csv` or
   `traces.jsonl`, or to a cited file. A first probe, run before the scripts were committed, kept no raw rows and is not used.

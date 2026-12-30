@@ -166,8 +166,8 @@ Measured (app `7c6cd1d`, Typst 0.15.1, this Mac, load 3.2-23.5 recorded per run;
 README's CSVs or `traces.jsonl`):
 
 - **Time** (`adr/0003-render-engine.md:79`). One render of the Course book `test/render.test.ts` builds, through the app's
-  port: 302 pages **83-131 s** (mean 106.4 s, highest 130.9 s at load 23.5), 201 pages 62-93 s, 101 pages 12-17 s; with or without
-  pictures alike. Typst is over 99% of the step (compose, folder, read and free checks under 0.3 s together). ADR 0003's
+  port: 302 pages **83-131 s** (mean 106.4 s, highest 130.9 s at load 23.5), 201 pages 62-93 s, 101 pages 12-17 s; the effect of
+  pictures is not distinguishable from load noise. Typst is over 99% of the step (compose, folder, read and free checks under 0.3 s together). ADR 0003's
   own 301-page book, run again now on the same Mac: 1.7-3.1 s, the same order as its 1.35 s; the app's template is not.
 - **Cause.** The app's `book.typ` passes the whole `RenderInput` (697 KB at 302 pages) to every element function, though
   all but the contents need only five theme values. Passing a theme dict instead left the PDF byte-identical in every run
