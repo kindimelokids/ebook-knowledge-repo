@@ -75,7 +75,18 @@ Decision 6 and amends the bar, leaving ADR 0004 accepted, as ADR 0009 did for 00
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-30, 3 items fixed (an "all five"
+  list that held four conditions, a mis-attributed D11/D13 claim, a vague reproduce line for E4).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `adr/0015-judge-different-model.md`, 242 lines, INDEX first, `proposed`, `supersedes` empty with the note "extends Decision 6, amends §The release bar only"; row added to `adr/INDEX.md`; 0014 is not yet on master, 0015 was free | yes |
+| AC2 | Decision C1 (identity on the id the provider reports, not `AI_PROVIDER` or host; same company allowed and marked *same company*; local *same model*); C4 (the open check, five reasons, read at the quote and payment start, never at confirmation); C3 (orders already taken judged as set and marked). C7 makes "another company preferred" a tier-ADR duty | yes |
+| AC3 | §The release bar, read with this ADR: AC16c's sample (≥ 10 of five kinds, I2 and I12, ≥ 20 clean, ≥ 90% / every I2 and I12 item / ≥ 90% clean), run before opening, on every fingerprint (C5), and in Phase 7; accuracy becomes the list of errors; N7 and the other thresholds unchanged; "a judge that never flags fails" stated | yes |
+| AC4 | §What the sample costs: `p4-measure-quality-check-cost` is in `todo/`, so the new judge's cost is `UNVERIFIED` and its result is a Revisit trigger; measured inputs from `prototypes/ai-cost/calls.csv` (313 judge calls, ₹0.098 each); no production model chosen | yes |
+| §12 findings 1-3 | C5 fingerprint (prompt, schema, parameters, judge files, id; any change needs a new pass); C2 (no id: fails closed for a paying tier; one model under two ids: owner's `AI_SAME_MODEL`, residual risk recorded); C3 (`judgeTested`, mark `untested judge`) | yes |
+| Other findings | §11 findings 6 and 8 by C8 and C4(d); §12 finding 7 by C7; findings 4 and 5 left to feature-04's wording (Consequences, Open) | yes |
+
 
 ## Review
 
