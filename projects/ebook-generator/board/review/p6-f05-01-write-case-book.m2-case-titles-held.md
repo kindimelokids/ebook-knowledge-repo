@@ -91,7 +91,24 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 2, ver
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/board/todo/p6-f05-09-attempt-makes-every-type.md (AC3, Files to load, Handoff log); architecture/module-map.md:50 (`writer` row); ebook-app src/modules/writer/index.ts:172-179 (JSDoc) | AC2 is only met if `generation` adds each new case's written title to `spec.outline.chapters[c].cases` before it writes the next part. That requirement is written down in two places only: `writeCase`'s JSDoc and this card's Handoff log. Neither p6-f05-09's card, nor p6-f05-08's card, nor the module-map `writer` row mentions it. p6-f05-09's Files to load does not include `writer/index.ts`. The parent's Low 5 was noted on p6-f05-09. This requirement has not been. | p6-f05-09's fit (its AC3) adds two cases to chapter 0 by calling `writePart({kind:'case', chapter:0, case: count})` twice and never adds the first one to the outline. Both prompts are the same and list the same taken titles, so the model can answer "Zebra" both times. The writer accepts both, because it has no state, and the book prints two cases called "Zebra". This is not a defect in this card's code, and the card's Out of scope allows it to describe the expected shape instead of building it. The fix is a note on p6-f05-09 (and the map row) when this card closes. |
+| 2 | Low | ebook-app src/modules/writer/index.ts:192 | No test checks that the length check (`lengthVerdict`) uses the outline's title rather than the title in the model's answer. A mutant that passes the answer's title to the length check survives all 38 writer-case tests. | An existing case comes back right at the edge of its word target. With the mutant, the length check counts the answer's title while the returned `words` count the outline's title, so the verdict and the returned count disagree by the difference in title length. Small and only at the boundary. |
+
+Notes:
+- Light tier (16 changed source lines). Answers parent round 1 Medium 2; that round had no High.
+- AC1 design is sound; both changed tests are legitimate, with no lost coverage.
+- Tests at ce264a2: tsc clean; writer-case 38/38, writer 96/96, writer-how-to 39/39, generation-one-attempt 36/36. At 4d55961 the new tests fail on behaviour. Mutants M1-M7 killed, M8 survived (finding 2).
+- CI run 52817926557 success on ce264a2; origin/master 5 files ahead with no writer change; diff within declared modules.
+````
+
+Round 1 follow-ups (coordinator 2026-12-31): Medium 1 is a coordinator exception to rule 6, board-only: `todo/p6-f05-09-attempt-makes-every-type` gains AC6 (generation appends each new case's `{title}` to `spec.outline.chapters[c].cases` before the next part; a test shows two added cases in one chapter get distinct titles), `writer/index.ts` (`writeCase` JSDoc) in its Files to load, and a handoff line citing this verdict. Low 2 filed verbatim as `todo/p6-f05-01-write-case-book.m4-length-check-title-test`.
 
 ## Handoff log
 
