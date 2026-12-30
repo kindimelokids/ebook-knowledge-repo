@@ -175,6 +175,7 @@ On 2026-12-29, Phase 6 started (`ls board/<column>/` for the live state).
 
 | Date | Decision | Why | Recorded in |
 |---|---|---|---|
+| 2026-12-30 | **ADR 0011 accepted** (owner, in chat: "Both splits (Recommended)"): a card holds its own feature's `languages` catalogue folder, not all of `languages`. The owner also asked for `src/app` per route to be re-measured on today's board and proposed as a new ADR | C, D and E run as one line: 46 of 50 links on their longest paths share `languages` or `src/app`; upper bound on today's board E 51 → 33 (words), → 24 (both) | `adr/0011-app-route-split.md`; card `p4-a24-app-route-split-remeasured` |
 | 2026-12-19 | Agents and skills authored in `factory/`, surfaced via `.claude/` symlinks | Claude Code only discovers them under `.claude/`; KICKOFF §4 makes `factory/` canonical. Confirmed working — all 18 agents and 6 skills are discovered | `dry-run-report.md` test 23 |
 | 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. **Since moved to GitHub**, under `kindimelokids`; the local one is no longer used | this row |
 | 2026-12-19 | `settings.json` uses `permissions.additionalDirectories` | KICKOFF §8's top-level spelling is not the actual schema | both `.claude/settings.json` |
