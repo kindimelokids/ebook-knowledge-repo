@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts]
+modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts, ebook-app/src/modules/orders/conditionals.known.ts]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
 repo: ebook-app
@@ -56,6 +56,7 @@ word below. An `unreached` entry must carry a proof, not only a sentence, so it 
 | `board/done/p6-f02-01-order-form.m2-gathered.md` §Review round 1, §AC evidence | the findings and the `unreached` design |
 | `ebook-app/test/helpers/conditionals.ts` | `listProblems`, `draws` |
 | `ebook-app/test/conditionals.test.ts` | the fixtures |
+| `ebook-app/src/modules/orders/conditionals.known.ts` | the two `unreached` entries, to repoint their reasons at the new words test |
 
 ## Out of scope
 
@@ -76,3 +77,4 @@ word below. An `unreached` entry must carry a proof, not only a sentence, so it 
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c (implementer): STOPPED before any code, scope discovery. AC1 says the two current `unreached` entries (`orders/conditionals.known.ts`, `not-offered` and `not-for-sale`) must pass the new check "with a test that reads their words". They name `test/languages.test.ts`, which holds neither key (`form.error.language.notOffered`, `form.error.tier.notForSale`) nor their English or Hindi words (it only walks the whole catalogue for Devanagari). No other test reads those two words either (`orders-form.test.ts` reads `form.error.author` and the page-count messages only). So a strict AC1 turns `test/conditionals.test.ts` line 8 (the real lists) red unless an entry's reason is repointed at a test that reads the words. That file, `ebook-app/src/modules/orders/conditionals.known.ts`, is not in the card's `modules`. Re-cut needs: add `ebook-app/src/modules/orders/conditionals.known.ts` to `modules` and `Files to load`; the new test that reads the two messages (`problemText({field:'language',reason:'not-offered'}, lang)` and `{field:'tier',reason:'not-for-sale'}` against `t(...)`, en and hi) goes in `test/conditionals.test.ts` (declared), and both entries' reasons then name `test/conditionals.test.ts`. The worktree was created and removed with nothing committed. Released to todo.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to todo/. scope: needs src/modules/orders/conditionals.known.ts (undeclared); see handoff log
+- 2026-12-31 coordinator: re-cut per the stop above (owner-delegated 2026-12-31: recommended option). Added `ebook-app/src/modules/orders/conditionals.known.ts` to `modules` and Files to load; the new en/hi words test for the two messages goes in `test/conditionals.test.ts` and both reasons name it. No clash: no open card holds that file.
