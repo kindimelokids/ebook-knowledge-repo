@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
+modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-01-write-case-book]
 milestone: B
 repo: ebook-app
@@ -97,3 +97,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: `modules:` gains `ebook-app/test/writer-how-to.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01` did with `test/writer-case.test.ts`). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
