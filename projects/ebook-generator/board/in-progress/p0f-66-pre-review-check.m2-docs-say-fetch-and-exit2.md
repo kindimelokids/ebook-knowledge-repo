@@ -63,7 +63,9 @@ also in `p0f-67-faster-card-cycle.m1-index-and-claim-rows`, so this card waits f
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 0 items fixed.
+- AC1 met: `factory/INDEX.md` row now says a chain card reads from `chain.sh --tip` (fetches origin, the only fetch), exit 2 also means a tip that cannot be named (board fault, full chain.sh message shown), writes nothing without `--write`; `factory/agents/reviewer-code.md` line says the same. Checked against `pre-review.sh` lines 12-16, 54-56, 93-97.
+- Evidence: INDEX.md 117 lines, reviewer-code.md 192 lines; `/bin/bash factory/scripts/tests/any-tool.sh` exit 0; `/bin/bash factory/scripts/tests/pre-review.sh` 0 failure(s).
 
 ## Review
 
