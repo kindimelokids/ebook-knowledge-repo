@@ -57,7 +57,16 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Checked against `factory/agents/reviewer-code.md`'s checklist and definition-of-done §Factory — a script card on 2026-12-30, 0 items fixed. Owner-delegated 2026-12-30: recommended option, for what an extra file may hold: the CLAUDE.md rule (only `@AGENTS.md`, blank lines aside), and each of the three may be absent. `.claude/rules/` is read recursively, since Claude Code loads rules from subfolders. Tests were committed first (0626bf61: 7 self-tests FAIL), then the fix (92eece5f).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | Self-tests "a rule in .claude/CLAUDE.md / CLAUDE.local.md / .claude/rules/style.md / .claude/rules/sub/deep.md fails" (each fails before the fix, passes after); "an @AGENTS.md import in it passes"; "a non-.md file under .claude/rules is not read". The source URL (https://code.claude.com/docs/en/memory) is in the script header and above `other_claude_files`. | yes |
+| AC2 | Self-tests "a CRLF CLAUDE.md of @AGENTS.md passes", "a CRLF .claude/CLAUDE.md of @AGENTS.md passes", and "a CRLF CLAUDE.md with a rule still fails". | yes |
+| AC3 | `AGENTS.md` §Never names `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md` and `.claude/rules/*.md`. | yes |
+| AC4 | `/bin/bash` 3.2.57, AI keys emptied, each of the 10 files in `factory/scripts/tests/` exits 0: any-tool (137 ok, 0 FAIL, both real repos agree), board-scripts, chain, dry-run, gate-records, known-issues-rule, merge-card, pre-review, sandbox, session-identity. | yes |
+
+`pre-review.sh` does not apply: no app worktree, no app code.
 
 ## Review
 
