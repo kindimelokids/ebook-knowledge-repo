@@ -42,7 +42,7 @@ Decision 6 and amends the bar, leaving ADR 0004 accepted, as ADR 0009 did for 00
 
 - [ ] AC1 — `adr/0015-judge-different-model.md` exists, index-first, `proposed`, `supersedes` empty with a note that
   it amends ADR 0004 Decision 6 and §The release bar only (take the next free number if 0015 has gone).
-- [ ] AC2 — It states the routing rule on model ids, not on `AI_PROVIDER` or the API host: for every paying tier the
+- [ ] AC2 — (open: the web/worker settings gap, `p4-adr-judge-different-model.f1-two-process-settings`) It states the routing rule on model ids, not on `AI_PROVIDER` or the API host: for every paying tier the
   `judge` row's model differs from the `write` and `rewrite` rows' models; a same-company judge is allowed and the
   record marks it *same company*; another company's model is preferred once a second key exists; locally one model
   may do all (*same model*, feature-04 AC16b). It names the check that stops a tier taking new orders when the
@@ -167,3 +167,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 FAIL on High 1 (web and worker may hold different settings); split to `p4-adr-judge-different-model.f1-two-process-settings`. Mediums 2-5 and Low 6 are in `adr/known-issues-adr.md` §ADR 0015 round 2, findings 2-6.
