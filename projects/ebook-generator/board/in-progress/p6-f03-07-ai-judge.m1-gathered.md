@@ -72,7 +72,18 @@ Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that car
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first and implementation items; tests only, no `src/` change) on 2026-12-30, 0 items fixed.
+
+Branch `card/p6-f03-07-ai-judge.m1-gathered`, head `0c98265`, from origin/master `c969741`. Files: `test/validator.test.ts`, `test/ai-text.test.ts` only. Full `npm test`: 893 tests, 790 pass, 0 fail, 103 skipped (skips are the suite's own conditional skips, none added here); `tsc --noEmit` exit 0; `npm run build` not run (no app code changed). `pre-review.sh`: `OK ... all checks passed` (a-e PASS).
+
+The code was already right, so the new tests pass at once; failing-first is shown by mutation: each mutant below was applied to `src/` in turn, the two test files failed, and the mutant was reverted (git status clean on `src/`).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `test/validator.test.ts` "the second ask of a retried chapter carries the same chapter text and the same four criteria as the first, plus the refusal's own message": chapter block and the four criteria lines equal in both asks, second ask starts with the first, and the suffix holds `in the answer for judge, <schemaProblem>`. Mutant (a) retry prompt = chapter line + refusal: killed. Mutant (b) `e.message` dropped: killed. A second test covers the not-JSON refusal message. | Yes |
+| AC2 | `uniqueItems` removed from `judgeSchema`: killed by `test/ai-text.test.ts` (`kinds: ['medical','medical']` refused) and by the validator test "a kind named twice is a refused answer" (second ask made). Unavailable with `images: []`: killed by "an unavailable report keeps the marks' picture rows" (both the provider-failure path and the no-such-chapter path). Escapes cut to `<` and `>`: killed. Tier hard-wired `basic`: killed by "a request carries the book's tier" (basic, standard, premium; `calls[0].tier`). | Yes |
+| AC3 | The fence test's hostile text now holds `\uff1e`, `\u203a`, `\u3009` besides the opening ones, asserts each is written as an escape, and the raw-character check covers all nine. Removing each of the nine characters from `ESCAPED` one at a time: 9 of 9 killed. | Yes |
+| AC4 | New test "hostile text in every text field of a chapter, its intro, summary and extras too": every string of the chapter (not its pictures) is replaced by hostile text naming its own path; asserts one real `</chapter>`, no raw marker or look-alike inside the fence, and that every path is present (so each field is sent). A mutant that leaves `intro` unescaped: killed. | Yes |
 
 ## Review
 
@@ -84,3 +95,4 @@ Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that car
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written from `p6-f03-07-ai-judge` round 1, finding 3 and finding 6. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: AC3-AC4 added from `p6-f03-07-ai-judge` round 2 (PASS), Lows 1 and 2, word for word.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: AC1-AC4 done as tests only (no `src/` change needed; the judge code was already right). Mutants applied and killed as listed in Pre-flight. Released to review.
