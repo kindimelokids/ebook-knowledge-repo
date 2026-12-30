@@ -66,7 +66,11 @@ which is true only without `--write`. Factory document card; reviewer `reviewer-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- AC1: `factory/INDEX.md` pre-review.sh row names `--tests`, `--runner`, `--write`, the `REVIEW` line; tests row names card tests, AC table, tier. Met.
+- AC2: merge-card.sh row names `--result` and `--tested`; release.sh row names `done --merge [--ci [--suite]]`. Met.
+- AC3: claim-protocol.md exit-code row 0 and the claim.sh row carry the `WARN` clause. Met.
+- AC4: INDEX.md 117 lines, claim-protocol.md 273 (INDEX unchanged); any-tool.sh, chain.sh and pre-review.sh (the tests that grep these files) pass under /bin/bash 3.2; cleanup.sh shows no drift for factory/ (board-scripts.sh not run, by brief). Met.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 0 items fixed.
 
 ## Review
 
