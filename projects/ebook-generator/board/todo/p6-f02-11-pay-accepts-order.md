@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-pay.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/instrumentation.test.ts, ebook-app/test/startup-refusal.test.ts, ebook-app/test/helpers/server.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/instrumentation.ts, ebook-app/src/worker]
-depends_on: [p6-f02-07-per-book-payment, p6-f02-07-per-book-payment.m2-gathered, p6-f02-07-per-book-payment.m4-gathered, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2, p6-f04-01-dated-disclaimer-wording.m2-gathered, p5-generation-interface-decisions]
+modules: [ebook-app/src/app/new, ebook-app/src/app/pay, ebook-app/src/app/api/payments, ebook-app/src/app/composition.ts, ebook-app/src/worker, ebook-app/src/modules/languages/catalogue/f02, ebook-app/src/modules/orders, ebook-app/test/orders-pay.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/instrumentation.test.ts, ebook-app/test/startup-refusal.test.ts, ebook-app/test/helpers/server.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/instrumentation.ts]
+depends_on: [p6-f02-07-per-book-payment, p6-f02-07-per-book-payment.m2-gathered, p6-f02-07-per-book-payment.m4-gathered, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2, p6-f04-01-dated-disclaimer-wording.m2-gathered, p5-generation-interface-decisions, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -38,6 +38,8 @@ its own process, every queue's handler) and `orders`' subscription to `billing.P
 
 `p6-f02-07-per-book-payment` (`billing.pay`, `claim`, the events, `jobs`), `p6-f02-10-sensitive-tick-or-confirm`
 (no order reaches pay unchecked; the same modules). Through `p6-f02-07` it follows `p6-f02-04`'s tests.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/new`, `src/app/pay`, `src/app/api/payments`, `src/app/composition.ts`; `languages` is now `catalogue/f02`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f02-07-per-book-payment` (done); `p6-f02-07-per-book-payment.m2-gathered` (done); `p6-f02-07-per-book-payment.m4-gathered` (done); `p6-f02-10-sensitive-tick-or-confirm` (`languages/catalogue/f02`, `orders`, `src/app/new` and 8 shared test files); `p6-f02-map-sync-2` (done); `p6-f04-01-dated-disclaimer-wording.m2-gathered` (done); `p5-generation-interface-decisions` (done); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -113,3 +115,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC2's `jobSpec` carries `author`, the order's author name (feature-02 D4), which `generation.start` requires from `p6-f03-17` on.
 - 2026-12-30 coordinator (p0f-63-test-first-branches-merge-with-implementer.m1-gathered round 1 PASS, finding 2; recorded as a coordinator exception to rule 6): the `tests/f02-pay` line in `ebook-app/tests/PENDING` still names `p6-f02-07-per-book-payment`, a card in `done/`. On closing, this card removes its own id and also that leftover id from the line, and deletes the line if no id is left. `p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers` then drops the `tests/f02-pay:p6-f02-07-per-book-payment` pair from `LEFTOVERS` in `pending-rule.sh`. No criterion changed.
 - 2026-12-30 coordinator: m3 round 1 Medium 1 must land before the route wires handleProviderEvent inside a tx. Added `p6-f02-07-per-book-payment.m4-gathered` to `depends_on`.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/new`, `src/app/pay`, `src/app/api/payments`, `src/app/composition.ts`; `catalogue/f02`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

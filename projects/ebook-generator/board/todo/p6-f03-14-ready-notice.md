@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/notifications-ready.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f03-13-progress-page]
+modules: [ebook-app/src/app/notices, ebook-app/src/app/composition.ts, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/notifications-ready.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f03-13-progress-page, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -34,6 +34,8 @@ When an order's book is delivered, the user gets one ready notice, by email (the
 ## Why these dependencies
 
 `p6-f03-13`, the card before this one on `src/app`, `orders`, `languages`, `ui-kit`; it follows `p6-f03-09` (`notify`, `notices`) and `p6-f02-14` (the `JobSucceeded` handler) in the chain. `p6-f01-04` now follows this card on `languages` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/notices`, `src/app/composition.ts`; `languages` is now `catalogue/f03`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f03-13-progress-page` (`languages/catalogue/f03`, `orders`, `ui-kit` and 9 shared test files); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -83,3 +85,4 @@ Known-issues lists by the rule for `orders`, `notifications`, `languages`, `ui-k
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/notifications-ready.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f01-04` (the card before it on `languages`, after B's `p6-f03-15`). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on back to `p6-f03-13` only; `p6-f01-04` follows this card. Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/notices`, `src/app/composition.ts`; `catalogue/f03`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

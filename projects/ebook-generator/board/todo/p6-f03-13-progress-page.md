@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/orders-progress-page.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f03-12-attempts-to-the-callers-policy, p6-f02-15-failed-order-refund]
+modules: [ebook-app/src/app/orders, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/orders-progress-page.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f03-12-attempts-to-the-callers-policy, p6-f02-15-failed-order-refund, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -34,6 +34,8 @@ The order's page (A10: the record from `p6-f02-12`, the ended state from `p6-f02
 ## Why these dependencies
 
 `p6-f03-12` (`status`). `p6-f02-15` is the f02 chain's last card on `src/app`, `orders`, `languages` and builds the ended state this page shows.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/orders`; `languages` is now `catalogue/f03`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f03-12-attempts-to-the-callers-policy` (no shared entry: the need above); `p6-f02-15-failed-order-refund` (`orders`, `src/app/orders` and 8 shared test files); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -84,3 +86,4 @@ Known-issues lists by the rule for `orders`, `languages`, `ui-kit`, `app` (re-ru
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-progress-page.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 9): milestone A's `p6-f02-17-local-order-makes-the-book` (done before this card) already builds a local order's page: the stage and counts from `generation.status`, refreshed while it runs, ready with a link, could-not-be-made with the failure, not found for another user's order, the form for an open one. Extend that page and its tests rather than creating a second one; the criteria here are unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/orders`; `catalogue/f03`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

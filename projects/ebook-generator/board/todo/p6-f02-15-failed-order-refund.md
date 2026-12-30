@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-failed-refund.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p6-f09-03-refund-decided-and-issued]
+modules: [ebook-app/src/app/orders, ebook-app/src/app/composition.ts, ebook-app/src/modules/languages/catalogue/f02, ebook-app/src/modules/orders, ebook-app/test/orders-failed-refund.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p6-f09-03-refund-decided-and-issued, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -41,6 +41,8 @@ dropped, so My Library holds nothing from it (AC2, from `p6-f03-15`; feature-03 
 events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (plan Risk 4): this card needs
 `billing.refund`, which feature 09's plan cuts. The coordinator replaces it with that card's id. If it is not in
 `done/` when you claim this card, release it: never build `billing.refund` here.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/orders`, `src/app/composition.ts`; `languages` is now `catalogue/f02`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f02-13-deadline-tests` (no shared entry: the need above); `p6-f02-14-deadlines-and-delay-notice` (`languages/catalogue/f02`, `orders`, `src/app/composition.ts` and 8 shared test files); `p6-f09-03-refund-decided-and-issued` (`src/app/composition.ts`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -109,3 +111,4 @@ refund machinery's findings (`architecture/known-issues-architecture.md` §1, §
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-failed-refund.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC2 extended with `p6-f03-15` AC3 and AC4 (the drop of the unmade book in this card's `db.tx`; their redelivery and no-provider-call clauses were already AC2's), kept in AC2 so the card stays at five criteria, since only this card's handler can test them and it reaches `p6-f03-15` (`f02-13` → `f02-11` → `f02-10` → `f02-09` → `f08-07` → `f08-02` → `f03-15`). AC2's pointer, Goal, title and two Files to load rows follow. Modules and depends_on unchanged: `dropUnmade` is `p6-f03-02`'s (done), called through `library`'s interface, tested in this card's `orders-failed-refund.test.ts`.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/orders`, `src/app/composition.ts`; `catalogue/f02`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

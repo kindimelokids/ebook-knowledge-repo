@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f05-07-lay-out-picture-book]
+modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f05-04-lay-out-case-book, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 
 ## Why these dependencies
 
-`p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) on `src/app`, `orders` and `ui-kit`. `library` was last edited by `p6-f03-02`. B's library cards and then C's chain (from `p6-f02-09`) follow this card (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E). No criterion needs a C card: the drop on a failed order, which needs `p6-f02-15`'s handler, is `p6-f02-15` AC2 (`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`).
+`p6-f05-04-lay-out-case-book` stays upstream as a direct edge, as it was through `p6-f05-07` (this text names it, so the re-module pass keeps it: README §Rules, reliance); through it `p6-f02-17` (A, done), the card before this one on `orders` and `ui-kit`. `p6-f05-07` no longer comes first (README §Edge list, ADR 0013): it was here only as the card before this one on `languages`, and B's type cards now hold `catalogue/f05`, this card `catalogue/f03`. `library` was last edited by `p6-f03-02`. B's library cards and then C's chain (from `p6-f02-09`) follow this card (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E). No criterion needs a C card: the drop on a failed order, which needs `p6-f02-15`'s handler, is `p6-f02-15` AC2 (`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/library`; `languages` is now `catalogue/f03`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f05-04-lay-out-case-book` (no shared entry: the need above); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -86,3 +88,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f03-14` (C) → `p6-f05-07` (B's last card before it on `languages`, `src/app`, `orders`); `p6-f03-14` now follows this card. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: C's cards now follow B's library (round 2); depends_on unchanged; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC3 (the drop in `p6-f02-15`'s `db.tx`) and AC4 (nothing else changed by it) moved word for word to `p6-f02-15` AC2, which reaches this card; numbers kept, AC3 and AC4 left as a pointer. `library.dropUnmade` is `p6-f03-02`'s (done), so nothing of it is left here. Goal, title, Why, Files to load (the `p6-f02-15`, provider-calls and §Generation interface rows) and Out of scope follow; reviewer `xhigh` → `high` (off the refund path). depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`; `catalogue/f03`. depends_on: − `p6-f05-07-lay-out-picture-book`, + `p6-f05-04-lay-out-case-book` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

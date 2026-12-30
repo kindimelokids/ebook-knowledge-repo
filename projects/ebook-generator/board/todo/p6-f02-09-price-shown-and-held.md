@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-price.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync, p6-f02-17-local-order-makes-the-book, p6-f08-06-my-library-list]
+modules: [ebook-app/src/app/new, ebook-app/src/modules/languages/catalogue/f02, ebook-app/src/modules/orders, ebook-app/test/orders-price.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync, p6-f02-17-local-order-makes-the-book, p6-f08-06-my-library-list, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -37,6 +37,8 @@ again first. Locally every quote is in rupees until feature 09 decides the billi
 
 `p6-f02-03-quote-tests` (the orders-level hold tests), `p6-f02-08-form-complete-and-pages` (a complete draft, and the
 same modules; through it `catalog`). `p6-f02-17` (A). `p6-f08-06-my-library-list` is B's last card on `src/app`, `languages` and `orders`, so C's chain starts after B's (`p5-reorder-milestones-b-to-e` round 2; `p6-f08-07`, B's last before, moved to C after `p6-f09-10` by `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/new`; `languages` is now `catalogue/f02`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f02-03-quote-tests` (done); `p6-f02-08-form-complete-and-pages` (done); `p6-f02-map-sync` (done); `p6-f02-17-local-order-makes-the-book` (done); `p6-f08-06-my-library-list` (`orders`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -93,3 +95,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on += `p6-f08-07` (B's last card on `src/app` and `languages`: B before C). Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`): depends_on `p6-f08-07` → `p6-f08-06` (B's last card on `src/app`, `languages`, `orders` now that `p6-f08-07` is C, after `p6-f09-10`; the old edge would be a cycle). Why rewritten; no criterion changed. Not claimed.
 - 2026-12-30 coordinator: when closing, remove both `p6-f02-09…` and the done `p6-f02-06-catalog-quote` from the `tests/f02-quote` line in `ebook-app/tests/PENDING`; the line then goes (p0f-63 round 2 finding 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/new`; `catalogue/f02`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

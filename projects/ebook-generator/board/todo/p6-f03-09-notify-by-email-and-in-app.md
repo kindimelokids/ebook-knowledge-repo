@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/notifications, ebook-app/src/modules/messaging, ebook-app/src/modules/accounts]
-depends_on: [p6-f02-12-order-record]
+modules: [ebook-app/src/app/composition.ts, ebook-app/src/worker, ebook-app/src/modules/notifications, ebook-app/src/modules/messaging, ebook-app/src/modules/accounts]
+depends_on: [p6-f02-11-pay-accepts-order]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -33,7 +33,9 @@ created: 2026-12-29
 
 ## Why these dependencies
 
-`p6-f02-12-order-record` is the f02 chain's last card on `src/app` before `p6-f02-14`, which needs this card (plan Risk 1); the chain also holds `p6-f02-01`, which made `accounts`.
+`p6-f02-11-pay-accepts-order` is the card before this one on `src/app/composition.ts` and `src/worker` (it makes the worker entry); `p6-f02-14`, which needs this card (plan Risk 1), comes after it. `p6-f02-12` no longer comes first (README §Edge list, ADR 0013): the two shared only `src/app`, and `p6-f02-12` now holds `src/app/orders`, which this card does not. `p6-f02-01`, which made `accounts`, is done.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/composition.ts`. Where a sentence above says `src/app`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f02-11-pay-accepts-order` (`src/app/composition.ts`, `src/worker`).
 
 ## Acceptance criteria
 
@@ -81,3 +83,4 @@ Known-issues lists by the rule for `notifications`, `messaging`, `accounts`, `ap
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers the `messaging.send` queue there, so `ebook-app/src/worker` is added to `modules:`; AC3 names the path. No criterion's behaviour changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/composition.ts`. depends_on: − `p6-f02-12-order-record`, + `p6-f02-11-pay-accepts-order` (README §Edge list, ADR 0013). Why gains the entry behind each edge. No criterion changed.

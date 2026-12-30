@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f01-05-limits-on-link-requests, p6-f04-01-dated-disclaimer-wording.m3-gathered, p6-f03-worker-adapters]
+modules: [ebook-app/src/app/sign-in, ebook-app/src/app/sign-up, ebook-app/src/app/api/auth, ebook-app/src/app/composition.ts, ebook-app/src/worker, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f01, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f01-05-limits-on-link-requests, p6-f04-01-dated-disclaimer-wording.m3-gathered, p6-f03-worker-adapters, p6-f03-14-ready-notice, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -40,7 +40,9 @@ screens are `accounts` screens (ADR 0007 Decision 5).
 ## Why these dependencies
 
 `p6-f01-05-limits-on-link-requests` puts L1-L3 in place, so the link route never goes live without them (ADR 0007), and
-holds `accounts` before it; through `p6-f01-04` it follows `p6-f03-14`, the card before it on `src/app`, `orders`, `ui-kit` and `languages`. `p6-f03-worker-adapters` is the card before it on `src/worker`. `p6-f03-16-every-order-ends-e2e` no longer waits here: it now runs after this card, with the local setting plan Risk 3 gives to turn the stand-in user back on (its criteria do not name the stand-in), so the need is removed (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+holds `accounts` before it. `p6-f03-14-ready-notice` is the card before it on `src/app/composition.ts`, `orders`, `ui-kit` and the shared screen test files; it is a direct edge now that `p6-f01-04` no longer waits on it (README §Edge list, ADR 0013). `p6-f03-worker-adapters` is the card before it on `src/worker`. `p6-f03-16-every-order-ends-e2e` no longer waits here: it now runs after this card, with the local setting plan Risk 3 gives to turn the stand-in user back on (its criteria do not name the stand-in), so the need is removed (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/sign-in`, `src/app/sign-up`, `src/app/api/auth`, `src/app/composition.ts`; `languages` is now `catalogue/f01`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f01-05-limits-on-link-requests` (`accounts`); `p6-f04-01-dated-disclaimer-wording.m3-gathered` (done); `p6-f03-worker-adapters` (`src/worker`); `p6-f03-14-ready-notice` (`orders`, `src/app/composition.ts`, `ui-kit` and 9 shared test files); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -120,3 +122,4 @@ Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3's order form starts the author name with the account's name.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on += `p6-f03-14` (the card before it on `src/app`, now that `p6-f03-15` comes first); the edge to `p6-f03-16` (E) is kept as a real test need. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): depends_on: `p6-f03-16` (E) and `p6-f03-14` dropped (the e2e run now follows this card, using Risk 3's local setting; `p6-f03-14` is upstream through `p6-f01-04`); `p6-f03-worker-adapters` added (the card before it on `src/worker`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/sign-in`, `src/app/sign-up`, `src/app/api/auth`, `src/app/composition.ts`; `catalogue/f01`. depends_on: + `p6-f03-14-ready-notice` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

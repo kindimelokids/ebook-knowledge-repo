@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/generation, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/start-up-database.test.ts, ebook-app/tests/PENDING]
+modules: [ebook-app/src/app/composition.ts, ebook-app/src/modules/generation, ebook-app/src/instrumentation.ts, ebook-app/src/worker, ebook-app/test/start-up-database.test.ts, ebook-app/tests/PENDING]
 depends_on: [p6-f03-11-save-only-a-passing-book, p6-f03-08-attempt-policy-tests, p6-f03-08a-suite-author-image-total-start-up, p6-f03-09-notify-by-email-and-in-app]
 milestone: C
 repo: ebook-app
@@ -34,6 +34,8 @@ created: 2026-12-29
 ## Why these dependencies
 
 `p6-f03-11` (the attempt, same module), `p6-f03-08` (the failing tests), `p6-f03-09` (the card before this one on `src/app`, after `p6-f02-12`). `p6-f02-14` waits for this card (plan Risk 1).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/composition.ts`. Where a sentence above says `src/app`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f03-11-save-only-a-passing-book` (`generation`); `p6-f03-08-attempt-policy-tests` (done); `p6-f03-08a-suite-author-image-total-start-up` (done); `p6-f03-09-notify-by-email-and-in-app` (`src/app/composition.ts`, `src/worker`).
 
 ## Acceptance criteria
 
@@ -96,3 +98,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: C`. `p6-f03-17-one-attempt-in-the-worker` (A, upstream through `p6-f03-11`) creates `generation.start` and `status` for one attempt and the `generation.attempts` queue; `p6-f03-17a-worker-entry-and-dev` and `p6-f03-17c-render-in-worker` (A) create the worker entry and its `render` (corrected 2026-12-30, `p5-replan-milestones-a-f.f1-render-in-worker`); this card adds attempts 2 to `maxAttempts`, the timers, the events and `stop`, and passes `p6-f03-08`'s suite. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (coordinator decision, owner-delegated; `p6-f03-17c-render-in-worker` round 1 Medium 1): the worker now runs `render`'s Typst and font check at start-up, so `tests/f03-generation/startup.test.ts` will stop at that check until AC5 of `p6-f03-08-attempt-policy-tests.m1-gathered` is done. `modules:` unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): `depends_on` gains `p6-f03-08a-suite-author-image-total-start-up`, which makes `tests/f03-generation/startup.test.ts` start the worker through `test/helpers/worker-stub-entry.ts` with stub `RENDER_*` settings (the render check of `p6-f03-17c` would otherwise stop AC5's and AC6's start-up test, whatever `generation` does), gives the suite's jobs an `author`, and makes its `images.total` check real. AC1 stays "unchanged": the suite is already fixed when this card starts. `modules:` unchanged. Plan §Generation interface now says: `generation.timers` runs at least 2 handlers at once (AC5 sets it so), and event times (`at`, `lateAt`) are ISO 8601 strings (AC4).
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5; ADR 0011 and ADR 0013 accepted): modules: `src/app` → `src/app/composition.ts`. Why gains the entry behind each edge. No criterion changed.

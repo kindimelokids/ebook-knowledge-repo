@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/accounts, ebook-app/src/modules/messaging, ebook-app/src/modules/languages]
-depends_on: [p6-f01-01-sign-in-tests, p6-f01-03-owner-is-admin, p6-f03-14-ready-notice]
+modules: [ebook-app/src/modules/accounts, ebook-app/src/modules/messaging, ebook-app/src/modules/languages/catalogue/f01]
+depends_on: [p6-f01-01-sign-in-tests, p6-f01-03-owner-is-admin, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -39,7 +39,9 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
 
 `p6-f01-01-sign-in-tests` holds the suite this card makes pass. `p6-f01-03-owner-is-admin` holds `accounts` before it
 (and reaches `p6-f01-02`, which made the real accounts, and `p6-f03-09`, which made `messaging`).
-`p6-f03-14-ready-notice` is the card before this one on `languages`, where this card adds the email's words (plan Risk 1); B's `p6-f03-15` is upstream through `p6-f02-09` (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+`p6-f03-14-ready-notice` no longer comes first (README §Edge list, ADR 0013): it was here only as the card before this one on `languages`, where this card adds the email's words (plan Risk 1), and those words now go in `catalogue/f01`, which `p6-f03-14` does not hold. B's `p6-f03-15` stays upstream (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `languages` is now `catalogue/f01`. Where a sentence above says `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f01-01-sign-in-tests` (no shared entry: the need above); `p6-f01-03-owner-is-admin` (`accounts`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -116,3 +118,4 @@ Known-issues lists by the rule for `accounts`, `messaging`, `languages` (re-run 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: Files to load row for `known-issues-f01.md` names §7 (`.f2-link-reason-after-24h` round 1, findings 1-6), a loading edit delegated by the coordinator.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-01`, `p6-f03-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on `p6-f03-15` (B) → `p6-f03-14` (C's card before it on `languages`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `languages` → `catalogue/f01`. depends_on: − `p6-f03-14-ready-notice` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.

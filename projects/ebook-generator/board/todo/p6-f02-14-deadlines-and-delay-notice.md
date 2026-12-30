@@ -5,8 +5,8 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/src/worker, ebook-app/test/orders-deadlines.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
-depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p6-f03-12-attempts-to-the-callers-policy]
+modules: [ebook-app/src/app/composition.ts, ebook-app/src/modules/languages/catalogue/f02, ebook-app/src/modules/orders, ebook-app/src/worker, ebook-app/test/orders-deadlines.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p6-f03-12-attempts-to-the-callers-policy, p6-languages-catalogue-per-feature]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -43,6 +43,8 @@ handler's transaction (`billing.claim` and the acceptance), this is payment-path
 in 359e38e; feature-03 plan Risk 1): `generation.start` and its events, and through its chain `p6-f03-09`
 (`notifications.notify`) and `p6-f03-02` (`library.createBook`). `p6-f02-12` reaches `p6-f02-06`, whose `catalog.tier`
 gives the job's image count. Never build those modules here.
+
+Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/app` is now `src/app/composition.ts`; `languages` is now `catalogue/f02`. Where a sentence above says `src/app` or `languages`, read these entries. The entry behind each edge it keeps, as it now stands: `p6-f02-12-order-record` (`languages/catalogue/f02`, `orders` and 8 shared test files); `p6-f02-13-deadline-tests` (no shared entry: the need above); `p6-f03-12-attempts-to-the-callers-policy` (`src/app/composition.ts`, `src/worker`); `p6-languages-catalogue-per-feature` (it moves the words into the catalogue folders named here, ADR 0011 Follow-ups).
 
 ## Acceptance criteria
 
@@ -112,3 +114,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-deadlines.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions`, coordinator decision D1 of 2026-12-30, owner-delegated; `p6-f03-08` round 1 finding 4): AC5 and the Goal name the worker entry as `src/worker/index.ts`, not `src/app`; `ebook-app/src/worker` added to `modules:`. AC2's `lateAt` and `endAt` are `Date` objects (D2, plan §Generation interface). No other criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 Low 7): the line above said AC2 states `Date`, but AC2's text was unchanged; AC2 now says it.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/composition.ts`; `catalogue/f02`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
