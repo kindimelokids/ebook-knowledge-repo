@@ -36,11 +36,50 @@ LEFTOVERS='tests/f02-quote:p6-f02-06-catalog-quote tests/f02-pay:p6-f02-07-per-b
 
 # leftovers <label> <PENDING file> <knowledge-repo> <exempt pairs>: one line per id on a line of the file
 # whose card is in done/ (board of project any), naming the card and the line.
-leftovers() { :; }
+leftovers() {
+  local label="$1" file="$2" r="$3" exempt="$4" n=0 line dir id f
+  [ -f "$file" ] || { echo "$label: $file: no such file"; return; }
+  while IFS= read -r line || [ -n "$line" ]; do
+    n=$((n+1))
+    set -f; set -- $line; set +f
+    [ $# -gt 0 ] || continue
+    case "$1" in "#"*) continue ;; esac
+    dir="${1%/}"; shift
+    for id in "$@"; do
+      for f in "$r"/projects/*/board/done/"$id".md; do
+        [ -f "$f" ] || continue
+        case " $exempt " in *" $dir:$id "*) continue ;; esac
+        echo "$label:$n: $dir names $id, a card in done/ (remove the id; delete the line if no open id is left)"
+      done
+    done
+  done < "$file"
+}
 # uncovered <app repo> <base> <head> <card id> <knowledge-repo>: one line per directory under tests/ that
 # the card's diff adds a *.test.ts suite to with no line in tests/PENDING at <head>. Only a card whose
 # `agent:` is test-writer is checked; a card not on the board is a defect.
-uncovered() { :; }
+uncovered() {
+  local app="$1" base="$2" head="$3" id="$4" r="$5" card="" f agent="" files dir seen="" l d cov
+  for f in "$r"/projects/*/board/*/"$id".md; do [ -f "$f" ] && card="$f" && break; done
+  [ -n "$card" ] || { echo "$id: not on the board"; return; }
+  agent="$(sed -n '2,/^---$/{s/^agent:[[:space:]]*//p;}' "$card" | head -1)"
+  [ "$agent" = test-writer ] || return 0
+  files="$(git -C "$app" diff --name-only --no-renames --diff-filter=A "$base...$head" -- tests 2>/dev/null)" \
+    || { echo "$id: cannot read the diff $base...$head in $app"; return; }
+  local pend; pend="$(git -C "$app" show "$head:tests/PENDING" 2>/dev/null | awk '!/^[[:space:]]*(#|$)/{print $1}' | sed 's|/$||')"
+  printf '%s\n' "$files" | grep -E '\.test\.ts$' | while IFS= read -r f; do
+    dir="$(dirname "$f")"
+    case " $seen " in *" $dir "*) continue ;; esac
+    seen="$seen $dir"
+    cov=no
+    while IFS= read -r l; do
+      [ -n "$l" ] || continue
+      case "$dir" in "$l"|"$l"/*) cov=yes ;; esac
+    done <<EOP
+$pend
+EOP
+    [ "$cov" = yes ] || echo "$id: the diff adds a suite under $dir ($f) with no line for $dir in tests/PENDING"
+  done
+}
 
 fail=0
 # expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
@@ -162,5 +201,27 @@ expect "self-test (a): a merge commit is checked as <merge>^1 .. <merge>"     "$
   'only:^tf-1: the diff adds a suite under tests/s1 '
 
 # --- the real board and app --------------------------------------------------------
-echo "real board and app: not wired yet"; fail=1
+# pending_at <ref>: tests/PENDING of the app at <ref> in $T/pending-real, or a defect line when it cannot be read
+pending_at() {
+  git -C "$APP" show "$1:tests/PENDING" > "$T/pending-real" 2>/dev/null || echo "$APP: cannot read tests/PENDING at $1"
+}
+if ! git -C "$APP" rev-parse --git-dir > /dev/null 2>&1; then
+  expect "the app repo is at $APP" "$APP: not a git repository (set FACTORY_APP_ROOT)" none
+else
+  git -C "$APP" fetch -q origin 2> /dev/null || echo "note: could not fetch the app's origin; using the origin/master already here"
+  out="$(pending_at origin/master)"
+  [ -n "$out" ] || out="$(leftovers "origin/master:tests/PENDING" "$T/pending-real" "$ROOT" "$LEFTOVERS")"
+  expect "app origin/master: no tests/PENDING line names a card in done/" "$out" none
+  if [ -n "$CARD" ]; then
+    [ -n "$BASE" ] || BASE=origin/master
+    if [ -z "$HEAD" ]; then
+      for HEAD in "card/$CARD" "origin/card/$CARD"; do git -C "$APP" rev-parse --verify -q "$HEAD^{commit}" > /dev/null && break; HEAD=""; done
+      [ -n "$HEAD" ] || HEAD="card/$CARD"
+    fi
+    expect "card $CARD: every suite its diff adds has a tests/PENDING line ($BASE...$HEAD)" "$(uncovered "$APP" "$BASE" "$HEAD" "$CARD" "$ROOT")" none
+    out="$(pending_at "$HEAD")"
+    [ -n "$out" ] || out="$(leftovers "$HEAD:tests/PENDING" "$T/pending-real" "$ROOT" "$LEFTOVERS")"
+    expect "card $CARD: its tests/PENDING names no card in done/" "$out" none
+  fi
+fi
 exit "$fail"
