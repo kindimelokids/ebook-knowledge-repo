@@ -154,7 +154,25 @@ Notes:
 - Hindi wording needs a Hindi speaker's review.
 ````
 
-- Round 2: pending — fresh
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings. | — |
+
+Notes:
+- Card and tier: implementation card, not a chain card (`chain.sh` exits 3); no `tests/PENDING` line. `pre-review.sh --tests` at head `2ba407c`: all checks passed, full tier (280 source lines); generation, layout and render pass.
+- CI: run 52812196903 on `2ba407c86d80`, completed, success (GitHub API).
+- Real engine (Typst 0.15.1, the four theme fonts): render + layout + languages-catalogue 126 tests, 126 passed, 0 failed, 0 skipped, including the round 1 High 1 and Low 2 tests and the byte-hash test.
+- High 1 resolved: `book.typ:494` measures `measure(head, width: width * 2 + gutter)`. Measured head 69.66pt (old 314.06pt); `room` 624.83pt (English) and 638.83pt (Hindi); best split 360.95pt (sample) and 388.95pt (fridge-door case); three-chapter case splits 1+2. Both mutants (`room = 0pt`; old `measure(block(width: 100%, head))`) fail the High 1 test.
+- Low 2 resolved: back cover uses `balanced(theme, part.title)` (`book.typ:514`); page 26 reads "Organise Your / Home in Small Steps".
+- Hash re-pins legitimate: comparing `f7a11bf` with the new head for the English sample, the 24-page order and longCourse(56), only the back cover differs (title line break; same x, y and size); answer key unchanged; Hindi hash unchanged.
+- No new defects: the fix touches only `book.typ` and `test/render.test.ts`; the merge of `45090ba` changes none of the card's files; balancing is stricter than at the base; `spacing: 0pt` kept.
+- Not verified: full `npm test` locally (CI covers it); the Hindi wording still needs a Hindi speaker's review.
+````
 
 ## Handoff log
 
