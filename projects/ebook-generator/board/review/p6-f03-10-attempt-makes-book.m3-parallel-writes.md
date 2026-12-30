@@ -131,7 +131,23 @@ Notes:
 - AC5 (8ec4a135) arithmetic checks out.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/generation.test.ts:1143-1146 (`inWaves`, upper bound (waves + 4) x DELAY) with test/generation.test.ts:1189 (`atOnce <= 4 && > 1`) | For a fit change and a check round, the rewrite tests prove the rewrites run more than 1 at a time, at most 4 at a time, and not one after another. They do not prove the rewrites run k at a time. With 8 calls in 3 expected waves, the widened margin accepts up to 7 waves. Nothing gates the rewrites at exactly k, as the AC4 tests do for the first writes and the pictures. | I ran a mutant that writes rewrites 2 at a time instead of k (`runsOf(2, parts` in `writeAgain`). generation.test.ts, generation-rewrite.test.ts and generation-one-attempt.test.ts all still pass: 135 pass, 0 fail. The rewrites take about 5 waves (about 750 ms), under the 1050 ms bound. At k=6 and r=45 that is 23 waves instead of 9, about 3.5 min more per fit change, and nothing catches it. No real code path produces this today, so it is a Medium and goes to a follow-up card. |
+
+Notes:
+- Full tier. bb2e13f changes only test/generation.test.ts (+68/-6); no src change since 7a788af. CI run 52835529093 success at bb2e13f.
+- All 13 m3 tests pass; pre-review.sh --tests: 5 of 5 card test files pass.
+- All four round-1 mutants now fail one test each (rewrites one at a time; first failure in time; style guide fetched per picture; regex removed). Src restored after each.
+- Timing robust: walls 456-509 ms against a 1050 ms bound at load 19-21; serial execution always fails.
+- Not chain card; no tests/PENDING line; round-1 L6 accepted as stated.
+- Not checked: the M2 test's precondition order under severe timer lag (margins 40 and 80 ms).
+````
 
 ## Handoff log
 
