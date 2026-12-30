@@ -4,7 +4,7 @@ title: "Schema check test pins: the same-value keywords of the $ref cycle check,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/book-model, ebook-app/test/schema-check.test.ts]
 depends_on: [p6-f02-02-topic-check.m2-gathered]
 milestone: side
@@ -115,3 +115,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f02-02-topic-check.m3-gathered`, CI Success, pre-review.sh passed; released to review. Not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: round 1 PASS recorded, Lows 1-2 folded, Low 3 filed as `p6-f02-02-topic-check.m4-schema-problem-memo`, merged at 36dbfc2, closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; Lows 1-2 folded
