@@ -4,7 +4,7 @@ title: "Take the done cards' ids off the live tests/PENDING lines, and drop thei
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/PENDING, factory/scripts/tests/pending-rule.sh]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered]
 milestone: side
@@ -103,6 +103,7 @@ Notes:
 - CI run 52820087149 success on 2986069; the worker-entry SIGTERM failure is outside the diff.
 ````
 
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. Merged by `release.sh --merge` as `751642e` on the app's master; `merge-card.sh` ran `npx tsc --noEmit` on the merge result, and the full suite passed in CI on the branch head, the same tree (https://github.com/kindimelokids/ebook-app/actions/runs/52824879101).
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: seeded by the parent's AC6 (owner-delegated 2026-12-30: recommended option: ship the check with a two-entry exemption list now, clean the app by this card). Not claimed.
@@ -110,3 +111,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: pre-review at `2986069`: OK, all checks passed; the card's tests 0 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: done, for review. **Two branches, one per repo, both `card/<id>`**: the app's (`2986069`, `tests/PENDING` loses the two done ids) and the knowledge repo's (`19a287ac` red self-test `LEFTOVERS is empty`, `fd3f5ea7` `LEFTOVERS=''`), pushed to origin. The script change is on a knowledge-repo branch, not master, because with `LEFTOVERS=''` the script's real run reads the app's origin/master, which still names the two done cards until the app branch merges; on master it would be red for every session in between, and the reviewer of any card fails it while `pending-rule.sh` is red on origin/master. **Review** both: in the app `git diff origin/master...origin/card/<id>`, in this repo `git diff master...origin/card/<id>` (one file, `factory/scripts/tests/pending-rule.sh`). **Closing order after PASS**: (1) `release.sh <id> done --merge ...` merges the app branch; (2) then, in this repo on master, `git merge --no-ff origin/card/<id>` (or cherry-pick `19a287ac fd3f5ea7`), run `/bin/bash factory/scripts/tests/pending-rule.sh` (exit 0 expected), push, delete the knowledge-repo branch. Never the other way round. Self-tests under /bin/bash 3.2: before 27 ok; red commit 27 ok + 1 FAIL; after, against a scratch app with the card merged, 30 ok / 0 FAIL (`--card <id>` adds two).
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. app card/<id> 2986069 (CI Success 52820087149) + knowledge-repo card/<id> fd3f5ea7 (LEFTOVERS=''); merge the app branch first, then the knowledge-repo branch: see handoff log
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to done/, claimed as 's-Prashants-MacBook-Pro-7bb55926'; merged card/p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers as `751642e` on master (merge-card.sh). coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52824879101
