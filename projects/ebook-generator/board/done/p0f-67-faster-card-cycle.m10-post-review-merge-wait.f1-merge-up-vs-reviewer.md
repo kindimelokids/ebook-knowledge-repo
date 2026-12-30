@@ -4,7 +4,7 @@ title: Fix surviving finding — merge-up-vs-reviewer
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo/p0f-67-faster-card-cycle.m11-merge-up-during-review.md]
 depends_on: []
 repo: knowledge-repo
@@ -137,3 +137,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). m11 redesigned: merge-up on ci-scratch/<id> during review, --land after PASS; AC4 pins the reviewer's head and run
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: round 1 PASS pasted; its 3 Medium and 2 Low folded into m11 (coordinator exception to rule 6,
   2026-12-31). Closure line written; released to done/.
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS; findings folded into m11
