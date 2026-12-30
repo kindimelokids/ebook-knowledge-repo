@@ -72,7 +72,25 @@ A light-tier review loads no module map, yet the implementation checklist asks w
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/agents/reviewer-code.md:121-125 | The *Light:* note for "Public interfaces match the module map" checks only two things: that imports go through an entry point, and that vendor types stay in adapters. It never checks the map's §Allowed calls rule: "a module may import only from modules of a **strictly lower rank**" (module-map.md:84). The diff alone cannot show that rule, because the ranks live only in the map. The map row is read only when an entry point's exports change. | Take a light-tier card in `writer` (rank 3; not an always-full module, no money words) that adds `import { … } from '../images/index.ts'` (`images` is rank 4). The import goes through `index.ts`, no vendor type moves, and no entry-point export changes. So the light reviewer has no finding, and an upward call, which can close a cycle, merges. A full-tier reviewer reading the map fails it. `layout` → `render` or `languages` → `ui-kit` (rank 0 → rank 0) are the same case. This is the "real interface break" the note must not let through. |
+| 2 | High | factory/agents/reviewer-code.md:128-129 | The note "searched for by name in `adr/` (`grep -rl`) … no ADR file names it is a finding" passes any package that an ADR names only to reject it. | adr/0010-test-tooling.md §Alternatives rejected names `tsx`, `jest`, `vitest`, `puppeteer` and `playwright`, and adr/0003-render-engine.md §Alternatives rejected names `react-pdf`. Take a light card that adds `vitest` (or `puppeteer`) to `package.json`. `grep -rl vitest adr/` returns 0010, so under the note there is no finding. The dependency merges even though an ADR rejected it. A full-tier reviewer reading the card's ADRs fails it. |
+| 3 | Medium | factory/agents/reviewer-code.md:123-125 | "If the diff adds, removes or changes an exported name or signature of a module's entry point" can be read two ways when `index.ts` only re-exports. Ten modules do this, for example `render/index.ts`, which has `export { checkEngine, createRender, settingsFromEnv } from './render.ts'`. | A light card changes `createRender`'s parameters in `render/render.ts` and leaves `index.ts` untouched. A reviewer who reads the note literally (is the entry file in the diff?) skips the map row. A reviewer who reads it by meaning grades it. The same boundary drift is graded differently each time, which is the inconsistency the card set out to remove. |
+| 4 | Low | factory/agents/reviewer-code.md:47-49 vs factory/standards/review-loop.md:113 | The light row in review-loop.md says "the diff, the card's tests … and its criteria". reviewer-code.md now makes a conditional map-row read and an `adr/` search part of every light review, not an optional extra. AC2's claim that the row "still matches" holds only through the general rule "You may review deeper than the tier" (reviewer-code.md:53). | No failure scenario identified. A reader of review-loop.md alone does not learn that a light review can read a map row. |
+
+Notes:
+- Scope: commit 13c6965a; checked module map §Allowed calls and rules 1 and 3, ADR rejected-alternative tables, ebook-app package.json, index.ts re-exports.
+- AC1 met in form, but the notes are not sound (findings 1 and 2); the vendor-type part is sound.
+- AC2: review-loop.md unchanged; matches only loosely (finding 4).
+- INDEX exact; reviewer-code.md 182 lines, review-loop.md 300.
+- any-tool.sh exit 0; pre-review.sh 320 ok, 0 failures.
+````
 
 ## Handoff log
 
