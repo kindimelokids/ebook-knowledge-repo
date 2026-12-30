@@ -4,7 +4,7 @@ title: "An order can name a curriculum and a region; the book covers that syllab
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/GLOSSARY.md, projects/ebook-generator/specs/features/known-issues-f04-part2.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
@@ -195,3 +195,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 2). round 1 fix: Highs 1-3 fixed (feature-04 AC46, D21-D23), M4-M8 and L9-L12 folded; ready for round 2
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (spec-writer): round 2 PASS recorded verbatim; #4, #6-#10 folded; #1-#3, #5 to
   known-issues-f04-part2.md; closure line.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 2 PASS
