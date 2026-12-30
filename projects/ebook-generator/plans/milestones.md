@@ -119,9 +119,9 @@ disclaimer page drawn (`f04-02`); the library: download link, book page, My Libr
 made in My Library (f08, `f03-15`). English, local. **Demo:** `f05-09`'s suite makes a book of each type; a Course book
 opens from My Library; download a version; delete a stored file and see it remade. Ordering a how-to, case or picture
 book at the form waits on `f05-11` (C), which lifts `f02-16`'s Course-only refusal with the for-sale hold
-(`known-issues-plans.md` §Round 2). A failed order's book stays in My Library as being made until C's `f02-15` AC2 drops
-it (`known-issues-plans.md` G2). **Open, for the coordinator:** `f08-05` AC4 and `f08-06` AC3 show an admin-refunded book, a state only E's
-`f11-05` makes, which no B card reaches (`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`, log).
+(`known-issues-plans.md` §Round 2). Until C, a failed order shows in My Library both as "refunded" (`f08-06`) and with
+its book "being made" (`f03-15`), and no refund is made: C's `f02-15` AC2 drops the book and refunds (G2). An
+admin-refunded book's mark is E's `f11-05` AC2, which makes that state (from `f08-05` AC4, `f08-06` AC3).
 
 **Path after the re-order:** A's `f02-17` → `f04-02` → `f05-02` → `f05-04` → `-06` → `-07` → `f03-15` → `f08-04` → `-05`
 → `-06` → `-07`. **Chain 10** (42 before), all B's. **Beside:** `f05-01` → `-03` → `-05` (after the `f03-01…m1` chain
@@ -204,10 +204,11 @@ need moved the waiting card to the later milestone (AC2), or was removed:
 | `f01-06` | need removed | `f03-16` (E) runs after it, turning the stand-in back on with feature-01 Risk 3's local setting |
 | `f03-15` | AC3, AC4 → C's `f02-15` AC2 | the drop needs `f02-15`'s failed mark; `f02-15` reaches `f03-15` (`.f1-f03-15-waits-on-failed-order`) |
 | `f08-04`, `-05`, `-06` | needs removed | "pass unchanged" drops suites of C and E cards not yet built; `f08-05` AC3's record and `f08-06` AC3's dropped book come from each test's own setup (`.f1`) |
+| `f08-05`, `-06` | `refunded-by-admin` clauses → E's `f11-05` AC2 | only `f11-05` makes the state; it reaches both (`.f1` round 1; owner-delegated) |
 
 **Measured** (§Decisions and accounting, Method): direct edges to a later milestone 11 → 0; todo cards waiting on a later
 milestone, directly or not, 35 → 0; collision pairs 425 → 422 (0 added; 3 writer pairs on `f03-11` ordered); no cycle. `.f1` (no `depends_on` changed): 0 → 0,
-pairs 468 → 468 (the same set, by `comm`), chains B 10, C 33 unchanged.
+pairs 468 → 468 at its claim, 467 → 467 at its round-1 fix (another session's `c370db5c` ordered one pair), chains unchanged.
 
 ## In-flight cards
 

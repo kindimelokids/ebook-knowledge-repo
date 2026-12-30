@@ -29,7 +29,7 @@ created: 2026-12-29
 
 ## Goal
 
-`/library/books/<bookId>` (A12) lists a book's versions newest first, each with its number, when it was made and what made it (D5), "Passed our quality checks" and any disclaimer page added and why, from its record (feature-04 AC24, AC28; feature-04 plan Risk 6), and a "Download screen PDF" control that calls `p6-f08-04`'s route and opens the link. A book whose order the admin refunded is marked "refunded" and still downloads (D7). It adds `orders.listFor` (plan §Library interface row 6).
+`/library/books/<bookId>` (A12) lists a book's versions newest first, each with its number, when it was made and what made it (D5), "Passed our quality checks" and any disclaimer page added and why, from its record (feature-04 AC24, AC28; feature-04 plan Risk 6), and a "Download screen PDF" control that calls `p6-f08-04`'s route and opens the link. It adds `orders.listFor` (plan §Library interface row 6) with the order states B has; `p6-f08-06` and C's `p6-f02-11` read it. A book whose order the admin refunded is marked "refunded" here by E's `p6-f11-05` (D7), which adds that state.
 
 ## Why these dependencies
 
@@ -40,7 +40,7 @@ created: 2026-12-29
 - [ ] AC1 — Given `p6-f08-01`'s suite, `p6-f08-04`'s tests and the tests `p6-f03-15` wrote, then each passes unchanged; the commands and results are in this card's handoff log.
 - [ ] AC2 — Given a signed-in owner of a book with versions 1 to k (the test's later versions are copies of version 1's content with origins `edit`, `rewrite` and `fix` and `madeFrom` version 1, so `p6-f08-08`'s rules keep them valid), when they open its page, then every version is listed newest first with its number, its time and its origin in words, each with one "Download screen PDF" that gets a link from `POST /api/library/download` and opens it; no other format and no delete control are shown (feature-08 AC1, AC2, AC7, AC25; A12 `#s-success`).
 - [ ] AC3 — Given a version's record (`library.version(id)`, feature 04's `ValidationRecord`, stored by the test with `library.addVersion` in feature-04 plan §Validator interface's shape), then the page shows "Passed our quality checks" and, when `disclaimer` is set, that a disclaimer page was added and why: the user's tick, or the AI judge with the kinds found (feature-04 AC24, AC28).
-- [ ] AC4 — Given `orders.listFor(userId)` as row 6, when the book's order is `refunded-by-admin`, then the page is marked "refunded" and every version still downloads (D7; A12 `#s-refunded`; known-issues-f11 §4 finding 4); another user's book id shows the same not-found page as an unknown one; a visitor gets `302 /sign-in?returnTo=<path>` (AC11, AC12).
+- [ ] AC4 — Given `orders.listFor(userId)`, built here with row 6's shape and the states B has (`accepted`, `delivered`, `failed`; `refunded-by-admin` comes with E's `p6-f11-05`), then it answers the user's accepted orders, newest first, and never another user's; another user's book id shows the same not-found page as an unknown one; a visitor gets `302 /sign-in?returnTo=<path>` (AC11, AC12).
 - [ ] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages`, times show in the user's language, and the phone view has no sideways scroll, as `p6-f02-01` AC5 (A12 `#s-phone`).
 
 ## Files to load
@@ -50,13 +50,13 @@ created: 2026-12-29
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-08-library.md` §Library interface (rows 1, 4, 6, 7), §Risks rows 8, 13 | the calls; D7; `listFor` |
+| `projects/ebook-generator/plans/feature-08-library.md` §Library interface (rows 1, 4, 6, 7), §Risks rows 8, 13 | the calls; `listFor`, built here |
 | `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC1, AC2, AC6, AC7, AC11, AC12, AC25), §Open questions (D5, D7) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §Acceptance criteria (AC24, AC28) | what the version tells |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (row `ValidationRecord`) | the record read |
 | `projects/ebook-generator/plans/feature-11-admin.md` §Admin interface (row `orders.order`) | the order states |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `orders`) | interfaces |
-| `projects/ebook-generator/design/app/direction-2/a12-book-page.html` (`#s-success`, `#s-refunded`, `#s-phone`) | A12 |
+| `projects/ebook-generator/design/app/direction-2/a12-book-page.html` (`#s-success`, `#s-phone`) | A12 (`#s-refunded` is `p6-f11-05`'s) |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -73,6 +73,7 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 ## Out of scope
 
 - My Library's list → `p6-f08-06`. Being made again (A12 `#s-progress`) → `p6-f08-07`.
+- A book whose order the admin refunded, marked "refunded" and still downloading (D7; A12 `#s-refunded`) → `p6-f11-05` AC2 (E), which adds `refunded-by-admin`.
 - Deleting a book (A12 `#s-delete`), print files, EPUB, the wrap cover's printer → feature 08's later slice.
 
 ## Pre-flight
@@ -88,5 +89,6 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8; known-issues-f05 §6. Not claimed.
-- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed. (Superseded 2026-12-30 by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`: B runs before C, so `p6-f08-05` builds `listFor` and `p6-f02-11` reads it; the map's `orders` row is the architect's, `known-issues-plans.md` G3.)
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names the tests `p6-f04-12` (C) wrote: they do not exist before this card, which does not reach it (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). AC3 says its record is stored by the test in the plan's `ValidationRecord` shape, so it needs no `p6-f04-07` (C), as `p6-f08-01` AC4's own setup (parent round 2). Why rewritten: `p6-f05-11` and `p6-f04-07` are C and no longer in its closure; `orders` comes through `p6-f08-04` → `p6-f03-15`. AC4's `refunded-by-admin` order still needs E's `p6-f11-05`, which no B card reaches: outside this card's modules, handed to the coordinator (the fix card's log). depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC4's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC4 now tests `listFor`, which this card builds with B's states only (M2: one builder, this card; `p6-f02-11` reads it). Goal, the A12 loading row and Out of scope follow. No E order state is built in B. depends_on unchanged.

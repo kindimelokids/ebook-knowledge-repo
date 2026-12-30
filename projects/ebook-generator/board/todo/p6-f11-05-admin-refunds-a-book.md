@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
+modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/billing, ebook-app/src/modules/languages, ebook-app/test/admin-refund-library.test.ts]
 depends_on: [p6-f11-04-orders-and-order-page, p6-f11-02-admin-refund-tests]
 milestone: E
 repo: ebook-app
@@ -49,7 +49,11 @@ the failing tests this card makes pass.
   `admin.act` calls `orders.adminRefund`, which in one `db.tx` locks the order's row, gets `decided` from
   `billing.refund(paymentId)` and marks the order `refunded-by-admin` with the admin's id and time, beside the
   `admin_actions` row; no provider call runs in it; after the commit `billing.refunds` issues the refund once on the fake
-  provider; the book and every version stay in the user's library (f11 AC23; map rule 9).
+  provider; the book and every version stay in the user's library (f11 AC23; map rule 9); then the user's book page
+  (A12 `#s-refunded`, `p6-f08-05`) and My Library (`p6-f08-06`) mark that book "refunded" and every version still
+  downloads, through `orders.listFor`'s new `refunded-by-admin` state, each shown by a test in
+  `test/admin-refund-library.test.ts` (feature-08 AC6, D7; known-issues-f11 §4 finding 4; moved from `p6-f08-05` AC4
+  and `p6-f08-06` AC3).
 - [ ] AC3 — Given an order still being made, one refunded by F3 or the admin, the admin's own book, a payment past the age
   mark, or one never captured, when the admin refunds it, then it is refused with the reason (for `running`: "the order may
   still refund itself"; for `too-old`: the payment is too old for the provider, and a refund as credits comes later) and
@@ -74,6 +78,10 @@ the failing tests this card makes pass.
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule, §Refunds: the billing.refunds queue (Issuing steps 1-3), §The stop and the failure bound (the 6-month limit) | the call outside the transaction; the age mark |
 | `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface (rows `billing.refund`, `billing.payment`, User notices) | the calls this card makes |
 | `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | F3's refund and its notice's bank-time words |
+| `projects/ebook-generator/board/done/p6-f08-05-book-page.md` §Acceptance criteria, `p6-f08-06-my-library-list.md` §Acceptance criteria | the book page and My Library AC2 marks; `listFor`, built by `p6-f08-05` |
+| `projects/ebook-generator/plans/feature-08-library.md` §Library interface (row 6) | `listFor`'s shape and states |
+| `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC6), §Open questions (D7) | how an admin-refunded book shows |
+| `projects/ebook-generator/design/app/direction-2/a12-book-page.html` (`#s-refunded`) | the book page's mark |
 | `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (4) | normal refunds, from the balance |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`, `admin`), §Allowed calls (rows `orders`, `admin`), §Rules every module keeps (2, 9) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b15-admin-book.html` (the refund outcomes) | the screen |
@@ -101,3 +109,4 @@ the failing tests this card makes pass.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option; the coordinator re-cut that card's `modules:` to hold this file): AC2 extended with the `refunded-by-admin` mark on the book page and in My Library, moved from B's `p6-f08-05` AC4 and `p6-f08-06` AC3, since this card makes the state and both B cards are in its closure. `modules:` adds the new test file `ebook-app/test/admin-refund-library.test.ts` (no other card names it); four Files to load rows follow. Kept in AC2 so the card stays at five criteria. depends_on unchanged.

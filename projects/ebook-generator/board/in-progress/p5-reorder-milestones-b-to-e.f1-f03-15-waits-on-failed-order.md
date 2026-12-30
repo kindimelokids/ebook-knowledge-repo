@@ -4,7 +4,7 @@ title: "B's `f03-15` needs C's `f02-15` failed-order handler, which now follows 
 phase: 5
 agent: planner
 status: in-progress
-modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-04-download-a-version.md, projects/ebook-generator/board/todo/p6-f08-05-book-page.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md]
+modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-04-download-a-version.md, projects/ebook-generator/board/todo/p6-f08-05-book-page.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f11-05-admin-refunds-a-book.md]
 depends_on: []
 repo: knowledge-repo
 severity: High
@@ -113,8 +113,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC | Evidence | Met? |
 |---|---|---|
 | AC1 | Way (b): `p6-f03-15` stays B; its AC3, AC4 (the drop in `p6-f02-15`'s `db.tx`, nothing else changed) moved into `p6-f02-15` AC2 (C), which reaches `p6-f03-15` (`f02-15` → `f02-13` → `f02-11` → `f02-10` → `f02-09` → `f08-07` → `f08-02` → `f03-15`; script: "f02-15 reaches f03-15: True"). `library.dropUnmade` is already `p6-f03-02`'s (done; ebook-app `origin/master` `src/modules/library/library.ts`, `test/library.test.ts` AC3), so nothing of it stays in B. Reason in the log | yes |
-| AC2 | Class grep over the 18 `todo/` B cards' Goal, Why and criteria (log): 26 hits on C/D/E ids not reached; real needs fixed: `f03-15` (AC1), `f08-04` AC1, `f08-05` AC1, AC3, Why, `f08-06` AC1, AC3; covered by `.f2`: `f08-02`, `f08-07`; the rest are mentions, each named in the log. One real need outside the grep and the modules (`refunded-by-admin`, E's `f11-05`) handed to the coordinator | yes |
-| AC3 | (a) backward 0 → 0, direct 0 → 0; (b) no cycle; (c) pairs 468 → 468, `comm` 0 added, 0 removed; (d) no `depends_on` changed; a dated log line on each of the 5 edited cards; feature-02 row 12, feature-03 row 10, AC16 row and Risk 9, feature-08 row 6 and Risk 13 updated; maps unchanged (no edge changed); (e) `milestones.md` 294 lines: §B, §C, §Dependency conflicts (two rows, the measure); `INDEX.md` rows 1, 12. Every edited file is in `modules:` (`git diff --stat`, 11 files) | yes |
+| AC2 | Class grep over the 18 `todo/` B cards' Goal, Why and criteria (log): 26 hits on C/D/E ids not reached; real needs fixed: `f03-15` (AC1), `f08-04` AC1, `f08-05` AC1, AC3, AC4, Why, `f08-06` AC1, AC3; covered by `.f2`: `f08-02`, `f08-07`; the rest are mentions, each named in the log. Round 1 High 1 (`refunded-by-admin`, outside the grep): moved to E's `f11-05` AC2, which reaches both (`grep -c refunded-by-admin` over B's todo cards' criteria: 0) | yes |
+| AC3 | (a) backward 0 → 0, direct 0 → 0; (b) no cycle; (c) pairs 468 → 468 at the claim (`7bae7a92` → `d05d0e83`'s own diff), 467 → 467 at the round-1 fix (`a484588f` → the fix), `comm` 0 added, 0 removed each time; the 468 → 467 step is another session's `c370db5c` (`f03-05b…m1` × `f04-02` ordered); (d) no `depends_on` changed; a dated log line on each of the 6 edited cards; feature-02 row 12, feature-03 row 10, AC16 row and Risk 9, feature-08 row 6, AC6 row, the f11 §4 f4 row, Risks 8 and 13 updated; maps unchanged; (e) `milestones.md` 295 lines: §B, §C, §Dependency conflicts (three rows, the measure); `INDEX.md` rows 1, 12. Every edited file is in `modules:` | yes |
 | AC4 | Reproduction at `73c794f8` and after, both in the log | yes |
 
 ## Review
@@ -212,3 +212,26 @@ p6-f02-15-failed-order-refund.md:10:milestone: C
 ```
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). done: f03-15 AC3, AC4 moved to f02-15 AC2; class fixed in f08-04/-05/-06; next: fresh reviewer-plan round 1
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to in-progress/. round 1 FAIL (High 1 refunded-by-admin); fixing High 1 with coordinator decision, M2, M3, L4
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, round 1 fix): `modules:` adds `board/todo/p6-f11-05-admin-refunds-a-book.md`, the coordinator's re-cut for round 1 High 1 (coordinator decision, owner-delegated 2026-12-30: recommended option: move the `refunded-by-admin` clause out of B into `p6-f11-05`; no other open card holds that file). Work moved to the main checkout `knowledge-repo` (the coordinator's instruction); the claim name stays `s-Prashants-MacBook-Pro-5f62ec3d`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, round 1 fix, in the main checkout): ready for round 2.
+  **High 1** (coordinator decision, owner-delegated 2026-12-30: recommended option). Before: `f08-05` AC4 and `f08-06`
+  AC3 needed an order in `refunded-by-admin`, made only by E's `f11-05` (`orders.adminRefund`); `orders.ts` on app
+  `origin/master` has `accepted | delivered | failed`. Change: both clauses removed (`f08-05` AC4 now tests `listFor`,
+  built there with B's three states; `f08-06` AC3 keeps B's `failed` order); their Goals and Out of scope point to
+  `f11-05`; `f11-05` AC2 now says the book page (A12 `#s-refunded`) and My Library mark an admin-refunded book
+  "refunded" with every version downloadable, through `listFor`'s new state, tested in the new
+  `ebook-app/test/admin-refund-library.test.ts` (added to its `modules:`; no other card names it), four Files to load
+  rows; still five criteria. No E order state is built in B. After: `grep -n refunded-by-admin` over the criteria of
+  B's `todo/` cards finds only `f08-05` AC4's "`refunded-by-admin` comes with E's `p6-f11-05`" (a pointer, no need);
+  `f11-05` reaches `f08-05` and `f08-06` (script: True, True). Plan feature-08: row 6's states, the AC6 row, the f11 §4 f4
+  row and Risk 8 name `f11-05`. `plans/feature-11-admin.md`'s phase-table row for `f11-05` is not in `modules:` and
+  still reads as before (its depends_on is unchanged).
+  **Folded, a recorded exception to rule 6 (coordinator decision):** M2: `listFor` has one builder, `f08-05`, in its
+  Goal, AC4, plan row 6, Risk 13; the 2026-12-29 log lines of `f08-05` and `f08-06` are marked superseded; G3 (now
+  Medium) asks the architect to update the module map's `orders` row (not edited here). M3: G2 and `milestones.md` §B
+  now say a failed order shows in B's My Library both as "refunded" and with its book "being made", with no refund
+  until C; `f08-06`'s log says so. L4: the measure note below and in `milestones.md`.
+  **AC3 measure** (the same method; "before" is `a484588f` exported with `git archive`): waiting 0 → 0, direct 0 → 0, no
+  cycle, pairs 467 → 467 (0 added, 0 removed by `comm`), chains B 10, C 33, D 38, E 51, 155 open. The claim-time 468 is
+  467 since another session's `c370db5c` (`f03-05b…m1-gathered` × `f04-02` ordered); this card's own diffs add and
+  remove none.

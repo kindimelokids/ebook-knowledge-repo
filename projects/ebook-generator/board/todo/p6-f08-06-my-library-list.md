@@ -29,7 +29,7 @@ created: 2026-12-29
 
 ## Goal
 
-`/library` (A11) lists every book of the signed-in user with each version's number, time and origin, linking to its book page; keeps `p6-f03-15`'s being-made entry; lists a failed order, refunded, as the order with no file (feature-08 AC4, A7); marks an admin-refunded book "refunded" (D7); shows the empty state; and links to `/terms`, which says the user owns the books (AC21, R21). `library.list` gains versions (plan §Library interface row 7).
+`/library` (A11) lists every book of the signed-in user with each version's number, time and origin, linking to its book page; keeps `p6-f03-15`'s being-made entry; lists a failed order, refunded, as the order with no file (feature-08 AC4, A7); shows the empty state; and links to `/terms`, which says the user owns the books (AC21, R21). `library.list` gains versions (plan §Library interface row 7). An admin-refunded book's mark is E's `p6-f11-05` (D7), which adds that state.
 
 ## Why these dependencies
 
@@ -39,7 +39,7 @@ created: 2026-12-29
 
 - [ ] AC1 — Given `p6-f08-04`'s and `p6-f08-05`'s tests and the tests `p6-f03-15` wrote, then each passes unchanged; the commands and results are in this card's handoff log.
 - [ ] AC2 — Given a signed-in user with books, when they open My Library, then `library.list(userId)` as row 7 shows every book with every version (number, time, origin in words), each linking to `/library/books/<bookId>`, and a book being made as `p6-f03-15` shows it (feature-08 AC1, AC3; A11 `#s-success`, `#s-progress`); later versions in tests are made as `p6-f08-05` AC2.
-- [ ] AC3 — Given `orders.listFor` with a `failed` order (its job ended; the test drops its unmade book with `library.dropUnmade`, as `p6-f02-15` AC2 (C) will), then it is listed by its topic, marked "refunded", linking to its order's page, with no file and no book; a book whose order is `refunded-by-admin` is marked "refunded" with its versions (AC4, A7, AC6, D7).
+- [ ] AC3 — Given `orders.listFor` with a `failed` order (its job ended; the test drops its unmade book with `library.dropUnmade`, as `p6-f02-15` AC2 (C) will), then it is listed by its topic, marked "refunded", linking to its order's page, with no file and no book (AC4, A7).
 - [ ] AC4 — Given a user with no book and no order, then the empty state with a way to start a book (A11 `#s-empty`; no balance, plan Risk 19); user B never sees A's books or orders; a visitor opening `/library` gets `302 /sign-in?returnTo=/library` (AC11, AC12).
 - [ ] AC5 — Given the terms link, then `/terms` says the user owns the books and may sell, print and publish them anywhere (R21; AC21); its words and My Library's come from `languages` in English and Hindi, and the phone view has no sideways scroll at 360 px (A11 `#s-phone`).
 
@@ -73,6 +73,7 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 ## Out of scope
 
 - The credit balance on the screen → feature 09's credits slice. Free previews (AC5) → the later previews plan.
+- A book whose order the admin refunded, marked "refunded" with its versions (AC6, D7) → `p6-f11-05` AC2 (E), which adds `refunded-by-admin`.
 - A book refunded as unfixable → feature 10's plan, shown the same way. Full terms of service → the owner and a lawyer (plan Risk 9).
 
 ## Pre-flight
@@ -89,5 +90,6 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8; known-issues-f05 §6. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-15`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
-- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `orders.listFor` is now built by `p6-f02-11`, not this card (map `orders` row; f08 plan row 6, Risk 13); this card reads it. No criterion changed. (Superseded 2026-12-30 by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`: B runs before C, so `p6-f08-05` builds `listFor` and `p6-f02-11` reads it; the map's `orders` row is the architect's, `known-issues-plans.md` G3.)
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names the tests `p6-f01-06` (C) wrote or `tests/f03-e2e` (`p6-f03-16`, E), with plan Risk 6's note on `f03-16` AC4: neither exists before this card, which reaches neither (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). AC3's failed order: the test drops the unmade book itself, since the drop in the refund `db.tx` moved from `p6-f03-15` to `p6-f02-15` AC2 (C). AC3's `refunded-by-admin` book still needs E's `p6-f11-05`, which no B card reaches: outside this card's modules, handed to the coordinator (the fix card's log). depends_on unchanged.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC3's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC3 keeps B's `failed` order. Goal and Out of scope follow. `listFor` is `p6-f08-05`'s (M2). In the running B app a failed order shows here as "refunded" and its book as being made, with no refund made until C (`known-issues-plans.md` G2). depends_on unchanged.
