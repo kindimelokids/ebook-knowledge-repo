@@ -86,7 +86,57 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 2 items fixed (check (a): the new test file joins `modules:`, handoff log; the coordinator's note: the step schema keeps only its text keys, `7e7cfba`).
+- Full suite: GitHub Actions run 97, https://github.com/kindimelokids/ebook-app/actions/runs/52809738231, on `7e7cfba`: Success (tests 1174, pass 1062, fail 0, skipped 112 under `tests/PENDING`). Run 95 on `95d10b1` failed one test, `test/rendered-words.test.ts:42`, `ENOTEMPTY` removing `/tmp/ebook-chrome-*` (Chrome temp-dir cleanup in `test/helpers/chrome.ts`, which this card does not touch or reach); it passed on run 97.
+- Course and case byte-identical: a scratch script captured every request (prompt, schema, purpose) the writer sends for the English and Hindi Course samples (outline, a chapter, the back cover, each with and without a target) and the case sample (outline, a case, one more case, extras, back cover): 19 requests, identical bytes on origin/master `c6cbc2b` and on `7e7cfba` (sha1 `99746f82`).
+- Choices, for the reviewer: a how-to outline chapter carries `targetWords` (plan §Type interface: "each `howto-chapter` part carries its target"), used when `writePart` gets no `feedback.targetWords`; a target counts every word of the chapter (five parts, steps, extras), as Course's does, so its plan adds the schema sample's means for the non-step parts (107 words) and each extra (tips 82, worksheet 45, MCQs 179, QnA 90, checklist 43) to page-fit's 126 step words a page. Each step's `figure` is `null` in the part (the place unfilled, so the assembled content validates), and `Written.figureDescriptions` holds one English sentence a step for `images`. A step title that numbers itself is refused (the template numbers steps). Chapters: max(3, round(N/8)), under K, fewer when a chapter could not hold two steps (35 words each); `null`, so `unsupported`, when not even one fits.
+- Residual risks: page-fit measured the how-to in English only, so a Hindi how-to plans at the English 126 words a page; the answer key is planned at 0.46 a chapter whenever MCQs or QnA are ordered (measured with both), so a book with only one of them may land at N rather than N+1, still within N to N+2; the fit loop (`p6-f05-08`, `-09`) corrects both.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-03-write-how-to-book at `7e7cfba` (base `c6cbc2b`), 2026-12-30: OK, all checks passed. Review tier: full (effort high): 265 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 20 file(s), 20 pass, 0 fail: `test/ai-text-strict-schema.test.ts` pass, `test/ai-text.test.ts` pass, `test/book-model.test.ts` pass, `test/book-schema-copy.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/languages.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/render.test.ts` pass, `test/schema-check.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-how-to.test.ts:200` AC1: a ${lang} how-to, outline then every chapter then the back cover, assembles into valid HowToBody content in the five parts' order (pass, 294a6da); `test/writer-how-to.test.ts:228` AC1: the chapter prompt names the five parts in order and asks for unnumbered steps, each with a figure description (pass, 294a6da); `test/writer-how-to.test.ts:241` AC1: an English chapter for a Hindi book is refused naming its running text, English step titles naming them, and asked again (pass, 294a6da); `test/writer-how-to.test.ts:259` AC1: the figure description is not book text: English for a Hindi book is kept, uncounted, and not in the part (pass, 294a6da); `test/writer-how-to.test.ts:269` AC1: a numbered step title is refused, since the book numbers its steps; an empty figure description is refused; both asked again (pass, 294a6da); `test/writer-how-to.test.ts:288` AC1: a how-to book asked for a part it has not, a chapter out of range, or with no outline is refused before any call; a Course book has no howto-chapter (pass, 294a6da) | yes |
+  | AC2 | `test/writer-how-to.test.ts:340` AC2: ${n} pages with ${name}: page-fit's chapters, each with a word target, planned to N+1 pages (pass, 294a6da); `test/writer-how-to.test.ts:355` AC2: writing a chapter with no feedback asks for its outline target; feedback.targetWords takes its place (pass, 294a6da); `test/writer-how-to.test.ts:365` AC2: the chapter cap K bounds the chapters: fewer, longer chapters on the same pages (pass, 294a6da); `test/writer-how-to.test.ts:374` AC2: a disclaimer page from the tick takes a page of steps (pass, 294a6da); `test/writer-how-to.test.ts:384` AC2: pages too few for a how-to are refused before any call (pass, 294a6da); `test/writer-how-to.test.ts:390` AC2: an outline off the planned chapter count, in English for a Hindi book, or over K is refused and asked again (pass, 294a6da) | yes |
+  | AC3 | `test/writer-how-to.test.ts:413` AC3: every extra ordered comes back in feature-05 AC18's order and AC19's numbers, MCQs answered and explained, QnA with model answers (pass, 294a6da); `test/writer-how-to.test.ts:433` AC3: only the extras ordered, in order; none ordered is an empty extras object (pass, 294a6da); `test/writer-how-to.test.ts:444` AC3: four MCQs, an MCQ with no answer or no explanation, or an extra not ordered is refused and asked again (pass, 294a6da); `test/writer-how-to.test.ts:463` AC3: a Hindi chapter's English extras are refused naming the extra; its code is asked marked and comes back unmarked (pass, 294a6da) | yes |
+  | AC4 | `test/writer-how-to.test.ts:481` AC4: sectionsOf(how-to-guide) is plan §Type interface's order; Course and case unchanged (pass, 294a6da); `test/writer-how-to.test.ts:487` AC4: a chapter carries its words counted in code; given a target, a far answer is asked again and the nearest valid one is kept (pass, 294a6da); `test/writer-how-to.test.ts:507` AC4: an answer that is not JSON or fails the schema is asked for again with the check's message; 3 bad answers are a typed failure (pass, 294a6da) | yes |
+  | AC5 | `test/writer-how-to.test.ts:544` AC5: in strict mode a how-to chapter reaches DeepSeek with only strict keywords, and the answer is still checked against the full schema (pass, 294a6da); `test/writer-how-to.test.ts:571` AC5: in JSON mode the chapter schema rides in the prompt, with no picture place, and the book schema is never changed (pass, 294a6da); `test/writer-how-to.test.ts:589` AC5: outline goes to the outline row, chapters and the back cover to the write row; every call is metered against costRef (pass, 294a6da); `test/writer-how-to.test.ts:605` AC5: the key is in no prompt, log line or error, and the topic reaches the model as data (pass, 294a6da) | yes |
+
+  ```
+  pre-review p6-f05-03-write-how-to-book: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-03-write-how-to-book
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (294a6da) precedes the first commit that touches src/ (95d10b1)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 20 test file(s) are this card's: test/ai-text-strict-schema.test.ts test/ai-text.test.ts test/book-model.test.ts test/book-schema-copy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/languages.test.ts test/layout.test.ts test/library-download-local.test.ts test/library.test.ts test/orders-local-make.test.ts test/render.test.ts test/schema-check.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/ai-text-strict-schema.test.ts
+  PASS (t) test/ai-text.test.ts
+  PASS (t) test/book-model.test.ts
+  PASS (t) test/book-schema-copy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/schema-check.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW full (effort high): 265 changed source lines, over 200
+  OK pre-review p6-f05-03-write-how-to-book: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -98,3 +148,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: `modules:` gains `ebook-app/test/writer-how-to.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01` did with `test/writer-case.test.ts`). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `7e7cfba`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier full (effort high).
