@@ -55,7 +55,17 @@ because `tests/f02-quote` stays skipped by `tests/PENDING` until `p6-f02-09`, an
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `test/catalog.test.ts:138` (USD and INR quote carry their own price; the tier maximum is quoted, one above refused), `:154` (`quoteById` equals the quote after `setTier` changes the tier to 90 pages, 7777 INR, 888 USD). Mutants applied one at a time to `src/modules/catalog/index.ts`, source restored by `git checkout` after each: N08 (`pages >= t.maxPages`) fails 2 tests; N09 (`t.prices.INR` in `quote`) fails the USD test; N11 (`quoteById` reads the tier's current price) fails the stored-price test | Met |
+| AC2 | `test/catalog.test.ts:165` (`setTier` accepts maxPages 24, the tier reads back 24, a 24-page quote has range [24, 24]). Mutant N06 (`<= MIN_PAGES` refused) fails it | Met |
+| AC3 | `test/catalog.test.ts:175` (0 and -5 for `prices.INR` and for `prices.USD` each give exactly `not-positive` for that field, nothing written). Mutant M05p (`not-positive` skipped for the two prices) fails it | Met |
+
+Runs (head `2dc5ab3`, rebased on origin/master `f96ba0a`): `test/catalog.test.ts` 14 tests, 14 pass, 0 fail (was 10). `tsc --noEmit` 0. `npm run build` 0. `pre-review.sh`: PASS (a)-(e), "all checks passed". `tests/f02-quote`, `tests/PENDING` and `src/` untouched (diff is `test/catalog.test.ts`, +49 lines).
+
+Full `npm test` could not be run as one command on this machine: load average 600-960 from about 15 parallel sessions. Evidence instead: the whole suite minus `test/explore.test.ts`, honouring `tests/PENDING`, in one run: 885 tests, 768 pass, 103 skipped (real-Typst and similar), 14 fail. The 14 were a cascade from a leaked `next dev` ("Another next dev server is already running") in `test/rendered-words.test.ts` and `test/server-helper.test.ts` plus `test/worker-entry.test.ts` AC4 (a 1 s SIGTERM race). Rerun alone: `rendered-words` and `server-helper` all pass; `worker-entry` AC4 passes. `test/explore.test.ts` printed every test as passing, then its process did not exit for 14+ minutes, twice (the same on 30 to 60 minute runs of other sessions). None of these touch catalog.
 
 ## Review
 
@@ -67,3 +77,4 @@ because `tests/f02-quote` stays skipped by `tests/PENDING` until `p6-f02-09`, an
 - 2026-12-29: written from `p6-f02-06-catalog-quote` round 2 PASS, findings 1-3. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: three tests added to `test/catalog.test.ts` (the code was already right, so they pass at once; each of N08, N09, N11, N06, M05p was applied by hand and failed a test). Branch `card/p6-f02-06-catalog-quote.m1-gathered`, head `2dc5ab3`, pushed. Released to review.
