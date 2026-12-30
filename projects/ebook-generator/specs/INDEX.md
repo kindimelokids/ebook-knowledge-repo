@@ -40,7 +40,7 @@ from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §F
 | 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 160 |
 | 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 280 |
 | 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 297 |
-| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks) | 21 |
+| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks; `p2-q2` round 2 findings 2-10) | 43 |
 | 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 174 |
 | 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 162 |
 | 07 | [features/known-issues-f07.md](features/known-issues-f07.md) | You plan or build flow F7 | 123 |
