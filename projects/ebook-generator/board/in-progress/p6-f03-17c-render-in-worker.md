@@ -4,14 +4,14 @@ title: "The worker renders with the real Typst and names a missing Typst or font
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-05-render-screen-pdf, p6-f03-17a-worker-entry-and-dev]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
+claimed_at: 2026-12-30T05:42:36+0530
+branch: card/p6-f03-17c-render-in-worker
 created: 2026-12-30
 ---
 
@@ -101,3 +101,4 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC1 exposes `render` on the started worker instead of handing it to `generation` (that is `p6-f03-17` AC4); spawned tests use a stub Typst under `test/helpers/` through the owner's own settings; `modules:` adds `test/worker-entry.test.ts` and the stub; AC2 adds a no-Typst spawn test (round 1, findings 1-3).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): `modules:` adds `test/helpers/worker-stub-entry.ts`; AC3's last sentence now names the `startWorker` hash option, the test-only entry, and every worker start in `worker-entry.test.ts` (round 2, findings 1-2).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam` round 1 Medium 1; coordinator decision, owner-delegated: recorded exception to rule 6): AC3 adds that the stub entry calls the exported `main`, so the spawns test the real ready line, error line, exit code and signal handling.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
