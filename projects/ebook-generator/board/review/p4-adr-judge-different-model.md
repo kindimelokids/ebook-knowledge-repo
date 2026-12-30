@@ -127,3 +127,12 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). ADR 0015 written, awaiting reviewer-architecture round 1
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to in-progress/. round 1 FAIL (1 High), fixing
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 2). round 1 fixed (High 1, Mediums 2-3, Lows 4-7), awaiting round 2
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb, round 1 fix (owner-delegated 2026-12-30: recommended option): High 1 by
+  an identity probe per row at start-up and on a setting change (C4: a changed row has no known id until probed; the
+  tier answers `identity-unknown`), the judge row's model name and base URL in the fingerprint, and scenarios (a), (b),
+  (c) with outcomes. Mediums 2-3 folded as a coordinator exception to rule 6: the fingerprint hashes the exact request
+  (post-`strictSchema` schema, a fixed non-empty fixture chapter with every extra kind through the real chapter-to-text
+  path) and the answer reader's output on canned answers (C5); a pass is keyed by fingerprint, language and sample
+  hash (C6). Lows 4-5 folded (per-kind arithmetic; ₹62-616 tagged `UNVERIFIED`, floor = old-prompt judge). Lows 6-7 in
+  `adr/known-issues-adr.md` §ADR 0015; Open no longer says "met"; the spec edit of feature-04 AC16b, AC16c, AC28 is a
+  follow-up. ADR now 282 lines.
