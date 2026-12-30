@@ -4,14 +4,14 @@ title: "Course layout follow-ups: the map's compose row takes pictures, a conten
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/test/layout.test.ts]
 depends_on: [p6-f03-04-compose-course-book, p6-f03-04-compose-course-book.m2-gathered]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-cf9b085a
+claimed_at: 2026-12-30T21:20:08+0530
+branch: card/p6-f03-04-compose-course-book.m1-gathered
 created: 2026-12-30
 ---
 
@@ -110,3 +110,4 @@ card: the render card and `p6-f03-10` carry the `compose` signature in their han
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, at the coordinator's request): seeded from that card's round 1 Mediums 5, 6 and Low 8. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, closing; coordinator decision, owner-delegated): round 2 (PASS) findings 1, 4 and 5 appended word for word as AC4-AC6; now depends on `.m2-gathered`, which also holds `layout`.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
