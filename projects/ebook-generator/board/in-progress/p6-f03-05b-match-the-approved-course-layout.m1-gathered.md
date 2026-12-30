@@ -4,16 +4,16 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05b-match-the-approved-course-layout round 1, 2026-12-30, findings 3-8
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T20:32:09+0530
+branch: card/p6-f03-05b-match-the-approved-course-layout.m1-gathered
 created: 2026-12-30
 ---
 
@@ -97,3 +97,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
   3-8 verbatim (finding 3 first), by the coordinator's instruction (milestone side). It shares `test/render.test.ts` and
   `render` with `p6-f03-05-render-screen-pdf.m1-gathered`; the claim guard keeps the two apart. Not claimed.
 - 2026-12-30 coordinator: depends_on gained `p6-f04-02-disclaimer-page-drawn` (milestone B, same layout and render modules) so this side card cannot block B.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
