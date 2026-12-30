@@ -4,7 +4,7 @@ title: "A dropped book's stray files go with it, so no erasure leaves a user's b
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
 depends_on: [p6-f03-02-first-version-in-library.m1-gathered]
 milestone: C
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T18:28:01+0530
 branch: card/p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books — A dropped book's stray files go with it
@@ -118,3 +120,4 @@ for rows already recorded whose book is still there (by `starts_with(blob_key, b
   no longer has to find them. Residual: a stray row recorded before migration 003 whose book was already dropped keeps
   `user_id` null and no erasure finds it (none expected: milestone C is not deployed).
 
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
