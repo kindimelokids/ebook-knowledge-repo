@@ -4,7 +4,7 @@ title: "Run the app's tests on GitHub's test runners"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: High
 modules: [ebook-app/.github]
 depends_on: []
@@ -14,6 +14,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T17:23:38+0530
 branch: card/p0f-66-github-test-runners
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-66-github-test-runners — run the app's tests on GitHub's test runners
@@ -101,6 +103,8 @@ OK pre-review p0f-66-github-test-runners: all checks passed
 
 ## Review
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator: filed at the owner's request ("set up GitHub test runners for the tests").
@@ -114,3 +118,4 @@ OK pre-review p0f-66-github-test-runners: all checks passed
   - Postgres shared memory on Linux: no setting needed. `CHROME_PATH`: not needed.
   - Repository visibility: public (unauthenticated API 200), so `curl` on the Actions API reads results; logs need a login.
   - Not merged; released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). workflow green on GitHub, run 52744632622
