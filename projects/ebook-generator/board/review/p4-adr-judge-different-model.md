@@ -154,3 +154,16 @@ Notes:
   hash (C6). Lows 4-5 folded (per-kind arithmetic; ₹62-616 tagged `UNVERIFIED`, floor = old-prompt judge). Lows 6-7 in
   `adr/known-issues-adr.md` §ADR 0015; Open no longer says "met"; the spec edit of feature-04 AC16b, AC16c, AC28 is a
   follow-up. ADR now 282 lines.
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| two-process-settings | `p4-adr-judge-different-model.f1-two-process-settings` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
