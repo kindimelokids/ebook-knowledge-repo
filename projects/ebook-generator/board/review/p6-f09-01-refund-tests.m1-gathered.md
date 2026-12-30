@@ -4,7 +4,7 @@ title: "Refund suite: alert-once checks, the nudge count, the reissue trigger, t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests]
 milestone: C
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-99bafb33
 claimed_at: 2026-12-30T17:44:08+0530
 branch: card/p6-f09-01-refund-tests.m1-gathered
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -122,6 +122,8 @@ Notes:
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: seeded from `p6-f09-01-refund-tests` round 1, findings 3-12 (coordinator's instruction). Not claimed.
@@ -142,3 +144,4 @@ Notes:
 
   Run by hand (VERIFY's command): 59 tests, 0 pass, 59 fail, 19 s; the same named first messages as before (41 / 8 / 3 / 3 / 1 / 1 / 1 / 1), no import, TypeError or setup failure. `tsc --noEmit` clean; `pending-rule.sh --card` and `pre-review.sh` pass.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run https://github.com/kindimelokids/ebook-app/actions/runs/52753573912 (`1b98650`): success (type check, `npm test`, build). Released to review/ for round 2; not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 2). round 2: High 1 fixed, Medium 2 folded; CI run 52753573912 success
