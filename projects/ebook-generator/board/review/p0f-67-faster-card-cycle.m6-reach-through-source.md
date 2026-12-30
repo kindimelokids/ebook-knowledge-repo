@@ -4,7 +4,7 @@ title: "app_tests_reaching follows imports through app source files, so a test t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/tests/pre-review.sh]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-31T04:27:10+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m6-reach-through-source — app_tests_reaching follows imports through app source files, so a test that reaches a module through another module is the card's
@@ -92,3 +94,4 @@ code file at the rev, not only from test/ and tests/; the output stays the runna
   of `factory/scripts/pre-review.sh` (check (t), lines 32-34) still lists the reach as "by its path ...; through helpers and
   support.ts; or through the running app": it now also goes through app source files (Low, for the reviewer to file).
   claim.sh's WARN of tests outside a card's modules reads the same function, so it now names more tests. Released to review/.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
