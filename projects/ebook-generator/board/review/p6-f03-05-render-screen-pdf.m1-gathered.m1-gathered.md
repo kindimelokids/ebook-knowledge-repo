@@ -4,7 +4,7 @@ title: "Render test follow-ups: a failing test names its own line, and a killed 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf.m1-gathered, p6-f03-05b-match-the-approved-course-layout.m1-gathered]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T02:03:03+0530
 branch: card/p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered — Render test follow-ups
@@ -107,3 +109,4 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
   the coordinator's instruction (milestone side). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: pre-review at `51ecf7b`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
