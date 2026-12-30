@@ -4,7 +4,7 @@ title: "tests/PENDING id rule: who removes the id of a card that closes by split
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/agents/implementer.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md]
 depends_on: []
 milestone: side
@@ -92,3 +92,4 @@ Closure: Passed. M1 folded by wording only, as a coordinator exception to rule 6
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: done. Coordinator direction taken as given (owner-delegated 2026-12-30: recommended option). definition-of-done.md grew by 4 lines (the one gate item) and was held at 300 by tightening wording only, no rule dropped, in: Closing order ("Cleanup comes last" paragraph, 3 lines to 2); The gate rules (closing paragraph, 3 lines to 2); Prototype card (first item, 2 lines to 1); Research verification card (last two items, 5 lines to 3); and a few words in "Split code cards" and "Which gate applies" (line count unchanged). Search for other citers of the old text: `grep -rn "next implementer\|no open id" factory projects`; only comments in pending-rule.sh (out of scope) say "no open id".
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS; M1 folded. definition-of-done.md kept at 300 lines by re-wrapping the gate item (no other wording trimmed).
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; M1 folded
