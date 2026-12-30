@@ -4,14 +4,14 @@ title: "One attempt writes, illustrates and renders a book within N to N+2 pages
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-1f155ad0
+claimed_at: 2026-12-30T05:42:17+0530
+branch: card/p6-f03-10-attempt-makes-book
 created: 2026-12-29
 ---
 
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 Medium 2, at the coordinator's request): now depends on `p6-f03-book-model-version-time`, which builds `book-model.versionTime(ms)`; this card stamps each version's `createdAt` with it from its injected `now()` and sets `copyrightPage.year` from the same value (map row `book-model`; choices A24). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path). `modules:` adds `ebook-app/test/generation.test.ts`, its new test file (map §Files no module owns (a)). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, round 1 Medium 5): `layout.compose` is `compose(content, format, pictures?)`; `pictures` is a `ReadonlyMap<assetId, Uint8Array>` of the picture bytes, and a place whose picture is not in it is drawn as an empty frame of its size. Call it with the pictures, or every place is empty. The map's `layout` row still reads `compose(content, format)` until `p6-f03-04-compose-course-book.m1-gathered` AC1 lands.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: claimed.
