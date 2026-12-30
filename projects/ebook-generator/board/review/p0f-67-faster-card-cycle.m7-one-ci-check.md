@@ -65,7 +65,27 @@ the two can drift.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+
+No findings at any severity.
+
+Notes:
+- Full tier; commits f72aabc8, e2aba93f, 97433272; diff inside the card's declared modules.
+- No check lost: merge-card.sh:166-182 does every check the removed release.sh block did (head found, skip when already in main, head contains main, page readable, run of this commit, Status Success), at the same point, before anything is merged or the board moves.
+- Failure paths: a refused `--ci` exits 1 and release.sh:360-367 exits before the board moves; card stays in review/, nothing pushed.
+- No `--tested` left in release.sh; DoD:54 and factory/INDEX.md:88 still accurate.
+- Docs: no two-place check described anywhere; merge-card.sh header and NARROW_MSG updated (AC3).
+- tests/merge-card.sh 281 ok; tests/chain.sh 216 ok; both exit 0 under /bin/bash 3.2.
+- Mutants caught: head-contains-main dropped (4 failures); release.sh passing --tested (20); merge-card.sh exit swallowed (2).
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. No findings, so nothing to fold or file; a factory script card on knowledge-repo master, nothing to merge in the app.
 
 ## Handoff log
 
