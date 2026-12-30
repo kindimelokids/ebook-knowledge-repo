@@ -101,9 +101,13 @@ Notes:
 ````
 
 
+- Closure: Passed. No findings; merged at 02480b6.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded from `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1, finding 1. Not claimed. Coordinator decision 2026-12-29 (owner-delegated): added to `p6-f01-06`'s `depends_on`, so it merges before f01-06.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): added one test to `test/instrumentation.test.ts`, commit 2e4834d on `card/p6-f04-01-dated-disclaimer-wording.m3-gathered`. It passes against the current `register` and fails under both named mutants (checked by scratch edits to `src/instrumentation.ts`, reverted). The card is a test over code that already behaves, so there was no failing-first run on the real code; the mutants stand in for it. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). 
+- 2026-12-30 coordinator: narrow merge suite under host load (`npx tsc --noEmit` and `test/instrumentation.test.ts`, 3 of 3, via `merge-card.sh` with `FACTORY_MERGE_INSTALL='npm ci --offline'` and the AI keys emptied). Merged into app master at 02480b6.
+
