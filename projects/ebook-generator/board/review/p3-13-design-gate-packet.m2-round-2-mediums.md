@@ -4,7 +4,7 @@ title: "Gate packet: round 2's Medium and Low"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/compare.md]
 depends_on: [p3-13-design-gate-packet.m1-round-1-mediums]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-30T15:35:27+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-13-design-gate-packet.m2-round-2-mediums — Gate packet: round 2's Medium and Low
@@ -70,3 +72,4 @@ created: 2026-12-23
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-13-design-gate-packet`'s round-2 FAIL (its Medium and Low).
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro: claimed after one LOST (board busy) and a retry. compare.md refreshed; owner-delegated 2026-12-30: recommended option: the gate pass (direction 2, 2026-12-24) is stated in a note at the top, and the page is otherwise kept as the packet it was. Board states looked up 2026-12-30. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). for review
