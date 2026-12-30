@@ -123,6 +123,8 @@ Notes:
 - Scope: the branch touches only `tests/f08-download/*` and `tests/PENDING`, the two declared modules.
 ````
 
+Closure: Passed. Round 1 FAIL (High 1: a nondeterministic last-character fixture), fixed at `30f6037`; round 2 PASS, no findings. Merged at `740e411` (ebook-app master, `--no-ff`; narrow suite `npx tsc --noEmit` + `pending-rule.sh`, both clean; `npm test` skips `tests/f08-download` by `tests/PENDING`; its line `tests/f08-download  p6-f08-04-download-a-version` stays until p6-f08-04). The branch took origin/master in `6305b74` to settle a two-line `tests/PENDING` conflict (both lines kept).
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
@@ -139,3 +141,5 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to in-progress/. 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (test-writer, round 1 fix): High 1 fixed at `30f6037` (from `c638703`): the "last character changed" fixture flips the top of the last character's 6 bits (always one of the 4 the 32 bytes keep), so it never decodes to the real token's bytes (200,000 random tokens: 0 collisions, was 1 in 16); `link.test.ts` self-checks that no bad-token fixture equals the real token as text or as decoded bytes; VERIFY.md §Settled interfaces: non-canonical encodings are not required to be refused (owner-delegated 2026-12-30, recommended option: no criterion asks for it). Run: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f08-download/**/*.test.ts'`: 24 tests, 0 pass, 24 fail, none an import error: 22 `POST /api/library/download (the 15-minute link) is not implemented yet: src/app/api/library/download/route.ts does not exist (p6-f08-04-download-a-version makes this pass)`, 2 `library does not export download(requester, versionId, format) …`. `tsc --noEmit` 0; `pre-review.sh` (a)-(e) PASS. Full `npm test` not run (machine load, as instructed).
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). round 1 High 1 fixed; failing suite: 24 tests, 24 fail naming the missing route or library.download; branch card/p6-f08-01-download-link-tests at 30f6037
+- 2026-12-30 coordinator 2026-12-30: narrow merge suite (suite skipped by PENDING; host load).
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 2 PASS; merged at `740e411` after merging origin/master into the branch (`6305b74`, `tests/PENDING` conflict, both lines kept).
