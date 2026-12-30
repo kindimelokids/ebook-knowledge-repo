@@ -4,7 +4,7 @@ title: "Form complete and pages: a huge page count kept as Infinity, and the kep
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders/form-model.ts, ebook-app/src/app/new/page.tsx, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/helpers/conditionals.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -13,7 +13,7 @@ claimed_at: 2026-12-30T21:20:55+0530
 branch: card/p6-f02-08-form-complete-and-pages.m1-gathered
 created: 2026-12-30
 milestone: side
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -105,6 +105,8 @@ Notes:
 - AC4 trim does not hide a missing `form.error.pages.min`. Pre-existing weakness: `order.part.chapter`'s reach check is met trivially by "हर अध्याय में…" (possible Low follow-up).
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 implementer: filed from `p6-f02-08-form-complete-and-pages` round 1 Lows 4 and 5 (coordinator instruction), verbatim.
@@ -115,3 +117,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). implemented; GitHub run 58 Success
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to in-progress/. round 1 FAIL: wholeDigits backtracks quadratically
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593 (implementer): round 1 FAIL fixed (High 1), head `5ca77a6`, run 68 Success; Low follow-up `p6-f02-08-form-complete-and-pages.m2-chapter-part-reach` filed in todo/. Released to review for round 2.
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 2). round 1 High fixed; run 68 Success
