@@ -81,7 +81,27 @@ rewrites they cause, and how many of the review's issues they catch.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-31 (one High; Mediums 2-4 fixed by coordinator instruction; Lows 5-6 folded)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/architecture/cost-model.md:30, :290-300; prototypes/quality-check-cost/README.md:104-123 | The new figures break N1 (≤ ₹10 to make a Basic book) even off-peak, and the output never says so. The owner kept N1 as the target on 2026-12-29 (HANDOFF G3). With D11's `v4-pro` judge, a Basic English Course book costs ₹34.18 at peak and ₹17.09 off-peak (README:117). §13, README §4 and OQ4 compare only against ₹23 and ₹122. The N1 Answers row at :30 still says "Off-peak, the mean is ₹5.49, and every type leaves room for at least 1 of the cheapest images", which is now false for a paying Course book. OQ4 option (b) "raise the prices" also departs from SPEC C8 ("sells at about ₹20, costs at most ₹10") without saying so. | A planner or the owner reads the cost model's read-first Answers table and takes off-peak running as the way to meet N1. The same document's own numbers put a paying Basic Course book 71% over N1 off-peak. The owner answers OQ4 without being told that every option except (c) leaves N1 and C8 broken. |
+| 2 | Medium | architecture/cost-model.md:286-288 | OQ4's recommended option (a) (AC32 made linear and AC33 folded into AC16, then measure) comes with no figure for what it does to either price. Using README §7's own lever figures (which I recomputed: −₹69.6, −₹37.4 plus the register, −₹17.9), the Premium English first pass drops to about ₹115. Add C ₹48.82 and it is about ₹164 before any rewrite, against ₹119.12. Basic English stays at about ₹29 or more against ₹22.46. | The owner, who on autopilot usually takes the recommended option, accepts (a) expecting it to fix the price breach. A spec card and the L1-L3 runs (about $0.61) are spent before anyone learns that neither price is met. |
+| 3 | Medium | architecture/cost-model.md:20, :267-269; board/HANDOFF.md | OQ4 is added to a list labelled "for the `p4-12` bulk review", but `p4-12` is already in `done/`. Nothing on the board or in HANDOFF carries OQ4, the ≈ $0.20 top-up AC4 says to ask for, or the L1-L3 runs that would satisfy AC1 and AC2. No follow-up card exists. | The next coordinator loads HANDOFF and `todo/` and never sees OQ4 or the top-up request. L1-L3 never run, and the cost model keeps the "Revisit when" figures `UNVERIFIED` with no one assigned. AC1 and AC2 also stay unticked, so the universal gate ("each AC satisfied") blocks closing to `done/` unless the scope is narrowed or moved to another card. |
+| 4 | Medium | architecture/cost-model.md:31 | The Answers row "Does the ₹20 Basic price hold? Locally, at the mean, yes … 43% margin" is left unchanged beside the new row :33, which says ₹23 is not met once the checks are counted. | A reader who stops at row :31 concludes Basic is profitable locally. Under the current feature-04 spec, a paying Basic Course book makes a loss of ₹11.72. |
+| 5 | Low | prototypes/quality-check-cost/README.md:194 | The cache lever reads "₹238 → ₹125 (`results.csv` column)". The first-pass cached sum in `results.csv` is ₹123.65; ₹124.87 is the regens.csv low-scenario total. | A reader checking the figure against the cited column finds a different number. |
+| 6 | Low | prototypes/quality-check-cost/model.py:119, :123, :130 | The finance books' AC16, AC31 and AC34 inputs reuse the physics conventions, the India region sheet and the physics syllabus stand-in. README §Method does not say this applies to the finance books. | The effect on cost is small (a few hundred tokens a call). It is noted so a later live run is not compared like for like by mistake. |
+
+Notes:
+- `python3 -I model.py` re-run: exit 0; results.csv, regens.csv and ac35-repeats.csv byte-identical. Prices match the DeepSeek pricing page; D11 forces `v4-pro`.
+- Recomputed and correct: AC16 worked figure (28,828 in, ₹3.96); AC32 Premium (1,163,019 in, ₹149.23); quadratic growth; fee and margin math (₹22.46, ₹119.12, ₹10.96, ₹58.12); make costs and deficits; flash 42%; L1-L3 run costs ($0.61).
+- AC1/AC2 partial status honestly recorded; OQ4 flagged, not silently decided.
+- Precedent for model.py exists (other prototypes commit scripts); not a finding.
+- Finding 2 could be argued High; kept Medium because OQ4 says measure first.
+````
 
 ## Handoff log
 
