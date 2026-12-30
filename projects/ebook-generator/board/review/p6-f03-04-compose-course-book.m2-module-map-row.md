@@ -82,7 +82,6 @@ Notes:
 - Not verified: M1-M3, F3, F24; the 48-book sweep is a sample.
 ````
 
-- Round 1: pending
 
 ## Handoff log
 
