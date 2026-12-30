@@ -4,12 +4,15 @@ title: "The start-up test's temporary-folder check proves the app's folder is in
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/start-up-database-app.test.ts, ebook-app/test/helpers/server.ts]
 depends_on: [p6-f02-05a-start-up-test-tmpdir-race]
 milestone: side
 repo: ebook-app
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-4979b207
+claimed_at: 2026-12-30T15:15:33+0530
+branch: card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered
 ---
 
 # p6-f02-05a-start-up-test-tmpdir-race.m1-gathered — findings gathered from round 1
@@ -57,3 +60,4 @@ Gathered: findings 1 (Medium) and 2 (Low) of `p6-f02-05a-start-up-test-tmpdir-ra
 ## Handoff log
 
 - 2026-12-30: written from `p6-f02-05a-start-up-test-tmpdir-race` round 1, findings 1 and 2. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-4979b207: claimed.
