@@ -68,3 +68,4 @@ Commands, in `/Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4
 
 - 2026-12-30: written from `p6-f02-05a-start-up-test-tmpdir-race` round 1, findings 1 and 2. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-4979b207: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-4979b207: branch `card/p6-f02-05a-start-up-test-tmpdir-race.m1-gathered` at d298025 pushed; pre-flight filled; released to review. A first full `npm test` run was void (the machine's 32 shared-memory segments ran out, and two browser test files hung); the second, on a quiet machine, passed.
