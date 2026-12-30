@@ -4,13 +4,13 @@ title: "A test holds the case length check to the outline's title, not the answe
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f05-01-write-case-book.m2-case-titles-held]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f4b27b02
+claimed_at: 2026-12-31T01:38:53+0530
+branch: card/p6-f05-01-write-case-book.m4-length-check-title-test
 created: 2026-12-31
 milestone: B
 ---
@@ -63,3 +63,4 @@ Source: review of `p6-f05-01-write-case-book.m2-case-titles-held` round 1, 2026-
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Low 2 of `p6-f05-01-write-case-book.m2-case-titles-held` round 1 (coordinator instruction; rule 6 follow-up card).
+- 2026-12-31 s-Prashants-MacBook-Pro-f4b27b02: claimed.
