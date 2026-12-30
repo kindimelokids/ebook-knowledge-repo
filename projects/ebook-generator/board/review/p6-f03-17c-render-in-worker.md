@@ -110,7 +110,20 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 at `high`). Verdict, verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `tests/f03-generation/startup.test.ts:59` (pending); board `todo/p6-f03-12-attempts-to-the-callers-policy.md` | The author's warning that the pending start-up suite will now stop at the render check is written only in this card's handoff log. `p6-f03-12` will un-pend that suite and owns its AC5/AC6, but its card does not mention the check. Its `modules:` also hold neither `tests/f03-generation/startup.test.ts` nor `test/helpers/worker-stub-entry.ts`, so it cannot make the fix itself. Nothing on `p6-f03-11` covers it either. The hand-off is not enough. | I spawned the real entry on the trial merge exactly as `startup.test.ts` does (cwd the repo root, `NODE_ENV=test`, no `RENDER_*`). It exits 1 with "The renderer cannot start: RENDER_TYPST_PATH is not set ... RENDER_FONT_DIR is not set". When `p6-f03-12` un-pends the suite, its AC5/AC6 test fails with "exited with 1 before it was ready", whatever `generation` does. Fixing it needs a test file outside that card's modules. The AC5 IMAGE_PROVIDER test still passes, because the images settings are read first. Route: a follow-up card, or a coordinator edit adding the test file and the stub entry to `p6-f03-12`'s `modules:` with a hand-off line. |
+| 2 | Low | `src/worker/index.ts:53-55` | No test fixes the order of the render check and `databaseUrl`'s wait for Postgres. Mutant M6' moved the check after the wait (still before `db.connect`) and every test passed. | A local `npm run dev` with no Typst, where the web never brings its Postgres up: the owner gets the `LOCAL_PG_PORT ... npm run dev` refusal after the 120 s wait, instead of the Typst message at once. |
+| 3 | Low | `test/worker-render.test.ts` (AC1, AC3 stub test) | The stub run cannot tell the Typst adapter from a hand-written render that returns a 2-page PDF and meters (mutant M10 survived). No failure scenario identified: `createRender` only accepts an engine that passed the check, so a fake engine cannot be built that way. | None realistic. |
+
+Notes: Pin security holds: the stub's hash given as settings, .env/.env.production lines (including __proto__ variants) and CLI/JSON arguments, under every NODE_ENV, was refused each time with the pinned a6fb57…. Start-up order, stub entry and test isolation verified. Mutants killed M1, M2, M4, M5, M7, M8, M9, M11'; survived M3 (not a finding), M6' (#2), M10 (#3). Real-Typst run passed. Trial merge onto 2088475: 646 tests, 636 pass, 0 fail, 10 skip; tsc 0; build 0. Tests before code (d2add61, then 5ad0224); only declared modules touched.
+````
+
 
 ## Handoff log
 
@@ -128,3 +141,8 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
   `tests/f03-generation/startup.test.ts` (pending) spawns the real entry with no RENDER_* settings, so once un-pended its
   AC5/AC6 start will stop at the render check; it needs `test/helpers/worker-stub-entry.ts` and the stub settings. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). implementation complete; full suite, tsc, build green; pre-review OK
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (closing): round 1 PASS verdict pasted; Lows 2 and 3 to
+  `p6-f03-17c-render-in-worker.m1-gathered`. Stopped before Medium 1's edit of `p6-f03-12` and before the merge: the open
+  card `todo/p6-f03-08-attempt-policy-tests.m1-gathered.md` holds `ebook-app/tests/f03-generation`, the folder of
+  `startup.test.ts`, so adding that file to `p6-f03-12`'s `modules:` would overlap it. Waiting on the coordinator.
+
