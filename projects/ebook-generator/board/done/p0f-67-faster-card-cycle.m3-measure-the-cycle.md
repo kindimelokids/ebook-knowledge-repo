@@ -4,7 +4,7 @@ title: "Measure the card cycle on the next three real p6- code cards after p0f-6
 phase: 0
 agent: implementer
 reviewer: reviewer-plan
-status: review
+status: done
 modules: []
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -158,3 +158,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to todo/, claimed as 's-Prashants-MacBook-Pro-7bb55926'. 1 of 3 rows measured; only one p6- code card has closed since p0f-67. Claim again after two more close.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). measured three light cards; mean 43.5 min; follow-up m10 filed
+- 2026-12-31 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS; folds
