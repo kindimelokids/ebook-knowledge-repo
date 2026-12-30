@@ -109,7 +109,25 @@ Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings. | — |
+
+Notes:
+- Light-tier review of merge-base dc41b31 to 9d4fb1b; pre-review says light (18 source lines), both files in the card's modules; tests-only commit 0daa299 precedes 9d4fb1b. `tsc --noEmit` exit 0; `pre-review.sh --tests` 20/20 files; `test/schema-check.test.ts` 32/32.
+- The memo is correct: a pure function of (node, value, path, mode); entries stored only after their walk returns. NaN and -0 handled consistently with `same()`. Same object reached by two paths kept apart by the path key. Skipped re-adds in "all" mode keep output order (final `Set` keeps first-seen order). First-problem-only mode stored under its own key.
+- 120,000 random schema/value pairs compared old vs new code (3 seeds × 20k × both functions): 0 differences.
+- Mutants caught: key without path; key without mode; memo not keyed by value; no memo lookup (19,155 ms against 100 ms).
+- Timing margin about 40× (2.3 ms against 100 ms).
+- Not verified: values mutated during the walk (getter/Proxy); Map allocation cost on a large book.
+````
+
+- Closure: Passed (round 1 `VERDICT: PASS`, no findings), 2026-12-31. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--tested 3fcf6c6`) as `4b2f181` on the app's master, branch head `3fcf6c6`. coordinator 2026-12-31: narrow merge suite (`npx tsc --noEmit` and `test/schema-check.test.ts`, `test/book-model.test.ts`, 59 of 59); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52827747511 (`3fcf6c6`, after origin/master was merged into the branch twice; the first merge `cd08ab4` was green on run https://github.com/kindimelokids/ebook-app/actions/runs/52825217097 but master moved again).
 
 ## Handoff log
 
@@ -118,3 +136,4 @@ Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: pre-review at `9d4fb1b`: OK, all checks passed; the card's tests 20 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: memo in `problemsOf` keyed by shape, value, place and whether problems are collected; CI run 52820388837 Success on `9d4fb1b`; released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS pasted; origin/master merged into the branch (`cd08ab4`, then `3fcf6c6`), CI Success on run 52827747511; merged as `4b2f181`; closed to done.
