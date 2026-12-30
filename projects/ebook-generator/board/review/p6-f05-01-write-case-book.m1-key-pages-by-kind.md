@@ -134,6 +134,8 @@ Notes:
 
 Round 2 follow-up (coordinator 2026-12-31): Medium 1 filed verbatim as `todo/p6-f05-01-write-case-book.m2-key-column-steps`, and noted on `todo/p6-f05-09-attempt-makes-every-type` as a known input.
 
+- Closure: Passed (round 2 `VERDICT: PASS`, one Medium), 2026-12-31. Medium 1 filed as `todo/p6-f05-01-write-case-book.m2-key-column-steps`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `7e45251` on the app's master, branch head `121ffb5`. coordinator 2026-12-31: narrow merge suite (`test/writer-case.test.ts`, 49 of 49); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52860564970
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
