@@ -4,7 +4,7 @@ title: "Failing tests: a refund decided in the caller's transaction is issued on
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f09-refund, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-30T14:30:38+0530
 branch: card/p6-f09-01-refund-tests
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -123,6 +123,8 @@ Notes: Trial merge onto origin/master 8be3cac (clean merge, `--no-commit`, then 
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
@@ -135,3 +137,4 @@ Notes: Trial merge onto origin/master 8be3cac (clean merge, `--no-commit`, then 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: `tests/PENDING` now lists `tests/f09-refund  p6-f09-03-refund-decided-and-issued p6-f09-04-refund-sweep-and-stop p6-f09-05-owner-resolves-refund` (its own commit; module added to the card by the coordinator). New head `6179c8d` (pushed). Checked without a full run: the `npm test` script's file selection prints "tests/PENDING: skipping … tests/f09-refund/" and keeps 53 files, 0 under tests/f09-refund. `pre-review.sh` passes (a)-(e). The branch is 4 commits behind origin/master, none touching `tests/PENDING`.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL (verdict on §Review). Fixed Highs 1 and 2 only: `resolveRefund`'s answer settled in VERIFY.md (success `{state, ...}`, refusal `{refused: 'not-found' | 'state' | 'in-flight'}`, never a throw) and asserted by every refusal test and both close-race branches; the seven-alert test is now `p6-f09-05`'s, the two-entries and seeded-sequence invariants `p6-f09-04`'s, and 03 keeps a test of the seven reasons' words (ids settled: `refund-failed`, `refund-refused`, `owner-fix`, `stopped`, `owed-24h`, `closing-24h`, `close-note-found`) and of the three alerts it raises. New head `b759bd2` (pushed). Run by hand, same command: 57 tests, 0 pass, 57 fail, about 3.5 minutes under load; by message: 39 "the fake provider has no script(…)… p6-f09-03's", 9 "billing has no billing.refund… (p6-f09-03…)" (one inside the ten-callers answers), 3 "no setPayment… p6-f09-03's", 3 "table billing_refunds does not exist… (p6-f09-03…)", 1 "the queue billing.refunds was not created… (p6-f09-03)", 1 "no schedule with cron */10… (p6-f09-04)", 1 "billing has no billing.payments… (p6-f09-04…)". `tsc --noEmit` clean; `pre-review.sh` passes. Mediums 3-8 and Lows 9-12 seeded as `todo/p6-f09-01-refund-tests.m1-gathered.md`, which `p6-f09-05` now depends on (findings 6, 7: the double-refund window). Back to review for round 2 with a fresh reviewer.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). 
