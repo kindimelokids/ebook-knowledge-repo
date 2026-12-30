@@ -4,7 +4,7 @@ title: "Make a theme that lacks a style render reads, or a body that asks for a 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [ebook-app/src/modules/layout/types.ts, ebook-app/src/modules/layout/front-matter.ts, ebook-app/src/modules/layout/templates/course.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-02-shared-front-pages.m1-theme-contract]
@@ -137,3 +137,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (implementer): tests `4064923` (fail first: tsc 4 errors, 3 of 45 layout tests), code `349e452`; tsc exit 0, `layout.test.ts` 45/45, Course `compose` byte-identical (sha1 `6cefcb4c…`), CI run 52770188033 Success, pre-review all PASS. Released to review; not merged. Choices recorded in Pre-flight (owner-delegated 2026-12-30: recommended option).
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-0e0fb9a0'. head 349e452, CI run 52770188033 Success; not merged
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/, claimed as 's-Prashants-MacBook-Pro-0e0fb9a0'. round 1 PASS; Low folded
