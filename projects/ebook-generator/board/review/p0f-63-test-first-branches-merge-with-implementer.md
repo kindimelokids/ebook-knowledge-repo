@@ -4,7 +4,7 @@ title: "A test-first suite merges at closure; npm test skips the directories in 
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-30T15:14:53+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -101,6 +101,8 @@ Notes:
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 coordinator (via the implementer of `p6-f02-01-order-form.m1-gathered`): seeded. Implementer Sonnet `high`; reviewer-code Opus `high`. Not claimed.
@@ -138,3 +140,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to in-progress/. round 1 FAIL: fixing High 1
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: round 1 FAIL (verdict pasted under Round 1). Fixing it, with the coordinator's decision (owner-delegated 2026-12-30: recommended option): every implementer card named on a `tests/PENDING` line removes its own id when it closes; the card whose removal leaves no id deletes the line; the DoD "passes unchanged" item applies to that last card only, an earlier card logs the suite's pass and fail counts and shows its own criteria's tests pass; a done card's id is never left on a line. Stated the same way in definition-of-done.md (implementation gate), implementer.md (Method 5, Never) and test-writer.md (Never).
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: M2 (test-writer.md Output now names a directory under `ebook-app/tests/`) and L5 (reviewer is `reviewer-spec`) are folded into this card as a recorded exception to rule 6, on the coordinator's instruction. M3 and M4 are seeded as `p0f-63-test-first-branches-merge-with-implementer.m1-gathered` (depends on `p0f-26-merge-policy-for-split-code-cards.m2-gathered`, which holds reviewer-code.md). Follow-up for an app card (not edited here, the app repo is out of scope): the header of `ebook-app/tests/PENDING`, line 6, says "The last implementer card to make the suite pass removes its line". It should say each implementer card removes its own id and the one that leaves none deletes the line; as written it agrees with the new rule only for the last card. It is not filed as a card by me; the coordinator may add it to an app card on `ebook-app/tests/PENDING`.
+- 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 2). round 2 ready
