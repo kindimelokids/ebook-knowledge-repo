@@ -63,7 +63,7 @@ refused if called; on the no-network fake AI it is refused outside tests.
 
 | # | Card | Why it is on the path | Hours |
 |---|---|---|---|
-| 1 | `f03-04-compose-course-book` (in progress) | `layout`: the course template and its picture places | 3-4 |
+| 1 | `f03-04-compose-course-book` (done) | `layout`: the course template and its picture places | 3-4 |
 | 2 | `f03-05-render-screen-pdf` | `render`: the English screen PDF, its page count; refuses a missing Typst or font | 3-4 |
 | 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |

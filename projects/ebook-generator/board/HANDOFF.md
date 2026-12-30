@@ -51,18 +51,18 @@ questions: see §Decisions made since KICKOFF.
 **2026-12-30 (s-…312bee73): `p5-reorder-milestones-b-to-e` done as split.** No `todo/` card waits on a later milestone
 (35 → 0); chains B 9 (was 42), C 33, D 38 (was 47), E 51 (was 48), re-measured 2026-12-30 by `p0f-65…m2`; `plans/milestones.md` has
 the moves. Its fix cards `.f1-f03-15-waits-on-failed-order` and `.f2-f08-07-needs-notifications` are done. `p5-a22` and
-`p0f-55…m2` still hold plans files (`depends_on` done; `claim.sh` exit 3 if one is in flight). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
-visitor (lever L2). Owner to decide: accept ADR 0011; split `src/app` per screen (not yet written up). Seeded
+`p0f-55…m2` wait in `todo/` and hold plans files (`depends_on` done; `claim.sh` exit 3 if one is in flight). Owner-delegated (recommended option), for bulk review: `f08-01` AC4 makes its own test
+visitor (lever L2). Owner to decide: accept ADR 0013 (`src/app` per route, `proposed`); ADR 0011 is accepted (§Decisions). Seeded
 `p0f-67-faster-card-cycle` (owner: a simple card in 15-20 min, every check kept). Coordinator slip to avoid: round-2
 fixes made in `review/` leave `review_round: 1`; release the card back first, and never send round 2 to round 1's reviewer.
 
-**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in progress) → `p6-f03-05` →
-`-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (in progress), `p6-f03-17c`, `p6-f02-16` → `p6-f08-12` → `p6-f02-18`, `-17b`.
+**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path is done and merged (app master `c969741`): `p6-f03-04` → `p6-f03-05` →
+`-10` → `p6-f03-17` → `p6-f02-17`, and beside it `p6-f03-17a`, `-17b`, `-17c`, `p6-f02-16` → `p6-f08-12` → `p6-f02-18` (checked on `board/done/`).
 **Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
 no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
 (and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
-**In flight, not A:** `p6-f03-08` (C): finish its review round, then stop; the `p6-f03-01…m1-gathered` chain (D): `.f1`
-in review, then `.f3`, `.f2` in side slots. Side cards only when nothing on A's path is claimable.
+**In flight, not A:** `p6-f03-08` (C) is done; the `p6-f03-01…m1-gathered` chain (D): `.f1`
+in progress, then `.f3`, `.f2` (both in `todo/`) in side slots. Side cards only when nothing on A's path is claimable.
 `claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on whole path
 segments, and a trailing `/` changes nothing. A card names the narrowest paths it edits, test files by path, never `ebook-app/test`.
 

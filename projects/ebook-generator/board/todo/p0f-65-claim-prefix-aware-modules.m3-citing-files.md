@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/plans/feature-02-order.md]
-depends_on: [p0f-65-claim-prefix-aware-modules.m2-gathered]
+depends_on: []
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
@@ -51,7 +51,7 @@ Source: the search of `projects/` and `factory/` for the exact-string rule, `p0f
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (for `module-map-choices.md`) and `factory/agents/reviewer-plan.md`'s (for `plans/feature-02-order.md`: module exclusivity, field completeness) on <date>, <n> items fixed.
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
 
@@ -64,3 +64,4 @@ Source: the search of `projects/` and `factory/` for the exact-string rule, `p0f
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner, `p0f-65…m2-gathered`): filed from the search of `projects/` and `factory/` for the exact-string rule. No card in `in-progress/` or `review/` or `todo/` holds either file in `modules:` (checked 2026-12-30).
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4 (planner, `p0f-65…m2-gathered` round 1 findings 3, 4): `depends_on` emptied (m3 needs nothing of m2); Pre-flight names both checklists.
