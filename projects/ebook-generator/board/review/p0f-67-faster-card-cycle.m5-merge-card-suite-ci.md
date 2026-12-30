@@ -4,7 +4,7 @@ title: "merge-card.sh --suite narrows the merge suite only with the branch head'
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T00:12:05+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-67-faster-card-cycle.m5-merge-card-suite-ci — merge-card.sh --suite narrows the merge suite only with the branch head's passing CI run, as release.sh does
@@ -94,3 +96,4 @@ Source: review of `p0f-67-faster-card-cycle` round 2, finding 3 (Medium), word f
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: every file in `factory/scripts/tests/` under /bin/bash 3.2 at 22d6249d:
   0 failures in all but board-scripts (941 ok, 1 FAIL: `17 AC1 attempts '4x' is refused`, a 10-second timing cap in a
   claim.sh check, outside this card; 0 failures rerun alone; details in `bug-split-sh-reviewer-field`'s handoff log).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). merge-card.sh --suite needs --ci <run-url> or --tested; DoD agrees; merge-card tests 270/0; check copied, follow-up m7 filed
