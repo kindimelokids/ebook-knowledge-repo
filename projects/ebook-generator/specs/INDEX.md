@@ -21,7 +21,7 @@
 | 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 265 |
 | 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 239 |
 | 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 300 |
-| 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition | 175 |
+| 04b | [features/feature-04-validator-book-wide.md](features/feature-04-validator-book-wide.md) | You build or test F4's checks over the whole book (§H, AC31 to AC38): overlap, contradictions, promises, the solver, repetition; D18 counts their AI calls | 197 |
 | 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 298 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |
@@ -40,7 +40,7 @@ from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §F
 | 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 160 |
 | 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 280 |
 | 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 297 |
-| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks; `p2-q2` round 2 findings 2-10) | 43 |
+| 04b | [features/known-issues-f04-part2.md](features/known-issues-f04-part2.md) | You plan or build flow F4: the continuation of known-issues-f04.md (SPEC and GLOSSARY terms for the book-wide checks; `p2-q2` round 2 findings 5-8 open, 2-4, 9-10 folded) | 49 |
 | 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 174 |
 | 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 162 |
 | 07 | [features/known-issues-f07.md](features/known-issues-f07.md) | You plan or build flow F7 | 123 |

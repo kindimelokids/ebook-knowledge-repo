@@ -7,7 +7,7 @@
 
 ## INDEX
 1. [p2-q2-book-wide-checks round 1, finding 8](#p2-q2-book-wide-checks-round-1-finding-8) — `validator`, `writer`: SPEC F4 and GLOSSARY do not name the book-wide checks, *contents* with its section lines, *conventions* or *numerical*
-2. [p2-q2 round 2, findings 2-10](#p2-q2-round-2-findings-2-10) — `validator`, `writer`: AC32/AC33 run order, re-solving after a chapter regeneration, a regenerated previewed part, a preview's forward references, a rewrite against later chapters, AC32's claims-list path unbarred; Lows: AC13's "has", calls per item, the paid check's AC33 count
+2. [p2-q2 round 2, findings 2-10](#p2-q2-round-2-findings-2-10) — `validator`, `writer`: open: a preview's forward references, a rewrite against later chapters, AC32's claims-list path unbarred, AC13's "has"; folded by the `.f1` card: the run order, re-solving, a regenerated previewed part, calls per item, the paid check's AC33 count
 
 ## p2-q2-book-wide-checks round 1, finding 8
 
@@ -41,3 +41,9 @@ Modules: `validator`, `writer` (`module-map.md`; the book-wide checks and the co
 | 8 | Low | feature-04-validator.md:92 (AC13, compaction 4) vs feature-03-generation.md:62 (AC6) | "has the PDF's content" means slightly less than "carries the same content as the PDF": an EPUB with extra content satisfies "has". feature-03 AC6 keeps the old wording, so the two files now word one rule differently. | A tester reads "has" as "contains at least" and passes a reflowing EPUB with an extra page; feature-03 AC6 would fail it. |
 | 9 | Low | feature-04-validator-book-wide.md:82-83 vs :89-90 (AC34) | "answers each in a call shown the item" can be read as one call per item. The criterion's calls line says one call per chapter. | A builder makes one call per item, and the calls far exceed c + h. |
 | 10 | Low | feature-04-validator-book-wide.md:115-116 (AC38, paid check) | "one call per check per changed part" does not fit AC33, which checks one chapter together with its extras. | A user edits chapter 3 and its worksheet, then pays for a check with AI. One build makes 1 AC33 call, another makes 2. |
+
+Status (2026-12-30): findings 2, 3 and 4 **folded** into feature-04-validator-book-wide.md by
+`p2-q2-book-wide-checks.f1-ac33-extra-calls` (D18: the run order AC31 → AC32 → AC33 → AC34 with AC38's worked cases
+recomputed; a chapter's regeneration re-solves nothing; a regenerated previewed part is previewed no longer). Lows 9
+and 10 are **fixed** by the same card, as part of its one counting rule (AC34: one call per chapter, all its items;
+the paid check: one call per check per unit holding a changed part). Findings 5, 6, 7 and 8 stay open.

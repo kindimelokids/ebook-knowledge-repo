@@ -24,11 +24,12 @@ branch:
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
 2. [Reproduction](#reproduction)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+4. [The fix, checked](#the-fix-checked) — AC2's counts, AC3's cases, AC5's regression
+5. [Files to load](#files-to-load)
+6. [Out of scope](#out-of-scope)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -58,25 +59,59 @@ the cap skips the re-check and breaks AC37. The same when AC34 fails a QnA part 
 Direction owner-delegated 2026-12-30: recommended option (the coordinator); record it as a decision row of the
 book-wide file (D18) with the options weighed.
 
-- [ ] AC1 — Given the reproduction's book, when AC38's caps are read, then AC33's cap is 10 + 1 = 11: AC38 counts,
+- [x] AC1 — Given the reproduction's book, when AC38's caps are read, then AC33's cap is 10 + 1 = 11: AC38 counts,
   per check, the regenerations of every part that check can fail or re-checks (for AC33 the chapter and each of its
   extras), each counted as often as it was regenerated (at most 2 under feature-04 AC18).
-- [ ] AC2 — The class: every count across AC31 to AC34 (AC31's r, AC32's and AC33's g, AC34's h, the paid check with
+- [x] AC2 — The class: every count across AC31 to AC34 (AC31's r, AC32's and AC33's g, AC34's h, the paid check with
   AI) uses that one counting rule, stated once in AC38; each check's "AI calls" line agrees with it. The card lists
   each count it checked and what it found.
-- [ ] AC3 — The run order AC31 → AC32 → AC33 → AC34 is stated, and AC38's worked case is recomputed under it (the
+- [x] AC3 — The run order AC31 → AC32 → AC33 → AC34 is stated, and AC38's worked case is recomputed under it (the
   round 1 case, chapter 7 regenerated twice by AC32, and the reproduction's worksheet case), each with its numbers.
-- [ ] AC4 — Fold, if they fit the 300-line limit, round 2's Mediums 2, 3 and 4 (in
+- [x] AC4 — Fold, if they fit the 300-line limit, round 2's Mediums 2, 3 and 4 (in
   `known-issues-f04-part2.md` §p2-q2 round 2): the order (AC3 here); whether a chapter's regeneration re-solves its
   unchanged MCQs and numericals (recommended: no, AC34 re-runs only when its MCQ or QnA part is regenerated); a
   regenerated previewed part is no longer previewed and is checked like any part (feature-04 AC7, X9). A folded
   Medium is marked so in that list; one not folded stays there with a line why on this card.
-- [ ] AC5 — A regression check: the reproduction, re-read against the edited file, gives a cap at or above the calls
+- [x] AC5 — A regression check: the reproduction, re-read against the edited file, gives a cap at or above the calls
   a correct run makes; and a run that skips the worksheet's re-check is named as breaking AC37.
-- [ ] AC6 — Every file stays within 300 lines with its INDEX; `specs/INDEX.md` counts are corrected.
+- [x] AC6 — Every file stays within 300 lines with its INDEX; `specs/INDEX.md` counts are corrected.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## The fix, checked
+
+All in `specs/features/feature-04-validator-book-wide.md` (2026-12-30), decided as D18. One rule, stated once in AC38:
+a check's cap is u + R, u its units, R every regeneration, whatever check caused it, of a part it watches, made after
+the check first ran on that part's unit, counted as often as made (at most 2 per part, feature-04 AC18).
+
+AC2, each count checked:
+
+| Count | Before | Now |
+|---|---|---|
+| AC31's r | the contents page's regenerations; agreed with the rule | R of the contents page; cap at most 1 + 2 = 3; AC31's calls line says "after it" |
+| AC32's g | chapter regenerations after the check first ran; agreed | R of the chapter; calls line adds "on it" |
+| AC33's g | chapter regenerations only, while AC33 fails and re-checks extras: **the defect** | R of the chapter and each extra, whichever check failed it; calls line written out, no longer "as AC32" |
+| AC34's h | MCQ and QnA regenerations; silent on a chapter regeneration (M3) and on one call per item (L9) | R of the MCQ and QnA parts; a chapter regeneration re-solves nothing; one call per chapter, all its items |
+| Paid check | "one call per check per changed part": 1 or 2 AC33 calls for a chapter and its worksheet (L10) | R = 0, one call per check per unit holding a changed part: 1 AC33 call |
+| u in an order's version | "not a previewed chapter 1"; silent on a regenerated previewed part (M4) | a unit counts unless all its watched parts are previewed and none regenerated |
+
+AC3, the cases recomputed under AC31 → AC32 → AC33 → AC34 (AC38 (i) to (iv); 10 chapters, each with MCQs):
+(i) round 1's chapter 7, regenerated twice by AC32: AC31 1, AC32 12, AC33 10 (was 12: AC33 now first runs after AC32
+ends), AC34 10. (ii) the reproduction: AC33 11 (cap 10 + 1), AC32 10, AC34 10. (iii) AC34 fails chapter 5's QnA once:
+AC34 11, AC33 11, AC32 10. (iv) contents and chapter 1 previewed, chapter 1's MCQs regenerated by a free check: AC31 0,
+AC32 9, AC33 10, AC34 10.
+
+AC4: Mediums 2, 3 and 4 folded (the rules' run-order bullet, AC34's calls line, the rules' previewed bullet, D18); Lows
+9 and 10 fixed by AC2's rule. Each marked in `known-issues-f04-part2.md` §p2-q2 round 2; Mediums 5-7 and Low 8 stay.
+
+AC5, regression: the reproduction re-read against the edited AC38 gives AC33 a cap of n + R = 10 + 1 = 11, equal to
+the 11 calls a correct run makes (10 first runs and the worksheet's re-check). A run that skips the re-check makes 10
+calls and delivers a worksheet AC33 never passed: AC38 case (ii) names it as breaking AC37.
+
+AC6: feature-04-validator-book-wide.md 197 lines, known-issues-f04-part2.md 49, each with its INDEX; `specs/INDEX.md`
+rows 04b corrected (175 → 197, 43 → 49). feature-04-validator.md, feature-03-generation.md, known-issues-f04.md and
+known-issues-f03.md are unchanged.
 
 ## Files to load
 
@@ -95,7 +130,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-30, 2 items fixed: AC31's cap read
+  1 + R even where a previewed contents page makes u = 0 (now "at most 1 + 2 = 3"); D18 did not say it narrows D17.
 
 ## Review
 
@@ -107,3 +143,6 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: created by split.sh from p2-q2-book-wide-checks round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-30 spec-writer (s-Prashants-MacBook-Pro-ab3cb2d4): D18 recorded (owner-delegated, recommended option); AC38's
+  one counting rule (u + R per check, watched parts), the run order AC31 → AC32 → AC33 → AC34, cases (i)-(iv); Mediums
+  2-4 folded, Lows 9-10 fixed; AC1-AC6 met (§The fix, checked). Released for round 1.
