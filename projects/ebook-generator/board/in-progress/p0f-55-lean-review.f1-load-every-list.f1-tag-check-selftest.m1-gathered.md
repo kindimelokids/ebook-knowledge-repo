@@ -4,14 +4,14 @@ title: "known-issues-rule.sh: a malformed only: pattern must fail, the board exc
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: [p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T15:13:58+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -75,3 +75,4 @@ review of `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: gathered from `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` round 2 findings 1-3.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
