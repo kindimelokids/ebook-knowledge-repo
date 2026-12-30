@@ -51,9 +51,12 @@ Observed 2026-12-30 at 9cac5f9 (the review): (1) the Python MCQs of `else:`, `wh
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reviewer's three extras, when the writer judges each chapter, then each is accepted in 1 call. Direction (coordinator, owner-delegated 2026-12-30: recommended option): in `extras.worksheet` and `extras.mcqs` only, count as code a Python line ending in `:` whose first word is a keyword (`if`, `elif`, `else`, `for`, `while`, `try`, `except`, `finally`, `with`, `def`, `class`); a dotted name with no spaces (`arr.length`, `Math.PI`); a comparison or logical expression between names or literals (`a === b`, `x == 5`, `a && b`). Each piece is dropped only as the code token, never the English around it.
-- [ ] AC2 — The class: every English probe of the parent's round 1 and round 2 is still refused (the existing tests stay and pass), and every other group (titles, headings, running text) is judged as at 1fc032b.
-- [ ] AC3 — Each new test fails without the fix (checked by reverting the code).
+- [x] AC1 — Given the reviewer's three extras, when the writer judges each chapter, then each is accepted in 1 call. Direction (coordinator, owner-delegated 2026-12-30: recommended option): in `extras.worksheet` and `extras.mcqs` only, count as code a Python line ending in `:` whose first word is a keyword (`if`, `elif`, `else`, `for`, `while`, `try`, `except`, `finally`, `with`, `def`, `class`); a dotted name with no spaces (`arr.length`, `Math.PI`); a comparison or logical expression between names or literals (`a === b`, `x == 5`, `a && b`). Each piece is dropped only as the code token, never the English around it.
+  Evidence: tests `AC1: Hindi Python MCQs whose options are lines with their colon…`, `AC1: a Hindi Python worksheet of if/else, while, for/continue and try/except lines…` and `AC1: Hindi JavaScript MCQs whose options are property reads and comparisons…` are the review's three extras; all three fail at 9cac5f9 (commit `0df78c4`, 3 of 103 fail, each "…is not in Hindi") and pass at `d2add99`. The worksheet goes in one line per item: the book schema refuses a text with a line break before the language check runs. The review's multi-line worksheet, given straight to `languageProblem`, is accepted too (checked by hand: the code goes line by line). Fix in `program-code.ts` (`HEADER`, `DOTTED_NAME`, `COMPARISON`, line by line), commit `d2add99`.
+- [x] AC2 — The class: every English probe of the parent's round 1 and round 2 is still refused (the existing tests stay and pass), and every other group (titles, headings, running text) is judged as at 1fc032b.
+  Evidence: every test of the parent's rounds 1 and 2 still passes, untouched (the 17 round 1 English texts, English in literals, English laid out as code); a new test refuses English around each new token (`if you are not sure, write it in the box:`, `The arr.length value is…`, `When a === b is true…`, and three more). `checks.ts` is not changed by this card: every group but `extras.worksheet` and `extras.mcqs` is judged as at 1fc032b. I do not have the review's 35 round 2 English probes word for word; they are listed only by kind (`()`, `=`, `;`, `{}`, dots, `%`, `/`, `**`, `+=`, `==`, keywords, `console.log()`). Of these kinds, only dots and `==` became new tokens, and a token is dropped alone, so the English words of such a text are still counted.
+- [x] AC3 — Each new test fails without the fix (checked by reverting the code).
+  Evidence: the three review tests fail at `0df78c4`. Mutants applied and reverted one at a time: no header rule (2 fail); a header never prose (1, the English-around-tokens test); header keywords counted toward prose (1, the for/while header MCQs); no dotted names (1); no comparisons (1); a comparison dropping its literals (1, Hindi in a comparison literal); dotted names matched inside literals (1, the file-name test). One mutant survives: judging a text whole instead of line by line. It cannot be seen through the writer, because the schema refuses a line break first; it is kept for a text given straight to `languageProblem`, the review's own call. A `!a` rule was written and then removed: one letter, not in the direction, and no test could see it.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -73,7 +76,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2026-12-30, 2 items fixed (a dotted name inside a string literal was dropped: guarded; an untested `!a` rule removed).
+- Branch `card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads`, head `d2add99`, cut from `chain.sh --tip` = `origin/card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` (`9cac5f9`, `--no-track`); pushed. Commits: tests `0df78c4` (failing), `146c320`; code `d2add99`.
+- `npx tsc --noEmit` exit 0; `test/writer.test.ts` 108/108. Full suite locally (the chain branch has no CI), `--test-concurrency=1`, AI keys empty: `npm test` 460 tests, 460 pass, 0 fail, 0 skipped. `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'`).
+- `pre-review.sh` final output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads: all checks passed
+  ```
 
 ## Review
 
@@ -86,3 +100,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: created by split.sh from p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras round 2 (depth 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in. Finding verbatim; AC from the coordinator's direction (owner-delegated 2026-12-30: recommended option). Depth 2: a round-2 failure here is accepted and recorded (`split.sh --accept`), not split. Start from `factory/scripts/chain.sh --tip` (`split-code-cards.md` §Starting a chain card); never merge it by hand. split.sh copied the reviewer as `high`; corrected to `reviewer-code`.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9cac5f9). Finding confirmed: the review's three extras are refused there. Fixed on the coordinator's direction (owner-delegated 2026-12-30: recommended option), in `extras.worksheet` and `extras.mcqs` only. Known limits for the reviewer: a header's own words are dropped with it when they are short (`for example:` drops two words); `x = a == b` and slices in a header (`if x[1:2]:`) are not handled; English inside string literals and comments is still counted (round 1 Medium 4, card `.f2-code-in-extras.m1-gathered`). node_modules cloned from p4-21's worktree (its lock adds `sharp`). Released to review/; not merged: the chain merges when this card, its last open card, passes (`chain.sh --may-merge` at closure).
