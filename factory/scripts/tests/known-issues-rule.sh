@@ -87,7 +87,10 @@ expect() {
   local ok=no
   case "$3" in
     none) [ -z "$2" ] && ok=yes ;;
-    only:*) [ -n "$2" ] && ! printf '%s\n' "$2" | grep -q -v -E -- "${3#only:}" && ok=yes ;;
+    only:*)
+      # grep exits 2 on a malformed ERE; `! grep -v` would read that as "every line matches"
+      printf '' | grep -q -E -- "${3#only:}"; [ $? -ne 2 ] || { echo "FAIL $1: malformed only: pattern '${3#only:}'"; fail=1; return; }
+      [ -n "$2" ] && ! printf '%s\n' "$2" | grep -q -v -E -- "${3#only:}" && ok=yes ;;
     *) echo "FAIL $1: unknown want '$3'"; fail=1; return ;;
   esac
   if [ "$ok" = yes ]; then echo "ok   $1"
@@ -96,6 +99,9 @@ expect() {
 
 # --- self-test on scratch copies -------------------------------------------------
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+# re <text>: the text as an ERE that matches it literally (the scratch dir's path goes into patterns)
+re() { printf '%s' "$1" | sed 's/[][\\.*^$+?(){}|]/\\&/g'; }
+RT="$(re "$T")"
 # adr_list <dir> <INDEX text 1> <INDEX text 2>: writes the scratch module list. Its §a is tagged
 # `jobs` and `generation` over two lines (a table row naming `images` must not count); §b's tag
 # names no module; §c has no tag, only a table row saying `Modules:`, which is no tag.
@@ -131,7 +137,8 @@ probe="$( fail=0; expect 'probe' 'a' 'only:^a$' 2>&1; echo "rc=$fail" )"
 expect "self-test: expect passes a well-formed only: pattern" \
   "$([[ $probe == *rc=0 ]] || echo "expect failed a well-formed pattern: $probe")" none
 # Each self-test below plants exactly one defect and accepts only the message of the one check it
-# targets, anchored at both ends, so disabling that check alone turns it red.
+# targets, anchored at both ends, so disabling that check alone turns it red. The c1-c3 messages
+# start with the scratch repo's absolute path, so their patterns start with it too (RT, escaped).
 mk "$T/a"; printf 'Lists: [the rule](../standards/%s). Load `specs/known-issues-spec.md`.\n' "$LINK" > "$T/a/factory/agents/planner.md"
 expect "self-test: a planning file naming a fixed list path fails"   "$(defects "$T/a")" \
   'only:^factory/agents/planner\.md:1:.*`specs/known-issues-spec\.md`.* \(a fixed list path; point to the rule instead\)$'
@@ -143,13 +150,13 @@ expect "self-test: a missing planning file fails"                    "$(defects 
   'only:^factory/agents/planner\.md: missing$'
 mk "$T/c1"; printf "## Follow-up cards\n\n\`find projects/<project> -name 'known-issues-*.md' -not -path '*/board/*'\`\n" > "$T/c1/factory/standards/review-loop.md"
 expect "self-test: a review-loop.md without the rule's heading fails" "$(defects "$T/c1")" \
-  "only:/factory/standards/review-loop\.md: no '### Finding every list' section\$"
+  "only:^$RT/c1/factory/standards/review-loop\.md: no '### Finding every list' section\$"
 mk "$T/c2"; printf '## Follow-up cards\n\n### Finding every list\n\nFind the lists.\n' > "$T/c2/factory/standards/review-loop.md"
 expect "self-test: a review-loop.md without the find command fails"  "$(defects "$T/c2")" \
-  "only:/factory/standards/review-loop\.md: the rule's find command is missing\$"
+  "only:^$RT/c2/factory/standards/review-loop\.md: the rule's find command is missing\$"
 mk "$T/c3"; rm "$T/c3/factory/standards/review-loop.md"
 expect "self-test: a missing review-loop.md fails"                   "$(defects "$T/c3")" \
-  'only:/factory/standards/review-loop\.md: missing$'
+  "only:^$RT/c3/factory/standards/review-loop\.md: missing\$"
 mk "$T/d"; mkdir -p "$T/d/factory/notes"; printf '## INDEX\n' > "$T/d/factory/notes/known-issues-x.md"
 expect "self-test: a list outside projects/ fails"                   "$(defects "$T/d")" \
   "only:^factory/notes/known-issues-x\.md: a list the rule's find does not return \(it must be projects/<project>/\*\*/known-issues-\*\.md\)\$"
