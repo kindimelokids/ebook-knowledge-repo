@@ -4,7 +4,7 @@ title: "Local download: pin the file name's safety, the web's and worker's blob 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/library/versions, ebook-app/src/app/composition.ts, ebook-app/test/library-download-local.test.ts]
 depends_on: [p6-f03-17a-worker-entry-and-dev, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -110,3 +110,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c (owner-delegated 2026-12-30: recommended option): merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `cbb7091` on the app's master. coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52773636405.
 
 Closure: Passed (round 1 `VERDICT: PASS`), Low 1 accepted, no action (reviewer: not a defect). Merged at cbb7091.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS
