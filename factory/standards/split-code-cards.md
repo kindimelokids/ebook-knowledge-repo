@@ -46,7 +46,7 @@ except `--check-base`, which reads `HEAD` where you stand: run that from the car
 | Where does a new card start? | `chain.sh --tip <card-id>` | `origin/card/<id>` |
 | Does this branch hold the chain? (app worktree) | `chain.sh --check-base <card-id>` | [The base check](#the-base-check) |
 | Is any other chain card open? | `chain.sh --may-merge <card-id>` | [Closing](#closing-a-chain-card) |
-| Has the chain merged? (not whether a card is open) | `chain.sh --merged <card-id>` | exit 0 merged, 2 not merged, 1 no answer; [rules 4-5](#closing-a-chain-card) |
+| Has the chain merged? (open cards count only if the root's branch is gone) | `chain.sh --merged <card-id>` | exit 0 merged, 2 not merged, 1 no answer; [rules 4-5](#closing-a-chain-card) |
 
 Exit codes. This list governs. The header comment of `chain.sh` is a summary: where it differs from
 this list (it once put a closed card with no branch on origin and diverging branches under exit 1 for
@@ -56,19 +56,25 @@ every option, which is wrong for `--check-base`), follow this list:
   `--merged` a chain not merged.
 - **1** not answerable, so never a yes. Every option: no such card, a board it cannot read, a
   `parent:` naming a card on no column, or links that loop. More, by option:
-  - `--tip`: the chain has no closed card yet; no git checkout; a closed card with no branch on
-    origin; closed branches that diverge ([rule 6](#closing-a-chain-card)).
-  - `--check-base`: no git checkout where you stand; main not found when the root's branch is on
-    origin (set `FACTORY_APP_MAIN`). A closed card with no branch on origin is **not** exit 1 here:
+  - `--tip`: the chain has no closed card yet; no git checkout; no origin, or a failed fetch (no
+    stale answer); a closed card with no branch on origin; closed branches that diverge
+    ([rule 6](#closing-a-chain-card)).
+  - `--check-base`: no git checkout where you stand; no origin, or a failed fetch; main not found
+    when the root's branch is on origin (set `FACTORY_APP_MAIN`). A closed card with no branch on origin is **not** exit 1 here:
     it prints `missing origin/card/<id>` and exits 2, a finding. Divergence is not examined: it
     shows only as a closed card's commits missing from `HEAD`, again exit 2.
-  - `--merged`: no git checkout; no origin, or a failed fetch; main not found or not on origin (set
-    `FACTORY_APP_MAIN`). The two main causes arise only while the root's branch is still on origin:
-    once it is gone from origin after a fetch that worked, `--merged` exits 0 without looking for main.
+  - `--merged`: no git checkout; no origin, or a failed fetch; main not found (set
+    `FACTORY_APP_MAIN`).
+  - For every option that reads main (`--check-base`, `--merged`), a `FACTORY_APP_MAIN` that names no
+    branch on origin (a typo) is this exit 1, never "not on main". Main is read only while the root's
+    branch is on origin. Once it is gone from origin after a fetch that worked, `--merged` exits 0
+    without looking for main, **if no chain card is open**. With one open, the branch never reached
+    origin or went for another reason, so `--merged` exits 2, `not merged`, naming the open card.
 - **3** the card is in no split-code chain, or its chain's root is a document card.
 
-`--tip` and `--check-base` fetch the app repo first. If they warn that the fetch failed, their answer
-comes from stale refs and is **not** a safe answer: get the fetch working and ask again.
+`--tip`, `--check-base` and `--merged` fetch the app repo first, every branch of origin whatever the
+clone's own refspec (a `--single-branch` clone's missing card branch is no "branch gone"). If the fetch
+fails they stop with exit 1 and name it, so there is no stale answer: get the fetch working and ask again.
 
 ## Closing a chain card
 
@@ -114,7 +120,7 @@ is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
    exits 1, do not merge. Only divergence ("the closed cards ... diverge") or a branch that does not
    hold the tip means it was not started from the tip: that is [rule 6](#closing-a-chain-card). For
    the other `--tip` exit 1 causes ([the list](#the-chain-and-its-tip)), file no divergence card: no
-   git checkout: fix it and ask again (a failed fetch is only a warning there, and no safe answer);
+   git checkout, or no origin, or a failed fetch (exit 1 naming it): fix it and ask again;
    an unreadable board: the bug card of rule 1, and nothing merges until `chain.sh` answers; a closed
    card with no branch on origin (owner-delegated 2026-12-30: recommended option): if
    `card/<that id>` still exists in the app repo, `git push origin card/<that id>` restores it, then
@@ -200,8 +206,8 @@ git -C <app> fetch -q origin &&                              # a failed fetch st
 ```
 
 The `&&`s stop the block when the fetch or `--tip` fails, so `worktree.sh` never branches from
-main or from a stale tip; read why in the message (exit codes above). `--tip` itself only warns
-on a failed fetch, so the fetch is made first, where its exit code counts.
+main or from a stale tip; read why in the message (exit codes above). `--tip` fetches too and
+stops with exit 1 on a failure, so the snippet's own fetch is no longer the only guard.
 
 **One chain card at a time** (owner-delegated 2026-12-29: recommended option). Two at once start
 from the same tip and their branches diverge ([rule 6](#closing-a-chain-card)). `claim.sh` refuses
@@ -227,7 +233,7 @@ for review. Standing in the card's app worktree, on its branch:
 
 Exit 2, with `missing origin/card/<id>` or `root already on main: …` lines, is a High finding: the
 branch misses a closed chain card's commits (so its merge would leave that card's fix, or scope, off
-main), or the root merged early. Exit 0 prints `ok: …`. Exit 1, or a fetch warning, means the
+main), or the root merged early. Exit 0 prints `ok: …`. Exit 1 (a failed fetch included) means the
 check has not run: it is still owed, and there is no PASS without an exit 0.
 
 **A board fault** (a `parent:` naming a card on no column, or links that loop) makes `--check-base`

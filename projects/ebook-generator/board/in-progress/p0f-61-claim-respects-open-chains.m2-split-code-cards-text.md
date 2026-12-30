@@ -36,17 +36,17 @@ now does.
 
 ## Acceptance criteria
 
-- [ ] AC1 — §The chain and its tip, exit-code list: exit 1 of `--tip` and of `--check-base` adds
+- [x] AC1 — §The chain and its tip, exit-code list: exit 1 of `--tip` and of `--check-base` adds
       "no origin, or a failed fetch" and, for every option that reads main, "a `FACTORY_APP_MAIN` that
       names no branch on origin".
-- [ ] AC2 — The paragraph "`--tip` and `--check-base` fetch the app repo first. If they warn that the fetch
+- [x] AC2 — The paragraph "`--tip` and `--check-base` fetch the app repo first. If they warn that the fetch
       failed ..." says they now stop with exit 1 naming the fetch failure (no stale answer).
-- [ ] AC3 — §Starting a chain card: the sentence "`--tip` itself only warns on a failed fetch, so the fetch is
+- [x] AC3 — §Starting a chain card: the sentence "`--tip` itself only warns on a failed fetch, so the fetch is
       made first" is corrected (the snippet's own fetch may stay; it is no longer the only guard).
-- [ ] AC4 — The table row "Has the chain merged? (not whether a card is open)" and the `--merged` exit-1 bullet
+- [x] AC4 — The table row "Has the chain merged? (not whether a card is open)" and the `--merged` exit-1 bullet
       say that with the root's branch gone from origin and a chain card open, `--merged` answers "not merged"
       (exit 2), naming the open card.
-- [ ] AC5 — Optional, one line: the fetch reads every branch of origin whatever the clone's refspec, so a
+- [x] AC5 — Optional, one line: the fetch reads every branch of origin whatever the clone's refspec, so a
       `--single-branch` clone is no "branch gone".
 
 ## Files to load
@@ -62,7 +62,7 @@ now does.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-31, 0 items fixed (the text was re-read against `chain.sh` and `lib.sh`: AC1 exit-1 list for `--tip`, `--check-base`, `--merged` plus the `FACTORY_APP_MAIN` line; AC2 fetch paragraph; AC3 snippet note; AC4 table row and `--merged` open-card exit 2; AC5 refspec line; also rule 3's "failed fetch is only a warning" and the base-check "fetch warning" fixed. 299 lines, INDEX unchanged. `any-tool.sh` passes under /bin/bash 3.2; no other test greps the file's text (`merge-card.sh` only names it in a message).)
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -76,3 +76,4 @@ now does.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: filed from `p0f-61-claim-respects-open-chains.m1-gathered`: its script changes (AC1, AC7, AC11) left this standard's text behind, and the file is outside that card's modules.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: AC1-AC5 done in `split-code-cards.md` only; also corrected rule 3 and the base-check section, which still called a failed fetch a warning.
