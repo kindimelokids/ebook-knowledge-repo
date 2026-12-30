@@ -110,7 +110,7 @@ never by the author's say-so. On an app code card `pre-review.sh <id> <app-workt
 
 | Tier | When | The review | Effort |
 |---|---|---|---|
-| light | at most 200 changed source lines (test files not counted); no changed path, module or card title holds a word for money, deletion, access or secrets (payment, refund, erasure, admin, sign in, token, role...: the list is `pre-review.sh`'s); and no module that is always full: admin, billing, payments, accounts, auth, the library, blob-store, `src/app/api` | the diff, the card's tests (`pre-review.sh --tests`) and its criteria | `medium` |
+| light | at most 200 changed source lines (test files not counted); no changed path, module or card title holds a word for money, deletion, access or secrets (pay, paying, unpaid, price, quote, buy, credits, charge, amount, rupee, ₹, refund, erasure, admin, sign in, token, role...: the list is `pre-review.sh`'s); and no module that is always full: at `xhigh`, as holding money or deletion, `src/modules/` `orders`, `catalog`, `ledger`, `edits`, `fixes`, `account-closure`, `library`, `blob-store`, and `src/app/new`, `src/app/orders`; at `high`, admin, billing, payments, accounts, auth, `src/app/api` | the diff, the card's tests (`pre-review.sh --tests`) and its criteria | `medium` |
 | full | any other card, a factory script card included | all that `reviewer-<kind>.md` loads | `high`; `xhigh` for money or deletion |
 
 Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two

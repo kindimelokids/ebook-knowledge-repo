@@ -35,8 +35,9 @@
 #       the branch before review, and on the merge in merge-card.sh (definition-of-done.md).
 # Always printed, never a failure: the card's tests (TESTS) and the review tier (REVIEW), by the
 # rule of review-loop.md, Review depth: "full" if a changed path, a module or the card's title
-# holds a word for money or deletion (effort xhigh: XHIGH_RE), if a changed path or module is
-# one always reviewed in full (high: FULL_MODULES_RE), if they hold a word for auth, admin, an
+# holds a word for money or deletion (effort xhigh: XHIGH_RE), if a changed path or module is one
+# that holds money or deletion (xhigh: XHIGH_MODULES_RE) or one always reviewed in full (high:
+# FULL_MODULES_RE), if they hold a word for auth, admin, an
 # account, a secret or a migration (high: FULL_RE), or if over LIGHT_MAX_LINES lines of
 # non-test files changed (high); else "light" (effort medium).
 # The AC table: one row per "AC<n>" in the card's Acceptance criteria. Its evidence is each test
@@ -74,7 +75,7 @@ card="${loc#*:}"
 [ "$WRITE" -eq 0 ] || grep -q '^## Pre-flight' "$card" \
   || bad "card '$id' has no '## Pre-flight' section to write into (factory/templates/task-card.md has one)"
 [ -d "$wt" ] && git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || bad "'$wt' is not a git worktree"
-g() { git -C "$wt" "$@"; }
+g() { git -C "$wt" -c core.quotepath=off "$@"; }   # a path with a non-ASCII byte (₹) is printed as it is
 CHAIN_REPO="$wt"
 base="$(chain_main)" || bad "no main branch found in '$wt': set FACTORY_APP_MAIN"
 chain_has_ref "$base" || bad "'$base' does not exist in '$wt'"
@@ -238,9 +239,11 @@ fi
 # project's own for money, deletion, access and secrets; the modules are always full,
 # whatever the words. Light needs none of them and at most LIGHT_MAX_LINES source lines.
 lc() { tr '[:upper:]' '[:lower:]'; }
-XHIGH_RE='(^|[^a-z])(pay|pays|paid|payments?|payouts?|refunds?|refunded|refunding|billing|metering|invoic[a-z]*|chargebacks?|razorpay|webhooks?|delet[a-z]*|eras[a-z]*|purg[a-z]*|forget[a-z]*|gdpr|remov[a-z]* (a |an |the |every |all |their )?users?)([^a-z]|$)'
+XHIGH_RE='₹|(^|[^a-z])(pay|pays|paid|paying|unpaid|payments?|pric(e|es|ed|ing)|quot(e|es|ed|ing)|buy|buys|buying|bought|credits?|credited|charg(e|es|ed|ing)|amounts?|rupees?|payouts?|refunds?|refunded|refunding|billing|metering|invoic[a-z]*|chargebacks?|razorpay|webhooks?|delet[a-z]*|eras[a-z]*|purg[a-z]*|forget[a-z]*|gdpr|remov[a-z]* (a |an |the |every |all |their )?users?)([^a-z]|$)'
 FULL_RE='(^|[^a-z])(auth|authn|authz|authenticat[a-z]*|authori[sz][a-z]*|admin[a-z]*|log-?in|log-?out|sign[- ]?(in|out|up)|passwords?|tokens?|secrets?|roles?|permissions?|sessions?|accounts?|migrat[a-z]*)([^a-z]|$)|\.sql$|(^|/)db(/|$)'
-FULL_MODULES_RE='(^|/)src/app/api(/|$)|(^|/)src/modules/(library|blob-store)(/|$)|(^|/)(admin|billing|payments?|accounts?|auth)(/|$)'
+# Modules that hold money or deletion, from the module map and the app (p0f-67.f1): xhigh, whatever the words.
+XHIGH_MODULES_RE='(^|/)src/modules/(orders|catalog|ledger|edits|fixes|account-closure|library|blob-store)(/|$)|(^|/)src/app/(new|orders)(/|$)'
+FULL_MODULES_RE='(^|/)src/app/api(/|$)|(^|/)(admin|billing|payments?|accounts?|auth)(/|$)'
 names="$(printf '%s\n%s\n' "$changed" "$mods" | sed '/^$/d')"
 title="$(fm_get "$card" title)"
 srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
@@ -248,12 +251,14 @@ srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
   $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"
 hit() { { printf '%s\n' "$names" | lc | grep -E "$1" | sed -n 1p; printf '%s\n' "$title" | lc | grep -qE "$1" && echo "the title" || true; } | sed -n 1p; }
 x="$(hit "$XHIGH_RE" || true)"; f="$(hit "$FULL_RE" || true)"
+xm="$({ printf '%s\n' "$names" | lc | grep -E "$XHIGH_MODULES_RE" || true; } | sed -n 1p)"
 fm="$({ printf '%s\n' "$names" | lc | grep -E "$FULL_MODULES_RE" || true; } | sed -n 1p)"
-if [ -n "$x" ]; then tier="full (effort xhigh)"; why="payment, refund or deletion: $x"
+if [ -n "$x" ]; then tier="full (effort xhigh)"; why="money or deletion: $x"
+elif [ -n "$xm" ]; then tier="full (effort xhigh)"; why="a module that holds money or deletion, always reviewed in full: $xm"
 elif [ -n "$fm" ]; then tier="full (effort high)"; why="a module always reviewed in full: $fm"
 elif [ -n "$f" ]; then tier="full (effort high)"; why="auth, admin, account, secret or migration: $f"
 elif [ "$srclines" -gt "$LIGHT_MAX_LINES" ]; then tier="full (effort high)"; why="$srclines changed source lines, over $LIGHT_MAX_LINES"
-else tier="light (effort medium)"; why="$srclines changed source lines (at most $LIGHT_MAX_LINES), no payment, deletion, auth, admin, secret or migration word or module"; fi
+else tier="light (effort medium)"; why="$srclines changed source lines (at most $LIGHT_MAX_LINES), no money, deletion, auth, admin, secret or migration word or module"; fi
 emit "REVIEW $tier: $why"
 
 if [ "$fails" -gt 0 ]; then verdict="FAIL pre-review $id: $fails problem(s)"; else verdict="OK pre-review $id: all checks passed"; fi

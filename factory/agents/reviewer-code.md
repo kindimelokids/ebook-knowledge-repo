@@ -38,7 +38,11 @@ The rule is `standards/review-loop.md` §Review depth; this is what each tier me
 tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`: run it yourself, it writes nothing.
 
 - **Light** (effort `medium`): at most 200 changed source lines (test files not counted), no changed path,
-  module or title with a word for money, deletion, access or secrets, and no always-full module. Load the
+  module or title with a word for money, deletion, access or secrets (pay, paying, unpaid, price, quote, buy,
+  credits, charge, amount, rupee, ₹, refund, erasure, admin, sign in, token...), and no always-full module:
+  `xhigh`, as holding money or deletion: `src/modules/` `orders`, `catalog`, `ledger`, `edits`, `fixes`,
+  `account-closure`, `library`, `blob-store`, and `src/app/new`, `src/app/orders`; `high`: admin, billing,
+  payments, accounts, auth, `src/app/api`. The lists are `pre-review.sh`'s (`XHIGH_RE`, `XHIGH_MODULES_RE`). Load the
   diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
   checklist below on that.
 - **Full** (effort `high`; `xhigh` for money or deletion): everything in the table below.
