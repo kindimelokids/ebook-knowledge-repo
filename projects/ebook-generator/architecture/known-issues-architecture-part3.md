@@ -11,6 +11,7 @@
 4. [p4-book-schema-practice-fields round 1, findings 2-3](#p4-book-schema-practice-fields-round-1-findings-2-3) — `book-model`, `writer`, ADR 0014: the E14 prototype fails 3 of 8 tests on schema 2.0 with nothing in ADR 0014's files saying why; a "1.1" document may hold 2.0 shapes, and a 1.x book's new version may still hold a `write` name field
 5. [p4-book-schema-practice-fields round 2, findings 1-2](#p4-book-schema-practice-fields-round-2-findings-1-2) — `writer`, `book-model`: the put-back of `numericals` needs a per-chapter condition (formula chapters only), or strict mode forces one into every chapter; the strip of `Worksheet.items` must keep `tasks` required in JSON mode
 6. [p6-f02-01-order-form.m4-map-names-known-lists: ADR 0010 line 77 superseded in part](#p6-f02-01-order-form.m4-map-names-known-lists-adr-0010-line-77-superseded-in-part) — `app` (ADR 0010): `conditionals.ts` no longer holds `KNOWN`; each module and route folder owns its list
+7. [p6-f02-01-order-form.m4-map-names-known-lists round 1, finding 1](#p6-f02-01-order-form.m4-map-names-known-lists-round-1-finding-1) — `app`: map line 71-72 (c) states the route-folder case only in a parenthesis
 
 ## p6-f02-07-per-book-payment.m2-gathered round 1, findings 2, 5-7
 
@@ -85,3 +86,11 @@ ADR 0010 is accepted and is not edited; this entry is the superseding note for i
 - **Superseded:** the words "`test/helpers/conditionals.ts` (lists the conditionals of every `.tsx` with the TypeScript compiler, compared with its `KNOWN` list)".
 - **Now:** `test/helpers/conditionals.ts` still lists the conditionals of every `.tsx` with the TypeScript compiler, but holds no `KNOWN`. It compares them with the list each module owns, `src/modules/<m>/conditionals.known.ts`, and for `src/app` one `src/app/<route>/conditionals.known.ts` per route folder. A list at `src/app`'s root or below a module's top, and a conditional in a `src/app` root file, fail by name.
 - **Effect on cards:** a screen card edits only its own module's or route folder's list, held through its `modules:` entry (map line 71, item c). `explore.ts` and `rendered.ts` remain shared screen files.
+
+## p6-f02-01-order-form.m4-map-names-known-lists round 1, finding 1
+
+Source: review of `p6-f02-01-order-form.m4-map-names-known-lists` round 1 (2026-12-31, `reviewer-architecture`, PASS), `board/done/p6-f02-01-order-form.m4-map-names-known-lists.md` §Review. Copied word for word. Module: `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | projects/ebook-generator/architecture/module-map.md:71-72 | (c) is conditioned on the card holding `ebook-app/src/app`, but it says the list is held "through that module's own entry". The route-folder case is stated only in the parenthesis. | A planner of a `src/app/<route>` screen card could list only the folder and not the `conditionals.known.ts` path. Claim then fails to hold it apart from another card on that route. Not blocking, and the parenthesis answers it. |

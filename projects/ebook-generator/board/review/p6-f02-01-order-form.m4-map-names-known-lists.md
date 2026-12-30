@@ -69,10 +69,29 @@ or route folder's list.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | projects/ebook-generator/architecture/module-map.md:71-72 | (c) is conditioned on the card holding `ebook-app/src/app`, but it says the list is held "through that module's own entry". The route-folder case is stated only in the parenthesis. | A planner of a `src/app/<route>` screen card could list only the folder and not the `conditionals.known.ts` path. Claim then fails to hold it apart from another card on that route. Not blocking, and the parenthesis answers it. |
+| 2 | Low | projects/ebook-generator/board/in-progress/p6-f02-01-order-form.m4-map-names-known-lists.md (AC2) | AC2 names `known-issues-architecture.md`, but the note is in `-part3.md`. The pre-flight explains why. | None. The card text names a file the work does not touch. |
+
+Notes:
+- Map text matches the app code: `LIST_NAME = 'conditionals.known.ts'`, `listFolderOf` maps to `src/modules/<m>` or `src/app/<route>`, null at `src/app` root; `KNOWN` is gone.
+- No other contradiction in the map; ADR 0010 has no diff in 8f72cb7f.
+- The superseding note names the superseded words of line 77, the module (`app`) and m2 AC5.
+- part3 INDEX exact (6 entries); map 300 lines, part3 87; part3 justified (base file 296, part2 300).
+- Not verified: any-tool.sh (taken from the pre-flight).
+````
 
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): seeded at that card's closure from its reviewer's out-of-scope note. `modules:` names the map only; the known-issues note is the rule-6 record of the ADR's superseded line. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: round 1 PASS (2 Lows). L1 recorded in `architecture/known-issues-architecture-part3.md`. L2 acknowledged: AC2 names the base file, the note is in part3 because the base file and part2 are full; the pre-flight says so, no change.
+
+Closure: Passed round 1 (2 Low). L1 to `known-issues-architecture-part3.md`; L2 acknowledged, no action.
