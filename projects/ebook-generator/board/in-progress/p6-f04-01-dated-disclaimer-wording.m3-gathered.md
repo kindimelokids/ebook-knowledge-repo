@@ -4,7 +4,7 @@ title: "A register test that refuses a non-local mode with a draft in force"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m2-gathered]
 milestone: side
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review of p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-30T15:22:00+0530
+branch: card/p6-f04-01-dated-disclaimer-wording.m3-gathered
 ---
 
 # p6-f04-01-dated-disclaimer-wording.m3-gathered — `register` refuses a non-local mode while a draft wording is in force
@@ -65,3 +65,4 @@ Gathered: finding 1 of `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded from `p6-f04-01-dated-disclaimer-wording.m2-gathered` round 1, finding 1. Not claimed. Coordinator decision 2026-12-29 (owner-delegated): added to `p6-f01-06`'s `depends_on`, so it merges before f01-06.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
