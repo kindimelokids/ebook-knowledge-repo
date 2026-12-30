@@ -4,14 +4,14 @@ title: "Show every book's front pages as feature 05 says: unnumbered, a contents
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render]
 depends_on: [p6-f04-02-disclaimer-page-drawn]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-30T18:41:42+0530
+branch: card/p6-f05-02-shared-front-pages
 created: 2026-12-29
 ---
 
@@ -103,3 +103,4 @@ accounted in the plan.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Re-cut before release: `p5-03`'s `p6-f04-02` draws the Course disclaimer page, so this card keeps the other front pages. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): Why: `p6-f04-02` is B now; depends_on unchanged; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: the reason `p6-f04-02` is B restated; depends_on unchanged; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
