@@ -1,7 +1,7 @@
 # design/ — INDEX
 
 > What Phase 3 produces for the AI ebook generator: the screen list, the three app directions, and the book themes.
-> Last updated: 2026-12-23 by `p3-13-design-gate-packet` (added compare.md and compare/).
+> Last updated: 2026-12-30 by `p3-13-design-gate-packet.m2-round-2-mediums` (compare.md card states and findings).
 
 ## INDEX
 1. [Gate packet](compare.md) — start here to pick a direction and approve the themes
@@ -16,7 +16,7 @@
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
 | [INDEX.md](INDEX.md) | file | 65 | this index |
-| [compare.md](compare.md) | file | 176 | the owner's gate packet: the three directions side by side on the same screens, the four themes and the Hindi and Urdu samples, what each handles well and less well, known open items |
+| [compare.md](compare.md) | file | 175 | the owner's gate packet: the three directions side by side on the same screens, the four themes and the Hindi and Urdu samples, what each handles well and less well, known open items |
 | [screens.md](screens.md) | file | 89 | cross-cutting rules (six states, Urdu, phone-only, roles), the register of 38 screens, and what is not a screen |
 | [screens-actions.md](screens-actions.md) | file | 235 | the checklist of 184 user actions, each with its source and its one screen |
 | [screens-part-a.md](screens-part-a.md) | file | 205 | Part A, screens A01 to A18 (F1 to F8 and F12): six states each, plus what changes in Urdu and for a phone-only account |
