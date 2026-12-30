@@ -4,7 +4,7 @@ title: "Refund suite: alert-once checks, the nudge count, the reissue trigger, t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f09-01-refund-tests]
 milestone: C
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-99bafb33
 claimed_at: 2026-12-30T17:44:08+0530
 branch: card/p6-f09-01-refund-tests.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f09-01-refund-tests.m1-gathered — Refund suite: the round 1 Mediums and Lows
@@ -109,3 +111,4 @@ Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/action
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: the design answers this card needed (finding 5's trigger key, which §Out of scope sends to the coordinator: the coordinator's instruction was to take the recommended option) are **owner-delegated 2026-12-30, recommended options**, in VERIFY.md §Settled interfaces and one HANDOFF §Decisions row (the `resolveRefund` row kept as it was): reissue → next sweep, no new key; capture nudges at least the oldest refused row; refusal order `not-found`, `state`, `in-flight`; `refund.ownerCall {ownerId, call, at}`; `closedAt` on `close-note-found`; the fake's `onCall` names.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: **outside this card's modules, for the coordinator**: (1) provider-calls.md §What each provider answer does names "either idempotency-key format 400" with no text: create-normal.md gives "The idempotency key must be at least 10 characters long." and "The idempotency key must only contain alphanumeric characters, underscores, and hyphens" (https://razorpay.com/docs/api/refunds/create-normal.md, read 2026-12-30); (2) the map's and plan's `billing` rows lack this card's settled choices as well as the earlier ones (`known-issues-architecture-part3.md` §p6-f09-01-refund-tests round 2, finding 2): `payment(id).refund.ownerCall`, `closedAt`, the refusal order; (3) `p6-f09-05` AC2/AC3 and `p6-f09-04` AC2 may name `ownerCall` and the nudge rule in their text; (4) `worktree.sh create` branched from a stale local `master` (`c969741`, before origin's `tests/f09-refund`); reset to origin/master by hand before any commit.
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run 52750052347 (`dd3e950`): success. Released to review/ (round 1); not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). round 1: suite changed, 59 tests fail by design; CI run 52750052347 success
