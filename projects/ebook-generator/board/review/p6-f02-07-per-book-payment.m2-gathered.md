@@ -4,7 +4,7 @@ title: "Per-book payment m2: the module map rows for db.inTx, poolMax, alertOwne
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-30T16:15:10+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment.m2-gathered — The map catches up with `p6-f02-07-per-book-payment.m1-gathered`
@@ -92,3 +94,4 @@ Read against ebook-app `origin/master` `9156ba0`; two cards in review are named 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2 (coordinator, closing `p6-f03-02-first-version-in-library.m1-gathered`): AC5 added, finding 1 (Medium) of that card's round 1 verbatim, because it touches the module map, which this card holds. Code is on branch `card/p6-f03-02-first-version-in-library.m1-gathered`, merged by its closer. The map was not edited.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (architect): `modules:` gains `module-map-surface.md` (AC5 says the planner adds it; nobody had) and `account-deletion.md` (map rule 8: a new table gets its row there; `generation_steps` too); neither held by a card in flight at the time. Coordinator scope added: `generation` after `p6-f03-17`, `orders`, `app`, `languages` after `p6-f02-17` (`orders.order(orderId, {userId})`, the web's `generation: {start, status}`), `orders.listFor` per G3. Choices, each owner-delegated 2026-12-30: recommended option: (1) code still in review is mapped with its card and branch head beside master's form, not left out; (2) `library_stray_files` rows are erased by key prefix `<bookId>/`, as the table has no book or user column; (3) `order`'s `{userId}` form leaves f11's admin read of any order open for the f11 planner, not decided here. Seen, not fixed (outside `modules:`): `library.ts:54-55` still checks "inside a tx" by two `txid_current()` reads where `db.inTx` now serves; `p6-f02-11`'s 2026-12-29 log line still says it builds `listFor` (G3). Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). AC1-AC5 and coordinator scope; evidence in Pre-flight
