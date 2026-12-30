@@ -4,7 +4,7 @@ title: "Measure a whole Premium attempt's time, after the render speed fix, and 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 severity: Medium
 modules: [projects/ebook-generator/prototypes/render-time]
 depends_on: [p4-render-speed-theme-dict]
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T22:40:24+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-premium-attempt-time-measured — A whole Premium attempt's time, measured
@@ -81,3 +83,4 @@ render faster, planners need the whole attempt's time and a yes or no on N2.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: filed from `p4-render-time-remeasured` on the coordinator's instruction. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: done to review. `attempt-time.ts`, `attempt-runs.csv`, `attempt-events.csv`, `attempt-summary.py` and `.md`, README §A whole Premium attempt. Owner-delegated 2026-12-30: recommended option for each choice: the app copy at `c036cb06` (not later master), the existing Typst and its two fonts, the bias-chosen fake text to give 1 to 6 renders, English only, the real-adapter time as call counts times calls.csv's per-call times, pictures as a break-even. Findings to file if wanted: writing and pictures run one after another (a card to run them several at a time, and `p4-09` for a real picture's time); a check cannot repair a part the fit used up (`bias1-check`); the fit's first plan misses the fake text by 100 pages (`bias1`: 410 for 300), the real writer's `UNVERIFIED`. Scratch copy, trial rows and the app copy are in the session scratchpad, not in either repo.
+- 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). whole attempt measured; N2 does not hold as built
