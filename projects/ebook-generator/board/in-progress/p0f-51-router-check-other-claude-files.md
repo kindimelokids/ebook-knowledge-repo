@@ -59,14 +59,14 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and definition-of-done §Factory — a script card on 2026-12-30, 0 items fixed. Owner-delegated 2026-12-30: recommended option, for what an extra file may hold: the CLAUDE.md rule (only `@AGENTS.md`, blank lines aside), and each of the three may be absent. `.claude/rules/` is read recursively, since Claude Code loads rules from subfolders. Tests were committed first (0626bf61: 7 self-tests FAIL), then the fix (92eece5f).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist and definition-of-done §Factory — a script card on 2026-12-30, 0 items fixed. Owner-delegated 2026-12-30: recommended option, for what an extra file may hold: the CLAUDE.md rule (only `@AGENTS.md`, blank lines aside), and each of the three may be absent. `.claude/rules/` is read recursively, since Claude Code loads rules from subfolders. Tests were committed first (6ff58bd8: 7 self-tests FAIL), then the fix (c4eebc0f); both ids are on origin/master (round 1 Medium 2 corrected them, a coordinator exception to rule 6). Round 1 fix, High 1 (symlinked rules): tests first (ea8cc52e: 4 self-tests FAIL, exit 1), then the fix (f4865d16: `find -L`, stderr dropped so a link loop ends; exit 0). Round 1 Medium 3 is filed as `p0f-51-router-check-other-claude-files.m1-subdir-claude-md` (8bc2cd38).
 
 | AC | Evidence | Met? |
 |---|---|---|
-| AC1 | Self-tests "a rule in .claude/CLAUDE.md / CLAUDE.local.md / .claude/rules/style.md / .claude/rules/sub/deep.md fails" (each fails before the fix, passes after); "an @AGENTS.md import in it passes"; "a non-.md file under .claude/rules is not read". The source URL (https://code.claude.com/docs/en/memory) is in the script header and above `other_claude_files`. | yes |
+| AC1 | Self-tests "a rule in a linked .claude/rules folder / a linked .md file under .claude/rules / a linked subfolder of .claude/rules fails", "a linked file of only @AGENTS.md passes" and "a link loop under .claude/rules ends, and the rule beside it still fails" (round 1 High 1; the first three FAIL before the fix, pass after). Self-tests "a rule in .claude/CLAUDE.md / CLAUDE.local.md / .claude/rules/style.md / .claude/rules/sub/deep.md fails" (each fails before the fix, passes after); "an @AGENTS.md import in it passes"; "a non-.md file under .claude/rules is not read". The source URL (https://code.claude.com/docs/en/memory) is in the script header and above `other_claude_files`. | yes |
 | AC2 | Self-tests "a CRLF CLAUDE.md of @AGENTS.md passes", "a CRLF .claude/CLAUDE.md of @AGENTS.md passes", and "a CRLF CLAUDE.md with a rule still fails". | yes |
 | AC3 | `AGENTS.md` §Never names `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md` and `.claude/rules/*.md`. | yes |
-| AC4 | `/bin/bash` 3.2.57, AI keys emptied, each of the 10 files in `factory/scripts/tests/` exits 0: any-tool (137 ok, 0 FAIL, both real repos agree), board-scripts, chain, dry-run, gate-records, known-issues-rule, merge-card, pre-review, sandbox, session-identity. | yes |
+| AC4 | `/bin/bash` 3.2.57, AI keys emptied, each of the 13 files in `factory/scripts/tests/` exits 0 at f4865d16 (round 1 re-run): any-tool (142 ok, 0 FAIL, both real repos agree), board-scripts (910 ok), chain (151), dry-run, fold-scope (34), gate-records, known-issues-rule (24), merge-card (154), pending-rule (27), pre-review (110), sandbox, session-identity, worktree-base (26). | yes |
 
 `pre-review.sh` does not apply: no app worktree, no app code.
 
@@ -103,4 +103,5 @@ Notes:
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: depends_on gained `p0f-48-any-tool-check-holes.m4-gathered`. m4 rewrites how `names_in` matches (it normalises each line first) in `any-tool.sh`, the file this card edits, and this card's new file list feeds `names_in`; the two cards would conflict if run apart. Kept `m3-gathered` in the list (m4 depends on it). Choice: re-point by adding, not replacing.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2026-12-30: round 1 FAIL (High 1 symlinked rules, Medium 2 commit ids, Medium 3 subfolder CLAUDE.md). High 1 fixed, tests first (ea8cc52e, f4865d16). Medium 2 folded in as a coordinator exception to rule 6 (Pre-flight ids now the ones on origin). Medium 3 filed as `p0f-51-router-check-other-claude-files.m1-subdir-claude-md`.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
