@@ -68,7 +68,37 @@ that count one judge call a round stand.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed. Implementation card; tests first (`140c8a8` before `dd1ae86`); only the three declared files changed; no import of `generation` (`atMost` is a local copy of its shape, as the card's Files to load says); no `tests/PENDING` line names this card. Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52848193554, Success on `dd1ae86`.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-10-attempt-makes-book.m5-parallel-judge at `dd1ae86` (base `2c81cf0`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 71 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 4 file(s), 4 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/validator.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/validator.test.ts:721` (n=12, k=4, call 100 ms: peak in flight = k, wall time between ceil(n/k) x 100 ms and that + 400 ms stated margin; ran 310 ms locally); `src/modules/validator/judge.ts:104` `atMost` | yes |
+  | AC2 | `test/validator.test.ts:740` (calls finish in reverse; report in book order and in `parts`' own order, begun in order); `test/validator.test.ts:755` (per-chapter retry: 1/2/1/2/1 calls, refusal only in its own chapter's prompt; `records.length === calls.length`; one `validator_reports` row) | yes |
+  | AC3 | `test/validator.test.ts:778` (k=3, chapters 2 and 1 fail before 0 answers: calls = [0,1,2], all three finished before the report, reason names chapter 2, the first in order); `test/validator.test.ts:797` (missing chapter / non-chapter refused with 0 calls at k=4); the existing `test/validator.test.ts:456`, `:472`, `:488` keep the sequential stop at concurrency 1 | yes |
+  | AC4 | `src/modules/validator/index.ts:145`; `test/validator.test.ts:808` (default: peak 6 of 10); `test/validator.test.ts:817` (concurrency 1: peak 1, started = finished = order asked); `test/validator.test.ts:828` (0, -1, 1.5, NaN, Infinity, 2^53, '2' throw RangeError at creation; 1, 6, 50, undefined do not) | yes |
+  | AC5 | `git diff a4733c3 -- test/generation-rewrite.test.ts test/generation-one-attempt.test.ts` empty; both run locally 57/57 pass; pre-review (t) pass; full suite CI Success on `dd1ae86`: https://github.com/kindimelokids/ebook-app/actions/runs/52848193554 | yes |
+
+  ```
+  pre-review p6-f03-10-attempt-makes-book.m5-parallel-judge: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-40/p6-f03-10-attempt-makes-book.m5-parallel-judge
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (140c8a8) precedes the first commit that touches src/ (dd1ae86)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 4 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/orders-local-make.test.ts test/validator.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/validator.test.ts
+  REVIEW light (effort medium): 71 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f03-10-attempt-makes-book.m5-parallel-judge: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -79,3 +109,5 @@ that count one judge call a round stand.
 
 - 2026-12-31 planner: filed by the re-cut of `p6-f03-10-attempt-makes-book.m3-parallel-writes` (owner-delegated 2026-12-31: recommended option). Not claimed. `modules:` names the files, not `src/modules/validator`, so the f04 validator cards (all waiting on earlier cards) clash with it only if in flight together, which `claim.sh` refuses (exit 3).
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: pre-review at `dd1ae86`: OK, all checks passed; the card's tests 4 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0 (implementer): branch `card/p6-f03-10-attempt-makes-book.m5-parallel-judge` at `dd1ae86`. Red first: `test/validator.test.ts` 64 tests, 58 pass, 6 fail (`140c8a8`); green 64/64, `tsc --noEmit` clean. Three existing tests that assert a sequential stop (`:456`, `:472`, `:488`: one or two calls in all) now pass `concurrency` 1, which AC4 makes today's order; their assertions are unchanged. CI full suite Success: https://github.com/kindimelokids/ebook-app/actions/runs/52848193554. Not done here, outside the card's modules: `src/modules/validator/README.md:19` still writes `createValidator({ai})` (no `concurrency`), and the worker passes none (Out of scope). Released to review.
