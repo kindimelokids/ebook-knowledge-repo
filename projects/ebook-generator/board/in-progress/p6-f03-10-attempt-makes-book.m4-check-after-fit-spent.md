@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/generation]
+modules: [ebook-app/src/modules/generation, ebook-app/test/generation-rewrite.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
 repo: ebook-app
@@ -67,3 +67,4 @@ The concurrency of writes (`m3-parallel-writes`); the fit's first plan.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: filed from `p4-premium-attempt-time-measured` round 1 on the coordinator's instruction (owner-delegated 2026-12-30: recommended option). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: widened `modules:` before work (claim-protocol.md exit 0 row) with `ebook-app/test/generation-rewrite.test.ts`, the file whose fakes reach a check after the fit (AC2); no card in flight declares it.
