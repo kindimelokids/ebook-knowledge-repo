@@ -106,9 +106,14 @@ Go by what the card delivers, not by whether it contains tests:
 
 - [ ] **Run the card's tests:** `factory/scripts/pre-review.sh <id> <app-worktree> --tests` (the tests the diff
       changed, those under its modules and those that reach them, through helpers or the running app). Report the
-      result in Notes. A review without a test run is incomplete. You do not run the full suite: read the branch's
-      full-suite CI run instead (its run page, `actions?query=branch%3Acard%2F<id>`), which must show Success on the
-      head under review; a missing or failed run is a High. The merge runs the suite again (`release.sh <id> done --merge`).
+      result in Notes. A review without a test run is incomplete. Locally you run only the card's own test files,
+      `npx tsc --noEmit` and your mutants; never the full `npm test`, unless GitHub is down (then say so in Notes).
+      Read the branch's full-suite CI run instead, the run URL the card names (recipe:
+      [`ebook-app/.github/README-ci.md`](https://github.com/kindimelokids/ebook-app/blob/master/.github/README-ci.md);
+      the run page `actions?query=branch%3Acard%2F<id>` first, the API at most every 3 minutes: 60 calls an hour for
+      the whole Mac). It must be green on the head under review, or red only on failures the card shows are not its
+      own; a missing run, or a failure the card does not explain, is a High. The merge's own CI run tests the merge
+      commit again (`release.sh <id> done --merge`).
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.
 - [ ] Git history shows tests committed **before** the implementation, or the card's handoff log evidences failing-first.
 - [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the

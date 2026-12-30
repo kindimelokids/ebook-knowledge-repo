@@ -42,7 +42,8 @@ Load nothing else. The card's `Files to load` is the whole budget.
 3. Implement against the module's public interface. Keep vendor types in adapters.
 4. Run the card's tests, not the full suite: `factory/scripts/pre-review.sh <card-id> <app-worktree> --tests`
    runs the tests the diff changed, those under the card's modules and those that reach them (through helpers or
-   the running app). The full suite runs in CI on each push of `card/<id>` (step 7). A chain card: from its worktree,
+   the running app), and `npx tsc --noEmit`. The full suite runs in CI on each push of `card/<id>` (step 7); never
+   run the full `npm test` on the Mac unless GitHub is down, and then say so on the card. A chain card: from its worktree,
    `chain.sh --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message. If your card is named on a line of
    `ebook-app/tests/PENDING` (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
@@ -59,11 +60,15 @@ Load nothing else. The card's `Files to load` is the whole budget.
    it again. It writes into the card's Pre-flight its output, the review tier and the AC table from the
    test run, and a handoff line. Fill only what it could not derive (each `?`), walk the checklist, tick
    its line, commit. It does not replace the review.
-7. Push, and wait for the branch's full-suite CI run to show Success on the head you send (read its run page,
-   `actions?query=branch%3Acard%2F<id>`; name the run in Pre-flight). Then release to `review/`. After PASS or a
+7. Push, and wait for the branch's full-suite CI run on the head you send: its run URL is the card's full-suite
+   evidence, named in Pre-flight. It must be green, or red only on failures the card shows are not its own (each named,
+   with why). How to read a run without `gh`: the recipe in
+   [`ebook-app/.github/README-ci.md`](https://github.com/kindimelokids/ebook-app/blob/master/.github/README-ci.md).
+   Read the run page `actions?query=branch%3Acard%2F<id>` first; the API allows 60 calls an hour for the whole Mac,
+   so look at most every 3 minutes. Then release to `review/`. After PASS or a
    split, follow `factory/standards/definition-of-done.md` §Closing order: after a PASS,
-   `release.sh <id> done --merge` merges (the full suite again, on the merge result), records the closure and
-   releases in one command; if the merge fails, the fix goes back to review as a new round. A chain card merges only when
+   `release.sh <id> done --merge` merges (`tsc` on the merge commit, then the full suite in CI on it), records the
+   closure and the merge's run, and releases in one command; if the merge fails, the fix goes back to review as a new round. A chain card merges only when
    `chain.sh --may-merge` exits 0; otherwise it pushes unmerged, and after its release re-checks and
    may merge the chain then (`split-code-cards.md` §Closing a chain card, rules 1, 3-5).
 
@@ -83,8 +88,8 @@ process violation, not a judgement call.
 Per `factory/standards/definition-of-done.md`, gate "Code — an implementation card",
 also when this card wrote its own tests: tests written first and failed first, the card's tests
 green (Method, step 4), regression test for any bug fixed, public interfaces matching the module map,
-no dead or commented-out code, no `TODO` without a card id, and the branch's full-suite CI run green on the head
-you send. That is when you release to `review/`. Merging and cleaning up come after the PASS: Method, step 7.
+no dead or commented-out code, no `TODO` without a card id, and the branch's full-suite CI run on the head you
+send green (or red only on failures shown not to be the card's), its URL on the card. That is when you release to `review/`. Merging and cleaning up come after the PASS: Method, step 7.
 
 ## Never
 

@@ -113,10 +113,10 @@ never by the author's say-so. On an app code card `pre-review.sh <id> <app-workt
 | light | at most 200 changed source lines (test files not counted); no changed path, module or card title holds a word for money, deletion, access or secrets (pay, paying, unpaid, price, quote, buy, credits, charge, amount, rupee, ₹, refund, erasure, admin, sign in, token, role...: the list is `pre-review.sh`'s); and no module that is always full: at `xhigh`, as holding money or deletion, `src/modules/` `orders`, `catalog`, `ledger`, `edits`, `fixes`, `account-closure`, `library`, `blob-store`, and `src/app/new`, `src/app/orders`, and billing and payments, whose path words are money words; at `high`, admin, accounts, auth, `src/app/api` | the diff, the card's tests (`pre-review.sh --tests`) and its criteria; beyond them only, when the diff calls for it, the module map's §Allowed calls, one §Modules row per changed interface, the changed module's `index.ts`, and the ADR lines an added dependency's search finds (`reviewer-code.md` §Review depth) | `medium` |
 | full | any other card, a factory script card included | all that `reviewer-<kind>.md` loads | `high`; `xhigh` for money or deletion |
 
-Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two
-rounds, a test run, and the branch's full-suite CI run, Success on the head sent to review (the reviewer reads its
-page). The merge tests again ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a
-PASS, the fix goes back to review as a new round.
+Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two rounds,
+a run of the card's own test files, `tsc` and the reviewer's mutants (the full `npm test` never runs on the Mac unless GitHub
+is down, said on the card), and the full-suite evidence the reviewer reads: the GitHub run URL of the pushed branch head, green,
+or red only on failures the card shows are not its own. The merge commit gets its own CI run ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a PASS, the fix goes back to review as a new round.
 
 ## The verdict
 

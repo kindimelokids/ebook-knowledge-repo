@@ -47,17 +47,17 @@ nothing. A card in `done/` whose worktree still exists is an unfinished step 5; 
 
 ### Merging in your own worktree
 
-Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a tree they did
-not make. Run `factory/scripts/merge-card.sh <id>`, or `release.sh <id> done --merge`, which runs it and exits with its
-code, releasing nothing on a failure (`npm test` after `npm ci`; the script's header has the rest). For both, a narrower
-`--suite '<cmd>'` needs `--ci <run-url>`, the head's full-suite CI run, showing Success for that very commit, a head
-that contains main (`merge-card.sh` also takes a checked `--tested <commit>`); else nothing is fetched. The closure line
-names the suite and the run. It pushes only a passed commit. Exit **0** merged, or already merged; **1** nothing done,
-nothing left behind; **4** the merge failed (a conflict, or git could not commit); **5** install or suite failed,
-changed the tree, or is not the tree CI passed; **6** origin declined the push 3 times; **7** not the card's fault
-(origin moved on every try, a fetch kept failing). On 4-7 nothing is pushed, the worktree kept: remove it as printed and
-rerun. A fix to `card/<id>` after a PASS goes back to review as a new round (`release.sh <id> in-progress`), never
-merged unreviewed; after a round-2 PASS it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
+Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a tree they did not make.
+Run `factory/scripts/merge-card.sh <id>`, or `release.sh <id> done --merge`, which runs it and exits with its code, releasing
+nothing on a failure. On the merge commit it runs `npm ci` and a pre-check (`npx tsc --noEmit`, or `--suite '<cmd>'`), pushes it to
+`ci-scratch/merge-<id>` and waits at most `FACTORY_CI_TIMEOUT` minutes (30) for its GitHub run of the full suite: main gets it
+only if that run succeeds. `--ci <run-url>`, the head's run, is an optional early check. The closure line and handoff log name
+the merge's run; the script's header has the rest. Exit **0** merged, or already merged; **1** nothing done, nothing left behind;
+**4** the merge failed (a conflict, or git could not commit); **5** install, pre-check or the merge's CI run failed or timed out
+(it names the run), the tree changed, or (`--tested`) is not the tree CI passed; **6** origin declined the push 3 times; **7** not
+the card's fault (origin moved on every try, a fetch kept failing, the API did not answer). On 4-7 nothing is pushed, the worktree
+kept: remove it as printed and rerun. A fix to `card/<id>` after a PASS goes back to review as a new round (`release.sh <id>
+in-progress`), never merged unreviewed; after a round-2 PASS it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
 
 ## The three closures
 
@@ -260,8 +260,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] The card's tests pass (`pre-review.sh <id> <app-worktree> --tests`); the branch's full-suite CI run shows Success on
-      the head sent to review; the full suite passes on the merge ([Merging](#merging-in-your-own-worktree)), except `tests/PENDING`'s directories.
+- [ ] The card's tests and `npx tsc --noEmit` pass (`pre-review.sh <id> <app-worktree> --tests`). Full-suite evidence: the GitHub run URL of the pushed
+      branch head, on the card, green or red only on failures the card shows are not its own; the full `npm test` runs on the Mac only if GitHub is down, said on the card. The merge's own CI run passes ([Merging](#merging-in-your-own-worktree)), bar `tests/PENDING`'s directories.
 - [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
       usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by

@@ -8,22 +8,21 @@
 #   --ungraded            leaving review/: nobody graded this round, so give it back; needs -m
 #   --claimed-as <name>   release your own card under the exact name in claimed_by
 #   --merge               done/ only, a code card whose round has VERDICT: PASS: first merge
-#                         card/<id> with merge-card.sh (the full suite again, on the
-#                         merge result), then write the closure line with the merge commit
-#                         in its Review section and release, in one knowledge-repo commit.
+#                         card/<id> with merge-card.sh (a local pre-check, then the full
+#                         suite in CI on the merge commit), then write the closure line with
+#                         the merge commit and its CI run in its Review section, and the run
+#                         in the handoff log, and release, in one knowledge-repo commit.
 #                         Never a split-code chain card (split-code-cards.md) or a split or
 #                         accepted closure, whose branches do not merge this way. A merge that
 #                         fails releases nothing and exits with merge-card.sh's code
 #                         (1, or 4-7: definition-of-done.md, Merging in your own worktree)
-#   --suite '<command>'   with --merge and --ci: the suite merge-card.sh runs instead of the full
-#                         one (default `npm test`). Only a full suite that passed in CI on the
-#                         very commit merged may stand in for the full one on the merge result
+#   --suite '<command>'   with --merge: the local pre-check merge-card.sh runs on the merge commit
+#                         (default `npx tsc --noEmit`); the full suite runs in CI on it either way
 #   --ci <run-url>        with --merge: the GitHub Actions run of the full suite on card/<id>'s
 #                         head, passed to merge-card.sh --ci. Before anything merges, merge-card.sh
 #                         reads the run's page, without a login, and refuses unless it shows Success
-#                         for that exact commit and the head contains origin's main; with --suite it
-#                         then refuses a merge that is not that commit's tree. The closure line names
-#                         the suite that ran on the merge result and this run
+#                         for that exact commit and the head contains origin's main. The closure
+#                         line names it beside the merge commit's own CI run
 #   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL, or a merge that failed after a round-1 PASS:
 #                               the author fixes it for round 2. Refused once
@@ -142,7 +141,7 @@ $KR_PUSH_ERR"
   exit 0
 fi
 
-[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name] [--merge [--ci run-url [--suite cmd]]]"
+[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name] [--merge [--ci run-url] [--suite cmd]]"
 ID="$1"; DEST="$2"; shift 2
 NOTE=""; FORCE_STALE=0; EXTERNAL=0; UNGRADED=0; CLAIMED_AS=""; MERGE=0; SUITE=""; CI=""
 while [ $# -gt 0 ]; do
@@ -164,11 +163,8 @@ done
   card under its earlier name, the second breaks somebody else's old claim"
 case "$DEST" in todo|in-progress|review|blocked|done) ;; *) die "destination must be todo|in-progress|review|blocked|done" ;; esac
 [ "$MERGE" -eq 0 ] || [ "$DEST" = done ] || die "--merge merges a card that passed review, on its way to done/ (not $DEST/)"
-[ -z "$SUITE" ] || [ "$MERGE" -eq 1 ] || die "--suite is the suite of --merge's merge: release.sh $ID done --merge --ci <run-url> --suite '<command>'"
+[ -z "$SUITE" ] || [ "$MERGE" -eq 1 ] || die "--suite is the pre-check of --merge's merge: release.sh $ID done --merge --suite '<command>'"
 [ -z "$CI" ] || [ "$MERGE" -eq 1 ] || die "--ci is the CI run of --merge's branch: release.sh $ID done --merge --ci <run-url>"
-[ -z "$SUITE" ] || [ -n "$CI" ] || die "--suite runs less than the full suite on the merge result, so it needs --ci <run-url>:
-  the GitHub Actions run whose full suite passed on card/$ID's head (definition-of-done.md, Merging).
-  Without it, leave out --suite: the full suite runs on the merge result."
 case "$CI" in ""|https://github.com/*/*/actions/runs/[0-9]*) ;;
   *) die "--ci takes a GitHub Actions run URL, https://github.com/<owner>/<repo>/actions/runs/<id>, not '$CI'" ;; esac
 
@@ -352,8 +348,7 @@ fi
 MERGED=""
 if [ "$MERGE" -eq 1 ]; then
   rfile="$(mktemp)"
-  if [ -n "$SUITE" ]; then say "merging card/$ID with merge-card.sh: \`$SUITE\` runs on the merge result; CI ran the full suite on its head"
-  else say "merging card/$ID with merge-card.sh: the full suite runs on the merge result"; fi
+  say "merging card/$ID with merge-card.sh: \`${SUITE:-npx tsc --noEmit}\` on the merge commit, then the full suite in CI on it"
   set -- "$ID" --result "$rfile"
   [ -z "$SUITE" ] || set -- "$@" --suite "$SUITE"
   [ -z "$CI" ] || set -- "$@" --ci "$CI"     # merge-card.sh checks the run: one check for both ways to merge
@@ -366,15 +361,13 @@ if [ "$MERGE" -eq 1 ]; then
     [ "$rc" -ne 0 ] || rc=1
     exit "$rc"
   fi
-  read -r MERGED_AT MERGED_MAIN MERGED_HOW <<<"$MERGED"
+  read -r MERGED_AT MERGED_MAIN MERGED_HOW MERGED_RUN <<<"$MERGED"
   MERGED_SHORT="$(app_git rev-parse --short "$MERGED_AT")"
   # the closure says what ran on the merge result, and never more
   if [ "$MERGED_HOW" = already ]; then
     MERGED_RAN="Already merged as \`$MERGED_SHORT\` on the app's $MERGED_MAIN when \`release.sh --merge\` ran, so no suite ran (\`merge-card.sh\`)"
-  elif [ -n "$SUITE" ]; then
-    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran \`$SUITE\` on the merge result, and the full suite passed in CI on the branch head, the same tree ($CI)"
-  else
-    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran the full suite (\`npm test\`) on the merge result${CI:+, and CI passed the branch head ($CI)}"
+  else                                        # `npx tsc --noEmit`: merge-card.sh's default pre-check
+    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran \`${SUITE:-npx tsc --noEmit}\` on the merge commit, and the full suite passed in CI on it ($MERGED_RUN)${CI:+; CI had passed the branch head too ($CI)}"
   fi
 fi
 
@@ -410,7 +403,7 @@ else
   what="released to $DEST/"
   [ "$DEST" != "review" ] || what="$what (round $rounds)"
   [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
-  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on $MERGED_MAIN (merge-card.sh)"
+  [ -z "$MERGED" ] || what="$what; merged card/$ID as \`$MERGED_SHORT\` on $MERGED_MAIN (merge-card.sh)${MERGED_RUN:+, the full suite in CI on the merge commit: $MERGED_RUN}"
   handoff_append "$dst" "$what. ${NOTE:-}"
 fi
 
