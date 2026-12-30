@@ -990,7 +990,8 @@ $left
 # so it is a card of its own, and the root of a chain of its own if it is split.
 # Call chain_load first, in the shell that asks (a subshell would lose what it loads).
 CHAIN_IDX=""            # one line per card with a parent: "<card> <parent>"
-CHAIN_FETCHED=""
+CHAIN_FETCHED=""        # chain_fetch has tried (it only warns)
+CHAIN_FETCHED_STRICT="" # chain_fetch_or_die has fetched; a failed lenient fetch never sets it
 
 chain_followup() { # <id>: is it a ".m<n>-<slug>" card?
   local seg="${1##*.}" n
@@ -1103,12 +1104,12 @@ chain_fetch() {
 # answer (p0f-61…m1 AC7), unlike chain_fetch above, which only warns.
 chain_fetch_or_die() {
   local err repo="${CHAIN_REPO:-$APP_ROOT}"
-  [ -z "$CHAIN_FETCHED" ] || return 0
+  [ -z "$CHAIN_FETCHED_STRICT" ] || return 0
   chain_git remote get-url origin >/dev/null 2>&1 \
     || die "the app repo $repo has no origin, so $1 cannot be read."
   err="$(chain_fetch_all)" || die "cannot fetch origin in $repo, so $1 cannot be read (git said: $err)
   Get the fetch working and ask again: refs from an earlier fetch may be stale."
-  CHAIN_FETCHED=1
+  CHAIN_FETCHED_STRICT=1
 }
 # chain_fetch_all: fetch every branch of origin into origin/<name>, pruning the ones origin no
 # longer has; on failure, print git's first line and return 1. The refspec is given here, not
