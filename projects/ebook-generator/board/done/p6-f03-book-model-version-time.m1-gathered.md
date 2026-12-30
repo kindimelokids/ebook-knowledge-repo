@@ -4,7 +4,7 @@ title: "versionTime leftovers, round 1: the year range, the fraction test, the s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [ebook-app/src/modules/book-model, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-book-model-version-time]
@@ -115,3 +115,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: tests first (6e44c7a), then code (94b7df7); pre-review all PASS; released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). ready for review
 - 2026-12-30 coordinator: narrow merge suite under host load (`npx tsc --noEmit` then `test/book-model.test.ts` only); the full suite is not run at merge.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to done/. round 1 PASS
