@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code
 title: "An ALL-CAPS text made only of CODE_WORDS (SORT AND FILTER) passes the writer language check: it has no counted letters left"
 phase: 6
 agent: implementer
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -17,7 +17,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-443ddbb4
 claimed_at: 2026-12-30T16:53:33+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -145,3 +145,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to in-progress/. round 1 FAIL: High 1 (code-only fallback per text) to fix; Medium 2 to the m1-gathered card
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: round 1 FAIL (High 1: the code-only fallback was per text, so Hindi MCQs with bare function-name options were refused; Medium 2: `+`-joined keys). Fixed High 1 test first (5006dd2 fails at 7d4acf6, passes on 3ed7475's code), then 841a18a: the fallback is per group, as the coordinator directed (owner-delegated 2026-12-30: recommended option). Medium 2 not fixed here (rule 6): added verbatim as AC5 of `todo/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.m1-gathered.md`. The group rule partly covers it: `CTRL+SHIFT+ENTER` among Hindi section headings is accepted again; a lone `CTRL+SHIFT+ENTER` title is still refused.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: what the group rule changes against round 1. A code-only text inside a group that has other counted letters counts for nothing again, as at 3ed7475, which supersedes the round-1 residual about MCQ options. The cost, stated: an outline whose chapter titles mix code-only titles with Hindi ones (`ROWS AND COLUMNS` / `SORT AND FILTER` / `हिंदी अध्याय`) is judged on the Hindi titles alone and accepted, as at 3ed7475; AC1's chapter-titles case, where every title is code-only, is refused. The class decisions (1)-(4) above stand, with (4) now meaning "a group of only such names".
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to review/ (round 2). round 2: High 1 fixed at the group level, 841a18a; writer tests 74/74, tsc 0, check-base 0; full suite skipped (load ~900, no Postgres); not merged
