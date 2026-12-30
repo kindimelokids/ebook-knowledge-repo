@@ -4,7 +4,7 @@ title: "chain_merge_advice names a reconcile card for every blocker, but rule 5 
 phase: 0
 agent: implementer
 status: todo
-modules: [factory/scripts/lib.sh, factory/scripts/tests/chain.sh]
+modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered]
 milestone: side
 repo: knowledge-repo
@@ -40,7 +40,8 @@ card; reviewer `reviewer-code` (factory script checklist).
 
 - [ ] AC1 — `chain_merge_advice` keeps its first sentence and its "leave the chain held ... pick a card off the chain's modules" part, and splits the rest by cause: a conflict that needs review -> "file a reconcile card (rule 6)"; no right to push main -> "file no card: add `merge waits for someone who may push main` to the HANDOFF chain line and tell the owner" (rule 5's wording).
 - [ ] AC2 — `factory/scripts/tests/chain.sh` checks both causes appear in the refusal of a closed, unmerged chain, in the module refusal and in the dependency refusal; the existing AC6 checks (`reconcile card`, `leave the chain held`) still pass; the whole script passes.
-- [ ] AC3 — No other file changes; the claim.sh header and `claim-protocol.md` are already right (m3-gathered).
+- [ ] AC3 — No other file changes besides AC4's header comment; the claim.sh header and `claim-protocol.md` are already right (m3-gathered).
+- [ ] AC4 — Finding 4 of `m3-gathered` round 1, header half (a comment-only change to `factory/scripts/chain.sh` lines 25-28): the header puts "a closed card with no branch on origin, branches that diverge" under exit 1 for every option, while `--check-base` exits 2 with `missing origin/card/<id>` for a closed card with no branch, does not examine divergence, and exits 1 only for no git checkout or main not found (when the root's branch is on origin). State exit 1 and exit 2 per option as `split-code-cards.md` §The chain and its tip does. No behaviour changes; `factory/scripts/tests/chain.sh` passes unchanged. Finding verbatim: "The exit-code list says 'the script's header is the reference'. The header puts 'a closed card with no branch on origin, branches that diverge' under exit 1 for every option. The new text, correctly, says `--check-base` exits 2 with `missing origin/card/<id>` and does not examine divergence. The reference it names says the opposite for that option." (the standards side is `.m5-gathered` AC4)
 
 ## Files to load
 
@@ -50,6 +51,7 @@ card; reviewer `reviewer-code` (factory script checklist).
 | `factory/standards/split-code-cards.md` §Closing a chain card, rule 5 | the wording to match |
 | `factory/scripts/lib.sh` `chain_merge_advice` (about line 1023) | the text to change |
 | `factory/scripts/tests/chain.sh` lines 235-260 | the AC6 checks |
+| `factory/scripts/chain.sh` lines 1-33 (header) | AC4 |
 
 ## Out of scope
 
@@ -67,3 +69,4 @@ card; reviewer `reviewer-code` (factory script checklist).
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded by `p0f-26-merge-policy-for-split-code-cards.m3-gathered` (AC1: the text change needs the advice to change; not done there). `depends_on` the m3 card so the rule 5 wording it matches has landed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gain `factory/scripts/chain.sh` and an AC4 (the header comment, finding 4 of `m3-gathered` round 1; coordinator's instruction).
