@@ -42,12 +42,12 @@ must fail tsc or a layout test, with no Typst needed (CI has none).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a type's theme that lacks a style `render` reads for a part kind the type uses (`folio` on `folio: true`
+- [x] AC1 — Given a type's theme that lacks a style `render` reads for a part kind the type uses (`folio` on `folio: true`
   parts, the chapter-kind styles such as `contentsSection`, `calloutLabel`, `calloutText`), when it is type-checked or
   composed, then `npx tsc --noEmit` or a test in `test/layout.test.ts` fails, naming the style. No Typst is needed.
-- [ ] AC2 — Given a body that asks for a place its theme lacks (for example `image('case-photo', …)` with the course theme),
+- [x] AC2 — Given a body that asks for a place its theme lacks (for example `image('case-photo', …)` with the course theme),
   then `npx tsc --noEmit` fails.
-- [ ] AC3 — Given the Course book, then its `compose` output is byte-identical to before (compare the JSON before and after).
+- [x] AC3 — Given the Course book, then its `compose` output is byte-identical to before (compare the JSON before and after).
 
 ## Files to load
 
@@ -65,7 +65,45 @@ must fail tsc or a layout test, with no Typst needed (CI has none).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Implementation card) on 2026-12-30, 0 items fixed.
+
+Branch `card/p6-f05-02-shared-front-pages.m2-render-styles-checked`, head `349e452`, cut from origin/master `61cab36`. Tests first:
+`4064923` (tests only; on it `npx tsc --noEmit` fails with 4 errors: `has no exported member named 'KitOf'` and 3 x `Unused
+'@ts-expect-error' directive`; `test/layout.test.ts` 45 tests, 42 pass, 3 fail: the two AC1 tests (no error thrown) and AC2
+(a `TypeError` that does not name `section-figure`)), then `349e452` (code). Changed: `front-matter.ts`, `templates/course.ts`,
+`test/layout.test.ts`; `types.ts` untouched.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `src/modules/layout/front-matter.ts:68-83`: `FOLIO_STYLES` (`folio`, on any part with `folio: true`), `KIND_STYLES` (`chapter`: `contentsSection`, `calloutLabel`, `calloutText`), the styles `book.typ` reads with no run naming them (lines 151, 218, 330, 343, 427-428; `runningHead`, read on every page, is already a front style by tsc); `checkStyles` throws `the theme has no style "<name>", which render reads on a <kind> part`; called at `:139` on the body's parts before the `RenderInput` is built. `test/layout.test.ts:839` (a theme without `folio` and an answer-key part: throws `/"folio"/`; with `folio` it composes; the front pages alone need no `folio`), `:857` (a real Course chapter in the course theme minus each of `contentsSection`, `calloutLabel`, `calloutText`, `folio` in turn: throws naming it), `:867` (the course theme composes en, hi, the rich sample and a disclaimer book). No Typst | Yes |
+| AC2 | `front-matter.ts:51-57`: `Kit`'s members are function-typed properties, not methods, so tsc checks their parameters contravariantly; `:60` `KitOf<T>`, a theme's own kit (`FrontPlace \| P`, `FrontStyle \| S`); `templates/course.ts:22` `courseBody(…, KitOf<typeof course>)`. `test/layout.test.ts:871`: `@ts-expect-error` on passing a bare-`Kit` body to `composeBook` for a theme without `section-figure`, and on `kit.image('section-figure', …)` and `kit.run(…, 'chapterTitle')` in a `KitOf<typeof own>` body (each unused directive fails tsc on the old code); at runtime `front-matter.ts:112` throws `the theme has no frame for the place "section-figure"`. The reviewer's scenario, in the worktree and reverted (`git checkout -- src`): `'case-photo'` added to `PlaceRef` and `courseBody` asking `image('case-photo', …)`: tsc `templates/course.ts(34,63): error TS2345: Argument of type '"case-photo"' is not assignable to parameter of type '"cover" \| CoursePlace'`; with `courseBody` typed as the bare `Kit` instead: `templates/course.ts(18,86): error TS2345: Argument of type 'Kit<CoursePlace \| "cover", …>' is not assignable to parameter of type 'Kit'`. (Both runs also show the expected `index.ts:34` `imagePlaces` error the type card edits anyway.) | Yes |
+| AC3 | Course `compose` byte-identical: 14 books (en, hi x sample, no subtitle, one wording, three wordings out of order, 40 chapters, no extras, a cover picture as bytes) plus `imagePlaces('course')`, as one JSON (a scratch script, not committed): sha1 `6cefcb4cf9efd54fe4434373c313bd3b22a18126`, 1,732,900 bytes, at `61cab36` and at `349e452`. `test/layout.test.ts:726` (the Course book is the front matter with the Course body) passes unchanged | Yes |
+
+Runs (2026-12-30):
+- `npx tsc --noEmit`: exit 0. `test/layout.test.ts`: 45/45 pass, 0 skipped.
+- `test/render.test.ts`: not run. `render` is unchanged and every Course `RenderInput` is byte-identical (AC3); the check only throws before a `RenderInput` is made.
+- Full suite (`npx tsc --noEmit`, `npm test`, `npm run build`): GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/52770188033 (Run 46 of `test`) on `349e452`: Success (real-engine tests skip there: no Typst on the runner).
+- `factory/scripts/tests/pending-rule.sh`: exit 0; this card is on no `tests/PENDING` line.
+- `factory/scripts/pre-review.sh p6-f05-02-shared-front-pages.m2-render-styles-checked <worktree>`:
+
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f05-02-shared-front-pages.m2-render-styles-checked: all checks passed
+```
+
+Choices (owner-delegated 2026-12-30: recommended option):
+1. AC1 is a compose-time check in `composeBook`, not a type: a body's parts are typed `Part[]`, so tsc cannot see which part kinds a type uses without making every body declare them. The check throws before any `RenderInput` exists, naming the style and the part kind, so a type card's first `layout.test.ts` compose of a page-numbered part fails without Typst. `RenderInput.styles` and its cast stay as m1 left them (`types.ts` unchanged).
+2. The list of styles `render` reads lives in `front-matter.ts`, by part kind and folio, conservatively: a chapter needs all three chapter styles whether or not it has extras, callouts or entries. Adding a read to `book.typ` means adding it here; the code comment names the lines.
+3. `Kit`'s members became function-typed properties, so even a body typed with the bare `Kit` fails tsc for a theme lacking a place or style; `KitOf<T>` (internal to `layout`, not in `index.ts`) is the kit a body should be typed with. `Kit`'s defaults stay (the full `PlaceRef` and `StyleName`).
+4. `composeBook`'s `image` throws, naming the place, on a frame the theme lacks (Low 2's runtime `TypeError`), a cast-around of AC2.
+
+Residual risks:
+- The style list in choice 2 is a hand copy of what `book.typ` reads; a new fixed-style read there that is not added here type-checks and fails only in Typst. No layout test can read `render`'s Typst file without reaching through its boundary.
+- Run styles are checked by tsc only (the kit's types); a body that casts a style name is not caught before Typst.
 
 ## Review
 
@@ -76,3 +114,4 @@ must fail tsc or a layout test, with no Typst needed (CI has none).
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: filed from `p6-f05-02-shared-front-pages.m1-theme-contract` round 1, Medium 1 and Low 2 (coordinator's instruction). Added to `depends_on` of `p6-f05-04`, `-06`, `-07` (owner-delegated 2026-12-30: recommended option). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (implementer): tests `4064923` (fail first: tsc 4 errors, 3 of 45 layout tests), code `349e452`; tsc exit 0, `layout.test.ts` 45/45, Course `compose` byte-identical (sha1 `6cefcb4c…`), CI run 52770188033 Success, pre-review all PASS. Released to review; not merged. Choices recorded in Pre-flight (owner-delegated 2026-12-30: recommended option).
