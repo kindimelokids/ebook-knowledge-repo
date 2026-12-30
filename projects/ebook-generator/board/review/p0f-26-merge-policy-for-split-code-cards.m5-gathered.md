@@ -4,7 +4,7 @@ title: "Split code cards, text gaps after the m3 review: reviewer-code chain ite
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-0425fc14
 claimed_at: 2026-12-30T15:49:00+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m5-gathered — Split code cards: text gaps after the m3 review
@@ -104,3 +106,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m3-gather
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: seeded from p0f-26-merge-policy-for-split-code-cards.m3-gathered round 1 (coordinator's instruction). `depends_on` the m3 card so the text it changed has landed; modules overlap other `todo/` cards on `claim-protocol.md`, none in flight, and `claim.sh` serializes them.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: done under owner-delegated 2026-12-30: recommended option (board fault: the base check governs; held-scope checker: the closer's log and the bug card's closer; exit 5 split by whose tests fail; the lost-branch case of rule 3 restores from the local branch or files a bug card). Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: released to review/ (round 1). text gaps closed; see Pre-flight
