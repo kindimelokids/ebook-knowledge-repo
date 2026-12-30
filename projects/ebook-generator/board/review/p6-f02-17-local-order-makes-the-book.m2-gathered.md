@@ -4,7 +4,7 @@ title: "Local order: two live copies of composition.ts, AC2's short wait, rechec
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/composition.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/rendered.ts]
 depends_on: [p6-f02-17-local-order-makes-the-book.m1-gathered]
 milestone: A
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T17:37:42+0530
 branch: card/p6-f02-17-local-order-makes-the-book.m2-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-17-local-order-makes-the-book.m2-gathered — Local order: review leftovers of m1
@@ -118,6 +120,8 @@ OK pre-review p6-f02-17-local-order-makes-the-book.m2-gathered: all checks passe
 
 - Reviewer agent: `reviewer-code`
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (fixer of `p6-f02-17-local-order-makes-the-book.m1-gathered` round 1,
@@ -136,3 +140,4 @@ OK pre-review p6-f02-17-local-order-makes-the-book.m2-gathered: all checks passe
   - AC4: the test lives in `test/orders-local-make.test.ts` (the card's test file); `rendered-words.test.ts` is not this card's
     and is unchanged, its self-test passes on the new rule. A plain relative path (`src/app`) is now read as words; nothing in
     `src` marks one.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). ready for review round 1; head e3bfb63, CI run 52749641891 success
