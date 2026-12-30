@@ -187,3 +187,17 @@ Notes: Scope: diff `0b99cbe8..f5ddee65` (a5af9b3d, 2341f72a, 087e2d17, f5ddee65)
   `f03-16`→`f01-06` · `f12-02`→`f04-13` kept, `f12-02` → E (AC5). Measures: claim `e735cec2` B 42, C 33, D 47, E 48,
   direct 11, waiting 35, pairs 410; now B 10, C 33, D 38, E 51, direct 0, waiting 0, pairs 422 (baseline 425 at
   round 2's start, 0 added). E is 3 longer: every admin screen follows D, so `f11-10`, `f08-11` sit on its path.
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| f03-15-waits-on-failed-order | `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` |
+| f08-07-needs-notifications | `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
