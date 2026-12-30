@@ -5,7 +5,7 @@ phase: 6
 agent: test-writer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/tests/f09-refund]
+modules: [ebook-app/tests/f09-refund, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
 repo: ebook-app
@@ -107,3 +107,4 @@ set-up instead of inventing one. The suite is written against this plan's §Bill
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: **outside this card's modules, for the coordinator**: `tests/PENDING` needs the line `tests/f09-refund  p6-f09-03-refund-decided-and-issued p6-f09-04-refund-sweep-and-stop p6-f09-05-owner-resolves-refund` before this branch merges, or `npm test` on master fails on this suite. The card's `modules:` holds only `ebook-app/tests/f09-refund` (unlike `p6-f03-08`, which also declared `ebook-app/tests/PENDING`), so it was not added here.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: full `npm test` on the branch (no `tests/PENDING` line for this suite): 943 tests, 781 pass, 57 fail, 2 cancelled, 103 skipped; 56 of the failures are this suite's, as expected; the other failure (`test/worker-entry.test.ts` AC4 SIGTERM) and the 2 cancelled (`test/render.test.ts`, 60 s timeouts) are outside this card: re-run alone, worker-entry passed and render's two were cancelled at 60 s again (67 tests, 0 fail, 2 cancelled; render.test.ts asks for RENDER_TYPST_PATH and RENDER_FONT_DIR). `pre-review.sh`: all checks pass. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). 
+- 2026-12-30 coordinator: added `ebook-app/tests/PENDING` to modules; a test-first card writes its own PENDING line. `p6-f08-01` (also in review) adds a different line to the same file: whichever merges second rebases and keeps both lines.
