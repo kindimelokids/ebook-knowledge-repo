@@ -4,7 +4,7 @@ title: "split.sh's reviewer fallback reads only the '- Reviewer agent:' line in 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/split.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [bug-split-sh-reviewer-field]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-31T03:27:52+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # bug-split-sh-reviewer-field.m2-anchor-fallback-grep — the reviewer fallback reads only the Review section's line
@@ -74,3 +76,4 @@ Source: review of `bug-split-sh-reviewer-field` round 1, finding 1 (Low), word f
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4 (implementer): self-test first (rv-quoted), then the fix: the fallback is an
   awk over the `## Review` section. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). self-test first, fallback anchored to the Review section
