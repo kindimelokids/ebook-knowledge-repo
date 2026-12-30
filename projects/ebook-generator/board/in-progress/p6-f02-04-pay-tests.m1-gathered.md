@@ -4,14 +4,14 @@ title: "Pay tests follow-ups: stale output contract, wrong counts, a row count t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-04-pay-tests.f1-refunds-out-and-alert-key]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-99bafb33
+claimed_at: 2026-12-30T15:13:01+0530
+branch: card/p6-f02-04-pay-tests.m1-gathered
 created: 2026-12-29
 ---
 
@@ -76,3 +76,4 @@ in `tests/f02-pay/VERIFY.md`, and state which.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written from `p6-f02-04-pay-tests` round 2 Lows 7-10. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: AC5 and AC6 added from `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1 findings 2 and 3 (verbatim).
 - 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: claimed.
