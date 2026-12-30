@@ -84,7 +84,7 @@ holds, and record that the two false positives on the real board are accepted. F
 | AC2 | `pf-cat2` (module `src/modules/catalogue`, no `languages/` above it) and a changed `src/modules/catalogue/x.ts` print `REVIEW light`; `src/modules/catalog/x.ts` prints `REVIEW full (effort xhigh)`. Mutant `catalog[a-z]*` matches `src/modules/catalogue`, so those two tests fail on it | yes |
 | AC3 | `credited` is in `MONEY_WORDS`: title, module and changed path all print `REVIEW full (effort xhigh)`. Mutant without `credited` matches none of them (`credits?` needs a non-letter after it), so they fail | yes |
 | AC4 | Recorded below, Accepted false positives | yes |
-| AC5 | Under /bin/bash 3.2: `tests/pre-review.sh` 502 ok, 0 failures (117 failures before the change, tests committed first in `a8ff5a79`); `tests/chain.sh` 195 ok, 0 failures; `tests/any-tool.sh` 158 ok, 0 failures | yes |
+| AC5 | Under /bin/bash 3.2: `tests/pre-review.sh` 502 ok, 0 failures (117 failures before the change, tests committed first in `1f30bba5`); `tests/chain.sh` 195 ok, 0 failures; `tests/any-tool.sh` 158 ok, 0 failures | yes |
 
 ### Accepted false positives (AC4)
 
@@ -98,12 +98,40 @@ The new words add more of the same kind, found by running the old and new `XHIGH
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
-- Round 2: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/pre-review.sh:79-82 (`MONEY_WORDS_M7`) vs factory/scripts/pre-review.sh:270 (`XHIGH_RE`) | Some stems the author added have no self-test, so mutants on them survive. The card's AC1 says "with their stems". `MONEY_WORDS_M7` has `settle settled settlement` but not `settles`, `settling` or `settlements`. It has `cents` but not `cent`. | Change `settl(e\|es\|ed\|ing\|ement\|ements)` to `settl(e\|ed\|ement)`, or `cents?` to `cents`. I checked each by regex against the 40 tested words: every tested word still matches, so all 120 word tests stay green. A later edit could then drop "a settling dispute" or "one cent" from xhigh unnoticed. No real tier changes today. |
+| 2 | Low | board card, AC5 row and Handoff log | The card cites "tests committed first in `1f30bba5`". That object does not exist. The tests-first commit is `1f30bba5`, and `d4198b85` follows it, so the order is correct. | Someone following the card's evidence gets `fatal: Not a valid object name`. |
+
+Notes:
+- tests/pre-review.sh at d4198b85: 502 ok, 0 failures; tests/chain.sh: 216 ok, 0 failures (/bin/bash 3.2.57).
+- No downgrade: the diff only adds alternatives; XHIGH_MODULES_RE byte-identical. Titles over every board card: 0 downgrades, 24 light -> xhigh. Paths over 154 files of origin/master:src: 8 xhigh before, all 8 still; 0 newly match.
+- Mutants killed: `catalog[a-z]*` (2 failures), drop `credited` (3), drop `t` from `spen(d|ds|t|ding)` (3). Other stem tails covered, except finding 1.
+- Accepted false positives are reasonable: they only raise review cost; whole-word matching keeps "balanced", "costume", "taxonomy", "currently" light.
+- Observation, not blocking: `fee`, `wallet`, `mandate`, `renewal`, `gst`, `discount` are not in XHIGH_RE; no real card or src path is affected today.
+- No document needs to change.
+````
+
+- Round 2: not needed (round 1 PASS).
+- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`94ab9b80`), then the script: **L1**, `MONEY_WORDS_M7` gains
+  `settles`, `settling`, `settlements`, `cent`, so each stem of `XHIGH_RE` has a self-test; the reviewer's observed words `fee(s)`,
+  `wallet(s)`, `mandate`/`mandates`/`mandated`, `renewal(s)`, `gst` and `discount`/`discounts`/`discounted`/`discounting` are in `XHIGH_RE`
+  and the tests (each in a title, a module and a changed path), with 8 more near-miss titles that stay light (feedback, coffee, feet,
+  mandatory, renewable, walleye, discountenance, gstreamer). Rule for `discounted`: a discount is a reduction of a price, so every form of
+  the word is about money and goes to xhigh; the near-misses are other words that merely start the same (`discountenance`, `mandatory`).
+  **L2**, the cited sha is `1f30bba5`. Self-tests after: `tests/pre-review.sh` 564 ok, 0 failures; `tests/chain.sh` 216 ok, 0 failures,
+  /bin/bash 3.2. Red before the script change: `fee`, `wallet`, `mandate`, `renewal`, `gst`, `discounted` matched nothing in the old
+  `XHIGH_RE` (grep); `settling` and `cent` already matched, the new tests pin them.
+- Closure: Passed (round 1 `VERDICT: PASS`, 2 Lows), 2026-12-31. L1 and L2 folded (coordinator exception to rule 6). Factory script card, knowledge-repo: no app merge.
 
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-67-faster-card-cycle.f1-money-words` round 1, Lows 3-5 (coordinator).
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: claimed.
-- 2026-12-31 s-Prashants-MacBook-Pro-71328593: tests first (`a8ff5a79`), then `XHIGH_RE` widened; the three test files green under /bin/bash 3.2; the always-full module list is unchanged (only `catalog` pinned). To review.
+- 2026-12-31 s-Prashants-MacBook-Pro-71328593: tests first (`1f30bba5`), then `XHIGH_RE` widened; the three test files green under /bin/bash 3.2; the always-full module list is unchanged (only `catalog` pinned). To review.
 - 2026-12-31 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
