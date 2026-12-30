@@ -147,7 +147,20 @@ Round 1 fix (High 1 only; Mediums 2-3 and Lows 4-5 are `todo/p6-f02-17-local-ord
   the runner. After: mutant fails with `loading copy 2 did not stop copy 1's composition (its web jobs instance)` in 24.6 s and the runner exits;
   the real code passes (15.4 s). Details in the handoff log.
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+
+Round 1's High 1 is fixed, and the fix adds no new Critical or High.
+- Commit `501352d` changes only `test/orders-local-make.test.ts`. `m1 AC5` (813-861) puts a counting spy on each composed copy's `stop`, the object `composition.ts:120` keeps and line 37 stops.
+- Real code: 33 of 33 in-process tests pass. Mutant (line 37 → `void replaced;`): `m1 AC5` fails at line 846 with "loading copy 2 did not stop copy 1's composition", 0 !== 1; the runner exits by itself.
+- A throwing `connect` can no longer cause that failure: line 846 is reached only after `loadAndCompose(2)` finishes, and nothing catches its error.
+- `npx tsc --noEmit` exit 0. Chrome page tests, `next build` and the full `npm test` not run. Not a chain card.
+````
 
 ## Handoff log
 
@@ -181,3 +194,13 @@ Round 1 fix (High 1 only; Mediums 2-3 and Lows 4-5 are `todo/p6-f02-17-local-ord
   ipcrm. Mediums 2-3 and Lows 4-5 were seeded as `todo/p6-f02-17-local-order-makes-the-book.m2-gathered.md`, milestone A, with finding 2 first.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL; fixing High 1
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: High 1, head 501352d; ready for review round 2
+- coordinator 2026-12-30: narrow merge suite under host load; Chrome page tests and full suite unverified.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (closing after round 2 PASS): merge NOT done, so the card stays in `review/`. `merge-card.sh` with
+  `FACTORY_MERGE_INSTALL='npm ci --offline'`, empty AI keys, and the suite `npx tsc --noEmit && node --import ./test/helpers/tsx-register.ts --test
+  --test-concurrency=1 --test-skip-pattern "on the local app|page shows the stage|a ready order.s page links|order answers as not found|at 360 px"
+  test/orders-local-make.test.ts test/languages.test.ts` exited 5 twice. Try 1: 14 of 48 pass; all 33 orders tests failed with "The shared
+  test Postgres did not come up", plus the file's `after` (`testPg.stop()` on an unset `testPg`). Kept worktree removed; waited 5 minutes. Try 2: the
+  first suite run passed (47 of 47), but origin moved while it ran (a lost race), and on the re-merge the test Postgres did not come up again (same
+  33 failures). Nothing was pushed, the kept worktree was removed, and no Postgres of mine is left. `card/<id>` is not in app master (`740e411`). To
+  close: rerun the same `merge-card.sh` command when the host's shared memory allows a test Postgres, then add the Closure line, `release.sh <id> done
+  -m "round 2 PASS"`, and `cleanup.sh --card <id> --apply`.
