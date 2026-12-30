@@ -71,6 +71,20 @@ Branch `card/p6-f02-08-form-complete-and-pages.m1-gathered`, head `d898097` (com
 
 Noted: the old reach check matched across readings; per reading, `form.make.standIn.body` needed spaces around its blanked names ignored (parts are trimmed). `pre-review.sh`: PASS (a) to (e), "OK pre-review ...: all checks passed".
 
+Round 2 (after round 1 FAIL, High 1: `wholeDigits` backtracked quadratically): head `5ca77a6` (the High's test first, failing, in the commit before `c3934b3`, a fix of that test in `c3934b3`, source `d537f40`, then a normal merge of origin/master). Reproduction before: `asKept` on `"0".repeat(200_000) + "x"` took 52 s (new test failed). Change: `wholeDigits` checks with the linear `/^-?\d+$/` and strips the zeros in a loop; `-0` gives `0`, `-007` gives `-7`, script digits as before. Verification after: the same input takes under 100 ms (the test asserts it, also for `"-" + zeros + "5."` and zeros then a Devanagari digit and "x"); `orders-form-complete`, `orders-form`, `order-form-app`, `rendered-words`: 88 of 88 pass; `tsc` clean. Full suite: GitHub run 68, https://github.com/kindimelokids/ebook-app/actions/runs/52792295195, Success. Choice: owner-delegated 2026-12-30: recommended option.
+
+`pre-review.sh` at 5ca77a6:
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit (6763e9d) precedes the first commit that touches src/ (d898097)
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+TESTS (t) 8 test file(s) are this card's: test/conditionals.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-form.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/rendered-words.test.ts
+REVIEW full (effort high): auth, account, session or migration: the title
+OK pre-review p6-f02-08-form-complete-and-pages.m1-gathered: all checks passed
+```
+
 ## Review
 
 - Reviewer agent: `reviewer-code`
@@ -100,3 +114,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593 (implementer): done on `card/p6-f02-08-form-complete-and-pages.m1-gathered`, head `d898097`; GitHub run 58 Success (https://github.com/kindimelokids/ebook-app/actions/runs/52787089605). Choices (owner-delegated 2026-12-30: recommended option): AC1 fixed by keeping the entered digits in `asKept` and not touching `readPages`; AC2 encodes the whole `next`; AC4 counts the words (more than once) in the reach check, no edit to `explore.ts` (outside `modules:`), the drive already reaches the message in a step not shown. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). implemented; GitHub run 58 Success
 - 2026-12-30 s-Prashants-MacBook-Pro-71328593: released to in-progress/. round 1 FAIL: wholeDigits backtracks quadratically
+- 2026-12-30 s-Prashants-MacBook-Pro-71328593 (implementer): round 1 FAIL fixed (High 1), head `5ca77a6`, run 68 Success; Low follow-up `p6-f02-08-form-complete-and-pages.m2-chapter-part-reach` filed in todo/. Released to review for round 2.
