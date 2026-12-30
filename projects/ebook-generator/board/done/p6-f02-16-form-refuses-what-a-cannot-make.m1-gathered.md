@@ -4,7 +4,7 @@ title: "Not offered yet: the Hindi note says priced, not decided"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/languages, ebook-app/test/languages.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f02-17-local-order-makes-the-book]
 repo: ebook-app
@@ -92,3 +92,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
 - 2026-12-30 coordinator: narrow merge suite under host load (one catalogue string): `npx tsc --noEmit && node --test test/languages.test.ts` (languages 14 of 14), AI keys emptied.
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `f7d6da6` on the app's master (narrow suite: tsc and `test/languages.test.ts` only, host load).
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. round 1 PASS
