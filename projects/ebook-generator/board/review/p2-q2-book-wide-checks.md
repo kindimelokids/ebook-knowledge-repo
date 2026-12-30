@@ -210,3 +210,16 @@ Notes:
   9-12) recorded verbatim; all fixed or folded as the coordinator directed (Pre-flight, round 1 fix); M8 to
   `known-issues-f04-part2.md`. Released for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 2). round 1 fix
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| ac33-extra-calls | `p2-q2-book-wide-checks.f1-ac33-extra-calls` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
