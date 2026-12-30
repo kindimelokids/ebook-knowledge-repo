@@ -4,7 +4,7 @@ title: Test helper chrome close() hangs forever when headless Chrome ignores SIG
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts]
 depends_on: []
@@ -13,6 +13,9 @@ repo: ebook-app
 found_by: agent report
 found_at: 2026-12-30
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-30T18:00:32+0530
+branch: card/bug-test-chrome-close-hang
 ---
 
 # bug-test-chrome-close-hang — Test helper chrome close() hangs forever when headless Chrome ignores SIGTERM
@@ -80,3 +83,4 @@ Environment: local, 2026-12-30. Not yet reproduced by the filer; the AC2 test is
 ## Handoff log
 
 - 2026-12-30 planner: filed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
