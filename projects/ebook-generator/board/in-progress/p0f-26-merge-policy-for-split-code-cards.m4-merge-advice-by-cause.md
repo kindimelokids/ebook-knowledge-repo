@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause
 title: "chain_merge_advice names a reconcile card for every blocker, but rule 5 files one only for a conflict with main"
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered, p0f-26-merge-policy-for-split-code-cards.m5-gathered, p0f-26-merge-policy-for-split-code-cards.m6-gathered]
 milestone: side
@@ -11,9 +11,9 @@ repo: knowledge-repo
 severity: Low
 source: p0f-26-merge-policy-for-split-code-cards.m3-gathered AC1 (m2 round 1, finding 1), 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T01:41:56+0530
+branch: 
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause — advice text follows rule 5
@@ -73,3 +73,4 @@ card; reviewer `reviewer-code` (factory script checklist).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: modules gain `factory/scripts/chain.sh` and an AC4 (the header comment, finding 4 of `m3-gathered` round 1; coordinator's instruction).
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: AC5 corrected by `p0f-26-merge-policy-for-split-code-cards.m6-gathered` AC8 (finding 8 of the `.m5-gathered` review): exit 7 and exit 1 are "run it again", with the note only after the same stop twice; the wording follows the table as amended, not as AC5 first named it. Board text only; not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: `depends_on` gains `.m6-gathered` (finding 4 of its round 1): AC5 reads the table as `.m6-gathered` leaves it, so m6 must be done first. AC5's "a suite that fails only on the merge" is now "tests that fail only on the merge, whichever module" in the table: copy the table, not that phrase. Before correction, AC5 grouped exit 7 and exit 1 with the no-card causes ("no card, a HANDOFF note and a word to the owner for exit 4 ..., exit 6, exit 7 and exit 1"); now exit 7 and exit 1 are "run it again", the note only after the same stop twice.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
