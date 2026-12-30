@@ -11,7 +11,7 @@ milestone: C
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
 claimed_at: 2026-12-30T15:32:56+0530
-branch: 
+branch: card/p6-f03-08-attempt-policy-tests.m1-gathered
 created: 2026-12-30
 ---
 
@@ -73,7 +73,17 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 4 items fixed (own check: the plan's accounting had no entry for the lists this edit read, now added; phase-table row 8 listed `src/app` only and row 11 still listed `f01-04`; `p6-f03-11` and `p6-f02-13` and `p6-f03-10` had no edge to the edits they read; `p6-f03-12` AC4 and AC5 did not state the ISO strings and the 2-handler rule).
+
+  | AC | Evidence | Met? |
+  |---|---|---|
+  | AC1 | `plans/feature-03-generation.md` `generation.timers` row now says the queue runs at least 2 handlers at once, and why (the late and end timers wait on the job's lock together; `deadlines.test.ts`); `tests/f03-generation/VERIFY.md` Settled interfaces item 4 says the same (app branch `card/p6-f03-08-attempt-policy-tests.m1-gathered`, commit `2cdc955`, pushed). `p6-f03-12` AC5 carries it as a criterion | Met |
+  | AC2 | the `JobLate` row says `lateAt` is the policy time's `toISOString()` and that event times are ISO 8601 strings; the `JobSucceeded` and `JobEnded` rows say `at` is an ISO 8601 string. `p6-f02-13` now depends on this card and its log says to fake them as strings; `p6-f03-12` AC4 states it | Met |
+  | AC3 | a planning card writes no test code, so the test edit is a new card, `p6-f03-08a-suite-author-image-total-start-up` (test-writer; `tests/f03-generation`, `test/helpers/worker-stub-entry.ts`), AC1 (`startJob(w, {imageCount: 2})`, `images.total` 4) and AC2 (`author` in `support.ts`'s spec, read back once from `save.test.ts` as `cover.author`). `p6-f03-10`'s log says the check is not its job and it keeps m in its own test; made there or here, not both | Met |
+  | AC4 | the `generation.status` row now holds the stage rule (`checking` = render, free checks, judge; `files` = the PDF put in the library; `ready` once succeeded), agreeing with feature-03 AC1 and `p6-f03-11` AC5; it says `p6-f03-10` AC4 and `p6-f03-13` read it there | Met |
+  | AC5 | the coordinator's decision allowed `p6-f03-12` or a new card after this one: the new card `p6-f03-08a...` AC3 holds `startup.test.ts` (via `tests/f03-generation`) and `test/helpers/worker-stub-entry.ts`, and its AC says the suite starts the worker through the stub entry with stub `RENDER_*` settings, the unset-`IMAGE_PROVIDER` test still naming `IMAGE_PROVIDER`. `p6-f03-12` and `p6-f03-11` depend on it, so the suite is fixed before either starts (claim.sh also holds them while this card holds `tests/f03-generation`). Collision check over `todo/`, `in-progress/` and `review/`: no other card holds `tests/f03-generation`, `worker-stub-entry.ts` or the plan | Met |
+
+  No test or build was run: the card changes a plan, card files and one markdown file.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -90,3 +100,4 @@ Run before `p6-f03-12` is claimed (finding 1) and before `p6-f02-13` is claimed 
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC3 adds `author` to the suite's `jobSpec`, as `start` requires it from `p6-f03-17` on. Merged into AC3, as the card already has 5 ACs.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 11: the plan's module path gains the `projects/ebook-generator/` prefix, so `claim.sh`'s prefix compare sees it. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner; owner-delegated 2026-12-30: recommended option): AC1-AC5 done; AC3's test edit and AC5's start-up fix go to the new card `p6-f03-08a-suite-author-image-total-start-up` (a planner writes no test code; AC5 allowed a new card after this one). Also edited: phase-table rows 6 (new 08a), 7 and 8 (depends on 08a; row 8 names `src/worker`), 11 (`f01-04` dropped from its Depends on: the card depends on `p6-f03-13` only; known-issues-plans §17 finding 3), the exclusivity map's `tests/f03-generation` row, and the known-issues accounting. `depends_on` gains this card on `p6-f03-10...m1-gathered`, `p6-f02-13-deadline-tests`, and 08a on `p6-f03-11`, `p6-f03-12`. App branch `card/p6-f03-08-attempt-policy-tests.m1-gathered` (commit `2cdc955`, VERIFY.md only) is pushed and waits for the merge.

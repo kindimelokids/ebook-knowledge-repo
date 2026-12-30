@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f02-deadlines]
-depends_on: [p6-f02-11-pay-accepts-order]
+depends_on: [p6-f02-11-pay-accepts-order, p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -95,3 +95,4 @@ Known-issues lists by the rule: the suite's module is `orders`; no section is ta
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 adds a `JobSucceeded` after 24 hours: delivered (plan Risk 3).
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-09-payments.md` §Billing interface (f09 plan Risk 10; known-issues-f02 §4 finding 5). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions`, coordinator decision D2 of 2026-12-30, owner-delegated; `p6-f03-08` round 1 finding 8): AC2's policy times are `Date` objects, not ISO strings or epoch milliseconds, as `generation.start` takes them. No other criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): `depends_on` gains `p6-f03-08-attempt-policy-tests.m1-gathered`: plan §Generation interface now says event times (`at` on `JobSucceeded` and `JobEnded`, and `JobLate.lateAt`) are ISO 8601 strings; fake them as strings, not a `Date` or a number.

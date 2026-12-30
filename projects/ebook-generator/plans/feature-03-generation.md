@@ -35,15 +35,16 @@ Cards in one phase are parallel-safe. All are `repo: ebook-app`, `phase: 6`. Rev
 | 4 | p6-f03-09-notify-by-email-and-in-app | Tell a user by email (local log) and in the app, once per key | implementer (medium) | high | src/app, m/notifications, m/messaging, m/accounts | f02-12 | map rows; ADR 0008; KI f01 |
 | 5 | p6-f03-05-render-screen-pdf | Render the screen PDF with Typst and count its pages | implementer (high) | high | m/render | 04 | ADR 0003; KI renderer-bench, print-files |
 | 6 | p6-f03-10-attempt-makes-book | One attempt writes, illustrates and renders within N to N+2 pages | implementer (high) | high | m/generation | 01, 03, 05 | f04 AC19; page-fit §AC2; arch KI §6 |
-| 7 | p6-f03-11-save-only-a-passing-book | Save only a book the validator passed, decided under the job's lock; a failing part regenerated twice | implementer (high) | **xhigh** | m/generation | 10, 07, 02, 08, f05-09 | f04 §D; map rule 6, 9 |
-| 8 | p6-f03-12-attempts-to-the-callers-policy | Attempts to the caller's policy; late; delivered or ended, never both | implementer (high) | **xhigh** | src/app, m/generation | 11, 08, 09 | ADR 0002; f03 D6; adr KI §3, §5 |
+| 6 | p6-f03-08a-suite-author-image-total-start-up | Fix the f03 suite: a real image-total check, an author on its jobs, a worker started through the stub entry | test-writer (high) | high | tests/f03-generation, test/helpers/worker-stub-entry.ts | 08 (m1-gathered) | VERIFY.md; attempts.test.ts, support.ts, save.test.ts, startup.test.ts |
+| 7 | p6-f03-11-save-only-a-passing-book | Save only a book the validator passed, decided under the job's lock; a failing part regenerated twice | implementer (high) | **xhigh** | m/generation | 10, 07, 02, 08, 08a, f05-09 | f04 §D; map rule 6, 9 |
+| 8 | p6-f03-12-attempts-to-the-callers-policy | Attempts to the caller's policy; late; delivered or ended, never both | implementer (high) | **xhigh** | src/app, src/worker, m/generation | 11, 08, 08a, 09 | ADR 0002; f03 D6; adr KI §3, §5 |
 | — | *f02-14, f02-15* (feature 02's plan) | *the delay notice; the failed order's refund* | | | | *f02-14 → 12 after the swap (Risk 1)* | |
 | 9 | p6-f03-13-progress-page | Watch the book being made: stages, counts, attempts, delay, ready or ended | implementer (medium) | high | src/app, m/orders, m/languages, m/ui-kit | 12, f02-15 | A10; f03 D1-D4; KI f02, f12 |
 | 10 | p6-f03-15-library-being-made | My Library lists a book being made (the drop on a failed order is f02-15 AC2, C, since 2026-12-30) | implementer (high) | high | src/app, m/library, m/orders, m/languages, m/ui-kit | f05-07 | A11; Risk 9 |
-| 11 | p6-f03-14-ready-notice | Get the ready notice by email and in the app; the notices list | implementer (medium) | high | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 13, f01-04 | A18; f02-14 AC4; KI f02, f12 |
+| 11 | p6-f03-14-ready-notice | Get the ready notice by email and in the app; the notices list | implementer (medium) | high | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 13 | A18; f02-14 AC4; KI f02, f12 |
 | 12 | p6-f03-16-every-order-ends-e2e | End to end: every order ends delivered or refunded; one in time | e2e-tester (medium) | high | tests/f03-e2e | 15, f02-15, f03-05a, f01-06 | f03 §AC; SPEC N2, N4 |
 
-Test-first pair: 08 → 11 and 12. Every other implementer card writes its own failing tests first.
+Test-first pair: 08 → 08a → 11 and 12. Every other implementer card writes its own failing tests first.
 
 ## Generation interface
 
@@ -55,12 +56,12 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 |---|---|
 | `generation.start(jobSpec, policy) → jobId` | `jobSpec` `{owner: 'orders', ownerRef: orderId, userId, bookId, profile, imageCount, chapterCap, presetId, author}` (`author` the order's author name, required and non-blank, put in `cover.author`: feature-02 D4, feature-05 AC4-AC6, D8, `p6-f03-17` AC1; `profile` is `book-model`'s: type, language, pages N, tier, level, extras, topic, tick, kinds, `orderedAt`; `imageCount` the tier's image count T and `chapterCap` its chapter cap K, admin-set catalog data read by `orders` from `catalog.tier(id)`, `p6-f02-06` AC2: Basic 5 and 7, Premium 10 and 45; the outline holds at most K chapters (01 AC1), and an attempt makes m = max(T, 1 + its outline's chapters) pictures, the cover and every chapter opener first, then section pictures in book order up to m, Risk 18, feature-05 AC21-AC22); `policy` `{maxAttempts, lateAt, endAt}` from the caller (`orders` passes 4): `lateAt`, `endAt` are `Date` objects, and `start` throws, recording nothing, for a missing or invalid time, `lateAt >= endAt` or `maxAttempts < 1` (2026-12-30); `generation` sets no attempt cap of its own, retries are the caller's policy (map A4; 2026-12-30). Inside the caller's `db.tx`: all or nothing |
 | `createGeneration({now, jobs, writer, images, layout, render, validator: {judge}, freeChecks})`, `setup()` | A16, as `createBilling`; `validator` is `{judge}` as `createValidator` returns it, and `freeChecks` `validator`'s plain function, passed apart (2026-12-30). It defines `generation.attempts`, `generation.events` and `generation.timers`, and registers nothing else; the worker entry `src/worker/index.ts` (2026-12-30) calls it, then `jobs.start()` |
-| `generation.timers` | the `lateAt` and `endAt` delayed entries, on a queue no attempt occupies, so two attempts holding `generation.attempts`' workers never delay an end (2026-12-30; settings not yet in ADR 0002 §Queues: `adr/known-issues-adr.md`) |
+| `generation.timers` | the `lateAt` and `endAt` delayed entries, on a queue no attempt occupies, so two attempts holding `generation.attempts`' workers never delay an end; the queue runs at least 2 handlers at once, because a late and an end timer can wait on one job's lock together behind its success step, and `tests/f03-generation/deadlines.test.ts` waits for exactly that (2026-12-30, `p6-f03-08` round 2 finding 1; settings not yet in ADR 0002 §Queues: `adr/known-issues-adr.md`) |
 | `generation.stop(jobId)` | under the job's lock (Risk 3), for a running job: `library.seal(bookId, jobId)` in that transaction; `kept` marks the job succeeded and publishes `JobSucceeded`, and `stop` answers `succeeded`; `sealed` stops the attempt, starts none and publishes `JobEnded` (`stopped`), and `stop` answers `stopped`; a job already succeeded or ended is left as it is and `stop` answers `succeeded` or `ended` |
-| `generation.status(jobId)` | `{state: 'running' \| 'succeeded' \| 'ended', attempt, maxAttempts, stage: 'contents' \| 'chapters' \| 'images' \| 'checking' \| 'files' \| 'ready', chapters: {done, total}, images: {done, total}, late, endedReason?, versionId?}`, `images.total` = m (Risk 18), fixed once the outline is written; at attempt k ≥ 2 the stages and counts start again (D2) |
-| `JobLate` | `{jobId, owner, ownerRef, attempt, lateAt}`; key `generation:<jobId>:late`; at most once, published under the job's lock only while the job is running (Risk 3) |
-| `JobSucceeded` | `{jobId, owner, ownerRef, bookId, versionId, attempt, at}`; key `generation:<jobId>:succeeded`; published in a `db.tx` that takes the job's lock and finds it running with its version kept: after the save's `addVersion` returned a version, or when an end's `seal` answers `kept` (Risk 3) |
-| `JobEnded` | `{jobId, owner, ownerRef, reason: 'attempts-failed' \| 'deadline' \| 'stopped', attempts, at}`; key `generation:<jobId>:ended`; published in the `db.tx` that takes the job's lock, finds it running and gets `sealed` from `library.seal`: the `endAt` timer, `stop`, or the last attempt failing. Per job exactly one of `JobSucceeded` and `JobEnded`; a version and an end are ordered by `library`'s book lock, so a save after the seal answers `sealed` and keeps nothing (D6, AC15, N4) |
+| `generation.status(jobId)` | `{state: 'running' \| 'succeeded' \| 'ended', attempt, maxAttempts, stage: 'contents' \| 'chapters' \| 'images' \| 'checking' \| 'files' \| 'ready', chapters: {done, total}, images: {done, total}, late, endedReason?, versionId?}`, `images.total` = m (Risk 18), fixed once the outline is written; at attempt k ≥ 2 the stages and counts start again (D2). **Stage rule** (`p6-f03-08` round 2 finding 4; agrees with feature-03 AC1 and `p6-f03-11` AC5): `checking` covers the render, the free checks and the judge; `files` covers the screen PDF being put in the library; `ready` once the job has succeeded; `p6-f03-10` AC4 and `p6-f03-13` read it here |
+| `JobLate` | `{jobId, owner, ownerRef, attempt, lateAt}`, `lateAt` the policy time's `toISOString()`; key `generation:<jobId>:late`; at most once, published under the job's lock only while the job is running (Risk 3); event times are ISO 8601 strings, as the payload crosses the queue as JSON (`p6-f03-08` round 2 finding 2) |
+| `JobSucceeded` | `{jobId, owner, ownerRef, bookId, versionId, attempt, at}`; key `generation:<jobId>:succeeded`; published in a `db.tx` that takes the job's lock and finds it running with its version kept: after the save's `addVersion` returned a version, or when an end's `seal` answers `kept` (Risk 3); `at` is an ISO 8601 string (event times are ISO 8601 strings) |
+| `JobEnded` | `{jobId, owner, ownerRef, reason: 'attempts-failed' \| 'deadline' \| 'stopped', attempts, at}`; key `generation:<jobId>:ended`; published in the `db.tx` that takes the job's lock, finds it running and gets `sealed` from `library.seal`: the `endAt` timer, `stop`, or the last attempt failing. Per job exactly one of `JobSucceeded` and `JobEnded`; a version and an end are ordered by `library`'s book lock, so a save after the seal answers `sealed` and keeps nothing (D6, AC15, N4); `at` is an ISO 8601 string (event times are ISO 8601 strings) |
 | `library.createBook(userId, profile) → bookId` | inside the caller's `db.tx` (f02-14 AC2): a book with no version is a book being made |
 | `library.addVersion(bookId, content, files, origin, madeFrom, disclaimerRev, {originRef})` | as map rules 6 and 9: its own short `db.tx`, refused inside a caller's; files put and any re-render (A11) outside its lock; repeated with the same `originRef` (job and attempt) it returns the version kept and puts no second file, checking before any put (Risk 8); its locked step answers `sealed` and keeps nothing once the job is sealed, at every try (Risk 3) |
 | `library.seal(bookId, jobId) → {kept: versionId} \| {sealed}` | inside the caller's `db.tx`, database work only (rule 9): takes the book's row lock (rule 6's) and answers `kept` with the version this job's `originRef` made, or records the seal; `library` reads no clock and decides no deadline (Risk 3; a map change, Risk 12) |
@@ -78,7 +79,7 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 |---|---|---|---|
 | m/book-model, m/writer | 01 | 1 | No — single card |
 | m/ai-text | f02-02, 01, 07 | —, 1, 3 | No — 01 depends on f02-02; 07 on 06 on 01 |
-| tests/f03-generation | 08 | 1 | No — single card |
+| tests/f03-generation, test/helpers/worker-stub-entry.ts | 08 (done), its m1-gathered (this plan's edits and VERIFY.md), 08a | 1, —, 6 | No — 08a depends on 08.m1-gathered; 11 and 12 depend on 08a, and 12 un-pends the suite (`p6-f03-08.m1-gathered`) |
 | m/library | 02, 15 | 2, 10 | No — 02 is done; B's f08-04 … -08 follow 15 (`p5-reorder-milestones-b-to-e` round 2) |
 | m/blob-store | 02 | 2 | No — single card |
 | m/validator | 06, 07 | 2, 3 | No — 07 depends on 06 |
@@ -195,12 +196,27 @@ none remains** (the script run with the swap: 0 collisions among app cards). It 
 | f12 m7 | carried by f02-01 AC4 |
 | f03 §p5-02-plan-f03-generation round 1, findings 3-9 | this plan's own round-1 findings: 3 applied by this card for the coordinator (f02-13, -14, -15); 4-9 filed in `known-issues-f03.md`, not reworked |
 
+Added by `p6-f03-08-attempt-policy-tests.m1-gathered` (2026-12-30), a four-row edit of this plan: `known-issues-rule.sh` run (ok); the 20 lists found
+(`find projects/ebook-generator -name 'known-issues-*.md' -not -path '*/board/*'`); the f03 list was accounted whole above and its
+sections 4-9 are as already recorded; of the others only the sections whose tag names `generation`, `app` or this plan were read
+(`known-issues-adr.md` §7; `known-issues-plans.md` §17 "p5-reorder-milestones-b-to-e round 2, findings 3-9";
+`known-issues-architecture-part2.md` §18); every other list or section: skipped, names only features and modules this edit does not touch.
+
+| Entry | Becomes |
+|---|---|
+| adr §7 f1 (`generation.timers` has no settings in ADR 0002 §Queues) | criterion: 12 AC5 (settings written beside the call, now at least 2 handlers at once); ADR 0002 is accepted and is not edited |
+| plans §17 f3 (phase-table row 11 listed `f01-04`) | spec edit made here: row 11 now reads "13"; `p6-f03-14`'s `depends_on` is `p6-f03-13` only |
+| plans §17 f4, f6 | dropped: `p6-f05-09`, `p6-f05-11` and the `writer` pair are other cards and `milestones.md`'s, outside this card's modules; they stay on their entry |
+| plans §17 f5, f7-f9 | dropped: `milestones.md` and a done card's record |
+| architecture-part2 §18 f1, f2 | dropped here: the `src/worker` column and row need a collision check over eight plans, outside this card; row 8's Modules now names `src/worker` (the one row this plan's card `12` declares); the entry stays for the next card holding those plans |
+
 ## Cards produced
 
 - `board/todo/p6-f03-01-write-course-book.md` · `p6-f03-02-first-version-in-library.md` · `p6-f03-03-placeholder-pictures.md`
 - `board/todo/p6-f03-04-compose-course-book.md` · `p6-f03-05-render-screen-pdf.md` · `p6-f03-06-free-checks-decide.md`
 - `board/todo/p6-f03-07-ai-judge.md` · `p6-f03-08-attempt-policy-tests.md` · `p6-f03-09-notify-by-email-and-in-app.md`
 - `board/todo/p6-f03-10-attempt-makes-book.md` · `p6-f03-11-save-only-a-passing-book.md` · `p6-f03-12-attempts-to-the-callers-policy.md`
+- `board/todo/p6-f03-08a-suite-author-image-total-start-up.md` (added by `p6-f03-08-attempt-policy-tests.m1-gathered`)
 - `board/todo/p6-f03-13-progress-page.md` · `p6-f03-14-ready-notice.md` · `p6-f03-15-library-being-made.md` · `p6-f03-16-every-order-ends-e2e.md`
 
 ## Risks and open questions

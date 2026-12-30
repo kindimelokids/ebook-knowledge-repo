@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation, ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17b-rewrite-a-failing-part, p6-f05-09-attempt-makes-every-type]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-08a-suite-author-image-total-start-up, p6-f03-17b-rewrite-a-failing-part, p6-f05-09-attempt-makes-every-type]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -92,3 +92,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer, `p6-f03-08-attempt-policy-tests` round 2, reviewer note "outside this card"): master's writer `Feedback` is `{targetWords?}` only, but `p6-f03-11` AC2 (and `tests/f03-generation/save.test.ts:34`) pass the judge's reason as feedback, and `p6-f03-11` declares only `generation`. The writer module needs a `Feedback` field for the reason; `modules:` needs `ebook-app/src/modules/writer`. No criterion changed here.
 - 2026-12-30 coordinator decision: this card carries the judge's reason into the writer's `Feedback` (A's `p6-f03-17b` writes a part again with `{targetWords?}` only). Added `ebook-app/src/modules/writer` and `ebook-app/test/writer.test.ts` to `modules:`.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): re-cut into `p5-reorder-milestones-b-to-e`'s `modules:` (round 2): depends_on += `p6-f05-09` (B's card before it on `generation`, `writer`). Why rewritten; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): `depends_on` gains `p6-f03-08a-suite-author-image-total-start-up`, which edits `save.test.ts` (the kept version's `cover.author` is read back once) and `support.ts` (jobs carry an `author`): AC1 says the suite passes unchanged, so the edits land first. No criterion changed.

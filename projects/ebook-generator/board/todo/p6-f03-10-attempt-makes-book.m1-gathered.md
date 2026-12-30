@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md, ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker]
+depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17-one-attempt-in-the-worker, p6-f03-08-attempt-policy-tests.m1-gathered]
 milestone: side
 repo: knowledge-repo
 severity: Medium
@@ -131,3 +131,4 @@ planned from them. Line numbers refer to the map at that review; re-find each on
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold `generation` ahead of milestone A step 4.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: AC6-AC10 added, round 1 findings 1-5 of
   `p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme` verbatim (coordinator decision). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p6-f03-08-attempt-policy-tests.m1-gathered`; owner-delegated 2026-12-30: recommended option): `depends_on` gains `p6-f03-08-attempt-policy-tests.m1-gathered`: plan §Generation interface's `status` row now holds the stage rule AC4 reads (`checking` covers render, free checks and judge; `files` the PDF put in the library; `ready` once succeeded). `tests/f03-generation`'s `images.total` check (max(T, 1 + chapters) with `imageCount` 2 as well as 5) is made by `p6-f03-08a-suite-author-image-total-start-up`, not here; this card's own test (`test/generation.test.ts`) still owns m. No criterion changed.
