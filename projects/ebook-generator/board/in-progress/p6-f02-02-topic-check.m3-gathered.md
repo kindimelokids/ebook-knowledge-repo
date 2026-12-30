@@ -35,19 +35,19 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 1 finding 1 (Medium), word for word. Done when tests make a cycle through `if` and through `else` and see each refused by name before any call, and legal recursion that reaches data directly through `items`, `additionalProperties` and `contains` is accepted; the mutants that drop `'if'` or `'else'` from `SAME_VALUE`, and those that add `items`, or `additionalProperties` and `contains`, then fail the suite.
+- [x] AC1 — Round 1 finding 1 (Medium), word for word. Done when tests make a cycle through `if` and through `else` and see each refused by name before any call, and legal recursion that reaches data directly through `items`, `additionalProperties` and `contains` is accepted; the mutants that drop `'if'` or `'else'` from `SAME_VALUE`, and those that add `items`, or `additionalProperties` and `contains`, then fail the suite.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | test/schema-check.test.ts (AC2 tests); src/modules/ai-text/schema-check.ts:162 | The AC2 tests do not pin `SAME_VALUE` from either side. No test makes a cycle through `if` or through `else` (the if/then case goes through `then`). Every legal-recursion test reaches data only through `properties`, never directly through `items`, `additionalProperties` or `contains`. | Mutants that drop `'if'` or `'else'` from `SAME_VALUE` pass all 26 tests. With either one, `complete` on `{if:{$ref:'#'}}` or `{if:{type:'string'},else:{$ref:'#'}}` again makes 1 paid call and 1 metering row, then throws `RangeError` (reproduced): the bug AC2 closed. Mutants that add `items`, or `additionalProperties`+`contains`, also pass. They refuse the legal nested-list schema `{type:'array',items:{anyOf:[{type:'string'},{$ref:'#'}]}}` (reproduced). The code itself is right today: every loop and every legal recursion I tried behaves correctly. |
 
-- [ ] AC2 — Round 1 finding 2 (Low), word for word. Done when `wrongShape` refuses `enum:[]`, `type:[]`, `anyOf:[]` and `oneOf:[]` by name, and `type:null` is refused instead of read as `"null"`, with a test for each through `complete` (no call, no metering row); or the card records which it leaves and why.
+- [x] AC2 — Round 1 finding 2 (Low), word for word. Done when `wrongShape` refuses `enum:[]`, `type:[]`, `anyOf:[]` and `oneOf:[]` by name, and `type:null` is refused instead of read as `"null"`, with a test for each through `complete` (no call, no metering row); or the card records which it leaves and why.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 2 | Low | src/modules/ai-text/schema-check.ts:148-158, 94 | `wrongShape` accepts shapes that the draft-07 metaschema (ajv 6) refuses and that no value can ever satisfy: `enum:[]`, `type:[]`, `anyOf:[]`, `oneOf:[]`. It also reads `type:null` as the type `"null"`: `Object.hasOwn(TYPES, null)` turns null into the string `"null"`. | `complete` with `{type:'object',properties:{k:{enum:[]}},required:['k']}` makes 1 paid call and 1 metering row, then returns `invalid-answer` on every call (reproduced). Only a hand-written schema can hit this. |
 
-- [ ] AC3 — Round 1 finding 3 (Low), word for word. Done when a test needs the `loopFree` memo: the 20-level chained `$defs` schema of the finding finishes `unsupportedKeyword` in well under a second (with a bound that fails the mutant without it, and does not flake on a slow host), so the mutant that drops the memo fails the suite.
+- [x] AC3 — Round 1 finding 3 (Low), word for word. Done when a test needs the `loopFree` memo: the 20-level chained `$defs` schema of the finding finishes `unsupportedKeyword` in well under a second (with a bound that fails the mutant without it, and does not flake on a slow host), so the mutant that drops the memo fails the suite.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -69,7 +69,16 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed (no finding on self-review).
+- Branch `card/p6-f02-02-topic-check.m3-gathered`, head `676b47d5e0cc4e1ccd425a2594efd1898d3f71d8`. Tests committed first (`6b032e7`), code second (`676b47d`). Choices: owner-delegated 2026-12-30: recommended option (all three rows fixed rather than left; `unsupportedKeyword` now runs `wrongShape` before the type-name loop, so `type:null` is refused by shape instead of read as `"null"`).
+- Full suite: GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52793853931 = Success (tests 1034, pass 923, fail 0, skipped 111; tsc and build in the same run). Locally: `test/schema-check.test.ts` 30/30 pass with AI keys emptied, `npx tsc --noEmit` clean.
+- `pre-review.sh`: PASS (a) modules, (b) no relative new URL, (c) test-only commit first, (d) no .only/.skip/TODO, (e) clean tree; "OK ... all checks passed". Not named on `tests/PENDING`.
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | Test "m3 AC1: a cycle through if or through else ..." refuses `{if:{$ref:'#'}}`, `{if:{type:'string'},else:{$ref:'#'}}` and an `if` cycle through `$defs` by name, 0 calls and 0 metering rows through `complete`. Test "m3 AC1: legal recursion ..." accepts the recursion through `items`, `additionalProperties` and `contains` (and validates data against it). Mutants run by hand, each fails the suite: drop `'if'` (3 fail), drop `'else'` (3 fail), add `items` (1 fail), add `additionalProperties` (1 fail), add `contains` (1 fail). | yes |
+| AC2 | Test "m3 AC2: enum, type, anyOf and oneOf ..." refuses `enum:[]`, `type:[]`, `anyOf:[]`, `oneOf:[]`, `type:null`, `type:[null]`, `type:[3]` by keyword name and path through `unsupportedKeyword` and `complete` (0 calls, 0 metering rows), and still accepts `enum:[null]`, `type:'null'`, `required:[]`, `anyOf:[true]`. The AC6 positive assertion had `enum: []`; it now has `enum: [null]` (the only edit to an old test). Code: `wrongShape` in `src/modules/book-model/schema-check.ts`. | yes |
+| AC3 | Test "m3 AC3: 20 chained $defs ..." times `unsupportedKeyword` on the finding's schema: null in about 2 ms, bound 3000 ms. The mutant without `loopFree.add` fails it after 14.4 s. | yes |
 
 ## Review
 
@@ -82,3 +91,4 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 - 2026-12-29 coordinator edit (run by the implementer of `p6-f03-01-write-course-book` on the coordinator's instruction): `modules:` gains `ebook-app/src/modules/book-model`. That card's round 1 High 1 moved `schema-check.ts` from `ai-text` into `book-model`, so this card's code edits are in `book-model/schema-check.ts`; `ai-text` stays because its tests run through the module entries (`ai-text/index.ts`). Depends on `p6-f03-01-write-course-book`'s merge only for the file's new place.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f02-02-topic-check.m3-gathered`, CI Success, pre-review.sh passed; released to review. Not merged.
