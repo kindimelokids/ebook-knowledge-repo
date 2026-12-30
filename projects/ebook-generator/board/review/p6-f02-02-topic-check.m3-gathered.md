@@ -85,7 +85,25 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/schema-check.test.ts (m3 AC2 test); src/modules/book-model/schema-check.ts:152 | The `type` list check is not pinned from the mixed side. The tests only use all-bad lists (`[]`, `[null]`, `[3]`). The mutant `s.type.every(` -> `s.type.some(` passes all 30 tests (I ran it). | With that mutant, `unsupportedKeyword({type:['string',null]})` is accepted again. `Object.hasOwn(TYPES, null)` is true, so null is read as `"null"`. That is the regression AC2 closed, and it is reachable by a typo in a hand-written schema. Today's code refuses it correctly (checked). |
+| 2 | Low | src/modules/book-model/schema-check.ts:153 | The empty-list check loops over `LIST`, which includes `allOf`. The card names only `anyOf` and `oneOf`. `allOf:[]` is now refused, and no test pins it. The mutant that drops `allOf` from that loop passes all 30 tests (I ran it). | No app schema has `allOf:[]`, so nothing breaks. The refusal is correct (draft-07 `minItems:1`), but it is an unpinned behaviour change. If someone narrows the loop to `['anyOf','oneOf']`, `allOf:[]` is accepted again and no test fails. |
+| 3 | Low (pre-existing, not this card's) | src/modules/book-model/schema-check.ts, `problemsOf`/`check`, the `allOf` walk | `schemaProblem` has no memo on `allOf` and `$ref` chains. Same AC3 schema (20 chained `$defs`, `allOf` of two refs) with `unsupportedKeyword` = 3 ms, but `schemaProblem('x', schema)` = 1729 ms at 6b032e7 and 1777 ms at head. It doubles with each level. | A hand-written schema of 25 chained levels would block the event loop for about a minute, after the paid call. The base and head timings match and the card's diff does not touch this code, so this card did not introduce it. File it as a Low follow-up card if wanted. No app schema chains. |
+
+Notes:
+- Diff 6b032e7^..676b47d: `book-model/schema-check.ts` and `test/schema-check.test.ts`, both declared. CI run 52793853931: Success on 676b47d.
+- `tsc` clean at both; `ai-text-strict-schema` 5/5 at both; `schema-check` 29/30 at 6b032e7 (m3 AC2 fails on behaviour), 30/30 at head.
+- The reorder gives byte-identical results for every app schema (book, judge, topic-check, outline, back-cover, 32 chapter variants).
+- The edited old test (`enum:[]` -> `enum:[null]`) is legitimate.
+- AC3 bound has a ~1700x margin. Mutants: 9 killed; 2 survive (findings 1 and 2).
+````
+
 
 ## Handoff log
 
