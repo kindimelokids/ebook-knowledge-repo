@@ -159,7 +159,26 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL — fresh `reviewer-code`, Opus 5.5 high, 2026-12-31. Verdict word for word:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/render/adapters/typst/book.typ:572 (`case-table`) with src/modules/layout/themes/case.ts:196 (`casePage`) | The Treatment row can't hold a dose table of the size the writer is told to produce. A table costs a header row plus 3 pt of inset per row (17.7 pt a row against 14.7 pt a line), and its auto columns squeeze the cells so they wrap. The `casePage` comment says each row holds page-fit's line counts. That is true for bullets but not for tables. | (a) The schema's own English sample, `caseSample('en')`, is the approved design's text, and it fits sample-a4 with room to spare. Real Typst reports a Treatment overflow on 11 of its 11 cases: neededPt 82.7–112.1 against boxPt 75.0. (b) A table with a header and 4 one-line rows, valid content that keeps the writer prompt's "at most 5 lines" with "a table of doses fits here", needs 85.7 pt against 75.0. So almost every written case book's cases come back in `overflows`, and p6-f05-09's fit step will regenerate or fail them (AC28). Deviation (2), `withShortTables`, is what makes AC1 and AC5 show "no overflow", so it hides this defect rather than being a neutral fixture choice. |
+| 2 | High | src/modules/render/adapters/typst/book.typ:546 (`band`) | The chapter band is a fixed box (height `--band-h`, `clip: true`) that writes no overflow mark. That breaks ADR 0003 Decision 5 ("each fixed box … writes a mark") and feature-05 AC27 ("no … cut text"). The writer's outline prompt puts no limit on title length. I judge the author's residual risk 1 not acceptable. | English chapter title "Respiratory infections and chronic lung conditions in adults" (60 characters; the contents page sets it on one line): in the bar it wraps to two lines, the "CHAPTER 1" kicker is cut off at the top, "conditions in adults" is cut off at the bottom, and `query(<overflow>)` returns `[]`. The same happens in the tint band on every later case page. The fit step can't see it, so the book ships with a cut title. In English the clipping starts at about 49 characters. |
+| 3 | Medium | src/modules/layout/themes/case.ts:95 (`CAPS`), book.typ:39 | The 0.12 em letter spacing of the capitals labels is applied to Devanagari too. The `span` comment says "a script with no capitals is unchanged", which holds only for `upper`. | Hindi page 7 at 400 ppi: in उपचार, सलाह and दवा the headline stroke (shirorekha) is broken between every letter. This affects all seven part headings, the case number, both kickers and the table headers on every Hindi case page. No Hindi case sample has been approved yet (plan Risk 10). |
+| 4 | Medium | src/modules/layout/templates/case.ts:18 | No test checks that Complications or What can go wrong sits on the alert ground (style-spec §Case page, row 7). | Mutant `ALERT_PART = 5` (Follow-up drawn red instead): all 27 tests of layout-case and render-case pass, real engine included. |
+| 5 | Medium | src/modules/render/render.ts:39 | Residual risk 2: `checkEngine` checks only the course theme's font files. | With Georgia, Kohinoor or Sangam MN missing from RENDER_FONT_DIR, the worker starts anyway, then every case render fails at run time ("could not find a font"). The failure is loud, not silent, and case books can't be ordered until p6-f05-11. Follow-up card. |
+
+Notes:
+- Real Typst 0.15.1; layout-case + render-case 27/27; layout + render 119/119; generation 65 pass, 83 skipped (CI mode); pre-review (a)-(e) PASS, tier full.
+- Course output after the move to extras.ts is byte-identical (compose JSON over 17 inputs; en and hi PDFs same sha1).
+- Mutants caught: Hindi heading made English; Hindi display faces reordered; case partRef dropped in overflowsOf. ALERT_PART survived (finding 4).
+- Hindi direction, fonts and /Lang correct; serif/sans role matching defensible.
+- Deviations (1) and (3) acceptable; (2) see finding 1. `LaidOutType` local: Low, not a finding.
+````
 
 ## Handoff log
 
