@@ -41,10 +41,13 @@ case "$CMD" in
       # A new branch starts at origin's main after a fetch, never at the app checkout's
       # local HEAD: nobody pulls that checkout, so it goes stale (bug-worktree-stale-base).
       if app_git remote get-url origin >/dev/null 2>&1; then
+        fetched=1
         app_git fetch -q origin 2>/dev/null \
-          || warn "could not fetch origin in $APP_ROOT; using origin's main as last fetched"
-        base="$(chain_main)" && app_git rev-parse -q --verify "refs/remotes/$base^{commit}" >/dev/null \
-          || die "main branch of $APP_ROOT not found on origin. Set FACTORY_APP_MAIN to its name."
+          || { fetched=""; warn "could not fetch origin in $APP_ROOT; using origin's main as last fetched"; }
+        if ! { base="$(chain_main)" && app_git rev-parse -q --verify "refs/remotes/$base^{commit}" >/dev/null; }; then
+          [ -n "$fetched" ] || die "the fetch of origin failed in $APP_ROOT, and origin's main was never fetched; get the fetch working and try again"
+          die "main branch of $APP_ROOT not found on origin. Set FACTORY_APP_MAIN to its name."
+        fi
       else
         warn "app repo $APP_ROOT has no origin; starting $BRANCH at its local HEAD"
         base="$(app_git symbolic-ref --quiet --short HEAD || echo HEAD)"
