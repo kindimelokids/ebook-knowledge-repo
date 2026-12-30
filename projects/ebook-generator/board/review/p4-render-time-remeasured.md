@@ -4,7 +4,7 @@ title: "Re-measure the real render time of 100- to 300-page Course books, find w
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 severity: High
 modules: [projects/ebook-generator/prototypes/render-time, projects/ebook-generator/adr/known-issues-adr.md]
 depends_on: []
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2026-12-30T19:23:01+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p4-render-time-remeasured — The real render time, re-measured
@@ -107,3 +109,4 @@ the real Course template renders 300 pages in about 127-140 s. Planners need the
   byte-identical on the AC1 300-page test, measured drop), and consider one Typst run per render instead of compile + eval;
   (2) a row for `prototypes/render-time/README.md` in `prototypes/INDEX.md` (outside this card's `modules:`); (3) the whole
   attempt's time for a Premium book (writing and pictures run one after another) is unmeasured and may break N2 by itself.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). author work complete: re-measured, cause found, N2 arithmetic; awaiting reviewer-architecture
