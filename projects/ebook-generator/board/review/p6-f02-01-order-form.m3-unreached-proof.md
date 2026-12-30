@@ -128,6 +128,8 @@ Notes:
 - Mutants: author's M1-M6 reproduced; M7, M8, M11, M12, M13, M14 caught; M7b and M10 survived (rows 2, 3); M9 survived harmlessly.
 ````
 
+Closure: Passed round 1 (1 Medium, 4 Low). Findings 1-5 to `p6-f02-01-order-form.m5-reads-key-strictly`; merged at `169d1f0` (tested head `e734f0a`, GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52855601112: Success); coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52855601112.
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): seeded at that card's closure from its round 1 findings 1 and 2. Not claimed.
@@ -138,3 +140,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: pre-review at `ea14d38`: OK, all checks passed; the card's tests 10 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). head ea14d38, CI success
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: round 1 PASS; findings 1-5 filed as `p6-f02-01-order-form.m5-reads-key-strictly`; merged at `169d1f0` with the narrow suite (conditionals, orders-form, orders-form-complete) and CI run 52855601112; cleaned up.
