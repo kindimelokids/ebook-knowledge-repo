@@ -59,19 +59,19 @@ card. In strict mode `strictSchema` makes every remaining property required.
 
 Direction, owner-delegated 2026-12-30: recommended option. The card edits ADR 0014 in place (it is still `proposed`).
 
-- [ ] AC1 — ADR 0014's readers table marks `writer/schemas.ts:51-52` as **also stripping `diagram`** (its property,
+- [x] AC1 — ADR 0014's readers table marks `writer/schemas.ts:51-52` as **also stripping `diagram`** (its property,
       and any `if`/`then` that names it) until the writer's own diagram card, the same way it strips `figure` today;
       and states that this strip ships **in the schema card itself**, so the reproduction's first command, re-read
       against the ADR, shows no window where the writer offers `diagram`.
-- [ ] AC2 — The rollout order names the schema card's place: schema 1.2 with the writer strip first, then the readers
+- [x] AC2 — The rollout order names the schema card's place: schema 1.2 with the writer strip first, then the readers
       (`layout`, `render`, `validator`, `generation`), then `diagrams`, then the writer last (which removes the strip).
       The class: every other `structuredClone` of a book-schema part into an AI-facing schema in the app (grep
       `writer/`, `validator/judge.ts`, `ai-text/`) is listed with whether a new optional field would leak into it.
-- [ ] AC3 — Strict mode is shown safe: a stripped property is absent from `properties`, so `strictSchema`'s
+- [x] AC3 — Strict mode is shown safe: a stripped property is absent from `properties`, so `strictSchema`'s
       `out.required = Object.keys(out.properties)` cannot make it required. Shown by a committed check in
       `prototypes/drawn-diagrams/` that applies the same clone, strip and required-all rule to the proposed 1.2 section
       shape and fails without the strip.
-- [ ] AC4 — `known-issues-adr.md` §ADR 0014 round 2, finding 2 is folded: the ADR's shape uses `if`/`then` (in
+- [x] AC4 — `known-issues-adr.md` §ADR 0014 round 2, finding 2 is folded: the ADR's shape uses `if`/`then` (in
       `schema-check.ts`'s ENFORCED list), not `dependentSchemas`.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -94,7 +94,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, prototype) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, prototype) on 2026-12-30, 2 items fixed:
+  the rollout order's steps 2 and 3 stated as interleavable (`layout` and `validator` call `diagrams`, so a strict
+  "readers, then `diagrams`" could not be built); the writer's line range re-checked at `c6cbc2b` (44-53).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | ADR 0014 §The diagram data, readers table, row `writer/schemas.ts:44-53`: strip `diagram` and the section's `if`/`then` in the schema card itself, until the writer's own card | yes |
+| AC2 | Same section, **Rollout order** (schema with strip, readers, `diagrams`, writer last; guarantee: 1 first, 4 last) and **The same leak elsewhere** (`caseSchema`, `extrasSchema` by reference: would leak, 1.2 adds nothing there; outline, case outline, back cover: no leak; no how-to writer schema yet, its card must strip; `judge.ts:41` is data) | yes |
+| AC3 | **Strict mode is safe** paragraph and E14; `prototypes/drawn-diagrams/writer-strip.test.mjs`, committed before `writer-strip.mjs` (tests first), 4 pass; with `STRIP_TODAY` the check `assertNoDiagram` throws in JSON and strict mode | yes |
+| AC4 | ADR shape uses `if`/`then`, with the reason and a pointer to `known-issues-adr.md` §ADR 0014 round 2, finding 2; the prototype's first test asserts no `dependentSchemas` | yes |
 
 ## Review
 
@@ -106,3 +115,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: created by split.sh from p4-adr-drawn-diagrams round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: ADR 0014 edited in place (proposed; 277 lines); `writer-strip.test.mjs` then
+  `writer-strip.mjs` in the prototype; app read at `origin/master` `c6cbc2b`, read-only; no Typst run. One deviation from the
+  owner-delegated direction, stated in the ADR: steps 2 and 3 of the rollout may interleave, since `layout` and `validator`
+  call `diagrams`; steps 1 and 4 stay first and last. Released to review.

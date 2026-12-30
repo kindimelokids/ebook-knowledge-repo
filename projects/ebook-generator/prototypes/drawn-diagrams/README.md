@@ -102,6 +102,7 @@ drawn and no image is asked for.
 | `build.mjs` | Writes `out/` (git-ignored): facts, drawings, SVGs, one-figure documents, three 69-figure books |
 | `bench.mjs`, `summarise.mjs`, `check-pdf.py` | Time the compiles and the geometry, count colour operators and ICC profiles by their component count (`/N` 1, 3, 4), write `results/` and the PNGs |
 | `test.mjs` | The physics and the fallbacks, against textbook results |
+| `writer-strip.mjs`, `writer-strip.test.mjs` | ADR 0014's schema 1.2 applied to `architecture/book-schema.json`, with copies of the app writer's clone and strip and of strict mode's every-property-required rule: today's strip leaks `diagram`, the schema card's strip does not (`node --test writer-strip.test.mjs`, 4 pass, no Typst) |
 
 A drawing is engine-neutral: millimetres, origin top-left, and four primitives, `line` (a polyline: width, dash),
 `poly` (filled: arrowheads), `circle` (filled or stroked) and `text` (a point, an anchor, a string in the book's font).

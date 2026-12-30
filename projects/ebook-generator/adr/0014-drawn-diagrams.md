@@ -65,8 +65,10 @@ every 1.x reader's guarantees hold. For the schema card to write and validate; t
 ```
 
 Course `sections` items and how-to `steps` items each gain `"diagram": {"$ref": "#/$defs/DiagramFigure"}`, optional,
-and `"dependentSchemas": {"diagram": {"properties": {"figure": {"type": "null"}}}}`: one figure a place (O1). A 1.1
-document has no `diagram`, so the rule never touches it. `kind` and `params` are checked by `diagrams.validate`, not
+and `"if": {"required": ["diagram"]}, "then": {"properties": {"figure": {"type": "null"}}}`: one figure a place (O1).
+`if`/`then`, not `dependentSchemas`, because the app's checker (`book-model/schema-check.ts`) enforces the first and
+refuses the second (`known-issues-adr.md` §ADR 0014 round 2, finding 2, folded here). A 1.1 document has no `diagram`,
+so the rule never touches it. `kind` and `params` are checked by `diagrams.validate`, not
 by the book schema ([Who owns the kinds](#who-owns-the-kinds)).
 
 | Kind | `params` (the catalogue's fragment, owned by `diagrams`) | Label keys |
@@ -77,8 +79,8 @@ by the book schema ([Who owns the kinds](#who-owns-the-kinds)).
 
 The facts are never stored: a pure function of the data, recomputed by whoever needs them.
 
-**Readers of a section's figure today** (app `origin/master` at `f8c2f1e`, read-only grep). None breaks on 1.2,
-because `figure` keeps its shape; each must learn `diagram` before any writer emits one:
+**Readers of a section's figure today** (app `origin/master` at `f8c2f1e`, re-checked at `c6cbc2b`, read-only grep).
+None breaks on 1.2, because `figure` keeps its shape; each must learn `diagram` before any writer emits one:
 
 | Reader | What it does now | Upgrade it needs |
 |---|---|---|
@@ -87,9 +89,29 @@ because `figure` keeps its shape; each must learn `diagram` before any writer em
 | `src/modules/validator/index.ts:99-100` | a non-null figure without a made picture is `image-missing` | unchanged for `figure`; add the two diagram free checks |
 | `src/modules/validator/judge.ts:41` | strips `figure` from the judge's view | also strip `diagram`, and add its facts as text |
 | `src/modules/generation/places.ts:28-29`, `generation/attempt.ts:54-55` | lists every section as a `section-figure` place and fills it with a picture | skip a section holding a `diagram`; keep the writer's diagram; the drop (Fallback) |
-| `src/modules/writer/schemas.ts:51-52` | removes `figure` from the writer's section schema | offer `diagram`, built from `diagrams.catalogue()` |
+| `src/modules/writer/schemas.ts:44-53` | clones the whole course section from the book schema and removes only `figure`, so any optional field 1.2 adds reaches the writer's schema the day the schema ships | **in the schema card itself**: also strip `diagram` and the section's `if`/`then`, as it strips `figure`; the writer's own diagram card, last, replaces the strip with `diagrams.catalogue()` |
 
-Rollout order: those readers first, the writer last, so no stored 1.2 document meets a reader that ignores it.
+**Rollout order**, each step merged before the next starts (except as said for 2 and 3): (1) the **schema card**, 1.2 with the writer strip in the
+same change, so no writer ever offers `diagram`; (2) the **readers** (`layout`, `render`, `validator`, `generation`);
+(3) **`diagrams`** (the catalogue, `validate`, `draw`); (4) the **writer's diagram card**, which removes the strip.
+No stored document holds a `diagram` before (4), and every reader knows one by then. (2) and (3) need not be strictly
+in that order: `diagrams` depends on no reader, while `layout`'s `drawing` element and `validator`'s free checks call
+it, so those two cards depend on it. The order's guarantee is (1) first and (4) last.
+
+**Strict mode is safe with the strip.** `strictSchema` (`schema-check.ts:371`) makes every property in `properties`
+required; a stripped property is not in `properties`, so it cannot become required, and `if`/`then` are dropped by
+both the strip and strict mode's keyword list. Without the strip, strict mode would require a free-form `diagram` in
+every section of every Course book. Checked by `prototypes/drawn-diagrams/writer-strip.test.mjs` (E14): with today's
+strip, `diagram` is offered in JSON mode and required in strict mode; with the schema card's strip, neither, and on
+1.1 the writer's schema is unchanged.
+
+**The same leak elsewhere** (every AI-facing schema built from book-schema parts, `writer/schemas.ts` and
+`validator/judge.ts` at `c6cbc2b`): `caseSchema` reuses a case part's items and `extrasSchema` the `Extras` defs by
+reference, so an optional field added there would leak too; 1.2 adds none there. `outlineSchema`, `caseOutlineSchema`
+and `backCoverSchema` list their fields one by one and reach only `Text`: no leak. No how-to or picture-book writer
+schema exists yet; the how-to writer card must strip a step's `diagram` the same way until it writes one.
+`validator/judge.ts:41` is data, not a schema: it drops `figure` from what the judge reads, and must drop `diagram`
+(its reader row above) before step (4).
 
 ### Who owns the kinds
 
@@ -179,12 +201,13 @@ judge's to see: `diagrams`' tests prove each kind against textbook results (the 
   place a diagram fills; feature-04, the two free checks, the facts in the judge's accuracy check, and **AC18's
   outcome**: a part whose only failure after its last regeneration is its diagram passes with the diagram dropped and
   `diagram-dropped` recorded; feature-07, the caption is editable, the diagram's data is not (v1).
-- **Schema**: book-schema 1.2 (minor) as [The diagram data](#the-diagram-data), with fixtures, and `DiagramFigure.caption`
-  in book-schema.md's editable-fields table; not yet carded.
+- **Schema**: book-schema 1.2 (minor) as [The diagram data](#the-diagram-data), with fixtures, `DiagramFigure.caption`
+  in book-schema.md's editable-fields table, and the writer strip of `diagram` in the same change (rollout step 1);
+  not yet carded.
 - **Module map**: a `diagrams` row (rank 1, may `import type` from `book-model`); `writer → diagrams`, `layout →
   diagrams`, `validator → diagrams` allowed; `RenderInput` gains the `drawing` element; `render`'s element library
   draws four primitives; `languages` gains unit words. To the next module-map card.
-- **Code, after acceptance**, each reader in the table above upgraded first: `diagrams` (the catalogue and its
+- **Code, after acceptance**, in the rollout order above (the writer last): `diagrams` (the catalogue and its
   version, the three kinds, the memo, the solenoid's lines closed, `widthMm` for narrow frames), `layout` (the
   `drawing` element, tokens), `render` (the Typst primitives; per-figure time in the app's template), `validator`
   (free checks, facts to the judge), `generation` (skip a section with a diagram when placing pictures; the drop and
@@ -240,7 +263,8 @@ stamp `2026-12-30T17:31:58.594Z`, 7 runs per document, load 9.9-10.8; colour, PN
 | E10 | App render of 300 pages 83-131 s; up to 2 (n + 1) + 1 renders an attempt; cause: whole input passed to every function | `adr/known-issues-adr.md` §ADR 0003 time per book, re-measured | 2026-12-30 |
 | E11 | Typst draws curves from `curve.move`, `curve.line` and Bézier segments | https://typst.app/docs/reference/visualize/curve/ | 2026-12-30 |
 | E12 | Drawing sizes as JSON: 2,023-13,605 bytes for the samples; largest of the 69 book figures 14,546, all 69 together 430,035 | `results/drawing-bytes.csv` by `build.mjs` | 2026-12-30 |
-| E13 | Today's readers of a section's `figure` | `git grep` on `ebook-app` `origin/master` `f8c2f1e`, the files and lines in the readers' table | 2026-12-30 |
+| E13 | Today's readers of a section's `figure` | `git grep` on `ebook-app` `origin/master` `f8c2f1e` and `c6cbc2b`, the files and lines in the readers' table | 2026-12-30 |
+| E14 | The writer strip and strict mode: 4 tests pass; with `STRIP_TODAY` the regression check `assertNoDiagram` throws in both modes | `node --test prototypes/drawn-diagrams/writer-strip.test.mjs` (`writer-strip.mjs` copies `writer/schemas.ts:44-53` and `schema-check.ts:336-375` at `c6cbc2b`; reads `architecture/book-schema.json`, byte-identical to the app's) | 2026-12-30 |
 
 ## Revisit when
 
