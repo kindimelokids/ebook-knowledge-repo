@@ -186,6 +186,20 @@ done
 printf 'Never ask Amit.\n' > "$T/bad/.claude/rules/notes.txt"
 expect "self-test: a non-.md file under .claude/rules is not read"  "$(routers "$T/bad")" none
 rm -r "$T/bad/.claude"
+# p0f-51 round 1 (High 1): symlinked rules are read, as Claude Code resolves them; a link loop ends
+mkdir -p "$T/bad/shared" "$T/bad/.claude"; printf 'Never ask Amit.\n' > "$T/bad/shared/x.md"
+ln -s ../shared "$T/bad/.claude/rules"
+expect "self-test: a rule in a linked .claude/rules folder fails"  "$(routers "$T/bad")" 'only:/bad/\.claude/rules/x\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+rm "$T/bad/.claude/rules"; mkdir "$T/bad/.claude/rules"
+ln -s ../../shared/x.md "$T/bad/.claude/rules/linked.md"
+expect "self-test: a rule in a linked .md file under .claude/rules fails" "$(routers "$T/bad")" 'only:/bad/\.claude/rules/linked\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+rm "$T/bad/.claude/rules/linked.md"; ln -s ../../shared "$T/bad/.claude/rules/team"
+expect "self-test: a rule in a linked subfolder of .claude/rules fails" "$(routers "$T/bad")" 'only:/bad/\.claude/rules/team/x\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+printf '@AGENTS.md\n' > "$T/bad/shared/x.md"
+expect "self-test: ... but a linked file of only @AGENTS.md passes" "$(routers "$T/bad")" none
+printf 'Never ask Amit.\n' > "$T/bad/shared/x.md"; ln -s ../rules "$T/bad/.claude/rules/loop"
+expect "self-test: a link loop under .claude/rules ends, and the rule beside it still fails" "$(routers "$T/bad" 2>&1)" 'only:/bad/\.claude/rules/team/x\.md:1:Never ask Amit\. \(only '\''@AGENTS\.md'\'' may stand here\)'
+rm -r "$T/bad/.claude" "$T/bad/shared"
 # p0f-51 AC2: a CLAUDE.md of @AGENTS.md with CRLF line ends passes, and a rule after it still fails
 printf '@AGENTS.md\r\n\r\n' > "$T/bad/CLAUDE.md"
 expect "self-test: a CRLF CLAUDE.md of @AGENTS.md passes"          "$(routers "$T/bad")" none
