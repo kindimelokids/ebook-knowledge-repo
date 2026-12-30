@@ -151,7 +151,29 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts (`SENTENCE_END` / `sentencesIn`, added at the end of the file); used at src/modules/writer/index.ts `writeStoryPart` (`n < 1 \|\| n > 3`) | A full stop after an honorific (Mr., Mrs., Dr., St.) counts as the end of a sentence. So a correct 3-sentence page counts as 4 and is refused. | I ran it on the fake adapter with no network. Page text "Mr. Fox found a red kite. He held it tight. The wind pulled hard." counts as 4. Each retry prompt says "page 2 has 4 sentences: a page holds 1 to 3 short sentences". After 3 calls the writer throws `WriterError` `invalid-answer`. Also miscounted: "Mrs. Hen laid an egg." (2) and "Dr. Owl looked at the moon." (2). Titled characters such as "Mr. Fox" are common in children's books and appear on nearly every page. A model that keeps the character's name keeps getting refused, so it pays for extra calls and the part, and with it the attempt, can fail. This breaks AC1's "1 to 3 sentences". Not Critical: picture books are off sale (plan Risk 4/12), and a retry sometimes recovers by shortening the page. |
+| 2 | Medium | src/modules/writer/checks.ts `SENTENCE_END` | The counter undercounts in two cases. The single ellipsis character "…" (U+2026) does not end a sentence, although the three-dot "..." does. In Hindi, a pipe "\|" typed in place of the danda "।" is not counted. | "Pip waited… Then the sun came. He smiled. He ran." has 4 sentences but counts 3, so it is accepted. A Hindi page of 4 sentences separated by "\|" counts 1. Either way a 4-sentence page gets through the writer, which goes against AC1. The validator's sentence count or the overflow check would probably catch it later, at the cost of regenerating the part. |
+| 3 | Medium | test/writer-picture.test.ts:237 | The test named "...a quote, an ellipsis and a decimal do not add one" does not pin the decimal rule. Every page it accepts has headroom under 3, so an extra count changes nothing. | Mutant: remove the `(?=\s\|$)` lookahead. "2.5" then ends a sentence ("Pip ran 2.5 miles... and then he rested." counts 3), and all 30 tests still pass. In production, "Pip ran 2.5 miles. He rested. He ate." would then be refused. Not a defect in the code today. |
+| 4 | Medium | test/writer-picture.test.ts:309-334 (`PLANS`) | The plan's arithmetic for each extra is tested only with all four extras ordered or none. | Three mutants survive: (a) `hasKey = ordered.length > 0`, (b) the "Let's talk and play" section always taking 3 pages, (c) the contents page leaving out its two extras lines. Under (b), a 24-page order with only tips is planned at 23 pages (N-1), outside N to N+2, and nothing catches it. The fit in p6-f05-09 would correct it by whole pages. |
+| 5 | Low | src/modules/writer/schemas.ts `storyPartSchema` (`text: page.properties.text`) | No test pins that a story page's text keeps the book schema's `Text` rule (no line breaks). | Mutant: `text: {type: 'string'}` survives. A page text with a newline would pass the writer and fail only later, in `book-model.validate`, after the attempt has spent its calls. Correct today. |
+| 6 | Low | src/modules/book-model/types.ts (`StoryRef`) vs architecture/module-map.md:39 | The module map lists `story-part` and `lets-talk-and-play` inside `PartRef`. The code puts them in a separate `StoryRef` type (deviation 1). | A caller written against the map that types a story ref as `PartRef` gets a type error. The reason is sound (`generation/attempt.ts` reads `ref.chapter`) and is recorded in the book-model README and the handoff log. Follow-up: `p6-f05-09` folds it in, and the map is then made true. |
+| 7 | Low | src/modules/writer/picture-plan.ts `picturePlan` | When the contents page count rounds up past what it needs, the book lands at N rather than N+1. | I swept N from 24 to 300, every combination of extras, with and without the tick: 288 of 8,864 plans come to exactly N by the code's own page model (never below N; part sizes always 3 to 5). This is inside N to N+2 but leaves no margin below. |
+
+Notes:
+- Full tier, effort high; not a chain card; not in tests/PENDING.
+- pre-review.sh --tests: 21/21 files pass; writer-picture.test.ts 30/30; tsc clean; CI 52839184675 success on e352cc2b; merges cleanly with origin/master 707454c.
+- book-schema-copy failure is not caused by this card: it fails identically on origin/master 707454c beside a 2.0 knowledge repo.
+- 35 mutants: survivors in findings 3-5; the rest killed or equivalent.
+- Deviations 1-6 all acceptable (deviation 1 as Low #6).
+- Tests committed before code (71bbe45 before ebb9c33); diff inside the declared modules; no new dependency.
+````
 
 ## Handoff log
 
