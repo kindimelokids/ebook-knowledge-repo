@@ -157,7 +157,7 @@ Found, and not added, with why:
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1 (2026-12-31, a `reviewer-code` that graded neither round of `p0f-67-faster-card-cycle`):
+- Round 1: 2026-12-31, a `reviewer-code` that graded neither round of `p0f-67-faster-card-cycle`:
 
 ````
 VERDICT: PASS
