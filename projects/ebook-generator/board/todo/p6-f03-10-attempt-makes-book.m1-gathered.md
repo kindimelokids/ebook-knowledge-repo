@@ -1,0 +1,81 @@
+---
+id: p6-f03-10-attempt-makes-book.m1-gathered
+title: "The map and ADR 0002 catch up with generation's own steps: generation_steps, no jobs.step, and the attempt's interface"
+phase: 6
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/adr/known-issues-adr.md]
+depends_on: [p6-f03-10-attempt-makes-book]
+milestone: side
+repo: knowledge-repo
+severity: Medium
+source: review of p6-f03-10-attempt-makes-book round 1, 2026-12-30
+created: 2026-12-30
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p6-f03-10-attempt-makes-book.m1-gathered — The map and ADR 0002 catch up with generation's steps
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered: finding 5 (Medium) of `p6-f03-10-attempt-makes-book` round 1 (FAIL, 2026-12-30, a fresh `reviewer-code`, Opus 5.5
+at `high`), verbatim; the verdict is on that card's `## Review`. The map's `generation` and `jobs` rows, and ADR 0002 through
+its known-issues list, must state what that card built, so that `p6-f03-17`, the `eraseUser` card and any retention card are
+planned from them. Line numbers refer to the map at that review; re-find each one first. The code is on branch
+`card/p6-f03-10-attempt-makes-book`, merged by that card's closer.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 5 (Medium), verbatim, below. Done when the map's `generation` row names its tables `generation_attempts`
+  (stage, counts, failure) and `generation_steps` (each finished step's result, and the bytes of the pictures and of the render
+  read back), and its interface as built (`createGeneration({now, writer, images, layout, render})` → `attempt(job)`, `status`;
+  `start`, `stop`, `on`, `jobs`, `validator`, `freeChecks` to come with `p6-f03-17`, `-11`, `-12`), cited here by commit.
+- [ ] AC2 — Done when the map's `jobs` row either drops `step(name, fn)` and `jobs_steps` or names the card that builds them,
+  and says that a step's result is its owner's to keep (as `generation_steps` does), cited here by commit.
+- [ ] AC3 — Done when `adr/known-issues-adr.md` holds a note under ADR 0002 that Decision 4's `jobs.step` is not built and
+  that `generation` keeps its own steps in `generation_steps`, with this card as its source, and the account-deletion table
+  (`architecture/account-deletion.md`, if the map's row points there) names what becomes of `generation_steps` rows.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Medium | architecture/module-map.md rows `generation` and `jobs`; ADR 0002 Decision 4 (deviations 1 and 3) | Steps live in a new `generation_steps` table instead of `jobs.step`. `createGeneration` is partial: it exposes `attempt`, which the map does not list, and has no `jobs`, `validator` or `freeChecks` yet. Accepted as built: `jobs` has no `step` on master (checked in `src/modules/jobs`), and the map allows `jobs_steps` to hold only ids, never results. The map and ADR still say otherwise. | The next card that reads the map (f03-17, the `eraseUser` card, a retention card) builds against `jobs.step` and a table list without `generation_steps`. Needs a map-sync card, possibly an ADR 0002 note. |
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `projects/ebook-generator/board/review/p6-f03-10-attempt-makes-book.md` (or `done/`) §Review, §Handoff log | the finding and the interface as built |
+| `projects/ebook-generator/architecture/module-map.md` §Modules rows `generation`, `jobs` | the rows to change |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision 4 | what the note qualifies |
+| `projects/ebook-generator/adr/known-issues-adr.md` INDEX, §ADR 0002 | where the note goes |
+
+## Out of scope
+
+- Building `jobs.step`, or any app code. An accepted ADR is not edited: supersede it if the decision itself changes.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: seeded by the implementer of `p6-f03-10-attempt-makes-book` after its round 1
+  (FAIL), finding 5 verbatim, by coordinator decision of 2026-12-30. Not claimed.
