@@ -4,7 +4,7 @@ title: "pre-review.sh docs: INDEX.md and reviewer-code.md say it fetches on a ch
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/INDEX.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-pre-review-check.m1-gathered, p0f-67-faster-card-cycle.m1-index-and-claim-rows]
 milestone: side
@@ -94,3 +94,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed from `p0f-66-pre-review-check.m1-gathered` round 1, finding 1, on the coordinator's instruction. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; Low folded
