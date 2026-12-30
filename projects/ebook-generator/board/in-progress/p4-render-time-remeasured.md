@@ -71,18 +71,20 @@ the real Course template renders 300 pages in about 127-140 s. Planners need the
   (1) a share range left out the pictures row (83-92% became 80-92%); (2) the load in ADR 0003's column was its Q4(a) re-run's,
   now said; (3) three code line references in the README were off by a few lines; (4) the known-issues entry read as
   re-deciding the engine ("the decision stands"), now only what was measured. Prototype items: the question and the numbers
-  that settle it (30 min, 6 renders, 4 attempts, 100/200/300 pages) are the card's ACs, committed when it was filed; the
-  scripts were committed at `29a92077` before the matrix, the ablation and the bench re-run. One probe ran before that
-  commit (302 and 101 pages, the first hand-made `slim` variants): the README reports its numbers apart, labelled "probe".
-  Every case ran twice, the ablation twice (302 pages with pictures once). The answer is stated (no, not reliably) with what
+  that settle it (30 min, 6 renders, 4 attempts, 100/200/300 pages) are the card's ACs, committed when it was filed (19:19).
+  The scripts were committed at `bff07669` (20:03:56; `29a92077` was its id before a rebase), after the bench (19:38-19:43)
+  had run and while the matrix (19:45-20:10) was running; the ablation (20:11-20:31) followed. Those times are the session's
+  clock, not in the committed rows, so the matrix and the ablation may have overlapped as far as the record shows. The
+  scripts that made the rows are the committed ones: only `trace.py` changed before the results commit `a25a7619`. A first
+  probe kept no raw rows; round 2 drops its numbers everywhere (round 1 High 1). Every case ran twice, the ablation twice (302 pages with pictures once). The answer is stated (no, not reliably) with what
   was not tested (README §Not measured). No decision is taken: the known-issues entry records, the handoff below recommends.
 
 | AC | Evidence | Met? |
 |---|---|---|
 | AC1 | `prototypes/render-time/runs.csv` (12 rows: 101, 201, 302 pages, with and without pictures, two runs each; load before and after each; compose, folder, `typst compile`, `typst eval`, read, free checks, whole port); README §Results. Typst sha256 checked by `measure.ts` and `checkEngine`: `a6fb5786…6b46`; never downloaded. Whole render: 101 p 12.4-17.4 s, 201 p 62.5-92.8 s, 302 p 83.5-130.9 s | Yes |
-| AC2 | README §The cause, `ablate.csv`, `traces.jsonl`: the whole `RenderInput` passed to every function, 80-92% of the compile, PDFs byte-identical without it, quadratic vs linear; second Typst run per render (`eval`, 0.77-1.15x); 4 layout iterations vs 2. ADR 0003's book re-run now: 1.68-3.09 s (`bench301_runs.csv`); six differences tabled | Yes |
+| AC2 | README §The cause, `ablate.csv`, `traces.jsonl`: the whole `RenderInput` passed to every function, 80-92% of the compile, PDFs byte-identical without it (`ablate.csv` `identical`: yes in 6 of 7 runs, 1 not recorded), quadratic vs linear; second Typst run per render (`eval`, 0.77-1.15x); 4 layout iterations vs 2. ADR 0003's book re-run now: 1.68-3.09 s (`bench301_runs.csv`); six differences tabled | Yes |
 | AC3 | `adr/known-issues-adr.md` §ADR 0003 time per book, re-measured (INDEX row 7), the source finding verbatim plus the measurement | Yes |
-| AC4 | README §Does a Premium book fit N2? and the handoff below: 6 renders × 106.4-146.7 s = 10.6-14.7 min (35-49%); 12 renders 21.3-29.3 min; 24 renders (4 attempts) 42.6-58.7 min: does not fit | Yes |
+| AC4 | README §Does a Premium book fit N2? (bands from `runs.csv`: mean 106.4 s, highest 130.9 s): 6 renders = 10.6-13.1 min (35-44%); 12 renders 21.3-26.2 min (71-87%); 18 renders (3 attempts) 31.9-39.3 min; 24 renders (4 attempts) 42.6-52.4 min: does not fit | Yes |
 
 ## Review
 
@@ -130,3 +132,15 @@ Notes:
   attempt's time for a Premium book (writing and pictures run one after another) is unmeasured and may break N2 by itself.
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). author work complete: re-measured, cause found, N2 arithmetic; awaiting reviewer-architecture
 - 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: released to in-progress/. round 1 FAIL: fixing High 1, folding M2, M3, L4-L6 (coordinator exception)
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 FAIL (1 High, 2 Medium, 3 Low); fixed without re-measuring (the
+  coordinator's instruction: the Mac is busy). High 1: the probe's numbers (146.7 s, 106.7 / 81.9 s, 61.5 / 9.1 s, 6.64 /
+  2.62 s, 12.81 / 2.73 s) had no committed raw rows and are dropped from the README and the known-issues entry; AC4's
+  bands now run from the mean 106.4 s to the highest committed whole render, 130.9 s: 6 renders 10.6-13.1 min, 12 renders
+  21.3-26.2 min, 24 renders 42.6-52.4 min; the answer is unchanged. Folded as the coordinator's exception to rule 6
+  (2026-12-30): M2 `ablate.sh` now stops on a `cmp` mismatch and writes an `identical` column (tested with a stub engine:
+  a differing PDF exits 1 after its `no` row); the committed `ablate.csv` gains the column, filled from the run's console
+  lines (302 pages, run 2: `not recorded`). M3 the Pre-flight's commit id and run order corrected, the README recipe keeps
+  the 101-page work folder. L4 one line in the known-issues entry: the plan's "§7" (`plans/feature-03-generation.md:202`,
+  `:207`) now means §8. L5 "under 2 s" became 1.7-3.1 s. L6 correction to my handoff note above: dropping `typst eval`
+  for a single Typst run would change ADR 0003 Decision 5 (accepted), so it needs a superseding ADR, not only a code card.
+  The 14.7 min upper band in the note above is replaced by 13.1 min.
