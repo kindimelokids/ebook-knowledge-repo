@@ -80,7 +80,26 @@ line. Master stays green. This card writes the rule into the three factory docum
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus at `high`
-- Round 1: pending
+- Round 1: FAIL, 2026-12-30
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/agents/implementer.md:45-48 and :83-84; factory/standards/definition-of-done.md:268-270 (against ebook-app/tests/PENDING:6) | The removal rule is ambiguous and inconsistent when one `tests/PENDING` line names several implementer cards, which is the case for all three live lines. Method 5 says: "remove your card id ... and the whole line if yours was the last id on it". Never says: do not "remove the line while another card named on it is still open". The ebook-app/tests/PENDING header says: "The last implementer card ... removes its line". The DoD item for criteria saying "pass unchanged" requires that "suite, run by hand, passes". That can never hold for a non-last card. Nothing says who removes the id of an earlier card that has already closed, or whether the last card deletes the whole line. | `tests/f02-quote  p6-f02-06 p6-f02-09`. p6-f02-06 closes with the suite at 18 pass and 13 fail, and its log says "the line stays". It cannot meet the DoD item, and Method 5 gives it no step. p6-f02-09 then removes only its own id. Its id is not "the last id", because p6-f02-06's is still there. The line survives with a done card's id. `npm test` keeps skipping a suite that now passes, so master looks green while nothing runs. Only the ADR 0010 revisit trigger ("a suite whose cards are all done") would catch it, and only by hand. |
+| 2 | Medium | factory/agents/test-writer.md:55 against :47-49 | Output still says "Test files beside the module", but Method 8 now needs a directory under `tests/`. The runner rejects any other path. | A test-writer follows line 55 and puts the suite in `src/modules/<m>/`. The `tests/PENDING` line then fails `npm test` as a path outside `tests/`, or the suite is never run. Either way the card cannot close or merge as the new rule says. |
+| 3 | Medium | projects/ebook-generator/board/review/p0f-63-test-first-branches-merge-with-implementer.md:49 and :117 | AC5 says to file the script follow-up as a card and name it. The handoff log names the gap but says "not filed as a card here" and leaves it to the coordinator. The card still ticks AC5. The new rule has no script check and no named checker (document gate item 1). | No card exists. A test-first card can close without its `tests/PENDING` line, or an implementer can leave its id on a passing suite's line, and nothing flags it. |
+| 4 | Medium | factory/agents/reviewer-code.md:64-73 and :75-86 | reviewer-code.md cites the test-first and implementation gates but was not updated. Its test-first checklist does not ask for the `tests/PENDING` line. Its implementation checklist does not ask for id or line removal. Document gate item 2 says every file that cites the changed text must agree. | A reviewer following its own checklist passes a test-first card with no line. After merge, `npm test` on master fails on the 13+ failures. Or it passes an implementer that left a stale id. |
+| 5 | Low | projects/ebook-generator/board/review/p0f-63-test-first-branches-merge-with-implementer.md:6 and :82 | The card names `reviewer-code`. definition-of-done.md:101 maps a standard or agent-file card to reviewer `spec`, and says to name that reviewer on the card. | The card names the wrong reviewer. A code reviewer cannot grade the document-card checklist, which the card's own Pre-flight walked as `reviewer-spec`. |
+
+Notes:
+- Scope: I read the three changed files as they stand, the card, split-code-cards.md, review-loop.md, severity-rubric.md, reviewer-spec.md, reviewer-code.md, ebook-app/tests/PENDING, ADR 0010 and the pre-review.sh references. I did not read claim-protocol.md in full. I grepped it for merge and closure text and found no conflict.
+- Consistent, with the one gap in finding 1: the rule is stated the same way across the three files. A test-first card adds its line, an implementer removes its id, a split chain's line merges with the chain, and the line is never edited later. It contradicts nothing in split-code-cards.md rules 1-6, claim-protocol.md or review-loop.md. AGENTS.md and the scripts are unchanged, as AC4 requires.
+- definition-of-done.md is exactly 300 lines and still opens with its 8-entry priority-sorted INDEX, all sections present.
+- Trims: I had no git, so I compared with knowledge-repo-p4-42's copy as a stand-in for the pre-change file. I found 4 condensations: the research-gate note, the themed-document note, the cost-model note, and the two "Not done" bullets merged into one. Each keeps its rule's content. I found no rule removed. I could not confirm the other 2 of the claimed 6.
+````
+
 
 ## Handoff log
 
