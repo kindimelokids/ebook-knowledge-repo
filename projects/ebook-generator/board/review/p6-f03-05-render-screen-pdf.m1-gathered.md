@@ -108,7 +108,19 @@ The real-engine test needs Typst 0.15.1 and the theme fonts (milestones §A, the
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`; AC1 by the `architect` role.
-- Round 1: pending
+- Round 1: PASS, 2026-12-30 (a fresh `reviewer-code`, Opus 5.5 medium). Lows 1-2 are `p6-f03-05-render-screen-pdf.m1-gathered.m1-gathered`.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/render.test.ts:56-60 (the `test` wrapper) | Every test is now registered from inside the wrapper, so node:test gives the wrapper's line as each failing test's location, not the test's own line. | Under mutant a2 the failure summary reads `test at test/render.test.ts:59:8` for "an engine that ignores SIGTERM is killed after a short grace". The test's name is correct, but anyone who follows the file:line ends up at the wrapper. |
+| 2 | Low | test/render.test.ts:96-103 (the parent-gone check in the file's process) | When the test runner is killed from outside, the file's process kills its stand-ins and calls `process.exit(1)`. That skips `after()`, so the file's temporary folders are not removed. | I killed a run (mutant a8) from outside after 25 s. All stand-ins were gone within 2 s, but 59 `render-standin-*`, `render-fonts-*` and `render-*` folders stayed in TMPDIR. Each killed run leaves its own set. |
+
+Notes: Scope: app 0df2f74 and 93e4570 (test/render.test.ts only) and knowledge 64469baa (the map); only declared modules. AC3: a2, a3, a6 and a8 each end in a named failure, with 0 stand-ins left; a run killed from outside is gone within 2 s; the ps guard cannot reach unrelated processes. AC4: a5 killed. AC2: clip tracking is correct and not vacuous (62 of 93 runs below the edge), and m15 is killed. AC1: the map rows match origin/master. Real Typst: 49/49 alone, and 49/49 in each of 3 copies at once. Trial merge onto 20b166c (already up to date): 668 tests, 647 pass, 0 fail, 21 skip; tsc 0; build 0.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
