@@ -4,7 +4,7 @@ title: "Lean review m2: factory document cards in orchestrator and split.sh, --f
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/agents/orchestrator.md, factory/scripts/tests/fold-scope.sh, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
 depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
@@ -133,3 +133,4 @@ Closure: Passed. Low 5 fixed at close (a coordinator exception to rule 6: a one-
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: AC1-AC7 done (see Pre-flight; choices owner-delegated 2026-12-30: recommended option). Left for a follow-up card: `claim-protocol.md:115` (outside `modules:`) does not list the new fold refusals. To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). AC1-AC7 done; to a fresh reviewer-code (and reviewer-spec's checklist)
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: round 1 PASS pasted; Low 5 fixed (hash 38e317a3, coordinator exception to rule 6); findings 1-4 and the `claim-protocol.md:115` gap filed as `todo/p0f-55-lean-review.m3-gathered`.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS; L5 folded; rest to .m3
