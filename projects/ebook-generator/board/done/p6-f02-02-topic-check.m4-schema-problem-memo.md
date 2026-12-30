@@ -4,7 +4,7 @@ title: "schemaProblem has no memo on allOf and $ref chains: 20 chained $defs tak
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/test/schema-check.test.ts]
 depends_on: [p6-f02-02-topic-check.m3-gathered]
 milestone: side
@@ -137,3 +137,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: memo in `problemsOf` keyed by shape, value, place and whether problems are collected; CI run 52820388837 Success on `9d4fb1b`; released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS pasted; origin/master merged into the branch (`cd08ab4`, then `3fcf6c6`), CI Success on run 52827747511; merged as `4b2f181`; closed to done.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS
