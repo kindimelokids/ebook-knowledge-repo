@@ -4,7 +4,7 @@ title: "Lean review m2: factory document cards in orchestrator and split.sh, --f
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/agents/orchestrator.md, factory/scripts/tests/fold-scope.sh, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
 depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-30T16:59:58+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-55-lean-review.m2-gathered — Lean review m2: the Mediums and Lows of m1-gathered round 1
@@ -108,3 +110,4 @@ Finding 6 — the decision's date is the owner's words, 2026-12-27; the HANDOFF 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: modules widened before any other edit by one new file, `factory/scripts/tests/fold-scope.sh`: AC7 needs a check in `factory/scripts/tests/`, and `board-scripts.sh` is held by `p0f-65-claim-prefix-aware-modules.m1-gathered` (in flight). A new file overlaps no card's module.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: AC1-AC7 done (see Pre-flight; choices owner-delegated 2026-12-30: recommended option). Left for a follow-up card: `claim-protocol.md:115` (outside `modules:`) does not list the new fold refusals. To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). AC1-AC7 done; to a fresh reviewer-code (and reviewer-spec's checklist)
