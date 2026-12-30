@@ -4,7 +4,7 @@ title: "factory/INDEX.md and claim-protocol.md describe pre-review.sh --tests/--
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/INDEX.md, factory/standards/claim-protocol.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: p0f-67-faster-card-cycle, found by its author (files outside its modules:), 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2026-12-31T01:42:38+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m1-index-and-claim-rows — the two files p0f-67 could not edit
@@ -77,3 +77,4 @@ which is true only without `--write`. Factory document card; reviewer `reviewer-
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`; owner-delegated 2026-12-30:
   recommended option): filed. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
