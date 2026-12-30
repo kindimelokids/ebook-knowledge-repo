@@ -4,7 +4,7 @@ title: "An order can name a curriculum and a region; the book covers that syllab
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/GLOSSARY.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-30T23:44:32+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -127,6 +127,8 @@ Notes:
 - Not verified: whether the CBSE 086 2025-26 PDF states 220 V (if it does, #2 drops to Low).
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator session: seeded at the owner's request from `prototypes/book-quality-review/README.md`. Depends on
@@ -149,3 +151,4 @@ Notes:
   moved to 2026-27 (in date). Found on the way: CBSE's 2026-27 Class 10 Science syllabus includes motor, electromagnetic
   induction and generator "assessed only formatively", so they are optional topics on the example list; I4's
   off-syllabus case now uses the 2025-26 list, which names none of them.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 2). round 1 fix: Highs 1-3 fixed (feature-04 AC46, D21-D23), M4-M8 and L9-L12 folded; ready for round 2
