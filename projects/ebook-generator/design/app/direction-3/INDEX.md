@@ -19,8 +19,9 @@ Pro dashboard treats the app as a workspace for people who make many books: a pe
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 286 | this index |
-| [sample.md](sample.md) | file | 128 | the sample sheet: the accounts, balances, prices, books, payments, refunds and counts every money, admin and order screen is drawn from, with the table that shows each figure agrees across screens |
+| [INDEX.md](INDEX.md) | file | 288 | this index |
+| [sample.md](sample.md) | file | 175 | the sample sheet: the accounts, balances, prices, books with topics, versions with their kinds, fix and order attempts, the 27-row ledger, the overdue list and counts every money, admin and order screen is drawn from, with the table that shows each figure agrees across screens |
+| [agree.py](agree.py) | file | 490 | the agreement script: reads the sheet and the rendered HTML, tests every figure on every screen that shows it, the 184 action ids and these line counts; `python3 -I agree.py` |
 | [tokens.md](tokens.md) | file | 119 | every colour (light and dark), type size, space step, radius, elevation, border and size |
 | [a01-public-home.html](a01-public-home.html) | HTML | 165 | A01 Public home, refused-topics list: 3 states drawn, 3 n/a with reason; extra views: Hindi (browser prefers Hindi) |
 | [a02-sign-up.html](a02-sign-up.html) | HTML | 165 | A02 Sign up: 5 states drawn, 1 n/a with reason |
@@ -276,11 +277,12 @@ AC4 of the Part A card: A07 (order form) and A08 (order summary) are drawn in Ur
 - The "ask for a free preview" button is on A08, as the screen list has it, not on the order form A07.
 - The default deletion view of A06, the attempt and delayed views of A10, and the retired-model notice of A15 are extra views, because the six states do not hold them.
 - Dark-theme contrast was chosen, not measured (UNVERIFIED).
-- Part B choices: the sample date is 18 Dec; the plan on offer is 120 credits for 899 rupees or 12 dollars, and the one subscriber keeps 100 credits for 799; the admin's menu, headings and buttons are in Urdu in the mirrored Urdu view (f12 AC5); the sample refund outcome is credits, with the money and too-old outcomes drawn as alternatives; live costs of a running attempt (B17) and counts on the admin home (B11) are the list author's choice, as the spec says.
+- Part B choices: the sample date is 18 Dec; the plan on offer is 120 credits for 899 rupees or 12 dollars, and the two subscribers (Asha and Ravi) keep 100 credits for 799; the admin's menu, headings and buttons are in Urdu in the mirrored Urdu view (f12 AC5); the sample refund outcome is credits, with the money and too-old outcomes drawn as alternatives; live costs of a running attempt (B17) and counts on the admin home (B11) are the list author's choice, as the spec says.
 
 ## Checks run
 
 - Every action id of the list (184 in all; 133 of them on Part A screens, as the Part A card counts) is in the `acts` header of the state named above (scripted; 0 missing).
-- Sample agreement: the figures of B01 to B20 and A10 to A12 are drawn from [sample.md](sample.md); an agreement script reads the generated HTML and tests each figure (counts, balances, prices, plan terms, dates, refunds, statuses) across the screens that show it. Result is the last table of the sheet.
+- Sample agreement: the figures of B01 to B20 and A10 to A12 are drawn from [sample.md](sample.md); [agree.py](agree.py) reads the sheet and the generated HTML and tests each figure (counts, balances, prices, plan terms, dates, refunds, statuses, and now each book's topic, versions and their kinds, fix and order attempts, the overdue list with its attempt numbers and sidebar badges, and all 27 ledger rows) across the screens that show it. Its output is the last table of the sheet; it also checks the 184 action ids and the line counts in the Files table.
 - CSS and markup scanned for raw colours, lengths, durations and inline styles outside the token block (0 found); no `http`, `<script>`, `<link>`, `@import` or `url(` in any file.
 - All 38 files were rendered with headless Chrome and at least one state of each was looked at, with the Urdu views of A05, A06, A07, A08 and A11, the dark variant (A11) and the extra views of A09, A10, A12, A15 and A18. Not every state of every file was looked at; the Hindi views of A01, A07 and A08 were checked by the scans only. Part B: a sample was looked at (B01, B04, B05, B08, B12, B14, B15, B18, B20 and the A10 and A12 changes).
+- Card `p3-07-direction-3-money-admin-screens.m3-sample-depth`: the ten round-1 findings of `m2-sample-agreement` were each re-checked on the rendered screen (headless Chrome: B15 fatal, A12 fatal and Urdu book, B18 reload, B14 empty looked at; the others by `agree.py`, which fails on the pre-card files for every one of them). The sheet now also holds each book's topic, versions and kinds, fix and order attempts, the overdue list with attempts and the 27-row ledger; `agree.py` passes (see the last table of the sheet). Not rendered one by one: the B16 rows, the A11 progress rows and the B09, B11, B17 and A10 text changes (scripted only).
