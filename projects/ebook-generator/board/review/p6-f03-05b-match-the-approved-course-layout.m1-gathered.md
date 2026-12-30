@@ -174,6 +174,10 @@ Notes:
 - Not verified: full `npm test` locally (CI covers it); the Hindi wording still needs a Hindi speaker's review.
 ````
 
+- coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52830399715 (at `d37ac62`, the branch head with origin/master `4b2f181` merged in). The narrow suite was `tsc`, `test/layout.test.ts` and `test/render.test.ts`: 119 tests, 84 pass, 0 fail, 35 skipped (the real-engine tests, as no Typst is installed in the merge worktree; they passed locally at `2ba407c`, 126 of 126). Before that head: run 52827017036 at `888dff8` failed only `test/pg-shared.test.ts:313` ("timed out waiting for the orphaned second test to answer", a timing test outside the card's modules), so an empty commit `50a6a78` on the same tree re-ran CI (run 52828767102, success); master moved twice while CI ran, and each move was merged in normally.
+- Open after closure (owner-delegated 2026-12-30: recommended option): the Hindi wording review is `p6-f03-05b-match-the-approved-course-layout.m2-hindi-wording-review`, and the chapter-title balancing (AC6 residual) is `p6-f03-05b-match-the-approved-course-layout.m3-chapter-title-balance`. Both are Medium cards in `todo/`.
+- Closure: Passed (round 2 `VERDICT: PASS`, no findings), 2026-12-31. Merged by `merge-card.sh` as `2ff128b` on the app's master (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52830399715 at `d37ac62`).
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: seeded from `p6-f03-05b-match-the-approved-course-layout` round 1, findings
