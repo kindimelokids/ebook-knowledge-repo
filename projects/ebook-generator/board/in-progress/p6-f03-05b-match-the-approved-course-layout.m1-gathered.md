@@ -4,7 +4,7 @@ title: "Course layout follow-ups: the sample's side notes and answer-key line fr
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts, ebook-app/src/modules/languages/catalogue/f03]
 depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn, p4-render-speed-theme-dict]
 milestone: side
@@ -214,3 +214,4 @@ Notes:
   Residual: the Hindi wordings need a Hindi speaker's review; the sample's own page map is static HTML, so the "kept on one page"
   rule makes a chapter's extras leave white space at a page's foot where an extra does not fit (as the sample does on page 7).
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). built at f7a11bf: notes, line heights, short extras line, bold numbers, lead, balanced titles; CI run 52803835345 Success
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: High 1 (answer-key room measured at zero width), Low 2 folded (back-cover title balanced) by coordinator exception
