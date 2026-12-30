@@ -117,8 +117,37 @@ this card).
 ## Review
 
 - Reviewer agent: `reviewer-spec`, Opus 5.5 at `high`. Author: `spec-writer`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p2-q4-practice-mix-by-type`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-31 (a fresh `reviewer-spec`, not a grader of `p2-q4-practice-mix-by-type`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-05-practice.md:155; known-issues-f05.md:218-221 (bullet 11) vs ebook-app/src/modules/layout/types.ts:122-123 | AC3 asks for every stored or composed shape that lacks a field the practice needs. The `layout` row and bullet 11 name `Extra`, `Section` and `WorksheetItem`. They leave out the answer-key page type, which holds only `mcqs` answers and `qna.modelAnswer`. It has no place for worksheet-task answers, the new formats' answers or a numerical's five parts. | A layout card planned from the row and bullet 11 gives the new items a place in chapters, but the answer key still shows only MCQ and QnA answers. The validator checks the answers in the content, not on the page, so the book passes and ships with AC38's answers missing (the I7 problem again). The plan's AC38 mapping would probably catch this, so it is Medium. |
+| 2 | Medium | board/todo/p4-book-schema-practice-fields.md:8, :50-52, :54-62 vs architecture/book-schema-notes.md:12, :31 | The new architecture card's `modules` and Files to load leave out `book-schema-notes.md`, which holds the validation run and its broken books. Its must-fail case "chapter 1 has 4 MCQs" starts passing once `minItems` 5 is removed. AC5 also says "the samples include a document the new schema refuses", but `examples` samples must all be valid (notes :12). Refused documents are the notes file's broken books. | The architect's validation run fails on the "4 MCQs" case. Fixing it, or adding AC5's refused document where it belongs, needs a file outside the card's `modules`. That means a module violation or a re-plan, and AC5 as worded asks for something that contradicts the notes file. |
+| 3 | Medium | specs/features/feature-05-practice.md:152 (book-schema row) vs architecture/book-schema.json:757-777 (`ExtrasMatchOrder`), :184 (C6) | The row lifts `.qna`'s 3/3 but does not mention `ExtrasMatchOrder`. That rule requires `qna` in every chapter when QnA is ordered and forbids it otherwise. AC33 says a curriculum book with QnA ordered holds no plain QnA but exam-format items instead. The row also does not cite C6 (book-schema.md:184, "AC19's counts (3, 1, 5, 3, 4) ... in the schema"), which states the fixed counts as a choice. | The architect adds exam-format kinds outside `qna`. A curriculum book must then still carry a `qna` array (empty, or plain QnA that AC33 forbids). Also, exam items in a book with QnA not ordered are not forbidden, so AC41's "format the order did not ask for" is left to the validator. `reviewer-architecture` would probably catch this. |
+| 4 | Medium | specs/features/feature-05-practice.md:154, :160-163 vs ebook-app/src/modules/writer/case-plan.ts:10, howto-plan.ts:12, :24 | AC3's class check names `writer` schemas.ts and shared.ts. It does not name the case and how-to planners' per-extra sizing constants, which are sized for 5 MCQs and 3 QnA (`EXTRA_WORDS` mcqs: 179, `EXTRA_HUNDREDTHS` mcqs: 95/47). The "unaffected" paragraph names only `generation`'s fit.ts as the sizing that bullet 9's card measures. | A writer card updates the strict schema and the prompt, but the case and how-to page plans still budget for 5 MCQs. With s = 30 (15 MCQs, 8 QnA), chapters overrun their planned pages, and AC27 (N to N+2) fails, leading to a refund. Bullet 9's sizing card is tagged `writer` and may catch this, so it is Medium. |
+| 5 | Medium | specs/features/feature-05-practice.md:160 ("`orders` ... unaffected") vs ebook-app/src/modules/orders/profile.ts:19-38 | `orders` is stated unaffected on the strength of form-model.ts alone. But `profileOf` builds the `Profile`, and the book-schema row says the Profile must gain the curriculum and its exam formats with marks. | Once the bump adds those Profile fields, `profileOf` never fills them. Every curriculum book then reaches the writer and validator as a non-curriculum book and silently gets AC35's plain fallback: no exam formats and no marks. A planner who trusts "unaffected" schedules no `orders` change. |
+| 6 | Low | board/todo/p4-book-schema-practice-fields.md:48-50 vs adr/0014-drawn-diagrams.md:53, :102 (status proposed) | The architecture card does not mention that ADR 0014 already proposes schema 1.2, which adds `diagram`. ADR 0014 also notes that `writer/schemas.ts` copies section fields automatically. | Both bumps claim "1.2", or one decides minor/major without the other. Module exclusivity on book-schema.json serialises the edits, so this costs a rework of the version notes, not data. |
+
+Notes:
+- The book-schema and `book-model` rows match the files they cite; AC1 reproduction grep matches lines 152 and 153.
+- AC2: the Modules line and INDEX line 14 list the same ten modules, including `book-model` and `render`.
+- AC4: line counts 255 and 221 match INDEX.md.
+- The new architecture card follows the template, with observable ACs and an error path.
+- Product document card: Mediums and the Low go into known-issues-f05.md.
+````
+
+- Folded, as a coordinator exception to rule 6 (2026-12-31), owner-delegated recommended option; nothing left over to copy:
+  M1, the `answer-key` page type in feature-05-practice.md's `layout` row and known-issues-f05 bullet 11; M3,
+  `ExtrasMatchOrder` and C6 in the book-schema row (exam-format items in place of `qna` when QnA is ordered, forbidden
+  when not); M4, the case and how-to planners' sizing constants in the `writer` row and bullet 11; M5, a new `orders`
+  row for `profileOf`, `orders` out of "unaffected", bullet 11; M2 and L6 on `p4-book-schema-practice-fields`
+  (book-schema-notes.md in its modules and Files to load, AC5's refused documents in the notes file's broken books,
+  the ADR 0014 1.2 note). feature-05-practice.md 256 lines, known-issues-f05.md 223; specs/INDEX.md matches;
+  `known-issues-rule.sh` passes.
+- Closure: Passed (round 1 `VERDICT: PASS`, five Mediums and one Low folded by the spec-writer), 2026-12-31. No app code.
 
 ## Handoff log
 

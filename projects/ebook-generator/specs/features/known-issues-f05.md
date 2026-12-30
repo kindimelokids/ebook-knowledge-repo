@@ -183,7 +183,7 @@ feature-05-practice.md §Changes other files need. Not review findings; no sever
 finding 7, Medium), folded here by the coordinator's exception to rule 6 (2026-12-31).
 Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`, `book-model`, `render`
 (`module-map.md`; bullets 1-4 `validator`, 4 also `ai-text`; 5 `admin`; 6 `writer`, `generation`; 7 `orders`; 8 `edits`;
-9 `writer`, `layout`, `generation`; 10 `book-model`; 11 `writer`, `layout`, `render`).
+9 `writer`, `layout`, `generation`; 10 `book-model`; 11 `writer`, `layout`, `render`, `orders`).
 
 1. feature-04 AC8 defers to "the number its type's template sets (feature-05)", so its words need no new number; its
    check needs s (from N and c), the exam formats with their marks, and AC37's exactly 1 worksheet a chapter when
@@ -216,6 +216,8 @@ Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `ord
    book-schema row; it is a book-schema version bump through the architecture card `p4-book-schema-practice-fields`,
    which the `book-model` planning card follows (its built copy, and the upgrade if the bump is major).
 11. After that bump: `writer`'s strict schemas ask for each book's counts and exam-format items, `howToSchema` keeps a
-   step's worked example, and `prompts/shared.ts` stops saying "exactly 5" MCQs and "exactly 3" QnA; `layout`'s `Extra`,
+   step's worked example, `prompts/shared.ts` stops saying "exactly 5" MCQs and "exactly 3" QnA, and the case and
+   how-to planners' sizing constants (case-plan.ts:10, howto-plan.ts:12, :24) follow the new counts; `layout`'s `Extra`,
    `Section` and `WorksheetItem`, and `render`, give each exam format, its marks, AC36's parts and AC37's task kinds a
-   place.
+   place, and its `answer-key` page every AC38 answer (worksheet tasks', each new format's, a numerical's five parts);
+   `orders`' `profileOf` fills the new `Profile` fields (round 1 findings 1, 4, 5, folded 2026-12-31).

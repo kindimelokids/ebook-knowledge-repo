@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: todo
-modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json]
+modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema-notes.md]
 depends_on: [p2-q4-practice-mix-by-type.f1-book-schema-practice]
 repo: knowledge-repo
 claimed_by:
@@ -48,8 +48,10 @@ After this card the `book-model` planning card can copy one reviewed schema into
 - [ ] AC4 — book-schema.md §Versioning records the new version and decides minor or major with its reason (the fixed
       counts are among what a 1.x consumer may rely on today), and, if major, what `book-model`'s upgrade of older
       documents must do; every other sample still validates; book-schema.md stays at or under 300 lines with its INDEX.
-- [ ] AC5 — *Error path:* the samples include a document the new schema refuses (an exam-format item with no marks, or
-      a worked example missing a part), checked with the validator the schema names.
+- [ ] AC5 — *Error path:* book-schema-notes.md's broken books (not `examples`, whose samples must all be valid) include
+      a document the new schema refuses (an exam-format item with no marks, or a worked example missing a part), and its
+      validation run shows each refused; its must-fail case "chapter 1 has 4 MCQs", which passes once `minItems` 5 is
+      gone, is replaced by a case the new schema refuses.
 
 ## Files to load
 
@@ -59,10 +61,14 @@ After this card the `book-model` planning card can copy one reviewed schema into
 | `projects/ebook-generator/specs/features/feature-05-practice.md` §Acceptance criteria (AC32 to AC38), §Changes other files need (the book-schema and `book-model` rows) | what must be storable |
 | `projects/ebook-generator/architecture/book-schema.md` | fixed counts, field trace, §Versioning |
 | `projects/ebook-generator/architecture/book-schema.json` (lines 1 to 936, the schema; samples after) | the defs to change |
+| `projects/ebook-generator/architecture/book-schema-notes.md` | the validation run and its broken books (AC5) |
+| `projects/ebook-generator/adr/0014-drawn-diagrams.md` (:53, :102) | proposed; also targets schema 1.2 |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p2-q4-practice-mix-by-type, bullets 10 and 11 | what follows in `book-model`, `writer`, `layout`, `render` |
 
 ## Out of scope
 
+- Note: ADR 0014 (proposed) also targets schema 1.2 (it adds `diagram`); number the two bumps together, so they do
+  not both claim 1.2 or decide minor or major apart (round 1 finding 6 of the spec card).
 - The app's copy in `ebook-app/src/modules/book-model/` and any upgrade code → the `book-model` planning card
   (known-issues-f05 bullet 10).
 - `writer`, `layout`, `render` changes → known-issues-f05 bullet 11's planning cards.
