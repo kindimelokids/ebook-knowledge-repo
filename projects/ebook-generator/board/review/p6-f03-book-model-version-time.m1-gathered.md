@@ -104,7 +104,7 @@ Notes:
 - Could not verify (environment, not the diff). `tsc` showed only `pg-boss` errors, because the host's `node_modules` lacks it. The generation tests that use `versionTime` could not start: the shared test Postgres reported "No space left on device" (shared memory). Callers pass whole-ms values, so the risk is low.
 ````
 
-- Closure: Passed. No findings; merged at <merge-sha>.
+- Closure: Passed. No findings; merged at 2abf4eb.
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
