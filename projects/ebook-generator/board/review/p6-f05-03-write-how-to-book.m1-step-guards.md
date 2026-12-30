@@ -122,6 +122,7 @@ Notes:
 ````
 
 - Follow-up: Lows 1-2 filed as `p6-f05-03-write-how-to-book.m2-suspended-hyphen` (todo).
+- Closure: Passed (round 1 `VERDICT: PASS`, two Lows), 2026-12-31. Both filed as one follow-up card, `todo/p6-f05-03-write-how-to-book.m2-suspended-hyphen.md`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--tested 64044f5`) as `a58ea91` on the app's master, branch head `64044f5`. coordinator 2026-12-31: narrow merge suite (`npx tsc --noEmit` and `test/writer-how-to.test.ts`, `test/writer.test.ts`, `test/writer-case.test.ts`, 175 of 175); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52835408520 (`64044f5`, Success). Run 52827564972 on `9efb928` hung in its Test step and was cancelled; origin/master moved twice, each merged in with a normal merge.
 
 ## Handoff log
 
