@@ -53,7 +53,23 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+- `pre-review.sh`: PASS (a)-(e), "all checks passed". Branch `card/p6-f02-shared-test-postgres.m1-gathered`, head `c62d3e5`
+  (rebased on ebook-app origin/master `740e411`; tests first `a938a7f`, red on the old helper; then the helper).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 (Low 1) | `pg.ts` `ensureCluster` checks the runner at the top of every round of the wait loop, not once before it. Test `Low 1: a runner that dies while startTestPg waits...`: a child keys its run to a process of its own and ends it as soon as an owner starts; the call must reject with "is gone", in under 30 s, with at most one owner started, and nothing left. Old helper: red (78.8 s, threw "did not come up"/ repeated owners until the 90 s deadline). New: green (2.5 s). | yes |
+| AC2 (Low 2) | `ownRun` now sets its `exit` cleanup before anything starts, answers SIGINT/SIGTERM/SIGHUP itself (it removes embedded-postgres's exit-hook listeners, which exit without waiting for initdb), and on a signal waits for the start in progress, skips `start()`, stops, and exits, so the folder is removed by the owner and no initdb outlives it. Tests: `Low 2: SIGTERM to an owner that is still starting leaves no folder, no initdb and no Postgres` (red on the old helper: folder left, 48 s timeout; green 8.6 s) and `Low 2: SIGTERM to the owner while it starts does not fail the caller` (red on the old helper: the caller threw "could not start ... lock file postmaster.pid already exists", the finding's race; green 21.8 s). | yes |
+| AC3 (Low 3) | Three tests, each shown red against a mutant of `pg.ts`: M7a (unreadable `lock/error` clause removed): `Medium 2: an error file left by an earlier run...` now also requires the answer in under 28 s and fails (82 s, the 30 s old-lock rule). M8 (owner's runner check removed): `Low 3 (the owner's runner check)` fails (an owner for a dead runner started initdb). M10 (owner keeps `data` after a failed start): `Low 3 (the owner's failed start)` fails. All three green on the real helper. | yes |
+
+- Gates: `pg-shared.test.ts` 21/21 on the rebased head (5 new); `tsc --noEmit` 0; `npm run build` 0. Full `npm test` on the branch
+  before the rebase: 892 tests, 716 pass, 72 fail, 104 skipped/pending; all 72 are in 8 files and all are the machine's SysV
+  shared memory running out (`shmget ... No space left on device`, 132 occurrences; `kern.sysv.shmmni` is 32 and other
+  sessions' Postgres servers held 25-30 of them) in `pg-shared`, `order-form-app`, `orders-local-make`,
+  `orders-not-offered-yet`, `orders-topic-refusal`, `server-helper`, `start-up-database` and `render`. Those 8 files re-run
+  alone with `--test-concurrency=1` once segments were free: 151 tests, 132 pass, 0 fail (19 skipped); `pg-shared` alone 21/21
+  twice. No `ebook-pg-run-*` folder, owner or Postgres of this run was left.
 
 ## Review
 
@@ -64,3 +80,5 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: filed from `p6-f02-shared-test-postgres` round 2 findings 1-3.
 - 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a (implementer): done on `card/p6-f02-shared-test-postgres.m1-gathered` (head `c62d3e5`),
+  `test/helpers/pg.ts` and `test/pg-shared.test.ts` only. Needs reviewer-code. Not merged.
