@@ -104,6 +104,8 @@ Notes:
 
 - Round 2: pending — fresh
 
+Closure: Passed. Round 1 PASS; the one Low folded in the card (coordinator exception to rule 6): `VERIFY.md` and the failure message reworded to the map's throw rule. Merged at `2153d5a` (ebook-app master, `--no-ff`; narrow suite `npx tsc --noEmit` + `pending-rule.sh`, both clean; `npm test` skips `tests/f02-pay` by `tests/PENDING`; `tests/PENDING` line for `tests/f02-pay` unchanged).
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written from `p6-f02-04-pay-tests` round 2 Lows 7-10. Not claimed.
