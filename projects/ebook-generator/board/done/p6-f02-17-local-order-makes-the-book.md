@@ -4,7 +4,7 @@ title: "In local mode, make the book of a complete order with no payment, and fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally, p6-f02-18-author-name-on-the-form]
 milestone: A
@@ -186,3 +186,4 @@ OK pre-review p6-f02-17-local-order-makes-the-book: all checks passed
   DeepSeek or Typst run was made (the owner's end-to-end run).
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer): round 1 PASS; findings 1-5 seeded as `p6-f02-17-local-order-makes-the-book.m1-gathered` (with the note that the map's `orders` row is the architect's); merged as `c969741` (887 tests, 783 pass, 0 fail, 104 skipped); closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. Passed (round 1 VERDICT: PASS); merged as c969741
