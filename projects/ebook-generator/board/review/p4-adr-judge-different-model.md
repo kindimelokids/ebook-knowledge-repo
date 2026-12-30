@@ -115,7 +115,25 @@ Notes:
 - Closing on a comment-only edit is acceptable (fails closed, recorded), though every judge-file deploy closes all paying tiers until a ~630-call run passes.
 ````
 
-- Round 2: pending
+- Round 2: FAIL, 2026-12-30
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/adr/0015-judge-different-model.md:73-79, :82-84, :95-98, :202; with adr/0002-hosting-and-jobs.md:32-38 and adr/0004-text-ai.md:117 | Round 1 High 1 scenario (a) is still open in the two-process design that is already accepted. The fix assumes a single process: "settings are read then [at start-up] ... a change takes effect at the restart", there is one probe, and the "**current** setting" is compared. ADR 0002 runs two processes, each reading settings at its own start-up (ADR 0004 §Settings). The **web** process quotes and starts payments, so it is where C4 is read. The **worker** makes every `write`/`judge` call. ADR 0015 never says which process probes, whose "current setting" the open check compares, or how the web learns the worker's settings. So "No order is taken in between" (:97-98) and "A **settings** change has no such lag" (:202) hold only if both processes restart together with the same settings. | The owner sets `AI_WRITE_PREMIUM_MODEL` to the judge's model and restarts only the worker. In production the worker's host env may also be changed without redeploying the web on Vercel (SPEC C1, ADR 0002 H2). The web process's check still sees its own old write setting, with a matching probe, so Premium keeps quoting and starting payments. The worker writes with the judge's model, and every order in that window is judged by the writer's own model. C3 marks it afterwards. This is the same failure as round 1 (a), by another route. |
+| 2 | Medium | 0015:77-79, :83-84, :105 | The probe is "the cheapest request ... (a one-token completion)". It does not have to send the row's own parameters (thinking, schema mode), and nothing says what happens when its reported id differs from a real call's. The fingerprint (i) contains "the id reported", and a live call's id replaces the probe's. The tier fails closed, so this is not High. | Suppose a provider reports a different id for the one-token probe (Y) than for real judge calls (X). That is possible by thinking mode or by echoing the alias, and E3 is untested. The pass is recorded on F(X). After each restart the probe gives F(Y), so every paying tier answers `no-pass`. It reopens only after a sample run (₹170-616 `UNVERIFIED`) or some incidental judge call. Each deploy closes sales. |
+| 3 | Medium | 0015:102-103, :75-77 | "If the provider is down at the probe, the tier stays `identity-unknown` and opens at the next successful probe". But the only triggers for a probe are start-up and a setting change (and settings change only at a restart). No retry is defined. | A DeepSeek outage of a few minutes during a deploy leaves every paying tier closed until someone restarts the app. Nothing tells the admin. |
+| 4 | Medium | 0015:111-116, :196-197, :209 | C5 (ii) and (v) now hash code outside the judge files (`strictSchema`, the adapter, the shared chapter-to-text path, which the writer also uses). That is right, but the duty to re-run the sample (:209) and the accepted cost (:196) still name only "the judge's files". | An `ai-text` adapter card or a `book-model` `strictSchema` card for the writer deploys. Every paying tier closes with `no-pass` in every language, and no card's criteria say to re-run the sample or who runs it. The tiers stay closed until someone notices. Fingerprint churn arrives from deploys that never touched the judge. |
+| 5 | Medium | 0015:75-77 (with ADR 0002 / SPEC C1: web on Vercel) | "At start-up" in a serverless web process means at each cold start. The ADR does not say whether probe records are shared, or whether a fresh instance answers `identity-unknown` until its own probe returns. No failure is certain: the planner can persist the records. | If records are per instance, quotes on a cold instance fail intermittently. The nine probes also repeat on every cold start, which is outside the "each start-up" cost (:203). |
+| 6 | Low | 0015:98-100 vs :105 | Case (b) says `no-pass` comes "at once, before any probe". But the fingerprint's part (i) includes the reported id, which is unknown before the probe, so `identity-unknown` also applies. Both close the tier. | The planner has to choose which of the two reasons to show. The result is the same. |
+
+Notes:
+- Round 1 resolved for a single process: probe at start-up and on setting change, `identity-unknown`, model name and base URL in the fingerprint, cases (a)-(c). Mediums 2 and 3, Lows 4 and 5 fixed; Lows 6 and 7 in known-issues-adr.md; Open says "answered here, not closed".
+- E11 probe cost recomputed: ₹0.0144 for nine v4-pro probes; matches. ADR 282 lines, INDEX first, `proposed`; ADR 0004 unedited.
+- Not verified: whether DeepSeek reports the same id for a one-token probe as for a thinking or schema-mode call. Finding 1 rests on ADR 0002's web/worker split and SPEC C1.
+````
 
 ## Handoff log
 
