@@ -4,7 +4,7 @@ title: "Take the done cards' ids off the live tests/PENDING lines, and drop thei
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/PENDING, factory/scripts/tests/pending-rule.sh]
 depends_on: [p0f-63-test-first-branches-merge-with-implementer.m1-gathered]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:33:38+0530
 branch: card/p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-63-test-first-branches-merge-with-implementer.m1-gathered.f1-clean-pending-leftovers — the two lines that predate the rule
@@ -91,3 +93,4 @@ card (p6-f02-09, p6-f02-11) removes an id first makes this card's edit of that l
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: pre-review at `2986069`: OK, all checks passed; the card's tests 0 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: done, for review. **Two branches, one per repo, both `card/<id>`**: the app's (`2986069`, `tests/PENDING` loses the two done ids) and the knowledge repo's (`19a287ac` red self-test `LEFTOVERS is empty`, `fd3f5ea7` `LEFTOVERS=''`), pushed to origin. The script change is on a knowledge-repo branch, not master, because with `LEFTOVERS=''` the script's real run reads the app's origin/master, which still names the two done cards until the app branch merges; on master it would be red for every session in between, and the reviewer of any card fails it while `pending-rule.sh` is red on origin/master. **Review** both: in the app `git diff origin/master...origin/card/<id>`, in this repo `git diff master...origin/card/<id>` (one file, `factory/scripts/tests/pending-rule.sh`). **Closing order after PASS**: (1) `release.sh <id> done --merge ...` merges the app branch; (2) then, in this repo on master, `git merge --no-ff origin/card/<id>` (or cherry-pick `19a287ac fd3f5ea7`), run `/bin/bash factory/scripts/tests/pending-rule.sh` (exit 0 expected), push, delete the knowledge-repo branch. Never the other way round. Self-tests under /bin/bash 3.2: before 27 ok; red commit 27 ok + 1 FAIL; after, against a scratch app with the card merged, 30 ok / 0 FAIL (`--card <id>` adds two).
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. app card/<id> 2986069 (CI Success 52820087149) + knowledge-repo card/<id> fd3f5ea7 (LEFTOVERS=''); merge the app branch first, then the knowledge-repo branch: see handoff log
