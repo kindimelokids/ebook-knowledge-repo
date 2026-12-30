@@ -141,3 +141,4 @@ Notes:
   | M2 — "oldest" undefined; `older` and `newer` tie on last tried | Yes, by reading: `refunding(newer)`'s capture nudges `older`, both re-refused at T+1m | VERIFY §Settled: oldest = earliest `created_at` of the refund row (its decision), never last tried; `capture-nudge.test.ts` fixtures an hour apart, test named for it | suite run below; tsc clean |
 
   Run by hand (VERIFY's command): 59 tests, 0 pass, 59 fail, 19 s; the same named first messages as before (41 / 8 / 3 / 3 / 1 / 1 / 1 / 1), no import, TypeError or setup failure. `tsc --noEmit` clean; `pending-rule.sh --card` and `pre-review.sh` pass.
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: full suite on GitHub Actions, run https://github.com/kindimelokids/ebook-app/actions/runs/52753573912 (`1b98650`): success (type check, `npm test`, build). Released to review/ for round 2; not merged.
