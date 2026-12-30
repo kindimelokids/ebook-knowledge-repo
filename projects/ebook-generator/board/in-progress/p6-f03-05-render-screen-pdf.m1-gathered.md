@@ -4,16 +4,16 @@ title: "Render follow-ups: the map's render row gains its third argument, and an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05b-match-the-approved-course-layout]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f03-05-render-screen-pdf round 1, 2026-12-30, findings 8 and 10
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T08:14:26+0530
+branch: card/p6-f03-05-render-screen-pdf.m1-gathered
 created: 2026-12-30
 ---
 
@@ -99,3 +99,4 @@ The real-engine test needs Typst 0.15.1 and the theme fonts (milestones §A, the
   one card cannot carry both repos, the planner may cut AC1 to its own `architect` card. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC1's `createRender` options add `timeLimit?` (the render's one time limit as an `AbortSignal`, `AbortSignal.timeout(timeoutMs)` by default), added by `p6-f03-05-render-screen-pdf.f1-stable-tests`; `settingsFromEnv` now returns absolute paths.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC3, AC4 added from `p6-f03-05-render-screen-pdf.f1-stable-tests` round 1 PASS, its Mediums 2 and 1 verbatim, by the coordinator's instruction (Medium 2 first: a regression in the stop path hangs `npm test`).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
