@@ -4,7 +4,7 @@ title: "Write a reference / case book as valid content: chapters by category, on
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/test/writer-case.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-book-model-version-time]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-cf9b085a
 claimed_at: 2026-12-30T22:34:59+0530
 branch: card/p6-f05-01-write-case-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-01-write-case-book — Write a reference / case book as valid content
@@ -144,3 +146,4 @@ OK pre-review p6-f05-01-write-case-book: all checks passed
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: implemented test-first on `card/p6-f05-01-write-case-book` (head `85dbfc0`); Pre-flight above. Choices, each owner-delegated 2026-12-30: recommended option: (1) English and Hindi both built and tested, as AC1 names both: the writer already writes Hindi, and every test runs on fakes, so Hindi costs nothing (A is English-only at the form, `f02-16`, not in `writer`). (2) `BookType` stays `'course'`: `layout`'s `Record<BookType, …>` (`imagePlaces`) would need a case entry, which is `p6-f05-04`'s; `sectionsOf` takes the new `SectionsType` (`BookType | 'reference-case-book'`). (3) `sectionsOf('reference-case-book')` is a case chapter's order `[titleBar, cases, extras]`; a case's is `caseSectionsOf(set)` = `[title, photo, …7]`, its slots `casePartsOf(set)` (medical `complaints … complications`, general `situation … whatCanGoWrong`). (4) The case outline also carries the book's `title`, as Course's does (the cover needs it). (5) A case's `Written` holds `part: {title, parts}` (no `photo`: `images` makes it) and `photoDescription`, one English sentence, not printed, not counted, not language-checked. (6) The model writes the seven parts by slot name; the writer puts them in the set's order. (7) The plan (`writer/case-plan.ts`): page-fit's counts in hundredths; the disclaimer page counted only on a tick (one the AI judge adds takes the book to N+2); where the contents would need one more page for the last case the plan is N, not N+2. (8) The outline judge holds the chapter count and the total of cases exactly; how the cases spread over chapters is the model's (each at least 1, by the schema); case titles are compared without case or extra spaces. (9) Case extras require each MCQ's `explanation` (AC3, for the answer key); Course's chapter schema is unchanged. (10) No extras ordered: `writePart` returns `{part: {}, words: 0}` with no call. (11) The back cover of a case book is written with the Course call, its prompt naming "a reference / case book".
   **For the coordinator (map sync, not edited: `architecture/` is outside this card's modules):** module-map `book-model` row gains `casePartsOf(set)`, `caseSectionsOf(set)`, types `CaseHeadingSet`, `SectionsType`, and "`BookType` gains the case type with `p6-f05-04`"; `writer` row: the case outline is `{title, chapters: [{title, cases: [{title}]}]}` (with `title`), a case's `Written` carries `photoDescription`, an `extras` part with none ordered is `{}` with no call. `p6-f05-04` must widen `BookType` and add the case's places to `layout`'s `PLACES`; `p6-f05-09` reads `photoDescription` for the case photo and adds `photo`, as the test's `assemble` does.
   **Residual risks:** whether DeepSeek keeps the exact chapter and case counts, the line budgets and the photo sentence in English is unverified (a paid call; ADR 0004 B1-B4, G3); page-fit measured the English case page only, so the Hindi case page's room and the contents' 0.03 a line are carried over unmeasured; an answer key for MCQs alone or QnA alone is planned at the measured 0.14 a chapter for both (a page over at most, still within N to N+2). Paid calls: none. Keys: none read.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). implemented test-first; branch card/p6-f05-01-write-case-book head 85dbfc0; CI run 52800976567 Success
