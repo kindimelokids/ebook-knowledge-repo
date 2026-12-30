@@ -4,14 +4,14 @@ title: "Local order: owner check inside orders.order, web generation, translate=
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders, ebook-app/src/app/composition.ts, ebook-app/src/app/orders, ebook-app/test/orders-local-make.test.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-30T14:31:49+0530
+branch: card/p6-f02-17-local-order-makes-the-book.m1-gathered
 created: 2026-12-30
 ---
 
@@ -103,3 +103,4 @@ card cannot hold `module-map.md`, so the update belongs to the architect's next 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (implementer of `p6-f02-17-local-order-makes-the-book`, coordinator's
   word): seeded from round 1's findings 1-5. Not claimed.
 - 2026-12-30 coordinator: modules re-cut: `src/app/orders/[orderId]/page.tsx` -> `src/app/orders` (that folder holds only this route); `fm_list` in factory/scripts/lib.sh refuses `[` or `]` in an item, so a Next.js dynamic-route path cannot be listed. A factory fix for bracketed paths is left to the next p0f batch.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
