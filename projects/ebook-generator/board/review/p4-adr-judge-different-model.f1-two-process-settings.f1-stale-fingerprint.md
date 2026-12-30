@@ -3,7 +3,7 @@ id: p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint
 title: "Recompute ADR 0015's judge fingerprint whenever any of its inputs changes, a probe or live-call id included, so a re-pointed alias never keeps the old pass"
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md, projects/ebook-generator/adr/known-issues-adr-part2.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T00:22:44+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-adr-judge-different-model.f1-two-process-settings.f1-stale-fingerprint — fix surviving finding: stale-fingerprint
@@ -146,3 +148,4 @@ next 24 h probe, or a live judge call, writes id Y to the judge row's probe reco
   and C3 read the current key's record only; the state table now says what makes each value stale; Mediums 2-3 folded
   (advisory try-lock outside `db.tx`, skip; probes checked every beat and drain); rejected (n); Consequences alias line
   restated. ADR 300 lines; `adr/INDEX.md` and part 2 updated. Sent to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-7bb55926'. fingerprint record keyed by every C5 input, recomputed on any change; Mediums 2-3 folded; walks on the card
