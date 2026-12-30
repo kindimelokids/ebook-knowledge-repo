@@ -61,15 +61,25 @@ that card's last commit `25ae40a`; re-find each one first.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation kind) on 2026-12-30, 0 items fixed.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 (finding 5) | `ebook-app/src/modules/jobs/adapters/pg-boss/index.ts` `ensureQueue`: after `updateQueue`, one `update pgboss.job set dead_letter = ... where name = $1 and state in ('created','retry','active') and dead_letter is distinct from ...`. Test `test/jobs.test.ts` "an entry already waiting when a start brings its queue to jobs.giveup gets the dead letter too, and its last step runs when it fails": failed first at `dead_letter` null vs `jobs.giveup` (1ba41ab), passes at 2b9fc3b; it also runs the entry to failure and sees `giveUp` run once and entry and copy gone. Mutant "`and false` on the update" fails it | yes |
+| AC2 (finding 6) | `ebook-app/src/modules/billing/billing.ts` `inCallersTx()` wraps `inTx()`, so a closed pool is "no caller transaction" and the catch answers 500. Test `test/billing.test.ts` "outside a transaction, an event that arrives while the database is not connected is answered 500": failed first with "The database is not connected" thrown from `inTx` (1ba41ab), passes at 2b9fc3b; it also checks no event id and the payment still `created` | yes |
+| AC3 (finding 7) | `test/jobs.test.ts`: the dead-letter tests now assert `entryId` is the failed entry's id (not the copy's, with `key` `jobs:giveup:<copy id>`) and `owner` `x`/`unknown`; the sweep test asserts `owner` `x` and `entryId`. Mutants run: `entryId: job.id` fails 2 tests; sweep `owner: 'unknown'` fails the sweep test | yes |
+| AC4 | Tests committed first (1ba41ab), each failing without its fix as above (AC3's assertions pass on the unchanged code and kill the two mutants). `ebook-app/test/billing.test.ts` was already in `modules:` (coordinator log line); no other card holds it | yes |
+
+Runs at 2b9fc3b: `tsc --noEmit` 0; `npm run build` 0; `npm test` 889 tests, 785 pass, 103 skipped, 1 fail: `test/worker-entry.test.ts` "AC4: SIGTERM to the dev runner stops the web process and the worker" (stand-in processes and a timed SIGTERM; not touched by this card). It fails the same way alone, and on the untouched base c969741 in a scratch worktree (removed), so it is the known environment flake under load, not this diff. `test/jobs.test.ts` + `test/billing.test.ts` 36/36. `pre-review.sh`: all PASS (a-e).
 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1: pending (author released 2026-12-30; branch `card/p6-f02-07-per-book-payment.m3-gathered` head 2b9fc3b)
 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: seeded by the closer of `p6-f02-07-per-book-payment.m1-gathered` (round 1 PASS), rows 5-7 verbatim, coordinator decision 2026-12-30. Not claimed.
 - 2026-12-30 coordinator: added `ebook-app/test/billing.test.ts` to `modules:` for the row 6 regression test.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: done: tests first, the three fixes, pre-flight; next: reviewer-code round 1, then merge. Residual: the worker-entry AC4 SIGTERM test fails on the base too under load.
