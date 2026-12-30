@@ -1,10 +1,11 @@
-# ADR 0011 check (p4-a22-app-route-split.f1-upstream-closure-proven; p4-a22-languages-only), after the reviewer's diff_up.py (round 2, 2026-12-29):
-# apply an edge list to the board's depends_on and diff each open card's full upstream set before and after.
-# Every lost upstream card must be a row of README §Whitelist; anything else fails (exit 1). Exit 2: the board moved and an
-# edge of the list is gone or has a card in done/ (re-derive). Independent of measure.py.
-# Run from projects/ebook-generator/board:
-#   python3 -I ../prototypes/app-route-split/diff_up.py            the list in README §Edge list (must pass)
-#   python3 -I ../prototypes/app-route-split/diff_up.py --round2   ADR 0011 round 2's list, 4 drops and 12 adds (must fail)
+# ADR 0011 and ADR 0013 check (p4-a22-app-route-split.f1-upstream-closure-proven; p4-a22-languages-only; p4-a24-app-route-split-remeasured),
+# after the reviewer's diff_up.py (round 2, 2026-12-29): apply an edge list to the board's depends_on and diff each open card's
+# full upstream set before and after. Every lost upstream card must be a row of the README whitelist that goes with the list;
+# anything else fails (exit 1). Exit 2: the board moved and an edge of the list is gone or has a card in done/ (re-derive).
+# Independent of measure.py. Run from projects/ebook-generator/board:
+#   python3 -I ../prototypes/app-route-split/diff_up.py            README §Edge list, ADR 0011 alone (must pass)
+#   python3 -I ../prototypes/app-route-split/diff_up.py --0013     README §Edge list, ADR 0013: ADR 0011 and the route split (must pass)
+#   python3 -I ../prototypes/app-route-split/diff_up.py --upper    the seed's upper bound for both, 15 drops, against §Whitelist, ADR 0013 (must fail)
 import os,re,sys
 here=os.path.dirname(os.path.abspath(__file__))
 cards={}
@@ -23,17 +24,19 @@ def full(l):
     hits=byl.get(l,[]); assert len(hits)==1,(l,hits); return hits[0]
 readme=open(os.path.join(here,'README.md')).read()
 def table(h):
-    m=re.search(r'^## '+h+r'[^\n]*\n(.*?)(?=^## |\Z)',readme,re.M|re.S)
+    m=re.search(r'^## '+re.escape(h)+r' *\n(.*?)(?=^## |\Z)',readme,re.M|re.S)
     return [[x.strip() for x in r.strip().strip('|').split('|')] for r in m.group(1).splitlines() if r.startswith('| ') and not r.startswith('| Change') and not r.startswith('| Card')]
-if '--round2' in sys.argv:
-    drops=[('f02-12','f03-04'),('f03-15','f01-04'),('f08-10','f12-05'),('f11-09','f04-11')]
-    adds=[('f01-06','f12-05'),('f02-05','f12-05'),('f09-06','f12-05'),('f01-07','f08-01'),('f03-15','f08-03'),('f02-14','f04-12'),
-          ('f03-14','f04-12'),('f11-02','f05-11'),('f01-07','f11-01'),('f04-12','f11-01'),('f05-11','f11-03'),('f12-05','f08-10')]
+R13='--0013' in sys.argv or '--upper' in sys.argv; SUF=', ADR 0013' if R13 else ''
+if '--upper' in sys.argv:   # the seed table's upper bound on the board at 18b7e591: every edge whose shared modules are only languages or src/app
+    drops=[('f03-14','f01-04'),('f09-03','f02-15'),('f02-12','f03-09'),('f03-12','f03-13'),('f05-07','f03-15'),('f05-11','f04-11'),('f05-07','f08-04'),
+           ('f09-10','f08-07'),('f08-07','f08-09'),('f01-07','f09-04'),('f09-04','f09-06'),('f09-06','f09-07'),('f12-08','f11-01'),('f04-11','f12-05'),('f12-07','f12-08')]
+    adds=[]
 else:
-    rows=table('Edge list'); drops=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='drop']; adds=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='add']
+    rows=table('Edge list'+SUF); drops=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='drop']; adds=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='add']
 white=set(); gone=0   # a row whose card or lost card has reached done/ since is no loss any more: counted, not checked
-for r in table('Whitelist'):
-    c=full(r[0].strip('`'))
+for r in table('Whitelist'+SUF):
+  for c in r[0].split(','):   # a row may name several cards that lose the same upstream cards
+    c=full(c.strip().strip('`'))
     for u in r[1].split(','):
         u=full(u.strip())
         if c in O and u in O: white.add((c,u))
