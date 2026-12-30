@@ -1186,9 +1186,11 @@ chain_unmerged() {
 }
 
 # chain_merge_advice <root> -> what a session does about a chain that is closed and has not
-# merged: merge it (split-code-cards.md rule 5), or, if it cannot, leave it held (rule 6).
+# merged: merge it (split-code-cards.md rule 5), or, if it cannot, leave it held; which card
+# to file, if any, follows what merge-card.sh stopped on (rule 5's table). The refusal comes
+# before any merge is tried, so it names every row of that table.
 chain_merge_advice() {
-  printf "  The chain is closed: merge it first. Any session may (split-code-cards.md rule 5): merge the tip, \`chain.sh --tip %s\`, into main and record it in HANDOFF.\n  If the merge cannot be finished (no right to push main, or a conflict that needs review), leave the chain held, file a reconcile card (rule 6), and pick a card off the chain's modules." "$1"
+  printf "  The chain is closed: merge it first. Any session may (split-code-cards.md rule 5): merge the tip, \`chain.sh --tip %s\`, into main and record it in HANDOFF.\n  If the merge cannot be finished, leave the chain held and pick a card off the chain's modules; which card to file, if any, follows what merge-card.sh stopped on (split-code-cards.md rule 5's table):\n  - a conflict that needs review, or tests that fail only on the merge (exit 4 \"merge conflict\", exit 5): file a reconcile card (rule 6);\n  - an install or suite failure that is not the chain's (exit 5): file a bug card for it;\n  - git could not make the merge commit (exit 4): file no card: add \`merge waits: git cannot make the merge commit\` to the HANDOFF chain line and tell the owner;\n  - no right to push main (exit 6): file no card: add \`merge waits for someone who may push main\` to the HANDOFF chain line and tell the owner;\n  - exit 7 or exit 1: file nothing, run it again; only after the same stop twice add a note to the HANDOFF chain line and tell the owner." "$1"
 }
 
 # chain_claim_refusal <card-file> -> says why a chain stops the claim, and returns 0;

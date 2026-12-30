@@ -24,11 +24,21 @@
 #   --merged      merged: <why> | not merged: <why>
 #
 # Exit codes:  0  yes, or the answer was printed
-#              1  the question could not be answered (no such card, unreadable board, no git
-#                 checkout; --tip, --check-base and --merged: no origin, a failed fetch, a main
-#                 branch not found, or a FACTORY_APP_MAIN that names no branch; --tip: a closed
-#                 card with no branch on origin, branches that diverge). standards/
-#                 split-code-cards.md's exit-code list governs where this summary differs.
+#              1  the question could not be answered. Every option: no such card, an unreadable
+#                 board (a parent: naming a card on no column, links that loop). By option:
+#                 --tip: the chain has no closed card yet, no git checkout, no origin, a
+#                 failed fetch, a closed card with no branch on origin, closed branches that
+#                 diverge;
+#                 --check-base: no git checkout where you stand, no origin, a failed fetch,
+#                 or main not found (or a FACTORY_APP_MAIN that names no branch) while the
+#                 root's branch is on origin.
+#                 A closed card with no branch on origin is exit 2 here (missing
+#                 origin/card/<id>), and divergence is not examined: it shows only as a
+#                 closed card's commits missing from HEAD, again exit 2;
+#                 --merged: no git checkout, no origin, a failed fetch, main not found or not
+#                 on origin (or a FACTORY_APP_MAIN that names no branch), the main causes only
+#                 while the root's branch is on origin. standards/split-code-cards.md §The
+#                 chain and its tip, exit-code list, governs where this summary differs.
 #              2  the answer is no: --check-base found a fault, --may-merge found an open card,
 #                 --merged found the chain not merged
 #              3  the card is in no split-code chain (also: its chain's root is a document card)
