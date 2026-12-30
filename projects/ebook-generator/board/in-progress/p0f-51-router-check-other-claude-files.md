@@ -3,7 +3,7 @@ id: p0f-51-router-check-other-claude-files
 title: The router check reads every file Claude Code loads, and tolerates CRLF
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh, AGENTS.md]
 depends_on: [p0f-48-any-tool-check-holes, p0f-48-any-tool-check-holes.m1-gathered, p0f-48-any-tool-check-holes.m2-gathered, p0f-48-any-tool-check-holes.m3-gathered, p0f-48-any-tool-check-holes.m4-gathered]
 milestone: side
@@ -103,3 +103,4 @@ Notes:
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: depends_on gained `p0f-48-any-tool-check-holes.m4-gathered`. m4 rewrites how `names_in` matches (it normalises each line first) in `any-tool.sh`, the file this card edits, and this card's new file list feeds `names_in`; the two cards would conflict if run apart. Kept `m3-gathered` in the list (m4 depends on it). Choice: re-point by adding, not replacing.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
