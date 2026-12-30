@@ -105,7 +105,21 @@ Notes:
 - AC4 trim does not hide a missing `form.error.pages.min`. Pre-existing weakness: `order.part.chapter`'s reach check is met trivially by "हर अध्याय में…" (possible Low follow-up).
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical or High finding. | – |
+
+Notes:
+- Round 1 High 1 fixed at `form-model.ts:117-125`: linear `/^-?\d+$/` then a zero-stripping loop. Only `form-model.ts:67` and `:119` touch `pages`; `parseForm` has no regex on it; `digitsToAscii` is linear.
+- Timing through the real exports: every hostile shape at 200k chars ran in 20-53 ms; 1 MB cases in 100-170 ms; scaling linear. The old regex took 2565 ms at 40k.
+- Round 1 behaviour kept: `-0`→`0`, `-007`→`-7`, script digits, non-whole kept as entered; `readPages(asKept(x).pages)` equals `readPages(x)` in all probes.
+- `tsc` clean; the card's four files 88/88. CI run 52792295195: Success on 5ca77a6 (1029 tests, 918 pass, 0 fail).
+````
 
 ## Handoff log
 
