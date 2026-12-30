@@ -3,7 +3,7 @@ id: p0f-50-any-tool-doc-leftovers
 title: Three small gaps in the any-tool documents
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: [factory/agents/researcher.md, factory/INDEX.md, factory/standards/review-loop.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 milestone: side
@@ -97,3 +97,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: three edits done, any-tool.sh passes; released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: round 1 PASS; M1-M2,L3 folded as a coordinator exception to rule 6; L4 accepted. factory/INDEX.md was already in modules (edited for L3). Closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; M1-M2,L3 folded; L4 accepted
