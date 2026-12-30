@@ -84,7 +84,29 @@ Residual risks: the unauthenticated API allows 60 calls an hour per IP, shared b
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+There are no Critical or High findings. AC1 to AC4 are met, and both runs back them up.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | .github/ci-report.test.mjs:19-34 | The red fixture is written by hand and has one failure at top level. Nothing tests several failures, failures in nested `describe` blocks, a failing `before` hook, cancelled tests, or the `,`/`%` escaping in titles. These all work today. I checked them by feeding real Node 24 spec output to the script. | Suppose a later edit stops after the first `✖` in the failing-tests section, or breaks escaping for names containing `,`. All 3 tests still pass. A red CI run then shows only the first failed test, or a broken title. |
+| 2 | Low | .github/ci-report.mjs:17 | The `Test counts` notice leaves out `cancelled` and `todo`. | A suite whose `before` hook throws gives the log `fail 4, cancelled 1`, but 5 `Failed test` errors. The notice says `fail 4`, so an agent cannot reconcile it with the error annotations. |
+| 3 | Low | .github/ci-report.mjs:30 | The script drops the `test at <file>:<line>:<col>` line that comes just before each failed test in the summary. The annotation has the name only, with no `file=`/`line=` and no suite path. | Two tests with the same name in different files fail. The annotations cannot say which file each one came from without the log, which needs a login. |
+
+Notes:
+- `node --test .github/ci-report.test.mjs` 3/3 on Node v24.14.0; tests first (82498eb fails with ERR_MODULE_NOT_FOUND).
+- Parser checked against real Node 24 spec output (nested describes, subtests, thrown string, failing hook, `:` and `,` in names): one correctly escaped error per failure. TAP output or a missing summary gives an explicit error, never a silent pass.
+- Red scratch run 52750723420: Test failed, Annotate succeeded, Build skipped; annotations readable without a login. Green run 52750713006: tests 937, pass 833, fail 0, skipped 104; Node v24.24.0. No `ci-scratch/*` branch left on origin.
+- Security: `permissions: contents: read` unchanged, no `secrets.` read, the key and .env checks intact; messages escaped so a test name cannot inject a workflow command. Pins confirmed: checkout v5.0.1 = 93cb6efe…, setup-node v5.0.0 = a0853c24….
+````
+
+Coordinator exception to rule 6 (2026-12-30): Medium 1 and Lows 2 and 3 live only in `.github/`, so they were folded here, tests first (commit "tests for real Node 24 output..."). M1: `.github/ci-report.fixture.txt` holds real Node v24.14.0 output (3 failures, nested describe, failing before hook with a cancelled test, todo, a name with `,` and `%`); `ci-report.test.mjs` asserts each annotation and the escaping. L2: the notice now reads `tests, pass, fail, cancelled, skipped, todo`. L3: each error carries `file=` and `line=` from its `test at` line. One slip caught by CI: the fixture was first named `*.log`, which `.gitignore` hides, so run 52756579380 failed at the report-script test; renamed to `.txt`. Final run https://github.com/kindimelokids/ebook-app/actions/runs/52757481778 shows Success (branch head 93e80bdd9f444e133e9b2ae5b2c67376f9dfb7fc).
+
+VERDICT: PASS (closure marker)
 
 ## Handoff log
 
@@ -92,3 +114,4 @@ Residual risks: the unauthenticated API allows 60 calls an hour per IP, shared b
 - 2026-12-30 coordinator: added AC4 (pin Node 24 to match the Mac) after the p0f-66 merge run showed v26.15.0.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). ready for review; CI run 52750713006 green
+- 2026-12-30 coordinator: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52757481778
