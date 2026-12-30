@@ -4,7 +4,7 @@ title: "Per-book payment m5: the dead-letter backfill and an enqueue left open a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/jobs/adapters/pg-boss/index.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m4-gathered]
 milestone: C
@@ -12,6 +12,9 @@ repo: ebook-app
 severity: Low
 source: review of p6-f02-07-per-book-payment.m4-gathered round 1, 2026-12-30
 created: 2026-12-30
+claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
+claimed_at: 2026-12-30T18:27:40+0530
+branch: card/p6-f02-07-per-book-payment.m5-gathered
 ---
 
 # p6-f02-07-per-book-payment.m5-gathered — The Low 1 of `p6-f02-07-per-book-payment.m4-gathered` round 1
@@ -62,3 +65,4 @@ head `137791c`; re-find it first.
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded by the closer of `p6-f02-07-per-book-payment.m4-gathered` (round 1 PASS), row 1 verbatim. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
