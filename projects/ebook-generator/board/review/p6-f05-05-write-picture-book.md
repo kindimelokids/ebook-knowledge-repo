@@ -193,6 +193,7 @@ Notes:
 - Tests first: at 7080e81 the High 1 and Medium 2 tests fail; they pass after df85e3a.
 - pre-review.sh --tests at bcf5039: all 21 files pass. CI 52844377354 success on bcf5039.
 ````
+- Closure: Passed (round 2 `VERDICT: PASS`, two Mediums, one Low), 2026-12-31. All three filed as one follow-up card, `todo/p6-f05-05-write-picture-book.m1-sentence-counter-edges.md`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `ab55a0d` on the app's master, branch head `7ab0431`. coordinator 2026-12-31: narrow merge suite (`test/writer.test.ts`, `test/writer-case.test.ts`, `test/writer-how-to.test.ts`, `test/writer-picture.test.ts`, `test/book-model.test.ts`, 241 of 241); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52848702319 (`7ab0431`, Success). `test/book-schema-copy.test.ts` is excluded locally: a known pre-existing failure (the app's 1.1 copy against the knowledge repo's 2.0), fixed by `p6-f05-12-app-on-book-schema-2`; CI, with no knowledge repo beside it, skips it.
 
 ## Handoff log
 
