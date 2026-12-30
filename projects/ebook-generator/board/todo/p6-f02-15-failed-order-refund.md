@@ -1,6 +1,6 @@
 ---
 id: p6-f02-15-failed-order-refund
-title: "A failed order is refunded at once, and its page shows the full record beside what was refunded"
+title: "A failed order is refunded at once, leaves no book, and its page shows the full record beside what was refunded"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
@@ -32,7 +32,8 @@ created: 2026-12-29
 When every attempt has failed, or 24 hours have passed, the per-book payment is refunded at once with no action from
 the user, who is told, with how long their bank may take. The failed order's page shows the full order record beside
 what was refunded (owner 2026-12-24, f02 AC29 with f03 AC17). `orders` decides; `billing.refund` records the intent
-and makes the provider call after the commit (provider-calls.md).
+and makes the provider call after the commit (provider-calls.md). In the same transaction the order's unmade book is
+dropped, so My Library holds nothing from it (AC2, from `p6-f03-15`; feature-03 AC16, plan Risk 9).
 
 ## Why these dependencies
 
@@ -47,7 +48,12 @@ events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (pla
 - [ ] AC2 — Given its own job's `JobEnded` (reason `attempts-failed`, `deadline` or `stopped`), when it arrives, then in one
   `db.tx` `orders` marks the order failed and calls `billing.refund(paymentId)` once; no provider call runs in that
   `db.tx` (provider-calls.md §The rule); a redelivered `JobEnded` does nothing; nothing a later step adds to that `db.tx`
-  (`p6-f03-15`'s `dropUnmade`) may roll the refund back (feature-03 plan Risk 3; SPEC F3; N4).
+  (the `dropUnmade` below) may roll the refund back (feature-03 plan Risk 3; SPEC F3; N4). In that same `db.tx` `orders`
+  calls `library.dropUnmade(bookId)` (`p6-f03-02`, done), and My Library (`p6-f03-15`) holds no book, version or file
+  from the order (the order may still be listed, marked "refunded": feature-08 AC4); an answer of `has-version` (which
+  plan Risk 3 makes impossible for an ended job) alerts the owner and never rolls the refund back; nothing that existed
+  before the order, another book or version included, is changed or removed (feature-03 AC16; moved from `p6-f03-15`
+  AC3, AC4 by `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`).
 - [ ] AC3 — Given the refund decided, when the transaction commits, then the user is told by email (the local log) and
   in the app that the book could not be made, that the refund is issued, and how long their bank may take as the
   provider publishes it, with a link to the order's page (SPEC F3 failure modes; feature-03 D5).
@@ -65,8 +71,9 @@ events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (pla
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 4 | the interim gate |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks row 3 | the exact `generation` calls and event payloads, `JobEnded.reason`; one decider |
-| `projects/ebook-generator/specs/features/feature-03-generation.md` §Open questions (D5) | the notice links to the order's page |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks rows 3, 9 | the exact `generation` calls and event payloads, `JobEnded.reason`; one decider; `dropUnmade` (AC2) |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC16), §Open questions (D5) | no book from a failed order (AC2); the notice links to the order's page |
+| `projects/ebook-generator/board/done/p6-f03-15-library-being-made.md` §Acceptance criteria | My Library, which AC2 leaves empty of the order's book |
 | `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N4) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC29) | the record shown beside the refund |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`), §Allowed calls (`orders` row), §Rules every module keeps (9) | `refund` decides only, inside the caller's tx |
@@ -101,3 +108,4 @@ refund machinery's findings (`architecture/known-issues-architecture.md` §1, §
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2: nothing added to the refund `db.tx` may roll it back (plan Risk 3).
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-failed-refund.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC2 extended with `p6-f03-15` AC3 and AC4 (the drop of the unmade book in this card's `db.tx`; their redelivery and no-provider-call clauses were already AC2's), kept in AC2 so the card stays at five criteria, since only this card's handler can test them and it reaches `p6-f03-15` (`f02-13` → `f02-11` → `f02-10` → `f02-09` → `f08-07` → `f08-02` → `f03-15`). AC2's pointer, Goal, title and two Files to load rows follow. Modules and depends_on unchanged: `dropUnmade` is `p6-f03-02`'s (done), called through `library`'s interface, tested in this card's `orders-failed-refund.test.ts`.

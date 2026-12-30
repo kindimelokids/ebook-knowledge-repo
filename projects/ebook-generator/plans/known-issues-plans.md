@@ -22,6 +22,7 @@
 15. [Accounted by p5-reorder-milestones-b-to-e](#accounted-by-p5-reorder-milestones-b-to-e) — where each entry of §4-§7, §10, §12 and §14 went (2026-12-30)
 16. [p5-reorder-milestones-b-to-e round 1, finding 4, and round 2 gaps](#p5-reorder-milestones-b-to-e-round-1-finding-4-and-round-2-gaps) — `orders`, `catalog`: no card lifts A's English-only refusal, which two E e2e cards need; the Course-only lift is C's now
 17. [p5-reorder-milestones-b-to-e round 2, findings 3-9](#p5-reorder-milestones-b-to-e-round-2-findings-3-9) — `generation`, `library`, `writer`: a stale feature-03 row, stale "pass unchanged" suites and Whys, one changed criterion, an unordered `writer` pair, stale milestones text and evidence, a re-cut without release
+18. [p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found](#p5-reorder-milestones-b-to-ef1-f03-15-waits-on-failed-order-gaps-found) — `orders`, `library`, `app`: a failed order's book stays in B's My Library until C; `listFor` built in B, not by `f02-11`
 
 ## How to use this list
 
@@ -264,3 +265,17 @@ that holds `plans/milestones.md`, `plans/feature-03-generation.md` or a card nam
 | 7 | Low | plans/milestones.md:124, :132, :33-41 | §C Delivers still lists "`f04-02` to `-10`", but `f04-02` is B. B's path begins "A's `f02-17` →", but `f04-02` has no such edge, and chain 10 does not count it. The counts read 154 open with 53 side. The board at `f5ddee65` has 155 with 54, because `f02-17…m1` was seeded at `0b99cbe8`. | A reader looks for `f04-02` in C, or waits on `f02-17`, which is now done. |
 | 8 | Low | board/review/p5-reorder-milestones-b-to-e.md (Pre-flight AC1 row) | The AC1 evidence cites commit `a2b3d843`. That is the pre-rebase twin of `a5af9b3d` and is on no branch. | Another clone cannot check out that evidence. |
 | 9 | Low | board/review/p5-reorder-milestones-b-to-e.md front matter, handoff log (round 2 re-cut) | `modules:` was widened by seven entries during the fix step, without the release to `todo/` that claim-protocol §Module exclusivity describes. Round 1 named the re-cut. The goal and criteria did not change. None of the seven was in flight, and a card in `review/` holds its modules. No failure scenario identified. | — |
+
+Status 2026-12-30 (`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class): finding 4's parts on
+`f08-04`, `f08-05`, `f08-06` are fixed there (their "pass unchanged" clauses drop the C and E suites; `f08-05`'s Why
+no longer claims `f05-11`, `f04-07`; criterion changes by coordinator decision). `f05-09` AC1 and `f05-11` AC5, :81
+stay open: outside that card's `modules:`.
+
+## p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found
+
+Author's rows, found while fixing; not review findings. For the coordinator. Modules: `orders`, `library`, `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| G2 | Medium | board/todo/p6-f03-15-library-being-made.md (Goal); p6-f02-15-failed-order-refund.md (AC2) | The drop of an ended order's unmade book moved to C's `f02-15`, so in B a failed order's book has no version and stays in My Library. | B's owner sees a failed order's book as "being made", its link showing the order ended, until C. Accepted for B's local, one-user use; `milestones.md` §B says so. |
+| G3 | Low | board/todo/p6-f02-11-pay-accepts-order.md (handoff log 2026-12-29, `p6-f02-map-sync-2`); plans/feature-08-library.md row 6 | `f02-11`'s log says it builds `orders.listFor`; since B runs before C, B's `f08-05` builds it (its Goal; row 6 now says so). `f02-11` is outside the fix card's `modules:`. | `f02-11`'s session finds `listFor` built and reads it; if it builds a second one, its reviewer should refuse it. |

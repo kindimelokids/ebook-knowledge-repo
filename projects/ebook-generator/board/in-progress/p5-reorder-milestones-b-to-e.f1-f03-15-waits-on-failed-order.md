@@ -57,7 +57,7 @@ of `f03-15` are `f08-02`, `-04`, `-05`, `-06`, `-07`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `p6-f03-15` AC3 and `p6-f02-15` AC2 (the reproduction), then the B card no longer needs a C
+- [x] AC1 — Given `p6-f03-15` AC3 and `p6-f02-15` AC2 (the reproduction), then the B card no longer needs a C
       card's work that runs after it, in one of two ways, the choice and its reason in this card's log: (a) `f03-15`
       moves to C per the parent's AC2 and depends, directly or through its dependencies, on `f02-15`; each of its B
       dependents (`f08-02`, `-04` to `-07`) either keeps B by no longer depending on it, or moves to C as well; or
@@ -65,11 +65,11 @@ of `f03-15` are `f08-02`, `-04`, `-05`, `-06`, `-07`.
       carried by a card that is in C and reaches `f02-15` (a changed criterion is recorded as an exception to the
       parent's "no criteria change", by coordinator decision). Shown by the reproduction: no B card's criterion names
       work of a C card it does not reach.
-- [ ] AC2 — The class: every `todo/` B card's acceptance criteria and Why are searched for a C, D or E card's id,
+- [x] AC2 — The class: every `todo/` B card's acceptance criteria and Why are searched for a C, D or E card's id,
       handler, module or suite (`grep -n 'p6-f0[1-9]\|p6-f1[0-2]'` over B's cards, then each hit checked against
       `depends_on`); each hit that is a real need and is not reached is listed in this card's log and fixed the same
       way, or named as already covered by `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`.
-- [ ] AC3 — Given the board after the fix, then (a) the backward-edge count stays 0: no `todo/` card of milestone X
+- [x] AC3 — Given the board after the fix, then (a) the backward-edge count stays 0: no `todo/` card of milestone X
       depends, directly or through its dependencies, on a card of a later milestone (A < B < C < D < E < F, `side`
       unordered), by the parent's measure (its handoff log), counts before and after in this card's log; (b) no cycle;
       (c) no new module collision: the collision pairs, compared with `comm` against the count at this card's claim,
@@ -78,7 +78,7 @@ of `f03-15` are `f08-02`, `-04`, `-05`, `-06`, `-07`.
       plan match `depends_on`; (e) `plans/milestones.md` (at most 300 lines) records each moved card in §Dependency
       conflicts and §B/§C (Delivers, Demo, path), with the B and C chains measured again, and `plans/INDEX.md`'s row
       is current. Only files in `modules:` are edited; one more is a re-cut (claim-protocol §Module exclusivity).
-- [ ] AC4 — A regression check fails without the fix: the reproduction above, run at the parent's tip (`73c794f8`),
+- [x] AC4 — A regression check fails without the fix: the reproduction above, run at the parent's tip (`73c794f8`),
       shows the dependency path in the Observed line; run after the fix it shows the state AC1 requires. Both outputs
       are in this card's handoff log.
 
@@ -106,7 +106,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist (two kinds: **Plans** applied; **Operations card** not applicable, no sweep) on 2026-12-30, 1 item fixed: `p6-f02-15` reached six criteria with a separate AC6, so the drop was folded into its AC2 (same handler, same `db.tx`): five criteria.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | Way (b): `p6-f03-15` stays B; its AC3, AC4 (the drop in `p6-f02-15`'s `db.tx`, nothing else changed) moved into `p6-f02-15` AC2 (C), which reaches `p6-f03-15` (`f02-15` → `f02-13` → `f02-11` → `f02-10` → `f02-09` → `f08-07` → `f08-02` → `f03-15`; script: "f02-15 reaches f03-15: True"). `library.dropUnmade` is already `p6-f03-02`'s (done; ebook-app `origin/master` `src/modules/library/library.ts`, `test/library.test.ts` AC3), so nothing of it stays in B. Reason in the log | yes |
+| AC2 | Class grep over the 18 `todo/` B cards' Goal, Why and criteria (log): 26 hits on C/D/E ids not reached; real needs fixed: `f03-15` (AC1), `f08-04` AC1, `f08-05` AC1, AC3, Why, `f08-06` AC1, AC3; covered by `.f2`: `f08-02`, `f08-07`; the rest are mentions, each named in the log. One real need outside the grep and the modules (`refunded-by-admin`, E's `f11-05`) handed to the coordinator | yes |
+| AC3 | (a) backward 0 → 0, direct 0 → 0; (b) no cycle; (c) pairs 468 → 468, `comm` 0 added, 0 removed; (d) no `depends_on` changed; a dated log line on each of the 5 edited cards; feature-02 row 12, feature-03 row 10, AC16 row and Risk 9, feature-08 row 6 and Risk 13 updated; maps unchanged (no edge changed); (e) `milestones.md` 294 lines: §B, §C, §Dependency conflicts (two rows, the measure); `INDEX.md` rows 1, 12. Every edited file is in `modules:` (`git diff --stat`, 11 files) | yes |
+| AC4 | Reproduction at `73c794f8` and after, both in the log | yes |
 
 ## Review
 
@@ -119,3 +126,71 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p5-reorder-milestones-b-to-e round 2 (depth 1).
 - 2026-12-30 (planner, closing the parent): finding, reproduction and criteria filled in; milestone B, reviewer `reviewer-plan`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner): done, ready for review.
+  **AC1, the choice: (b).** `f03-15` stays B. (a) would move it to C after `f02-15`, and then `f08-04`, `-05`, `-06`
+  (and so `-07`, `-02`) would have to leave B too: `f08-06` extends the My Library screen `f03-15` creates, and `f08-04`
+  holds its modules. (b) moves only what needs C: `f03-15` AC3 and AC4 are the call of `library.dropUnmade` inside
+  `f02-15`'s failed-order `db.tx`, testable only with `f02-15`'s handler; `dropUnmade` itself is done (`p6-f03-02`).
+  They now sit in `f02-15` AC2 (the same handler and `db.tx`; kept to five criteria). `f03-15`'s reviewer `xhigh` →
+  `high`: it no longer touches the refund transaction. B's cost: a failed order's book shows as being made until C
+  (`known-issues-plans.md` G2; `milestones.md` §B).
+  **AC2, the class** (grep of each B `todo/` card's Goal, Why and criteria for `p6-f0…`/`f0N-NN` ids, each checked
+  against its `depends_on` closure; script in the scratchpad, not committed): real needs, fixed here: `f03-15` → `f02-15`
+  (AC1); `f08-04` AC1 → suites of `f01-01` (C), `f03-16` (E); `f08-05` AC1 → `f04-12`'s tests (C), Why → `f05-11`,
+  `f04-07` "in its closure" (false), AC3 → `f04-07`'s record (now stored by its own test); `f08-06` AC1 → `f01-06`'s
+  tests (C), `f03-16`'s suite (E), AC3's failed order with no book (the test drops it). Covered by
+  `.f2-f08-07-needs-notifications`: `f08-02` Why and AC4 → `f03-09`, `f03-14`; `f08-07` → `f03-09`, `f03-14`, `f04-12`.
+  Mentions, no need: `f03-15` → `f02-09` (follows it), `f02-15` (the pointer); `f04-02` → `f04-05` (05 counts 02's page);
+  `f05-04` → `f05-11` (its Why: no edge needed); `f05-09` → `f03-11`, `f04-05` (it changes no policy path; they follow);
+  `f08-04` → `f08-09` (an admin caller for later); `f08-05` → `f08-08` (test data chosen so later rules hold), `f04-07`
+  (Why: not needed); `f08-06` → `f02-15` (setup as it will do); `p5-a22` → `f12-08` (a name in a rule). After the fix the
+  grep's remaining hits are only these mentions and `.f2`'s. **Outside the grep and the modules, for the coordinator:**
+  `f08-05` AC4 and `f08-06` AC3 show a book whose order is `refunded-by-admin`, a state only E's `f11-05`
+  (`orders.adminRefund`) makes; no B card reaches it, and `orders` has no such state today (`origin/master`
+  `src/modules/orders/orders.ts`: `accepted | delivered | failed`). A fix moves that clause to `f11-05` (not in this
+  card's `modules:`): recorded in `milestones.md` §B. Also `orders.listFor`: feature-08 plan row 6 said `f02-11` (C)
+  builds it, `f08-05`'s Goal says it does; row 6 and Risk 13 now say `f08-05` (B) builds it and `f02-11` reads it;
+  `f02-11`'s own log line is outside the modules (`known-issues-plans.md` G3).
+  **AC3 measure** (the parent's method; open cards in todo, in-progress, review, blocked): before, at the claim
+  (`7bae7a92`), and after: todo cards waiting on a later milestone 0 → 0, direct edges 0 → 0; no cycle; collision pairs
+  468 → 468, `comm -13` 0 added, `comm -23` 0 removed; chains B 10, C 33, D 38, E 51 unchanged; 155 open. Known-issues
+  `§p5-reorder-milestones-b-to-e round 2` finding 4 gets a status line (its `f08-04`, `-05`, `-06` parts fixed here).
+  **AC4, before** (`git show 73c794f8:` the reproduction's files):
+```
+p6-f03-15-library-being-made:9:depends_on: [p6-f05-07-lay-out-picture-book]
+p6-f03-15-library-being-made:10:milestone: B
+p6-f08-02-remake-tests:9:depends_on: [p6-f03-15-library-being-made]
+p6-f08-02-remake-tests:10:milestone: B
+p6-f08-07-remake-a-missing-file:9:depends_on: [p6-f08-02-remake-tests, p6-f08-06-my-library-list]
+p6-f08-07-remake-a-missing-file:10:milestone: B
+p6-f02-09-price-shown-and-held:9:depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync, p6-f02-17-local-order-makes-the-book, p6-f08-07-remake-a-missing-file]
+p6-f02-09-price-shown-and-held:10:milestone: C
+p6-f02-10-sensitive-tick-or-confirm:9:depends_on: [p6-f02-09-price-shown-and-held]
+p6-f02-10-sensitive-tick-or-confirm:10:milestone: C
+p6-f02-11-pay-accepts-order:9:depends_on: [p6-f02-07-per-book-payment, p6-f02-07-per-book-payment.m2-gathered, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2, p6-f04-01-dated-disclaimer-wording.m2-gathered, p5-generation-interface-decisions]
+p6-f02-11-pay-accepts-order:10:milestone: C
+p6-f02-13-deadline-tests:9:depends_on: [p6-f02-11-pay-accepts-order]
+p6-f02-13-deadline-tests:10:milestone: C
+p6-f02-15-failed-order-refund:9:depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p6-f09-03-refund-decided-and-issued]
+p6-f02-15-failed-order-refund:10:milestone: C
+--- f02-15 in f03-15
+32:My Library (A11) lists the user's books: one being made links to its order's page; a made one shows its title as ready. An order that ends unmade leaves no b
+42:- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade
+55:| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the handler this card extends |
+85:- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, 
+--- dropUnmade in f02-15
+50:  (`p6-f03-15`'s `dropUnmade`) may roll the refund back (feature-03 plan Risk 3; SPEC F3; N4).
+```
+  **After** (the working tree): `f03-15` (B) names `f02-15` only in the pointer that its AC3, AC4 moved there;
+  `f02-15` (C), which reaches `f03-15`, carries `dropUnmade` in AC2:
+```
+p6-f03-15-library-being-made.md:9:depends_on: [p6-f05-07-lay-out-picture-book]
+p6-f03-15-library-being-made.md:10:milestone: B
+p6-f02-15-failed-order-refund.md:9:depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p6-f09-03-refund-decided-and-issued]
+p6-f02-15-failed-order-refund.md:10:milestone: C
+--- f02-15 in f03-15 criteria
+4:- AC3, AC4 — moved to `p6-f02-15` AC2 (C), which reaches this card: the drop of an ended order's unmade book in the refund `db.tx`, and 
+--- dropUnmade in f02-15 criteria
+6:  (the `dropUnmade` below) may roll the refund back (feature-03 plan Risk 3; SPEC F3; N4). In that same `db.tx` `orders`
+7:  calls `library.dropUnmade(bookId)` (`p6-f03-02`, done), and My Library (`p6-f03-15`) holds no book, version or file
+```

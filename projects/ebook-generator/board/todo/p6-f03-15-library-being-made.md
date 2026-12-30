@@ -1,6 +1,6 @@
 ---
 id: p6-f03-15-library-being-made
-title: "See a book being made in My Library, and nothing left there from an order that ended"
+title: "See a book being made in My Library"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
@@ -15,7 +15,7 @@ branch:
 created: 2026-12-29
 ---
 
-# p6-f03-15-library-being-made — See a book being made in My Library; nothing left from an ended order
+# p6-f03-15-library-being-made — See a book being made in My Library
 
 ## INDEX
 1. [Goal](#goal)
@@ -29,18 +29,17 @@ created: 2026-12-29
 
 ## Goal
 
-My Library (A11) lists the user's books: one being made links to its order's page; a made one shows its title as ready. An order that ends unmade leaves no book there: in `p6-f02-15`'s `db.tx` that marks it failed, `orders` calls `library.dropUnmade(bookId)`, which removes a book with no version (plan Risk 9). It edits the refund handler's transaction, so it is reviewed as refund-path code.
+My Library (A11) lists the user's books: one being made links to its order's page; a made one shows its title as ready. That an order which ends unmade leaves no book there is `p6-f02-15`'s (C): in its `db.tx` that marks the order failed, `orders` calls `library.dropUnmade(bookId)` (`p6-f03-02`, done; plan Risk 9). Until C, a B order that ends unmade still shows here as being made, linking to its order's page (`plans/milestones.md` §B).
 
 ## Why these dependencies
 
-`p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) on `src/app`, `orders` and `ui-kit`. `library` was last edited by `p6-f03-02`. B's library cards and then C's chain (from `p6-f02-09`) follow this card (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E).
+`p6-f05-07-lay-out-picture-book` is the card before this one on `languages`, and through `p6-f05-04` → `p6-f02-17` (A) on `src/app`, `orders` and `ui-kit`. `library` was last edited by `p6-f03-02`. B's library cards and then C's chain (from `p6-f02-09`) follow this card (`p5-reorder-milestones-b-to-e` round 2: B before C before D before E). No criterion needs a C card: the drop on a failed order, which needs `p6-f02-15`'s handler, is `p6-f02-15` AC2 (`p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`).
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given a signed-in user with a book being made and a made book, when they open My Library, then the first shows "being made" with a link to its order's page and the second its title, ready (feature-03 AC3; A11 `#s-progress`, `#s-success`).
 - [ ] AC2 — Given a running order, when the user signs out and in again, then My Library still lists it as being made and its link shows the stage reached (AC3).
-- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade(bookId)` and My Library holds no book, version or file from it (the order itself may still be listed, marked "refunded": feature-08 AC4); a redelivered `JobEnded` does nothing; an answer of `has-version` (which plan Risk 3 makes impossible for an ended job) alerts the owner and never rolls the refund back, and no provider call joins the transaction (feature-03 AC16; provider-calls.md §The rule).
-- [ ] AC4 — Given an order that ended, then nothing that existed before it, another book or version included, is changed or removed (AC16).
+- AC3, AC4 — moved to `p6-f02-15` AC2 (C), which reaches this card: the drop of an ended order's unmade book in the refund `db.tx`, and that nothing else changes (2026-12-30, handoff log).
 - [ ] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
 
 ## Files to load
@@ -50,10 +49,8 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`dropUnmade`), §Risks rows 3, 9 | the call and why |
-| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC3, AC16) | the behaviour |
-| `projects/ebook-generator/board/done/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the handler this card extends |
-| `projects/ebook-generator/architecture/provider-calls.md` §The rule | no provider call in the transaction |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Risks row 9 | why an ended order's book goes, in `p6-f02-15` (C), not here |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC3) | the behaviour |
 | `projects/ebook-generator/design/app/direction-2/a11-my-library.html` | A11: being made, success |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `orders`), §Rules every module keeps (2, 9) | interfaces |
@@ -67,6 +64,7 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 ## Out of scope
 
 - The book page, versions list, downloads, file remake, deleting a book → `p5-06`. The credit balance on the screen → feature 09.
+- Dropping an ended order's unmade book in the refund `db.tx`, and that nothing else changes → `p6-f02-15` AC2 (C).
 
 ## Pre-flight
 
@@ -74,7 +72,7 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: it joins the failed order's refund transaction). Author: `implementer`, Sonnet 5.5 at `high`.
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (no longer on the refund path: the drop in the refund transaction is `p6-f02-15` AC2). Author: `implementer`, Sonnet 5.5 at `high`.
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
@@ -87,3 +85,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/library-being-made.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e`): depends_on `p6-f03-14` (C) → `p6-f05-07` (B's last card before it on `languages`, `src/app`, `orders`); `p6-f03-14` now follows this card. Why rewritten; no criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): Why: C's cards now follow B's library (round 2); depends_on unchanged; no criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order`; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC3 (the drop in `p6-f02-15`'s `db.tx`) and AC4 (nothing else changed by it) moved word for word to `p6-f02-15` AC2, which reaches this card; numbers kept, AC3 and AC4 left as a pointer. `library.dropUnmade` is `p6-f03-02`'s (done), so nothing of it is left here. Goal, title, Why, Files to load (the `p6-f02-15`, provider-calls and §Generation interface rows) and Out of scope follow; reviewer `xhigh` → `high` (off the refund path). depends_on unchanged.
