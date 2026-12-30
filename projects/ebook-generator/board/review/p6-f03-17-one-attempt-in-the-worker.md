@@ -4,7 +4,7 @@ title: "Make an order's book in one attempt in the worker: checked, saved in the
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-30T11:05:19+0530
 branch: card/p6-f03-17-one-attempt-in-the-worker
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-17-one-attempt-in-the-worker — One attempt, in the worker, to a saved book or a clear failure
@@ -179,3 +181,4 @@ Not in this card, for the map and follow-ups: the map's `generation` row (`creat
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book`; owner-delegated 2026-12-30: recommended option): AC1 gains `jobSpec.author`, required by `start` and put in `cover.author` (`p6-f03-10` round 1, finding 6). Merged into AC1, as the card already has 5 ACs; `p6-f03-08…m1-gathered` AC3 adds `author` to the C suite's spec.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2 (planner, `p5-author-name-on-the-book` round 1, coordinator decision 2026-12-30: fixed in the loop, a recorded exception to rule 6): finding 1: `modules:` adds `ebook-app/test/generation.test.ts` (free once `p6-f03-10` closes; this card depends on it); AC6 gives every `JobSpec` in it `author`.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). done: one attempt in the worker (start, checks, save or failure record, status, queue + giveUp, worker wiring), branch card/p6-f03-17-one-attempt-in-the-worker at cd91325, npm test 729 pass 0 fail 103 skipped, tsc and build green, real-Typst generation tests 138/138; next: reviewer-code round 1
