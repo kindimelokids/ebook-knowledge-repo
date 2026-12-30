@@ -66,7 +66,21 @@ Rendered-artifact items do not apply: the card edits one table row of an index, 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 0 Low), reviewer-design, 2026-12-30
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical, High, Medium or Low findings. | - |
+
+Notes:
+- AC1 met. INDEX.md:63 now says "connected-component method, closest Euclidean distance". style-spec.md:79 says "connected-component method". tokens.md:57 says "closest Euclidean distance". The page figures (0.333, 0.184, 0.038, 0.303 in) and the every-ink-mark rule are unchanged, and all three files agree.
+- AC2 met. Commit 3bef364c changes one line of INDEX.md (1 insertion, 1 deletion). INDEX.md has 119 lines before and after, style-spec.md has 111 and tokens.md has 93, and neither of those two was touched.
+- The card produced a themed-document edit and no screens or PDFs. I did not check screen states or rendered output, so those items do not apply.
+- I checked only the diff and the three files. I did not re-render or re-measure the gaps, which is out of scope for this card.
+````
+- Closure: Passed (round 1, `VERDICT: PASS`)
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
