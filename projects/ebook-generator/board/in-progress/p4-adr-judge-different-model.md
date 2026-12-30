@@ -4,14 +4,14 @@ title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tie
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
 depends_on: [p2-q1-judge-lists-every-error]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-30T22:51:07+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -88,3 +88,4 @@ Decision 6 and amends the bar, leaving ADR 0004 accepted, as ADR 0009 did for 00
   id after that card's round 1 (Medium 3: D11 redone to a different model, same company allowed; High 1: AC16c's
   sample enters the bar). ADR number 0015 is the next free one on 2026-12-30 (0014 is `p4-adr-drawn-diagrams`').
   Milestone `side` until the owner places it.
+- 2026-12-30 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
