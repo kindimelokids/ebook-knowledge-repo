@@ -4,7 +4,7 @@ title: "Ask for the author name on the order form, keep it with the draft, and r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/new, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make, p6-f08-12-download-the-pdf-locally]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-30T07:31:30+0530
 branch: card/p6-f02-18-author-name-on-the-form
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-18-author-name-on-the-form — The author name, asked on the order form
@@ -139,3 +141,4 @@ the field is tested on the form and the draft alone.
   `languages` (en + hi). The p6-f02-05 and p6-f02-16 suites fill an author wherever they meant a complete form;
   nothing they assert was weakened (the `parseForm` bad list gained two cases). `tests/f02-quote` and `tests/f02-pay`
   left as they are, per the coordinator.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). pre-review OK; npm test 648 pass 0 fail, tsc 0, build 0; branch at 7964f51
