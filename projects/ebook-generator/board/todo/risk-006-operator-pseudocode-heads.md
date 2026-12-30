@@ -1,13 +1,15 @@
 ---
 id: risk-006-operator-pseudocode-heads
-title: Accepted limitation — operator-pseudocode-heads
+title: "Accepted limitation: English pseudocode heads with an operator are dropped whole in Hindi extras"
 phase: 6
 agent: implementer
+reviewer: reviewer-code
+milestone: D
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads
 source: review of p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads round 2, 2026-12-30 — accepted at the decomposition limit
 created: 2026-12-30
@@ -22,20 +24,28 @@ branch:
 1. [What was accepted](#what-was-accepted)
 2. [Why it was accepted](#why-it-was-accepted)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Pre-flight](#pre-flight)
-5. [Review](#review)
-6. [Handoff log](#handoff-log)
+4. [Files to load](#files-to-load)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
 
 ## What was accepted
 
 A Critical/High finding on `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` survived three bounded review loops on
 progressively narrower cards. From `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads`'s round-2 verdict:
 
-> <finding, verbatim>
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/program-code.ts:118-123 (`isCodeHeader`: no function word plus `STRONG_MARK` makes the whole head code), :89-90 (`STRONG_MARK`), :153 (the whole head is replaced by `literalsIn(body)`) | **Round 1 High 1 is still open in another form: English pseudocode with an operator in it is dropped whole.** If a head has no word from the 20-word function-word list and contains any strong mark (`< > = !`, `name(`, `_`, CamelCase, `x-1`), every word in it is dropped. That includes the English words around the code token. The direction says "Each piece is dropped only as the code token, never the English around it", and these lines are not Python. Some of this is a regression from the head round 1 graded: the 3-words-in-a-row guard at d2add99 was replaced by the function-word test. | I tested a Hindi book (`script: Deva`) through the writer, using `chapterCalls`/`withExtras`. **(1) Worksheet:** title "छद्म कोड अभ्यास", instructions "हर पंक्ति को पायथन में लिखें।", items `if marks >= 33, print pass:`, `if marks < 33, print fail:`, `while count < 10, keep adding numbers:`, `if age >= 18, allow vote:`, `if temperature > 40, show warning:`, `else:`. At 9c37d57 it is accepted in 1 call; at 9cac5f9 (the chain tip) it is refused ("extras.worksheet is not in Hindi"). **(2) MCQs:** 5 Hindi questions (e.g. "पास होने की शर्त कौन सी है?") whose options are those lines, plus `if password != saved password, show error:`. Accepted in 1 call at head, refused at 9cac5f9. Single texts that lose every letter at head: `while count < 10, keep adding numbers:` 27→0 (d2add99 kept 22), `while balance > 0, keep spending money:` 29→0 (d2add99 kept 22), `if score is less than 0, print error():` 27→0 (d2add99 kept 22), `if age > 18 then print adult:` 19→0, `if possible, use print():` 18→0, `with YouTube videos:` 17→0, `if PowerPoint is open:` 18→0, `for class-10 students:` 16→0. The result is a Hindi book that ships an English pseudocode worksheet or English MCQ options, which is the defect this chain exists to refuse. |
 
 ```sh
-<the exact command or steps that show the defect>
+# in the app worktree: a test in test/writer.test.ts with a Hindi chapter (chapterCalls / withExtras) whose extras.worksheet is
+# title "छद्म कोड अभ्यास", instructions "हर पंक्ति को पायथन में लिखें।", items `if marks >= 33, print pass:`, `if marks < 33, print fail:`,
+# `while count < 10, keep adding numbers:`, `if age >= 18, allow vote:`, `if temperature > 40, show warning:`, `else:`
+node --import ./test/helpers/tsx-register.ts --test test/writer.test.ts
 ```
+
+Observed 2026-12-30 at 9c37d57 (the review): that worksheet, and Hindi MCQs whose options are those lines, are accepted in 1 call (refused at 9cac5f9). Single texts lose every letter: `while count < 10, keep adding numbers:` 27→0, `while balance > 0, keep spending money:` 29→0, `if score is less than 0, print error():` 27→0, `if age > 18 then print adult:` 19→0, `if possible, use print():` 18→0, `with YouTube videos:` 17→0, `if PowerPoint is open:` 18→0, `for class-10 students:` 16→0.
 
 ## Why it was accepted
 
@@ -43,8 +53,8 @@ Decomposition reached depth 2. Further splitting was judged not to help.
 Work proceeded deliberately with this defect known and recorded — it was not
 dismissed, and it keeps its original severity.
 
-- Cost of living with it: <what it costs, and whom>
-- What would change the decision: <what would change it>
+- Cost of living with it: a Hindi Course book whose worksheet or MCQ options are English pseudocode with an operator in each line (`if marks >= 33, print pass:`) passes the writer's language check and ships English, until the validator's `language` check (`p6-f12-02`) catches it later at the cost of a paid regeneration. Real Hindi Python and JS extras are accepted, and every other group (titles, headings, running text) is judged as before. The chain's passed scope stays off main until this card passes.
+- What would change the decision: nothing; the fix direction is set (owner-delegated 2026-12-30: recommended option): in a head, drop only the code tokens (the keyword, the operator and its operands, calls, dotted names, literals); every other word stays counted English. So `if marks >= 33, print pass:` keeps `print pass` counted, `if x > 5:` drops all of it, and `with YouTube videos:`, `if PowerPoint is open:`, `for class-10 students:` stay counted. Every test from rounds 1 and 2 keeps passing; the reviewers' failing texts become tests first.
 
 ## Acceptance criteria
 
@@ -55,16 +65,25 @@ dismissed, and it keeps its original severity.
 This card is claimable by anyone, at any time. On a code card it gates the chain: the chain's
 passed scope stays off main until this card passes (standards/split-code-cards.md).
 
+## Files to load
+
+| Path | Why |
+|---|---|
+| `ebook-app/src/modules/writer/program-code.ts` | the defect (`isCodeHeader`, `STRONG_MARK`, the head replacement) |
+| `ebook-app/test/writer.test.ts` | the tests to extend |
+| `projects/ebook-generator/board/done/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads.md` §Review | the verdict |
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/implementer.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `implementer`
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`.
 - Round 1: pending
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filed by split.sh --accept from p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads at depth 2.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: finding verbatim, reproduction, cost, fix direction (coordinator, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`; it merges the chain when it passes.
