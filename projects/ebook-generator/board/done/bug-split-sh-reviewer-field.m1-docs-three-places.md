@@ -4,7 +4,7 @@ title: "review-loop.md and fix-card.md name the reviewer: field that split.sh no
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/review-loop.md, factory/templates/fix-card.md]
 depends_on: [bug-split-sh-reviewer-field]
 milestone: side
@@ -86,3 +86,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer of bug-split-sh-reviewer-field): filed. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to done/. round 1 PASS; Lows folded
