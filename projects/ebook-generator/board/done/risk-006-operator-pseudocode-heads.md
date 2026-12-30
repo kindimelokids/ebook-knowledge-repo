@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -157,3 +157,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL (Highs 1-2, Medium 3). Split by split.sh into `risk-006-operator-pseudocode-heads.f1-marked-code` (Highs 1-2, by the marked-code approach, coordinator direction owner-delegated 2026-12-30: recommended option); Medium 3 filed as `risk-006-operator-pseudocode-heads.m1-js-and-plain-lines`. AC1-AC2 unticked with the fix card's id. Closed unmerged: branch head `507826e` kept on origin; the fix card starts from `chain.sh --tip`. HANDOFF's Known gaps line now names the fix card.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to done/. round 2 split into 1 fix card(s)
