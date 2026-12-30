@@ -48,7 +48,14 @@ Source: review of `p6-f02-03-quote-tests` round 2, 2026-12-29 (Low 5).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s test-first checklist on 2026-12-30, 0 items fixed. (The suite already passes against `catalog`, which exists: the new test is shown to fail by mutants below, not by a missing implementation.)
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `tests/f02-quote/catalog-quote.test.ts` 'a stored quote holds the user, tier, page range, price and time': accepts `at` as a number or a `Date`, then compares the instant to `clock.now()`. Scratch mutant with `quoteById` returning `at` as a `Date`: 19 of 19 pass (the old assertion would have failed). VERIFY.md output contract states it | Yes |
+| AC2 | new test 'map rule 5 and f02 AC15: prices that do not survive a float or a round-to-ten (INR 2399, USD 115) ...' sets INR 2399 and USD 115, reads `tierTerms`, then the quote and `quoteById` for each currency. Scratch mutant (a) INR rounded to 10 paise: fails, got 2400 for 2399. Mutant (b) `Math.floor(x/100*100)`: fails (USD 115 gives 114). Correct catalog: 19 of 19 pass | Yes |
+
+Commands: `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/catalog-quote.test.ts` (19 pass, 0 fail). `tsc --noEmit` exit 0. `pre-review.sh`: all five checks pass. `npm test`: 527 pass, 0 fail until `test/orders-not-offered-yet.test.ts` (alone: 13 of 13 pass) sat at 0% CPU for 8 minutes while the machine's load average was over 900, and I stopped the run; the 18 files after it were then rerun by hand and also stalled under that load (Postgres start-up), so they are not evidenced green here. `tests/f02-quote`, `tests/f02-pay` and `tests/f03-generation` are skipped by `tests/PENDING`, so `npm test` does not run this card's file; the command above does. `npm run build` not run: no app code changed. The `tests/f02-quote` directory stays in `tests/PENDING` (its `price-held` file still waits on `p6-f02-09`).
 
 ## Review
 
@@ -62,3 +69,4 @@ Source: review of `p6-f02-03-quote-tests` round 2, 2026-12-29 (Low 5).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: AC2 added from `p6-f02-03-quote-tests.f1-suite-matches-map` round 1 finding 1.
 - 2026-12-30 coordinator: after `p6-f02-18`, `orders` refuses a form with a blank author. When this suite is turned back on, its form builders (`tests/f02-quote/support.ts` `formOf`, `tests/f02-pay/orders-pay.test.ts` `form`) must fill `author`.
 - 2026-12-30 s-Prashants-MacBook-Pro-164243b2: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-164243b2: test-writer. Branch `card/p6-f02-03-quote-tests.m1-gathered`, commit 6238f5e (tests/f02-quote: catalog-quote.test.ts, VERIFY.md). Run the command above: expected 19 pass against the present catalog; the new test fails on the two mutants described. Did not edit the module map: AC1 took the test-side option. The coordinator's note on `author` in `formOf` is not in this card's ACs and was not touched.
