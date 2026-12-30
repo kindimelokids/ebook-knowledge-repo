@@ -91,7 +91,60 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+- Full suite: GitHub Actions run 149, https://github.com/kindimelokids/ebook-app/actions/runs/52839184675, on `e352cc2`: Success.
+- The one `FAIL (t)` below, `test/book-schema-copy.test.ts`, is not this card's: it compares the app's copy
+  `src/modules/book-model/book-schema.json` (schema 1.1, unchanged by this card) with the knowledge repo's
+  `architecture/book-schema.json`, now 2.0 (2026-12-31). It fails the same on origin/master wherever a knowledge repo sits beside the
+  app, and is skipped in CI, which has none. This card's ACs ask for schema 1.1's `PictureBody` (Goal), which 2.0 leaves unchanged,
+  and the picture extras' 5 MCQs and 3 QnA are 1.1's fixed counts, so no 2.0 copy is needed here (coordinator's brief: no widening).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-05-write-picture-book at `e352cc2` (base `165471b`), 2026-12-31: FAIL, 1 problem(s). Review tier: full (effort high): 353 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 21 file(s), 20 pass, 1 fail: `test/ai-text-strict-schema.test.ts` pass, `test/ai-text.test.ts` pass, `test/book-model.test.ts` pass, `test/book-schema-copy.test.ts` fail, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/languages.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/render.test.ts` pass, `test/schema-check.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-picture.test.ts:188` AC1: a ${lang} picture book, outline then every part then Let's talk and play, assembles into valid PictureBody content (pass, 71bbe45); `test/writer-picture.test.ts:210` AC1: the story prompt asks for exactly the pages, 1 to 3 short sentences each, and a picture description for each (pass, 71bbe45); `test/writer-picture.test.ts:221` AC1: sentences are counted in code: a page of 4 is refused and asked again; three such answers are a typed failure (pass, 71bbe45); `test/writer-picture.test.ts:237` AC1: what counts as a sentence: ! ? . and the danda end one; a quote, an ellipsis and a decimal do not add one; an empty page is refused (pass, 71bbe45); `test/writer-picture.test.ts:258` AC1: an English page in a Hindi book is refused naming the page, and an empty picture description is refused; both asked again (pass, 71bbe45); `test/writer-picture.test.ts:272` AC1: the picture description is not book text: English for a Hindi book is kept, uncounted, and not in the part (pass, 71bbe45); `test/writer-picture.test.ts:280` AC1: a picture book asked for a part it has not, out of range, or with no outline is refused before any call; other types have no story part (pass, 71bbe45) | yes |
+  | AC2 | `test/writer-picture.test.ts:321` AC2: ${n} pages ${extras ? 'with' : 'without'} extras: ${story} story pages in ${parts} parts of about 4 pages, the book at N+1 (pass, 71bbe45); `test/writer-picture.test.ts:336` AC2: the chapter cap K does not apply to parts: 300 pages under K = 1 still plans 72 parts (pass, 71bbe45); `test/writer-picture.test.ts:342` AC2: a disclaimer page from the tick takes a story page (pass, 71bbe45); `test/writer-picture.test.ts:348` AC2: pages too few for a picture book are refused before any call; so is a picture book with the checklist (pass, 71bbe45); `test/writer-picture.test.ts:357` AC2: an outline off the planned part count or in English for a Hindi book is refused and asked again (pass, 71bbe45); `test/writer-picture.test.ts:369` AC2: writePart returns exactly the pages its ref asks for, whatever the outline planned; a wrong count is asked again (pass, 71bbe45) | yes |
+  | AC3 | `test/writer-picture.test.ts:380` AC3: Let's talk and play holds every extra ordered once, in AC18's order and AC19's numbers: 3 tips, a worksheet, 5 MCQs, 3 QnA (pass, 71bbe45); `test/writer-picture.test.ts:400` AC3: only the extras ordered; none ordered is null in the book and no call, and no part carries extras (pass, 71bbe45); `test/writer-picture.test.ts:418` AC3: four MCQs, an MCQ of four options or with no explanation, or an extra not ordered is refused and asked again (pass, 71bbe45); `test/writer-picture.test.ts:439` AC3: a Hindi book's English extras are refused naming the extra, and asked again (pass, 71bbe45) | yes |
+  | AC4 | `test/writer-picture.test.ts:448` AC4: sectionsOf(picture-book) is plan §Type interface's order, a part is its title then its pages; other types unchanged (pass, 71bbe45); `test/writer-picture.test.ts:456` AC4: the default reader level writes for a child in every call; a level the profile names is written for instead (pass, 71bbe45); `test/writer-picture.test.ts:467` AC4: a part carries its words counted in code (pass, 71bbe45) | yes |
+  | AC5 | `test/writer-picture.test.ts:488` AC5: in strict mode a story part reaches DeepSeek with only strict keywords, and the answer is still checked against the full schema (pass, 71bbe45); `test/writer-picture.test.ts:510` AC5: in JSON mode the story schema rides in the prompt, with no picture place, and the book schema is never changed (pass, 71bbe45); `test/writer-picture.test.ts:527` AC5: outline goes to the outline row, parts, Let's talk and play and the back cover to the write row; every call is metered against costRef (pass, 71bbe45); `test/writer-picture.test.ts:542` AC5: the key is in no prompt, log line or error, and the topic reaches the model as data (pass, 71bbe45) | yes |
+
+  ```
+  pre-review p6-f05-05-write-picture-book: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-33/p6-f05-05-write-picture-book
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (71bbe45) precedes the first commit that touches src/ (ebb9c33)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 21 test file(s) are this card's: test/ai-text-strict-schema.test.ts test/ai-text.test.ts test/book-model.test.ts test/book-schema-copy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/languages.test.ts test/layout.test.ts test/library-download-local.test.ts test/library.test.ts test/orders-local-make.test.ts test/render.test.ts test/schema-check.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/ai-text-strict-schema.test.ts
+  PASS (t) test/ai-text.test.ts
+  PASS (t) test/book-model.test.ts
+  FAIL (t) test/book-schema-copy.test.ts failed: run it alone with: node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 test/book-schema-copy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/schema-check.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW full (effort high): 353 changed source lines, over 200
+  FAIL pre-review p6-f05-05-write-picture-book: 1 problem(s)
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -103,3 +156,11 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: `modules:` gains `ebook-app/test/writer-picture.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01` and `p6-f05-03` did). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: pre-review at `e352cc2`: FAIL, 1 problem(s); the card's tests 20 pass, 1 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: implemented on `card/p6-f05-05-write-picture-book`, head `e352cc2` (failing tests `71bbe45` first, code `ebb9c33`, README `e352cc2`); CI run 149 Success. Choices for the reviewer and for `p6-f05-09`:
+  (1) `StoryRef` (`{kind: 'story-part', part, pages}`, `{kind: 'lets-talk-and-play'}`) is a `book-model` type beside `PartRef`, not in it, and `writePart` takes `PartRef | StoryRef`: `generation/attempt.ts:179,190` reads `ref.chapter` from every `PartRef` but the back cover, so widening `PartRef` breaks `generation`'s type check, outside this card's modules. `p6-f05-09` folds it into `PartRef` when it writes picture books.
+  (2) A picture book's `Outline` is `{title, chapters: [], parts: [{title, pages}], letsTalkAndPlay}`: `chapters` stays required (generation reads it) and is empty; `title` is the cover's.
+  (3) The plan (`writer/picture-plan.ts`) is page-fit's English picture counts (`ac1_extras.csv`): opener 0.10, tips 0.38, worksheet 0.41, MCQs 0.94, QnA 0.76, key 0.41, contents 0.13 a line; parts round(story/4). Hindi has no measured picture page and is planned as English. 24 pages with all four extras gives the theme sample's 4 parts of 4 pages.
+  (4) Picture MCQs are asked with exactly 3 options (picture `STYLE.md` §Validator and spec checks), inside the schema's 2 to 4: a tightening, not a loosening.
+  (5) A story part takes no `feedback.targetWords`: a story page is a fixed box, so its words move no page (page-fit: picture books fit by whole pages).
+  (6) A picture-book profile with the checklist is refused `unsupported` (the schema's `Profile` refuses it, AC16); the two older tests that expect a picture book to be refused (`test/writer.test.ts:410`, `test/writer-how-to.test.ts:372`) use profiles with the checklist, so they pass unchanged.
