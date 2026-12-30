@@ -116,6 +116,8 @@ Notes:
 
 Round 1 follow-up (coordinator 2026-12-31): Medium 1 filed verbatim as `todo/p6-f05-01-write-case-book.m4-latin-terms-in-short-parts`.
 
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium), 2026-12-31. Medium 1 filed as a follow-up card. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `5349072` on the app's master, branch head `fb9682c`. coordinator 2026-12-31: narrow merge suite (`test/writer-case.test.ts`, 54 of 54); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52865137005 (`fb9682c`, Success).
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 3 of `p6-f05-01-write-case-book` round 1 (coordinator instruction; rule 6 follow-up card).
