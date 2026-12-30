@@ -46,15 +46,15 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the worker starts in any mode, then it builds `render` with `p6-f03-05`'s Typst adapter from its
+- [x] AC1 — Given the worker starts in any mode, then it builds `render` with `p6-f03-05`'s Typst adapter from its
   settings (the binary's path and the theme font folder, `p6-f03-05` AC5) in 17a's slot and exposes it on the started
   worker, as 17a exposes its AI; no fake render is reachable outside the test process: a spawned worker gets the same
   Typst adapter, pointed by those same settings at a stub binary.
-- [ ] AC2 — Given start-up, when the Typst binary is missing, of another version or hash, or a course-theme font file
+- [x] AC2 — Given start-up, when the Typst binary is missing, of another version or hash, or a course-theme font file
   is missing, then the worker stops before taking a job, with `render`'s message naming what is missing (the path, the
   version wanted, each font file); a test spawns a worker with no Typst and sees it stop at start-up naming it, and a
   test shows each other case with a temporary settings folder.
-- [ ] AC3 — Given `test/helpers/stub-typst.mjs`, a tiny script that answers the version check as `typst 0.15.1` and
+- [x] AC3 — Given `test/helpers/stub-typst.mjs`, a tiny script that answers the version check as `typst 0.15.1` and
   writes a small PDF, then the spawns in `test/worker-entry.test.ts` (ready, second start, waits for Postgres, clean
   stop) point the Typst path and font folder settings at it and a temporary font folder and stay green on a host with
   no Typst; and a test renders a small Course book through the started worker's exposed `render` to a PDF with a page
@@ -145,4 +145,9 @@ Notes: Pin security holds: the stub's hash given as settings, .env/.env.producti
   `p6-f03-17c-render-in-worker.m1-gathered`. Stopped before Medium 1's edit of `p6-f03-12` and before the merge: the open
   card `todo/p6-f03-08-attempt-policy-tests.m1-gathered.md` holds `ebook-app/tests/f03-generation`, the folder of
   `startup.test.ts`, so adding that file to `p6-f03-12`'s `modules:` would overlap it. Waiting on the coordinator.
-
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: the hold is resolved by the coordinator (owner-delegated): Medium 1 is AC5 of
+  `p6-f03-08-attempt-policy-tests.m1-gathered`, which holds `ebook-app/tests/f03-generation`; `p6-f03-12` has a log line and
+  its `modules:` are unchanged. Merged by `merge-card.sh` (install `npm ci --offline`; suite 646 tests, 636 pass, 0 fail, 10
+  skipped) as `8dab486` on the app's master.
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `8dab486` on the app's master. Medium 1
+  to `p6-f03-08-attempt-policy-tests.m1-gathered` AC5; Lows 2 and 3 to `p6-f03-17c-render-in-worker.m1-gathered`.
