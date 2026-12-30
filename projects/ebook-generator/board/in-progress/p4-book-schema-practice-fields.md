@@ -35,23 +35,39 @@ After this card the `book-model` planning card can copy one reviewed schema into
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given book-schema.json after the bump, when it is read, then `Extras.mcqs` and `.qna` carry no fixed
+- [x] AC1 — Given book-schema.json after the bump, when it is read, then `Extras.mcqs` and `.qna` carry no fixed
       `minItems`/`maxItems` of 5 and 3 (the per-book counts of AC32 to AC34 are the validator's, feature-04 AC8), while
       3 tips, 4 checklist statements and 1 worksheet a chapter stay fixed (AC32, AC37); book-schema.md's fixed-counts
       list and field trace say the same.
-- [ ] AC2 — The schema has one item kind per exam format (MCQ, assertion-reason, short answer, numerical, case-based,
+      *Met:* `Extras.mcqs` and `.qna` are `minItems: 1`, no maximum; tips 3, checklist 4 and the one worksheet stay
+      fixed; book-schema.md §Editable fields' fixed-counts list ("Per book") and §Field trace say so, C6 revised.
+- [x] AC2 — The schema has one item kind per exam format (MCQ, assertion-reason, short answer, numerical, case-based,
       long answer), each carrying its marks; a case-based item its passage and 2 to 4 questions, each with an answer; a
       numerical its model answer in AC36's five parts; and a sample book in `examples` that validates with one of each.
-- [ ] AC3 — A course section and a how-to step can hold a worked example with its five labelled parts (Given, Formula,
+      *Met:* `Mcq` (+`marks`), `AssertionReason`, `MarkedQna` (in `shortAnswers`, `longAnswers`), `Numerical`
+      (`modelAnswer` a `WorkedExample`), `CaseBased` (`passage`, 2 to 4 `questions` each with `answer`), each with
+      `Marks`; `sample-course-curriculum-en` (2.0) holds one of each and validates (book-schema-notes.md, run 2026-12-31).
+- [x] AC3 — A course section and a how-to step can hold a worked example with its five labelled parts (Given, Formula,
       Substitution, Answer, Check, AC36); a worksheet task can be each of AC37's five kinds and carries its answer (AC38);
       a version records whether it is a curriculum book and, if so, its exam formats and their marks (AC33, AC41).
-- [ ] AC4 — book-schema.md §Versioning records the new version and decides minor or major with its reason (the fixed
+      *Met:* sections' and steps' optional `workedExamples` (`WorkedExample`: `given`, `formula`, `substitution`,
+      `answer`, `check`, all required); `Worksheet.tasks` of `WorksheetTask` (table, blanks, match, graph, draw), each
+      with its answer; `Profile.curriculum.examFormats` of `ExamFormat` (format, marks), course books only.
+      Must-pass "a step holds a worked example"; the sample covers the section and the five task kinds.
+- [x] AC4 — book-schema.md §Versioning records the new version and decides minor or major with its reason (the fixed
       counts are among what a 1.x consumer may rely on today), and, if major, what `book-model`'s upgrade of older
       documents must do; every other sample still validates; book-schema.md stays at or under 300 lines with its INDEX.
-- [ ] AC5 — *Error path:* book-schema-notes.md's broken books (not `examples`, whose samples must all be valid) include
+      *Met:* §Versioning: **2.0, major** (C21; lifts the 1.x fixed counts, retypes `mcqs`' items, new task kinds), the
+      upgrade's five rules, and the numbering with ADR 0014 (1.2 never issued; its `diagram` lands as 2.1, minor). The
+      six 1.x samples validate unchanged. book-schema.md 291 lines, INDEX of 11 unchanged.
+- [x] AC5 — *Error path:* book-schema-notes.md's broken books (not `examples`, whose samples must all be valid) include
       a document the new schema refuses (an exam-format item with no marks, or a worked example missing a part), and its
       validation run shows each refused; its must-fail case "chapter 1 has 4 MCQs", which passes once `minItems` 5 is
       gone, is replaced by a case the new schema refuses.
+      *Met:* 18 new must-fail cases on the 2.0 sample and 4 on the others, each refused, among them "a short-answer
+      item with no marks", "a numerical with no marks", "a section's worked example missing its Check", "a step's
+      worked example missing its Given"; "chapter 1 has 4 MCQs" moved to must-pass, replaced by "chapter 1's MCQs an
+      empty list". Each new refusal traced to its rule's schema path.
 
 ## Files to load
 
@@ -76,7 +92,16 @@ After this card the `book-model` planning card can copy one reviewed schema into
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (Schema card; ADR, module-map, cost and
+      prototype items n/a) on 2026-12-31, 0 items fixed: every new field typed (`$ref`, `type` or `const`), required
+      lists explicit; the seven samples validate, run with jsonschema 4.26.0 (book-schema-notes.md, output reproduced
+      by the documented command); §Versioning states 2.0's reliance, upgrade and ADR 0014 numbering. No accepted ADR
+      contradicted; ADR 0014 (proposed) not edited.
+- Residual risks for the reviewer: (1) ADR 0014's E14 prototype (`prototypes/drawn-diagrams/writer-strip.test.mjs`)
+  reads this schema; on 2.0 its tests 3, 6, 7 of 8 fail on `workedExamples` in the writer's clones, none on `diagram`
+  (recorded in §Versioning; its schema card re-bases them). (2) `board/todo/p6-f05-05-write-picture-book.md` loads
+  "book-schema.json lines 1-936"; the schema is now lines 1 to 1395. (3) The 2.0 sample's physics and wording are
+  this card's own, not checked by a teacher.
 
 ## Review
 

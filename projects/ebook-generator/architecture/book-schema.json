@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ebook-generator:schema:book:1",
+  "$id": "urn:ebook-generator:schema:book:2",
   "title": "Book",
-  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Schema 1.1, written by p4-02-book-schema and its m1 and m2, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
-  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/ExtrasMatchOrder and DisclaimerMatchesOrder, the rules between profile and the rest, and CourseIntrosFrom11, the rule between schemaVersion and the course chapters; (6) $defs/Version, provenance; (7) examples, six sample books at the end of the file: skip them unless you are testing.",
+  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Schema 2.0, written by p4-02-book-schema and its m1 and m2, 2026-12-24, and p4-book-schema-practice-fields (feature-05-practice AC32 to AC41), 2026-12-31. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
+  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras with the practice items (Mcq, AssertionReason, MarkedQna, Numerical, CaseBased, WorkedExample, Worksheet and WorksheetTask), and the image places, $defs/Image and $defs/Figure; (5) $defs/ExtrasMatchOrder, ExamFormatsMatchOrder (with the Records* tests) and DisclaimerMatchesOrder, the rules between profile and the rest, and CourseIntrosFrom11 and WorksheetTasksFrom20, the rules between schemaVersion and the content; (6) $defs/Version, provenance; (7) examples, seven sample books at the end of the file: skip them unless you are testing.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "bookId", "versions"],
   "properties": {
     "schemaVersion": {
       "type": "string",
-      "pattern": "^1\\.[0-9]+$",
-      "description": "Major.minor of this schema the document was written with. The newest 1.x schema accepts every 1.x document; an older schema may refuse a newer document's added fields, so always validate with the newest (book-schema.md, Versioning)."
+      "pattern": "^[12]\\.[0-9]+$",
+      "description": "Major.minor of the schema the book's first version was written with; never changed afterwards. The newest schema accepts every document of an older version; an older schema may refuse a newer document's fields, so always validate with the newest (book-schema.md, Versioning)."
     },
     "bookId": {"$ref": "#/$defs/Id"},
     "versions": {
@@ -21,7 +21,7 @@
       "description": "Oldest first. A version is never changed once made (feature-07 AC2, AC4)."
     }
   },
-  "allOf": [{"$ref": "#/$defs/CourseIntrosFrom11"}],
+  "allOf": [{"$ref": "#/$defs/CourseIntrosFrom11"}, {"$ref": "#/$defs/WorksheetTasksFrom20"}],
   "$defs": {
     "Id": {
       "type": "string",
@@ -105,6 +105,7 @@
           "then": {"properties": {"body": {"$ref": "#/$defs/PictureBody"}}}
         },
         {"$ref": "#/$defs/ExtrasMatchOrder"},
+        {"$ref": "#/$defs/ExamFormatsMatchOrder"},
         {"$ref": "#/$defs/DisclaimerMatchesOrder"}
       ]
     },
@@ -166,6 +167,29 @@
           "enum": ["medical", "general"],
           "description": "Reference / case book only: which seven headings its cases use (feature-05 AC13, D6)."
         },
+        "curriculum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["examFormats"],
+          "description": "Schema 2.0. Present exactly when the book is a curriculum book: a course / workbook ordered with a curriculum (feature-02 AC30; feature-05-practice AC33, AC41). Absent in every 1.x document, which reads as no curriculum.",
+          "properties": {
+            "examFormats": {
+              "type": "array",
+              "uniqueItems": true,
+              "maxItems": 7,
+              "items": {"$ref": "#/$defs/ExamFormat"},
+              "allOf": [
+                {"contains": {"properties": {"format": {"const": "mcq"}}}, "minContains": 0, "maxContains": 1},
+                {"contains": {"properties": {"format": {"const": "assertion-reason"}}}, "minContains": 0, "maxContains": 1},
+                {"contains": {"properties": {"format": {"const": "short-answer"}}}, "minContains": 0, "maxContains": 2},
+                {"contains": {"properties": {"format": {"const": "numerical"}}}, "minContains": 0, "maxContains": 1},
+                {"contains": {"properties": {"format": {"const": "case-based"}}}, "minContains": 0, "maxContains": 1},
+                {"contains": {"properties": {"format": {"const": "long-answer"}}}, "minContains": 0, "maxContains": 1}
+              ],
+              "description": "The exam formats the syllabus list records for the board's exam, of feature-05-practice's six, each with its marks (feature-02 AC41): at most one entry a format, but two for short answer, one a mark value (AC33). Empty when the list records none: the book then gets the practice of a book with no curriculum, no marks shown (AC35)."
+            }
+          }
+        },
         "topic": {
           "$ref": "#/$defs/Text",
           "minLength": 1,
@@ -197,6 +221,10 @@
           "if": {"properties": {"type": {"const": "reference-case-book"}}},
           "then": {"required": ["caseHeadingSet"]},
           "else": {"not": {"required": ["caseHeadingSet"]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "course-workbook"}}},
+          "else": {"not": {"required": ["curriculum"]}}
         },
         {
           "if": {"properties": {"type": {"const": "picture-book"}}},
@@ -374,12 +402,26 @@
       "type": "object",
       "additionalProperties": false,
       "required": [],
-      "description": "Only the extras ordered (profile.extrasOrdered), each in the fixed number (feature-05 AC18, AC19). An empty object when none was ordered. Each property is optional here; ExtrasMatchOrder requires each ordered extra and forbids each other one, in every chapter and in a picture book's Let's talk and play.",
+      "description": "Only the extras ordered (profile.extrasOrdered; feature-05 AC18). 3 tips, 1 worksheet and 4 checklist statements are fixed here (feature-05-practice AC32, AC37); how many MCQs, QnA and exam-format items a chapter holds is set per book by AC32 to AC34 from N, the chapter count and the exam formats, and checked by the validator (feature-04 AC8), not here. An empty object when none was ordered. Each property is optional here; ExtrasMatchOrder and ExamFormatsMatchOrder require each ordered extra and forbid each other one, in every chapter and in a picture book's Let's talk and play.",
       "properties": {
         "tips": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/Tip"}},
         "worksheet": {"$ref": "#/$defs/Worksheet"},
-        "mcqs": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/Mcq"}},
-        "qna": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/Qna"}},
+        "mcqs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"oneOf": [{"$ref": "#/$defs/Mcq"}, {"$ref": "#/$defs/AssertionReason"}]},
+          "description": "The MCQs, with a curriculum book's assertion-reason items numbered in among them under the one heading (feature-05-practice AC33). Count per book (AC32, AC33): the validator's."
+        },
+        "qna": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/Qna"},
+          "description": "Plain QnA: a book with no curriculum, or one whose list records none of the QnA place's four formats (feature-05-practice AC32, AC35). Count per book: the validator's."
+        },
+        "shortAnswers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/MarkedQna"}, "description": "Schema 2.0. A curriculum book's short-answer items, in the QnA place (feature-05-practice AC33)."},
+        "numericals": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Numerical"}, "description": "Schema 2.0. A curriculum book's numericals, absent in a chapter that teaches no formula (feature-05-practice AC33, AC34)."},
+        "caseBased": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/CaseBased"}, "description": "Schema 2.0. A curriculum book's case-based items (feature-05-practice AC33)."},
+        "longAnswers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/MarkedQna"}, "description": "Schema 2.0. A curriculum book's long-answer items (feature-05-practice AC33)."},
         "checklist": {
           "type": "array",
           "minItems": 4,
@@ -401,15 +443,18 @@
     "Worksheet": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["items"],
+      "required": [],
+      "description": "Exactly one of items (1.x: WorksheetItem, no answers) or tasks (2.0: 2 to 6 of feature-05-practice AC37's five kinds, each with its answer, AC38). WorksheetTasksFrom20 requires tasks in a document of schema 2.0 or later.",
       "properties": {
         "title": {"$ref": "#/$defs/Text", "description": "Optional; the template's word for a worksheet is always shown."},
         "instructions": {"$ref": "#/$defs/Text"},
-        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/WorksheetItem"}}
-      }
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/WorksheetItem"}},
+        "tasks": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"$ref": "#/$defs/WorksheetTask"}}
+      },
+      "oneOf": [{"required": ["items"]}, {"required": ["tasks"]}]
     },
     "WorksheetItem": {
-      "description": "write: a labelled blank to fill in; choose: tick one of the options; table: prefilled rows (\"\" for an empty cell) and blank rows; draw: a box to draw in.",
+      "description": "Schema 1.x worksheets (Worksheet.items), kept so every 1.x document stays valid; schema 2.0 worksheets hold WorksheetTask instead. write: a labelled blank to fill in; choose: tick one of the options; table: prefilled rows (\"\" for an empty cell) and blank rows; draw: a box to draw in.",
       "oneOf": [
         {
           "type": "object",
@@ -449,6 +494,79 @@
         }
       ]
     },
+    "WorksheetTask": {
+      "description": "Schema 2.0: one of feature-05-practice AC37's five kinds, each with room to write or draw in (layout's) and its answer, printed only in the answer key (AC38). table: complete a table (\"\" marks a cell to fill; answer is the completed rows); blanks: fill the blank in each sentence (the text before and after it, and the word or words that fill it); match: match two lists (answer gives, for each left entry in order, the index of its right entry); graph: plot a graph from given values (answer names what a correct graph shows); draw: draw a diagram the chapter teaches (answer names what a correct drawing shows). No kind holds a field for the reader's name, date, class or roll number (AC37).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "columns", "rows", "answer"],
+          "properties": {
+            "kind": {"const": "table"},
+            "label": {"$ref": "#/$defs/Text"},
+            "columns": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/Text"}},
+            "rows": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/Text"}}},
+            "answer": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/Text"}}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "sentences"],
+          "properties": {
+            "kind": {"const": "blanks"},
+            "label": {"$ref": "#/$defs/Text"},
+            "sentences": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["before", "after", "answer"],
+                "properties": {"before": {"$ref": "#/$defs/Text"}, "after": {"$ref": "#/$defs/Text"}, "answer": {"$ref": "#/$defs/Text"}}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "left", "right", "answer"],
+          "properties": {
+            "kind": {"const": "match"},
+            "label": {"$ref": "#/$defs/Text"},
+            "left": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/Text"}},
+            "right": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/Text"}},
+            "answer": {"type": "array", "minItems": 2, "maxItems": 8, "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 7}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "xAxis", "yAxis", "values", "answer"],
+          "properties": {
+            "kind": {"const": "graph"},
+            "label": {"$ref": "#/$defs/Text"},
+            "xAxis": {"$ref": "#/$defs/Text", "description": "The quantity on the x axis, with its unit."},
+            "yAxis": {"$ref": "#/$defs/Text", "description": "The quantity on the y axis, with its unit."},
+            "values": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 20,
+              "items": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+            },
+            "answer": {"$ref": "#/$defs/Text"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "answer"],
+          "properties": {"kind": {"const": "draw"}, "label": {"$ref": "#/$defs/Text"}, "answer": {"$ref": "#/$defs/Text"}}
+        }
+      ]
+    },
     "Mcq": {
       "type": "object",
       "additionalProperties": false,
@@ -462,12 +580,32 @@
           "maximum": 3,
           "description": "Index of the option marked correct, below the number of options; null only after a user's edit saved past the warning (feature-07 AC13; feature-04 AC10 fails it otherwise). Printed only in the answer key (feature-05 AC20)."
         },
-        "explanation": {"$ref": "#/$defs/Text", "description": "Optional line shown with the answer in the answer key."}
+        "explanation": {"$ref": "#/$defs/Text", "description": "Optional line shown with the answer in the answer key."},
+        "marks": {"$ref": "#/$defs/Marks", "description": "Schema 2.0. Present exactly when the book's curriculum records the MCQ format (ExamFormatsMatchOrder; feature-05-practice AC33, AC35)."}
       },
       "allOf": [
         {"if": {"properties": {"options": {"maxItems": 2}}}, "then": {"properties": {"answer": {"maximum": 1}}}},
         {"if": {"properties": {"options": {"maxItems": 3}}}, "then": {"properties": {"answer": {"maximum": 2}}}}
       ]
+    },
+    "AssertionReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "assertion", "reason", "answer", "marks"],
+      "description": "Schema 2.0. A curriculum book's assertion-reason item, numbered among the MCQs (feature-05-practice AC33). Its four choices are the template's fixed words, in the book language (languages), so none is stored.",
+      "properties": {
+        "kind": {"const": "assertion-reason"},
+        "assertion": {"$ref": "#/$defs/Text"},
+        "reason": {"$ref": "#/$defs/Text"},
+        "answer": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Index of the one choice marked correct, of the four; null only after a user's edit saved past the warning, as an MCQ's (feature-07 AC13). Printed only in the answer key (AC38)."
+        },
+        "explanation": {"$ref": "#/$defs/Text", "description": "Optional line shown with the answer in the answer key."},
+        "marks": {"$ref": "#/$defs/Marks"}
+      }
     },
     "Qna": {
       "type": "object",
@@ -476,6 +614,78 @@
       "properties": {
         "question": {"$ref": "#/$defs/Text"},
         "modelAnswer": {"$ref": "#/$defs/Text", "description": "Printed only in the answer key (feature-05 AC20)."}
+      }
+    },
+    "MarkedQna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "modelAnswer", "marks"],
+      "description": "Schema 2.0. A short-answer or long-answer item with its marks (feature-05-practice AC33). Its model answer is not a number alone: that item is a numerical (AC34; the validator's check).",
+      "properties": {
+        "question": {"$ref": "#/$defs/Text"},
+        "modelAnswer": {"$ref": "#/$defs/Text", "description": "Printed only in the answer key (AC38)."},
+        "marks": {"$ref": "#/$defs/Marks"}
+      }
+    },
+    "Numerical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "modelAnswer", "marks"],
+      "description": "Schema 2.0. A curriculum book's numerical: its model answer is a number, with its unit if it has one, set out in the five parts of a worked example (feature-05-practice AC34, AC36, AC38).",
+      "properties": {
+        "question": {"$ref": "#/$defs/Text"},
+        "modelAnswer": {"$ref": "#/$defs/WorkedExample", "description": "Printed only in the answer key (AC38)."},
+        "marks": {"$ref": "#/$defs/Marks"}
+      }
+    },
+    "CaseBased": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passage", "questions", "marks"],
+      "description": "Schema 2.0. A passage on the chapter's topic followed by 2 to 4 questions on it, each with its answer (feature-05-practice AC33, AC38). The marks are the whole item's, as the list records them.",
+      "properties": {
+        "passage": {"$ref": "#/$defs/Paragraphs"},
+        "questions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["question", "answer"],
+            "properties": {"question": {"$ref": "#/$defs/Text"}, "answer": {"$ref": "#/$defs/Text", "description": "Printed only in the answer key (AC38)."}}
+          }
+        },
+        "marks": {"$ref": "#/$defs/Marks"}
+      }
+    },
+    "WorkedExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["given", "formula", "substitution", "answer", "check"],
+      "description": "Schema 2.0. A worked example in feature-05-practice AC36's five parts, laid out under the template's labels in this order: Given, Formula, Substitution, Answer, Check. Also a numerical's model answer (AC34). Separate fields so that feature-04-book-wide AC34's solver can compute substitution without an AI and compare it with answer.",
+      "properties": {
+        "given": {"$ref": "#/$defs/Lines", "description": "Each known value with its unit, and what is asked."},
+        "formula": {"$ref": "#/$defs/Text", "description": "The formula used, as the section states it."},
+        "substitution": {"$ref": "#/$defs/Text", "description": "The formula with the given values in, as one arithmetic expression."},
+        "answer": {"$ref": "#/$defs/Text", "description": "A number, with its unit if it has one, at the significant figures of the given values."},
+        "check": {"$ref": "#/$defs/Text", "description": "The answer's unit worked from the formula's units, the answer put back into the formula, or an estimate."}
+      }
+    },
+    "Marks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Schema 2.0. An exam-format item's marks, as the book's syllabus list records them for its format (feature-05-practice AC33); that they match profile.curriculum is the validator's check (feature-04 AC8, AC41)."
+    },
+    "ExamFormat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "marks"],
+      "description": "Schema 2.0. One exam format the syllabus list records, with its marks (feature-05-practice AC33; feature-02 AC41).",
+      "properties": {
+        "format": {"type": "string", "enum": ["mcq", "assertion-reason", "short-answer", "numerical", "case-based", "long-answer"]},
+        "marks": {"$ref": "#/$defs/Marks"}
       }
     },
     "Callout": {
@@ -516,7 +726,13 @@
                     "heading": {"$ref": "#/$defs/Text"},
                     "paragraphs": {"$ref": "#/$defs/Paragraphs"},
                     "figure": {"$ref": "#/$defs/OptionalPlace"},
-                    "callouts": {"type": "array", "items": {"$ref": "#/$defs/Callout"}, "description": "Fixed in number by a user's edit (owner D-Q4)."}
+                    "callouts": {"type": "array", "items": {"$ref": "#/$defs/Callout"}, "description": "Fixed in number by a user's edit (owner D-Q4)."},
+                    "workedExamples": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {"$ref": "#/$defs/WorkedExample"},
+                      "description": "Schema 2.0. Absent when the section teaches no formula; at least one when it does, each headed \"Worked example\" (feature-05-practice AC36; the validator's check, feature-04 AC9). Fixed in number by a user's edit, as callouts are (C22)."
+                    }
                   }
                 }
               },
@@ -627,7 +843,13 @@
                   "properties": {
                     "title": {"$ref": "#/$defs/Text"},
                     "text": {"$ref": "#/$defs/Paragraphs"},
-                    "figure": {"$ref": "#/$defs/OptionalPlace"}
+                    "figure": {"$ref": "#/$defs/OptionalPlace"},
+                    "workedExamples": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {"$ref": "#/$defs/WorkedExample"},
+                      "description": "Schema 2.0. As a course section's: absent when the step teaches no formula (feature-05-practice AC36)."
+                    }
                   }
                 }
               },
@@ -680,7 +902,7 @@
       }
     },
     "ExtrasMatchOrder": {
-      "description": "Every chapter's extras, or a picture book's Let's talk and play, hold exactly the extras profile.extrasOrdered names (feature-05 AC17, AC18; feature-04 AC8); Let's talk and play is null exactly when none was ordered.",
+      "description": "Every chapter's extras, or a picture book's Let's talk and play, hold exactly the extras profile.extrasOrdered names (feature-05 AC17, AC18; feature-04 AC8); Let's talk and play is null exactly when none was ordered. With QnA ordered, plain qna is there unless the book's curriculum records one of the QnA place's four formats, whose items then stand in its place (feature-05-practice AC33, AC35; ExamFormatsMatchOrder).",
       "allOf": [
         {
           "if": {"properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"tips": {"const": true}}}}}}},
@@ -754,7 +976,7 @@
           }
         },
         {
-          "if": {"properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"qna": {"const": true}}}}}}},
+          "if": {"allOf": [{"$ref": "#/$defs/OrderedQna"}, {"not": {"$ref": "#/$defs/RecordsAQnaFormat"}}]},
           "then": {
             "properties": {
               "body": {
@@ -859,6 +1081,219 @@
         }
       ]
     },
+    "ExamFormatsMatchOrder": {
+      "description": "Schema 2.0. A chapter holds an exam format's items only when its book's curriculum records that format (feature-05-practice AC33, AC41): short-answer, case-based and long-answer items, in the QnA place, exactly when QnA is ordered and the format is recorded; numericals only then, and none in a chapter teaching no formula (AC34, the validator's check); assertion-reason items among the MCQs only when recorded; and a plain MCQ carries marks exactly when the MCQ format is recorded (AC35). Whether every item's marks are its format's is the validator's check (feature-04 AC8).",
+      "allOf": [
+        {
+          "if": {"allOf": [{"$ref": "#/$defs/OrderedQna"}, {"$ref": "#/$defs/RecordsShortAnswer"}]},
+          "then": {
+            "properties": {
+              "body": {"properties": {"chapters": {"items": {"properties": {"extras": {"required": ["shortAnswers"]}}}}}}
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"shortAnswers": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"shortAnswers": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"allOf": [{"$ref": "#/$defs/OrderedQna"}, {"$ref": "#/$defs/RecordsCaseBased"}]},
+          "then": {
+            "properties": {"body": {"properties": {"chapters": {"items": {"properties": {"extras": {"required": ["caseBased"]}}}}}}}
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"caseBased": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"caseBased": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"allOf": [{"$ref": "#/$defs/OrderedQna"}, {"$ref": "#/$defs/RecordsLongAnswer"}]},
+          "then": {
+            "properties": {
+              "body": {"properties": {"chapters": {"items": {"properties": {"extras": {"required": ["longAnswers"]}}}}}}
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"longAnswers": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"longAnswers": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"allOf": [{"$ref": "#/$defs/OrderedQna"}, {"$ref": "#/$defs/RecordsNumerical"}]},
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"numericals": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"numericals": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"$ref": "#/$defs/RecordsAssertionReason"},
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {
+                    "items": {"properties": {"extras": {"properties": {"mcqs": {"items": {"not": {"required": ["kind"]}}}}}}}
+                  },
+                  "letsTalkAndPlay": {"properties": {"mcqs": {"items": {"not": {"required": ["kind"]}}}}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"$ref": "#/$defs/RecordsMcq"},
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {
+                    "items": {
+                      "properties": {
+                        "extras": {
+                          "properties": {
+                            "mcqs": {"items": {"if": {"not": {"required": ["kind"]}}, "then": {"required": ["marks"]}}}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "letsTalkAndPlay": {
+                    "properties": {"mcqs": {"items": {"if": {"not": {"required": ["kind"]}}, "then": {"required": ["marks"]}}}}
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {
+                    "items": {
+                      "properties": {
+                        "extras": {
+                          "properties": {
+                            "mcqs": {
+                              "items": {"if": {"not": {"required": ["kind"]}}, "then": {"not": {"required": ["marks"]}}}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "letsTalkAndPlay": {
+                    "properties": {
+                      "mcqs": {"items": {"if": {"not": {"required": ["kind"]}}, "then": {"not": {"required": ["marks"]}}}}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RecordsMcq": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the mcq format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {"curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "mcq"}}}}}}}
+        }
+      }
+    },
+    "RecordsAssertionReason": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the assertion-reason format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {
+            "curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "assertion-reason"}}}}}}
+          }
+        }
+      }
+    },
+    "RecordsShortAnswer": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the short-answer format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {
+            "curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "short-answer"}}}}}}
+          }
+        }
+      }
+    },
+    "RecordsNumerical": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the numerical format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {
+            "curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "numerical"}}}}}}
+          }
+        }
+      }
+    },
+    "RecordsCaseBased": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the case-based format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {
+            "curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "case-based"}}}}}}
+          }
+        }
+      }
+    },
+    "RecordsLongAnswer": {
+      "description": "Schema 2.0. True of a BookContent whose profile.curriculum records the long-answer format.",
+      "properties": {
+        "profile": {
+          "required": ["curriculum"],
+          "properties": {
+            "curriculum": {"properties": {"examFormats": {"contains": {"properties": {"format": {"const": "long-answer"}}}}}}
+          }
+        }
+      }
+    },
+    "RecordsAQnaFormat": {
+      "description": "Schema 2.0. True when the curriculum records any of the QnA place's four formats (feature-05-practice AC33, AC35).",
+      "anyOf": [
+        {"$ref": "#/$defs/RecordsShortAnswer"},
+        {"$ref": "#/$defs/RecordsNumerical"},
+        {"$ref": "#/$defs/RecordsCaseBased"},
+        {"$ref": "#/$defs/RecordsLongAnswer"}
+      ]
+    },
+    "OrderedQna": {
+      "description": "True of a BookContent whose order asked for QnA.",
+      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"qna": {"const": true}}}}}}
+    },
     "DisclaimerMatchesOrder": {
       "description": "A ticked book carries the page, added for the tick; an unticked one carries it only when the AI judge added it; a book confirmed not sensitive carries none; the page has a wording for each kind the topic check found (feature-02 AC12; feature-04 AC23-AC26; feature-07 AC20).",
       "allOf": [
@@ -926,6 +1361,30 @@
                 "content": {
                   "if": {"properties": {"profile": {"properties": {"type": {"const": "course-workbook"}}}}},
                   "then": {"properties": {"body": {"properties": {"chapters": {"items": {"required": ["intro"]}}}}}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "WorksheetTasksFrom20": {
+      "description": "Schema 2.0. Applied at the root, as CourseIntrosFrom11 is: in a document of schema 2.x, every worksheet holds tasks (feature-05-practice AC37's kinds, each with its answer, AC38), not 1.x items. A 1.x document, whose first version was written before 2.0, keeps its items; a version added to it later may hold either.",
+      "if": {"properties": {"schemaVersion": {"pattern": "^2\\."}}},
+      "then": {
+        "properties": {
+          "versions": {
+            "items": {
+              "properties": {
+                "content": {
+                  "properties": {
+                    "body": {
+                      "properties": {
+                        "chapters": {"items": {"properties": {"extras": {"properties": {"worksheet": {"required": ["tasks"]}}}}}},
+                        "letsTalkAndPlay": {"properties": {"worksheet": {"required": ["tasks"]}}}
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1395,6 +1854,256 @@
                 }
               ],
               "letsTalkAndPlay": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "bookId": "sample-course-curriculum-en",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-31T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "course-workbook",
+              "language": {"code": "en", "script": "Latn", "direction": "ltr"},
+              "pagesOrdered": 62,
+              "tier": "standard",
+              "readerLevel": "teen",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
+              "curriculum": {
+                "examFormats": [
+                  {"format": "mcq", "marks": 1},
+                  {"format": "assertion-reason", "marks": 1},
+                  {"format": "short-answer", "marks": 2},
+                  {"format": "short-answer", "marks": 3},
+                  {"format": "numerical", "marks": 3},
+                  {"format": "case-based", "marks": 4},
+                  {"format": "long-answer", "marks": 5}
+                ]
+              },
+              "topic": "Class 10 Science: light, reflection by spherical mirrors",
+              "orderedAt": "2026-12-31T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
+            },
+            "cover": {
+              "title": "Light: Reflection by Mirrors",
+              "subtitle": "A Class 10 Science workbook",
+              "author": "Ritu Sharma",
+              "image": {"asset": "img-cur-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "Curved mirrors are in torches, cars and a dentist's hand. This workbook shows how they form images and how one formula finds where each image is.",
+                "Every formula is set out in a worked example, step by step, and every chapter ends with questions in the formats of the board exam, each with its marks.",
+                "The answers, with every numerical worked in full, are collected in a key at the back."
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "chapters": [
+                {
+                  "title": "Reflection by Spherical Mirrors",
+                  "intro": "See how curved mirrors form images, and use one formula to find where the image is.",
+                  "openerImage": {"asset": "img-cur-ch1-opener", "source": "generated"},
+                  "sections": [
+                    {
+                      "heading": "Spherical mirrors and their parts",
+                      "paragraphs": [
+                        "A spherical mirror is part of a hollow sphere. If its reflecting surface curves inwards it is a concave mirror; if it curves outwards it is a convex mirror.",
+                        "The centre of the mirror's surface is its pole, P. The centre of the sphere it is cut from is its centre of curvature, C. The principal focus, F, lies halfway between them, so the focal length is half the radius of curvature."
+                      ],
+                      "figure": null,
+                      "callouts": [
+                        {
+                          "kind": "key-point",
+                          "text": "Measure every distance from the pole. Distances in the direction of the incident light are positive; against it, negative."
+                        }
+                      ]
+                    },
+                    {
+                      "heading": "The mirror formula",
+                      "paragraphs": [
+                        "The object distance u, the image distance v and the focal length f of a spherical mirror are related by the mirror formula, 1/v + 1/u = 1/f.",
+                        "Put each value in with its sign. A negative v means a real image in front of the mirror; a positive v means a virtual image behind it."
+                      ],
+                      "figure": {
+                        "image": {"asset": "img-cur-ch1-2", "source": "generated"},
+                        "caption": "An object 30 cm in front of a concave mirror of focal length 20 cm forms a real image 60 cm in front of it."
+                      },
+                      "callouts": [],
+                      "workedExamples": [
+                        {
+                          "given": [
+                            "u = -30 cm (object in front of a concave mirror)",
+                            "f = -20 cm",
+                            "Find v, the image distance."
+                          ],
+                          "formula": "1/v + 1/u = 1/f",
+                          "substitution": "1 / (1/(-20) - 1/(-30))",
+                          "answer": "v = -60 cm",
+                          "check": "1/(-60) + 1/(-30) = -1/20 = 1/f"
+                        }
+                      ]
+                    }
+                  ],
+                  "summary": [
+                    "Concave mirrors curve inwards and convex mirrors outwards. The mirror formula, 1/v + 1/u = 1/f, with every distance signed from the pole, gives the position of the image."
+                  ],
+                  "extras": {
+                    "tips": [
+                      {"text": "Write the sign of every distance before you put it into the formula."},
+                      {"text": "Draw a quick ray diagram to check whether the image should be real or virtual."},
+                      {
+                        "text": "Learn the focal length as half the radius of curvature; many questions start from it."
+                      }
+                    ],
+                    "worksheet": {
+                      "title": "Images in curved mirrors",
+                      "instructions": "Answer each task in the space given.",
+                      "tasks": [
+                        {
+                          "kind": "table",
+                          "label": "Complete the table for an object in front of a concave mirror.",
+                          "columns": ["Position of object", "Position of image", "Nature of image"],
+                          "rows": [["Beyond C", "", ""], ["At C", "", ""], ["Between P and F", "", ""]],
+                          "answer": [
+                            ["Beyond C", "Between F and C", "Real, inverted, diminished"],
+                            ["At C", "At C", "Real, inverted, same size"],
+                            ["Between P and F", "Behind the mirror", "Virtual, erect, enlarged"]
+                          ]
+                        },
+                        {
+                          "kind": "blanks",
+                          "label": "Fill in the blanks.",
+                          "sentences": [
+                            {
+                              "before": "The focal length of a spherical mirror is ",
+                              "after": " its radius of curvature.",
+                              "answer": "half"
+                            },
+                            {
+                              "before": "A mirror whose reflecting surface curves outwards is a ",
+                              "after": " mirror.",
+                              "answer": "convex"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "match",
+                          "label": "Match each mirror with its use.",
+                          "left": ["Concave mirror", "Convex mirror", "Plane mirror"],
+                          "right": ["Rear-view mirror of a car", "Reflector of a torch", "Looking glass on a wall"],
+                          "answer": [1, 0, 2]
+                        },
+                        {
+                          "kind": "graph",
+                          "label": "Plot the image distance against the object distance for a concave mirror of focal length 10 cm.",
+                          "xAxis": "Object distance (cm)",
+                          "yAxis": "Image distance (cm)",
+                          "values": [
+                            {"x": 15, "y": 30},
+                            {"x": 20, "y": 20},
+                            {"x": 30, "y": 15},
+                            {"x": 40, "y": 13.3},
+                            {"x": 60, "y": 12}
+                          ],
+                          "answer": "A curve falling from (15, 30) through (20, 20), where object and image are both at C, and flattening towards an image distance of 10 cm, the focal length, which it never goes below."
+                        },
+                        {
+                          "kind": "draw",
+                          "label": "Draw the ray diagram for an object placed between F and C of a concave mirror.",
+                          "answer": "Two rays from the top of the object: one parallel to the principal axis, reflected through F, and one through F, reflected parallel to the axis. They meet beyond C, where the image is real, inverted and enlarged."
+                        }
+                      ]
+                    },
+                    "mcqs": [
+                      {
+                        "question": "A concave mirror has a radius of curvature of 24 cm. What is its focal length?",
+                        "options": ["12 cm", "24 cm", "48 cm", "6 cm"],
+                        "answer": 0,
+                        "marks": 1
+                      },
+                      {
+                        "kind": "assertion-reason",
+                        "assertion": "A concave mirror can form a virtual image.",
+                        "reason": "An object placed between the pole and the principal focus of a concave mirror forms an image that is virtual, erect and enlarged.",
+                        "answer": 0,
+                        "marks": 1
+                      }
+                    ],
+                    "shortAnswers": [
+                      {
+                        "question": "State two uses of a concave mirror.",
+                        "modelAnswer": "As a shaving mirror, to see an enlarged image of the face; and as the reflector of a torch or headlight, to send the light out in a strong parallel beam.",
+                        "marks": 2
+                      },
+                      {
+                        "question": "Why is a convex mirror used as a rear-view mirror in vehicles? Give two reasons.",
+                        "modelAnswer": "It always forms an erect image, though a smaller one; and because it curves outwards it has a wider field of view, so the driver sees more of the road behind.",
+                        "marks": 3
+                      }
+                    ],
+                    "numericals": [
+                      {
+                        "question": "An object is placed 10 cm in front of a convex mirror of focal length 15 cm. Find the position of the image.",
+                        "modelAnswer": {
+                          "given": [
+                            "u = -10 cm (object in front of a convex mirror)",
+                            "f = +15 cm",
+                            "Find v, the image distance."
+                          ],
+                          "formula": "1/v + 1/u = 1/f",
+                          "substitution": "1 / (1/15 - 1/(-10))",
+                          "answer": "v = +6 cm",
+                          "check": "1/6 + 1/(-10) = 1/15 = 1/f; v is positive, so the image is behind the mirror and virtual"
+                        },
+                        "marks": 3
+                      }
+                    ],
+                    "caseBased": [
+                      {
+                        "passage": [
+                          "A dentist holds a small mirror on a thin handle close to a patient's tooth. In the mirror the tooth looks larger, the right way up, and the dentist can see the back of it clearly.",
+                          "The mirror is concave, and the dentist keeps the tooth closer to it than its principal focus."
+                        ],
+                        "questions": [
+                          {
+                            "question": "What kind of image does the dentist see?",
+                            "answer": "A virtual, erect and enlarged image."
+                          },
+                          {
+                            "question": "Why must the tooth be closer to the mirror than its principal focus?",
+                            "answer": "Only an object between the pole and the principal focus of a concave mirror forms a virtual, erect and enlarged image."
+                          }
+                        ],
+                        "marks": 4
+                      }
+                    ],
+                    "longAnswers": [
+                      {
+                        "question": "Describe how the image formed by a concave mirror changes as an object is moved from far away towards the mirror.",
+                        "modelAnswer": "Far away, the image is at F, real, inverted and very small. As the object comes towards C, the image moves from F towards C and grows, still real and inverted. With the object at C the image is at C and the same size. Between C and F the image lies beyond C, real, inverted and enlarged. At F the rays leave parallel and the image is at infinity. Between F and the pole the image is behind the mirror, virtual, erect and enlarged.",
+                        "marks": 5
+                      }
+                    ],
+                    "checklist": [
+                      "I can name the parts of a spherical mirror.",
+                      "I can say whether a mirror forms a real or a virtual image.",
+                      "I can use the mirror formula with the sign convention.",
+                      "I can draw a ray diagram for a concave mirror."
+                    ]
+                  }
+                }
+              ]
             }
           }
         }
