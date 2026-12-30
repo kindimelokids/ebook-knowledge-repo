@@ -131,8 +131,9 @@ Found, and not added, with why:
       items that apply: tests before the change, only declared modules) on 2026-12-31, 1 item fixed (the card's class
       table named an `actions.ts` payment start that is not there; reworded to the local-mode no-payment path).
 - Tests first: `c7c29bf8` (self-tests only) before `0ad842f5` (the script and the two documents).
-  Red, at `c7c29bf8` with the old script: `/bin/bash factory/scripts/tests/pre-review.sh` → 234 ok, **86 failure(s)**, every
-  one a new `f1` check (AC1 2, AC2 72: 24 words in a title, a module and a path; AC3/AC4 12). The AC5 document checks, run by hand on the documents at `c7c29bf8`, print `missing: orders` and exit 1.
+  Red, at `c7c29bf8` with the old script: `/bin/bash factory/scripts/tests/pre-review.sh` → 232 ok, **88 failure(s)**, every
+  one a new `f1` check (AC1 2, AC2 72: 24 words in a title, a module and a path; AC3/AC4 12; AC5 2: the documents at `c7c29bf8` print `missing: orders`).
+  (Corrected in round 1, Low 6: the card first said 234 ok and 86, from a run that read the documents while they were being edited.)
   Green, at `0ad842f5`: 320 ok, **0 failure(s)**, exit 0.
 - AC1 on the real cards, a scratch clone of ebook-app `master` with a 6-line change to `src/modules/orders/orders.ts` and
   `src/app/new/actions.ts`: `pre-review.sh p6-f02-09-price-shown-and-held` → `REVIEW full (effort xhigh): money or
@@ -145,11 +146,46 @@ Found, and not added, with why:
   chain (0), dry-run (0 unexpected), fold-scope (0), gate-records, known-issues-rule, merge-card (0), pending-rule,
   pre-review (320 ok, 0 failures), session-identity (0), worktree-base (0).
 
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `tests/pre-review.sh:563` the p6-f02-09 case, `:565` a p6-f02-10 title; by hand on the real cards (above): both `REVIEW full (effort xhigh)` | yes |
+  | AC2 | `pre-review.sh:242` (`XHIGH_RE`); `tests/pre-review.sh:78` (`MONEY_WORDS`, 24 words) at `:572` title, `:574` module, `:580` changed path; `₹` in a path needs `pre-review.sh:78` (`core.quotepath=off`) | yes |
+  | AC3 | `pre-review.sh:245` (`XHIGH_MODULES_RE`); `tests/pre-review.sh:586` orders, `:590` src/app/new, one line, a title of no listed word | yes |
+  | AC4 | §The class search; `tests/pre-review.sh:597` the 10 modules at xhigh; `:605` six near titles (`:82`) light; `:610`, `:614` catalogue and generation light | yes |
+  | AC5 | `review-loop.md` §Review depth, `reviewer-code.md` §Review depth; `tests/pre-review.sh:617` names the list, `:620` at most 300 lines; every file in `factory/scripts/tests/` exits 0 (above) | yes |
+
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-67-faster-card-cycle`
-- Round 2: pending — fresh
+- Round 1 (2026-12-31, a `reviewer-code` that graded neither round of `p0f-67-faster-card-cycle`):
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/review-loop.md:113, factory/agents/reviewer-code.md:44-45 | Both documents now say billing and payments are always full "at `high`". The script never prints `high` for them: `XHIGH_RE` matches the words `billing` and `payment(s)` in the path, and that check runs before `FULL_MODULES_RE`. | A one-line change to `src/modules/billing/x.ts` prints `REVIEW full (effort xhigh): money or deletion: ...`. Someone who sets the effort from the document starts the reviewer at `high`, under what the script asks for. |
+| 2 | Medium | projects/ebook-generator/board/review/p0f-67-faster-card-cycle.f1-money-words.md §Pre-flight | `review-loop.md` §Pre-flight requires an AC-to-evidence table (`\| AC \| Evidence \| Met? \|`). The card has none; the evidence is written as prose. | The reviewer has to search the prose for each criterion's evidence, which is the cost the table exists to remove. No defect in the output. |
+| 3 | Low | factory/scripts/pre-review.sh:242 (`XHIGH_RE`) | Words that still give a light review: `buyer(s)`, `payer`, `prepaid`, `repaid`, `refundable`, `debit`, `checkout`, `purchase`, `balance`, `spend`, `dollar`, `paise`. Most of these sit inside modules that are now always full (`ledger`, `catalog`, `billing`), so I found no real card that gets a light review because of it. | `p6-f12-09-hindi-end-to-end` ("signed-in buyer"; it pays through the fake provider) is light, because neither "buyer" nor "signed-in" is matched. Its own card asks for a `high` reviewer, so the effort rule ("that effort or more") still covers it. |
+| 4 | Low | factory/scripts/pre-review.sh:242 | False positives on the real board, out of 212 app cards: 2. `p6-f03-01-write-course-book.m2-gathered` ("quoted english...", a writer language check) and `p6-f12-04-theme-fonts-draw-every-character` (₹ as a glyph) go from light to full xhigh. | Two routine cards get a full xhigh review: extra cost only, never less review. The move of order-form cards (author name, topic refusal) to xhigh comes from the orders/new modules, as AC3 asks, and is not counted here. |
+| 5 | Low | factory/scripts/tests/pre-review.sh (~l.609, "the languages catalogue is not the catalog module"; `MONEY_WORDS` ~l.77) | Two mutants of the 12 survive. (a) Changing `catalog` to `catalog[a-z]*` in `XHIGH_MODULES_RE`: the test uses `src/modules/languages/catalogue`, which the `src/modules/` anchor already rules out, so the boundary the test is named for is not pinned. (b) Removing `credited` from `XHIGH_RE`: no test uses that word. | A later change that loosens `catalog` or drops `credited` passes every self-test. Today neither changes any real tier: there is no `src/modules/catalogue`, and no card title uses "credited". |
+| 6 | Low | card §Pre-flight "Red" line | It says "234 ok, 86 failure(s)" for the self-tests at `c7c29bf8`, with the 2 AC5 checks run by hand. Running the suite at `c7c29bf8` gives 232 ok and 88 failures, because the suite includes the 2 AC5 document checks. | The number on the card is not what the command prints. Every one of the 88 is a new `f1` check, so the claim that the tests were written first and failed still holds. |
+
+Notes:
+- tests/pre-review.sh at b28876df: 320 ok, 0 failures; at c7c29bf8, 88 failures, all new f1 checks. any-tool, known-issues-rule, fold-scope, gate-records and pending-rule exit 0.
+- AC1 on real cards: p6-f02-09 and p6-f02-10 print `REVIEW full (effort xhigh)`; the old script printed light for p6-f02-09.
+- Mutants: 12 run, 10 killed; survivors in row 5.
+- `core.quotepath=off` is right and needed.
+- Class-search citations match ebook-app ed5970b; exclusions hold.
+- Documents at most 300 lines (300 and 175); headings and INDEX unchanged.
+````
+
+- Round 2: not needed (round 1 PASS).
+- Folded under a coordinator exception to rule 6 (2026-12-31), no script changed: **M1**, `review-loop.md` §Review depth and
+  `reviewer-code.md` §Review depth now say billing and payments review at `xhigh` (their path words are money words), and
+  `high` holds admin, accounts, auth, `src/app/api`; **M2**, the AC table in §Pre-flight; **L6**, the red count is 232 ok, 88 failures.
+- Filed: Lows 3, 4 and 5, verbatim, as `p0f-67-faster-card-cycle.m7-money-word-edges` (todo).
+- Closure: Passed (round 1 `VERDICT: PASS`, 2 Mediums, 4 Lows), 2026-12-31. M1, M2 and L6 folded (coordinator exception to rule 6); L3-L5 to `p0f-67-faster-card-cycle.m7-money-word-edges`. Knowledge-repo card: no app merge.
 
 ## Handoff log
 
@@ -157,3 +193,4 @@ Found, and not added, with why:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: self-tests first (`c7c29bf8`, 86 red), then the money words, `XHIGH_MODULES_RE` and the two documents (`0ad842f5`, 320 green); class search recorded; to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). money words and money/deletion modules give full xhigh; 320 self-tests green
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS; M1, M2, L6 folded; L3-L5 filed as `p0f-67-faster-card-cycle.m7-money-word-edges`; closing.
