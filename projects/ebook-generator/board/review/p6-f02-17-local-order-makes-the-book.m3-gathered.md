@@ -105,7 +105,6 @@ Notes:
 
 - Low 1 (module-map drift) is carried by `p6-f03-04-compose-course-book.m2-module-map-row` (its AC2).
 
-- Round 1: pending
 
 ## Handoff log
 
