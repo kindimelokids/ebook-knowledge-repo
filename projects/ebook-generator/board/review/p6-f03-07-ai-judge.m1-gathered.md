@@ -4,7 +4,7 @@ title: "AI judge follow-ups: the retry prompt keeps the chapter and the reason, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text, ebook-app/test/validator.test.ts, ebook-app/test/ai-text.test.ts]
 depends_on: [p6-f03-07-ai-judge]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-30T14:32:37+0530
 branch: card/p6-f03-07-ai-judge.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-07-ai-judge.m1-gathered — AI judge follow-ups
@@ -96,3 +98,4 @@ The code was already right, so the new tests pass at once; failing-first is show
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: AC3-AC4 added from `p6-f03-07-ai-judge` round 2 (PASS), Lows 1 and 2, word for word.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: AC1-AC4 done as tests only (no `src/` change needed; the judge code was already right). Mutants applied and killed as listed in Pre-flight. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
