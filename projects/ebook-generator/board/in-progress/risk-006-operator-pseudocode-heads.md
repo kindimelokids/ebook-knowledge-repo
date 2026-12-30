@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ severity: High
 parent: p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads
 source: review of p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads round 2, 2026-12-30 — accepted at the decomposition limit
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-30T19:23:29+0530
+branch: card/risk-006-operator-pseudocode-heads
 ---
 
 # risk-006-operator-pseudocode-heads — accepted limitation: operator-pseudocode-heads
@@ -87,3 +87,4 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filed by split.sh --accept from p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads at depth 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: finding verbatim, reproduction, cost, fix direction (coordinator, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`; it merges the chain when it passes.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
