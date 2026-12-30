@@ -74,7 +74,28 @@ Add a GitHub Actions workflow to `ebook-app`, which is at `git@github.com:kindim
 
 ## Pre-flight
 
-(implementer fills in: AC → evidence → run URL)
+App branch `card/p0f-66-github-test-runners`, head `6661042`. Run: https://github.com/kindimelokids/ebook-app/actions/runs/52744632622 — **completed, success**, 7 min 14 s (11:54:44Z to 12:01:58Z).
+
+| AC | Evidence |
+|---|---|
+| AC1 | `.github/workflows/test.yml`: `push` to `master` and `card/**`, `pull_request`, `ubuntu-latest`; `actions/setup-node@v5` with `node-version-file: package.json` (`engines` >=24) and `cache: npm`; steps `Install` (`npm ci`), `Type check`, `Test`, `Build`, each named and each green in the run. |
+| AC2 | Job `env` sets the five keys to `''`; step `Refuse a non-empty AI key` fails on any non-empty one (green: all empty); step `Refuse a .env.local` fails if any `.env*` is in the checkout. No `secrets.*` anywhere; `permissions: contents: read`. |
+| AC3 | No Postgres, Chrome, Typst or font setup in the workflow: `npm ci` installed `@embedded-postgres/linux-x64` from the lockfile, `test/helpers/chrome.ts` found the runner's Chrome, no `CHROME_PATH` set. Postgres needed no shared-memory setting. |
+| AC4 | `concurrency: test-${{ github.ref }}`, `cancel-in-progress: true`; `timeout-minutes: 45`. Measured: whole job 7 min 05 s; Test step 6 min 40 s, Install 8 s, Type check 5 s, Build 6 s. |
+| AC5 | Run URL, result and time above. No Linux-only failures: the Test step passed (no annotations on check run 163246168059). |
+| AC6 | `.github/README-ci.md` (26 lines): repository is public (unauthenticated `GET /repos/kindimelokids/ebook-app` returned 200 on 2026-12-30); `curl` commands for runs, jobs/steps and annotations; logs need a login. |
+
+Local: only the YAML parse (`ruby -ryaml`, OK); the worktree has no `node_modules` and no TypeScript changed, so `tsc` ran on GitHub (step `Type check`, success). Full `npm test` not run on the Mac, as instructed.
+
+```
+pre-review p0f-66-github-test-runners: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-39/p0f-66-github-test-runners
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) no commit touches src/, so there is nothing the tests must precede
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p0f-66-github-test-runners: all checks passed
+```
 
 ## Review
 
@@ -85,3 +106,9 @@ Add a GitHub Actions workflow to `ebook-app`, which is at `git@github.com:kindim
   - No test-first commit applies to a workflow file. The evidence is the GitHub run itself (AC5).
   - Pushing a card branch runs the workflow on GitHub; that is the owner's request.
 - 2026-12-30 s-Prashants-MacBook-Pro-c24486af: claimed.
+- 2026-12-30 implementer: workflow and `README-ci.md` on `card/p0f-66-github-test-runners` (`6661042`); first run green.
+  - Run https://github.com/kindimelokids/ebook-app/actions/runs/52744632622: success in 7 min 14 s (job 7 min 05 s, Test 6 min 40 s).
+  - Linux-only test failures: none.
+  - Postgres shared memory on Linux: no setting needed. `CHROME_PATH`: not needed.
+  - Repository visibility: public (unauthenticated API 200), so `curl` on the Actions API reads results; logs need a login.
+  - Not merged; released to review.
