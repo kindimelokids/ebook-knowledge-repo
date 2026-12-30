@@ -4,7 +4,7 @@ title: "Write chapters, make pictures and judge parts several at a time"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: p4-premium-attempt-time-measured round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-31T00:00:23+0530
+branch: card/p6-f03-10-attempt-makes-book.m3-parallel-writes
 review_round: 0
 review_lines: 1
 ---
@@ -74,3 +74,4 @@ A real picture's time (`p4-09`); the fit's first plan; the writer's own retries 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: filed from `p4-premium-attempt-time-measured` round 1 on the coordinator's instruction (owner-delegated 2026-12-30: recommended option). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
