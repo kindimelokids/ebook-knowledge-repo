@@ -50,29 +50,29 @@ and `p0f-65-claim-prefix-aware-modules.m2-gathered` (`milestones.md`) are the ca
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given ADR 0011 `accepted` (it is, 2026-12-30), when the card starts, then it reads ADR 0013's status and logs it:
+- [x] AC1 — Given ADR 0011 `accepted` (it is, 2026-12-30), when the card starts, then it reads ADR 0013's status and logs it:
   `accepted` → this pass applies both (§Edge list, ADR 0013); `proposed` or `rejected` → ADR 0011 alone (§Edge list), every
   `src/app` entry stays as it is, and, if still `proposed`, a log line says the route pass is left for a follow-up card the
   planner seeds once the owner accepts ADR 0013.
-- [ ] AC2 — Given the board as it then stands, before any `depends_on` changes, then the list this pass applies and its
+- [x] AC2 — Given the board as it then stands, before any `depends_on` changes, then the list this pass applies and its
   whitelist are re-derived with `python3 -I ../prototypes/app-route-split/measure.py -v` (run from `board/`, or on a
   `git archive` copy of it so no other session moves it mid-run) and copied into README; no edge that another card has
   already removed or replaced is applied; and the list is applied only when `diff_up.py` (ADR 0011 alone) or
   `diff_up.py --0013` (both) exits 0 (exit 2: the board moved, re-derive). The command, the board commit and both exits
   are in the handoff log.
-- [ ] AC3 — Given every todo card that holds `ebook-app/src/modules/languages`, then it names `…/languages/catalogue/<fNN>`
+- [x] AC3 — Given every todo card that holds `ebook-app/src/modules/languages`, then it names `…/languages/catalogue/<fNN>`
   for its feature (and `…/languages/index.ts` only if its criteria change `languages`' code); `p6-f12-08` names
   `index.ts`, `catalogue/core` and every A-D feature folder (ADR 0011 Decision 4). If ADR 0013 is applied, every todo card
   that holds `ebook-app/src/app` names its route folders and root files by ADR 0013 Decisions 1-3, starting from
   `measure.py`'s `R` and checked against the card's criteria, its Goal's design ids and module-map-surface §Routes (the
   wider folder where the card leaves it open); otherwise `src/app` entries are unchanged. `ui-kit` entries are unchanged.
-- [ ] AC4 — Given the board after this card, then the collision check (every pair of open cards sharing a module entry by
+- [x] AC4 — Given the board after this card, then the collision check (every pair of open cards sharing a module entry by
   prefix is ordered by `depends_on`, or both are in flight) finds no new pair, no cycle, and no todo card of milestone X
   waits on a later milestone it did not wait on before; `plans/milestones.md`'s chain lengths are measured again
   (file at most 300 lines).
-- [ ] AC5 — Given each edited card, then its `## Why these dependencies` names the module behind every edge it keeps, it
+- [x] AC5 — Given each edited card, then its `## Why these dependencies` names the module behind every edge it keeps, it
   gets a dated log line, and no acceptance criterion changes.
-- [ ] AC6 — Given the re-moduled cards, then the code card `p6-languages-catalogue-per-feature` is seeded in `todo/`
+- [x] AC6 — Given the re-moduled cards, then the code card `p6-languages-catalogue-per-feature` is seeded in `todo/`
   before them, and every re-moduled card that names a catalogue folder `depends_on` it: it moves the catalogue to
   `src/modules/languages/catalogue/<fNN>/` and `catalogue/core/` with `catalogue/index.ts` listing f01-f12 and core from
   the start, and a test that no key is defined twice (ADR 0011 Follow-ups); if ADR 0013 is applied, it also adds a test
@@ -100,7 +100,19 @@ and `p0f-65-claim-prefix-aware-modules.m2-gathered` (`milestones.md`) are the ca
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed (the two gathered cards
+  had no `## Why these dependencies`, added with an INDEX row; the code card's AC1 now says who owns a new `nav.*` key,
+  known-issues-architecture-part2 §6 f7 and §9 f2; the first speed-lever sentence claimed no link holds a catalogue folder
+  alone, but `f04-12` → `f04-11` does).
+
+| AC | Evidence |
+|---|---|
+| AC1 | ADR 0013 `status: accepted` (owner, 2026-12-30): both ADRs applied; handoff log below |
+| AC2 | `measure.py -v -w -d` on a `git archive` copy of `board/` at `e5f64719` (seeds 1 and 7, same bytes); README §Edge list, both whitelists; `diff_up.py` 0, `--0013` 0, `--upper` 1; README §Applied |
+| AC3 | 46 cards re-moduled, `f02-01.m2` kept whole (Decision 3, 5); README §Applied table: the four rows that differ from `R` |
+| AC4 | collision check 376 → 302 unordered pairs, none new; no cycle; 0 later-milestone waits; `milestones.md` 300 lines, chains B 6, C 25, D 29, E 41 |
+| AC5 | each card's Why gains the entry behind each kept edge and a dated log line; the 47 cards' `## Acceptance criteria` sections compared byte for byte against `9157525f`: unchanged |
+| AC6 | `todo/p6-languages-catalogue-per-feature.md` (commit `9157525f`), before the cards (`59fdf83a` onward); every card with a catalogue folder `depends_on` it |
 
 ## Review
 
@@ -115,3 +127,18 @@ and `p0f-65-claim-prefix-aware-modules.m2-gathered` (`milestones.md`) are the ca
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (coordinator): ADR 0011 accepted by the owner; waits on `p4-a24-app-route-split-remeasured`, which re-derives this card for one re-module pass (ADR 0011 now, the route split once ADR 0013 is accepted).
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (architect, `p4-a24-app-route-split-remeasured` AC4): re-carded for one pass (ADR 0011 now, ADR 0013 once accepted): AC1 (which ADRs apply), AC2 (`measure.py -v`, `diff_up.py` or `--0013` exit 0), AC3 (route entries), AC6 (the code card first); `modules:` re-derived at `78f3ffb2` (42 → 47 cards: `languages` or `src/app` whole). AC4, AC5 unchanged. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner): AC1: ADR 0013 is `accepted` (owner, 2026-12-30), so the pass
+  applies ADR 0011 and ADR 0013 together. AC2: `cd board && python3 -I ../prototypes/app-route-split/measure.py -v -w -d`
+  on a `git archive` copy at `e5f64719` (133 open; `PYTHONHASHSEED` 1 and 7 give the same bytes): both edge lists unchanged,
+  whitelists re-derived (93, 151 losses: `f03-08a`, `f09-01` done; `f09-01.m1`, `.m2` new) and copied into README; then
+  `diff_up.py` exit 0, `diff_up.py --0013` exit 0, `--upper` exit 1 (board `e5f64719`). The first run at `335b7b44`
+  exited 1 on both (unwhitelisted `f03-08a`, `f09-01.m1`): the board had moved, re-derived as above.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner): commits `9157525f` (README re-derived, code card seeded),
+  `59fdf83a`, `c5d2c5e8`, `33f73a7e`, `4ffee0cd` (the 47 cards, four batches), `c8f5681c` (milestones.md, README after),
+  `f811af74` (known-issues accounting). Every listed card was still in `todo/`; none skipped. Owner-delegated
+  2026-12-30, recommended option: `f02-01.m2` keeps `src/app` whole (its AC5 list for `src/app` has no path); `f08-07`
+  + `api/library`, `f11-03`, `-04`, `-06`, `-07` + `admin/page.tsx`, `f12-07`, `-08` + six screens no open card held
+  (known-issues-adr §ADR 0013 findings 1, 2, 4); two gathered cards gain a Why section. ADR 0013 Revisit check: E gains
+  4 over ADR 0011 alone at `e5f64719` (45 → 41), not under 3. Left: known-issues-adr §ADR 0013 f3 (ADR 0011's status
+  line names only Decision 2 as superseded) and part2 §9 f4 (`p6-f02-05…m1` AC2 cites `_wiring`), both outside this
+  card's `modules:`. Released to review.
