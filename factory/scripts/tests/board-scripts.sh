@@ -134,6 +134,30 @@ rv_card rv-noline 'none named'
 { printf '## Reproduction\n\nThe card said\n\n- Reviewer agent: `reviewer-design`, Opus at `high`.\n\nand once ``- Reviewer agent: `...\n\n'
   printf -- '## Review\n\n- Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`.\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
   | make_card review rv-quoted claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
+# round 1 of the same card: the first line in the section wins, '## Reviewers' is not '## Review', a fenced line is skipped.
+rv_body() { # rv_body <id> <text before the Review section> <text at the top of the Review section>
+  { printf '%s' "$2"; printf -- '## Review\n\n%s' "$3"; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
+    | make_card review "$1" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
+}
+rv_body rv-two '' '- Reviewer agent: `reviewer-plan`, Opus at `high`.
+
+- Reviewer agent: `reviewer-design`, Opus at `high`.
+
+'
+rv_body rv-reviewers '## Reviewers
+
+- Reviewer agent: `reviewer-bad`.
+
+' '- Reviewer agent: `reviewer-plan`, Opus at `high`.
+
+'
+rv_body rv-fenced '' '```
+- Reviewer agent: `reviewer-fake`, an example.
+```
+
+- Reviewer agent: `reviewer-plan`, Opus at `high`.
+
+'
 twice_failed | make_card review rv-bare claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
 # p0f-44: a fence that is closed again can still hide a round.
 { printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
@@ -736,6 +760,12 @@ check "bug-split-sh-reviewer-field AC1 no field and no line at all: split" run "
 check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-bare.f1-rvslug.md" reviewer-code
 check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep AC2 no field, a quoted line above '## Review': split" run "$A" split rv-quoted rvslug
 check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep AC1 ... the Review section's agent in all three places" reviewer_is "$A/$BOARD_REL/todo/rv-quoted.f1-rvslug.md" reviewer-plan
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 rv-two: split" run "$A" split rv-two rvslug
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 ... two agent lines in the section: the first" reviewer_is "$A/$BOARD_REL/todo/rv-two.f1-rvslug.md" reviewer-plan
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 rv-reviewers: split" run "$A" split rv-reviewers rvslug
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 ... a '## Reviewers' section above: not the Review section" reviewer_is "$A/$BOARD_REL/todo/rv-reviewers.f1-rvslug.md" reviewer-plan
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 rv-fenced: split" run "$A" split rv-fenced rvslug
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep R1 ... a fenced example line first: the real line" reviewer_is "$A/$BOARD_REL/todo/rv-fenced.f1-rvslug.md" reviewer-plan
 unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
