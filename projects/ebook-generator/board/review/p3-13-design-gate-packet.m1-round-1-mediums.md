@@ -4,7 +4,7 @@ title: "Gate packet: the round-1 Mediums and Lows"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/compare.md]
 depends_on: [p3-13-design-gate-packet]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-30T15:13:34+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-13-design-gate-packet.m1-round-1-mediums — Gate packet: the round-1 Mediums and Lows
@@ -73,3 +75,4 @@ Left for `p3-13-design-gate-packet.m2-round-2-mediums` (its own findings): the n
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-13-design-gate-packet`'s round-1 FAIL (its Mediums and Lows).
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: findings 4-8 closed in compare.md (finding 4 had been fixed by `.f2`; verified). cleanup.sh: INDEX drift none. Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
