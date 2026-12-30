@@ -62,7 +62,7 @@ Findings 1-3, verbatim:
 
 ## Pre-flight
 
-- Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed. Branch `card/p6-f02-tsconfig-tests.m1-gathered`, head `acd4720`, two commits: failing tests first, then the guard.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed. Branch `card/p6-f02-tsconfig-tests.m1-gathered`, head `acd4720`, two commits: failing tests first, then the guard.
 - `pre-review.sh`: PASS (a) to (e); `OK ... all checks passed`.
 - `tsc --noEmit` exit 0; `npm run build` exit 0.
 - Tests: `test/tsconfig-include.test.ts` 3 pass, 0 fail. Failing first: with the old two-`support.ts` check, the mutation test failed ("*.test.ts excluded: the guard did not notice"). Full run, in two parts because the machine was loaded by about 12 agents: `test/` files before and after `explore.test.ts` 883 tests (145 + 738), 0 fail, 103 skipped; `tests/` suites are skipped by `tests/PENDING`. `test/explore.test.ts` (headless Chrome) hung twice under load and did not complete; it is unrelated to this diff. A first whole-suite run showed 55 failures in DB and browser tests that timed out under load; the files that failed (`ai-text-metering`, `billing`, `agents-md-untouched`) pass when run again.
