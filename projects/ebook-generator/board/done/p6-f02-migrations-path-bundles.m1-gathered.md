@@ -4,7 +4,7 @@ title: "instrumentation.ts: update the register comment about the bundler and th
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/instrumentation.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f03-17-one-attempt-in-the-worker]
 repo: ebook-app
@@ -93,3 +93,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: released to review/ (round 1). 
 - 2026-12-30 coordinator: narrow merge suite (comment-only change; host load). Merged with `npx tsc --noEmit` only, exit 0.
+- 2026-12-30 s-Prashants-MacBook-Pro-b1f31906: released to done/. round 1 PASS
