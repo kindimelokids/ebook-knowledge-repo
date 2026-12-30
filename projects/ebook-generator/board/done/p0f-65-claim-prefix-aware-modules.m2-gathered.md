@@ -4,7 +4,7 @@ title: "milestones.md and HANDOFF still say claim.sh compares exact strings"
 phase: 0
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-65-claim-prefix-aware-modules, p5-reorder-milestones-b-to-e, p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications]
 milestone: side
@@ -110,3 +110,4 @@ Closure: passed (round 1, `VERDICT: PASS`). Findings 1-5 (Medium 1-2, Low 3-5) f
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: owner-delegated 2026-12-30: recommended option: the follow-up is a card, not a known-issues entry, because the card's Out of scope says "file a card" and the two files are not product-document findings of a review; and the other cited files are left, not edited (an accepted ADR is superseded, never edited).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: round 1 PASS (coordinator). Findings 1-5 folded as a recorded coordinator exception to rule 6 (owner-delegated 2026-12-30: recommended option), see Review. Closure: passed (round 1, `VERDICT: PASS`). No app repo, so no merge. Nothing left open.
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; findings folded
