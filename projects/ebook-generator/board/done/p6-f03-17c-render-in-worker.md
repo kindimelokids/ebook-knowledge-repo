@@ -4,7 +4,7 @@ title: "The worker renders with the real Typst and names a missing Typst or font
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-05-render-screen-pdf, p6-f03-17a-worker-entry-and-dev]
 milestone: A
@@ -151,3 +151,4 @@ Notes: Pin security holds: the stub's hash given as settings, .env/.env.producti
   skipped) as `8dab486` on the app's master.
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `8dab486` on the app's master. Medium 1
   to `p6-f03-08-attempt-policy-tests.m1-gathered` AC5; Lows 2 and 3 to `p6-f03-17c-render-in-worker.m1-gathered`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. Passed: round 1 VERDICT: PASS
