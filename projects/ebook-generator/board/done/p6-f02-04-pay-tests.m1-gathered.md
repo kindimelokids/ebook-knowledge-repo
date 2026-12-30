@@ -4,7 +4,7 @@ title: "Pay tests follow-ups: stale output contract, wrong counts, a row count t
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-04-pay-tests.f1-refunds-out-and-alert-key]
 milestone: side
@@ -116,3 +116,4 @@ Closure: Passed. Round 1 PASS; the one Low folded in the card (coordinator excep
 - 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to review/ (round 1). AC1-AC7 done; app branch pushed, head 5f82de7
 - 2026-12-30 coordinator (exception to rule 6, cheap fold): round 1 Low 1 folded in this card, not a new card. `VERIFY.md` §Output contract and the failure message in `billing-events.test.ts:85` now say what the map says: outside a caller's `db.tx` `handleProviderEvent` answers 500 and does not throw while `db` is connected, and throws only when `db` is not connected. App commits `56ffa5d`, `ae944ab` (quoting fix), pushed; `tsc --noEmit` 0.
 - 2026-12-30 coordinator: narrow merge suite (suite is skipped by PENDING; host load).
+- 2026-12-30 s-Prashants-MacBook-Pro-99bafb33: released to done/. round 1 PASS; Low folded
