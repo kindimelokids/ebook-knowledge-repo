@@ -90,11 +90,14 @@ Go by what the card delivers, not by whether it contains tests:
 Walk these as well as the card's own section above.
 
 - [ ] **Base check:** from the card's app worktree, `chain.sh --check-base <id>`. Exit 2 is a High
-      finding; exit 1 or a fetch warning means it has not run, so no PASS until it exits 0.
+      finding, `missing origin/card/<id>` (a closed card's branch gone from origin) included; exit 1
+      or a fetch warning means it has not run, so no PASS until it exits 0.
 - [ ] **May merge:** `chain.sh --may-merge <id>`, after `git pull --rebase` in the knowledge repo. Record
       its exit and output in the verdict's Notes. Exit 2 (another chain card is open) or 1 (the board
       cannot be read) means the author closes it unmerged (`split-code-cards.md` §Closing a chain
       card, rule 1, which covers both); that is not a finding. A `parent:` fault behind an exit 1 is a bug card.
+      Then `chain.sh <id>` fails too and names no open card: check that the author did only the HANDOFF
+      line (held-scope step 1), marked `re-point and claim pending`, and invented no re-point (rule 1).
 
 ### End-to-end card (the real app, after the code exists)
 

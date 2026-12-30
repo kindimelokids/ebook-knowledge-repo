@@ -24,7 +24,7 @@ that moves a card file is the lock acquisition.
 
 ## Claiming a card
 
-**First, merge any split-code chain that waits for it:** if HANDOFF Known gaps lists an open split-code chain and `chain.sh <root>` shows no open card, merge it before claiming ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5). If you cannot finish that merge (no right to push main, or a conflict that needs review), do not merge by guesswork and do not claim a card on the chain's modules: leave the chain held, file a reconcile card (rule 6), and pick a card off those modules. `claim.sh` holds back a card that touches an open or unmerged chain itself (exit 3, below), also when every card of the chain is closed.
+**First, merge any split-code chain that waits for it:** if HANDOFF Known gaps lists an open split-code chain, `chain.sh <root>` shows no open card, and `chain.sh --merged <root>` exits 2 (not merged; exit 1 is no answer, so merge nothing until it is fixed), merge it before claiming ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5). If you cannot finish that merge, do not merge by guesswork and do not claim a card on the chain's modules: leave the chain held and pick a card off those modules. For a conflict with main that needs review, file a reconcile card (rule 6); for no right to push main, file nothing and note it on the HANDOFF chain line (rule 5 says both).
 
 **One chain card at a time.** A card of a split-code chain is claimed only when no other card of its chain is in `in-progress/` or `review/` ([split-code-cards.md](split-code-cards.md#starting-a-chain-card)). `claim.sh` refuses it (exit 3, naming the card in flight), whatever the modules of the two cards; nothing is checked by hand. If you find two chain cards in flight anyway, claim no third, and record it in HANDOFF Known gaps: the second to close is reconciled by a card (rule 6).
 
@@ -35,12 +35,14 @@ Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 3. Verify the card's `depends_on` cards are all in `done/`. If not, abort (exit 1).
 4. Verify no card in `in-progress/` or `review/` holds one of its `modules`, a path under
    it or a folder over it ([Module exclusivity](#module-exclusivity)). If one does, abort (exit 3).
-5. Record the current HEAD, so the attempt can be undone precisely.
-6. `git mv` the card to `in-progress/`.
-7. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, and `branch` if the card
+5. Verify no split-code chain holds the card back (the paragraphs above): exit 3 if one does,
+   exit 1 if the chains cannot be read.
+6. Record the current HEAD, so the attempt can be undone precisely.
+7. `git mv` the card to `in-progress/`.
+8. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, and `branch` if the card
    changes the app repo.
-8. Commit **only this card's two paths**, as `claim(<card-id>): <session-id>`.
-9. `git push`. Success means the claim is yours. A rejection means only that origin
+9. Commit **only this card's two paths**, as `claim(<card-id>): <session-id>`.
+10. `git push`. Success means the claim is yours. A rejection means only that origin
    moved; see below.
 
 Never hand-move a card. The script exists so the sequence cannot be reordered.
@@ -54,9 +56,9 @@ whole-file dump of a file over 100 lines. Re-reading context is most of what a c
 | Code | Printed as | Means | Do |
 |---|---|---|---|
 | 0 | `OK` | Claimed and pushed. The card is yours. (In a checkout with no `origin` it is only committed: the script warns, and no other session can see the claim) | Work on it |
-| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list that cannot be read on this card or on one in flight, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
+| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list that cannot be read on this card or on one in flight, an unreadable split-code chain (a `parent:` naming a card on no column, or links that loop: a board fault that stops every card declaring a module or a dependency, and does not clear by itself), an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer; for a chain fault, fix the `parent:` line or file a bug card for it, then claim again |
 | 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
-| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules, or a split-code chain holds it back (a module of a chain that has not merged, also when all its cards are closed; a dependency on a closed card of a chain that has not merged; or the card is itself a chain card while another card of its chain is in `in-progress/` or `review/`) | Wait for the card it names, or pick a different one. If it says the chain "has not merged" and `chain.sh <root>` shows no open card, merge the chain first ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5); if you cannot finish the merge, leave the chain held, file a reconcile card (rule 6) and pick a card off its modules |
+| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules, or a split-code chain holds it back (a module of a chain that has not merged, also when all its cards are closed; a dependency on a closed card of a chain that has not merged; or the card is itself a chain card while another card of its chain is in `in-progress/` or `review/`) | Wait for the card it names, or pick a different one. If it says the chain "has not merged", `chain.sh <root>` shows no open card and `chain.sh --merged <root>` exits 2, merge the chain first ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5); if you cannot finish the merge, leave the chain held, pick a card off its modules, and file a reconcile card (rule 6) only for a conflict with main |
 
 ## Losing the race
 
@@ -66,7 +68,7 @@ this card.
 
 So `claim.sh` does not guess. On a rejected push it:
 
-1. rewinds to the HEAD it recorded in step 5 — undoing only its own claim commit,
+1. rewinds to the HEAD it recorded in step 6 — undoing only its own claim commit,
    never any other local commit this session was carrying;
 2. re-syncs and looks at the board again;
 3. if the card is **still in `todo/`**, nobody took it, and it retries

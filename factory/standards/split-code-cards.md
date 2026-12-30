@@ -52,9 +52,14 @@ Exit codes (the script's header is the reference):
 - **0** answered, or yes. **2** the answer is no: `--check-base` found a fault, `--may-merge` an open card,
   `--merged` a chain not merged.
 - **1** not answerable, so never a yes. Every option: no such card, a board it cannot read, a
-  `parent:` naming a card on no column, or links that loop. `--tip` and `--check-base` also: no git
-  checkout, a closed card with no branch on origin, closed branches that diverge
-  ([rule 6](#closing-a-chain-card)); `--check-base` and `--merged` also: main not found (set `FACTORY_APP_MAIN`); `--merged` also: no origin, or a failed fetch.
+  `parent:` naming a card on no column, or links that loop. More, by option:
+  - `--tip`: the chain has no closed card yet; no git checkout; a closed card with no branch on
+    origin; closed branches that diverge ([rule 6](#closing-a-chain-card)).
+  - `--check-base`: no git checkout where you stand; main not found when the root's branch is on
+    origin (set `FACTORY_APP_MAIN`). A closed card with no branch on origin is **not** exit 1 here:
+    it prints `missing origin/card/<id>` and exits 2, a finding. Divergence is not examined: it
+    shows only as a closed card's commits missing from `HEAD`, again exit 2.
+  - `--merged`: no origin, or a failed fetch; main not found or not on origin (set `FACTORY_APP_MAIN`).
 - **3** the card is in no split-code chain, or its chain's root is a document card.
 
 `--tip` and `--check-base` fetch the app repo first. If they warn that the fetch failed, their answer
@@ -75,7 +80,13 @@ is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
    printed beside it (exit 2) or its message (exit 1), whatever the closure, PASS included
    ([definition-of-done.md](definition-of-done.md#the-three-closures)). On exit 1 also file a bug
    card for its cause; the re-check of rule 4 asks again after the release.
-2. **Do [the held scope](#the-held-scope) steps** before `release.sh <id> done`.
+2. **Do [the held scope](#the-held-scope) steps** before `release.sh <id> done`. After an exit 1
+   run `chain.sh <id>` too: it reads the board the same way, so a broken `parent:` fails it as
+   well and it can name no open card. Then do step 1 only, and put `re-point and claim pending:
+   chain.sh exits 1, bug card <id>` on the HANDOFF line. Never guess a re-point: the session that
+   closes the bug card does steps 2-3 once `chain.sh <root>` answers, and edits the line. Meanwhile
+   `claim.sh` exits 1 for every card that declares a module or a dependency (it reads every
+   `parent:` link), so no dependent of the closed card is claimed unseen.
 3. **The chain card that passes last merges the chain**, and it is last only when `--may-merge`
    exits 0. Who checks: its code reviewer, before the PASS, and its author again right before
    [Closing order step 2](definition-of-done.md#closing-order), which then merges **its own
@@ -96,25 +107,38 @@ is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
    card is closed now, so that is its own branch), and records it in its card's handoff log. Exit
    1 is no answer (no origin, a failed fetch, no main): fix it and ask again, never merge on a
    guess. `--merged` never looks at open cards, so it is asked only after `--may-merge` exits 0, never
-   alone. Two closers racing on one
-   tip is harmless: the second merge is "Already up to date". Two that diverged get exit 1 from
-   `--tip`, and rule 6 applies.
+   alone. A re-check that exits 2 leaves the merge to the closer of the card still open: rules 3
+   and 4 bind that card, so there is nothing more to do. One that exits 1 is the board fault of
+   rule 1: merge nothing, and make sure the HANDOFF line says `merge waits on bug card <id>`; the
+   session that closes the bug card re-runs this re-check and, on exit 0 and `--merged` exit 2,
+   merges. Two closers racing on one tip is harmless: the second merge is "Already up to date".
+   Two that diverged get exit 1 from `--tip`, and rule 6 applies.
 5. **Any session that finds a chain closed and unmerged merges it first.** If `chain.sh <root>`
    lists no open card and `chain.sh --merged <root>` exits 2 (`claim.sh` refuses a card with
    "… has not merged"), that session merges the tip (`chain.sh --tip <root>`) into main before
-   anything else, as in rule 4, and records it in HANDOFF. Never `--merged` alone: with a card
-   open the chain is not ready, and `--merged` does not look. Three paths lead here: the HANDOFF
-   chain line, the claim protocol's first step, and `claim.sh`'s "has not merged" refusal (a
-   module the chain holds, or a dependency on a closed card of it).
-   **If the session cannot finish the merge** (no right to push main, or a conflict that needs
-   review rather than a guess), it merges nothing, leaves the chain held (`claim.sh` keeps
-   refusing its modules), files a reconcile card (rule 6) and picks a card off the chain's
-   modules; HANDOFF's chain line stays.
-6. **Diverged branches are reconciled by a card, never merged by hand.** When `--tip` says the
-   closed cards diverge, file a reconcile card by hand in the shape of `factory/templates/fix-card.md`:
-   a code card, `parent:` the first head `--tip` names, the chain's modules. Its author starts from
-   that head, merges the other heads in and resolves the conflicts; it is reviewed like a fix card,
-   base check included. When it passes it is the tip, and rule 3 merges the chain.
+   anything else, as in rule 4, and records it in HANDOFF. `--merged` exit 0 means it already
+   merged; exit 1 is no answer (no origin, a failed fetch): fix it and ask again, never merge on a
+   guess. Never `--merged` alone: with a card open the chain is not ready, and `--merged` does not
+   look. Three paths lead here: the HANDOFF chain line, the claim protocol's first step, and
+   `claim.sh`'s "has not merged" refusal (a module the chain holds, or a dependency on a closed
+   card of it).
+   **If the session cannot finish the merge** (owner-delegated 2026-12-30: recommended option), it
+   merges nothing, leaves the chain held (`claim.sh` keeps refusing its modules), picks a card off
+   the chain's modules, and the HANDOFF chain line stays. What else depends on the cause:
+   - **A conflict with main that needs review:** file a reconcile card (rule 6). The session that
+     claims it resolves the conflict.
+   - **No right to push main:** file nothing. A card cannot grant the right, and a reconcile card
+     would stop at the same wall. The session appends `merge waits for someone who may push main`
+     to the HANDOFF chain line and tells the owner in its report; the chain stays held until a
+     session or person with the right runs this rule.
+6. **Diverged branches, and a chain that conflicts with main, are reconciled by a card, never
+   merged by hand.** When `--tip` says the closed cards diverge, or rule 5 meets a conflict with
+   main, file a reconcile card by hand in the shape of `factory/templates/fix-card.md`: a code
+   card, `parent:` the first head `--tip` names (the tip, when the chain does not diverge), the
+   chain's modules. Its author starts from that head and resolves the conflicts: for divergence,
+   by merging the other heads in; for a conflict with main, by merging main in, in a worktree of
+   its own. It is reviewed like a fix card, base check included. When it passes it is the tip,
+   and rule 3 merges the chain.
 
 After a merge under rule 3, 4 or 5: delete every chain branch on origin (`git push origin --delete
 card/<id>`), run `cleanup.sh --card <id> --apply` for every chain card, the merger's own included
@@ -195,6 +219,8 @@ release:
    commit. A planner depends on a chain's open card, never on a closed one.
 3. **Claims an open card of the chain next** (from `chain.sh <root>`) if it goes on working, so its
    modules stay held.
+
+If `chain.sh <root>` exits 1 (a broken `parent:`), steps 2-3 wait, as rule 1 says.
 
 An "open split-code chain" is this standard's chain; a Phase 5 plan's "open chain on `<module>`" is
 an ordinary sequence of dependencies and is not one.
