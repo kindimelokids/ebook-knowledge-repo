@@ -102,7 +102,26 @@ Gathered from `p0f-66-pre-review-check` rounds 1 and 2 (round 1 FAIL on two High
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/INDEX.md:85; factory/agents/reviewer-code.md:38 | These two docs describe `pre-review.sh` as before the change. INDEX says "2 bad use. Read-only" and reviewer-code.md says "it writes nothing". On a chain card the script now runs `chain.sh --tip`, which does `fetch --prune` into the worktree's repo, and it exits 2 when the tip cannot be named. The script's own header (lines 12-16, 54-56) is correct. | A dangling `parent:` in the card's chain gives exit 2. Someone who reads INDEX's "2 bad use" looks for a typo in the command instead of the board fault. |
+| 2 | Low | factory/scripts/pre-review.sh:97 | The exit-2 message keeps only the first line of chain.sh's stderr (`sed -n 1p`). That drops chain.sh's second line, which says what to do. | With a dangling parent, the output ends at "...which is in no column of the board." The line "Correct its 'parent:' line, or put the card back." is lost. The rule is that a refusal names the way out. |
+| 3 | Low | factory/scripts/pre-review.sh:240-247 | Check (t) builds its test list as a space-separated string (`tests="$tests $f"`, `for f in $tests`), so a test path with a space splits in two. AC6 covers only checks (a)-(d), so this is outside the card. | If a card changes `test/mod/my c.test.ts`, the TESTS line counts 2 files, `test/mod/my` and `c.test.ts`, and `--tests` fails (t) on both. |
+| 4 | Low | projects/ebook-generator/board/review/p0f-66-pre-review-check.m1-gathered.md:104 and its Pre-flight | Two process gaps. The Review line sets the reviewer at `medium`, but review-loop.md §Review depth says a factory script card gets a full review at `high`. The Pre-flight also has no `| AC | Evidence | Met? |` table, which review-loop.md §Pre-flight asks for. | Whoever starts the round-2 reviewer from this line would use a lower effort than the rule allows. The reviewer has to find each AC's evidence alone. |
+
+Notes:
+- AC1-AC6 each met, checked against the file.
+- Dangling `parent:`: the separate review is right; chain.sh fails only cards in the broken chain, so pre-review's new exit 2 fires only there (correct).
+- A card in no chain works as before.
+- tests/pre-review.sh 361 ok, 0 failures; tests/chain.sh 195 ok. 9 mutants all killed.
+- Not verified: a run against a real app chain.
+````
+- Closure: Passed (round 1, `VERDICT: PASS`, four Lows), 2026-12-31. Lows 2 and 3 folded on this card (coordinator exception to rule 6, 2026-12-31), test-first: `tests/pre-review.sh` 368 ok, 0 failures; `tests/chain.sh` 195 ok, 0 failures (/bin/bash 3.2.57). Low 1 filed as `todo/p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2.md`. Low 4 acknowledged, no change on a closing card. No app code, so no merge.
 
 ## Handoff log
 
@@ -115,3 +134,5 @@ Gathered from `p0f-66-pre-review-check` rounds 1 and 2 (round 1 FAIL on two High
   path, and git runs with `--no-optional-locks` (header says so). `implementer.md` step 6's chain excuse line
   removed. Tests: `factory/scripts/tests/pre-review.sh` 361 ok, 0 failures (332 before this card; 18 of the new ones failed first) under /bin/bash 3.2.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). AC1-AC6 done: chain-tip diff base, every (b) hit, lockfile with its package.json, index untouched, odd paths; tests/pre-review.sh 361 ok, 0 failures
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS recorded. L2 folded: the exit-2 message keeps every line `chain.sh --tip` wrote, the way out included. L3 folded: check (t) keeps its list one path per line (results `<path><TAB>pass|fail`), so a test path with a space runs as one file and is found as AC evidence. Each has a self-test that failed first (6 red, then 0). L1 filed as `p0f-66-pre-review-check.m2-docs-say-fetch-and-exit2`.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 L4 (Review line at `medium`, no AC table in Pre-flight) acknowledged; it needs no change on a closing card.

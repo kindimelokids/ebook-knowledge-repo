@@ -655,6 +655,7 @@ run "$A" pre-review pr "$W" || true
 check "m1 AC1 a card in no chain still reads from main" says "origin/master...HEAD"
 check "m1 AC1 a chain whose tip cannot be found: exits 2" exits 2 "$A" pre-review pc-gone.f1-fix "$W"
 check "m1 AC1 ... and says chain.sh --tip could not name it" says "chain.sh --tip pc-gone.f1-fix"
+check "m1 r1 L2 ... with every line chain.sh wrote, the way out too" says "never deleted before the chain merges"
 check "m1 AC1 implementer.md no longer excuses a FAIL caused by the parent" \
   bash -c '! grep -q "caused only by the parent" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
 
@@ -761,6 +762,18 @@ for t in "test/mod/café.test.ts" "test/mod/my d.test.ts"; do
   run "$A" pre-review pr "$W" || true
   check "m1 AC6 (d) $t is named by its real name, then the line" says "FAIL (d) added $t:1: "
 done
+
+echo "== p0f-66.m1 round 1 L3: (t) runs a test whose path has a space as one file =="
+branch odd-t
+printf '%s\n' "test('AC1 — spaced', () => {});" > "$W/test/mod/my t.test.ts"; commit "tests"
+rm -f "$TMP/ran"
+run "$A" pre-review pt "$W" --tests --runner "$RUNNER" || true
+check "m1 r1 L3 the spaced test file runs, whole"      ran "test/mod/my t.test.ts"
+check "  ... and neither half of it does"              bash -c '! grep -qx -e "test/mod/my" -e "t.test.ts" "$1/ran"' _ "$TMP"
+check "  ... it passes, by its name"                   says "PASS (t) test/mod/my t.test.ts"
+check "  ... no half is named as failing"              silent "FAIL (t)"
+check "  ... the block names it and its result"        says '`test/mod/my t.test.ts` pass'
+check "  ... the AC table finds it as evidence"        says '| AC1 | `test/mod/my t.test.ts:1` AC1 — spaced (pass,'
 
 echo "== bad use =="
 check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope

@@ -94,7 +94,7 @@ rc=0; tip="$(FACTORY_APP_ROOT="$wt" "$(dirname "${BASH_SOURCE[0]}")/chain.sh" --
 case "$rc" in
   0) base="$tip"; chain_has_ref "$base" || bad "chain.sh --tip $id named '$base', which does not exist in '$wt'" ;;
   3) ;;                          # in no chain: main
-  *) bad "chain.sh --tip $id could not name the chain's tip, so the card's own diff cannot be read: $(sed -n 1p "$TMPD/chain")" ;;
+  *) bad "chain.sh --tip $id could not name the chain's tip, so the card's own diff cannot be read: $(sed '1s/^FAIL //' "$TMPD/chain")" ;;
 esac
 LOG="$TMPD/out"; : > "$LOG"
 fails=0
@@ -234,26 +234,31 @@ EOT
   # shellcheck disable=SC2086
   app_tests_reaching "$wt" HEAD $mods
 } | sort -u > "$TMPD/all"
+# One path per line, so a path with a space stays one file; results are "<path><TAB>pass|fail".
 tests=""; skipped=""
 while IFS= read -r f; do
   [ -n "$f" ] || continue
-  if is_pending "$f"; then skipped="$skipped $f"; else tests="$tests $f"; fi
+  if is_pending "$f"; then skipped="$skipped $f"; else tests="$tests$f
+"; fi
 done < "$TMPD/all"
-ntests=0; for f in $tests; do ntests=$((ntests+1)); done
-emit "TESTS (t) $ntests test file(s) are this card's:${tests:- none}"
+ntests="$(printf '%s' "$tests" | grep -c . || true)"
+emit "TESTS (t) $ntests test file(s) are this card's:$(printf '%s' "$tests" | awk '{ printf " %s", $0 } END { if (!NR) printf " none" }')"
 [ -z "$skipped" ] || emit "TESTS (t) skipped, under a directory tests/PENDING lists:$skipped"
 npass=0; nfail=0; results=""
 if [ "$RUN" -eq 1 ]; then
-  for f in $tests; do
-    if ( cd "$wt" && bash -c "$CARD_TESTS \"\$1\"" _ "$f" ) > "$TMPD/run" 2>&1; then
-      pass t "$f"; npass=$((npass+1)); results="$results$f pass
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    if ( cd "$wt" && bash -c "$CARD_TESTS \"\$1\"" _ "$f" ) > "$TMPD/run" 2>&1 </dev/null; then
+      pass t "$f"; npass=$((npass+1)); results="$results$f	pass
 "
     else
-      flag t "$f failed: run it alone with: $CARD_TESTS $f"; nfail=$((nfail+1)); results="$results$f fail
+      flag t "$f failed: run it alone with: $CARD_TESTS $f"; nfail=$((nfail+1)); results="$results$f	fail
 "
       tail -n 15 "$TMPD/run" | sed 's/^/    /'
     fi
-  done
+  done <<EOT
+$tests
+EOT
   [ "$ntests" -gt 0 ] || pass t "no test file is this card's, so none ran"
 fi
 
@@ -299,7 +304,8 @@ mine="$(g rev-list "$base..HEAD")"
 cid="$(printf '%s' "$id" | sed -E 's/^(p[0-9]+-f[0-9]+-[0-9]+[a-z]?)-.*/\1/')"
 evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
   local f
-  for f in $tests; do
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
     g show "HEAD:$f" 2>/dev/null | awk -v f="$f" -v id="$1" '
       BEGIN { sq = "\047"; bt = sprintf("%c", 96) }
       /(^|[^A-Za-z0-9_.])(it|test|describe)(\.[a-z]+)*[[:space:]]*\(/ {
@@ -312,13 +318,15 @@ evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
           name = name ch }
         gsub(/\|/, "\\|", name); gsub(bt, sq, name)
         printf "%s:%d\t%s\n", f, NR, name }'
-  done
+  done <<EOT
+$tests
+EOT
 }
 {
   printf -- '- pre-review %s at `%s` (base `%s`), %s: %s. Review tier: %s: %s.\n' \
     "$id" "$(short HEAD)" "$(short "$base")" "$(today)" "$summary" "$tier" "$why"
   printf '  The card'"'"'s tests (`pre-review.sh --tests`): %s file(s), %s pass, %s fail' "$ntests" "$npass" "$nfail"
-  printf '%s' "$results" | awk 'NF { printf "%s `%s` %s", (n++ ? "," : ":"), $1, $2 } END { print "." }'
+  printf '%s' "$results" | awk -F '\t' 'NF { printf "%s `%s` %s", (n++ ? "," : ":"), $1, $2 } END { print "." }'
   printf '\n  | AC | Evidence (file:line or command) | Met? |\n  |---|---|---|\n'
   for a in $acs; do
     ev=""; met="?"; : > "$TMPD/ev"
@@ -334,7 +342,7 @@ EOT
     want=0; ! grep -q '^1' "$TMPD/ev" || want=1
     while IFS="$(printf '\t')" read -r own at c name; do
       [ "$own" -ge "$want" ] || continue
-      r="$(printf '%s' "$results" | awk -v f="${at%:*}" '$1 == f { print $2 }')"
+      r="$(printf '%s' "$results" | awk -F '\t' -v f="${at%:*}" '$1 == f { print $2 }')"
       if [ -n "$c" ]; then c="$(short "$c")"; else c="?"; fi
       ev="$ev${ev:+; }\`$at\` $name ($r, $c)"
       if [ "$r" = pass ]; then met=yes; elif [ "$met" != yes ]; then met=no; fi
