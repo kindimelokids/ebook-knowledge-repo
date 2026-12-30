@@ -134,7 +134,27 @@ Residual risks:
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+There are no Critical or High findings. AC1 to AC5 are met. Two Medium findings remain. Under review-loop.md §Follow-up cards, each becomes its own follow-up card. Neither is fixed inside this loop.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `src/modules/layout/front-matter.ts:14-22` (`Theme.frames: Record<PlaceRef, Frame>`, `stylesFor → Record<StyleName, TextStyle>`); `themes/course.ts:139` | The `Theme` contract every type must satisfy is keyed on Course's unions. `PlaceRef` is `'cover' \| 'chapter-opener' \| 'section-figure'`, and `StyleName` includes `chapterNumeral`, `calloutLabel` and similar. So a type's theme has to supply Course-only frames and styles, and adding a type's own place changes every theme. | `p6-f05-04` adds `'case-photo'` to `PlaceRef` (the map's `imagePlaces` row requires it). After that, `course: Theme` stops type-checking until the course theme carries a case-photo frame. The case theme also has to carry `chapter-opener` and `section-figure` frames that it has no token for. The type card therefore has to edit `front-matter.ts`'s `Theme`, which goes against AC5's "a type card adds only its body". The AC5 fixture is a copy of the course tokens, so it cannot catch this. |
+| 2 | Medium | card §Residual risks, first bullet; `adr/0003-render-engine.md:79` | The 300-page render time is recorded only on this card, which goes to `done/`. ADR 0003 still says "301 pages: 1.35 s … Met with a wide margin", and nothing a planner reads carries the new measurement. This is not caused by this card: `render` is unchanged and the compose input is byte-identical. | In my run (load 5-7) the AC1 test took 287 s for its two renders, about 140 s each; the author measured 127 s. The fit loop is up to 6 renders (known-issues-adr §ADR 0003 r1 #5), so a 300-page Premium attempt spends about 13-14 min rendering. Up to 4 attempts would not fit N2's 30 min. Generation's planners keep building on the 1.35 s premise. |
+
+Notes:
+- `tsc` exit 2 at 6497a03 (missing module), 0 at head. `test/layout.test.ts` at 6497a03 fails with `ERR_MODULE_NOT_FOUND` for the AC5 module; at head 38/38. `test/render.test.ts` at head with the real Typst: 56/56, 0 skipped, 378 s. CI run 52760088712: Success on 8a087de.
+- Pure extraction: `compose` at ed5970b and 8a087de on 24 inputs (en and hi, with and without subtitle, disclaimer, 56 chapters, pictures) gives byte-identical JSON (4,333,002 bytes, same sha1).
+- No theme leak: `composeBook` takes every value from the theme it is given; AC5 tests check this.
+- AC1 reads both shown and expected page numbers from the PDF's content streams.
+- The three delegated choices are sound, and widening `modules:` is acceptable (no other in-flight card holds those files). Not a chain card.
+````
+
+- Follow-up cards (review-loop.md §Follow-up cards): Medium 1 → `p6-f05-02-shared-front-pages.m1-theme-contract`; Medium 2 → `p4-render-time-remeasured`.
 
 ## Handoff log
 

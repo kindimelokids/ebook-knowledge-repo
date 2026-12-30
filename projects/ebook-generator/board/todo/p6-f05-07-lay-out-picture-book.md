@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05]
-depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book, p6-languages-catalogue-per-feature]
+depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -111,3 +111,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `languages` → `catalogue/f05`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: `depends_on` += `p6-f05-02-shared-front-pages.m1-theme-contract`. Why: that card makes `Theme` ask only for the shared front matter's places and styles, so this type's own places and styles go in its own theme without editing `front-matter.ts` (`p6-f05-02` round 1, Medium 1). Owner-delegated 2026-12-30: recommended option. No criterion changed.
