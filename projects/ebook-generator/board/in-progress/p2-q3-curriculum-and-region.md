@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
 status: in-progress
-modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md]
+modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f02.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/specs/features/known-issues-f04.md, projects/ebook-generator/specs/SPEC.md, projects/ebook-generator/specs/TRACEABILITY.md, projects/ebook-generator/specs/features/feature-02-order-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-curriculum.md, projects/ebook-generator/specs/features/feature-04-validator-book-wide.md, projects/ebook-generator/specs/GLOSSARY.md]
 depends_on: [p2-q2-book-wide-checks]
 milestone: side
 repo: knowledge-repo
@@ -90,8 +90,7 @@ Ask with `AskUserQuestion`; never guess. Recommended options first.
 
 - [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-30, 3 items fixed: AC37's must-fail made
   concrete (Standard's maximum is Phase 4's), AC44's must-fail made AC44's own, feature-03's new D9 and trace rows put
-  in order. Not fixed, outside this card's modules: GLOSSARY.md does not yet hold the new terms (*curriculum*, *unit*,
-  *syllabus list*, *region*, *region sheet*); each is defined at the top of the file that uses it.
+  in order. GLOSSARY.md, at first outside the modules, now holds the new terms (round 1, Medium 7).
 - Correction to the card's AC5 example: 230 V is not by itself wrong for India (India's nominal value under IS 12360,
   230 V or 240 V, is UNVERIFIED here); the review's 220 V is NCERT's (UNVERIFIED, no NCERT page fetched). So 230 V is a
   region entry only against a list's curriculum value of 220 V (feature-04 AC43, D20); the 13 A plug fuse is the plain
@@ -140,3 +139,13 @@ Notes:
   CBSE Science 086 2025-26 syllabus read at its official URL (no induction, generator or motor in Class 10 Unit IV).
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). spec written: feature-02-order-curriculum (AC30-AC46, D5-D9), feature-04 §I (AC39-AC45, D19-D20), feature-03 AC21-AC22 D9, SPEC, R51-R55, HANDOFF; Q1-Q5 owner-delegated (a)
 - 2026-12-30 s-Prashants-MacBook-Pro-f3ccb5d7: released to in-progress/. round 1 FAIL: fixing Highs 1-3, folding M4-M8, L9-L12
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (spec-writer, Opus 5.5 at high): round 1 fix. High 1: conventions built
+  from the list's and sheet's values, checked in AC31's call (feature-04 AC46, D21), the reviewer's case walked through.
+  High 2: a list has one or more sources, each curriculum value naming its own (D22); 220 V cited to NCERT ch. 12 §12.4
+  (https://ncert.nic.in/textbook/pdf/jesc112.pdf, read 2026-12-31; the CBSE 086 PDFs state no mains value); AC42's I5
+  planting states its context. High 3: the *syllabus* placeholders (D23), AC16 and book-wide AC37 edited in place.
+  Mediums 4-8 and Lows 9-12 folded: AC40's recall bar, AC45 fail closed for every book and every rewrite or fix, list
+  ids (D24), GLOSSARY terms, must-pass/must-fail cases, AC43's wording, AC8 and AC24 pointers, and the example list
+  moved to 2026-27 (in date). Found on the way: CBSE's 2026-27 Class 10 Science syllabus includes motor, electromagnetic
+  induction and generator "assessed only formatively", so they are optional topics on the example list; I4's
+  off-syllabus case now uses the 2025-26 list, which names none of them.

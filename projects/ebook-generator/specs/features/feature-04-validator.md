@@ -110,7 +110,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   reflected rays meet, which a convex mirror's never do; or a reason that does not lead to what it is said to show);
   a formula error; a unit error; a sign error; and a question error (AC16a). The chapter passes only with 4 or more on
   each of the three scores and no entry: one entry fails it, whatever its scores. An entry with a field missing or
-  empty, or a kind not one of the five (seven with §I's *syllabus* and *region*, AC42), makes the judge's answer invalid, and no valid answer is AC21's case.
+  empty (§I's two *syllabus* placeholders aside, D23), or a kind not one of the five (seven with §I's *syllabus* and *region*, AC42), makes the judge's answer invalid, and no valid answer is AC21's case.
 - **AC16a** — Given a chapter's MCQs, QnA questions and worksheet tasks, when the AI judge runs, then it reads each as
   a student at the reader level would and answers it. A question that reads two ways with different answers ("two 6
   ohm and 3 ohm resistors in parallel"), lacks a value or condition it needs, or (an MCQ) has no correct option or

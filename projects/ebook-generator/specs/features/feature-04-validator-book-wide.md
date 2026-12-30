@@ -62,7 +62,7 @@ These rules hold for every check below:
   before any chapter is written to them the AI judge checks them. Two sections that both teach one concept, formula or
   worked example as new fail the contents page, the entry naming both; a section that names an earlier one and
   practises or applies it does not. A factual, formula, unit or sign error in the conventions (as feature-04 AC16
-  defines each) fails the contents page too. Must fail: I8's contents, the lens formula taught in 1.5 and in 2.1 and
+  defines each) fails the contents page too, and so does a *region* entry on them (§I AC46, D21). Must fail: I8's contents, the lens formula taught in 1.5 and in 2.1 and
   power in 4.5 and in 5.1, with one entry each; conventions saying distances measured along the incident light are
   negative (I1). Must pass: "1.5 The lens formula" beside "2.3 Problems on the lens formula of 1.5". AI calls: one for
   the contents as written and one per regeneration of the contents page after it, so at most 1 + 2 = 3 (AC38).
@@ -112,7 +112,7 @@ These rules hold for every check below:
   them, and at most 10% of its clean items (D16). A check that flags nothing, or everything, fails. The tier takes new
   orders only while every check meets this, as feature-04 AC16b says for AC16c; the run is AC16c's.
 - **AC37** — *Error path:* Given a part a check of AC31 to AC34 still fails after its 2 regenerations, or a check that
-  cannot run or gives an entry with its place, statement as written, what is wrong or correct statement missing (or,
+  cannot run or gives an entry with its place, statement as written, what is wrong or correct statement missing (§I's placeholders aside, D23) (or,
   AC34, an expression that cannot be computed), when the attempt continues, then the attempt fails (feature-04 AC20)
   or counts as one that cannot finish (AC21); no version is delivered with such a check failed or not run, except as a
   rewrite's or fix's warning, and the record names the check and the part (AC22).

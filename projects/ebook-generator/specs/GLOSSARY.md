@@ -2,7 +2,7 @@
 
 > Every term SPEC.md and the feature files use with an exact meaning. Moved out of SPEC.md by `p2-20` to keep it
 > within 300 lines; feature files may define a term of their own, and the main ones are listed here too.
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-31 by `p2-q3-curriculum-and-region` (curriculum and region terms)
 
 ## INDEX
 1. [Terms](#terms) — SPEC.md's terms first, then those from the feature files
@@ -41,3 +41,13 @@
 | Pending | A payment whose result the app has not yet received (feature-09) |
 | Active / ending / paused | A plan that renews on its date / one the user cancelled, running to its end date / one whose renewal failed, with no allowance until paid (R37, feature-09) |
 | App language / book language | The language the app's screens and emails use for a person (R5) / the language a book is written in, chosen when it is ordered (F2); each one of the nine (feature-12) |
+| Curriculum | A board, a class and a subject as the board names it, such as CBSE Class 10 Science (086); at first CBSE classes 9 to 12 only, optional on a course / workbook order (feature-02 AC30) |
+| Unit | A numbered part of a curriculum's syllabus as the board's document names it ("Unit III: Natural Phenomena"); an order chooses one or more |
+| Syllabus list | The admin's record of one curriculum's syllabus for one academic year: its sources, units, topics and curriculum values, versioned (feature-02 AC41 to AC43) |
+| Topic, list id | An entry of a syllabus list's unit, *required* or *optional*, with its excluded items and page figure; its list id stays the same in every version of the list while the topic stays (feature-02 AC43) |
+| Chosen topics | The topics of the units chosen on an order; a curriculum book teaches every required one and nothing outside them (feature-04 §I) |
+| Page figure, syllabus pages | The pages a topic needs, set by the admin (1 to 50) / the sum of the required chosen topics' figures, at least 24, below which an order is refused (feature-02 AC35, AC36) |
+| Curriculum value | A value one of a list's sources fixes, with its place there, such as NCERT's mains supply of 220 V; it wins over the region sheet (feature-04 D21, D22) |
+| Current academic year | The one that began on the latest 1 April, India time; a list for an earlier year is out of date (feature-02 AC34, AC44) |
+| Region, region sheet | The country whose units, mains values, currency and examples a book follows: the account's billing country, India until one is set / the admin's sourced values for one country (feature-02 AC38, AC45) |
+| Section line | The line per contents section, kept with the book and not printed, on what it teaches; in a curriculum book it names its topics' list ids, or marks the section *practice* (feature-03 AC20, AC21) |

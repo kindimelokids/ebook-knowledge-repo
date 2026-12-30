@@ -138,14 +138,19 @@ again after it.
   it teaches, or marks the section *practice* (it practises earlier sections and teaches nothing new). Every required
   chosen topic is named by at least one line; an optional one may be; no line names a topic outside the chosen units.
   Every chapter's writing, rewriting with AI and fixing is given its sections' topics and their excluded items.
-  feature-04 AC39 and AC40 check the contents before any chapter is written. Must pass, for CBSE Class 10 Science
-  2025-26, Units III and IV: a line "2.1 Laws of refraction and refractive index" naming the topic "Refraction; laws of
-  refraction, refractive index". No AI call of its own (D9).
+  feature-04 AC39 and AC40 check the contents before any chapter is written. Must pass, on feature-02-order-curriculum's
+  example list (CBSE Class 10 Science 2026-27, Units III and IV): a line "2.1 Laws of refraction and refractive index"
+  naming the topic "Refraction; laws of refraction, refractive index". Must fail (feature-04 AC39): no line naming it; a
+  line with no list id that is not marked practice. A topic keeps its id across list versions (feature-04 D24). No AI
+  call of its own (D9).
 - **AC22** — Given any order or free preview, when its contents, chapters, rewrites or fixes are written, then the
   writer is given the order's region (feature-02 AC38) with its region sheet's values, or its name alone when it has
   no sheet, and the syllabus list's curriculum values, which win where both give a value (feature-04 AC43); the
-  conventions (AC20) record the region's and the curriculum's values the book uses. For a CBSE Class 10 Science book
-  whose list holds the mains voltage, the conventions carry that value. No AI call of its own (D9).
+  conventions (AC20) are built from them: each value the book uses that the list or the sheet gives is copied from it,
+  the curriculum's winning, and feature-04 AC46 checks that before any chapter is written (feature-04 D21). Must pass:
+  a book on the example list whose conventions carry "mains supply: AC 220 V, 50 Hz". Must fail (feature-04 AC46): its
+  conventions carrying 230 V. Must pass: a book in a country with no sheet, written with the country's name alone. No
+  AI call of its own (D9).
 
 ## States and edge cases
 
@@ -254,4 +259,4 @@ taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed
 | AC19 | R48; R14; SPEC F1 failure modes |
 | AC20 | SPEC F3, F4 steps; R10; `prototypes/book-quality-review` I1, I8; feature-04 AC31 to AC34; owner-delegated 2026-12-30 (D8) |
 | AC21 | SPEC F3 steps; R51, R52; `prototypes/book-quality-review` I3, I4; feature-02 AC30, AC43; owner-delegated 2026-12-30 (D9; feature-02 D5 to D7) |
-| AC22 | SPEC F3 steps; R54; `prototypes/book-quality-review` I5; feature-02 AC38, AC45; owner-delegated 2026-12-30 (D9; feature-02 D8) |
+| AC22 | SPEC F3 steps; R54; `prototypes/book-quality-review` I5; feature-02 AC38, AC45; owner-delegated 2026-12-30 (D9; feature-02 D8; feature-04 D21, AC46) |

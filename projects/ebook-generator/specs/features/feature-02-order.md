@@ -65,7 +65,7 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
   the checklist is no longer chosen on the order. Every other extra of AC6 is offered as for other types.
 - **AC8** — Given the user chooses no reader level, when the order is recorded, then it carries the type's default:
   child for a children's picture book, expert for a reference / case book, adult for a course / workbook and a
-  how-to / guide.
+  how-to / guide; an order with a curriculum carries teen instead (AC33, A8 of the curriculum part).
 - **AC9 (error)** — Given an uploaded image the app cannot read, or one showing refused content, when the user adds
   it, then it is refused with the reason, before any preview or charge (the image rules are feature-06's).
 
@@ -120,7 +120,7 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
   made, when it is regenerated (feature-04), then the user is told, with the delivered book, which previewed part
   changed and why.
 - **AC24** — Given an order that was previewed, when the user changes any field of it (topic, type, language, tier,
-  pages, reader level or an extra) before paying, then they are told, before paying, that the book will not keep the
+  pages, reader level, an extra, the curriculum or its units) before paying, then they are told, before paying, that the book will not keep the
   preview; the paid book is made whole; the preview already taken still counts toward the 3; and a new preview of the
   changed order, if asked for, counts as another. Ticking the sensitive box, or giving AC11's confirmation that the
   book is not sensitive, is not a change here: the order keeps its preview.
@@ -244,7 +244,7 @@ for the owner's next bulk review; none is open.
 | AC5a | SPEC F2 step 1 (pages, 24 to 300); R11; Data in ("whole number"); known-issues-f02 m6 |
 | AC6 | SPEC F2 step 2; R2, R24, R25, R33, R46; KICKOFF §6 Form inputs |
 | AC7 | R46; SPEC Glossary ("not in picture books"); owner 2026-12-22 (Q4) |
-| AC8 | R25 |
+| AC8 | R25; feature-02-order-curriculum AC33, A8 (`p2-q3` round 1, Low 10) |
 | AC9 | SPEC F6 failure modes; R16 |
 | AC10 | SPEC F2 failure modes; R16; SPEC Users and roles (public refused-topics list); assumption A2 |
 | AC10a | R16 (refused before any charge); N7; owner-delegated 2026-12-28 (D3); known-issues-f02 m3 |
@@ -261,7 +261,7 @@ for the owner's next bulk review; none is open.
 | AC21 | owner 2026-12-22 (Q3); owner-delegated 2026-12-22 (D2) |
 | AC22 | R45; SPEC F5; N3; owner 2026-12-22 (Q1); owner 2026-12-23 (Q8, Q9); assumption A6 |
 | AC23 | R45, R49; SPEC F4; owner 2026-12-22 (Q1) |
-| AC24 | R45; R24; N7; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (D1) |
+| AC24 | R45; R24; N7; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (D1); feature-02-order-curriculum AC40 (`p2-q3` round 1, Low 11) |
 | AC25 | SPEC F2 step 5 and success; R7, R24 ("generation never waits for the user"); N4 |
 | AC26 | SPEC F2 step 5 and success; SPEC F9 success; R7; N4 |
 | AC27 | SPEC F2 failure modes (too few credits); R7; assumptions A4, A5 |
