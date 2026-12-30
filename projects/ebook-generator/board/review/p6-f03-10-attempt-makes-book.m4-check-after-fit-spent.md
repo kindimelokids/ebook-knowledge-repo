@@ -4,7 +4,7 @@ title: "A judge failure on a part the fit already regenerated twice is decided b
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-rewrite.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: A
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T03:14:14+0530
 branch: card/p6-f03-10-attempt-makes-book.m4-check-after-fit-spent
-review_round: 0
+review_round: 1
 review_lines: 1
 ---
 
@@ -126,3 +126,4 @@ The concurrency of writes (`m3-parallel-writes`); the fit's first plan.
   https://github.com/kindimelokids/ebook-app/actions/runs/52849855272 on `6dbe588`: **Success** (tests 1254, pass 1134, fail 0, skipped 120).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review. Head `6dbe588`, tier light (effort medium). For the reviewer: AC1 is a
   decision, not code (§Decision (AC1)). It keeps `rewrite()`, so the diff is one test file. Failing-first is the mutation run in Pre-flight.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
