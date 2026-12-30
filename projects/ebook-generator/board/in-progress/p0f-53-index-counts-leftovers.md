@@ -3,7 +3,7 @@ id: p0f-53-index-counts-leftovers
 title: cleanup.sh line counts, the leftovers of p0f-52
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 milestone: side
@@ -82,3 +82,4 @@ Notes:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p0f-52-index-counts-for-html`'s round-1 PASS.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). implemented; board-scripts 944 ok
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL
