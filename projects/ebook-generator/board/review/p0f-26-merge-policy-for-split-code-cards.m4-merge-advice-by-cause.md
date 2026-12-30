@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause
 title: "chain_merge_advice names a reconcile card for every blocker, but rule 5 files one only for a conflict with main"
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m3-gathered, p0f-26-merge-policy-for-split-code-cards.m5-gathered, p0f-26-merge-policy-for-split-code-cards.m6-gathered]
 milestone: side
@@ -14,6 +14,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-31T01:41:56+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m4-merge-advice-by-cause — advice text follows rule 5
@@ -87,3 +89,4 @@ Note for the reviewer, not fixed (out of this card's modules): `split-code-cards
 - 2026-12-30 s-Prashants-MacBook-Pro-0425fc14: `depends_on` gains `.m6-gathered` (finding 4 of its round 1): AC5 reads the table as `.m6-gathered` leaves it, so m6 must be done first. AC5's "a suite that fails only on the merge" is now "tests that fail only on the merge, whichever module" in the table: copy the table, not that phrase. Before correction, AC5 grouped exit 7 and exit 1 with the no-card causes ("no card, a HANDOFF note and a word to the owner for exit 4 ..., exit 6, exit 7 and exit 1"); now exit 7 and exit 1 are "run it again", the note only after the same stop twice.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests 75d3a917 (16 fail), fix dfc3250a; all five test scripts green; released to review/.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
