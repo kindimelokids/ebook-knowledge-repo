@@ -29,6 +29,7 @@ review_lines: 1
 5. [Pre-flight](#pre-flight)
 6. [Review](#review)
 7. [Handoff log](#handoff-log)
+8. [Closure](#closure)
 
 ## Goal
 
@@ -86,7 +87,27 @@ Read against ebook-app `origin/master` `9156ba0`; two cards in review are named 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `medium`. Author: `architect`.
-- Round 1: pending
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-architecture`). Verdict, verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/architecture/module-map.md:58 (`orders` row, `draft`); ebook-app origin/master `src/modules/orders/orders.ts:99-105, 172-176` | The new text says the check is `draft`'s last step, so `not-offered-yet` "answers first and spends no `ai-text` call". The code does the opposite. `draft` returns `incomplete` before the check, but `answerFor` decides `not-offered-yet` only after `checkAndKeep`, because its `topic` part needs the check's `kind`. The code's own comment says a type or language not offered yet "spends a check, f05 known issue 5". | A test author or a cost planner for `p6-f02-16`/`p6-f05-11` goes by the map. They assert zero `ai-text` calls for a Hindi or non-course draft, and the test fails against correct code. Or an implementer moves `not-offered-yet` ahead of the check to match the map, and the medical/legal/financial `topic` problem can no longer be raised. The map now contradicts a recorded known issue. |
+| 2 | Medium | architecture/account-deletion.md:49; architecture/module-map-surface.md:66; ebook-app `card/p6-f03-02…` 537abb0 `library.ts:96-98, 119-120, 158-167` | Erasing by key prefix `<bookId>/` is sound as a matching rule: `bookId` is `randomUUID()`, so it has no `/` and no LIKE wildcards, and the trailing `/` stops one id matching the start of another. The set of ids it is applied to is incomplete, though. It runs only on `deleteBook`, and on `eraseUser` over the ids from `library.books` (account-deletion step 4, :130). `dropUnmade` deletes the book row and its seals but leaves its stray rows. `addVersion` can also write a stray after its `db.tx` finds no book row: it answers `sealed`, then `removeOrRecord` runs in `finally`. | A job ends and seals while a late attempt is still saving. The save is sealed, and the blob removal fails, so a `library_stray_files` row `<bookId>/<uuid>.pdf` is written. The failed order's `dropUnmade` then removes the book. At account erasure `library.books` no longer lists that id, so the row and the PDF holding the user's book both survive. The table has no user column, so nothing can find them afterwards. AC5's original failure therefore still holds for dropped books (F1 AC23/AC28-30). |
+| 3 | Medium | architecture/module-map.md:58 (`order(orderId, {userId})`, "open for the f11 planner"); plans/feature-11-admin.md:59; board/todo/p6-f11-04-orders-and-order-page.md:34 | The map records the owner-only `{userId}` form, which exists only on branch 0b091c1. Two other files still say `order(orderId)` reads any user's order for the admin: the f11 plan and the f11-04 card. f11 is already planned, so "the f11 planner" will not see the open point. No known-issues row or card log carries it. AC4 asks that every file citing a changed signature agrees. | The f11-04 implementer follows the card and adds `order(orderId) → OrderView`. That clashes with the merged `order(orderId, {userId})`, or drops the owner check the order page now relies on, so another user's order could be shown. `tsc` or the code review catches it, but only at the cost of a round. |
+| 4 | Low | architecture/module-map.md:56 (`library` Owns) and :11 (header); account-deletion.md:49; ebook-app master `library/migrations/001-library.sql:38` | The header says the `library` row was "read against ebook-app `9156ba0`", but `library_seals`, which is on master, is still missing from Owns and from account-deletion. This is already recorded in known-issues-architecture-part2 §10 (finding 4). The card fixed the `checkRecord` half of that finding and neither updated the entry nor closed the seals half. | Someone writing `library.eraseUser` from account-deletion deletes `library_books` while `library_seals` still references it, and gets an FK violation. The header claim suggests the row is complete. |
+| 5 | Low | architecture/module-map.md:37 (`jobs` Owns); account-deletion.md:38 | The row now says `step` is "not built on `9156ba0`", yet Owns still lists `jobs_steps` as an existing table. No migration creates it: `jobs/migrations/001-keys-and-lost.sql` makes only `jobs_keys` and `jobs_lost`. | A migration author or a test reader looks for `jobs_steps` on master and does not find it. |
+| 6 | Low | architecture/module-map.md:40 vs §Allowed calls `orders (7)` row | The `languages` row now names `digitsToAscii` as `p6-f02-08`'s, used by `orders` (`form-model.ts:1`, `order-form.tsx:4`). The Allowed-calls `orders` → `languages` list (`t`, `dir`, `LANGS`, `OFFERED`, `pickLang`) leaves it out, and nothing records the gap. The table was rightly left untouched. | A code reviewer who reads that list as closed flags a legitimate import. |
+| 7 | Low | architecture/module-map.md:40 | The wording "`script` the ISO 15924 code, each language's the book schema's pair" is garbled. | A reader cannot tell what `p6-f02-17` added. |
+
+Notes:
+- AC1-AC3 met against ebook-app origin/master. AC5 met for the table listing. The extra rows agree with the code apart from findings 1 and 3. The Allowed-calls table and rules 1-10 are untouched. Line counts are 299, 93 and 285. Not verified: whether `messaging.send` dedupes by key durably.
+````
+
+- Folded on this card, a coordinator exception to rule 6 (each a wrong sentence in this card's own diff), coordinator decision 2026-12-30: finding 1, the map's `draft` text (`module-map.md:58`) now says `incomplete` answers before the check and `not-offered-yet` is decided after `checkAndKeep` and spends one check (f05 known issue 5); finding 3, a coordinator log line on `board/todo/p6-f11-04-orders-and-order-page.md` (the `{userId}` form is owner-only once `p6-f02-17…m1-gathered` merges; the admin read needs its own call; the f11 plan not edited), and the map's pointer now names that line.
+- Recorded (`review-loop.md` §Follow-up cards, product document): findings 2, 5, 6, 7 in `architecture/known-issues-architecture-part3.md` (new; part 2 reached 300 lines); finding 4 as a status update of part 2 §10 (its finding 4), not a duplicate. Finding 2 is also a code gap, so it is the card `todo/p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books` (coordinator decision 2026-12-30). `known-issues-rule.sh`: ok.
 
 ## Handoff log
 
@@ -95,3 +116,8 @@ Read against ebook-app `origin/master` `9156ba0`; two cards in review are named 
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (architect): `modules:` gains `module-map-surface.md` (AC5 says the planner adds it; nobody had) and `account-deletion.md` (map rule 8: a new table gets its row there; `generation_steps` too); neither held by a card in flight at the time. Coordinator scope added: `generation` after `p6-f03-17`, `orders`, `app`, `languages` after `p6-f02-17` (`orders.order(orderId, {userId})`, the web's `generation: {start, status}`), `orders.listFor` per G3. Choices, each owner-delegated 2026-12-30: recommended option: (1) code still in review is mapped with its card and branch head beside master's form, not left out; (2) `library_stray_files` rows are erased by key prefix `<bookId>/`, as the table has no book or user column; (3) `order`'s `{userId}` form leaves f11's admin read of any order open for the f11 planner, not decided here. Seen, not fixed (outside `modules:`): `library.ts:54-55` still checks "inside a tx" by two `txid_current()` reads where `db.inTx` now serves; `p6-f02-11`'s 2026-12-29 log line still says it builds `listFor` (G3). Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). AC1-AC5 and coordinator scope; evidence in Pre-flight
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: closing after round 1 PASS: findings 1 and 3 folded, 2 and 4-7 recorded, card seeded for 2. `modules:` gains nothing more: the f11-04 log line, the new card, `known-issues-architecture-part3.md`, part 2 §10 and `architecture/INDEX.md` are the closer's board and record edits.
+
+## Closure
+
+Passed round 1; findings 1 and 3 folded (coordinator exception to rule 6); 2, 4, 5, 6, 7 in architecture known-issues (part 3, and part 2 §10); finding 2 also card `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`. A knowledge-repo card: nothing to merge.

@@ -1,0 +1,23 @@
+# Known issues — architecture (part 3)
+
+> The continuation of [known-issues-architecture-part2.md](known-issues-architecture-part2.md), which reached 300 lines. Same rule:
+> Medium and Low review findings and map rulings on architecture documents, kept here instead of as cards
+> (`factory/standards/review-loop.md` §Follow-up cards). Read when the code for the named module is planned or built.
+
+## INDEX
+1. [p6-f02-07-per-book-payment.m2-gathered round 1, findings 2, 5-7](#p6-f02-07-per-book-payment.m2-gathered-round-1-findings-2-5-7) — `library`, `jobs`, `languages`, `orders`: a dropped book's stray rows outlive erasure (card `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`); `jobs_steps` listed but not built; `digitsToAscii` missing from `orders` → `languages`; the `script` wording garbled
+
+## p6-f02-07-per-book-payment.m2-gathered round 1, findings 2, 5-7
+
+Source: review of `p6-f02-07-per-book-payment.m2-gathered` round 1 (2026-12-30, `reviewer-architecture`, PASS), `board/done/p6-f02-07-per-book-payment.m2-gathered.md`
+§Review. Copied word for word. Findings 1 and 3 were folded on that card (a coordinator exception to rule 6). Finding 4 updates part 2 §10.
+Finding 2 is also the card `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books` (milestone C), because the gap is in code.
+
+Modules: `library`, `jobs`, `languages`, `orders`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | architecture/account-deletion.md:49; architecture/module-map-surface.md:66; ebook-app `card/p6-f03-02…` 537abb0 `library.ts:96-98, 119-120, 158-167` | Erasing by key prefix `<bookId>/` is sound as a matching rule: `bookId` is `randomUUID()`, so it has no `/` and no LIKE wildcards, and the trailing `/` stops one id matching the start of another. The set of ids it is applied to is incomplete, though. It runs only on `deleteBook`, and on `eraseUser` over the ids from `library.books` (account-deletion step 4, :130). `dropUnmade` deletes the book row and its seals but leaves its stray rows. `addVersion` can also write a stray after its `db.tx` finds no book row: it answers `sealed`, then `removeOrRecord` runs in `finally`. | A job ends and seals while a late attempt is still saving. The save is sealed, and the blob removal fails, so a `library_stray_files` row `<bookId>/<uuid>.pdf` is written. The failed order's `dropUnmade` then removes the book. At account erasure `library.books` no longer lists that id, so the row and the PDF holding the user's book both survive. The table has no user column, so nothing can find them afterwards. AC5's original failure therefore still holds for dropped books (F1 AC23/AC28-30). |
+| 5 | Low | architecture/module-map.md:37 (`jobs` Owns); account-deletion.md:38 | The row now says `step` is "not built on `9156ba0`", yet Owns still lists `jobs_steps` as an existing table. No migration creates it: `jobs/migrations/001-keys-and-lost.sql` makes only `jobs_keys` and `jobs_lost`. | A migration author or a test reader looks for `jobs_steps` on master and does not find it. |
+| 6 | Low | architecture/module-map.md:40 vs §Allowed calls `orders (7)` row | The `languages` row now names `digitsToAscii` as `p6-f02-08`'s, used by `orders` (`form-model.ts:1`, `order-form.tsx:4`). The Allowed-calls `orders` → `languages` list (`t`, `dir`, `LANGS`, `OFFERED`, `pickLang`) leaves it out, and nothing records the gap. The table was rightly left untouched. | A code reviewer who reads that list as closed flags a legitimate import. |
+| 7 | Low | architecture/module-map.md:40 | The wording "`script` the ISO 15924 code, each language's the book schema's pair" is garbled. | A reader cannot tell what `p6-f02-17` added. |
