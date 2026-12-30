@@ -4,7 +4,7 @@ title: "library: test the saves that race dropUnmade; the swallowed cleanup erro
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
 depends_on: [p6-f03-02-first-version-in-library, p6-f08-12-download-the-pdf-locally]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-30T14:34:59+0530
 branch: card/p6-f03-02-first-version-in-library.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-02-first-version-in-library.m1-gathered — library: the dropUnmade races, the swallowed cleanup error, version 1's profile
@@ -100,3 +102,4 @@ Suite: `npm test` 894 tests, 790 pass, 103 skipped, 1 fail: `test/worker-entry.t
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f08-12-download-the-pdf-locally`, the A card on `library` and `test/library.test.ts`, so this hardening runs after it (collision check, `plans/milestones.md` §A); its findings (races against `dropUnmade`) do not change A's one-user path. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: done AC1-AC4 test first (3 commits on the branch, head 1bcf41e); next a fresh `reviewer-code` round 1. Follow-up for the planner: map-sync of `library_stray_files` into `module-map-surface.md`.
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
