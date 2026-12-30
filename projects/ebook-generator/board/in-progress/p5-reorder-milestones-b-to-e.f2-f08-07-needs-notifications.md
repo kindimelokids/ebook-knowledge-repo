@@ -3,7 +3,7 @@ id: p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications
 title: "B's `f08-07` extends C's `notifications` module before `f03-09` creates it"
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f08-02-remake-tests.md, projects/ebook-generator/board/todo/p6-f08-06-my-library-list.md, projects/ebook-generator/board/todo/p6-f02-09-price-shown-and-held.md, projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md, projects/ebook-generator/board/todo/p6-f03-14-ready-notice.md, projects/ebook-generator/board/todo/p6-f04-12-passed-and-disclaimer-shown.md]
 depends_on: [p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order]
 repo: knowledge-repo
@@ -14,9 +14,9 @@ parent: p5-reorder-milestones-b-to-e
 depth: 1
 source: review of p5-reorder-milestones-b-to-e round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-6ecbcbef
+claimed_at: 2026-12-30T15:00:42+0530
+branch: 
 ---
 
 # p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications — fix surviving finding: f08-07-needs-notifications
@@ -120,3 +120,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p5-reorder-milestones-b-to-e round 2 (depth 1).
 - 2026-12-30 (planner, closing the parent): finding, reproduction and criteria filled in; milestone B, reviewer `reviewer-plan`.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
