@@ -159,7 +159,27 @@ Notes:
 - Finding 1 does not reopen the delegated direction; it asks to reconcile the long-lived-worker assumption with ADR 0002's open H3.
 ````
 
-- Round 2: pending — fresh
+- Round 2: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/adr/0015-judge-different-model.md:80-82, :110, :117, :119; against :57-59 (C3), :124-125 and :133-135 (C5), :220-221 | This defect is new in the fix. Probe ids are now keyed by (hash, row), refreshed every 24 h, and replaced by a live call's id (:80-81). The fingerprint, which includes "the id reported" (C5 i), is computed only when "a worker whose key lacks a fingerprint" (:81-82). That happens "once per beat key" (:117), and a beat key lasts the whole deploy. So when the judge row's recorded id changes, the key's fingerprint keeps the old id. Check (c) and C3's `judgeTested` both read that stale value (:88, :119). This contradicts C5's "Any change is a new fingerprint with no pass, so the tier closes" and the Consequences' claim that an alias change is "seen ... (≤ 24 h)". In round 1's text, H3 recomputed the fingerprint on every drain. The new keying removed that. | DeepSeek re-points the judge's alias to new weights, which report a new id (ADR 0004 E8 shows it does re-point). The next 24 h probe, or the next live judge call, writes the new id. Check (b) still holds. The beat key's fingerprint still hashes the old id, so (c) finds the old pass. Premium keeps selling with a judge that never ran the sample, for up to 89 days, until the 90-day age expires or the next deploy. Every part it judges is marked `judgeTested = tested`, which breaks C3's promise that such books are "always findable". |
+| 2 | Medium | 0015:75-77 | "Probes it under a database lock" does not say what kind of lock. Module-map rule 9 forbids a provider call inside a `db.tx`, so a lock scoped to a transaction is ruled out. A session lock needs a session connection, and H3 functions usually reach Postgres through a transaction pooler (ADR 0006 E5). The ADR also does not say whether a second drain waits for the lock or skips. | A code card wraps the probe in `db.tx` with a transaction lock, which breaks rule 9. Or the lock holds a pooled connection while a hung provider call waits for its timeout, and concurrent drains block toward their 300 s limit during an outage. The code review would catch this. |
+| 3 | Medium | 0015:74-80 | The probe paragraph never says when a long-running H2 process checks whether a probe has gone stale or a retry is due. Only the beat has a period (:72). "Due an hour early so a healthy tier does not lapse" and "for the first worker after it" imply a check on every beat, but the text does not say so. | A planner reads the probe as happening at start only. An H2 worker that has run for more than 24 h lets every probe lapse, Premium answers `identity-unknown`, and it stays closed until a restart. It fails closed. |
+| 4 | Low | 0015:110 | "A redeploy is a new build id: a new fingerprint" can be read as "a new fingerprint value". The fingerprint hashes (i)-(v), not the build id, so an unchanged judge gives the same value. | A planner puts the build id into the fingerprint, and every deploy closes paying tiers with `no-pass` until the sample is run again (₹170-616, `UNVERIFIED`). |
+| 5 | Low | 0015:224-226 | The Consequences record the closed window after a settings change ("until the new hash's probes return"). They do not record the window after a redeploy or rolling deploy: the new key has no fingerprint yet, so (c) fails for every live key. | Paying tiers close for a few seconds on every deploy. A planner's test that expects no gap during a rolling deploy at an unchanged hash fails. The tier fails closed. |
+| 6 | Low | 0015:108-109, E11 :284 | Because a probe is due an hour early, a hash is re-probed every 23 h, not every 24 h. That is about 1.04 rounds a day, about ₹0.0151 at the worst-case nine v4-pro rows, against the stated "≤ ₹0.015 a day per hash". | No practical effect. The bound is off by under 1%. |
+
+Notes:
+- Round 1's High 1 fixed: beats keyed by (hash, build id), database clock, no delete on stop; probes keyed by (hash, row) with 24 h TTL, early refresh, lock, `next try at`; check (o) over every live key; H3 walked; ADR 0002 choice 3 respected; Revisit names p4-07.
+- Recomputed: ₹0.0144 for nine rows; ≈ ₹21.6 at 1,440 drains; ≤ ₹0.12 for an hour of retries. Correct.
+- Walks: H2 and two-process reproduction stay closed apart from the stated window; rolling deploy closes only until the new key's fingerprint exists (Low 5).
+- Round 1 Lows 2-4 folded.
+- High 1 is new: the fingerprint is held per beat key while probes refresh; it fails open, the opposite of known-issues round 2 finding 2.
+````
 
 ## Handoff log
 

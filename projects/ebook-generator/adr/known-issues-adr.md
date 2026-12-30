@@ -3,7 +3,8 @@
 > Medium and Low review findings on ADRs, kept here instead of as cards
 > (`factory/standards/review-loop.md` §Follow-up cards, rule of `p0f-55`). Read when the code for
 > the named module is planned (Phase 5) or built (Phase 6). Each entry keeps its source and is
-> copied unchanged from the verdict; its line numbers are those of the ADR as reviewed.
+> copied unchanged from the verdict; its line numbers are those of the ADR as reviewed. Continued in
+> [known-issues-adr-part2.md](known-issues-adr-part2.md).
 
 ## INDEX
 1. [ADR 0005 round 1, findings 3-6](#adr-0005-round-1-findings-3-6) — `images`, `generation`, `validator`: frame size call path, placeholder timing, two decisions, the map's Ports pointer
