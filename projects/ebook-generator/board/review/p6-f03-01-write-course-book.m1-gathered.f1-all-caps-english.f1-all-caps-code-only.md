@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code
 title: "An ALL-CAPS text made only of CODE_WORDS (SORT AND FILTER) passes the writer language check: it has no counted letters left"
 phase: 6
 agent: implementer
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-443ddbb4
 claimed_at: 2026-12-30T16:53:33+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only — fix surviving finding: all-caps-code-only
@@ -119,3 +121,4 @@ OK pre-review p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: claimed; branch made at the chain tip (3ed7475) per `split-code-cards.md` §Starting a chain card. Finding confirmed real: on 3ed7475 each reproduction text is accepted in 1 call (the three AC1 tests fail there). Fix: in `counted`, when nothing counted is left after code is removed (and the quotes fallback is spent), the text is counted again with only code by its form removed (formulas, `#` errors, bracketed Latin after Hindi, and ALL-CAPS words with a digit, dot, underscore or a bracket after them); if letters remain, they were all function names and keys, and the text is counted whole. Hindi beside function names is untouched, since that path returns before the new step.
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: the class, what else leaves a text with no counted letters, decided: (1) a formula alone (`=SUM(A1:A10)`, `=VLOOKUP(A2,B:C,2,FALSE)`): real content, a table cell or a worksheet answer; counts for nothing, tested (`test/writer.test.ts:743`). (2) `#N/A` or `#VALUE!` alone: real content, an error value in a table; counts for nothing, tested (`:743`). (3) a code-shaped token alone (`A1`, `F4`, `STDEV.S`, `LOG10`, `SUM(A1:A10)` with no `=`): real content, a cell, a key or a call; counts for nothing, tested (`:743`). (4) a lone function name or key (`VLOOKUP`, `HOME`, `CTRL`): the same hole as `SORT AND FILTER`, since `HOME` the key and `HOME` the word cannot be told apart; counted whole, so refused as a group of one (`HOME` in `:715`).
 - 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: residual, not a finding of this card: a text of only function names inside a Hindi group (an MCQ whose options are `VLOOKUP` / `HLOOKUP` / `XLOOKUP`, a table cell `SUM`) now has its letters counted in that group, as master counts every ALL-CAPS word. A group where those letters outweigh the Hindi is refused and asked again (one more call), never shipped in English. Full `npm test` not run (load about 900, Postgres cannot start; coordinator's direction). Not merged: the chain stays open; `chain.sh --may-merge` is the closer's step.
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: released to review/ (round 1). tests 8f5f135 fail 3 on 3ed7475; fix 7d4acf6, writer tests 73/73, tsc 0, check-base 0; full suite skipped (load ~900, no Postgres); not merged
