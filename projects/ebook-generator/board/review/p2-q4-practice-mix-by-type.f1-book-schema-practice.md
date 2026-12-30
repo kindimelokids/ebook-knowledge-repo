@@ -3,7 +3,7 @@ id: p2-q4-practice-mix-by-type.f1-book-schema-practice
 title: "Fix surviving finding — book-schema-practice: the changes table leaves out the book schema and book-model"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-05-practice.md, projects/ebook-generator/specs/features/known-issues-f05.md, projects/ebook-generator/specs/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2026-12-31T01:01:33+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-q4-practice-mix-by-type.f1-book-schema-practice — fix surviving finding: book-schema-practice
@@ -124,3 +126,4 @@ this card).
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (spec-writer): AC1-AC4 met as the Pre-flight shows; filed
   `p4-book-schema-practice-fields`. Next: round 1, `reviewer-spec`.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). AC1-AC4 met; filed p4-book-schema-practice-fields
