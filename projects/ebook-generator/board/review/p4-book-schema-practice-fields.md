@@ -138,7 +138,25 @@ Notes:
 ````
 
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/architecture/book-schema.md:211-212 | The put-back plan limits worked examples to "formula sections and steps", but it puts back "the four arrays in `orderedExtras` when recorded" with no per-chapter condition. `numericals` needs one: F05P AC34 says "none if none does" teach a formula, and the schema's own `numericals` description and `ExamFormatsMatchOrder` say the same. `strictSchema` makes every property required, and `Extras.numericals` has `minItems: 1`. So a book-wide put-back forces at least one numerical into every chapter. | Take a curriculum book whose list records the numerical format, such as F05P AC33's CBSE example, and give it a chapter that teaches no formula ("life processes"). Strict mode forces `numericals` into that chapter. If the model returns `[]`, the writer's schema check refuses it. If it writes numericals, the validator fails it under AC34/AC41. Either way the chapter is regenerated, fails again, and the attempt fails. This is Medium, not High: AC34's must-hold for a chapter without numericals would show up in the writer card's own tests. |
+| 2 | Low | projects/ebook-generator/architecture/book-schema.md:209-210 | The strip removes `Worksheet.items` but does not say what happens to `Worksheet`'s `oneOf`. The `Worksheet` def has `required: []`. If a planner drops the `oneOf` along with `items`, `tasks` becomes optional in JSON mode. | In JSON mode (the default), a worksheet holding only `title` and `instructions` passes the writer's schema. It is then refused by `WorksheetTasksFrom20` when the full document is validated, which costs a regeneration. Strict mode is not affected, because every property is required there. |
+
+Notes:
+- High 1 closed and checked against app 751642e schemas.ts / schema-check.ts; the bullet names every 2.0 change that reaches the writer.
+- Strict-mode behaviour reproduced before and after the strip in a temp copy (removed); after the strip, sections, MCQs and worksheet require only the 1.x-safe fields plus `tasks`.
+- Plan sound against AC32-AC41 apart from finding 1.
+- book-schema.md exactly 300 lines, INDEX exact; Mediums routed byte-identical; Lows folded.
+- Not re-run: jsonschema sample validation (85a1fafb changed only prose).
+````
+
+- Closure: Passed (round 2 `VERDICT: PASS`), 2026-12-31. Medium 1 and Low 2 copied word for word to `architecture/known-issues-architecture-part3.md` §p4-book-schema-practice-fields round 2, findings 1-2 (product document, rule 6). No app merge: a knowledge-repo card.
 
 ## Handoff log
 
