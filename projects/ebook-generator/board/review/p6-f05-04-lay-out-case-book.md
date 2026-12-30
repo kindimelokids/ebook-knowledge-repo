@@ -206,7 +206,25 @@ Notes:
 - Deviations (1) and (3) acceptable; (2) see finding 1. `LaidOutType` local: Low, not a finding.
 ````
 
-- Round 2: pending
+- Round 2: FAIL — fresh `reviewer-code`, Opus 5.5 high, 2026-12-31. Verdict word for word:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/layout/templates/case.ts:52-55 (the `table` case) with src/modules/render/adapters/typst/book.typ:581 (`numbered-line`) | The High 1 fix drops every case table's column names without saying so. The writer prompt (src/modules/writer/prompts/case.ts:55) asks for "a table of at most 4 columns". The schema requires `columns`. Nothing tells the writer that the column names are not printed, or that the table must be drug, dose, note. No check reports the loss. The style-spec does draw row 4 as "3 numbered lines: drug, dose in orange bold, short note", with no header, so the fix matches the approved design. It is only safe when the cells explain themselves. Before this fix the header was drawn. | Valid content (validate passes, `overflows: []`, 24 pages), real Typst: Treatment table with columns `Medicine / Adult dose / Child dose` and the row `Paracetamol / 500 mg every 6 hours / 120 mg every 6 hours`. It prints as "1. Paracetamol **500 mg every 6 hours** 120 mg every 6 hours". The reader can't tell which dose is the adult's and which is the child's (Prednisolone: "40 mg once a day, 5 days  1 mg/kg once a day, 3 days"). In a medical book the adult dose is the one printed in bold. The AI judge reads the JSON, not the PDF, so nothing downstream catches this. The general set's "What to do: … a table fits here" loses meaning the same way (e.g. Before/After columns). |
+| 2 | Medium | book.typ:168-172 (`part-page` header, `left`/`right` grid) | The case book's running head gives each side half the width and has no overflow mark. It wraps much sooner than the card says. The Pre-flight residual says it happens "with the 180-character title only". | Real Typst: a 61-character English chapter title fits on one line. At 62 characters and more ("…in adults, including asthma,") the right running head takes two lines and climbs above the head line, to about 0.28 in from the top edge (style-spec: 0.42 in). The band holds about 91 to 104 characters, so every title between those lengths passes with no overflow and a broken head on every page of its chapter. Hindi behaves the same. A book title longer than about 60 characters on the left side does the same, and is not covered at all. Nothing is cut. Follow-up card. |
+| 3 | Medium | book.typ:563 (the band's `<overflow>` mark, `partRef` = the first case's) | The band's mark is bounded but misattributed. PartRef has no chapter-title member, so the run's rewrite path (generation/run.ts `freeVerdict` → `rewrite`) will write case 0 again. That never shortens the title. Each attempt then spends case 0's 2 regenerations and fails, naming "case 1 of chapter 1". It does not loop: REGENERATIONS bounds it, and a later attempt writes a new outline. | Real Typst: the band holds about 91 to 104 English characters (en, 105 characters: overflow neededPt 70.55, boxPt 51.84) and more than 107 Hindi characters with no overflow. So it takes a title over about 100 characters. Acceptable as a known input to p6-f05-09 if it is recorded there. Alternatives are a PartRef for the outline, or a length limit in the outline prompt. Neither is in this card's modules. Follow-up card. |
+| 4 | Low | test/render-case.test.ts (round 1 High 2 test) | The overflow test only uses a title of about 184 characters (4 long lines), so it does not pin the band's limit. | Mutant: band threshold `size.height + 30pt`. All tests pass, and a title of about 100 to 145 characters (3 lines, needed 70.55 against 51.84) would be clipped with no mark. |
+| 5 | Low | book.typ:584 (`numbered-line` cell join) | No test checks the gap between a line's cells. | Mutant `.join()` (no `h(step(theme, 1))`): every test passes, and the PDF would print "Amoxicillin500 mg…". |
+
+Notes:
+- Round 1's Highs fixed at ff25f06 under real Typst 0.15.1: caseSample('en') `overflows: []`, 24 pages; 4-5 rows fit, 6 overflow with one mark; 60-char title takes two lines inside the band; 105+ chars one mark. The two-line fit is tight (Low, taste, not graded). Medium 4 pinned.
+- layout-case + render-case 32/32; layout + render + generation 280/280, 0 skipped; pre-review (a)-(e) PASS, tier full; not a chain card.
+- Mutants killed: band never long; band always long; no mark; mark on every band; 3 pt between numbered lines; dose not bold. Survived: threshold +30 pt and no cell gap (findings 4, 5).
+- On finding 1: the design is followed exactly; the defect is that stored `columns` became invisible while the writer prompt still invites header-dependent tables. Fix in layout or writer prompt; writer is outside this card's modules, so the split card may have to declare it. Without an owner ruling that drug/dose/note binds the writer, the silent dose ambiguity in a medical book is High.
+````
 
 ## Handoff log
 
