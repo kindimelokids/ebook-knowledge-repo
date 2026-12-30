@@ -859,14 +859,21 @@ check "52 AC1 ... and so does the bare name's row"      silent "line 7 of projec
 check "52 AC2 a row with no file still names none"       says "line 8 of projects/ebook-generator/plans/INDEX.md"
 sed -i.bak 's/HTML, 6 views | 4/HTML, 6 views | 9/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"; run "$D" cleanup
 check "52 AC1 a wrong HTML count is reported"            says "a07.html has 4 lines, not 9"
+check "52 AC1 no row names a document that is not there" silent "is listed in"
+check "52 AC1 ... and the bare name has its own count"    silent "site.css has"
 rm "$P/plans/a07.html" "$P/plans/site.css"
 echo x > "$P/plans/b.md"; echo x > "$P/plans/my plan.md"; seq 1 3 > "$P/plans/site.css"
-printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [b](b.md "a title") | 1 |\n| [my plan](<my plan.md> "t.md") | 1 |\n| [b](b.md \047see x.md\047) | 5 |\n| `site.css` | [b.md](b.md) | 3 |\n' > "$P/plans/INDEX.md"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [b](b.md "a title") | 1 |\n| [my plan](<my plan.md> "t.md") | 1 |\n| [b](b.md \047see x.md\047) | 5 |\n' > "$P/plans/INDEX.md"
 run "$D" cleanup
 check "53 AC1 a link with a title is the document"      silent "line 5 of projects/ebook-generator/plans/INDEX.md"
 check "53 AC1 ... also in angle brackets"                silent "line 6 of projects/ebook-generator/plans/INDEX.md"
 check "53 AC1 ... and its count is checked"              says "b.md has 1 lines, not 5"
-check "53 AC4 a bare name in an earlier cell wins"       silent "b.md has 1 lines, not 3"
+printf '# INDEX\n\n| File | Link | Lines |\n|---|---|---|\n| `site.css` | [b.md](b.md) | 7 |\n| [b.md](b.md) | `site.css` | 9 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "53 AC4 a bare name in an earlier cell wins"       says "site.css has 3 lines, not 7"
+check "53 AC4 ... over a link in a later cell"           silent "b.md has 1 lines, not 7"
+check "53 AC4 a link in an earlier cell wins"            says "b.md has 1 lines, not 9"
+check "53 AC4 ... over a bare name in a later cell"      silent "site.css has 3 lines, not 9"
 rm "$P/plans/b.md" "$P/plans/my plan.md" "$P/plans/site.css"
 echo ': "${FACTORY_BRAND_NEW:-1}"' >> "$D/factory/scripts/worktree.sh"
 run "$D" cleanup
