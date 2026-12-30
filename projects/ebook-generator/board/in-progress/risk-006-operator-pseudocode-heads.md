@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -122,3 +122,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9c37d57). Finding reproduced and fixed as above. Known limits for the reviewer: an English clause of exactly a Python shape is still code (`for practice in groups:`, recorded since the parent); a head with an operator keeps its keyword counted when English stays (`if , print pass` counts `if`); short markless code heads (`if done:`, `while running:`) are counted, the cautious side. node_modules cloned from another worktree (its lock adds `sharp`). Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). operator heads keep their English; 470 tests green locally; check-base ok
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 to fix (Python heads with calls, indexes or dotted names)
