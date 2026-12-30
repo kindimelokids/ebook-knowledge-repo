@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/layout]
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: B
 repo: ebook-app
@@ -87,3 +87,4 @@ Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two section
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73 (planner, `p5-reorder-milestones-b-to-e` round 2): round 2: stays B. Every B type card draws or tests the disclaimer page this card draws (`p6-f05-02` AC1, AC4; `p6-f05-04`, `-06`, `-07` AC1 match it), so it is B's scope; moving the waiting cards to C would leave B with no book type.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to todo/. SCOPE STOP, no code written: drawing the page needs ebook-app/src/modules/render, which modules: does not declare. layout.compose only emits RenderInput parts; the Typst element library that draws each part kind is render's (ADR 0003 Decision 2; src/modules/render/adapters/typst/book.typ, the draw dictionary dispatches on part.kind, so a new 'disclaimer' part throws in render and AC5, which needs a real render, cannot pass). No existing part kind fits a heading-plus-paragraphs page without misusing it. Sibling cards that draw the same page (p6-f05-02, -04) declare layout + render. Planner: re-cut modules to [layout, render]; note p6-f03-05b-match-the-approved-course-layout.m1-gathered (todo, layout + render) will then contend for the same modules. Worktree and branch removed.
+- 2026-12-30 coordinator: modules re-cut to add `render` and the layout and render test files: drawing a page kind is `book.typ`'s `draw` table in render (ADR 0003 Decision 2), as p6-f05-02 and p6-f05-04 already declare. `p6-f03-05b…m1-gathered` (side, same modules) now waits on this card.

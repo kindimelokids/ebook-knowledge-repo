@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/render.test.ts, ebook-app/test/layout.test.ts]
-depends_on: [p6-f03-05b-match-the-approved-course-layout]
+depends_on: [p6-f03-05b-match-the-approved-course-layout, p6-f04-02-disclaimer-page-drawn]
 milestone: side
 repo: ebook-app
 severity: Medium
@@ -96,3 +96,4 @@ change and is not declared here, stop and release to `todo/` for the planner (im
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: seeded from `p6-f03-05b-match-the-approved-course-layout` round 1, findings
   3-8 verbatim (finding 3 first), by the coordinator's instruction (milestone side). It shares `test/render.test.ts` and
   `render` with `p6-f03-05-render-screen-pdf.m1-gathered`; the claim guard keeps the two apart. Not claimed.
+- 2026-12-30 coordinator: depends_on gained `p6-f04-02-disclaimer-page-drawn` (milestone B, same layout and render modules) so this side card cannot block B.
