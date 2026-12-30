@@ -4,7 +4,7 @@ title: "factory/INDEX.md and claim-protocol.md describe pre-review.sh --tests/--
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/INDEX.md, factory/standards/claim-protocol.md]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -101,3 +101,4 @@ Notes:
   recommended option): filed. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). round 1 ready
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; folds
