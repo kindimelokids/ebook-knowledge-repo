@@ -58,8 +58,8 @@ fixes made in `review/` leave `review_round: 1`; release the card back first, an
 **Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
 no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
 (and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
-**In flight, not A:** `p6-f03-08` (C) is done; the `p6-f03-01…m1-gathered` chain (D): `.f1`
-split in round 2 (done, unmerged); next `.f1.f1-all-caps-code-only`, then `.f3`, `.f2` (all in `todo/`), one at a time, in side slots; follow-up `.f1.m1-gathered` waits on `.f1.f1`. Side cards only when nothing on A's path is claimable.
+**In flight, not A:** `p6-f03-08` (C) is done; the `p6-f03-01…m1-gathered` chain (D) merged 2026-12-30 (app master `20cd46d`,
+code marked `⟦ ⟧` in Hindi extras); its follow-ups are in `todo/` (`risk-006…m1-js-and-plain-lines`, `.f1-marked-code.m1-prose-places`, `.m2-mark-edges`, `.f2-code-in-extras.m1-gathered`). Side cards only when nothing on A's path is claimable.
 `claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on whole path
 segments, and a trailing `/` changes nothing. A card names the narrowest paths it edits, test files by path, never `ebook-app/test`.
 
@@ -248,8 +248,6 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
-- Open split-code chain p6-f03-01-write-course-book.m1-gathered: chain.sh p6-f03-01-write-course-book.m1-gathered lists its cards. Off main until it merges; when chain.sh lists no open card, merge it first (split-code-cards.md rule 5).
-- **risk-006-operator-pseudocode-heads (High, accepted at depth 2, 2026-12-30)**: in a Hindi book's worksheet or MCQs, English pseudocode heads with an operator (`if marks >= 33, print pass:`) are dropped whole as code and ship English; the card gates the p6-f03-01…m1-gathered chain's merge. Round 2 split into `risk-006-operator-pseudocode-heads.f1-marked-code` (the model marks code in backticks; the check stops guessing), which now gates it.
 - **`tests/PENDING` (ebook-app) lists `tests/f02-quote` and `tests/f02-pay`**: the quote chain merged to master at `8e07e63` (2026-12-29, `p6-f02-pending-test-suites` AC4), the pay chain at `ebe800b` (2026-12-29), whose merge commit added the line `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`; that line has landed. `p6-f02-11` removes the pay line when it passes (`p6-f02-07` is its first implementer). The last implementer card of each suite removes its line.
 - **Gate prerequisite: ADR 0010 stays `proposed` until `p6-f02-adr-0010-pending-runner` passes.** The `test` script now reads `tests/PENDING` (`p6-f02-pending-test-suites`); Decisions 2 and 8 and E4 still describe the old glob command. The next gate that takes ADR 0010 waits for that card.
 - **The provider's signature on the event route is not decided** (`p6-f02-04` round 1, finding 14b; coordinator edit 2026-12-29 (p6-f02-04 round 1)). Nothing in ADR 0001 or the map says how `billing.handleProviderEvent` checks that an event came from Razorpay; with the fake provider it cannot be forged, with Razorpay a forged `completed` POST would accept an order unpaid. Carrier: new ADR before the Razorpay adapter (`p5-05`). Not decided here; no test asserts it.
