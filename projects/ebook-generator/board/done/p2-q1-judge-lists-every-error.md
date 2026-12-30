@@ -4,7 +4,7 @@ title: "The AI judge names every wrong or unclear statement in a chapter and fai
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f04.md]
 depends_on: []
 milestone: side
@@ -195,3 +195,4 @@ Notes:
   and their evidence holds. For the planner: known-issues-f04 §12 Medium 1 (no re-run on a judge prompt change) and
   Medium 3 (no mark for a judge not yet tested) bear on the code cards for AC16b-AC16c; round 2's note that no card
   builds the AC16c sample (≈ 70 checked chapters per language per tier) is left to the planner after the ADR.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 PASS
