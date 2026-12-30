@@ -4,7 +4,7 @@ title: "One attempt writes, illustrates and renders a book within N to N+2 pages
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f03-03-placeholder-pictures, p6-f03-05-render-screen-pdf, p6-f03-book-model-version-time]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T05:42:17+0530
 branch: card/p6-f03-10-attempt-makes-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book — One attempt writes, illustrates and renders a book within N to N+2 pages
@@ -142,3 +144,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
   7. With m fixed at the outline, a book with fewer section places than m − (1 + n) holds fewer pictures; `images.done`
      then stops below `images.total`. Course chapters have 1 or more sections, so only a very short book with a large T
      meets it.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
