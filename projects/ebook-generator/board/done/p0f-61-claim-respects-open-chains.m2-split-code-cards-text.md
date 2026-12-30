@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m2-split-code-cards-text
 title: "split-code-cards.md: --tip and --check-base now fail on a failed fetch; --merged and a mistyped FACTORY_APP_MAIN"
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md]
 depends_on: [p0f-61-claim-respects-open-chains.m1-gathered]
 milestone: side
@@ -94,3 +94,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: AC1-AC5 done in `split-code-cards.md` only; also corrected rule 3 and the base-check section, which still called a failed fetch a warning.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-31. Medium 1 folded into `split-code-cards.md` rules 4 and 5 (`--merged` looks at open cards only when the root's branch is gone; coordinator exception to rule 6). Document card, no merge.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; M1 folded
