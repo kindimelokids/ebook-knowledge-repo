@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code
 title: "An ALL-CAPS text made only of CODE_WORDS (SORT AND FILTER) passes the writer language check: it has no counted letters left"
 phase: 6
 agent: implementer
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -14,9 +14,9 @@ parent: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english
 depth: 2
 source: review of p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-443ddbb4
+claimed_at: 2026-12-30T16:53:33+0530
+branch: card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english.f1-all-caps-code-only — fix surviving finding: all-caps-code-only
@@ -93,3 +93,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english round 2 (depth 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: filled in. Finding verbatim; AC from the coordinator's direction (owner-delegated 2026-12-30: recommended option). Depth 2: a round-2 failure here is accepted and recorded (`split.sh --accept`), not split. Start from `factory/scripts/chain.sh --tip` (`split-code-cards.md` §Starting a chain card). Close unmerged unless `chain.sh --may-merge` exits 0. split.sh copied the reviewer as `high` (the parent's effort level, not its agent); corrected to `reviewer-code`.
+- 2026-12-30 s-Prashants-MacBook-Pro-443ddbb4: claimed.
