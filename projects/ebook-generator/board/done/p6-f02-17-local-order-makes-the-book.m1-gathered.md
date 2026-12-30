@@ -4,7 +4,7 @@ title: "Local order: owner check inside orders.order, web generation, translate=
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/orders, ebook-app/src/app/composition.ts, ebook-app/src/app/orders, ebook-app/test/orders-local-make.test.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 milestone: side
@@ -206,3 +206,4 @@ Round 1's High 1 is fixed, and the fix adds no new Critical or High.
   close: rerun the same `merge-card.sh` command when the host's shared memory allows a test Postgres, then add the Closure line, `release.sh <id> done
   -m "round 2 PASS"`, and `cleanup.sh --card <id> --apply`.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: third merge try (load about 85) exited 0: merged as `9acbdd1` and pushed (one lost race, re-merged, suite 47 of 47 both runs).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to done/. round 2 PASS
