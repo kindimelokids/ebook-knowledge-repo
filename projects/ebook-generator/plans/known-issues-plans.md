@@ -20,6 +20,7 @@
 13. [p5-replan-milestones-a-f.f1-render-in-worker round 1, finding 4](#p5-replan-milestones-a-ff1-render-in-worker-round-1-finding-4) — no module: a fix card edited a card outside its `modules:`
 14. [p5-author-name-on-the-book round 1, findings 6 and 10](#p5-author-name-on-the-book-round-1-findings-6-and-10) — `orders`, `render`, `app`: a Devanagari author name on an English A book; two worker side cards not ordered against each other
 15. [Accounted by p5-reorder-milestones-b-to-e](#accounted-by-p5-reorder-milestones-b-to-e) — where each entry of §4-§7, §10, §12 and §14 went (2026-12-30)
+16. [p5-reorder-milestones-b-to-e round 1, finding 4, and round 2 gaps](#p5-reorder-milestones-b-to-e-round-1-finding-4-and-round-2-gaps) — `orders`, `catalog`: no card lifts A's English-only refusal, which two E e2e cards need; the Course-only lift is C's now
 
 ## How to use this list
 
@@ -230,3 +231,17 @@ next card that holds `plans/milestones.md`. Modules: `orders`, `render`, `app` (
 | §12 f2 | dropped here: `p6-f02-16` is in review, outside this card's `modules:`; for the next card that holds it |
 | §14 f6 | dropped here: `p6-f02-18` is outside this card's `modules:`; the characters check is D's `p6-f04-11` (now step 29, was 32) |
 | §14 f10 | dropped here: both side cards are outside this card's `modules:`; still an unordered pair on `src/worker`, for the next card that holds them |
+
+## p5-reorder-milestones-b-to-e round 1, finding 4, and round 2 gaps
+
+Source: `board/*/p5-reorder-milestones-b-to-e.md` §Review, round 1 (2026-12-30, fresh `reviewer-plan`, Opus 5.5 high,
+FAIL), finding 4 word for word; row G1 is the author's, from round 2's re-order. For the orchestrator, who decides
+whether a card is due. Modules: `orders`, `catalog`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | plans/milestones.md:105, :153-156; board/todo/p6-f03-16-every-order-ends-e2e.md AC2; p6-f04-13-validator-e2e.md AC1; board/done/p6-f02-16-form-refuses-what-a-cannot-make.md AC2-AC3 | The lift of A's English-only refusal, which this card's log line of 2026-12-30 hands it, has no card. The output records it as owed. It does not record that `f03-16` AC2 and `f04-13` AC1 each need a Hindi order, which `orders` refuses at the draft (f02-16 AC3). Both now wait on `f03-05a` but on no lifting card. | `f03-16` cannot pass AC2 until some uncarded card lifts the refusal. `f01-06` (C) waits on `f03-16`, so C's sign-in waits on work no card holds, and `f12-02` (D) waits the same way on `f04-13`. Medium only because the gap is recorded as owed; the orchestrator should judge whether a card is due now. |
+| G1 | Medium | board/todo/p6-f05-11-case-and-picture-off-sale.md (milestone C since round 2); plans/milestones.md §B Demo | `f05-11` lifts `f02-16`'s Course-only refusal and adds the for-sale hold in one card; its AC3 needs C's routes, so it is C, and B cannot order a how-to, case or picture book at the form. | B's demo orders only Course books at the form; the other types are shown through `f05-09`'s suite. A re-cut (the local lift in B, the hold at price and payment in C) would bring the form back to B. |
+
+Round 2 status: `f01-06` no longer waits on `f03-16` and `f12-02` is E, so finding 4 now blocks only E's `f03-16`, `f04-13`
+(and through them `f05-10`, `f12-02`, `f12-09`), no C or D card.
