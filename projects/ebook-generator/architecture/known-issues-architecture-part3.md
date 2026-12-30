@@ -7,6 +7,7 @@
 ## INDEX
 1. [p6-f02-07-per-book-payment.m2-gathered round 1, findings 2, 5-7](#p6-f02-07-per-book-payment.m2-gathered-round-1-findings-2-5-7) — `library`, `jobs`, `languages`, `orders`: a dropped book's stray rows outlive erasure (card `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`); `jobs_steps` listed but not built; `digitsToAscii` missing from `orders` → `languages`; the `script` wording garbled
 2. [p6-f09-01-refund-tests round 2, finding 2](#p6-f09-01-refund-tests-round-2-finding-2) — `billing`: the map row and the plan row lack `resolveRefund`'s settled answer and the seven owner-alert reason ids
+3. [p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule round 1, finding 2](#p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule-round-1-finding-2) — `orders` (ADR 0010): ADR 0010's "not a second entry file" line beside map rule 1's `server.ts`; for the m2 code card and ADR 0010's next edit
 
 ## p6-f02-07-per-book-payment.m2-gathered round 1, findings 2, 5-7
 
@@ -35,3 +36,14 @@ plan card. Module: `billing` (also `p5-09`'s admin screen, which reads these row
 | 2a | Medium | architecture/module-map.md:52 (`billing` row, `resolveRefund`) | The row gives `resolveRefund`'s arguments but not its answer. Settled in `ebook-app/tests/f09-refund/VERIFY.md` §Settled interfaces and HANDOFF §Decisions (2026-12-30): success `{state, ...}` (the row's new state, no `refused` key); refusal `{refused: 'not-found' \| 'state' \| 'in-flight'}`, nothing changed, never a throw for a business refusal. The owner-alert row lists `{reason, …}` but not the seven reason ids: `refund-failed`, `refund-refused`, `owner-fix`, `stopped`, `owed-24h`, `closing-24h`, `close-note-found`. | p5-09's planner, reading the map, treats any resolved answer as a completed close and tells the owner to pay outside after a refused close: the user is refunded twice (round 1 High 1 of the same card). |
 | 2b | Medium | plans/feature-09-payments.md:58 (§Billing interface, `resolveRefund`) | Same gap in the plan row: no answer shape, no refusal reasons; the Owner alert row names no reason ids. | `p6-f09-05`, built from the plan, returns another shape and fails `tests/f09-refund` unchanged, or a screen reads the plan and misses the refusal. |
 
+## p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule round 1, finding 2
+
+Source: review of `p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule` round 1 (2026-12-31, `reviewer-architecture`, PASS),
+`board/done/p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule.md` §Review. Copied word for word. Findings 1, 3 and 4 were folded on
+that card (a coordinator exception to rule 6, 2026-12-31, owner-delegated: recommended option). **For:** the m2 code card
+`p6-f02-05a-order-draft-kept.m2-worker-orders-index` (its code reviewer reads this before calling `server.ts` a breach of ADR 0010) and
+ADR 0010's next edit (ADR 0010 is still proposed; its Constraints line should name `server.ts`). Modules: `orders`; ADR 0010.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | projects/ebook-generator/adr/0010-test-tooling.md:111; module-map.md:246, :285 | ADR 0010 says under its Constraints: "A module's screens stay in its `index.ts` (map rule 1); the hook, not a second entry file, makes them load." The new rule adds a second entry file. Read literally, the two do not conflict: the screens stay only in `index.ts`, and `server.ts` loads none of them. But neither the map nor the card's log mentions the ADR line. | A code reviewer of m2, or a later architect, reads ADR 0010:111 and calls `server.ts` a breach of the ADR. That costs a review round, or leads to a superseding ADR nobody needs. |

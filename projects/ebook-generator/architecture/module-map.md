@@ -243,11 +243,11 @@ Read-only during a waiting deletion (owner Q4) is one rule that each module enfo
 ## Rules every module keeps
 
 1. No import of another module's internal files; only its `index.ts`, checked by the code reviewer against this map. One exception: a module whose `index.ts` re-exports `.tsx` screens
-   may have **one** `server.ts`, the `.tsx`-free subset of that index (it imports no `.tsx` file, directly or through another file), which the index re-exports, so both entries share one implementation of each function (one `setup`). Only a Node-only process that runs with no `.tsx` hook (the worker's start-up) imports `<module>/server.ts`; every other importer uses `index.ts`, so any other import of a `server.ts` breaks this rule. Only `orders` names one (row 7).
+   may have **one** `server.ts`, the `.tsx`-free subset of that index (it imports no `.tsx` file, directly or through another file); the index re-exports it and adds only screens, so both entries share one implementation of each function (one `setup`). Which entry to import follows the process that loads the importing code, not who the importer is: code that runs in the worker process (plain Node, no `.tsx` hook: its start-up, and any module's queue or handler code there) imports `<module>/server.ts`; code in the web process imports `index.ts`, and any import of a `server.ts` from it breaks this rule. Only `orders` names one (row 7).
 2. A module reads and writes only its own tables and storage prefix; no SQL across modules, no shared table.
    Its migrations live in its own folder and are run by `db.migrate`, through the module's `setup()`, which start-up
    calls after `db.connect` (A17).
-3. A vendor SDK type never appears in an `index.ts`; vendor code stays in `<module>/adapters/`.
+3. A vendor SDK type never appears in an `index.ts` or a `server.ts`; vendor code stays in `<module>/adapters/`.
 4. Model calls, the network and the clock are injected, so tests run on fakes (`design-principles.md`
    §Determinism over cleverness): a module that needs one, or another module's instance, is built by
    `create<Module>({now, ...})`, `now: () => number` in milliseconds since the epoch (A16).

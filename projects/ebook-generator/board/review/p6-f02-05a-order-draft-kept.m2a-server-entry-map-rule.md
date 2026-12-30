@@ -77,7 +77,28 @@ can import it without breaking rule 1.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`. Author: `architect`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/architecture/module-map.md:246 (rule 1); :90 and :116-118 (§Allowed calls) | Rule 1 decides who may import `server.ts` by who the importer is, not by which process loads it. Only "a Node-only process … (the worker's start-up)" may import it, and "every other importer uses `index.ts`". But §Allowed calls has other modules calling `orders` from code that runs in the worker, which is plain Node with no `.tsx` hook. `account-closure`'s queue asks `orders.running(userId)`, `fixes` calls `orders`, and the worker entry registers `orders.onPaymentConfirmed`. Rule 1 does not say whether a module file loaded inside the worker counts as "a Node-only process". | Whichever card builds `account-closure`'s queue (or a `fixes` worker handler) has two options. If it imports `orders/index.ts`, the worker fails with `ERR_UNKNOWN_FILE_EXTENSION .tsx`. If it imports `orders/server.ts`, it seems to break rule 1. The implementer stops and asks for another map re-cut, the same thing that happened on m2. This is in the future and recoverable, and those cards are not built yet, so it is not High. |
+| 2 | Medium | projects/ebook-generator/adr/0010-test-tooling.md:111; module-map.md:246, :285 | ADR 0010 says under its Constraints: "A module's screens stay in its `index.ts` (map rule 1); the hook, not a second entry file, makes them load." The new rule adds a second entry file. Read literally, the two do not conflict: the screens stay only in `index.ts`, and `server.ts` loads none of them. But neither the map nor the card's log mentions the ADR line. | A code reviewer of m2, or a later architect, reads ADR 0010:111 and calls `server.ts` a breach of the ADR. That costs a review round, or leads to a superseding ADR nobody needs. |
+| 3 | Low | module-map.md:250 (rule 3) | Rule 3 ("A vendor SDK type never appears in an `index.ts`") does not name `server.ts`. Nothing fails today, because `index.ts` re-exports all of `server.ts`, so rule 3 covers it indirectly. No failure scenario identified. | — |
+| 4 | Low | module-map.md:246 | The guarantee of one `setup` comes from "both entries share one implementation of each function", which is worded as a result rather than a prohibition. Nothing in rule 1 says an index may add only screens on top of `server.ts`. Row 7 does say exactly this for `orders`, which is the only module this applies to today. No failure scenario identified. | — |
+
+Notes:
+- No general back door: `server.ts` exposes nothing `index.ts` does not already re-export; one per module, only for modules re-exporting `.tsx` screens.
+- One setup holds: prototyped on f9a2b3e (Node 24.14.0); plain node loads `server.ts`, fails `index.ts`; under ADR 0010's hook `index.setup === server.setup` is true.
+- m2 can meet its ACs: `setUpModules` is worker-only; AC2 can copy the `parentURL` filter in `test/start-up-database.test.ts:199-218`; no `.tsx` reachable from `server.ts`.
+- AC1 met apart from finding 1; AC2-AC4 met; map 300 lines.
+- ADR 0010 is still proposed.
+````
+
+- Round 1 fold (coordinator exception to rule 6, 2026-12-31, owner-delegated: recommended option): finding 1 (Medium) and finding 4 (Low) folded into `module-map.md` rule 1, which now picks the entry by the process that loads the importing code (worker-process code, any module's included, imports `<module>/server.ts`; web-process code imports `index.ts`) and says an index adds only screens on top of `server.ts`; finding 3 (Low) folded into rule 3, which now names `server.ts`. Map still 300 lines. Finding 2 (Medium) copied word for word into `architecture/known-issues-architecture-part3.md` §p6-f02-05a-order-draft-kept.m2a-server-entry-map-rule round 1, finding 2, tagged for `p6-f02-05a-order-draft-kept.m2-worker-orders-index` and ADR 0010's next edit.
+- Closure: Passed (round 1 `VERDICT: PASS`; findings 1, 3, 4 folded, finding 2 in known-issues-architecture-part3.md), 2026-12-31.
 
 ## Handoff log
 
