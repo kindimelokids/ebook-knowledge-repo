@@ -97,7 +97,24 @@ Source: review of `p6-f05-01-write-case-book` round 1, 2026-12-30, Medium 3, ver
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:206-209 | The author's open risk, measured. A short part is now judged alone. A Devanagari "letter" excludes vowel signs, so a Hindi word counts about 2-3 letters while one Latin drug name counts about 22. A short Hindi part that names a drug or a test without brackets now gets refused. | Refused: followUp `सात दिन बाद दोबारा दिखाएँ; Amoxicillin-clavulanate का कोर्स पूरा करें।` (20 Devanagari letters against about 22 Latin). Refused: followUp `तीन महीने बाद HbA1c और Lipid profile दोबारा कराएँ।`. Refused: diagnosis `निदान: Type 2 Diabetes Mellitus, Metformin पर नियंत्रित नहीं।`. Refused: investigations `CBC, ESR, CRP और छाती का X-ray; ...` (unknown ALL-CAPS words count as English). Refused: a Treatment table of three bare drug names with short Hindi cells (42 of 91 letters). Accepted: the same drug in a follow-up that is 13 or more Hindi words, or fills both lines (32/54 and 61/83), and any drug in brackets after Devanagari. Before this change all of these passed as one case group. Each refusal costs one metered re-ask, and the re-ask ("write all of it in the Devanagari script") pushes the model to transliterate drug and test names. A case fails only if 3 answers in a row are refused. Nothing shows that happening: the code has no live Hindi case output, and the re-ask states the fix plainly. So this is extra cost and forced transliteration, not a lost case. If live runs show models keeping bare Latin names after the re-ask, raise this to High. |
+
+Notes:
+- Light tier; diff 7e45251..3aa57c5; card's 6 test files 343 pass, 0 fail, 83 skipped; writer-case 54/54.
+- Mutants killed: merged group (4 fail); title group dropped (2); wrong slot names (4).
+- The :229 edit is legitimate: same claim, only the removed group's name changed; in the tests-first commit.
+- English book path unchanged (languageProblem returns null for non-Deva).
+- Tests first (f5ea35a before 3aa57c5); declared modules only; CI run taken from the card's record.
+````
+
+Round 1 follow-up (coordinator 2026-12-31): Medium 1 filed verbatim as `todo/p6-f05-01-write-case-book.m4-latin-terms-in-short-parts`.
 
 ## Handoff log
 
