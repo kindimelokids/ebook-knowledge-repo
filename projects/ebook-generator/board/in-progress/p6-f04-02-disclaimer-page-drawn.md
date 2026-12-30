@@ -72,7 +72,27 @@ Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two section
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a Hindi real-engine test skipped by a call inside it, `.skip(`-like; now skipped by its options, saying why, as the other real-engine tests: commit 63c938d).
+
+Branch `card/p6-f04-02-disclaimer-page-drawn`, head `63c938d`, cut from origin/master `c969741`; merges into `b6d3cc4` with no conflict (`git merge-tree`). Tests first: `7ed4410` (tests only, failed: compose threw "does not lay out the disclaimer page yet"), then `ff15fc7` (code), `ea49258`, `63c938d` (test fixes). Real engine: Typst 0.15.1 (pinned sha256 passed), `RENDER_FONT_DIR` with Charter, Avenir Next, Devanagari Sangam MN, Kohinoor.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/layout.test.ts:526` (part order cover, title-page, copyright, disclaimer, contents…; heading and paragraphs; no engine string; not in the contents); `test/render.test.ts:1189` real engine: heading on page 4, copyright on 3, contents on 5. Code: `src/modules/layout/templates/course.ts:151-176`, `types.ts:86-103`, `render/adapters/typst/book.typ:190-198, 501` | Yes |
+| AC2 | `test/layout.test.ts:542` (stored financial, medical, legal → drawn medical, legal, financial); `test/render.test.ts:1223` real engine: three long wordings in order, each paragraph under its own heading, ≥2 pages (4 measured), every line at its style's size (14 / 11 pt), inside the text area, unclipped, `overflows` empty | Yes |
+| AC3 | `test/layout.test.ts:548` (en, hi: headings `sectionHeading`, paragraphs `body`, faces Avenir Next / Charter and Kohinoor Devanagari / Devanagari Sangam MN, all ≤24 pt `#000000` CMYK 0,0,0,100, not reversed); `test/render.test.ts:1189` (en faces AvenirNext-Heavy, Charter-Roman on the page), `test/render.test.ts:1262` (hi page 4 fonts exactly DevanagariSangamMN, KohinoorDevanagari) | Yes |
+| AC4 | `test/layout.test.ts:570` (en, hi: no disclaimer part with `null`; with a page the input minus that part deep-equals the input without it); existing `test/render.test.ts` "approved 26 pages" test still passes with `null` | Yes |
+| AC5 | `test/render.test.ts:1189` (pages = without + 1; every line from the contents on is the same text, face and size in the same order one page later, only page numbers +1; running heads left out, they swap with page parity by design); `test/render.test.ts:1223` (pages = without + disclaimer pages) | Yes |
+
+Runs (2026-12-30, load average 400-750 from parallel sessions):
+- `npm test` with the real engine: 896 tests, 875 pass, 20 fail, 1 cancelled, 98 min. Every failure environmental: `ai-text-metering`, `billing` "shared test Postgres could not start … could not create shared memory segment" (shmget: the machine's IDs taken by other sessions' Postgres), `agents-md-untouched` dev start "timed out after 120000ms". Rerun of those 3 files at load 10: 19/19 pass. `generation.test.ts` passed whole in that run, its 80-render real fit matrix included (0 real-engine failures, 105 real-engine passes overall).
+- `layout.test.ts` + `render.test.ts`, real engine, at low load: 83/83 pass, 0 skipped.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0 (warnings only, `src/instrumentation.ts` Edge-runtime notes, not this card's).
+- `pre-review.sh`: `OK pre-review p6-f04-02-disclaimer-page-drawn: all checks passed` (a-e PASS).
+
+Page-count effect, real engine (English sample / Hindi sample): no page 26 / 10; one wording of 3 paragraphs 27 / 11; three wordings of 3 paragraphs 27 / 11 (one page); the AC2 test's three long wordings 30 / 13. Generation never makes a disclaimer page yet (`attempt.ts` sets `null`; `p6-f04-05`), so its fit is unchanged.
+
+Residual: the heading style is the theme's `sectionHeading` and the page has no title of its own; no theme token names a disclaimer style (`style-spec.md` has no disclaimer page), so a later design pass may restyle it. The Hindi real-engine test skips, saying why, when `RENDER_FONT_DIR` lacks the Devanagari faces (as the owner's English-only folder does).
 
 ## Review
 
