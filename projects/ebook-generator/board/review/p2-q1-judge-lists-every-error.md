@@ -142,7 +142,32 @@ Notes:
 - Round 1 fix (2026-12-30, the coordinator's word): High 1 and Mediums 2-5 fixed, Mediums 4-5 folded as a coordinator
   exception to rule 6; Low 7 fixed; Lows 6 and 8 in `specs/features/known-issues-f04.md` §p2-q1-judge-lists-every-error
   round 1, findings 6 and 8.
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:129-132 (AC16c), :124-125 (AC16b) | AC16c re-runs only "after any change of its judge model". A change to the judge's prompt or code, with the model id unchanged, triggers no re-run. The only later run is "again in Phase 7". | A later code card shortens the judge prompt to save tokens, and recall on planted errors drops to 50%. The model id is unchanged, so AC16b still treats the judge as having "passed AC16c". The tier keeps selling, and I2-type statements reach buyers again. This is High 1's failure, now arriving through a code change rather than a model change. |
+| 2 | Medium | feature-04-validator.md:121-122 (AC16b "a *model* is the model id its provider reports serving") | Model identity now depends on the id the provider reports. ADR 0004 Decision 2 adds "where it reports one", so some providers may report none. The same weights can also carry two ids on two hosts (for example a DeepSeek model under a third-party host's id). | (a) A host reports no id. The record cannot name the judge's or the writer's model, and the different-model check has nothing to compare. (b) The same weights under two ids pass as "a different model". The tier opens and is marked *same company*, not *same model*. Decision 6's rule is met on paper only, and AC16c is the only safeguard left. |
+| 3 | Medium | feature-04-validator.md:124-125 (AC16b last sentence) | "orders already taken are judged as set, and marked" does not say which mark applies when the broken condition is "has passed AC16c" (a judge swapped for one not yet tested). The marks defined are *same company* and *same model*, and neither fits. | The owner swaps Premium's judge in settings. Orders already in flight are judged by a judge that has not been tested. One implementation marks them *same model*, another leaves them unmarked, and a third invents a mark. An admin cannot find the books judged by a judge that never passed AC16c. |
+| 4 | Medium | feature-04-validator.md:33 vs :109-114, :119 | "kind" is defined at line 33 as medical, legal or financial (used again in AC17, AC24-AC26, AC28 "any kind found", and Data out "the kinds found"). AC16 and AC16a now also use "kind" for the error type of an entry (factual, formula, unit, sign, question). | A planner reads AC28's "any kind found" or AC24's "finds a kind" across the same section and links entry kinds to the disclaimer logic, or the record mixes the two. No failure demonstrated beyond the confusion. The terms drift inside one file. |
+| 5 | Low | feature-04-validator.md:230 (Out of scope) | The card lists this merge as "wording only, no change of meaning". Before the merge, readability limits went to "Phase 4 (SPEC 'Left to Phase 4')" and the wordings to "Phase 4 and the owner". After it, both go to "Phase 4 and the owner", and the SPEC citation is gone. | A Phase 4 author reads the readability numbers as an owner decision to wait for, though D9 derives them from measurements. |
+| 6 | Low | board/todo/p4-adr-judge-different-model.md:53-55 (AC4) vs board/todo/p4-measure-quality-check-cost.md:38-43 | ADR card AC4 asks to cite p4-measure's measured cost "of the judge and the sample run". p4-measure's ACs never run the AC16c sample. The `UNVERIFIED` escape applies only when that card is "not done". | p4-measure finishes without a sample-run figure. The ADR author can neither cite one nor use the escape as written. |
+| 7 | Low | feature-04-validator.md:259 (D11); p4-adr-judge-different-model.md:45 (AC2) | "another company's model is preferred once a second key exists" cannot be observed or tested. | A tier ADR keeps a same-company judge after a second key exists, and nobody can say whether it broke the rule. |
+
+Notes:
+- Round 1 fixes resolved: High 1 (AC16c recall sample, gating AC16b, in the ADR card's release bar; a judge that never flags fails); Mediums 2-5; Low 7; Lows 6 and 8 in known-issues-f04 §11.
+- AC16, AC16a, AC16b, AC16c, AC18, AC21 and AC28 agree. Compaction edits keep their meaning except Out of scope (finding 5).
+- feature-04 is exactly 300 lines with its INDEX; no TBD. The new ADR card matches the template; 0015 is free; the old card is gone.
+- Not verified: KICKOFF §3 itself. No card yet covers building the AC16c sample (about 70 human-checked chapters per language per tier); the ADR card places that with the planner.
+````
+
+- Closure: Passed (round 2 `VERDICT: PASS`, 4 Mediums, 3 Lows), 2026-12-30. All 7 findings copied verbatim into
+  `specs/features/known-issues-f04.md` §p2-q1-judge-lists-every-error round 2, findings 1-7 (a product document:
+  `review-loop.md` §Follow-up cards). No merge: a knowledge-repo spec card. Follow-up seeded in round 1:
+  `p4-adr-judge-different-model`.
 
 ## Handoff log
 
@@ -165,3 +190,8 @@ Notes:
   (no shell here). HANDOFF row rewritten. Lows 6, 8 → known-issues-f04. The planner note above still holds.
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL; fixed
 - 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 1 fixes in
+- 2026-12-30 spec-writer (Opus 5.5 `high`), closing, files only (the coordinator commits and moves the card): round 2
+  verdict pasted, closure line added, its 7 findings copied into known-issues-f04 (§12). AC1-AC5 were already ticked
+  and their evidence holds. For the planner: known-issues-f04 §12 Medium 1 (no re-run on a judge prompt change) and
+  Medium 3 (no mark for a judge not yet tested) bear on the code cards for AC16b-AC16c; round 2's note that no card
+  builds the AC16c sample (≈ 70 checked chapters per language per tier) is left to the planner after the ADR.
