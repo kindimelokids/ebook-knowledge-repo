@@ -4,13 +4,13 @@ title: "Shared test Postgres: runner re-check in the wait loop, SIGTERM during s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: [p6-f02-shared-test-postgres]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-77b1158a
+claimed_at: 2026-12-30T15:26:21+0530
+branch: card/p6-f02-shared-test-postgres.m1-gathered
 created: 2026-12-30
 milestone: side
 ---
@@ -63,3 +63,4 @@ Source: `p6-f02-shared-test-postgres` round 2 (PASS, 2026-12-30), findings 1-3 (
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: filed from `p6-f02-shared-test-postgres` round 2 findings 1-3.
+- 2026-12-30 s-Prashants-MacBook-Pro-77b1158a: claimed.
