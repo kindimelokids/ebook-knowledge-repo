@@ -4,7 +4,7 @@ title: Test helper chrome close() hangs forever when headless Chrome ignores SIG
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Medium
 modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-30T18:00:32+0530
 branch: card/bug-test-chrome-close-hang
+review_round: 1
+review_lines: 1
 ---
 
 # bug-test-chrome-close-hang — Test helper chrome close() hangs forever when headless Chrome ignores SIGTERM
@@ -100,3 +102,4 @@ Locally: `test/chrome-close.test.ts` and `test/chrome-finder.test.ts`, 6 of 6 pa
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): root cause. (1) `close()` registered `once('exit')` and sent one SIGTERM with no time limit. It hung forever when Chrome ignored or stalled on SIGTERM, which is likely under heavy load, and also when Chrome had already exited before `close()`, because the `exit` event had already fired. (2) After Chrome exits, its own helper processes inherit Chrome's stderr, and the helper read that stderr through a ref'd pipe. So the test process could not exit until every holder had exited. This matches "every test passes, then the process does not exit" in `test/explore.test.ts`, which has the same `after(() => chrome.close())`. (2) is an inference: it is reproduced with a fake helper, not with a real Chrome on this Mac. (3) A minor cause: the 30 s start-up timer was never cleared, so it kept a file alive for up to 30 s. Fix in `test/helpers/chrome.ts`: the bounded `stopChild`, `proc.stderr.destroy()` and `proc.unref()` in `close()`, and the start-up timer cleared. Callers unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): the `node_modules` in `../ebook-app` has no `pg-boss`, though its `package-lock.json` matches `origin/master`. A worktree that clones it fails `tsc` in `src/modules/jobs/adapters/pg-boss`. I cloned from `knowledge-repo-p4-06`'s worktree instead. Not this card's to fix.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): released to review. Not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). 
