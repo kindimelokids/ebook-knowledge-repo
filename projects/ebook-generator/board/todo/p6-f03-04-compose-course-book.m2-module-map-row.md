@@ -39,6 +39,9 @@ reads `compose(content, format) → RenderInput`; the code takes `compose(conten
 
 - [ ] AC1 — Given `architecture/module-map.md` row 3, then it reads `compose(content, format, pictures?) → RenderInput`,
   matching `src/modules/layout/index.ts` at the app master after the m1 card's merge, and the file stays at most 300 lines.
+- [ ] AC2 — Given the `jobs` and `app` rows, then `jobs` names the exported `DEFAULT_POLLING_SECONDS` (the default
+  `createJobs` polling interval) and `app` says compositions are kept on `globalThis` and that under `next dev` a
+  reload stops every other kept one (p6-f02-17-local-order-makes-the-book.m3-gathered round 1 Low 1).
 
 ## Files to load
 
@@ -49,7 +52,7 @@ reads `compose(content, format) → RenderInput`; the code takes `compose(conten
 
 ## Out of scope
 
-Any other row.
+Any row but `layout`, `jobs` and `app`.
 
 ## Pre-flight
 
@@ -62,3 +65,4 @@ Any other row.
 ## Handoff log
 
 - 2026-12-30 coordinator: filed from `p6-f03-04-compose-course-book.m1-gathered` AC1 (owner-delegated 2026-12-30: recommended option).
+- 2026-12-30 coordinator: AC2 added from p6-f02-17...m3-gathered round 1 Low 1 (map drift, same file).
