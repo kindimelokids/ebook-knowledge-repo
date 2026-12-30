@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras
 title: "Correct Hindi programming extras (worksheets, MCQs) are refused because lowercase code counts as English"
 phase: 6
 agent: implementer
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f3-masking-test]
 reviewer: reviewer-code
@@ -170,3 +170,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 2 FAIL (High 1, part of round 1 High 3; Critical 1 and High 2 confirmed fixed). Split into `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads` (depth 2). No new Medium or Low. Closed unmerged: branch head 9cac5f9 kept, the chain tip. Held scope: HANDOFF chain line already there; dependents re-pointed to the fix card (`.f2-code-in-extras.m1-gathered`, `p6-f03-01-write-course-book.m2-gathered`, and `.f1-all-caps-english.m1-gathered`, which still named the closed `.f1.f1-all-caps-code-only`); this session claims the fix card next.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to done/. round 2 split into 1 fix card(s)
