@@ -4,7 +4,7 @@ title: "The AI judge names every wrong or unclear statement in a chapter and fai
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/specs/features/known-issues-f04.md]
 depends_on: []
 milestone: side
@@ -163,3 +163,4 @@ Notes:
   D12 wording, D13 (new); compacted to 300 lines. Re-seeded the ADR card as `p4-adr-judge-different-model`;
   **`board/todo/p4-adr-judge-other-provider.md` is superseded by it and must be deleted (`git rm`) by the coordinator**
   (no shell here). HANDOFF row rewritten. Lows 6, 8 → known-issues-f04. The planner note above still holds.
+- 2026-12-30 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL; fixed
