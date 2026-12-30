@@ -24,7 +24,8 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 
 | Path | Lines | Screen | Drawn | N/A | Sections |
 |---|---|---|---|---|---|
-| [INDEX.md](INDEX.md) | 278 | this index | n/a | n/a | n/a |
+| [INDEX.md](INDEX.md) | 279 | this index | n/a | n/a | n/a |
+| [known-issues-direction-2.md](known-issues-direction-2.md) | 19 | Medium and Low review findings on this direction, kept instead of cards | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
 | [sample-sheet.md](sample-sheet.md) | 263 | every sample figure, the ledger, the starting balances, and where each appears | n/a | n/a | n/a |
 | [checks/check2.py](checks/check2.py) | 46 | check: 184 actions, six states, tokens only, nothing external | n/a | n/a | n/a |

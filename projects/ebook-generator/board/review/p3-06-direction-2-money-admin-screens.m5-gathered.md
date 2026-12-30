@@ -68,7 +68,34 @@ Gathered per speed-up (b), picked direction only: run near the Phase 4 gate. Sou
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 2 Low), reviewer-design, 2026-12-30, pinned 6681cc18
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | design/app/direction-2/a10-order-progress.html #s-sms (frame data-at 2026-12-23T11:00, no data-alt); sample-sheet.md:130 | The A10 phone-only frame is listed in section 6 as "now" and is not flagged as an alternative. It shows a "ready" SMS and a "delayed" SMS together for the +91 account's one order, which the sheet has as Delivered (book 5). | A reader who builds the SMS from this frame sees a delay notice for an order the ledger says is delivered. A18 and B06 phone-only frames carry the same kind of content and are labelled "alternative" (sheet:135), so the labelling is uneven. The check passes because the frame's account and balance (20) are correct. |
+| 2 | Low | design/app/direction-2/b04-monthly-plan.html #s-paused caption | The caption text includes spec ids ("Actions shown here: F9.14, F9.22"). These sit in the caption outside the frame, so the card's "no spec ids in UI text" rule and check_sample's frame-only check are both satisfied. | None in the UI. This is only an inconsistency with other captions that cite "(f09 AC12 ...)". |
+
+Notes:
+- Scope: AC1-AC3 of m5-gathered at 6681cc18, checked against the m4 round-1 findings 1-4 on the card at board/done/p3-06-direction-2-money-admin-screens.m4-allowance-split.md. Ran in the p4-34 checkout after `git pull --ff-only`; I edited nothing.
+- Checks from design/app/direction-2/checks/:
+  - check_sample.py: 218 checks, 0 failed.
+  - check2.py: 184 actions, missing/wrong/extra empty, bad 0.
+  - mutate.py: 0 not caught. The M list has 25 mutations (16 older, 9 new), and every CAUGHT line I could see was a hit. The tail I saw does not show the "unmutated copy: passes" line, but the script exits 1 on a failed unmutated copy and it exited 0.
+- My own mutations, on scratch copies, both caught:
+  - B04 #s-recov re-dated to 23 Dec 11:00. check_sample FAILED twice: "a failed renewal is drawn on 23 Dec 11:00, before the first renewal on 12 Jan", and the section-6 listing check.
+  - A11 #s-urdu with the Growing herbs preview card removed. FAILED with "got 5: ..." against the expected 6 items.
+  - Both copies are removed. The repo is untouched (git status clean).
+- Frames opened by reading the HTML, with no browser render (machine load):
+  - A10 #s-sms (phone-only): data-user +91 98765 43210, balance 20, Hindi, matches sheet accounts and ledger. This is the source of finding 1.
+  - A11 #s-urdu: lists the same 6 items as #s-success at 23 Dec 11:00. These are the ended Chess order, the Growing herbs preview, and 4 books, with the same versions and rows.
+  - B04 #s-paused and #s-recov: dated 12 Jan 2027 20:15, marked as an alternative, 38 credits (the allowance of 4 is removed). The sheet gives the same reasoning at line 129.
+  - I also read A10 #s-fatalz (Chess order, 19 Dec end, 6 credits back, 42 balance now), and it matches sheet:70.
+- INDEX.md: all 38 file rows re-derived with `wc -l` and match (INDEX 278, sample-sheet 263, tokens 126, check2 46, check_sample 341, mutate 71). Section counts match for every HTML page. Drawn 161 + N/A 67 = 228 = 38 x 6. The 184-action count is confirmed by check2. No document is over 300 lines (the .md files are 278, 263, 126). check_sample.py at 341 lines is a script and not bound by the rule. The m5 card file is 79 lines.
+- Not verified: Hindi and Urdu strings are not native-reviewed (the card says so). The A05 phone-only frame still shows English as the app language for a Hindi account. The card does not list that among its findings, and I did not grade it.
+````
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Both Lows recorded verbatim in `design/app/direction-2/known-issues-direction-2.md`; no cards filed (product document card).
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -77,3 +104,4 @@ Gathered per speed-up (b), picked direction only: run near the Phase 4 gate. Sou
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: claimed (lost the push race 3 times, then won on the 4th attempt of an 8-attempt run).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: all four findings closed on 12 design files, checks and sheet; rendered A10 phone-only, A10 fatal, A11 Urdu, B07 phone-only and B04 paused in headless Chrome at 1300 px and read the output. Known limit: the new Hindi and Urdu strings were written by the agent and are not native-reviewed; the A05 phone-only frame still shows English as the selected app language for a Hindi account (not in this card's findings).
 - 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). findings 1-4 closed; checks 218/0, check2 bad 0, mutate 25/25
+- 2026-12-30 s-Prashants-MacBook-Pro-ab3cb2d4: round 1 PASS; the 2 Lows went to `design/app/direction-2/known-issues-direction-2.md`.
