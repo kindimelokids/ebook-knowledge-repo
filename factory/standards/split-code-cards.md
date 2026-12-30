@@ -189,7 +189,8 @@ never main, and it is the parent only when the parent closed last. At the depth 
 accepted card itself, the deepest one (`<root>.f1-x.f1-y`, not `<root>.f1-x`).
 
 `worktree.sh create` reuses `card/<id>` when that branch exists, and otherwise branches from
-origin's main after a fetch (not the app checkout's current branch). So make the branch first, then create the worktree:
+origin's main after a fetch (not the app checkout's current branch; with no origin, at the local
+HEAD, and after a failed fetch, at origin's main as last fetched, each with a warning). So make the branch first, then create the worktree:
 
 ```sh
 git -C <app> fetch -q origin &&                              # a failed fetch stops the block

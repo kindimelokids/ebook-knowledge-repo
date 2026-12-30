@@ -103,7 +103,7 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
 `FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`, `FACTORY_APP_MAIN` (the app repo's
-main branch, for `chain.sh`, `merge-card.sh` and `worktree.sh`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
+main branch, for `chain.sh`, `merge-card.sh`, `worktree.sh`, `pre-review.sh` and `lib.sh`'s `chain_unmerged`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
 command; default `npm ci`), `FACTORY_MERGE_RACES` (races it may lose to other closers before exit 7; default 8),
 `FACTORY_MERGE_JITTER` (most seconds of random wait before a retry; default 3).
 

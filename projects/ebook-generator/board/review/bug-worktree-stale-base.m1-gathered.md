@@ -68,8 +68,24 @@ Source: review of `bug-worktree-stale-base` round 1. `worktree.sh create` now cu
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/INDEX.md:105-106 | The `FACTORY_APP_MAIN` entry now names `worktree.sh`, but it still lists only `chain.sh`, `merge-card.sh` and `worktree.sh` as readers. `pre-review.sh` reads it through `chain_main` (pre-review.sh:20 and :34, where its error message says "set FACTORY_APP_MAIN"). `lib.sh` also uses `chain_main` for `chain_unmerged`. The card's AC2 asked only for `worktree.sh`, so the card meets its criterion. The list is still incomplete. | A session that sets `FACTORY_APP_MAIN` because INDEX says it is for those three scripts does not expect `pre-review.sh` to be affected. If it names the wrong branch, `pre-review.sh` diffs against the wrong base (check (a) module overlap, among others) and the cause is not obvious. |
+| 2 | Low | factory/standards/split-code-cards.md:191-192 | The wording "otherwise branches from origin's main after a fetch" leaves out two cases in `worktree.sh:43-54`. With no origin it starts at the app checkout's local HEAD (with a warning). If the fetch fails it uses origin's main as last fetched (with a warning). "Origin's main" is also `chain_main`, which means `FACTORY_APP_MAIN`, else origin's HEAD, else main or master. | None for the chain procedure: it makes the branch first, so create reuses it. Only a reader who skips the first step in a repo with no origin gets a slightly wrong picture. |
+
+Notes:
+- Verified against the script: reuse of an existing `card/<id>` branch (worktree.sh:36-39); new branch from `chain_main` after a fetch with `--no-track` (:43-55); the `worktree-base.sh` INDEX row matches what the test checks; the procedure block below line 191 unchanged and correct.
+- No other file still has the old "current branch" wording; `split-code-cards.md:201` agrees.
+- `split-code-cards.md` 292 lines, `factory/INDEX.md` 117 lines.
+- Not run (no shell): `any-tool.sh`.
+````
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Medium 1 and Low 2 folded now (coordinator exception to rule 6): `FACTORY_APP_MAIN` readers completed in `factory/INDEX.md`; no-origin and failed-fetch fallbacks added to `split-code-cards.md`. No merge: factory card.
 
 ## Handoff log
 
