@@ -130,6 +130,10 @@ rv_card rv-path '`factory/agents/reviewer-code.md`, Opus 5.5 at `high`.' reviewe
 rv_card rv-accept '`reviewer-spec`, Opus 5.5 at `xhigh`.' reviewer=reviewer-design
 rv_card rv-nofield '`reviewer-plan`, Opus 5.5 at `high`.'
 rv_card rv-noline 'none named'
+# bug-split-sh-reviewer-field.m2-anchor-fallback-grep: a line above '## Review' that quotes 'Reviewer agent:'.
+{ printf '## Reproduction\n\nThe card said\n\n- Reviewer agent: `reviewer-design`, Opus at `high`.\n\nand once ``- Reviewer agent: `...\n\n'
+  printf -- '## Review\n\n- Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`.\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
+  | make_card review rv-quoted claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
 twice_failed | make_card review rv-bare claimed_by=me "claimed_at=$NOW" review_round=2 depth=0
 # p0f-44: a fence that is closed again can still hide a round.
 { printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
@@ -730,6 +734,8 @@ check "bug-split-sh-reviewer-field AC1 no field and no agent on the line: split"
 check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-noline.f1-rvslug.md" reviewer-code
 check "bug-split-sh-reviewer-field AC1 no field and no line at all: split" run "$A" split rv-bare rvslug
 check "bug-split-sh-reviewer-field AC1 ... the default, reviewer-code" reviewer_is "$A/$BOARD_REL/todo/rv-bare.f1-rvslug.md" reviewer-code
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep AC2 no field, a quoted line above '## Review': split" run "$A" split rv-quoted rvslug
+check "bug-split-sh-reviewer-field.m2-anchor-fallback-grep AC1 ... the Review section's agent in all three places" reviewer_is "$A/$BOARD_REL/todo/rv-quoted.f1-rvslug.md" reviewer-plan
 unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
