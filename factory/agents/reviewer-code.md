@@ -45,8 +45,9 @@ tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`
   path words are money words; `high`: admin, accounts, auth, `src/app/api`. The lists are `pre-review.sh`'s (`XHIGH_RE`, `XHIGH_MODULES_RE`). Load the
   diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
   checklist below on that. The two items that name the map or an ADR say what a light review checks
-  instead (*Light:*): every item is graded, the same way each time, and the one map row a changed entry
-  point calls for is the only reading beyond the diff, card and tests.
+  instead (*Light:*): every item is graded, the same way each time, and the module map's §Allowed calls, one
+  §Modules row per changed interface, and the ADR lines an added dependency's search finds are the only
+  reading beyond the diff, card and tests.
 - **Full** (effort `high`; `xhigh` for money or deletion): everything in the table below.
   Every other card, a factory script card included, is full.
 
@@ -118,15 +119,22 @@ Go by what the card delivers, not by whether it contains tests:
       while `pending-rule.sh` is red on origin/master (no script enforces this). Same wording as `definition-of-done.md` §Per-card-kind gates.
 - [ ] Any bug fixed has a regression test that fails without the fix — check by reading the test, or by reverting the fix locally in a scratch copy.
 - [ ] The diff touches **only** the modules the card declared.
-- [ ] Public interfaces match the module map; vendor types stay in adapters. *Light:* from the diff alone, every
-      import of another module goes through what that module exports from its entry point, never a file inside it;
-      no vendor type leaves an adapter. A breach of either is a finding. If the diff adds, removes or changes an
-      exported name or signature of a module's entry point, go deeper for this item only: read that module's row
-      of `projects/ebook-generator/architecture/module-map.md`, nothing else of it, and grade the item as full does.
+- [ ] Public interfaces match the module map; vendor types stay in adapters. *Light:* from the diff, every
+      import of another module goes through that module's entry point (`index.ts`), never a file inside it, and
+      no vendor type leaves an adapter. If the diff adds an import from another module, read §Allowed calls of
+      `projects/ebook-generator/architecture/module-map.md` (that section only): the target's rank must be strictly
+      lower than the importer's and the importer's row must list it, the section's own named exceptions (`jobs` →
+      `db`, an `import type`) aside. If the diff changes anything reachable through an entry point, its exported
+      names or their signatures, also a symbol `index.ts` re-exports from an inner file whose signature changed
+      there while `index.ts` is untouched, read that module's row of the map's §Modules table (its "Public
+      interface" column) and grade it as full does. A breach of any of these is a finding.
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
-- [ ] No new dependency without an ADR. *Light:* a dependency the diff adds to `package.json` is searched for by
-      name in `projects/ebook-generator/adr/` (`grep -rl`, a search, not a load); no ADR file names it is a finding.
+- [ ] No new dependency without an ADR. *Light:* for a dependency the diff adds to `package.json`, search
+      `projects/ebook-generator/adr/` for its name (`grep -rn`), then read the hits' context only. It passes only if
+      an ADR whose `status:` starts `accepted` names it as chosen, in a part of its `## Decision` section the status
+      line does not mark superseded. A name found only under `## Alternatives rejected` (or Context, Evidence),
+      only in a `proposed` ADR, or nowhere is a finding.
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
 ### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0, or exits 1 on a board fault and the card has a `parent:` line or another card names it as `parent:`)

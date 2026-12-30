@@ -107,3 +107,23 @@ Notes:
   `factory/scripts/tests/pre-review.sh` and `any-tool.sh` run under /bin/bash 3.2.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). light-tier *Light:* notes for module-map and ADR items
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. round 1 FAIL
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (implementer, round 1 fix; owner-delegated 2026-12-31: recommended
+  option). Round 1 FAIL, 2 Highs fixed, M3 folded, L4 filed:
+  - **High 1.** Before: the *Light:* note for "Public interfaces match the module map" never read the map's rank rule,
+    so `writer` (rank 3) importing `images/index.ts` (rank 4) passed. Change: an added import from another module makes
+    the reviewer read module-map.md §Allowed calls only; the target's rank must be strictly lower and listed in the
+    importer's "May call" row (the section's `jobs` → `db` and `import type` exceptions aside). After: the writer →
+    images case is now a finding by the note's own words; `layout` → `render` (both rank 0) too.
+  - **High 2.** Before: any `grep -rl` hit in `adr/` passed, so `vitest` (rejected in ADR 0010) passed. Change: a hit
+    passes only if an ADR whose `status:` starts `accepted` names it as chosen in its `## Decision` section (a part the
+    status line does not mark superseded); a name only under `## Alternatives rejected`, Context or Evidence, only in a
+    `proposed` ADR, or nowhere is a finding. After: `vitest` and `react-pdf` hits are under Alternatives rejected, so
+    a finding.
+  - **M3 folded.** "Changes anything reachable through an entry point", including a symbol `index.ts` re-exports from
+    an inner file whose signature changed there with `index.ts` untouched (`render/render.ts`'s `createRender`). That
+    case reads the module's §Modules row ("Public interface" column), where the map lists interfaces; the round 1
+    text pointed at a "row" without naming the section.
+  - **L4** (review-loop.md, outside this card's modules): filed as `board/todo/p0f-67-faster-card-cycle.m8-light-row-wording.md`.
+  - The light bullet in §Review depth now names exactly the reads beyond diff, card and tests. reviewer-code.md 190
+    lines, INDEX unchanged. `pre-review.sh` and `any-tool.sh` self-tests run under /bin/bash 3.2.
+

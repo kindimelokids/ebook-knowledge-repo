@@ -1,0 +1,76 @@
+---
+id: p0f-67-faster-card-cycle.m8-light-row-wording
+title: "review-loop.md: the light row's \"The review\" column names the reads reviewer-code.md's light notes make"
+phase: 0
+agent: implementer
+reviewer: reviewer-spec
+status: todo
+modules: [factory/standards/review-loop.md]
+depends_on: [p0f-67-faster-card-cycle.m2-light-tier-module-map]
+milestone: side
+repo: knowledge-repo
+severity: Low
+source: review of p0f-67-faster-card-cycle.m2-light-tier-module-map round 1, finding 4, 2026-12-31
+created: 2026-12-31
+claimed_by: 
+claimed_at: 
+branch: 
+---
+
+# p0f-67-faster-card-cycle.m8-light-row-wording — review-loop.md: the light row names the light review's extra reads
+
+## INDEX
+1. [Finding](#finding)
+2. [Goal](#goal)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Finding
+
+Source: review of `p0f-67-faster-card-cycle.m2-light-tier-module-map` round 1, finding 4 (Low), word for word:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | factory/agents/reviewer-code.md:47-49 vs factory/standards/review-loop.md:113 | The light row in review-loop.md says "the diff, the card's tests … and its criteria". reviewer-code.md now makes a conditional map-row read and an `adr/` search part of every light review, not an optional extra. AC2's claim that the row "still matches" holds only through the general rule "You may review deeper than the tier" (reviewer-code.md:53). | No failure scenario identified. A reader of review-loop.md alone does not learn that a light review can read a map row. |
+
+## Goal
+
+A reader of `review-loop.md` alone learns that a light review also reads, when the diff calls for them, the module
+map's §Allowed calls, one §Modules row per changed interface, and the ADR lines an added dependency's search finds.
+Factory document card; reviewer `reviewer-spec`.
+
+## Acceptance criteria
+
+- [ ] AC1 — `factory/standards/review-loop.md` §Review depth, light row, "The review" column names the conditional reads
+  that `factory/agents/reviewer-code.md`'s *Light:* checklist notes make, in words that agree with them.
+- [ ] AC2 — `review-loop.md` keeps its INDEX exact and stays at most 300 lines (it is at 300 now: shorten elsewhere in
+  §Review depth if needed); `factory/scripts/tests/pre-review.sh` still passes under /bin/bash 3.2.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/standards/review-loop.md` §Review depth | the row to change |
+| `factory/agents/reviewer-code.md` §Review depth, §Checklist (*Light:* notes) | what it must agree with |
+
+## Out of scope
+
+- `reviewer-code.md` itself and the tier rule (`pre-review.sh`).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (implementer of `p0f-67-faster-card-cycle.m2-light-tier-module-map`, round 1
+  fix; owner-delegated 2026-12-31: recommended option): filed from the round 1 review. Not claimed.
