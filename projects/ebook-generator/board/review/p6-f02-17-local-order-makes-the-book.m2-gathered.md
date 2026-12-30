@@ -119,6 +119,7 @@ OK pre-review p6-f02-17-local-order-makes-the-book.m2-gathered: all checks passe
 ## Review
 
 - Reviewer agent: `reviewer-code`
+- Closure: Passed (round 1 `VERDICT: PASS`, two Lows), 2026-12-30. Lows 1-2 to `p6-f02-17-local-order-makes-the-book.m3-gathered`. Merged by `merge-card.sh` as `3b47667` on the app's master (narrow suite: `tsc` and the in-process tests of `test/orders-local-make.test.ts`, Chrome page tests skipped, 36 of 36; full suite green on GitHub run 52749641891 at `e3bfb63`).
 
 - Round 1:
 
@@ -158,3 +159,5 @@ Notes:
     and is unchanged, its self-test passes on the new rule. A plain relative path (`src/app`) is now read as words; nothing in
     `src` marks one.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). ready for review round 1; head e3bfb63, CI run 52749641891 success
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52749641891
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: merged as `3b47667` by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, empty AI keys, suite `npx tsc --noEmit` and `test/orders-local-make.test.ts` with the Chrome page-test skip pattern of m1: 36 of 36), exit 0.
