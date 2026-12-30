@@ -52,7 +52,7 @@ The card `p3-07-direction-3-money-admin-screens.m2-sample-agreement` passed with
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-30, 7 items fixed (A10 loading chapter count 0 of 11 vs 7 of 12; B09 Snail stage text; B16 and B14 empty badges; B17 failed attempt row; A11 progress made-by; A12 Urdu view refund banner; B15 order chip).
+- [x] Re-run 2026-12-30 (owner-delegated 2026-12-30: recommended option, run the card although direction 2 was picked, since it was claimed): `python3 -I agree.py` 22 of 22 figures, 631 tests, exit 0; INDEX.md 288, sample.md 175, agree.py 490 lines. Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-30, 7 items fixed (A10 loading chapter count 0 of 11 vs 7 of 12; B09 Snail stage text; B16 and B14 empty badges; B17 failed attempt row; A11 progress made-by; A12 Urdu view refund banner; B15 order chip).
 
 | AC | Evidence | Met? |
 |---|---|---|
