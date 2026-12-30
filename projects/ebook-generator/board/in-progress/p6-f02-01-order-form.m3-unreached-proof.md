@@ -4,14 +4,14 @@ title: "Rendered check: an unreached conditional names a test that reads its wor
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-31T02:41:32+0530
+branch: card/p6-f02-01-order-form.m3-unreached-proof
 created: 2026-12-31
 ---
 
@@ -73,3 +73,4 @@ word below. An `unreached` entry must carry a proof, not only a sentence, so it 
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): seeded at that card's closure from its round 1 findings 1 and 2. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
