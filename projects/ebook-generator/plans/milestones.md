@@ -26,8 +26,8 @@
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
 | A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 1 (`f02-17` in review) | **1** | 1 |
-| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library, remake (English, local) | 19 | **10** (42 before the re-order) | 10 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries; case and picture off sale; version rules | 43 | **33** (33) | 23 |
+| B | How-to, case and picture books written, laid out, made in an attempt; the library: download link, book page, My Library (English, local) | 17 | **9** (42 before the re-order) | 9 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries; case and picture off sale; version rules; remake a missing file | 45 | **33** (33) | 24 |
 | D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 14 | **38** (47) | 5 |
 | E | Admin screens, every end-to-end suite, monitoring | 22 | **51** (48) | 13 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
@@ -115,17 +115,17 @@ The map syncs the new cards owe (rows `generation`, `orders`, `library`, `app`; 
 ## B My book types
 
 **Delivers:** how-to, case and picture books written, laid out and made in an attempt (f05), shared front pages and the
-disclaimer page drawn (`f04-02`); the library: download link, book page, My Library, remake a missing file, a book being
-made in My Library (f08, `f03-15`). English, local. **Demo:** `f05-09`'s suite makes a book of each type; a Course book
-opens from My Library; download a version; delete a stored file and see it remade. Ordering a how-to, case or picture
+disclaimer page drawn (`f04-02`); the library: download link, book page, My Library, a book being made in My Library
+(f08, `f03-15`); the remake of a missing file is C's (it tells the user through C's `notifications`). English, local.
+**Demo:** `f05-09`'s suite makes a book of each type; a Course book opens from My Library; download a version. Ordering a how-to, case or picture
 book at the form waits on `f05-11` (C), which lifts `f02-16`'s Course-only refusal with the for-sale hold
 (`known-issues-plans.md` §Round 2). Until C, a failed order shows in My Library both as "refunded" (`f08-06`) and with
 its book "being made" (`f03-15`), and no refund is made: C's `f02-15` AC2 drops the book and refunds (G2). An
 admin-refunded book's mark is E's `f11-05` AC2, which makes that state (from `f08-05` AC4, `f08-06` AC3).
 
 **Path after the re-order:** A's `f02-17` → `f04-02` → `f05-02` → `f05-04` → `-06` → `-07` → `f03-15` → `f08-04` → `-05`
-→ `-06` → `-07`. **Chain 10** (42 before), all B's. **Beside:** `f05-01` → `-03` → `-05` (after the `f03-01…m1` chain
-merges), `f05-08` → `f05-09`, `f08-01`, `f08-02`. B waits on no later card.
+→ `-06`. **Chain 9** (42 before; 10 until `.f2` moved `f08-07` to C), all B's. **Beside:** `f05-01` → `-03` → `-05` (after
+the `f03-01…m1` chain merges), `f05-08` → `f05-09`, `f08-01`. B waits on no later card.
 
 ## C Ready to sell
 
@@ -133,15 +133,16 @@ merges), `f05-08` → `f05-09`, `f08-01`, `f08-02`. B waits on no later card.
 payment that accepts the order (`f02-09` to `-12`); disclaimer pages and the named, readability and template checks
 (`f04-02` to `-10`, `-12`); retries with time limits, deadlines and the delay notice (`f03-08`, `-11`, `-12`, `f02-13`,
 `-14`, `f03-worker-adapters`); emails and in-app notices (`f03-09`, `-13`, `-14`); refunds and receipts (`f09-01` to
-`-10`, `f02-15`), and a failed order leaving no book (`f02-15` AC2, from `f03-15`). **Demo:** sign up by the email link (local mail log); order and pay on the fake provider; a medical
+`-10`, `f02-15`), and a failed order leaving no book (`f02-15` AC2, from `f03-15`); a missing file remade from stored
+content with an in-app notice (`f08-02`, `f08-07`, from B: `f03-09` makes `notify`). **Demo:** sign up by the email link (local mail log); order and pay on the fake provider; a medical
 topic asks for the tick and gets a disclaimer page; stop the worker: the delay notice arrives, and at 24 hours the
-order is refunded; a receipt is in the mail log.
+order is refunded; a receipt is in the mail log; delete a stored file and see it remade, with an in-app notice.
 
-**Path after the re-order:** B's `f08-07` → `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` →
+**Path after the re-order:** B's `f08-06` → `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` →
 `f02-15` → `f03-13` → `f03-14` → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10` →
-`f04-12` → `f05-11`. **Chain 33** (33 before), 23 of them C's. **Beside:** `f03-11` (after B's `f05-09`), `f04-03` …
+`f08-07` → `f04-12` → `f05-11`. **Chain 33** (33 before), 24 of them C's. **Beside:** `f03-11` (after B's `f05-09`), `f04-03` …
 `-10`, `f04-07`, `f08-03` → `f08-08` (C since the re-order), `f09-01`, `-02`, `-06`, `f02-13`, `f01-01` … `-03`,
-`f03-worker-adapters`.
+`f03-worker-adapters`, `f08-02` (after `f03-14`).
 
 ## D Hindi and other languages
 
@@ -191,7 +192,7 @@ not meet (`f03-02…m1`), a Low or a test Medium of the form (`f02-08…m1`), or
 
 None. `p5-reorder-milestones-b-to-e` (2026-12-30, two rounds) took the eleven edges that made a card wait on a later
 milestone (each outcome in its handoff log) and put every shared module's cards in milestone order, B first: C's chain
-starts at `f02-09` after B's `f08-07`, D's `f04-11` after C's `f05-11`, E's `f11-01` after D's `f12-08`. A real test
+starts at `f02-09` after B's `f08-06`, D's `f04-11` after C's `f05-11`, E's `f11-01` after D's `f12-08`. A real test
 need moved the waiting card to the later milestone (AC2), or was removed:
 
 | Card | Move | Why |
@@ -205,10 +206,12 @@ need moved the waiting card to the later milestone (AC2), or was removed:
 | `f03-15` | AC3, AC4 → C's `f02-15` AC2 | the drop needs `f02-15`'s failed mark; `f02-15` reaches `f03-15` (`.f1-f03-15-waits-on-failed-order`) |
 | `f08-04`, `-05`, `-06` | needs removed | "pass unchanged" drops suites of C and E cards not yet built; `f08-05` AC3's record and `f08-06` AC3's dropped book come from each test's own setup (`.f1`) |
 | `f08-05`, `-06` | `refunded-by-admin` clauses → E's `f11-05` AC2 | only `f11-05` makes the state; it reaches both (`.f1` round 1; owner-delegated) |
+| `f08-07`, `f08-02` | B → C | `f08-07` AC1, AC3, AC4 extend `notify` and run the suites of C's `f03-09` (which creates `notifications`) and `f03-14`; `f08-02` tests them. `f08-07` sits after `f09-10`, before `f04-12`; `f02-09` follows `f08-06` (`.f2`) |
 
 **Measured** (§Decisions and accounting, Method): direct edges to a later milestone 11 → 0; todo cards waiting on a later
 milestone, directly or not, 35 → 0; collision pairs 425 → 422 (0 added; 3 writer pairs on `f03-11` ordered); no cycle. `.f1` (no `depends_on` changed): 0 → 0,
 pairs 468 → 468 at its claim, 467 → 467 at its round-1 fix (another session's `c370db5c` ordered one pair), chains unchanged.
+`.f2` (four `depends_on` edits): 0 → 0, 0 → 0, no cycle, pairs 468 → 468 at `ecb253d3` (`comm`: 0 added, 0 removed); B 10 → 9, C 33.
 
 ## In-flight cards
 
@@ -218,7 +221,7 @@ chain holds `writer`, which B's `f05-01`, `-03`, `-05` and D's `f12-03` need (`c
 ## Next speed lever
 
 Every screen card holds `src/app` whole (map choice A22), so B to E run on one line of about 45 cards; the re-order puts
-B first (B 10, C 33, D 38, E 51). Left to shorten the whole:
+B first (B 9, C 33, D 38, E 51). Left to shorten the whole:
 
 | Lever | Change | Saves |
 |---|---|---|

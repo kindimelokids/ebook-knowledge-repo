@@ -58,7 +58,7 @@ feature-08 map reads "m/notifications | 07, then C's f03-09, f03-14, f04-12".
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `p6-f08-07` AC1, AC3 and AC4 (the reproduction), then the B card no longer needs a C card's
+- [x] AC1 — Given `p6-f08-07` AC1, AC3 and AC4 (the reproduction), then the B card no longer needs a C card's
       work that runs after it, in one of two ways, the choice and its reason in this card's log: (a) `f08-07` moves
       to C per the parent's AC2, after `f03-09` and `f03-14` (and `f04-12` if it stays last on `notifications`
       before it), with the edge `f02-09` → `f08-07` replaced so no cycle forms, and B's demo step "delete a stored
@@ -68,10 +68,10 @@ feature-08 map reads "m/notifications | 07, then C's f03-09, f03-14, f04-12".
       change", by coordinator decision). Either way `f08-07`'s Why and the feature-08 map's `m/notifications` row
       name a creator of the module that comes first. Shown by the reproduction: no B card extends or tests a module
       whose creating card it does not reach.
-- [ ] AC2 — The class: for every module a `todo/` B card holds, the card that creates it (no directory under
+- [x] AC2 — The class: for every module a `todo/` B card holds, the card that creates it (no directory under
       `ebook-app/src/modules/` yet) is found, and each B card that holds a module whose creator is a later-milestone
       card it does not reach is listed in this card's log and fixed the same way.
-- [ ] AC3 — Given the board after the fix, then (a) the backward-edge count stays 0: no `todo/` card of milestone X
+- [x] AC3 — Given the board after the fix, then (a) the backward-edge count stays 0: no `todo/` card of milestone X
       depends, directly or through its dependencies, on a card of a later milestone (A < B < C < D < E < F, `side`
       unordered), by the parent's measure (its handoff log), counts before and after in this card's log; (b) no cycle;
       (c) no new module collision: the collision pairs, compared with `comm` against the count at this card's claim,
@@ -80,7 +80,7 @@ feature-08 map reads "m/notifications | 07, then C's f03-09, f03-14, f04-12".
       plan match `depends_on`; (e) `plans/milestones.md` (at most 300 lines) records each moved card in §Dependency
       conflicts and §B/§C (Delivers, Demo, path), with the B and C chains measured again, and `plans/INDEX.md`'s row
       is current. Only files in `modules:` are edited; one more is a re-cut (claim-protocol §Module exclusivity).
-- [ ] AC4 — A regression check fails without the fix: the reproduction above, run at the parent's tip (`73c794f8`),
+- [x] AC4 — A regression check fails without the fix: the reproduction above, run at the parent's tip (`73c794f8`),
       shows the dependency path in the Observed line; run after the fix it shows the state AC1 requires. Both outputs
       are in this card's handoff log.
 
@@ -108,7 +108,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist (two kinds: **Plans** applied; **Operations card** not applicable, no sweep) on 2026-12-30, 1 item fixed: feature-08's phase-table row 07 lacked `src/worker`, which the card has held since `p5-generation-interface-decisions` D1; added, with a `src/worker` row in §Module exclusivity map.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | Way (a), owner-delegated 2026-12-30: recommended option (reason in the log). `f08-07` and its test-first `f08-02` B → C, no criterion changed. `f08-07` depends on `f08-02`, `f09-10`; `f02-09`'s `f08-07` → `f08-06`; `f04-12`'s `f09-10` → `f08-07`; `f08-02`'s `f03-15` → `f03-14`. Script: `f08-07` reaches `f03-09`, `f03-14`: True, True; `f04-12` reaches `f08-07`: True; no cycle. `f08-07`'s Why names `f03-09` as the creator of `notifications`; feature-08 map `m/notifications`: "C's f03-09 (creates it), f03-14, then 07, f04-12". `milestones.md`: the remake demo step is in §C | yes |
+| AC2 | Class script over every `todo/` B card's `ebook-app/src/modules/*` entries absent from ebook-app `origin/master` (`c969741`): at the claim (`ecb253d3`) one hit, `f08-07` × `notifications` (first holder; `f03-09`, `f03-14`, `f04-12` (C) not reached); after: none. Every other module a B card holds exists on `origin/master`; no B card holds `messaging` | yes |
+| AC3 | (a) direct 0 → 0, waiting 0 → 0; (b) no cycle; (c) pairs 468 → 468, `comm` 0 added, 0 removed (vs `ecb253d3`); (d) the 4 edited cards each have a new Why and a dated log line; phase tables feature-02 row 7, feature-04 row 8, feature-08 rows 02, 07 and the maps of feature-02, -03, -04, -08 match `depends_on`; (e) `milestones.md` 298 lines: glance table (B 17 cards, chain 9; C 45, 33, 24 own), §B, §C (Delivers, Demo, path, Beside), §Dependency conflicts (row, measure line), §Next speed lever; `INDEX.md` rows 1, 9, 12. Every edited file is in `modules:`; stale text outside them in `known-issues-plans.md` F2-1, F2-2 | yes |
+| AC4 | Reproduction at `73c794f8` and after, both in the log | yes |
 
 ## Review
 
@@ -121,3 +128,57 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p5-reorder-milestones-b-to-e round 2 (depth 1).
 - 2026-12-30 (planner, closing the parent): finding, reproduction and criteria filled in; milestone B, reviewer `reviewer-plan`.
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner): done, ready for review.
+  **AC1, the choice: (a)**, owner-delegated 2026-12-30: recommended option. `f08-07` and `f08-02` move B → C. Why (a):
+  `f08-07` is B's last card and nothing in B follows it, so moving it costs B one card and no criterion. `f08-02` (its
+  test-first card) moves too: its AC2-AC4 drive `notify` and `notices`, and it loads `board/done/p6-f03-09`. (b) would
+  change criteria on `f08-07`, `f08-02` and a C card, and that C card would also need `library` in its `modules:`. That
+  is more criterion changes and a new collision risk, all to keep a remake demo in B that has no notice. B's cost: the demo
+  step "delete a stored file and see it remade" moves to §C. Placement: `notifications` runs `f03-09` → … → `f03-14` →
+  `f04-12` along C's line on `src/app`, so `f08-07` goes between `f09-10` (C's tail on `src/app`, `languages`; its closure
+  holds `f03-09`, `f03-14`, `f09-04`, the last on `src/worker`) and `f04-12`. `f04-12` now depends on `f08-07`. `f02-09`'s
+  edge `f08-07` → `f08-06`, B's last on `src/app`, `languages`, `orders`, so no cycle forms. `f08-02` depends on `f03-14`
+  (its closure holds `f03-09`, `f03-15`). C's chain stays 33: `f08-06` replaces `f08-07` at its head and `f08-07` joins
+  its tail, so 24 C cards are on it. `f08-07`'s AC1 suites (`f08-01`, `f08-04` to `-06`, `f03-03`, `f03-09`, `f03-14`)
+  are all upstream now.
+  **AC2, the class** (script `creators.py`: every `ebook-app/src/modules/*` entry of a `todo/` B card that is absent
+  from `ebook-app` `origin/master` `c969741`, then the other open holders of it, in or out of the card's closure). At
+  `ecb253d3` there was one hit: `f08-07` × `notifications`, with `f08-07` the first holder and `f03-09`, `f03-14`,
+  `f04-12` (C) not reached. After the move there are none. No B card holds `messaging`. Closures that lost `f08-02`,
+  `f08-07` (the C cards upstream of `f09-10` and beside it, and E's `f03-16`, `f05-10`, `f09-11`, `f11-02`) were grepped
+  for `remake`, `images.read`, `inAppOnly`, `unavailableFiles`, `file-ready`, `file-not-available`, `f08-02` and `f08-07`.
+  The only hit was `f02-09`'s Why, rewritten here. `f08-08` and `f08-09` still depend on `f08-07`, and their Whys hold
+  stale text outside `modules:` (F2-2).
+  **AC3 measure** (the parent's method, `measure.py` over todo, in-progress, review and blocked, extended to read the
+  working tree). Claim `ecb253d3` → after: 155 open both times; direct 0 → 0; waiting 0 → 0; no cycle; pairs 468 → 468,
+  `comm -13` 0, `comm -23` 0; chains B 10 → 9, C 33 → 33, D 38, E 51; counts B 19 → 17, C 43 → 45. The 11 existing
+  pairs on `f08-07` (with side `…m1-gathered` cards) are unchanged. Outside `modules:`, stale but right in `depends_on`:
+  feature-01 map rows :82-83, feature-05 :72 (F2-1); `f08-08`, `f08-09` Whys (F2-2). Both are filed in
+  `known-issues-plans.md`.
+  **AC4, before** (`git show 73c794f8:`, the reproduction's files):
+```
+p6-f08-07-remake-a-missing-file:9:depends_on: [p6-f08-02-remake-tests, p6-f08-06-my-library-list]
+p6-f08-07-remake-a-missing-file:10:milestone: B
+p6-f02-09-price-shown-and-held:9:depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync, p6-f02-17-local-order-makes-the-book, p6-f08-07-remake-a-missing-file]
+p6-f02-09-price-shown-and-held:10:milestone: C
+p6-f03-09-notify-by-email-and-in-app:9:depends_on: [p6-f02-12-order-record]
+p6-f03-09-notify-by-email-and-in-app:10:milestone: C
+34:| 5 | p6-f08-07-remake-a-missing-file | A file that cannot be served is made again from stored content; told in the app | implementer (high) | high | src/app, m/library, m/blob-store, m/images, m/n
+76:| m/notifications | 07, then C's f03-09, f03-14, f04-12 | 5 | No — C's f02-09 follows 07 (`p5-reorder-milestones-b-to-e` round 2) |
+```
+  **After** (the working tree; `ls ebook-app/src/modules | grep -c notifications\|messaging` is still 0, but its creator `f03-09` is now upstream of `f08-07`):
+```
+p6-f08-07-remake-a-missing-file:9:depends_on: [p6-f08-02-remake-tests, p6-f09-10-pending-and-extra-payment-failed]
+p6-f08-07-remake-a-missing-file:10:milestone: C
+p6-f08-02-remake-tests:9:depends_on: [p6-f03-14-ready-notice]
+p6-f08-02-remake-tests:10:milestone: C
+p6-f02-09-price-shown-and-held:9:depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync, p6-f02-17-local-order-makes-the-book, p6-f08-06-my-library-list]
+p6-f02-09-price-shown-and-held:10:milestone: C
+p6-f04-12-passed-and-disclaimer-shown:9:depends_on: [p6-f04-07-version-validation-record, p6-f08-07-remake-a-missing-file]
+p6-f04-12-passed-and-disclaimer-shown:10:milestone: C
+p6-f03-09-notify-by-email-and-in-app:9:depends_on: [p6-f02-12-order-record]
+p6-f03-09-notify-by-email-and-in-app:10:milestone: C
+34:| 5 | p6-f08-07-remake-a-missing-file | A file that cannot be served is made again from stored content; told in the app | implementer (high) | high | src/app, src/worker, m/library, m/blob-store, m
+79:| m/notifications | C's f03-09 (creates it), f03-14, then 07, f04-12 | 5 | No — 07 → f09-10 → … → f03-14 → … → f03-09; f04-12 → 07 (`p5-reorder-milestones-b-to-e.f2-f08-07-needs-n
+0
+```

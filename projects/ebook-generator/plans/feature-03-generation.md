@@ -85,9 +85,9 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 | m/images | 03 | 3 | No — single card |
 | ebook-app/package.json | f02-01, f02-02, f02-07, 03 | —, 3 | No — 03 depends on f02-07 (chain 07 → 02 → 01) |
 | m/layout | 04 | 4 | No — single card |
-| m/languages | B's f05-04 … -07, 15, f08-04 … -07; f02-01 … f02-12, 04, f02-14, f02-15, 13, 14 | —, 10, —, —, 4, —, 9, 11 | No — 15 after B's f05-07; C's f02-09 after B's f08-07; 04 after f02-12; f02-14 after 12 → … → 04 (swap); 13 after f02-15; 14 after 13; f01-04 after 14 (`p5-reorder-milestones-b-to-e` round 2) |
-| src/app | 15, B's f08-04 … -07; f02-01 … f02-12, 09, 12, f02-14, f02-15, 13, 14 | 10, —, —, 4, 8, —, 9, 11 | No — 15 after B's f05-04 → A's f02-17; f02-09 after B's f08-07; 09 after f02-12; 12 after 09; f02-14 after 12 (swap); 13 after f02-15; 14 after 13 (`p5-reorder-milestones-b-to-e` round 2) |
-| m/notifications | B's f08-07; 09, 14 | —, 4, 11 | No — 09 follows f08-07 through f02-09; 14 → 13 → 12 → 09 (`p5-reorder-milestones-b-to-e` round 2) |
+| m/languages | B's f05-04 … -07, 15, f08-04 … -06; f02-01 … f02-12, 04, f02-14, f02-15, 13, 14, C's f08-07 | —, 10, —, —, 4, —, 9, 11 | No — 15 after B's f05-07; C's f02-09 after B's f08-06; f08-07 after f09-10, so after 14 (`.f2-f08-07-needs-notifications`); 04 after f02-12; f02-14 after 12 → … → 04 (swap); 13 after f02-15; 14 after 13; f01-04 after 14 (`p5-reorder-milestones-b-to-e` round 2) |
+| src/app | 15, B's f08-04 … -06; f02-01 … f02-12, 09, 12, f02-14, f02-15, 13, 14, C's f08-07 | 10, —, —, 4, 8, —, 9, 11 | No — 15 after B's f05-04 → A's f02-17; f02-09 after B's f08-06; f08-07 after f09-10, so after 14 (`.f2-f08-07-needs-notifications`); 09 after f02-12; 12 after 09; f02-14 after 12 (swap); 13 after f02-15; 14 after 13 (`p5-reorder-milestones-b-to-e` round 2) |
+| m/notifications | 09 (creates it), 14; then C's f08-07, f04-12 | 4, 11, — | No — 14 → 13 → 12 → 09; f08-07 → f09-10 → … → 14; f04-12 → f08-07 (`.f2-f08-07-needs-notifications`: f08-07 moved B → C, as 09 makes `notify`) |
 | m/messaging | 09 | 4 | No — single card |
 | m/accounts | f02-01, 09 | —, 4 | No — 09 after f02-12, which follows f02-01 |
 | m/render | 05 | 5 | No — single card |

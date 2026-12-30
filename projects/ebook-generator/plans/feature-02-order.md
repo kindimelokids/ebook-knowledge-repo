@@ -36,7 +36,7 @@ All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026
 | 4 | p6-f02-05b-refused-topics-read | `content-policy.refusedTopics(lang)`: the refused-topics list in English or Hindi, the one read of it (re-cut) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/content-policy, test | 02 | map `content-policy` (its rejected alternatives); surface §Routes `/refused-topics` |
 | 5 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason, and the public list is readable by anyone (re-cut by `p6-f02-recut-05`) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 01, 02, 05a, 05b | f02 AC10, AC10a; A07 `#s-recov`; map `orders` (`draft`), `content-policy` (`refusedTopics`); surface §Routes
 | 6 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 05, 06 (05a through 05) | f02 AC3-AC5a, AC6, AC8; f12 AC9; A07 `#s-shape`, `#s-recov`; KI f12 |
-| 7 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 03, 08, f02-17, f08-07 | f02 AC14-AC17; A08 `#s-summary` |
+| 7 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 03, 08, f02-17, f08-06 | f02 AC14-AC17; A08 `#s-summary` |
 | 8 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
 | 9 | p6-f02-11-pay-accepts-order | Pay on the pay screen: the order is accepted, or kept as entered if payment fails | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders, test, src/instrumentation.ts | 07, 10, `p6-f04-01…m2` | f02 AC16, AC26, AC28; map `orders` subscriptions; B05, A08 `#s-recov`; adr KI §ADR 0002 r1 |
 | 10 | p6-f02-12-order-record | See an accepted order's full record | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 11 | f02 AC29; A10 record (F2.29) |
@@ -53,7 +53,7 @@ refund). Every other implementer card writes its own failing tests first. Ids ar
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
 | ebook-app/package.json | 01, 02, 07 | 1, 2, 4 | No — different phases |
-| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase; 09 also follows A's f02-17 and B's last screen card f08-07 (`p5-reorder-milestones-b-to-e` round 2) |
+| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase; 09 also follows A's f02-17 and B's last screen card f08-06 (`p5-reorder-milestones-b-to-e` round 2; f08-07 moved to C's tail, after f09-10, by `.f2-f08-07-needs-notifications`) |
 | m/orders | 01, 05a, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase |
 | m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase |
 | m/ui-kit | 01 | 1 | No — single card |

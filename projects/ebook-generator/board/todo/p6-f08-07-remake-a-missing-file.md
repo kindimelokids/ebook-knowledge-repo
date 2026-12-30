@@ -6,8 +6,8 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages]
-depends_on: [p6-f08-02-remake-tests, p6-f08-06-my-library-list]
-milestone: B
+depends_on: [p6-f08-02-remake-tests, p6-f09-10-pending-and-extra-payment-failed]
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -33,7 +33,7 @@ A download request for a version whose stored screen file is missing starts one 
 
 ## Why these dependencies
 
-`p6-f08-02` is its test-first card. `p6-f08-06` is the card before this one on `src/app`, `library`, `languages`; its closure holds `p6-f08-04` (last on `blob-store`), `p6-f03-03` (last on `images`) and `p6-f04-12` (last on `notifications`).
+`p6-f08-02` is its test-first card. `p6-f09-10` is the card before this one on `src/app` and `languages`, at C's tail; its closure holds `p6-f03-09`, which creates `notifications` (`notify`) and `messaging`, `p6-f03-14` (`notices`; the card before this one on `notifications`), whose suites AC1 runs and whose `notify` AC3 and AC4 extend with `inAppOnly`; `p6-f09-04` (last on `src/worker`); `p6-f08-06` (last on `library`, through `p6-f02-09`), `p6-f08-04` (last on `blob-store`) and `p6-f03-03` (`images`, done). `p6-f04-12` now follows this card on `src/app`, `notifications` and `languages`. Milestone C since `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`: in B, `notifications` did not exist yet.
 
 ## Acceptance criteria
 
@@ -93,3 +93,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-02`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `library.remake` there, so `ebook-app/src/worker` is added to `modules:`; AC5's "the worker entry in `src/app`" corrected. No criterion's behaviour changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`, AC1 way (a)): milestone B → C; depends_on `p6-f08-06` → `p6-f09-10` (C's tail on `src/app`, `languages`; its closure holds `p6-f03-09`, `p6-f03-14`, which AC1, AC3 and AC4 need); `p6-f04-12` now depends on this card. Why rewritten; no criterion changed. Not claimed.

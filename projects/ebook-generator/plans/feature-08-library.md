@@ -26,19 +26,22 @@ at Opus 5.5 `high`; `xhigh` for 08, which edits `addVersion`'s locked step that 
 | Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
 |---|---|---|---|---|---|---|---|
 | 1 | p6-f08-01-download-link-tests | Failing tests: a version's screen PDF through a 15-minute link; expired, another user's, a visitor | test-writer (medium) | high | tests/f08-download | — | §Library interface 1-5; f08 AC7-AC12, D6; ADR 0006 D3 |
-| 1 | p6-f08-02-remake-tests | Failing tests: a missing file made again in 5 minutes, 3 more attempts, reported by 30 minutes | test-writer (medium) | high | tests/f08-remake | f03-15 | §Library interface 8-11; f08 AC14, AC22, AC23, D4; ADR 0002 §Queues |
+| 1 | p6-f08-02-remake-tests | Failing tests: a missing file made again in 5 minutes, 3 more attempts, reported by 30 minutes | test-writer (medium) | high | tests/f08-remake | f03-14 | §Library interface 8-11; f08 AC14, AC22, AC23, D4; ADR 0002 §Queues |
 | 1 | p6-f08-03-version-rules-tests | Failing tests: rule 6 over all of a book's versions, and a raced disclaimer kind | test-writer (high) | high | tests/f08-versions | f04-07 | §Library interface 12-13; map rule 6, A11; f04 §Validator interface |
 | 2 | p6-f08-04-download-a-version | Download a version's screen PDF through a 15-minute link; refused or expired otherwise | implementer (high) | high | src/app, m/library, m/blob-store, m/languages, m/ui-kit | 01, f05-07, f03-15 | §Library interface 1-5; ADR 0006 D3, D5; A13 |
 | 3 | p6-f08-05-book-page | A book's page: its versions, what made each, its check, a download per version | implementer (medium) | high | src/app, m/library, m/orders, m/languages, m/ui-kit | 04 | §Library interface 4, 6, 7; A12; f04 AC24, AC28 |
 | 4 | p6-f08-06-my-library-list | My Library: every book with its versions, refunded entries, the terms, the empty state | implementer (medium) | high | src/app, m/library, m/orders, m/languages, m/ui-kit | 05 | §Library interface 4, 6; A11; f08 AC1-AC4, AC21 |
-| 5 | p6-f08-07-remake-a-missing-file | A file that cannot be served is made again from stored content; told in the app | implementer (high) | high | src/app, m/library, m/blob-store, m/images, m/notifications, m/languages | 02, 06 | §Library interface 8-11; ADR 0002 §Queues; A12 |
+| 5 | p6-f08-07-remake-a-missing-file | A file that cannot be served is made again from stored content; told in the app | implementer (high) | high | src/app, src/worker, m/library, m/blob-store, m/images, m/notifications, m/languages | 02, f09-10 | §Library interface 8-11; ADR 0002 §Queues; A12 |
 | 6 | p6-f08-08-rules-across-versions | `addVersion` keeps rule 6 over every version and completes a raced disclaimer page | implementer (high) | **xhigh** | m/library, m/book-model | 03, 07 | map rule 6, 9, A11; §Library interface 12-13; `sameShape` |
 | 6 | p6-f08-09-admin-downloads | The admin downloads any version's screen PDF from an order's page | implementer (medium) | high | src/app, m/admin, m/languages | 07, f11-10 | §Library interface 1, 4; f11 §Admin interface |
 | 7 | p6-f08-10-admin-files-not-made | The admin's overdue list shows each file not made at 30 minutes | implementer (medium) | high | src/app, m/admin, m/languages | 09 | §Library interface 8; B18 |
 | 8 | p6-f08-11-library-e2e | End to end: order, list, download, expiry, refusals, remake, the admin; sizes and times at tier sizes | e2e-tester (medium) | high | tests/f08-e2e | 10, 08, f05-10 | f08 §AC; SPEC N2, N3 |
 
-Test-first pairs: 01 → 04, 02 → 07, 03 → 08. 05, 06, 09, 10 write their own failing tests first. 01-03 may be claimed early
-(they touch only their suites); 04 waits for `f05-07`, the end of the open chain on `languages` (Risk 14).
+Test-first pairs: 01 → 04, 02 → 07, 03 → 08. 05, 06, 09, 10 write their own failing tests first. 01 and 03 may be claimed
+early (they touch only their suites); 02 waits for C's `f03-14` (`notify`, `notices`); 04 waits for `f05-07`, the end of the open
+chain on `languages` (Risk 14). Milestones: 01, 04-06 B; 02, 03, 07, 08 C; 09-11 E. 02 and 07 moved B → C
+(`p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`): `notifications` is created by C's `f03-09`, so 07 sits at C's tail,
+after `f09-10` and before `f04-12`, and C's `f02-09` follows 06.
 
 ## Library interface
 
@@ -66,14 +69,15 @@ their tests use exactly these shapes; the card that creates each is in brackets.
 | Module key | Cards that touch it (in chain order) | Phases | Collision? |
 |---|---|---|---|
 | tests/f08-download, tests/f08-remake, tests/f08-versions, tests/f08-e2e | 01, 02, 03, 11 | 1, 1, 1, 8 | No — one card each |
-| src/app | A's f02-17, B's f03-15; 04, 05, 06, 07; then C's chain from f02-09, D's f12-05 … -08, E's f11-01 … -09, 09, 10 | 2-7 | No — 04 → f03-15 (and 04 → f05-07); 05, 06, 07 one after another; f02-09 → 07; 09 → f11-10 → f11-09 (`p5-reorder-milestones-b-to-e` round 2) |
-| m/languages | B's f05-04 … -07, f03-15; 04, 05, 06, 07; then C's, D's and E's cards, 09, 10 | 2-7 | No — 04 depends on f05-07 and f03-15; C's f02-09 on 07 (`p5-reorder-milestones-b-to-e` round 2) |
-| m/ui-kit | f03-15 (B), then 04, 05, 06; then C's, D's and E's cards | 2-4 | No — f03-15 is in 04's closure; C's f02-09 follows 07 (`p5-reorder-milestones-b-to-e` round 2) |
-| m/library | f03-02, f03-15, 04, 05, 06, 07, 08 | 2-6 | No — chain 08 → 07 → 06 → 05 → 04 → … → f03-15 |
+| src/app | A's f02-17, B's f03-15; 04, 05, 06; then C's chain from f02-09 … f09-10, 07, f04-12, D's f12-05 … -08, E's f11-01 … -09, 09, 10 | 2-7 | No — 04 → f03-15 (and 04 → f05-07); 05, 06 one after another; f02-09 → 06; 07 → f09-10; f04-12 → 07; 09 → f11-10 → f11-09 (`p5-reorder-milestones-b-to-e` round 2; `.f2-f08-07-needs-notifications`) |
+| m/languages | B's f05-04 … -07, f03-15; 04, 05, 06; then C's cards to f09-10, 07, f04-12, D's and E's cards, 09, 10 | 2-7 | No — 04 depends on f05-07 and f03-15; C's f02-09 on 06; 07 on f09-10; f04-12 on 07 (`p5-reorder-milestones-b-to-e` round 2; `.f2-f08-07-needs-notifications`) |
+| m/ui-kit | f03-15 (B), then 04, 05, 06; then C's, D's and E's cards | 2-4 | No — f03-15 is in 04's closure; C's f02-09 follows 06 (`p5-reorder-milestones-b-to-e` round 2; `.f2-f08-07-needs-notifications`) |
+| m/library | f03-02, f03-15, 04, 05, 06, 07, 08 | 2-6 | No — chain 08 → 07 → … (C's chain) → f02-09 → 06 → 05 → 04 → … → f03-15 |
 | m/blob-store | f03-02, 04, 07 | 2, 5 | No — 07 → … → 04 → … → f03-02 |
-| m/orders | f03-15 (B), then 05, 06; then C's cards | 3, 4 | No — f03-15 is in 04's closure; C's f02-09 follows 07 (`p5-reorder-milestones-b-to-e` round 2) |
+| m/orders | f03-15 (B), then 05, 06; then C's cards | 3, 4 | No — f03-15 is in 04's closure; C's f02-09 follows 06 (`p5-reorder-milestones-b-to-e` round 2; `.f2-f08-07-needs-notifications`) |
 | m/images | f03-03, 07 | 5 | No — f03-03 in 07's closure |
-| m/notifications | 07, then C's f03-09, f03-14, f04-12 | 5 | No — C's f02-09 follows 07 (`p5-reorder-milestones-b-to-e` round 2) |
+| m/notifications | C's f03-09 (creates it), f03-14, then 07, f04-12 | 5 | No — 07 → f09-10 → … → f03-14 → … → f03-09; f04-12 → 07 (`p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`: 07 moved to C, as `notify` is f03-09's) |
+| src/worker | C's f01-06, f02-11, f02-14, f03-09, f03-12, f03-worker-adapters, f09-03, f09-04, then 07 | 5 | No — 07 → f09-10 → … → f09-04 and every other C card on it (`.f2-f08-07-needs-notifications`); the side `f03-17a…m1`, `f03-17c…m1` pairs are older than that move, which added none |
 | m/admin | open chain ending `f11-09`, then 09, 10 | 6, 7 | No — 09 depends on f11-10 → f11-09 |
 | m/book-model | open chain ending `f05-05`, then 08 | 6 | No — f05-05 is in 08's closure (via f05-07); 08 adds `sameShape`, which no card made |
 

@@ -6,8 +6,8 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-remake]
-depends_on: [p6-f03-15-library-being-made]
-milestone: B
+depends_on: [p6-f03-14-ready-notice]
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -33,7 +33,7 @@ Tests before code for feature-08 AC22 and AC23 at the interfaces of plan §Libra
 
 ## Why these dependencies
 
-`p6-f03-15` ends feature 03's chain on `library`; its closure holds `p6-f03-02` (`library`, `blob-store`), `p6-f03-03` (`images`), `p6-f03-05` (`render`), `p6-f03-09` and `p6-f03-14` (`notifications.notify`, `notices`) and `p6-f02-07` (`jobs` and its fakes), which the suite drives (known-issues-f09 §4 finding 5).
+`p6-f03-14` (`notices`) follows `p6-f03-09` (`notifications.notify`, which creates the module; AC2-AC4 drive both) in C's chain; its closure also holds `p6-f03-15`, which ends feature 03's chain on `library`, `p6-f03-02` (`library`, `blob-store`), `p6-f03-03` (`images`), `p6-f03-05` (`render`) and `p6-f02-07` (`jobs` and its fakes), which the suite drives (known-issues-f09 §4 finding 5). Milestone C since `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`: in B, `notify` did not exist yet.
 
 ## Acceptance criteria
 
@@ -87,3 +87,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 3 upstream cards in `board/done/`, not `board/todo/` (`p6-f02-07`, `p6-f03-08`, `p6-f03-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, `p5-reorder-milestones-b-to-e.f2-f08-07-needs-notifications`, AC1 way (a)): milestone B → C; depends_on `p6-f03-15` → `p6-f03-14` (AC2-AC4 drive `notify` and `notices`, made by `p6-f03-09` and `p6-f03-14`; `p6-f03-15` stays in the closure). Why rewritten; no criterion changed. Not claimed.
