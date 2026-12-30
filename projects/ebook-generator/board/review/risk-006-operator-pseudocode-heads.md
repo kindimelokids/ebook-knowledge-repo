@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T19:23:29+0530
 branch: card/risk-006-operator-pseudocode-heads
+review_round: 1
+review_lines: 1
 ---
 
 # risk-006-operator-pseudocode-heads — accepted limitation: operator-pseudocode-heads
@@ -102,3 +104,4 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in: finding verbatim, reproduction, cost, fix direction (coordinator, owner-delegated 2026-12-30: recommended option). split.sh copied the reviewer as `implementer`; corrected to `reviewer-code`. A code card of the chain: start from `chain.sh --tip`; it merges the chain when it passes.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9c37d57). Finding reproduced and fixed as above. Known limits for the reviewer: an English clause of exactly a Python shape is still code (`for practice in groups:`, recorded since the parent); a head with an operator keeps its keyword counted when English stays (`if , print pass` counts `if`); short markless code heads (`if done:`, `while running:`) are counted, the cautious side. node_modules cloned from another worktree (its lock adds `sharp`). Released to review/; not merged: when it passes, `chain.sh --may-merge` should exit 0 and this card merges the chain.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). operator heads keep their English; 470 tests green locally; check-base ok
