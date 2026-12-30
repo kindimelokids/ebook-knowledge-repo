@@ -4,7 +4,7 @@ title: "Rendered check: an unreached conditional names a test that reads its wor
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts, ebook-app/src/modules/orders/conditionals.known.ts]
 depends_on: [p6-f02-01-order-form.m2-gathered]
 milestone: side
@@ -141,3 +141,4 @@ Closure: Passed round 1 (1 Medium, 4 Low). Findings 1-5 to `p6-f02-01-order-form
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: pre-review at `ea14d38`: OK, all checks passed; the card's tests 10 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). head ea14d38, CI success
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: round 1 PASS; findings 1-5 filed as `p6-f02-01-order-form.m5-reads-key-strictly`; merged at `169d1f0` with the narrow suite (conditionals, orders-form, orders-form-complete) and CI run 52855601112; cleaned up.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS; 1 follow-up
