@@ -5,7 +5,7 @@
 2. [Why failure splits instead of blocking](#why-failure-splits-instead-of-blocking) — read before changing anything here
 3. [Pre-flight](#pre-flight) — what the author does before asking for a review
 4. [Reviewer constraints](#reviewer-constraints) — independence rules, scoped follow-up reviews
-5. [Review depth](#review-depth) — light or full, by a rule `pre-review.sh` checks; one full-suite run, at the merge
+5. [Review depth](#review-depth) — light or full, by a rule `pre-review.sh` checks; the full suite in CI before review
 6. [The verdict](#the-verdict) — required output shape
 7. [What the author may fix](#what-the-author-may-fix) — and the evidence required
 8. [The split](#the-split) — what happens when round 2 fails
@@ -65,17 +65,16 @@ you want [the split](#the-split).
 
 Before releasing to `review/`, the author:
 
-- [ ] opens the reviewer agent file named on the card and walks **its** checklist
-      against the output; if the card delivers two kinds of thing, the checklist for the
-      other kind too ([which gate applies](definition-of-done.md#which-gate-applies));
+- [ ] opens the reviewer agent file named on the card and walks **its** checklist against the output; if the card
+      delivers two kinds of thing, the checklist for the other kind too ([which gate
+      applies](definition-of-done.md#which-gate-applies));
 - [ ] fixes anything those checklists catch;
-- [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist
-      was walked, the date, and how many items were fixed;
+- [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist was walked, the
+      date, and how many items were fixed;
 - [ ] writes, beside that line, a short AC-to-evidence table (`| AC | Evidence (file:line or command) | Met? |`),
       one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it. On an app
       code card `pre-review.sh <id> <app-worktree> --write` writes it from the card's test run; fill each `?`;
-- [ ] re-runs every number the output states (a README figure, a count, a test total) and
-      corrects any that no longer match.
+- [ ] re-runs every number the output states (a README figure, a count, a test total), correcting any that changed.
 
 This is not a self-review and does not substitute for one. It exists so a review round is never spent on something
 the author could have caught by reading the grading criteria — a round is expensive and there are only two.
@@ -111,12 +110,13 @@ never by the author's say-so. On an app code card `pre-review.sh <id> <app-workt
 
 | Tier | When | The review | Effort |
 |---|---|---|---|
-| light | at most 200 changed source lines (test files not counted), and no changed path, module or card title names payment, refund, deletion, auth, an account, a session or a migration | the diff, the card's tests (`pre-review.sh --tests`) and its criteria | `medium` |
-| full | any other card, a factory script card included | all that `reviewer-<kind>.md` loads | `high`; `xhigh` for payment, refund, deletion |
+| light | at most 200 changed source lines (test files not counted); no changed path, module or card title holds a word for money, deletion, access or secrets (payment, refund, erasure, admin, sign in, token, role...: the list is `pre-review.sh`'s); and no module that is always full: admin, billing, payments, accounts, auth, the library, blob-store, `src/app/api` | the diff, the card's tests (`pre-review.sh --tests`) and its criteria | `medium` |
+| full | any other card, a factory script card included | all that `reviewer-<kind>.md` loads | `high`; `xhigh` for money or deletion |
 
-Whoever starts the reviewer gives it that effort; it may go deeper, never lighter. Both tiers keep the independent
-reviewer, two rounds and a test run. The full suite runs once, on the merge result, and a failure refuses the merge
-([Closing order](definition-of-done.md#closing-order): `release.sh <id> done --merge`).
+Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two
+rounds, a test run, and the branch's full-suite CI run, Success on the head sent to review (the reviewer reads its
+page). The merge tests again ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a
+PASS, the fix goes back to review as a new round.
 
 ## The verdict
 

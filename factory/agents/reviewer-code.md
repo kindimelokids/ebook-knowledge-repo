@@ -37,11 +37,11 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 The rule is `standards/review-loop.md` §Review depth; this is what each tier means here. An app code card's
 tier is the `REVIEW` line of `factory/scripts/pre-review.sh <id> <app-worktree>`: run it yourself, it writes nothing.
 
-- **Light** (effort `medium`): at most 200 changed source lines (test files not counted), and no changed path,
-  module or title naming payment, refund, deletion, auth, an account, a session or a migration. Load the
+- **Light** (effort `medium`): at most 200 changed source lines (test files not counted), no changed path,
+  module or title with a word for money, deletion, access or secrets, and no always-full module. Load the
   diff, the card and the card's tests only (no feature file, module map or ADRs); walk the card kind's
   checklist below on that.
-- **Full** (effort `high`; `xhigh` when payment, refund or deletion is named): everything in the table below.
+- **Full** (effort `high`; `xhigh` for money or deletion): everything in the table below.
   Every other card, a factory script card included, is full.
 
 You may review deeper than the tier, never lighter. A tier that does not match the script's line is a finding.
@@ -97,9 +97,10 @@ Go by what the card delivers, not by whether it contains tests:
 ### Implementation card
 
 - [ ] **Run the card's tests:** `factory/scripts/pre-review.sh <id> <app-worktree> --tests` (the tests the diff
-      changed, those under its modules and those that import them). Report the result in Notes. A review without a
-      test run is incomplete. You do not run the full suite: it runs once, on the merge result, when the card
-      closes (`release.sh <id> done --merge`), and a failure there refuses the merge.
+      changed, those under its modules and those that reach them, through helpers or the running app). Report the
+      result in Notes. A review without a test run is incomplete. You do not run the full suite: read the branch's
+      full-suite CI run instead (its run page, `actions?query=branch%3Acard%2F<id>`), which must show Success on the
+      head under review; a missing or failed run is a High. The merge runs the suite again (`release.sh <id> done --merge`).
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.
 - [ ] Git history shows tests committed **before** the implementation, or the card's handoff log evidences failing-first.
 - [ ] **A card named on a `tests/PENDING` line** (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the

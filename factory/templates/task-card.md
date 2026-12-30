@@ -71,6 +71,7 @@ never a whole-file dump of a file over 100 lines.
 there are only two — see `standards/review-loop.md#pre-flight`. A code card: run
 `factory/scripts/pre-review.sh <id> <app-worktree> --write`. It runs the card's tests and writes
 the AC table, the review tier and its output here, and a handoff line; fill every `?` it leaves.
+Then name the branch's full-suite CI run that shows Success on the head you send: `CI: <run URL>, <sha>`.
 
 ## Review
 
@@ -84,7 +85,8 @@ the AC table, the review tier and its output here, and a handoff line; fill ever
 
 If Critical/High survive round 2 the card **splits** rather than blocking:
 `factory/scripts/split.sh <id> <slug-per-finding>`. A code card that passed closes with
-`release.sh <id> done --merge`, which adds its `- Closure:` line here, naming the merge commit.
+`release.sh <id> done --merge`, which adds its `- Closure:` line here, naming the merge commit
+and the suite that ran on it.
 
 ## Handoff log
 

@@ -30,34 +30,34 @@ depends on why; every case is in the table of [claim-protocol.md](claim-protocol
 
 ## Closing order
 
-This is the only place that states the order for a card on its own; other documents point here. A
-card of a split-code chain follows [split-code-cards.md](split-code-cards.md#closing-a-chain-card)
-instead at step 2, and its rules 4-5 can merge the chain after step 4.
+This is the only place that states the order for a card on its own; other documents point here. A card of a split-code
+chain follows [split-code-cards.md](split-code-cards.md#closing-a-chain-card) instead at step 2, and its rules 4-5 can
+merge the chain after step 4.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
 2. Code card: [merge `card/<id>` in your own worktree](#merging-in-your-own-worktree) and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
 3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
-4. `factory/scripts/release.sh <id> done -m '<closure>'`. A code card that passed, of no chain: `release.sh <id> done --merge`
-   merges (step 2, the card's one full-suite run), writes the closure line with the merge commit, and releases, in one commit.
-5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
-   worktree and deletes the merged local branch. Run it once more without `--apply`: stop
-   only when that says `findings: 0`.
+4. `factory/scripts/release.sh <id> done -m '<closure>'`. A code card that passed, of no chain:
+   `release.sh <id> done --merge` merges (step 2), writes the closure line with the merge commit, and releases, in one commit.
+5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the worktree and deletes the merged
+   local branch. Run it once more without `--apply`: stop only when that says `findings: 0`.
 
-Cleanup comes last: `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it earlier
-removes nothing. A card in `done/` whose worktree still exists is an unfinished step 5; `cleanup.sh` reports it.
+Cleanup comes last: `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it earlier removes
+nothing. A card in `done/` whose worktree still exists is an unfinished step 5; `cleanup.sh` reports it.
 
 ### Merging in your own worktree
 
-Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a
-tree they did not make. Run `factory/scripts/merge-card.sh <id> [--suite '<cmd>']`, or `release.sh <id> done --merge
-[--suite '<cmd>']`, which runs it and exits with its code, releasing nothing on a failure (default suite `npm test`
-after `npm ci`; the script's header has the rest). It tests in its own worktree and pushes only a passed
-commit. Exit **0** merged, or already merged; **1** nothing done, nothing left behind (a directory is in the
-way: look, remove, rerun); **4** the merge failed (a conflict, or git could not commit: it says which); **5**
-install or suite failed, or changed the tree; **6** origin declined the push 3 times (its message is printed);
-**7** stopped for a reason that is not the card's (origin moved on every try, a fetch kept failing). Losing a
-race to another closer is normal: it re-merges and retests itself. On 4-7 nothing is pushed and the worktree
-is kept: remove it as printed, rerun (fix `card/<id>` first if the message says so). Never release after a nonzero exit.
+Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a tree they did
+not make. Run `factory/scripts/merge-card.sh <id>`, or `release.sh <id> done --merge`, which runs it and exits with its
+code, releasing nothing on a failure (suite `npm test` after `npm ci`; the script's header has the rest). A narrower
+suite, `--suite '<cmd>'`, needs `--ci <run-url>`: the branch head's full-suite CI run, which must show Success for that
+very commit, a head that contains main; the closure line names the suite and the run. It tests in its own worktree and
+pushes only a passed commit. Exit **0** merged, or already merged; **1** nothing done, nothing left behind; **4** the
+merge failed (a conflict, or git could not commit); **5** install or suite failed, changed the tree, or is not the tree
+CI passed; **6** origin declined the push 3 times; **7** not the card's fault (origin moved on every try, a fetch kept
+failing). On 4-7 nothing is pushed and the worktree is kept: remove it as printed and rerun. A fix to `card/<id>` after
+a PASS goes back to review as a new round (`release.sh <id> in-progress`), never merged unreviewed; after a round-2 PASS
+it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
 
 ## The three closures
 
@@ -78,17 +78,17 @@ in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards))
 `## Review — outcome: FOLDED into <list>`. The script checks that the list exists and holds the card's id, and refuses a code
 card, a factory card (phase 0, or a module in `factory/`, `AGENTS.md` or `CLAUDE.md`) and a phase 6-8 card. No other gate applies.
 
-**Items a surviving finding breaks.** On a split or accepted closure, an acceptance criterion or gate item that
-fails *only* because of a surviving finding does not hold the card back. Leave it unticked and write the id of
-the card that now carries it beside it. A chain card that closes unmerged, even with PASS, leaves its merge item
-unticked the same way ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 1). Every other item
-in both gates applies to all three closures unchanged.
+**Items a surviving finding breaks.** On a split or accepted closure, an acceptance criterion or gate item that fails
+*only* because of a surviving finding does not hold the card back. Leave it unticked and write the id of the card that
+now carries it beside it. A chain card that closes unmerged, even with PASS, leaves its merge item unticked the same way
+([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 1). Every other item in both gates applies to all
+three closures unchanged.
 
 ## Split code cards
 
-A code card that closes by split or accepted limitation never merges its branch, nor does any card of its chain
-until the last passes: **main never holds a known Critical or High** (owner, 2026-12-23). The rules, and how a
-child branches, are in [split-code-cards.md](split-code-cards.md).
+A code card that closes by split or accepted limitation never merges its branch, nor does any card of its chain until
+the last passes: **main never holds a known Critical or High** (owner, 2026-12-23). The rules, and how a child branches,
+are in [split-code-cards.md](split-code-cards.md).
 
 ## Which gate applies
 
@@ -110,12 +110,12 @@ correction card has the kind of the thing it changes.
 | 8 | A bug fix, or the removal of dead code | Code — an implementation card | `code` |
 | 8 | A monitoring or cleanup sweep | Operations card | `plan` |
 
-The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`. Name that
-reviewer on the card. A card with two kinds names the reviewer of the larger part, with one exception: if any
-part can be run (app code, a script, a schema, a prototype), it names the reviewer of that part, because `spec`
-and `research` have no shell. If that still leaves two, take the part whose row comes first in the table. Its
-pre-flight and its review walk both checklists, and the reviewer may load what both agent files list. The
-pre-flight line names every checklist walked; the reviewer reports one that is missing.
+The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`. Name that reviewer
+on the card. A card with two kinds names the reviewer of the larger part, with one exception: if any part can be run
+(app code, a script, a schema, a prototype), it names the reviewer of that part, because `spec` and `research` have no
+shell. If that still leaves two, take the part whose row comes first in the table. Its pre-flight and its review walk
+both checklists, and the reviewer may load what both agent files list. The pre-flight line names every checklist walked;
+the reviewer reports one that is missing.
 
 ## The gate rules
 
@@ -260,8 +260,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] The card's tests pass (`pre-review.sh <id> <app-worktree> --tests`), and the full suite passes on the merge result
-      (`merge-card.sh`, [Closing order](#closing-order)), except the directories listed in `tests/PENDING`.
+- [ ] The card's tests pass (`pre-review.sh <id> <app-worktree> --tests`); the branch's full-suite CI run shows Success on
+      the head sent to review; the full suite passes on the merge ([Merging](#merging-in-your-own-worktree)), except `tests/PENDING`'s directories.
 - [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
       usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
