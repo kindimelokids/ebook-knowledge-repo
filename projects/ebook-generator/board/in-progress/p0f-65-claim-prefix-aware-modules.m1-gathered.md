@@ -55,7 +55,20 @@ Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, medium effort
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation and factory-script parts) on 2026-12-30, 1 item fixed (a `pfx/dir/.` check over a held file added, after mutant Nd3 below survived the first draft).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 (a) holder/claimer swapped | `factory/scripts/tests/board-scripts.sh:296`, `:317` exact `needs module '...', which card '...' is working on as '...'.` for both directions; `:360`, `:367` the same for the chain guard | Yes |
+| AC1 (b) one trailing `/` only | `board-scripts.sh:319` (`pfx/dir//` over a held file), `:341` (held `pfx/dir//` holds its files) | Yes |
+| AC1 (c) case patterns as globs | `board-scripts.sh:323` (`pfx/di?` is free against held `pfx/dir/c.ts`), `:352` (held `pfx/di?` holds no `pfx/dir/c.ts`); `lib.sh:269` comment states entries are text, never patterns | Yes |
+| AC2 `./`, `//`, `/./`, `/.` | `factory/scripts/lib.sh:247-263` `module_tidy` (no subshell; `printf -v`), called at `lib.sh:272` by `module_overlap`, so `module_holder`, the chain guard and `pre-review.sh` all get it. Checks `board-scripts.sh:298-303` (`./pfx/dir/c.ts`, `pfx//dir/c.ts`, `pfx/./dir/c.ts`, `pfx/dir/.` refused, `./pfx/dirx.ts` free), `:321`, `:345-348` (held `./pfx//dir/./`), `:376-377` (chain guard). On the old `lib.sh` 11 of these fail (run O0 below) | Yes |
+| AC3 mutants killed, full suite on /bin/bash 3.2 | Mutants run on a scratch copy of the `65` block, each with the new checks. Old `lib.sh`: (a) swap 13 fail, (b) single strip 13 fail, (c) unquoted patterns: `pfx/di?` check fails and aborts. New `lib.sh`: (a) 3 fail, (b) one pass instead of the loop 6 fail, (c) 1 fail + abort, each `module_tidy` case removed: `./` 6, `/` 9, `/.` 3, `//` 6, `/./` 2 fail. Unmutated: 0 failures. Full run below | Yes |
+| AC4 the count of test scripts | `factory/scripts/tests/` holds ten `.sh` files: nine test scripts and `sandbox.sh`, a helper that is sourced, not a test (run alone it prints nothing and exits 0). All ten were run, listed below | Yes |
+
+Full run, /bin/bash 3.2.57, on 58e59815: `any-tool.sh` 122 ok, `chain.sh` 151 ok, `dry-run.sh` 0 unexpected steps, `gate-records.sh` 685 files agree, `known-issues-rule.sh` 18 ok, `merge-card.sh` 154 ok, `pre-review.sh` 110 ok, `session-identity.sh` 67 ok, `sandbox.sh` exit 0; all 0 failures. `board-scripts.sh` was run twice, overlapping by mistake on a loaded machine: one run printed `0 failure(s)`; the other `2 failure(s)`, both `17 AC1 attempts '4x' is refused` / `... and named`, a `within 10` timeout. The same two checks (and the `''` pair) failed on the untouched `lib.sh` before this change (baseline run, 4 failures), and the `17` block run alone on this `lib.sh` gives 12 ok, 0 failures, in 33 s. All 53 `65` checks pass in the full run.
+
+`pre-review.sh` not run: it checks an app worktree, and this card has none.
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
 
@@ -70,3 +83,5 @@ Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, medium effort
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: gathered from round 1 of `p0f-65-claim-prefix-aware-modules`: Mediums 2-3.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: AC4 added from round 2 (PASS) of `p0f-65-claim-prefix-aware-modules`: Low 1.
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: checks committed first (30a2fc02; 11 fail on the old lib.sh), then `module_tidy` (58e59815). Released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-999d211c: noted, not fixed (outside the ACs): `module_holder`, the chain guard and `pre-review.sh` loop over entries with unquoted `for m in $mods`, so an entry with `?` is also pathname-expanded against the caller's working directory if a matching path exists there. And `fm_list` refuses `[`/`]` in an item, so a Next.js route such as `src/app/orders/[orderId]/page.tsx` cannot be listed; widening it would need the same loops fixed first, or `[` would glob there too. Both are candidates for a follow-up card.
