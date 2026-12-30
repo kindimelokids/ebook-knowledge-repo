@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: D
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T18:44:53+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads — fix surviving finding: colon-lines-and-property-reads
@@ -101,3 +103,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: filled in. Finding verbatim; AC from the coordinator's direction (owner-delegated 2026-12-30: recommended option). Depth 2: a round-2 failure here is accepted and recorded (`split.sh --accept`), not split. Start from `factory/scripts/chain.sh --tip` (`split-code-cards.md` §Starting a chain card); never merge it by hand. split.sh copied the reviewer as `high`; corrected to `reviewer-code`.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: claimed; branch at the chain tip (9cac5f9). Finding confirmed: the review's three extras are refused there. Fixed on the coordinator's direction (owner-delegated 2026-12-30: recommended option), in `extras.worksheet` and `extras.mcqs` only. Known limits for the reviewer: a header's own words are dropped with it when they are short (`for example:` drops two words); `x = a == b` and slices in a header (`if x[1:2]:`) are not handled; English inside string literals and comments is still counted (round 1 Medium 4, card `.f2-code-in-extras.m1-gathered`). node_modules cloned from p4-21's worktree (its lock adds `sharp`). Released to review/; not merged: the chain merges when this card, its last open card, passes (`chain.sh --may-merge` at closure).
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). review's three extras accepted; 460 tests green locally; check-base ok
