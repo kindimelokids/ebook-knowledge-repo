@@ -4,7 +4,7 @@ title: "Worker render follow-ups: a test fixes the render check before the Postg
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts]
 depends_on: [p6-f03-17c-render-in-worker, p6-f03-17-one-attempt-in-the-worker]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-30T14:36:04+0530
 branch: card/p6-f03-17c-render-in-worker.m1-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-17c-render-in-worker.m1-gathered — Worker render follow-ups
@@ -94,3 +96,4 @@ AC2 needed no change to `test/helpers/stub-typst.mjs`: the test writes its own r
   coordinator's instruction. Not claimed.
 - 2026-12-30 coordinator: depends_on gains p6-f03-17-one-attempt-in-the-worker, so this side card cannot hold src/worker ahead of milestone A step 4 (raised by p5-author-name-on-the-book).
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
