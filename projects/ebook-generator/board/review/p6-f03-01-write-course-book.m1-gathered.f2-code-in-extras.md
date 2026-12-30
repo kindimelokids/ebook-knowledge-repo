@@ -126,7 +126,24 @@ Notes:
 - `.f1-all-caps-english.m1-gathered` is not in the chain (a follow-up never joins one); `claim.sh` refuses it as held scope until the chain merges.
 ````
 
-- Round 2: pending — fresh
+- Round 2: FAIL (fresh reviewer-code, 2026-12-30), verdict verbatim:
+
+````
+VERDICT: FAIL
+
+Critical 1 and High 2 are fixed. Part of High 3 is still open: Python lines written with their required colon, and JS property reads, still count as English. So realistic Hindi Python and JS extras are still refused.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/program-code.ts:62-63 (only `;` is stripped before the name and statement checks), :31-34 (`STATEMENT`), :46 and :52 (the only marks left: a call, an assignment, `{ }`) | **Round 1 High 3, partly still open.** A whole text counts as code only if it is a bare name or one of a few Python statements (`import`, `from … import`, `return`, `del`, `raise`, `yield`). Three kinds of correct code still count as English: (a) a bare keyword written with the colon Python requires: `else:`, `try:`, `finally:`, `elif:`; (b) block headers: `if x > 5:`, `while True:`, `except ValueError:`, `for item in items:`; (c) JS property reads and comparisons: `arr.length`, `Math.PI`, `a === b`, `x == 5`. These are not "a few letters", as the author's recorded limit says. They are the whole extra, so the limit does not cover them. Round 1's head e6f7637 accepted the worksheet and the JS set below; this round's narrowing for High 2 dropped them again. | Three realistic extras are refused at 9cac5f9. Each one needs only a Hindi book (`script: Deva`) and a call to `languageProblem` on that group. **(1) Python MCQs:** Hindi questions such as "शर्त गलत हो तो कौन सा भाग चलता है?", with options `else:`/`elif:`/`if:`/`try:`, `while True:`/`while False:`/…, `except ValueError:`/…, `for item in items:`/…, and `if x > 5:`/…. Result: "extras.mcqs is not in Hindi" (72 Devanagari letters against 177 English). **(2) Python worksheet** in the shape of the author's own `pythonWorksheet`: title "पायथन अभ्यास", instructions "हर कोड का आउटपुट लिखें।", and multi-line items `x = 7\nif x > 5:\n    print("बड़ा")\nelse:\n    print("छोटा")`, `n = 0\nwhile n < 3:\n    n += 1\nprint(n)`, a `for`/`if`/`continue` loop, `try:\n    x = int("abc")\nexcept ValueError:\n    print("गलत संख्या")`, and a कोड/आउटपुट table. Refused, 37 to 52 (accepted at e6f7637). **(3) JS MCQs** with options `arr.length`/`arr.size`/…, `Math.PI`/…, `a === b`/…, `a && b`/…. Refused, 45 to 73 (accepted at e6f7637). In each case the re-ask asks for code in Devanagari, which cannot be written. Each refusal is a paid call, and 3 refusals end the chapter in `WriterError invalid-answer`. That is the card's own finding, and it breaks AC1: "Correct Hindi Python and JS worksheets and MCQs must pass". |
+
+Notes:
+- Critical 1 fixed: `git diff 1fc032b 9cac5f9 -- src` changes only `checks.ts` (the `CODE_GROUPS` set of `extras.worksheet` and `extras.mcqs`) and adds `program-code.ts`. 11 code-heavy texts through 8 non-extras groups give the same verdict at 1fc032b and at head.
+- High 2 fixed: 35 new English texts with `()`, `=`, `;`, `{}`, dots, `%`, `/`, `**`, `+=`, `==`, keywords and `console.log()` are each refused, as at 1fc032b.
+- High 3 partly fixed: bare keywords and types, one-line code and JS one-liners are accepted.
+- `tsc` exit 0 at bb62c99 and 9cac5f9; `test/writer.test.ts` 92/99 at bb62c99 (7 expected), 99/99 at head.
+- `chain.sh --check-base` exit 0; `chain.sh --may-merge` exit 0.
+````
 
 ## Handoff log
 
