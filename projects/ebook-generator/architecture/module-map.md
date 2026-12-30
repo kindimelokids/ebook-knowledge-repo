@@ -68,8 +68,8 @@ Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-l
 Acceptance criteria name the file, and it lists the file's path in `modules:` (`ebook-app/package.json`), so `claim.sh` holds two such cards apart; a root config change that no card
 names goes to the planner as its own card. **Test files** ([ADR 0010](../adr/0010-test-tooling.md) Decision 9, by `p6-f02-map-test-file-rows`): a card lists in `modules:`, each by its
 path, (a) every test file it creates; (b) every existing test file and `test/helpers/` file it edits, a helper also named in its Acceptance criteria
-(`ebook-app/test/helpers/server.ts`); (c) if it holds `ebook-app/src/app`, the test files of each source module it holds and the four shared screen files `test/helpers/conditionals.ts`
-(`KNOWN`), `test/helpers/explore.ts`, `test/helpers/rendered.ts` and `test/rendered-words.test.ts`; (d) the registry tests its change reaches: `test/start-up-database.test.ts` if it
+(`ebook-app/test/helpers/server.ts`); (c) if it holds `ebook-app/src/app`, the test files of each source module it holds and the three shared screen files `test/helpers/explore.ts`,
+`test/helpers/rendered.ts` and `test/rendered-words.test.ts`, and its conditionals list through that module's own entry (`src/modules/<m>/conditionals.known.ts`; for `src/app`, `src/app/<route>/conditionals.known.ts` in a route folder the card holds, never at `src/app`'s root: `p6-f02-01-order-form.m2-gathered` AC5); (d) the registry tests its change reaches: `test/start-up-database.test.ts` if it
 adds a migration or a module's `setup()` to start-up (exact `setup()` order, one `orders` migration), `test/start-up-database-app.test.ts` if it renames or drops a table that one names,
 `test/instrumentation.test.ts` if it changes a start-up warning; (e) `ebook-app/tests/PENDING` if it adds or removes a line, and `ebook-app/package-lock.json` if it changes a
 dependency. The `test` script is `ebook-app/package.json`. A test-first suite card may hold its own folder `ebook-app/tests/<suite>`, whose files are not known when it is planned;

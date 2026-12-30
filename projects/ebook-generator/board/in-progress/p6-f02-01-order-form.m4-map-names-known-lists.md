@@ -58,7 +58,11 @@ or route folder's list.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-31, 0 items fixed.
+- AC1 met: `architecture/module-map.md:71-72` (c) names the three remaining shared screen files and the module's or route folder's `conditionals.known.ts` through its own entry (cites m2 AC5). File still 300 lines.
+- AC2 met: ADR 0010 untouched; the superseding note for line 77 is in `architecture/known-issues-architecture-part3.md` (new INDEX 6 and section; the base file and part2 are full, 296 and 300 lines, so the rule sends new entries to part3), module `app`, citing m2-gathered AC5. 87 lines.
+- AC3 met: `grep -n conditionals architecture/*.md` leaves only the new map text and known-issues records of the move itself; no other line contradicts it.
+- `any-tool.sh` under /bin/bash 3.2: all ok.
 
 ## Review
 
