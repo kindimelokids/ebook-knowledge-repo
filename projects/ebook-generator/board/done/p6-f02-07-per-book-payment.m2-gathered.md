@@ -4,7 +4,7 @@ title: "Per-book payment m2: the module map rows for db.inTx, poolMax, alertOwne
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: side
@@ -121,3 +121,4 @@ Notes:
 ## Closure
 
 Passed round 1; findings 1 and 3 folded (coordinator exception to rule 6); 2, 4, 5, 6, 7 in architecture known-issues (part 3, and part 2 §10); finding 2 also card `p6-f03-02-first-version-in-library.m2-stray-rows-of-dropped-books`. A knowledge-repo card: nothing to merge.
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to done/. round 1 PASS; M1/M3 folded; rest to known-issues; M2 card
