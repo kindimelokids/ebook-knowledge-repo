@@ -134,7 +134,25 @@ worker; the web keeps its old settings.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p4-adr-judge-different-model`
+- Round 1: FAIL, 2026-12-31
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/adr/0015-judge-different-model.md:65-66, :72-74, :83-84, :224-225, :285 (E12); with adr/0002-hosting-and-jobs.md:168-170, :174-177 | The new C4 assumes the worker is one long-lived process: it writes a run record at start-up, refreshes it every 30 s, deletes it on a clean stop, and a paying tier takes orders "only while a run is live". The ADR names only H2 ("off Vercel under ADR 0002's H2"). But hosting is still deferred to `p4-07`. Accepted ADR 0002 lists H3 ("no long-lived worker: functions fed by a schedule drain pg-boss") as a candidate, and its binding choice 3 keeps H3 open ("so H3 stays open"). ADR 0015 does not say it rules out H3 or that it fails under H3, and its Revisit list has no hosting trigger. The checklist item "No accepted ADR is silently contradicted" therefore fails. | `p4-07` picks H3, which ADR 0002 allows. That card loads ADR 0002, and ADR 0015's INDEX row does not mention hosting. Each scheduled drain then becomes a new "run": it writes a record, probes nine rows, and deletes the record when the function ends. While its probes are still running, (a) fails for that run, so the tier answers `identity-unknown`. Between drains there is no live run, so it also answers `identity-unknown`. Premium is closed most of the time in production. Probe cost then scales with drains, not with worker starts: at one drain a minute, about 1,440 rounds a day, about ₹21 a day. That is outside E11's "each worker start" bound. Finding 5 of round 2 (a per-instance probe at each cold start) comes back on the worker side. |
+| 2 | Low | adr/0015-judge-different-model.md:73-74, :83-84 | Liveness compares `seen at`, which the worker writes on its host, with "now" on the web, which runs on Vercel. The ADR does not say whose clock is used (for example, the database's `now()` for both). | If the web's clock runs ahead of the worker's by about 1.5 minutes or more, a healthy run looks dead and Premium closes; it fails closed. If it runs behind, the unclean-stop window at :121-122 grows past 2 minutes. |
+| 3 | Low | adr/0015-judge-different-model.md:98-103 vs :121-122 | Case (a) says "No order is quoted or started in between" without qualification. That is true for a clean restart. After an unclean stop (kill, OOM, host swap), the old run's record stays live and matches the web until the new run writes its own, so the restart gap is open. The limit is recorded at :121-122, but case (a) does not point to it. | A planner who reads only case (a) writes a test that expects no quote during an unclean restart. The design does not guarantee that. |
+| 4 | Low | adr/0015-judge-different-model.md:72-82, :118 | Job handlers are registered before the probes finish (:72-75). The fingerprint is written only "when every row has reported" (:81-82). A job from an order already in flight can therefore make its judge call before its run has a fingerprint, and C3's `judgeTested` "from its run's records" (:118) has nothing to read. The likely answer is `untested judge`, which is fail-safe, but the ADR does not say so. | Two code cards read the gap differently: one marks the part `tested` from the previous run's pass, the other marks it `untested judge`. The admin's list of untested books then differs between them. |
+
+Notes:
+- ADR card graded against AC1-AC5; new numbers tagged `UNVERIFIED` with a Revisit trigger. E11 recomputed and correct. ADR 300 lines; INDEX counts match.
+- Two-process walk: old C4 at 4bef5545 keeps Premium quoting (finding real); new C4 gives `settings-mismatch`, then `identity-unknown`, then `same-model` (closed throughout). Rolling deploys stay closed. Case (b) order settles round-2 Low 6. AC1, AC2, AC3, AC5 met; AC4's state table complete.
+- Settings hash holds no key; cold web instances never probe; retries and admin notice fold finding 3; deploy rule agrees with ADR 0002. The 2-minute unclean-stop window is acceptable given C3.
+- Finding 1 does not reopen the delegated direction; it asks to reconcile the long-lived-worker assumption with ADR 0002's open H3.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
