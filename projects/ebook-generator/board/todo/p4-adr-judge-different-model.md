@@ -1,0 +1,90 @@
+---
+id: p4-adr-judge-different-model
+title: "Write the ADR that records and extends ADR 0004 Decision 6: a paying tier's judge is a different model from its writer, passes feature-04 AC16c's labelled sample, and the release bar judges accuracy as a list of errors"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/adr/0015-judge-different-model.md]
+depends_on: [p2-q1-judge-lists-every-error]
+milestone: side
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p4-adr-judge-different-model — The judge as a different model, with a recall bar
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+feature-04 D11 and D13 (owner-delegated 2026-12-30: recommended option, `p2-q1-judge-lists-every-error`) keep ADR 0004
+Decision 6's rule (a paying tier's judge is a different model from its writer, same company allowed) and add to it:
+"model" means the model id the provider reports serving; a same-company judge is marked; the judge must pass
+feature-04 AC16c's labelled sample of known errors; a live tier whose judge and writer become one model takes no new
+orders. feature-04 AC16 (D12) also replaced the accuracy score with a list of errors, which ADR 0004's release bar
+still scores 1-5. An accepted ADR is never edited, so after this card a new ADR (proposed) records and extends
+Decision 6 and amends the bar, leaving ADR 0004 accepted, as ADR 0009 did for 0004's settings.
+
+## Acceptance criteria
+
+- [ ] AC1 — `adr/0015-judge-different-model.md` exists, index-first, `proposed`, `supersedes` empty with a note that
+  it amends ADR 0004 Decision 6 and §The release bar only (take the next free number if 0015 has gone).
+- [ ] AC2 — It states the routing rule on model ids, not on `AI_PROVIDER` or the API host: for every paying tier the
+  `judge` row's model differs from the `write` and `rewrite` rows' models; a same-company judge is allowed and the
+  record marks it *same company*; another company's model is preferred once a second key exists; locally one model
+  may do all (*same model*, feature-04 AC16b). It names the check that stops a tier taking new orders when the
+  rule breaks after a settings change, and says that orders already taken are judged as set and marked.
+- [ ] AC3 — The release bar gains feature-04 AC16c: per language, the labelled sample (≥ 10 planted errors of each of
+  the five kinds, I2's and I12's items among them; ≥ 20 clean chapters), ≥ 90% of errors listed at their place, every
+  I2 and I12 item listed, ≥ 90% of clean chapters with no entry, run before a tier opens and on any judge change. A
+  judge that never flags anything therefore fails the bar. The bar's accuracy score becomes feature-04 AC16's list
+  (a chapter passes with no entry); N7's labelled sample and the other thresholds are unchanged.
+- [ ] AC4 — It cites `p4-measure-quality-check-cost`'s measured cost of the judge and the sample run, or, when that
+  card is not done, states it as `UNVERIFIED` and makes that card's result a Revisit-when trigger. It does not choose
+  the production model per tier (ADR 0004 Decision 5 leaves that to a measured tier ADR).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/templates/adr.md` | the template |
+| `projects/ebook-generator/adr/0004-text-ai.md` §Decision, §The release bar | what is extended |
+| `projects/ebook-generator/adr/0009-text-ai-schema-mode-and-rupee-rate.md` §Decision | how 0004 was amended before |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` AC16, AC16a, AC16b, AC16c, D11, D12, D13 | the requirement |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p2-q1-judge-lists-every-error round 1 | by the rule (`validator`, `ai-text`) |
+| `projects/ebook-generator/prototypes/book-quality-review/README.md` §Issues | I2 and I12, the sample's named items |
+| `projects/ebook-generator/architecture/module-map.md` row `ai-text` | the routing table |
+
+## Out of scope
+
+- Choosing a second company's model, or the production model per tier → a measured tier ADR after the owner adds keys
+  (ADR 0004 B5, B6).
+- Building the labelled sample, and code → the planner, after the ADR is accepted.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`. Author: `architect`, Opus 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-30 `p2-q1-judge-lists-every-error`: seeded by its AC4, as `p4-adr-judge-other-provider`; re-seeded under this
+  id after that card's round 1 (Medium 3: D11 redone to a different model, same company allowed; High 1: AC16c's
+  sample enters the bar). ADR number 0015 is the next free one on 2026-12-30 (0014 is `p4-adr-drawn-diagrams`').
+  Milestone `side` until the owner places it.
