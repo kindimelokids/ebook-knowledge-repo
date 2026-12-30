@@ -122,8 +122,35 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending — **not** a reviewer who graded either round of `p5-reorder-milestones-b-to-e`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-plan`; graded neither round of the parent)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/plans/known-issues-plans.md:294 (tag) vs :25 (INDEX line 18) | The new `.f2` paragraph sits inside .f1's section 18 and adds its own `Modules: library, app, languages`. The INDEX line for section 18 names only `orders`, `library`, `app`, so `languages` is in the section's tag but not on its INDEX line. review-loop §Finding every list says the two must match exactly. `known-issues-rule.sh` still passes, apparently because it reads only the section's first tag paragraph. | A planner whose plan schedules `languages` but none of `orders`/`library`/`app` picks sections from the INDEX, skips section 18, and misses F2-1 (stale `m/languages` rows in feature-01 and feature-05). That planner could re-add `f02-09` → `f08-07`, which would now be a cycle. Unlikely, because almost every such plan also holds `app`. |
+| 2 | Low | projects/ebook-generator/plans/milestones.md:289 | The known-issues accounting row for `known-issues-f08` still says the remake entries were dropped as "(B, E)". The remake is C's now. | A reader looking for where the remake's known issues go is sent to B or E instead of C. No claim is affected. |
+| 3 | Low | projects/ebook-generator/plans/milestones.md:263-264 | The §Method snapshot still gives "B 19, C 43 … B 10". The glance table (:29-30) and the measure line (:214) now say B 17 / chain 9 and C 45. The snapshot is dated, so it is not false, but the stale numbers sit next to the new ones. | Someone reporting progress from §Method gives B's chain as 10 cards. |
+
+Notes: I checked commit 14e5a61d against the claim at ecb253d3 and the parent's tip 73c794f8, after `git pull --rebase` to e5ce3955. I edited nothing; my scratch scripts are in /private/tmp/claude-501/s/911132847170/scratchpad/rv/. All four acceptance criteria are met:
+- Measurements: all of them reproduce, from my own script over todo, in-progress, review and blocked:
+  - 155 open cards.
+  - Edges to a later milestone: 0 → 0, direct and through dependencies. No cycle.
+  - Collision pairs 468 → 468 when modules are matched by path prefix (384 → 384 by exact string); 0 added and 0 removed either way.
+  - Chains: B 10 → 9 (all 9 are B's); C 33 → 33 (24 are C's); D 38; E 51. Card counts B 19 → 17, C 43 → 45.
+  - The reproduction at 73c794f8 and at 14e5a61d matches the log word for word.
+- New order is sound: `f08-07` now reaches `f03-09`, `f03-14`, `f08-06`, `f08-04` and `f09-04`, which covers every module it holds (`src/app`, `src/worker`, `library`, `blob-store`, `notifications`, `languages`). `f04-12` reaches `f08-07`, and `f08-02` reaches `f03-09` and `f03-15`.
+- No B card needs a later milestone: no B card holds a module that is missing from ebook-app `origin/master` (c969741). I read the Goal, ACs and Files to load of every B card: each mention of a C, D or E card is a pointer or an out-of-scope line, not a need.
+- No orphaned behaviour: 40+ cards no longer have `f08-07`/`f08-02` upstream. None of them mentions `remake`, `images.read`, `inAppOnly`, `unavailableFiles` or `blob-store.list`/`remove` in its criteria. `f08-08`, `-09` and `-10` still reach `f08-07`.
+- Sibling .f1: its rows are intact in `milestones.md` §B and §Dependency conflicts (the `f03-15` row and both `f08-0x` rows), in its measure line, in `known-issues-plans.md` R2-1 to R2-4, in its INDEX wording and in `f02-09`'s log.
+- Scope: every edited file is in `modules:`.
+- Not verified: the stale rows F2-1 and F2-2 are outside the card's `modules:`. The author filed them as known issues and I confirmed they exist, but did not grade them further.
+````
+
+- Round 2: not needed
+
+Closure: Passed (round 1). Medium 1 folded (coordinator decision, a recorded exception to rule 6: `languages` added to `known-issues-plans.md`'s INDEX line 18, and to the section's first `Modules:` line, which is the one `known-issues-rule.sh` reads; the script then passes with no FAIL). Lows 2-3 to `plans/known-issues-plans.md` §p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found (rows F2-3, F2-4), word for word, not fixed.
 
 ## Handoff log
 
@@ -185,3 +212,4 @@ p6-f03-09-notify-by-email-and-in-app:10:milestone: C
 0
 ```
 - 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef: released to review/ (round 1). f08-07, f08-02 moved B -> C (f08-07 after f09-10, before f04-12); class: no other B card holds an uncreated module; next: fresh reviewer-plan round 1
+- 2026-12-30 s-Prashants-MacBook-Pro-6ecbcbef (planner, closing): round 1 PASS. Medium 1 folded by coordinator decision (INDEX line 18 += `languages`); Lows 2-3 filed word for word as F2-3, F2-4 in `plans/known-issues-plans.md`. To keep the list at 300 lines, the `.f2` paragraph now runs straight into its table, with no blank line between them. Next: `p0f-55-lean-review.m2-gathered`, `p0f-65-claim-prefix-aware-modules.m2-gathered`, `p5-a22-remodule-screens` no longer wait on this card.

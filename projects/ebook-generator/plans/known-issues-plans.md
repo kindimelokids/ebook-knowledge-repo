@@ -22,7 +22,7 @@
 15. [Accounted by p5-reorder-milestones-b-to-e](#accounted-by-p5-reorder-milestones-b-to-e) — where each entry of §4-§7, §10, §12 and §14 went (2026-12-30)
 16. [p5-reorder-milestones-b-to-e round 1, finding 4, and round 2 gaps](#p5-reorder-milestones-b-to-e-round-1-finding-4-and-round-2-gaps) — `orders`, `catalog`: no card lifts A's English-only refusal, which two E e2e cards need; the Course-only lift is C's now
 17. [p5-reorder-milestones-b-to-e round 2, findings 3-9](#p5-reorder-milestones-b-to-e-round-2-findings-3-9) — `generation`, `library`, `writer`: a stale feature-03 row, stale "pass unchanged" suites and Whys, one changed criterion, an unordered `writer` pair, stale milestones text and evidence, a re-cut without release
-18. [p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found](#p5-reorder-milestones-b-to-ef1-f03-15-waits-on-failed-order-gaps-found) — `orders`, `library`, `app`: in B a failed order shows as refunded and as being made, with no refund, until C; `listFor` built in B: the map's `orders` row, for the architect; round 2's Medium and three Lows (stale loading rows, feature-11 row, Risk 13); `.f2`'s stale `f08-07` map rows and Whys (F2-1, F2-2)
+18. [p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found](#p5-reorder-milestones-b-to-ef1-f03-15-waits-on-failed-order-gaps-found) — `orders`, `library`, `app`, `languages`: in B a failed order shows as refunded and as being made, with no refund, until C; `listFor` built in B: the map's `orders` row, for the architect; round 2's Medium and three Lows (stale loading rows, feature-11 row, Risk 13); `.f2`'s stale `f08-07` map rows and Whys (F2-1, F2-2)
 
 ## How to use this list
 
@@ -273,7 +273,7 @@ stay open: outside that card's `modules:`.
 
 ## p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order: gaps found
 
-Author's rows, found while fixing; not review findings. For the coordinator. Modules: `orders`, `library`, `app`.
+Author's rows, found while fixing; not review findings. For the coordinator. `.f2`'s rows add `languages`. Modules: `orders`, `library`, `app`, `languages`.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -291,9 +291,10 @@ or `plans/feature-11-admin.md`. Modules: `library`, `orders`, `app`.
 | R2-3 | Low | the review card:116 (Pre-flight, AC2 evidence) | The Pre-flight row says "`grep -c refunded-by-admin` over B's todo cards' criteria: 0". I count 1: f08-05 AC4's pointer "`refunded-by-admin` comes with E's `p6-f11-05`". The round-2 log line (:224-225) states this correctly. | Someone who re-runs the stated check gets 1, not 0, and may think the fix was incomplete. |
 | R2-4 | Low | plans/feature-08-library.md:219 (Risk 13) | Risk 13 still ends "(…, for the coordinator)", which reads as an open hand-off. It was resolved by moving the clause into `f11-05` AC2. | Someone may raise the `refunded-by-admin` hand-off again as open. |
 
-`.f2-f08-07-needs-notifications` (2026-12-30) moved `f08-07`, `f08-02` B → C (`f08-07` after `f09-10`, before `f04-12`; `f02-09` after `f08-06`). Author's rows, outside its `modules:`; `depends_on` is right, so `claim.sh` is unaffected. Modules: `library`, `app`, `languages`.
-
+`.f2-f08-07-needs-notifications` (2026-12-30) moved `f08-07`, `f08-02` B → C (`f08-07` after `f09-10`, before `f04-12`; `f02-09` after `f08-06`). F2-1, F2-2: author's rows, outside its `modules:` (`depends_on` is right, `claim.sh` unaffected); F2-3, F2-4: its round 1 Lows (PASS), word for word. Modules: `library`, `app`, `languages`.
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | F2-1 | Low | plans/feature-01-accounts.md:82-83 (`m/languages`, `src/app`); plans/feature-05-book-types.md:72 (`m/languages`) | The map rows still list `f08-07` as B's and say C's chain starts "after B's `f08-07`". It is now B's `f08-06`, and `f08-07` is C's, after `f09-10`. | A replanner who trusts these rows writes `f02-09` → `f08-07` back. With `f08-07` → `f09-10` → … → `f02-09`, that is a cycle. |
 | F2-2 | Low | board/todo/p6-f08-08-rules-across-versions.md:36; p6-f08-09-admin-downloads.md:36 | `f08-08`'s Why says `f08-07`'s closure holds `p6-f04-12`. That is false since the parent's round 2, and still false: `f04-12` follows `f08-07`. `f08-09`'s Why calls `f08-07` "the card before this one on `src/app`", but E's `f11-10` chain comes later. | An `f08-08` session looks for `f04-12`'s work, which is not built yet. Its needs (`f05-05`, `f03-11`, `f04-05`, `f04-07`, `f04-09`) are all in its closure (script, 2026-12-30). |
+| F2-3 | Low | projects/ebook-generator/plans/milestones.md:289 | The known-issues accounting row for `known-issues-f08` still says the remake entries were dropped as "(B, E)". The remake is C's now. | A reader looking for where the remake's known issues go is sent to B or E instead of C. No claim is affected. |
+| F2-4 | Low | projects/ebook-generator/plans/milestones.md:263-264 | The §Method snapshot still gives "B 19, C 43 … B 10". The glance table (:29-30) and the measure line (:214) now say B 17 / chain 9 and C 45. The snapshot is dated, so it is not false, but the stale numbers sit next to the new ones. | Someone reporting progress from §Method gives B's chain as 10 cards. |
