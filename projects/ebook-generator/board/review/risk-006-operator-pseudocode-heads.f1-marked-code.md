@@ -3,7 +3,7 @@ id: risk-006-operator-pseudocode-heads.f1-marked-code
 title: "Fix risk-006 round 2 Highs 1-2 by marked code: the model puts code in backticks and the check drops only what is marked"
 phase: 6
 agent: implementer
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,7 +17,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-30T20:30:34+0530
 branch: card/risk-006-operator-pseudocode-heads.f1-marked-code
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -177,3 +177,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). marked code: model marks code in backticks, check drops only marks; 445 tests green locally; check-base ok
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. round 1 FAIL: High 1 (backticks in code) to fix, Medium 2 folded
 - 2026-12-30 s-Prashants-MacBook-Pro-865e0122: round 1 FAIL (High 1, Mediums 2-3). Fixed High 1 and folded Medium 2 at `b8cc43f` (the mark is `⟦ ⟧`; see the Round 1 fix under the ACs); Medium 3 filed as `risk-006-operator-pseudocode-heads.f1-marked-code.m1-prose-places`. The backtick residual of the earlier entry is gone. Residual: a model that puts `⟦` or `⟧` in code itself (never seen) splits a span; marked English where code goes stays trusted. Released to review/ for round 2; not merged.
+- 2026-12-30 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 2). round 1 High fixed (mark is ⟦ ⟧), Medium 2 folded; 448 tests green locally; check-base ok
