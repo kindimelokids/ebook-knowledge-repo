@@ -84,9 +84,10 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
   them is the call's, whatever its `at`. The `at >= startedAt` rule stays, for an owner that started and failed between two of
   the call's looks. `Low 1 (flake)` keeps its three checks (`could not start`, `left === false`, `gone(runDir)`); its staging
   moved, unchanged, into `stagedPeer(false)`. Both Low 1 tests green.
-- [ ] AC3 — `test/pg-shared.test.ts` passes 50 runs in a row under load (for example several copies of the file, or a CPU burner, running at once on this Mac, AI keys emptied; the load method is recorded), every run exit 0 and the test count the same each time. `npx tsc --noEmit` exits 0. Full suite: the GitHub run URL for the branch head, Success.
+- [x] AC3 — `test/pg-shared.test.ts` passes 50 runs in a row under load (for example several copies of the file, or a CPU burner, running at once on this Mac, AI keys emptied; the load method is recorded), every run exit 0 and the test count the same each time. `npx tsc --noEmit` exits 0. Full suite: the GitHub run URL for the branch head, Success.
 
-  **Met for this card's race; not met for the whole file, because of another test's flake (filed).** Head `46b7688`,
+  **Met per the AC3 ruling (owner-delegated 2026-12-31, see Review): judged on this card's flake.** Before the ruling:
+  **met for this card's race; not met for the whole file, because of another test's flake (filed).** Head `46b7688`,
   `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 test/pg-shared.test.ts`, AI keys emptied, 60 runs
   one after another. Load: 4 CPU burners (`node -e 'for(;;){}'`) started by the series, running during every run, on top of
   the other sessions' work on this 12-core Mac; between runs the burners were paused (SIGSTOP) until the 1-minute load was 30
@@ -185,7 +186,34 @@ Environment: GitHub Actions (ubuntu runner), 2026-12-30, run 52834802919.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/helpers/pg.ts:97 and :102 (`seen.add(starter)` and the `seen.has(failure.owner)` test) | Pid reuse can make a peer report an old error instead of starting a fresh owner. `seen` trusts that the pid in `lock/pid` still belongs to the owner that wrote `lock/error`. | Within one run (runner alive), owner P fails and writes `lock/error {owner: P}`. The call waiting on it is killed before it reads the error, so the folder stays. Later P is reused by another process of the same user, and a new call starts. It reads `lock/pid` = P, finds it alive, adds P to `seen`, and throws "could not start" with the old message. The old rule would have ruled it stale and started a fresh owner. This needs an unread error and pid reuse inside one test run, so it is very unlikely and only touches test infrastructure. It never makes a call wait forever. Low; per review-loop.md it becomes a follow-up card or is dropped. |
+
+Notes:
+- Light tier matches; a75aec5 (test) before 46b7688 (fix); declared modules only. AC3 judged on this card's flake only, per the coordinator's ruling.
+- Root cause confirmed (suspect 1): `failure.at >= startedAt` compares two processes' clocks.
+- `seen` sound: an owner dying without an error never consults `seen`; a stale error is accepted only if its owner pid was read from that folder's lock/pid; no-`owner` errors fall back to the `at` rule; the 90 s deadline is unchanged; owner.pid equals the owner's process.pid.
+- Mutants: `at >= startedAt`-only rule fails the late-peer test 2/2 with CI's symptom; removing only `seen.add(starter)` fails it 1/1.
+- pg-shared.test.ts at 46b7688: 3 runs, 28/28 each, load 10.5-17.3, no load generator.
+- Not run: full suite (CI 52841287750 cited), tsc, pending-rule.sh, a load series.
+````
+
+- AC3 ruling: owner-delegated 2026-12-31: recommended option — AC3 judged on this card's flake (both Low 1 tests 60/60); High 1 orphan flake moved to bug-pg-shared-orphan-runner-flake.
+- Round 1 Low 1 folded (coordinator exception to rule 6, 2026-12-31): `ensureCluster` adds a live `lock/pid` owner to `seen`
+  only while `lock/error` does not exist yet (stat after the liveness check). An error already there when its pid is seen
+  alive was written before that process (the old owner died first, and its pid was reused), so it is ruled stale and a fresh
+  owner starts. Chosen over the two suggested options: a `lock/pid` mtime not older than `lock/error` would also reject the
+  real case (an owner's `lock/pid` is always written before its error), and a start time in the error needs the waiter to
+  learn the live pid's start time (`ps`). Test first: `18d895d` adds `Low 1 (flake, reused pid)` (an unread error naming a
+  live, unrelated pid in `lock/pid`; the call must get a URL), red 2 of 2 on `46b7688` with `could not start: an old
+  failure`; fix `8f7da63`; `pg-shared.test.ts` 29 of 29, `npx tsc --noEmit` exit 0. Branch head `a5f3d23` (origin/master
+  `1f02336` merged in).
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
