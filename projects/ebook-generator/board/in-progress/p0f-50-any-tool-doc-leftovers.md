@@ -3,16 +3,16 @@ id: p0f-50-any-tool-doc-leftovers
 title: Three small gaps in the any-tool documents
 phase: 0
 agent: janitor
-status: todo
+status: in-progress
 modules: [factory/agents/researcher.md, factory/INDEX.md, factory/standards/review-loop.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
 severity: Low
 source: review of p0f-47 round 1, 2026-12-21 (findings 4, 5, 6, Low)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-30T15:32:26+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -64,3 +64,4 @@ Three Low findings from `p0f-47`'s round 1, each in a document a tool other than
 
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/agents/researcher.md`, `factory/INDEX.md`, `factory/standards/review-loop.md`, `projects/ebook-generator/board/HANDOFF.md`, because AC1 edits researcher.md or factory/INDEX.md, AC2 review-loop.md, AC3 HANDOFF.md §How to start a session. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: claimed.
