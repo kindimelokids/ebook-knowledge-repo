@@ -85,7 +85,32 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m1-gathered`
+- Round 1: FAIL (fresh reviewer-code, 2026-12-30). Coordinator decision 2026-12-30 (owner-delegated): fix High 1, and fold in Mediums 2 and 3 and Low 4 in this loop as a recorded exception to rule 6: they are false refusals that cost paid retries.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:45-47 (`withoutFunctionNames`, the run of 3 or more words) and :55-62 (`counted`) | AC2 is not met for the ALL-CAPS rule. A text that is mostly ALL-CAPS English still has those words left out of the count, unless they form a run of 3 or more words with only spaces or tabs between them. The run breaks at a digit, a one-letter word, a hyphen, a colon, a comma, `&` or a newline. So Hindi plus short English runs is judged on the Hindi letters alone, which is the hole the card was filed to close. The handoff log admits pairs and commas. The other breaks are not mentioned anywhere, nor in the doc comment. | For a Hindi book, with the probe calling `languageProblem` on the branch: the chapter titles `अध्याय 1: GETTING STARTED`, `अध्याय 2: FORMULAS`, `अध्याय 3: CHARTS` pass, though 28 of their 40 letters are English. The chapter `title` group holds one text, so each of these passes there too. These titles were also accepted: `एक्सेल: A TO Z GUIDE`, `एक्सेल STEP-BY-STEP GUIDE`, `एक्सेल: TIPS, TRICKS, SHORTCUTS, FORMULAS`, `एक्सेल: GUIDE: FOR: BEGINNERS`, `एक्सेल MADE EASY`. Master refuses every one of them except `एक्सेल MADE EASY`, which it accepts too. Nothing later judges titles, so English titles ship. |
+| 2 | Medium | src/modules/writer/checks.ts:55-62 (`counted` returns the unquoted `code` before it tries the whole text) | A new false refusal. When the only letters outside curly quotes are a function name, the quoted Hindi is masked and only the function name is counted. That goes against the doc comment ("whose only letters are ALL-CAPS words") and against AC1's "keep the exclusion for function names mixed into Hindi". | `VLOOKUP: “खोजो और लाओ”`, `IFERROR “गलतियों को संभालना”` and `“जोड़ का जादू” SUM` as a chapter title in a Hindi book are now refused. The parent accepted all three. Each refusal costs a paid retry, and if the model repeats the title the writer gives up with a `WriterError`. |
+| 3 | Medium | src/modules/writer/checks.ts:46-47 (3 or more ALL-CAPS words) and :32-34 (`PROSE`) | New false refusals of real Excel content. Three function names or keys separated only by spaces now count as English. A formula with three 2-letter-plus words in a row inside its brackets is now counted as prose. | Each as a single-text group (chapter title): `IF AND OR फ़ंक्शन`, `SUM AVERAGE COUNT MAX MIN: पाँच ज़रूरी फ़ंक्शन`, `ऐरे फ़ॉर्मूला CTRL SHIFT ENTER से` and `तारीख़ बदलें: =TEXT(A2,"dd mmm yyyy")` are refused. Master and the parent accept all four. Inside a larger group the Hindi dilutes them: an MCQ group with `=TEXT(...)` options still passes. So the failure needs a short group. |
+| 4 | Low | board card, Pre-flight section | There is no AC-to-evidence table, which `review-loop.md` §Pre-flight requires. | The reviewer has to find the evidence for each AC from the handoff log. |
+
+Notes:
+- Round graded: round 1.
+- Scope: the diff from `origin/card/p6-f03-01-write-course-book.m1-gathered` to `origin/card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (443a1df), which changes `src/modules/writer/checks.ts` and `test/writer.test.ts`. Both are declared modules, and no dependency was added.
+- History: the tests (32ec3b3) were committed before the code (443a1df).
+- Full suite on a trial merge with origin/master (c969741, `--no-commit`, merge aborted afterwards): 915 tests, 811 pass, 0 fail, 104 skipped. `tests/PENDING` skips f02-quote, f02-pay and f03-generation. Exit 0.
+- AC1 is met: all the reproduction inputs are refused.
+- AC3 is met: with the parent's `checks.ts` put back in a scratch copy, the 5 new refusal tests fail and the function-name test still passes. With the fix, the writer tests are 64 of 64.
+- AC2 is not met for ALL-CAPS (finding 1). The formula case is fixed and tested. The bracket exclusion still accepts `एक्सेल (Excel made easy for all the beginners and experts)`. The author kept it on purpose, because the accepted `सापेक्ष संदर्भ (Relative Reference)` is itself mostly bracket. I have not raised it as a finding, and the orchestrator should decide on it.
+- `chain.sh --check-base`, run from the card's app worktree: exit 0, "ok: HEAD holds every closed card of chain 'p6-f03-01-write-course-book.m1-gathered'".
+- `chain.sh --may-merge`, run after a pull: exit 2. It printed `open ...f2-code-in-extras todo` and `open ...f3-masking-test todo`. So this card must not merge whatever the verdict (rule 1); that is not a finding.
+- I could not check how often a real model writes Hindi plus ALL-CAPS English in a title. No paid calls were made.
+- All throwaway worktrees under `p301f1rv/` were removed, and both repos are unchanged.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
