@@ -4,7 +4,7 @@ title: "split.sh's reviewer fallback reads only the '- Reviewer agent:' line in 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/split.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [bug-split-sh-reviewer-field]
 milestone: side
@@ -99,3 +99,4 @@ Notes:
   awk over the `## Review` section. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). self-test first, fallback anchored to the Review section
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: round 1 PASS, Medium and Low folded test-first; released to done/.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; findings folded
