@@ -73,7 +73,25 @@ Reproduced by the reviewer: each of those three saying "Never ask Amit." passes 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/any-tool.sh:86 (`other_claude_files`, the `find "$r/.claude/rules" -name '*.md' -type f` line) | AC1 says any `.claude/rules/*.md` fails the check, but symlinked rules are never read. `find` without `-L` does not follow a symlinked `.claude/rules` directory or a symlinked subfolder, and `-type f` drops symlinked `.md` files. Claude Code's memory docs say symlinks in `.claude/rules/` are resolved and loaded normally. Both repos already symlink their `.claude/` entries: ebook-app `.claude/agents` points to `../../knowledge-repo/factory/agents`, and the same goes for skills. So a symlink is the likely way this project would add rules, and there is no self-test for it. | I tried three layouts in a scratch repo, each holding "Never ask Amit." in a linked `.md`: (a) `.claude/rules -> ../shared`, (b) `.claude/rules/linked.md -> ../../shared/x.md`, (c) `.claude/rules/team -> ../../shared`. Running the head `any-tool.sh <scratch>` printed `ok routers agree` and exited 0 every time. |
+| 2 | Medium | projects/ebook-generator/board/review/p0f-51-router-check-other-claude-files.md (Pre-flight paragraph) | The pre-flight names its evidence commits as `0626bf61` (tests first) and `92eece5f` (fix). Neither is on origin/master. They exist only in the diverged knowledge-repo-p4-36 checkout. The same changes landed on origin as `6ff58bd8` and `c4eebc0f`, with the same `git patch-id`. | Anyone checking the "tests committed first" evidence, at round 2 or later, gets `fatal: Not a valid object name 0626bf61` from any clone except p4-36. |
+| 3 | Medium | factory/scripts/tests/any-tool.sh:4-7 (header); card title | The title and header say the check covers "the other files Claude Code loads", but it misses one kind: a `CLAUDE.md` in a subdirectory. Claude Code loads those when it reads files in that folder. AC1 lists only three paths, so this is outside AC1, but the script header claims the list is complete. Not a defect in this card's ACs. It needs a follow-up card. | A scratch repo with `sub/CLAUDE.md` saying "Never ask Amit." passes the check. |
+
+Notes:
+- Card commits on origin/master: e763150a (claim), 6ff58bd8 (tests), c4eebc0f (fix), d1ff1490, 7153faff, 724dd9ea (release to review/).
+- At 6ff58bd8 `any-tool.sh` exits 1 with 7 self-test FAILs; at c4eebc0f and at head it exits 0.
+- AC2-AC4 met; AC1 met for regular files only (finding 1). All 13 files in `factory/scripts/tests/` exit 0 under /bin/bash 3.2.
+- `CLAUDE.md` is exactly `@AGENTS.md\n`. Diff touches only `factory/scripts/tests/any-tool.sh` and `AGENTS.md`.
+- Not verified: that Claude Code follows symlinks under `.claude/rules/` (https://code.claude.com/docs/en/memory, not fetched).
+````
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
