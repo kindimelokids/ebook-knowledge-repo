@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains.m3-isolate-fetch-tests
 title: "tests/chain.sh: kill mutants mB and mH; separate fetch flags for chain_fetch and chain_fetch_or_die"
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/tests/chain.sh]
 depends_on: [p0f-61-claim-respects-open-chains.m1-gathered]
 milestone: side
@@ -118,3 +118,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests `40b3c8d6`, fix next commit; released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; Low folded
