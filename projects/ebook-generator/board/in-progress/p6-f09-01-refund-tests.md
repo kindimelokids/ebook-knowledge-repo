@@ -4,14 +4,14 @@ title: "Failing tests: a refund decided in the caller's transaction is issued on
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-30T14:30:38+0530
+branch: card/p6-f09-01-refund-tests
 created: 2026-12-29
 ---
 
@@ -92,3 +92,4 @@ set-up instead of inventing one. The suite is written against this plan's §Bill
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
