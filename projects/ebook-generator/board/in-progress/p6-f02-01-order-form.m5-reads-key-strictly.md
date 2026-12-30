@@ -74,7 +74,43 @@ Gathered from `p6-f02-01-order-form.m3-unreached-proof` (PASS, round 1, 2026-12-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (pre-review's AC table matched other cards' `ACn` tests: AC1, AC2 and AC5 rows rewritten to this card's tests).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f02-01-order-form.m5-reads-key-strictly at `97d5f12` (base `1f02336`), 2026-12-31: OK, all checks passed. Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/conditionals.known.ts.
+  The card's tests (`pre-review.sh --tests`): 10 file(s), 10 pass, 0 fail: `test/agents-md-untouched.test.ts` pass, `test/conditionals.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/rendered-words.test.ts` pass, `test/server-helper.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/startup-refusal.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/helpers/conditionals.ts` `writtenStrings` (parsed with `ts.createSourceFile`: string literals and templates with no hole; the words branch and `readsKey` are gone, `hi` no longer imported). `test/conditionals.test.ts:209` m5 AC1: `'m.hello'`, `"m.hello"`, a backtick one and an array element count; the English and the Hindi words of `form.error.type` without the key do not (pass, f5865c3). `:219` m5 AC1, the reviewer's probe: `form.back` with `test/billing.test.ts` fails with `"form.back": no test it names reads` (pass, f5865c3). The two orders entries still pass: `:15` AC15 (d) and `:247` m3 (pass). The m3 words test (`a test that holds the words of a key, in English or in Hindi, reads it`) is deleted. | yes |
+  | AC2 | `test/conditionals.test.ts:225` m5 AC2: `// m.hello`, `// t('m.hello')`, `/* ... */`, a JSDoc, `'m.hello.more'`, `'m.hellos'`, `` `m.hello${x}` `` and the regex `/m.hello/` are not read (pass, f5865c3). `:240` m5 AC2: a reason naming `test/sub/x.test.ts` fails with `is in a subfolder of test/, which npm test does not run`; `test/x.test.ts` passes (pass, f5865c3). The fixture `const key = 'form.error.tier.notForSale'` is gone: the two orders keys are now written only by the m3 test at :254-261. | yes |
+  | AC3 | `test/conditionals.test.ts:294` m5 AC3: the reviewer's fixture (`late.tsx`: `A(){ B(); render(<i>x</i>) }`, `B(){ A(); D() }`, `D(){ return 1 }`, `{a && A()}` before `{b && B()}`) finds both `a` and `b`; plus a three-function cycle (`deep.tsx`: P -> Q -> R -> P, P draws) finds `q` (pass, f5865c3). On the old helper (169d1f0) with M10 (`backToReading ||= outer` deleted): fails, `late.tsx: b was not found`; old helper unmutated: passes. `draws` is rewritten (Tarjan: numbered reads, lowest number gone back to, waiting falses settled with their cycle's first read), so M10's line no longer exists; its analogues M6-M8 below are each killed. | yes |
+  | AC4 | `test/conditionals.test.ts:364` m5 AC4: 20 layers of two helpers plus `R(n) = n > 0 ? R(n-1) : 0`: `COUNTS.drawsReads` <= 4 x 41 + 10, and under 60 s (pass, f5865c3). Measured with a scratch bench of the reviewer's probe (`findConditionals` on a temp app): head 18 layers 0.9 s / 40 reads of `draws`, 20 layers 1.2 s / 44 reads, 30 layers 0.9 s / 64 reads. The old helper on the 20-layer test: 87.9 s (tests-first run); mutant M9 (the old rule) 3,145,730 reads, 108 s. | yes |
+  | AC5 | `test/conditionals.test.ts:11-16`: one lazy `appConditionals()` scan shared by the file; `:247` m3 `the unreached entries of the app each name a test that reads their words` reads it and asserts `COUNTS.appScans === 1` (pass, f5865c3). `COUNTS.appScans` counts `findConditionals()` calls on the app root (`test/helpers/conditionals.ts`). Mutant M10 (the m3 test calls `findConditionals()` again) fails it. File time at head: 18.9 s for 20 tests (it was 15 tests, roughly 20 s, at m3). | yes |
+  | AC6 | Tests first: f5865c3 (tests only) before 97d5f12 (helper). Tests-first run on the old helper (plus a scratch `COUNTS` stub so the file loads): 6 of 20 fail, the four m5 AC1/AC2 tests, the m3 AC5 one (`0 !== 1` scans) and m5 AC4 (87.9 s, `draws read 0 times`); m5 AC3 passes there and fails with M10. Mutants, each alone in a scratch copy of the worktree, `node --test test/conditionals.test.ts` with the AI keys empty (head 20/20): M1 the words branch back: fails m5 AC1 words and m5 AC1 reviewer's probe (18/20). M2 a plain-text match of the key (comments count): fails m5 AC2 comment/prefix/template (19/20). M3 a longer key that starts with it counts: same test (19/20). M4 the head of a template with a hole counts: same test (19/20). M5 the subfolder check off: fails m5 AC2 subfolder (19/20). M6 a settled read does not restore the outer read's lowest number (M10's analogue): fails m5 AC3, `late.tsx: b was not found` (19/20). M7 a waiting read does not pass its lowest number up: fails m5 AC3, `deep.tsx: q was not found` (19/20). M8 waiting reads not settled with their cycle: fails m3 AC2 and m5 AC3 (18/20). M9 the old rule (a false kept only with no way back or by the outermost read, else read again): fails m5 AC4, 3,145,730 reads, 108 s (19/20). M10 the m3 test scans the app again: fails m3 `the unreached entries...` (19/20). `npx tsc --noEmit`: exit 0. Full suite, tsc and build: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52859031043, Success on `97d5f12`. | yes |
+
+  ```
+  pre-review p6-f02-01-order-form.m5-reads-key-strictly: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-42/p6-f02-01-order-form.m5-reads-key-strictly
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 10 test file(s) are this card's: test/agents-md-untouched.test.ts test/conditionals.test.ts test/order-form-app.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/rendered-words.test.ts test/server-helper.test.ts test/start-up-database-app.test.ts test/startup-refusal.test.ts
+  PASS (t) test/agents-md-untouched.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/rendered-words.test.ts
+  PASS (t) test/server-helper.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/startup-refusal.test.ts
+  REVIEW full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/conditionals.known.ts
+  OK pre-review p6-f02-01-order-form.m5-reads-key-strictly: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -85,3 +121,5 @@ Gathered from `p6-f02-01-order-form.m3-unreached-proof` (PASS, round 1, 2026-12-
 
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c (implementer of `p6-f02-01-order-form.m3-unreached-proof`, at the coordinator's request): seeded at that card's closure from its round 1 findings 1 to 5. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: pre-review at `97d5f12`: OK, all checks passed; the card's tests 10 pass, 0 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c (implementer): head `97d5f12` on card/p6-f02-01-order-form.m5-reads-key-strictly (tests first f5865c3); CI https://github.com/kindimelokids/ebook-app/actions/runs/52859031043 Success. `src/modules/orders/conditionals.known.ts` is unchanged: both reasons already name test/conditionals.test.ts, whose m3 test writes both keys. Residual: `namedTests` still takes `src/test/x.test.ts` as `test/x.test.ts` (the \\b before `test/`), not in this card's findings; `COUNTS` is new test-helper state, per process.
