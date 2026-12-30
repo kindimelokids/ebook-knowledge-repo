@@ -4,7 +4,7 @@ title: "A script check for the tests/PENDING rule, and reviewer-code.md's two ch
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: Medium
 modules: [factory/scripts/tests/pending-rule.sh, factory/agents/reviewer-code.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards.m2-gathered]
@@ -115,3 +115,4 @@ Closure: Passed. Mediums 1 and 2 folded by the coordinator (exception to rule 6)
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: self-tests first, then the checks; `reviewer-code.md` items added. Found: app master has TWO lines naming a done card, not one (`tests/f02-pay` names `p6-f02-07-per-book-payment` too). Both are in `LEFTOVERS` (owner-delegated 2026-12-30: recommended option: ship the check green with an explicit two-pair exemption, not edit the app, since the card's modules exclude `tests/PENDING`), and card `...f1-clean-pending-leftovers` is filed. Card `...f2-done-id-rule-and-index-row` is filed for `implementer.md`, `definition-of-done.md` and `factory/INDEX.md`, which AC4/AC5's fix text names and this card's modules do not include. Releasing to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). pending-rule.sh + reviewer-code.md items; f1/f2 filed
 - 2026-12-30 coordinator: round 1 PASS recorded; M1 and M2 folded; Lows to `.m2-gathered`.
+- 2026-12-30 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; M1/M2 folded; Lows to .m2-gathered
