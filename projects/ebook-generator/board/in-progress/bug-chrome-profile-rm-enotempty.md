@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: in-progress
 severity: Medium
-modules: [ebook-app/test/helpers/chrome.ts]
+modules: [ebook-app/test/helpers/chrome.ts, ebook-app/test/chrome-close.test.ts]
 depends_on: []
 repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-8ed7bbeb
@@ -52,9 +52,9 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 
 ## Acceptance criteria
 
-- [ ] AC1 — The removal retries (for example `rmSync`'s `maxRetries` and `retryDelay`, which retry `ENOTEMPTY` and `EBUSY`), and a
+- [x] AC1 — The removal retries (for example `rmSync`'s `maxRetries` and `retryDelay`, which retry `ENOTEMPTY` and `EBUSY`), and a
   profile still not removable after the retries does not fail the test.
-- [ ] AC2 — A regression test shows a removal that fails with `ENOTEMPTY` at first is retried (a stub, or a folder written into while it
+- [x] AC2 — A regression test shows a removal that fails with `ENOTEMPTY` at first is retried (a stub, or a folder written into while it
   is removed), failing without the fix.
 
 ## Files to load
@@ -67,7 +67,37 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed. Full-suite evidence: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52836634510 Success on f58e60b (the first run, 52834802919, failed only on an unrelated peer-start flake test).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review bug-chrome-profile-rm-enotempty at `f58e60b` (base `a58ea91`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 8 file(s), 8 pass, 0 fail: `test/chrome-close.test.ts` pass, `test/chrome-finder.test.ts` pass, `test/explore.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/rendered-words.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/chrome-close.test.ts:146` AC1, AC2: a profile removal that fails with ENOTEMPTY at first is retried until it succeeds (pass, dedbfe2); `test/chrome-close.test.ts:154` AC1: a profile still not removable after the retries does not throw (pass, dedbfe2) | yes |
+  | AC2 | `test/chrome-close.test.ts:146` AC1, AC2: a profile removal that fails with ENOTEMPTY at first is retried until it succeeds (pass, dedbfe2) | yes |
+
+  ```
+  pre-review bug-chrome-profile-rm-enotempty: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-34/bug-chrome-profile-rm-enotempty
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 8 test file(s) are this card's: test/chrome-close.test.ts test/chrome-finder.test.ts test/explore.test.ts test/order-form-app.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/rendered-words.test.ts
+  PASS (t) test/chrome-close.test.ts
+  PASS (t) test/chrome-finder.test.ts
+  PASS (t) test/explore.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/rendered-words.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review bug-chrome-profile-rm-enotempty: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -78,3 +108,4 @@ Environment: GitHub Actions, ubuntu, Node 24.24.0, 2026-12-31.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer of `p6-f02-01-order-form.m2-gathered`, at the coordinator's request): filed from that card's CI run 52827477569. Not claimed. `test/chrome-close.test.ts` is not in `modules:`: the claimer adds it if the regression test goes there.
 - 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-ab3cb2d4: pre-review at `f58e60b`: OK, all checks passed; the card's tests 8 pass, 0 fail; review tier light (effort medium).
