@@ -38,12 +38,13 @@ which is true only without `--write`. Factory document card; reviewer `reviewer-
 ## Acceptance criteria
 
 - [ ] AC1 — `factory/INDEX.md`'s `scripts/pre-review.sh` row names `--tests` (runs the card's tests: changed, under a
-  module, or importing one; `tests/PENDING` skipped), `--runner '<command>'`, `--write` (writes the Pre-flight block and
+  module, or reaching one through an import, a helper or the running app; `tests/PENDING` skipped), `--runner '<command>'`, `--write` (writes the Pre-flight block and
   a handoff line into an in-progress card; read-only otherwise) and the `REVIEW` tier line; its tests row names the
   card's tests, the AC table and the tier as well as the five checks.
 - [ ] AC2 — `factory/INDEX.md`'s `scripts/merge-card.sh` row names `--result <file>`, and its `release.sh` row (or the
-  row that lists `release.sh`) names `done --merge [--suite '<command>']`: merge, closure line and release in one commit,
-  exiting with `merge-card.sh`'s code on a failed merge.
+  row that lists `release.sh`) names `done --merge [--ci <run-url> [--suite '<command>']]`: merge, closure line and release
+  in one commit, exiting with `merge-card.sh`'s code on a failed merge; `--suite` only with `--ci`, the branch head's CI run;
+  and `merge-card.sh --tested <commit>`.
 - [ ] AC3 — `claim-protocol.md` §Exit codes, row 0, says a code card's claim may print a `WARN` naming paths outside its
   `modules:` (named in its Files to load or criteria, or tests on main that import a module it declares), and that the
   claim stands; the advice is to widen `modules:` before work starts or release for a re-cut. `factory/INDEX.md`'s
