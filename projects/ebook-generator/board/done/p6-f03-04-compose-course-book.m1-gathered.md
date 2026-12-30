@@ -4,7 +4,7 @@ title: "Course layout follow-ups: the map's compose row takes pictures, a conten
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/test/layout.test.ts]
 depends_on: [p6-f03-04-compose-course-book, p6-f03-04-compose-course-book.m2-gathered]
 milestone: side
@@ -146,3 +146,4 @@ Notes:
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (implementer): AC2-AC6 done on the branch; AC1 is a module-map row in the knowledge repo, outside this card's modules, left to the architect via the coordinator; AC3 closed by the recorded alternative; `render` not touched, and it does not yet draw the new extras row from the entry field.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to review/ (round 1). 
 - Closure: Passed (round 1 `VERDICT: PASS`, 1 Low recorded by the coordinator on the render card `p6-f03-05b-…m1-gathered`), 2026-12-30. AC1 moved to `p6-f03-04-compose-course-book.m2-module-map-row`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, narrow suite: `tsc --noEmit`, `test/layout.test.ts`; 49 pass, 0 fail) as `812d6948` on the app's master. coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52785969995.
+- 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: released to done/. round 1 PASS
