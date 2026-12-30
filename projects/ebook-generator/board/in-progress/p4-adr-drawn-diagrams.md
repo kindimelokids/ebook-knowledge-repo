@@ -4,7 +4,7 @@ title: "Decide how a book's technical diagrams (ray diagrams, circuits, field li
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0014-drawn-diagrams.md, projects/ebook-generator/prototypes/drawn-diagrams]
 depends_on: []
 milestone: side
@@ -113,3 +113,4 @@ Notes:
   owner-delegated 2026-12-30: recommended option. Not run: CeTZ (a network package), the image model (no provider).
   Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). ADR 0014 proposed; prototype in prototypes/drawn-diagrams; Pre-flight filled
+- 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: released to in-progress/. round 1 FAIL: fixing Highs 1-2, Mediums 3-5, Lows 6-7
