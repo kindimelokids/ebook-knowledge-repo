@@ -76,11 +76,30 @@ Evidence: `test/images.test.ts` and `test/images-picture.test.ts`, 35 tests, 35 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending (released for review)
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/images/adapters/placeholder/draw.ts:36 | `drawnText` keeps the whitespace between the first 8 words, so `\v` and `\f` used as separators are still checked. But `overlaySvg` (line 113) draws `trim().split(/\s+/)…join(' ')`, so separators never reach the SVG. The card's pre-flight says this is deliberate, and AC2 says only the drawn words should be checked. | The description `'a\u000Bb'` (or `'a\u000Cb'`) is refused as a typed failure. In a probe, `drawPicture` drew it without error. The refusal is conservative and typed, so no harm results. This is the same class of finding as the original Low 4. |
+| 2 | Low | knowledge-repo card, Handoff log (implementer line) | The log says the branch was cut "from origin/master b6d3cc4". Its real parent is `b6d3cc4`, which is on origin/master and contains 375bdc7 (the m1 merge). `git diff 375bdc7..HEAD` therefore shows 44 unrelated commits and 34 files. | The next reviewer or merger who diffs against the recorded base sees a 1876-line diff instead of the card's 9 code lines and 24 test lines. Diff against `b6d3cc4` (HEAD~2) instead. |
+
+Notes:
+- Diff 3ac558b (tests) and 7efefbd (code) touches only the declared modules; no dependency added; not a chain card.
+- At 3ac558b: 33/35, the 2 new tests fail naming the missing behaviour. At 7efefbd: 35/35.
+- AC1 met: `make` rejects with the database error, and its `cause` is the clean-up's error.
+- AC2 met: no probe input was accepted and then failed to draw; every refused input would make sharp throw.
+- tsc: exits 0 with node_modules that has `pg-boss`; the card worktree's errors come only from the missing package.
+- CI run 52750919250: Success on 7efefbd.
+````
 
 ## Handoff log
 
 - 2026-12-30 implementer: filed from `p6-f03-03-placeholder-pictures.m1-gathered` round 1 (PASS) Lows 3 and 4 (coordinator decision). The "Done when" sentences and the AC2 note are the implementer's wording; the findings are verbatim.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: claimed.
-- 2026-12-30 implementer: branch `card/p6-f03-03-placeholder-pictures.m2-gathered` head 7efefbd, from origin/master 375bdc7. The worktree first came from a stale local master; reset to origin/master before any change. Released to review, not merged.
+- 2026-12-30 implementer: branch `card/p6-f03-03-placeholder-pictures.m2-gathered` head 7efefbd, from origin/master b6d3cc4. The worktree first came from a stale local master; reset to origin/master before any change. Released to review, not merged.
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
+- 2026-12-30 coordinator: round 1 PASS with 2 Lows. Low 2 (the recorded base) folded here: the base is b6d3cc4, corrected in the implementer line above (coordinator exception to rule 6). Low 1 filed as `p6-f03-03-placeholder-pictures.m3-gathered`.
+- coordinator 2026-12-30: narrow merge suite; full suite green on GitHub run 52750919250.
