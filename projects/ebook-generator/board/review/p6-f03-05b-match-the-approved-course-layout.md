@@ -4,7 +4,7 @@ title: "The Course book's screen PDF follows the approved sample's arrangement, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-05-render-screen-pdf]
 milestone: A
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T05:43:04+0530
 branch: card/p6-f03-05b-match-the-approved-course-layout
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05b-match-the-approved-course-layout — Match the approved Course layout
@@ -126,3 +128,4 @@ OK pre-review p6-f03-05b-match-the-approved-course-layout: all checks passed
   (`p6-f03-04-compose-course-book.m2-gathered` holds the style table). Typst sets single lines 1em tall where the sample's
   CSS gives them their line height, so pages are denser than the sample's and each chapter's last page holds only its self
   check; the page count and page map still match.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built: sample arrangement, 26 pages, M4 and M5; full suite 649/649 with real Typst
