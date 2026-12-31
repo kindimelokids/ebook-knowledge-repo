@@ -285,7 +285,8 @@ module_as() { [ "$1" = "$2" ] || printf " as '%s'" "$1"; }
 # module_holder <card-file> -> "<card-id> <this card's module> <the holder's module>" for
 # the first card in flight that declares a module that overlaps one of this card's
 # (module_overlap). review/ counts: a round-1 FAIL sends the card straight back to
-# in-progress/ without a new claim.
+# in-progress/ without a new claim. The entries are read one per line, never as a glob:
+# "src/app/orders/[orderId]" is not "src/app/orders/o" where the caller stands.
 module_holder() {
   local mine theirs m t f col
   mine="$(fm_list "$1" modules)"
@@ -293,11 +294,17 @@ module_holder() {
     for f in "$BOARD/$col"/*.md; do
       [ -e "$f" ] && [ "$f" != "$1" ] || continue
       theirs="$(fm_list "$f" modules)"
-      for m in $mine; do
-        for t in $theirs; do
+      while IFS= read -r m; do
+        [ -n "$m" ] || continue
+        while IFS= read -r t; do
+          [ -n "$t" ] || continue
           module_overlap "$m" "$t" && { printf '%s %s %s' "$(basename "$f" .md)" "$m" "$t"; return 0; }
-        done
-      done
+        done <<EOT
+$theirs
+EOT
+      done <<EOT
+$mine
+EOT
     done
   done
   return 1
@@ -351,7 +358,7 @@ module_ref_pattern() {
 # imports, however deep, a helper named server.* or one that runs next (next/dist/bin/next).
 # A module that is not on <rev>, or is a file of no code (tests/PENDING), names none.
 app_tests_reaching() {
-  local repo="$1" rev="$2" m kind unit re="" ui=0 mods=""
+  local repo="$1" rev="$2" m kind unit re="" ui=0 mods=()
   shift 2
   for m in "$@"; do
     module_tidy m
@@ -362,7 +369,7 @@ app_tests_reaching() {
       *) continue ;;
     esac
     re="$re${re:+|}($(module_ref_pattern "$m"))"
-    mods="$mods $m"
+    mods+=("$m")
     [ "$ui" -eq 0 ] || continue
     case "$m" in src/app|src/app/*|*.tsx) ui=1; continue ;; esac
     unit="$m"; case "$m" in src/modules/*/*) unit="$(printf '%s' "$m" | cut -d/ -f1-3)" ;; esac
@@ -376,8 +383,8 @@ app_tests_reaching() {
       { git -C "$repo" grep -l -F -e 'next/dist/bin/next' "$rev" -- test tests 2>/dev/null || true; } | sed "s|^$rev:|seed |"
       git -C "$repo" ls-tree -r --name-only "$rev" -- test tests | grep -E '/server\.[a-z]+$' | sed 's|^|seed |' || true
     fi
-    # shellcheck disable=SC2086
-    git -C "$repo" ls-tree -r --name-only "$rev" -- $mods | sed 's|^|mod |'
+    # one argument per module, never a glob; ls-tree reads a path as written, "[orderId]" too
+    git -C "$repo" ls-tree -r --name-only "$rev" -- "${mods[@]}" | sed 's|^|mod |'
     # each line of a code file that names from, import or require, and the 4 after it: an import
     # may span lines (p0f-67.m6 round 1 L4). -z puts a NUL after the file name, made \001 here;
     # "--" stands between runs of lines.
@@ -1253,9 +1260,15 @@ $id
     open="$(chain_open "$members" | sed -n 1p)"
     if [ -n "$mods" ]; then
       chain_mods="$(chain_modules "$members")" || return 2
-      for m in $chain_mods; do
+      # one entry per line, never a glob (module_holder); fd 3, so nothing below reads the list
+      while IFS= read -r m <&3; do
+        [ -n "$m" ] || continue
         mine=""
-        for t in $mods; do module_overlap "$t" "$m" && { mine="$t"; break; }; done
+        while IFS= read -r t; do
+          [ -n "$t" ] && module_overlap "$t" "$m" && { mine="$t"; break; }
+        done <<EOT
+$mods
+EOT
         [ -n "$mine" ] || continue
         if [ -n "$open" ]; then
           printf "card '%s' needs module '%s', which split-code chain '%s' holds%s: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
@@ -1271,7 +1284,9 @@ $id
           *) return 2 ;;
         esac
         break
-      done
+      done 3<<EOT
+$chain_mods
+EOT
     fi
     for d in $deps; do
       case "

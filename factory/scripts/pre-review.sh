@@ -107,6 +107,11 @@ changed="$(g diff --name-only --no-renames "$base...HEAD")"
 mods="$(fm_list "$card" modules)" || bad "the card's modules: list cannot be read"
 # A card writes its modules as "<app name>/<path>"; the diff has paths from the app's root.
 mods="$(printf '%s\n' "$mods" | sed "s|^$APP_NAME/||")"
+# The same, one array item per line: an entry is never a glob ("[orderId]" is not "o" here).
+mod_list=()
+while IFS= read -r m; do [ -z "$m" ] || mod_list+=("$m"); done <<EOT
+$mods
+EOT
 shown="$(printf '%s' "$mods" | tr '\n' ' ')"
 
 emit "pre-review $id: $base...HEAD in $wt"
@@ -118,7 +123,7 @@ while IFS= read -r f; do
   ok=1
   # A lockfile goes with the package.json of its directory: a card that declares one has both.
   case "$f" in package-lock.json|*/package-lock.json) also="${f%package-lock.json}package.json" ;; *) also="" ;; esac
-  for m in $mods; do
+  for m in ${mod_list[@]+"${mod_list[@]}"}; do
     module_overlap "$f" "$m" && { ok=0; break; }
     [ -z "$also" ] || ! module_overlap "$also" "$m" || { ok=0; break; }
   done
@@ -226,13 +231,12 @@ at_head="$(g ls-tree -r --name-only HEAD)"
 {
   while IFS= read -r f; do
     [ -n "$f" ] && app_runnable_test "$f" || continue
-    in_mod=1; for m in $mods; do module_overlap "$f" "$m" && { in_mod=0; break; }; done
+    in_mod=1; for m in ${mod_list[@]+"${mod_list[@]}"}; do module_overlap "$f" "$m" && { in_mod=0; break; }; done
     if [ "$in_mod" -eq 0 ] || printf '%s\n' "$changed" | grep -qxF -- "$f"; then printf '%s\n' "$f"; fi
   done <<EOT
 $at_head
 EOT
-  # shellcheck disable=SC2086
-  app_tests_reaching "$wt" HEAD $mods
+  app_tests_reaching "$wt" HEAD ${mod_list[@]+"${mod_list[@]}"}
 } | sort -u > "$TMPD/all"
 # One path per line, so a path with a space stays one file; results are "<path><TAB>pass|fail".
 tests=""; skipped=""
