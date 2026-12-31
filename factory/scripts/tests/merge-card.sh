@@ -848,4 +848,83 @@ mkapp; mkdir -p "$WTR/merge"; cl
 check "AC4 an empty merge/ is no stray"               silent "stray"
 check "  and no finding"                              equal "$(findings)" "$BASE"
 
+
+# --- p0f-64.m2 -------------------------------------------------------------------------------------
+# AC1: a merge worktree made from another knowledge-repo checkout (ebook-app-wt/<other>/merge/<id>)
+B="$TMP/ebook-app-wt/b/merge/c1"
+mkapp; g worktree add -q --detach "$B" origin/master; cl
+check "m2 AC1 another checkout's merge worktree of a live card: live, no finding" bash -c "grep -qF 'live: $B' '$TMP/out'"
+check "  and its merge/ is not stray in this checkout"     silent "stray"
+check "  no finding"                                        equal "$(findings)" "$BASE"
+card_to in-progress done; cl
+check "m2 AC1 the card is in done/: an orphan, with advice that can work" bash -c "grep -qF 'orphan: $B' '$TMP/out' && grep -qF 'worktree remove --force' '$TMP/out'"
+check "  the advice does not name worktree.sh"              silent "worktree.sh remove c1"
+check "  the orphan is the one finding more"                equal "$(findings)" "$((DBASE+1))"
+cl --card c1 --apply
+check "m2 AC1 --card c1 --apply removes it"                 test ! -e "$B"
+check "  without a warning that there is no worktree"        silent "no worktree at"
+check "  and the other checkout's merge/ goes with it"       test ! -e "$TMP/ebook-app-wt/b/merge"
+check "  no worktree stays registered"                       test "$(g worktree list | wc -l | tr -d ' ')" = 1
+cl
+check "  the finding is gone"                                equal "$(findings)" "$DBASE"
+card_to done in-progress
+
+# AC2: git itself failing in the tree check is not a clean tree
+mkapp
+check "m2 AC2 the suite corrupts the index: exit 5, nothing pushed" code 5 c1 --suite 'echo good > c1.txt && grep -q good c1.txt && printf garbage > "$(git rev-parse --git-dir)/index"'
+check "  it does not say merged"                            silent "and pushed"
+check "  nothing pushed"                                     nothing_pushed
+check "  it says git failed"                                 says "git failed"
+
+# AC3: the worktree add makes the worktree, then fails (a post-checkout hook)
+mkapp; mksuite 0
+printf '#!/bin/sh\nexit 1\n' > "$APP/.git/hooks/post-checkout"; chmod +x "$APP/.git/hooks/post-checkout"
+check "m2 AC3 post-checkout hook fails the worktree add: exit 1"  code 1 c1 --suite "$SUITE"
+check "  it says so"                                         says "cannot make the merge worktree"
+check "  nothing is left: no directory, no registered worktree, no merge/" bash -c '[ ! -e "$1" ] && [ ! -e "$2" ] && [ "$3" = 1 ]' _ "$M" "$(dirname "$M")" "$(g worktree list | wc -l | tr -d ' ')"
+check "  nothing pushed, the suite never ran"                bash -c '[ "$1" = "$2" ] && [ "$3" = 0 ]' _ "$ORIGIN0" "$(origin_master)" "$(runs)"
+rm -f "$APP/.git/hooks/post-checkout"
+check "  a rerun after the cause is gone merges: exit 0"     code 0 c1 --suite "$SUITE"
+check "  and the card is on origin"                          origin_has c1.txt
+
+# AC4: the retry waits (X10, X11) and a failed cleaning before a suite run (X32)
+export FACTORY_MERGE_JITTER=3; : > "$TMP/jit-all"; JC=""
+for i in 1 2 3 4; do
+  mkapp; mksuite 0; hook_master "exit 1"; go c1 --suite "$SUITE"
+  JC="$JC$(jitters) "; awk '$1 < 60' "$TMP/slept" >> "$TMP/jit-all"
+done
+export FACTORY_MERGE_JITTER=0
+check "m2 AC4 3 declined pushes wait between tries: 2 waits each run" equal "$JC" "2 2 2 2 "
+check "  each wait is 0.1 s plus at most FACTORY_MERGE_JITTER s"  bash -c 'awk "\$1 < 0.1 || \$1 > 3.101 { bad = 1 } END { exit bad }" "$1"' _ "$TMP/jit-all"
+check "  the random part is there: the 8 waits are not all alike" bash -c '[ "$(sort -u "$1" | wc -l | tr -d " ")" -gt 1 ]' _ "$TMP/jit-all"
+mkapp; mksuite 0 other.txt rival; go c1 --suite "$SUITE"
+check "m2 AC4 a lost race waits before it merges again (0.1 s with no jitter)" equal "$(jitters):$(awk '$1 < 60' "$TMP/slept")" "1:0.100"
+
+mkapp; printf '*.tmp\nnode_modules\n' >> "$APP/.git/info/exclude"; rm -f "$TMP/hook" "$TMP/ran"
+printf '#!/usr/bin/env bash\necho x >> "%s/ran"\nmkdir -p d.tmp && touch d.tmp/f && chmod a-w d.tmp\nexit 0\n' "$TMP" > "$TMP/suite7.sh"; chmod +x "$TMP/suite7.sh"
+hook_master "echo x >> '$TMP/hook'; exit 1"
+check "m2 AC4 clean cannot remove the first run's files: exit 5 before a second run" code 5 c1 --suite "$TMP/suite7.sh"
+check "  the suite ran once"                                 equal "$(runs)" 1
+check "  nothing pushed to master"                           nothing_pushed
+mkapp; rm -f "$TMP/ran"
+printf '#!/usr/bin/env bash\necho x >> "%s/ran"\ntouch "$(git rev-parse --git-dir)/index.lock"\nexit 0\n' "$TMP" > "$TMP/suite8.sh"; chmod +x "$TMP/suite8.sh"
+hook_master "exit 1"
+check "m2 AC4 reset --hard fails (index locked): exit 5 before a second run" code 5 c1 --suite "$TMP/suite8.sh"
+check "  the suite ran once"                                 equal "$(runs)" 1
+check "  nothing pushed to master"                           nothing_pushed
+
+# AC6: a suite that catches Ctrl-C and exits 130 (or 143 after a TERM) was stopped, not failed
+mkapp
+check "m2 AC6 the suite exits 130: exit 7, not the card's fault" code 7 c1 --suite 'exit 130'
+check "  it says the suite was interrupted"                   says "interrupted"
+check "  its advice does not say to fix the card"             silent "fix card/c1"
+check "  nothing pushed, the worktree kept"                   bash -c '[ "$1" = "$2" ] && [ -d "$3" ]' _ "$ORIGIN0" "$(origin_master)" "$M"
+mkapp
+check "m2 AC6 the suite exits 143: exit 7"                    code 7 c1 --suite 'exit 143'
+mkapp
+check "m2 AC6 the install exits 130: exit 7"                   bash -c "cd '$DECOY'; FACTORY_MERGE_INSTALL='exit 130' '$MC' c1 --suite true >/dev/null 2>&1; [ \$? -eq 7 ]"
+mkapp
+check "m2 AC6 any other failing exit stays the card's: exit 5" code 5 c1 --suite 'exit 2'
+check "  and says to fix the card"                            says "fix card/c1"
+
 finish
