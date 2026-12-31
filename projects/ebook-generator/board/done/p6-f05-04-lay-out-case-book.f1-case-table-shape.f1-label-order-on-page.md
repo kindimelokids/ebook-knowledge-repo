@@ -4,7 +4,7 @@ title: "Case tables: a real-Typst test pins each label immediately before its ow
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout/templates/case.ts, ebook-app/src/modules/render/adapters/typst/book.typ, ebook-app/test/render-case.test.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -190,3 +190,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch made at the tip origin/card/p6-f05-04-lay-out-case-book.f1-case-table-shape (94b2edb); tests first 31421d8, fix bc6f68c, origin/master e4e991c merged at 861b009 (clean). CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52882216227. T1-T4 each fail the new page-order test. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). CI Success 861b009; T1-T4 killed
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 1 PASS. origin/master merged in twice to keep the head over main (d948faf, 7aa24b2; both clean, CI Success). merge-card.sh merged the chain at `612e258`, merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/52889731014. HANDOFF chain line removed.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to done/. round 1 PASS; chain merged
