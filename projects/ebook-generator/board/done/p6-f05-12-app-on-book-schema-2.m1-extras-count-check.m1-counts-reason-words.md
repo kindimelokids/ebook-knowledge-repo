@@ -4,7 +4,7 @@ title: "Name the counts check in words when an order's attempt fails on it, not 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/orders/order-words.ts, ebook-app/src/modules/languages/catalogue/f02/en.ts, ebook-app/src/modules/languages/catalogue/f02/hi.ts, ebook-app/test/orders-order-words.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2.m1-extras-count-check]
 milestone: B
@@ -154,3 +154,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `a362d8b`: OK, all checks passed; the card's tests 32 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; Lows folded
