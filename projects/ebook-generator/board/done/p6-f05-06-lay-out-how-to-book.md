@@ -4,7 +4,7 @@ title: "Lay out a how-to / guide in its theme on 6×9 in, its steps' optional pi
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-how-to.test.ts, ebook-app/test/render-how-to.test.ts, ebook-app/test/helpers/how-to-book.ts, ebook-app/test/helpers/pdf-runs.ts, ebook-app/test/layout-case.test.ts]
 depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -217,3 +217,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): released to review at app `26b96de` (branch `card/p6-f05-06-lay-out-how-to-book`, CI Success run 52896910027). Deviations and residuals for the reviewer: (1) the copyright page is the shared one every type has (`©` line, title), not the sample's (title, subtitle, "All rights reserved", rights line), as the case book kept it (feature-05 §A: the front pages are shared). (2) A step's `workedExamples` are not drawn: the how-to's sample draws none, nor does the Course book. (3) The answer key's `note` is composed (shared `answerKeyOf`) but the how-to draws its two headings (`howto.answerKey.mcqs`, `.qna`) in its place, as the sample does. (4) Hindi has no approved how-to sample (plan Risk 10): its faces are the Indian-language tokens', italic off, caps not transformed; the Hindi wording of the how-to's fixed words is this card's translation. (5) `layout-case.test.ts`'s "still refuses" test now names the picture book (the how-to is laid out). (6) Small vertical offsets on the cover and title page versus the Chrome-made sample (font line metrics), within a few points.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-54179e75'. app 26b96de, CI Success run 52896910027, tier full (high)
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 1 folded at app `528772d` (tests) and `cdcfcd9`; real Typst 0.15.1: layout-how-to + render-how-to 28/28, layout, layout-case, render, render-case, languages, languages-catalogue 180/180, 0 skipped. Merged as `d145163` (merge CI run 52906329762). The first merge-card attempt stopped before merging (master had moved; nothing done); the second merged. Low 6 recorded, no action.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to done/. round 1 PASS; findings folded; follow-ups filed
