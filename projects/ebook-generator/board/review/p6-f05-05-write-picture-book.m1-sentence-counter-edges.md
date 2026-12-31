@@ -4,7 +4,7 @@ title: "Picture-book sentence counter: the abbreviations it still overcounts and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-05-write-picture-book]
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T10:20:59+0530
 branch: card/p6-f05-05-write-picture-book.m1-sentence-counter-edges
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-05-write-picture-book.m1-sentence-counter-edges — Picture-book sentence counter: overcounts and undercounts left after round 2
@@ -137,3 +139,4 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `26e495a`: OK, all checks passed; the card's tests 21 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: rule chosen (stated in `sentencesIn`'s comment): titles (Mr, Mrs, Ms, Dr, Prof, Capt, Mt, डॉ; any case) never end a sentence; an ambiguous abbreviation (single capital, St, Jr, Sr, dotted such as a.m.) ends one only when the next word is a capitalised sentence starter; "I" ends one unless an initial follows. Accepted undercount: "the letter A. Pip ran." (a name after an ambiguous stop). CI run 271 Success at `26e495a`. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
