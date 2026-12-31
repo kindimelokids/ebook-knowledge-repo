@@ -4,15 +4,15 @@ title: "A module entry with [ or ] (a Next.js dynamic route) can be listed, clai
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/pre-review.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules.m1-gathered]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T07:02:18+0530
+branch: 
 ---
 
 # p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules — Dynamic-route paths in `modules:`
@@ -76,3 +76,4 @@ becomes a glob character class. Every fix needs a check that fails without it.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: gathered from round 1 (PASS) of `p0f-65-claim-prefix-aware-modules.m1-gathered`: Mediums 1 and 2, in one card at the coordinator's direction.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
