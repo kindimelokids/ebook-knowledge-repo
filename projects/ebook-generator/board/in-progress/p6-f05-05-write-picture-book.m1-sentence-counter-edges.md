@@ -4,15 +4,15 @@ title: "Picture-book sentence counter: the abbreviations it still overcounts and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-05-write-picture-book]
 milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f05-05-write-picture-book round 2, 2026-12-31 (findings 1-3)
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T10:20:59+0530
 branch: card/p6-f05-05-write-picture-book.m1-sentence-counter-edges
 created: 2026-12-31
 ---
@@ -88,3 +88,4 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from `p6-f05-05-write-picture-book` round 2, findings 1-3 (coordinator instruction). Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
