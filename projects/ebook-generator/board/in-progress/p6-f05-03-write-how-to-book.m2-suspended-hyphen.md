@@ -4,12 +4,15 @@ title: "How-to step titles: suspended-hyphen quantities are not step numbers, an
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-how-to.test.ts]
 depends_on: [p6-f05-03-write-how-to-book.m1-step-guards]
 repo: ebook-app
 created: 2026-12-31
 milestone: B
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T08:41:30+0530
+branch: card/p6-f05-03-write-how-to-book.m2-suspended-hyphen
 ---
 
 # p6-f05-03-write-how-to-book.m2-suspended-hyphen — How-to step titles: suspended-hyphen quantities are not step numbers, and a test pins the range lookahead
@@ -66,3 +69,4 @@ Source: review of `p6-f05-03-write-how-to-book.m1-step-guards` round 1, 2026-12-
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Lows 1-2 of `p6-f05-03-write-how-to-book.m1-step-guards` round 1 (coordinator instruction; rule 6 follow-up card).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
