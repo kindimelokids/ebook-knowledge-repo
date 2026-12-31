@@ -4,7 +4,7 @@ title: "Fail a chapter whose MCQs are not 5 or whose QnA are not 3, in the valid
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/validator, ebook-app/test/validator.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2]
 milestone: B
@@ -159,3 +159,4 @@ Notes:
   Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). implemented at 3e9b2d8, CI Success run 52879861058, tier light
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS; merged as `e26bd7b` (CI https://github.com/kindimelokids/ebook-app/actions/runs/52886528063 Success); two follow-ups filed; released to done.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; 2 follow-ups
