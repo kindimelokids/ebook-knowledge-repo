@@ -271,7 +271,16 @@ Notes:
 - Q5: 9 of 10 strip-line mutants killed; the step workedExamples line is equivalent (finding 2).
 - Not a chain card.
 ````
-
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium, three Lows), 2026-12-31. Medium 1 filed as follow-up card
+  `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` (milestone B), with a correcting line in `p6-f04-06-named-content-checks`'
+  handoff log. Lows folded (coordinator exception to rule 6, 2026-12-31): L2 a comment on the defensive step strip and L3 a test
+  holding `WorksheetItem`'s description to 1.1's exact text (app `ae17f58`), L4 `architecture/module-map.md`'s `book-model` row
+  (`curriculum`, `ExamFormat`). Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, AI keys emptied) as `8b0abac`
+  on the app's master, branch head `d366540`; the merge commit's CI run:
+  https://github.com/kindimelokids/ebook-app/actions/runs/52877663405 (Success). coordinator 2026-12-31: narrow merge suite
+  (`test/book-schema-2.test.ts`, `test/book-schema-copy.test.ts`: 16 pass, the copy test skipped in the merge worktree, which has no
+  knowledge repo beside it); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52876164984
+  (`d366540`, Success).
 
 ## Handoff log
 
@@ -291,3 +300,6 @@ Notes:
   says: the worksheet keeps `items`. CI full suite Success on `8498214` (run 52868092941) and on `e2aa7f4`:
   https://github.com/kindimelokids/ebook-app/actions/runs/52869230934. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). head e2aa7f4, CI https://github.com/kindimelokids/ebook-app/actions/runs/52869230934 Success, tier full (high)
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS; Lows folded (`ae17f58`), origin/master merged into the branch
+  (`d366540`, CI https://github.com/kindimelokids/ebook-app/actions/runs/52876164984 Success); merged as `8b0abac` (merge CI
+  https://github.com/kindimelokids/ebook-app/actions/runs/52877663405 Success). Follow-up: `p6-f05-12-app-on-book-schema-2.m1-extras-count-check`.
