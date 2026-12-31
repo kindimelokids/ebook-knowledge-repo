@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05]
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-how-to.test.ts, ebook-app/test/render-how-to.test.ts, ebook-app/test/helpers/how-to-book.ts, ebook-app/test/helpers/pdf-runs.ts, ebook-app/test/layout-case.test.ts]
 depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
 repo: ebook-app
@@ -115,3 +115,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: `depends_on` += `p6-f05-02-shared-front-pages.m2-render-styles-checked`. Why: that card makes tsc or a layout test fail when a type's theme lacks a style `render` reads for a part kind the type uses (`folio`, the chapter-kind styles), and tsc fail when a body asks for a place its theme lacks, so this type's theme gaps show without Typst (`p6-f05-02-shared-front-pages.m1-theme-contract` round 1, Medium 1 and Low 2). Owner-delegated 2026-12-30: recommended option. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (coordinator exception to rule 6, 2026-12-30): a `chapter` part's theme must carry `contentsSection`, `calloutLabel`, `calloutText` (`KIND_STYLES`, front-matter.ts:68-83), even without extras; see p6-f05-02.m2 round 1 Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened by the card's test files, as `p6-f05-04` did (claim-protocol.md exit 0 row): four new (`test/layout-how-to.test.ts`, `test/render-how-to.test.ts`, `test/helpers/how-to-book.ts`, `test/helpers/pdf-runs.ts`) and `test/layout-case.test.ts`, whose "refuses a type it does not lay out yet" test named the how-to and now names the picture book (2 lines). No card in flight declares any of them (two `todo/` case fix cards declare `layout-case.test.ts`, and `layout`/`render` too).
