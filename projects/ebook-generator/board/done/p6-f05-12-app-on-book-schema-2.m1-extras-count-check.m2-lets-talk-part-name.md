@@ -4,7 +4,7 @@ title: "Give Let's talk and play one name in the free checks' failures: the coun
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/validator, ebook-app/test/validator.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2.m1-extras-count-check]
 milestone: C
@@ -141,3 +141,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 Lows folded. L2: the note above is corrected. L1: a test at `30e3e48` pins that `body.letsTalkAndPlayX` is not named Let's talk and play. It passed at once and cannot kill mutant M3: `book-model` reports an unexpected property at its parent (`body`), so no path of the form `body.letsTalkAndPlayX...` reaches `partOf` today. The boundary regex stays unpinned by any reachable path.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 PASS; merged as `ab667fd` (merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/52900305300 Success; the branch head `30e3e48` CI https://github.com/kindimelokids/ebook-app/actions/runs/52895462637 Success). coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52900305300
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to done/. round 1 PASS; Lows folded
