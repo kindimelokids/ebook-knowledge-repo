@@ -4,7 +4,7 @@ title: "Case tables: a real-Typst test pins each label immediately before its ow
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout/templates/case.ts, ebook-app/src/modules/render/adapters/typst/book.typ, ebook-app/test/render-case.test.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T07:13:38+0530
 branch: card/p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page — Case tables: each label pinned before its own cell on the page
@@ -168,3 +170,4 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `861b009`: FAIL, 10 problem(s); the card's tests 23 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch made at the tip origin/card/p6-f05-04-lay-out-case-book.f1-case-table-shape (94b2edb); tests first 31421d8, fix bc6f68c, origin/master e4e991c merged at 861b009 (clean). CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52882216227. T1-T4 each fail the new page-order test. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). CI Success 861b009; T1-T4 killed
