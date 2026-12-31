@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
+modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/src/modules/writer/index.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
 severity: High
@@ -110,3 +110,4 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-04-lay-out-case-book round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filled in. owner-delegated 2026-12-31: recommended option — the approved design (style-spec §Case page row 4: drug, dose in bold, short note, no header) binds the writer. `modules:` adds the writer's `prompts/case.ts`, `checks.ts` and `test/writer-case.test.ts` (coordinator's instruction); `languages/catalogue/f05` dropped (no wording changes).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): before any code, `modules:` widened by `ebook-app/src/modules/writer/index.ts` (claim-protocol §Exit codes, row 0: widen before work starts). The case checks run in `writeCase`'s verdict there (index.ts:272-279, the photo, title and language checks); AC2's "asked again as its other case checks are" needs one call added to it. No card in `in-progress/` or `review/` declares it (checked); the todo cards that do are held until this one closes.
