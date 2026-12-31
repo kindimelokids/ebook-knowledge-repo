@@ -4,7 +4,7 @@ title: "Case tables: the writer writes a Treatment table as drug / dose / note o
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/src/modules/writer/index.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -256,3 +256,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL on 1 High (the page test does not pin a label before its own cell), split into `p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page` (depth 2) with Lows 2 and 3 (coordinator exception to rule 6, 2026-12-31). AC4 unticked, carried by it. Closes unmerged: `chain.sh --may-merge` exits 2 with the fix card open (rule 1); branch `card/p6-f05-04-lay-out-case-book.f1-case-table-shape` at 94b2edb is on origin. Held scope: HANDOFF Known gaps chain line added; the dependents re-pointed to the fix card (p6-f03-15, p6-f05-01.m2, p6-f05-04.m1-m4, p6-f05-06); this session claims the fix card next.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 split into 1 fix card(s)
