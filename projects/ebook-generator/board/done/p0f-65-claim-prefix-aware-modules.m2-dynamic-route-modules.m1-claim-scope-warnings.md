@@ -4,7 +4,7 @@ title: "claim.sh scope_warnings reads module entries without glob expansion; fm_
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules]
 milestone: side
@@ -98,3 +98,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests first (8b498309, 14 red), then the fix; all test scripts green; released to review/. Residual: card_named_app_paths still drops a named path holding brackets (an AC cannot name `[orderId]/page.test.tsx`), by design and out of scope.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; 1 follow-up
