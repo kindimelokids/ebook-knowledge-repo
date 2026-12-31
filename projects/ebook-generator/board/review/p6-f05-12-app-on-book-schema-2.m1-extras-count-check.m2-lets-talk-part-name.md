@@ -4,7 +4,7 @@ title: "Give Let's talk and play one name in the free checks' failures: the coun
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/test/validator.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2.m1-extras-count-check]
 milestone: C
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-0e0fb9a0
 claimed_at: 2026-12-31T08:42:08+0530
 branch: card/p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name — One name for Let's talk and play
@@ -121,3 +123,4 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: pre-review at `5bd20d2`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: for `p6-f05-09`: Let's talk and play is named by the string `'lets-talk-and-play'` in both `counts` and `schema` failures (not an object, so `isPart` sends it nowhere). When `p6-f05-09` makes `generation` rewrite it, change `isPart`/`freeVerdict` to map that string to `{kind: 'lets-talk-and-play'}` for `writer.writePart` (it accepts `StoryRef`); the validator did not need to change. A `body.parts[n]` schema failure still names `'body'`; naming story parts is `p6-f05-09`'s.
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
