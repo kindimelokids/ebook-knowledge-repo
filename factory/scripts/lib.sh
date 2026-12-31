@@ -195,12 +195,23 @@ fm_set() {
 # fm_list <card-file> <key> -> the items of a list, one per line. Reads "[a, b]", a
 # single name, and one "  - a" per line with comments and blank lines between. Returns 1
 # if anything under the key has another form, after printing the items it could read.
+# An item may hold "[" and "]" in pairs, as a Next.js dynamic route does
+# ("src/app/orders/[orderId]/page.tsx", "[[...slug]]"), but not start with "[": that is
+# a list inside the list. A flow list's own brackets are its first and last character.
 fm_list() {
   awk -v k="$2" -v q="'" '
+    function paired(s,   i, c, d) {
+      d = 0
+      for (i = 1; i <= length(s); i++) {
+        c = substr(s, i, 1)
+        if (c == "[") d++; else if (c == "]" && --d < 0) return 0
+      }
+      return d == 0
+    }
     function item(s) {
       gsub(/^[ \t]+|[ \t]+$/, "", s)
       if (s ~ /^".*"$/ || (substr(s, 1, 1) == q && substr(s, length(s)) == q)) s = substr(s, 2, length(s) - 2)
-      if (s == "" || s ~ /[][{}:,|>&*!"# \t]/ || index(s, q)) bad = 1; else print s
+      if (s == "" || s ~ /[{}:,|>&*!"# \t]/ || index(s, q) || substr(s, 1, 1) == "[" || !paired(s)) bad = 1; else print s
     }
     { sub(/\r$/, "") }
     NR==1 && $0=="---" { inside=1; next }
