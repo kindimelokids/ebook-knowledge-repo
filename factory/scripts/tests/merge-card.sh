@@ -32,8 +32,10 @@ ORIGIN="$TMP/aorigin.git"; RIVAL="$TMP/rival"; DECOY="$TMP/decoy"
 export FACTORY_MERGE_INSTALL=: FACTORY_MERGE_JITTER=0
 unset FACTORY_CI_TIMEOUT
 # A sleep that does not wait: it logs its argument, and removes the lock file named in $TMP/unlock.
+# With $TMP/kill-at-poll holding a signal name, a wait of 60 s or more (the CI gate's) sends that
+# signal to its caller, merge-card.sh, as a closer's Ctrl-C or a kill would (p0f-68 round 1, M3 and L5).
 mkdir -p "$TMP/fakebin"
-printf '#!/bin/sh\necho "$1" >> "%s/slept"\n[ -f "%s/unlock" ] && rm -f "$(cat "%s/unlock")"\nexit 0\n' "$TMP" "$TMP" "$TMP" > "$TMP/fakebin/sleep"
+printf '#!/bin/sh\necho "$1" >> "%s/slept"\n[ -f "%s/unlock" ] && rm -f "$(cat "%s/unlock")"\nif [ -f "%s/kill-at-poll" ] && [ "${1%%.*}" -ge 60 ] 2>/dev/null; then kill -"$(cat "%s/kill-at-poll")" "$PPID"; fi\nexit 0\n' "$TMP" "$TMP" "$TMP" "$TMP" "$TMP" > "$TMP/fakebin/sleep"
 chmod +x "$TMP/fakebin/sleep"      # go() puts it first on the PATH of the script under test only
 # A curl that never reaches the network. A github.com URL gets $TMP/ci-page.html, the CI run's page
 # (round 1 High 2). An api.github.com URL (p0f-68) gets the next answer in $TMP/api-queue/ (1, 2, ...,
@@ -105,7 +107,7 @@ GHURL="git@github.com:o/app.git"
 mkapp() {
   chmod -R u+w "$TMP/ebook-app-wt" 2>/dev/null
   rm -rf "$APP" "$ORIGIN" "$RIVAL" "$TMP/ebook-app-wt" "$DECOY" "$TMP/decoy-origin.git" "$TMP/n" "$TMP/ran" "$TMP/slept" "$TMP/unlock" \
-    "$TMP/api-queue" "$TMP/api-calls" "$TMP/received" "$TMP/curled"
+    "$TMP/api-queue" "$TMP/api-calls" "$TMP/received" "$TMP/curled" "$TMP/kill-at-poll" "$TMP/knowledge-repo"
   # origin's URL is GitHub's, as the CI gate needs (p0f-68); git reaches the local $ORIGIN through insteadOf.
   git init -q -b master "$APP" && echo base > "$APP/shared.txt" && g add -A && g commit -qm base \
     && git clone -q --bare "$APP" "$ORIGIN" && g remote add origin "$GHURL" && g config "url.$ORIGIN.insteadOf" "$GHURL" \
@@ -560,7 +562,7 @@ check "  the closure line names the round's verdict and the merge commit" \
 check "  in the Review section, below the verdict"    bash -c 'awk "/^VERDICT: PASS/{v=NR} /^- Closure:/{c=NR} /^## Handoff log/{h=NR} END{exit !(v && c > v && h > c)}" "$1"' _ "$RC"
 check "  the handoff log names the merge"             bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep -q "merged card/rc1 as"' _ "$RC"
 check "  ... in one sentence, with one full stop"     bash -c '! grep -q "^- Closure:.*\.\.$" "$1"' _ "$RC"
-check "  p0f-68: it ran the pre-check, never npm test, and the closure says so" bash -c 'grep -q "^npx tsc --noEmit" "$1/ran" && ! grep -q "^npm test" "$1/ran" && grep -q "^- Closure:.*ran \`npx tsc --noEmit\` on the merge commit" "$2"' _ "$TMP" "$RC"
+check "  p0f-68: it ran the pre-check, never npm test, and the closure says so" bash -c 'grep -q "^npx tsc --noEmit" "$1/ran" && ! grep -q "^npm test" "$1/ran" && grep -q "^- Closure:.*ran \`npx tsc --noEmit\` and the schema-copy check on the merge commit" "$2"' _ "$TMP" "$RC"
 check "  p0f-68 AC1: the closure names the merge commit's CI run" bash -c 'grep "^- Closure:" "$1" | grep -qF "the full suite passed in CI on it ($2)"' _ "$RC" "$RUNURL"
 check "  p0f-68 AC1: the handoff log line names it too" bash -c 'awk "/^## Handoff log/{p=1} p" "$1" | grep "merged card/rc1 as" | grep -qF "$2"' _ "$RC" "$RUNURL"
 check "  p0f-68 AC1: the CI branch is gone"           ci_branch_gone rc1
@@ -637,7 +639,7 @@ check "  ..."                                            board_still
 ci_page "$(g rev-parse card/rc-m7)" Success; rm -f "$TMP/curled"
 check "m7 AC1 --ci without --suite, the head's passing run: exit 0" relcode 0 rc-m7 done --merge --ci "$CIURL"
 check "  the page was read once"                         equal "$(grep -vc api.github.com "$TMP/curled")" 1
-check "  the closure names the pre-check, the head's run and the merge's" bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`npx tsc --noEmit\` on the merge commit" && grep "^- Closure:" "$1" | grep -qF "$2" && grep "^- Closure:" "$1" | grep -qF "$3"' _ "$A/$BOARD_REL/done/rc-m7.md" "$CIURL" "$RUNURL"
+check "  the closure names the pre-check, the head's run and the merge's" bash -c 'grep "^- Closure:" "$1" | grep -qF "ran \`npx tsc --noEmit\` and the schema-copy check on the merge commit" && grep "^- Closure:" "$1" | grep -qF "$2" && grep "^- Closure:" "$1" | grep -qF "$3"' _ "$A/$BOARD_REL/done/rc-m7.md" "$CIURL" "$RUNURL"
 check "m7 AC3 the merge-card.sh header no longer says release.sh keeps a copy" bash -c '! grep -qiE "keeps (its own|a) copy" "$1"' _ "$MCR"
 
 # --- p0f-68: the CI gate. The merge commit goes to ci-scratch/merge-<id>, its run in CI must pass ---
@@ -743,6 +745,50 @@ for u in https://github.com/o/app.git https://github.com/o/app ssh://git@github.
   check "p0f-68 AC1 origin $u: the API URL names o/app, exit 0" code 0 c1 --suite "$SUITE"
   check "  ..."                                         grep -qF "https://api.github.com/repos/o/app/actions/workflows/test.yml/runs?" "$TMP/api-calls"
 done
+
+# --- p0f-68 round 1 folds ---------------------------------------------------------------------------
+# M3, L5: a closer's Ctrl-C (INT) or a kill (TERM) during the wait deletes the CI branch and says so.
+# A shell started in the background ignores INT, and bash cannot trap a signal ignored on entry:
+# perl gives merge-card.sh the default handlers a closer's terminal gives it.
+code_dfl() { local want="$1" got=0; shift
+  (cd "$DECOY" && PATH="$TMP/fakebin:$PATH" perl -e '$SIG{INT} = "DEFAULT"; $SIG{TERM} = "DEFAULT"; exec @ARGV or die' "$MC" "$@") >"$TMP/out" 2>&1 || got=$?
+  [ "$got" -eq "$want" ]; }
+for sig in TERM INT; do
+  mkapp; mksuite 0; echo "$sig" > "$TMP/kill-at-poll"
+  want=143; [ "$sig" = INT ] && want=130
+  check "p0f-68 M3/L5 SIG$sig while it waits for the CI run: exit $want" code_dfl "$want" c1 --suite "$SUITE"
+  check "  the CI branch is deleted"                   ci_branch_gone c1
+  check "  it was pushed first"                        bash -c 'grep -q "refs/heads/ci-scratch/merge-c1" "$1"' _ "$TMP/received"
+  check "  it says it stopped unexpectedly"            says "stopped unexpectedly"
+  check "  nothing pushed, the worktree kept"          bash -c 'test -d "$1" && [ "$2" = "$3" ]' _ "$M" "$ORIGIN0" "$(origin_master)"
+done
+# L6: a success that names no run cannot be the card's evidence: refused, exit 7.
+mkapp; mksuite 0
+printf '{"total_count":1,"workflow_runs":[{"id":777,"head_sha":"@SHA@","status":"completed","conclusion":"success","repository":{"html_url":"https://github.com/o/app"}}]}\n' | api_answer "$TMP/api-default" 200
+check "p0f-68 L6 a success answer with no run URL: refused, exit 7" code 7 c1 --suite "$SUITE"
+check "  it says the answer names no run"              says "no run URL"
+check "  nothing pushed, the CI branch deleted"        bash -c '[ "$1" = "$2" ] && ! git --git-dir="$3" rev-parse -q --verify refs/heads/ci-scratch/merge-c1' _ "$ORIGIN0" "$(origin_master)" "$ORIGIN"
+# M4: the default pre-check is tsc plus the schema-copy check against the sibling knowledge repo
+# (dirname of the app)/knowledge-repo, as test/book-schema-copy.test.ts makes it; skipped, saying so, without it.
+SCHEMA_KR="$TMP/knowledge-repo/projects/ebook-generator/architecture"
+mkapp; mksuite 0
+check "p0f-68 M4 default pre-check, no sibling knowledge repo: merged, exit 0" code 0 c1
+check "  tsc ran"                                      grep -q "^npx tsc --noEmit" "$TMP/ran"
+check "  it says the schema-copy check was skipped, and why" bash -c 'grep -q "schema-copy check" "$1" && grep -q "skipped" "$1" && grep -qF "$2" "$1"' _ "$TMP/out" "$TMP/knowledge-repo"
+mkapp; mksuite 0; mkdir -p "$SCHEMA_KR"; echo '{"v":1}' > "$SCHEMA_KR/book-schema.json"
+mkdir -p "$RIVAL/src/modules/book-model"; echo '{"v":1}' > "$RIVAL/src/modules/book-model/book-schema.json"; rival_push src/modules/book-model/book-schema.json '{"v":1}'; ORIGIN0="$(origin_master)"
+check "p0f-68 M4 the copy matches the sibling's schema: merged, exit 0" code 0 c1
+check "  merged"                                        origin_has c1.txt
+check "  it says the check passed"                      says "schema-copy check passed"
+mkapp; mksuite 0; mkdir -p "$SCHEMA_KR"; echo '{"v":2}' > "$SCHEMA_KR/book-schema.json"
+mkdir -p "$RIVAL/src/modules/book-model"; rival_push src/modules/book-model/book-schema.json '{"v":1}'; ORIGIN0="$(origin_master)"
+check "p0f-68 M4 the copy differs from the sibling's schema: exit 5" code 5 c1
+check "  it names the file to refresh"                  says "src/modules/book-model/book-schema.json"
+check "  no CI branch, no API call, nothing pushed"     bash -c '[ "$1" = 0 ] && [ "$2" = "$3" ]' _ "$(api_calls)" "$ORIGIN0" "$(origin_master)"
+mkapp; mksuite 0; mkdir -p "$SCHEMA_KR"; echo '{"v":2}' > "$SCHEMA_KR/book-schema.json"
+mkdir -p "$RIVAL/src/modules/book-model"; rival_push src/modules/book-model/book-schema.json '{"v":1}'; ORIGIN0="$(origin_master)"
+check "p0f-68 M4 a --suite replaces the default pre-check, schema check included: exit 0" code 0 c1 --suite "$SUITE"
+check "  merged"                                        origin_has c1.txt
 
 # --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
 CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
