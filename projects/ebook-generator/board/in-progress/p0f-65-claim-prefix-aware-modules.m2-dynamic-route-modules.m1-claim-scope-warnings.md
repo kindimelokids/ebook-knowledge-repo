@@ -63,7 +63,13 @@ Follow-up of `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` round 
 
 ## Pre-flight
 
-- [ ] Checked against the acceptance criteria.
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `claim.sh` `scope_warnings`: `$mods` read by `while IFS= read -r` into the held check, into an array for `app_tests_reaching`, and the reach list read line by line (no `for ... in $(...)`). Self-tests `65.m2.m1 AC1` (6 checks) run from a folder holding `src/app/orders/o` and `test/i/r.test.ts`; red log before the fix: 4 of the 6 failed, green after | yes |
+| AC2 | `lib.sh` `fm_list`: `index(s, "[]")` and `index(s, "[^")` refuse an item. Self-tests `65.m2.m1 AC2`: `src/[]`, `src/[^x]`, `src/a[]b`, `src/[!x]`, `src/[^x]/y.ts`, `src/[]/y.ts`, each in a flow and in a `  - a` list, plus `[id]` and `[[...s]]` still read; red before: 10 of 13 failed (`[!` was already refused by the `!` rule). `fm_list` of `modules` and `depends_on` on all 809 board cards: output and exit code identical before and after (1618 reads) | yes |
+| AC3 | every `factory/scripts/tests/*.sh` under /bin/bash 3.2, run in parallel, all exit 0: any-tool 158, board-scripts 1025, chain 230, fold-scope 34, gate-records 1, known-issues-rule 24, merge-card 405, pending-rule 35, pre-review 573, session-identity 67, worktree-base 26 ok, 0 FAIL; dry-run 0 unexpected step(s) | yes |
+
+- [x] Checked against the acceptance criteria.
 
 ## Review
 
@@ -73,3 +79,4 @@ Follow-up of `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` round 
 
 - 2026-12-31 coordinator: filed from the parent's round 1 (Medium 1, Low 2).
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: tests first (8b498309, 14 red), then the fix; all test scripts green; released to review/. Residual: card_named_app_paths still drops a named path holding brackets (an AC cannot name `[orderId]/page.test.tsx`), by design and out of scope.
