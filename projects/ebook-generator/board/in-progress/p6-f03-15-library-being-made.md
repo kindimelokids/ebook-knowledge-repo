@@ -70,7 +70,71 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
+- Full suite: GitHub Actions run 260 on `card/p6-f03-15-library-being-made` head `36c2c7f`, Success: https://github.com/kindimelokids/ebook-app/actions/runs/52899315673 (tsc, `npm test`, build).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-15-library-being-made at `36c2c7f` (base `7b9ad5b`), 2026-12-31: OK, all checks passed. Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/library/index.ts.
+  The card's tests (`pre-review.sh --tests`): 39 file(s), 39 pass, 0 fail: `test/accounts.test.ts` pass, `test/agents-md-untouched.test.ts` pass, `test/conditionals.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/explore.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/languages-catalogue.test.ts` pass, `test/languages.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout.test.ts` pass, `test/library-being-made.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-form.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/render-case.test.ts` pass, `test/render.test.ts` pass, `test/rendered-words.test.ts` pass, `test/server-helper.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/start-up-database.test.ts` pass, `test/startup-refusal.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/ui-kit.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/library-being-made.test.ts:74` AC1: library.list answers a book being made by its topic, not made and with no version; a made one by its title, made, versions newest first (pass, 6d3ef98); `test/library-being-made.test.ts:98` AC1: library.list answers only that user's books; a user with none gets an empty list (pass, 6d3ef98); `test/library-being-made.test.ts:106` AC1: library.list keeps newest first however the ids sort: the order books were made in, read with no clock (pass, 6d3ef98); `test/library-being-made.test.ts:141` AC1: orders.listFor answers the user's accepted orders, newest first, each with its book, topic and state; an open one and another user's are not listed (pass, 6d3ef98); `test/library-being-made.test.ts:163` AC1: the shelf lists every book in library.list's order: one being made with its order and stage, a made one with its newest version (pass, 6d3ef98); `test/library-being-made.test.ts:181` AC1: a book being made that no order of the user names is still listed, with no link; one with no stage read yet is at the start (pass, 6d3ef98); `test/library-being-made.test.ts:194` AC1, AC5 (${lang}): a book being made says so, with a link to its order's page; a made one shows its title, ready, with its file (pass, 6d3ef98); `test/library-being-made.test.ts:240` AC1: the bar of a book being made fills with the stage it is at; a book with no link draws no link (pass, 6d3ef98); `test/library-being-made.test.ts:285` AC1: signed in, My Library shows the book being made with a link to its order's page, and the made one by its title, ready (pass, 6d3ef98) | yes |
+  | AC2 | `test/library-being-made.test.ts:299` AC2: signed out and in again, My Library still lists the running order as being made, and its link shows the stage reached (pass, 6d3ef98) | yes |
+  | AC5 | `test/library-being-made.test.ts:194` AC1, AC5 (${lang}): a book being made says so, with a link to its order's page; a made one shows its title, ready, with its file (pass, 6d3ef98); `test/library-being-made.test.ts:216` AC5 (${lang}): the shelf's words are the catalogue's: the title, the button to a new book, and none in English on a Hindi page (pass, 6d3ef98); `test/library-being-made.test.ts:223` AC5 (${lang}): with no book, the shelf says it is empty and offers to start one (pass, 6d3ef98); `test/library-being-made.test.ts:232` AC5 (${lang}): while the list loads, the title and three cards drawn empty, and no book or file (pass, 6d3ef98); `test/library-being-made.test.ts:318` AC5 (${lang}): at 360 px My Library has no sideways scroll, and its words are the catalogue's (pass, 6d3ef98) | yes |
+
+  ```
+  pre-review p6-f03-15-library-being-made: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-30/p6-f03-15-library-being-made
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (6d3ef98) precedes the first commit that touches src/ (36c2c7f)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 39 test file(s) are this card's: test/accounts.test.ts test/agents-md-untouched.test.ts test/conditionals.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/explore.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/languages-catalogue.test.ts test/languages.test.ts test/layout-case.test.ts test/layout.test.ts test/library-being-made.test.ts test/library-download-local.test.ts test/library.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-form.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/render-case.test.ts test/render.test.ts test/rendered-words.test.ts test/server-helper.test.ts test/start-up-database-app.test.ts test/start-up-database.test.ts test/startup-refusal.test.ts test/tsx-modules.test.ts test/ui-kit.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-pay/billing-events.test.ts tests/f02-pay/billing-invariants.test.ts tests/f02-pay/billing-pay.test.ts tests/f02-pay/jobs.test.ts tests/f02-pay/orders-pay.test.ts tests/f02-pay/worker-kill.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/accounts.test.ts
+  PASS (t) test/agents-md-untouched.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/explore.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/languages-catalogue.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-being-made.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-form.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-order-words.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/rendered-words.test.ts
+  PASS (t) test/server-helper.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/startup-refusal.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/ui-kit.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  REVIEW full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/library/index.ts
+  OK pre-review p6-f03-15-library-being-made: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -90,3 +154,5 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`; `catalogue/f03`. depends_on: − `p6-f05-07-lay-out-picture-book`, + `p6-f05-04-lay-out-case-book` (README §Edge list, ADR 0013); + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb (implementer, `p6-f02-01-order-form.m2-gathered` AC5): the list of conditionals that draw words moved out of `test/helpers/conditionals.ts` into a list each module owns: `src/modules/<m>/conditionals.known.ts`, and for `src/app` one `src/app/<route>/conditionals.known.ts` in each route folder that has one (never at `src/app`'s root). A conditional this card adds goes in the list of the module or route folder it is in, which this card already holds. `ebook-app/test/helpers/conditionals.ts` is off `modules:`, and the coordinator's 2026-12-29 line (m1 round 2 finding 3) is removed, as that AC asks. `explore.ts`, `rendered.ts` and `rendered-words.test.ts` stay: the drive, the seeded orders and the sample addresses of a new route are still edited there. No criterion changed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `36c2c7f`: OK, all checks passed; the card's tests 39 pass, 0 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): built on app master `1bdfbe1`, branch head `36c2c7f`; tests first in `6d3ef98` (failing: `src/app/library/library-screen.tsx` missing), a test-only fix in `c642d93` (a version keeps its book's profile; a type), the code in `36c2c7f`. What it adds: `library.list(userId)` with the map's shape (newest book first by a `made_order` identity column, migration `004-book-order.sql`, so `library` reads no clock, A24; a book being made is titled by its profile's topic, a made one by its newest version's cover title); `orders.listFor(userId)` as the per-user lookup f08 plan Risk 13 allows, with row 6's fields but `endedAt`, which `p6-f08-05` adds when it completes `listFor` (no end time is kept by `orders` or answered by `generation.status` yet); `/library` (`src/app/library`: `page.tsx`, `library-screen.tsx`, `shelf.ts`, `conditionals.known.ts`) drawing A11's loading (a Suspense fallback with the title and three skeleton cards, so no `loading.tsx`), empty (the welcome and "Start a book", without the credit balance: feature 09), being made (`#s-progress`: cover, line, stage bar, "Watch it" to `/orders/<id>`) and success states (title, "Ready to download", the local screen-PDF link the order page already offers; versions, the book page and `/terms` stay `p6-f08-05`/`-06`'s); words in `catalogue/f03` (en, hi); ui-kit gains the eye, download and spark icons, `Icon`'s `large`, and A11's card, cover, bar and skeleton styles (`.btn.soft` keeps A07's danger look; A11's teal one is scoped to `.book`). Titles carry no `lang`/`dir` of their own (f12 AC7, not this card's: `list`'s shape has no language). Tests: `test/helpers/rendered.ts` gains `seedLibrary` (kept apart from `seedOrders`, whose callers count no book), and `test/rendered-words.test.ts` seeds it, so the drive reads `/library` in Hindi; the empty state is `unreached` there (the drive's user has books), its words read by `test/library-being-made.test.ts`. A visitor is sent to `/sign-in?next=%2Flibrary`, as the order page does (`p6-f08-06` AC4 writes `returnTo`: for that card). Review tier by pre-review: full (xhigh), as `library` holds deletion.
