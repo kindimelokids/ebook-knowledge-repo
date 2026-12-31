@@ -349,6 +349,20 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   Walk the checklist in the reviewer agent file this card names, fix what it
   catches, then tick the card's Pre-flight item. See
   factory/standards/review-loop.md#pre-flight"
+  # The Pre-flight's AC-to-evidence table has a row for each of the card's ACn criteria.
+  # Only that the rows are there is checked; whether each is right stays the reviewer's.
+  ac_ids="$(awk '/^## /{on=($0 ~ /^## Acceptance criteria/)} on' "$src" \
+    | grep -oE '^[[:space:]]*-[[:space:]]*\[[ xX]\][[:space:]]*\**AC[0-9]+' | grep -oE 'AC[0-9]+$' || true)"
+  pre_flight="$(awk '/^## /{on=($0 ~ /^## Pre-flight/)} on' "$src")"
+  missing=""
+  for ac in $ac_ids; do
+    printf '%s\n' "$pre_flight" | grep -qE "^[[:space:]]*\|[[:space:]]*\**$ac([^0-9]|\$)" || missing="$missing $ac"
+  done
+  [ -z "$missing" ] || die "card '$ID' has no AC-to-evidence table row for:$missing
+  Under its Pre-flight, add a table with one row per acceptance criterion:
+    | AC | Evidence (file:line or command) | Met? |
+  (pre-review.sh <id> <app-worktree> --write writes it for an app code card.) See
+  factory/standards/review-loop.md#pre-flight"
   require_committed_output "$ID" "$src"
 fi
 

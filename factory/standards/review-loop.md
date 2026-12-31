@@ -72,7 +72,7 @@ Before releasing to `review/`, the author:
 - [ ] writes, beside that line, a short AC-to-evidence table (`| AC | Evidence (file:line or command) | Met? |`),
       one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it. On an app
       code card `pre-review.sh <id> <app-worktree> --write` writes it from the card's test run; fill each `?`. Every card
-      skeleton has it; `release.sh` checks only the ticked line, so each `reviewer-*.md` checklist's first item checks the table;
+      skeleton has it; `release.sh` refuses a card with no table or a missing `ACn` row (the reviewer's first checklist item judges the evidence);
 - [ ] re-runs every number the output states (a README figure, a count, a test total), correcting any that changed.
 
 This is not a self-review and does not substitute for one. It exists so a review round is never spent on something
