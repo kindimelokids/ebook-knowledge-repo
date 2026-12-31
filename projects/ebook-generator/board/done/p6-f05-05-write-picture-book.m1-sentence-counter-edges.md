@@ -4,7 +4,7 @@ title: "Picture-book sentence counter: the abbreviations it still overcounts and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-picture.test.ts]
 depends_on: [p6-f05-05-write-picture-book]
 milestone: side
@@ -159,3 +159,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS (1 Medium, 2 Lows). L2 folded (tests only, head `c24fe1f`, CI run 275 Success). M1 and L3 filed as `p6-f05-05-write-picture-book.m1-sentence-counter-edges.m1-undercount-and-hindi-titles`. Merged into app master as `b8a2bf0` (merge commit CI: https://github.com/kindimelokids/ebook-app/actions/runs/52909916478).
 - coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52909916478
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; L2 folded; 1 follow-up
