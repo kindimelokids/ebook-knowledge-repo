@@ -4,7 +4,7 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: High
 modules: [factory/INDEX.md, factory/standards/split-code-cards.md, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
@@ -131,3 +131,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). CI gate on the merge commit; every factory/scripts/tests suite green under /bin/bash 3.2
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (implementer): round 1 PASS; verdict pasted; findings 1-6 folded (`78b8b18b` tests first, `ebb0a289` fixes). Under /bin/bash 3.2: merge-card.sh 389 ok, 0 failures; board-scripts.sh 957 ok, 0 failures; pre-review.sh 573 ok, 0 failures; chain.sh 230 ok, 0 failures; any-tool.sh 158 ok. L6: chose refusal (exit 7) over writing "(no run URL)", so a merged card always names its run. M4: the schema-copy check is a byte compare in merge-card.sh of the same two files `test/book-schema-copy.test.ts` compares, not that test file: the test finds the knowledge repo beside its own checkout, and a merge worktree (`WT_ROOT/merge/<id>`) has none beside it. Still open, outside this card: `ebook-app/.github/README-ci.md` says to poll every 2 minutes (the factory docs say 3).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; findings folded
