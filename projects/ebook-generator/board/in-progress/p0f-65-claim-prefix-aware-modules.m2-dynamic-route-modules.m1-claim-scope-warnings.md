@@ -4,14 +4,14 @@ title: "claim.sh scope_warnings reads module entries without glob expansion; fm_
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T09:30:32+0530
+branch: 
 created: 2026-12-31
 ---
 
@@ -72,3 +72,4 @@ Follow-up of `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` round 
 ## Handoff log
 
 - 2026-12-31 coordinator: filed from the parent's round 1 (Medium 1, Low 2).
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
