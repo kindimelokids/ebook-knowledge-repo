@@ -4,14 +4,14 @@ title: "merge-card.sh and cleanup.sh: other checkouts' merge worktrees, git erro
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.m1-gathered]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T11:24:54+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -79,3 +79,4 @@ which edits the same files. Where a finding names a hostile suite or hook, the f
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: gathered from round 1 of `p0f-64-closers-merge-in-own-worktree.m1-gathered` (PASS): findings 1-6(a).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
