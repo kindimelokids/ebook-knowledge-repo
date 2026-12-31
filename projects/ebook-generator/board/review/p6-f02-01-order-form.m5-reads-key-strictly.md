@@ -137,6 +137,7 @@ Notes:
 ````
 
 Lows folded test-first (coordinator exception to rule 6, 2026-12-31), at `36858f5` (tests) and `54476a0` (fixtures): L1: the test `p6-f02-01 m5 round 1 L1` asserts this file writes no catalogue key whole but the two its m3 test reads, and that the probe (`form.back`) naming test/conditionals.test.ts fails; it failed at `36858f5` with `['form.back', 'form.error.type']`, and passes once both fixtures build their key (`['form', 'back'].join('.')`). L2: the test `p6-f02-01 m5 round 1 L2` (`{d && T()}{c && S()}{e && U()}{f && R(3)}`: T draws and calls the self-recursive S; U and V a non-drawing cycle; R counts down) finds only `d`; R2 (`low > mine`) fails it with `c`, R3 (a back edge returns true) with `c`, `e`, `f` and `n > 0`. conditionals.test.ts 22/22.
+Closure: Passed round 1 (2 Low, both folded test-first above, coordinator exception to rule 6). Merged at `5a63684` (tested head `a4c99cd`, GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52866615842: Success); coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52866615842.
 
 ## Handoff log
 
