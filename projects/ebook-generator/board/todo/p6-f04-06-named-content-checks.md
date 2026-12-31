@@ -79,3 +79,7 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the three ab
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7 (close of `p6-f05-12-app-on-book-schema-2`, round 1 finding 1): §Goal's premise "Book schema 1.1
+  already refuses wrong extras" no longer holds. The app's schema is 2.0, whose `Extras.mcqs`/`qna` are `minItems: 1` with the count left
+  to the validator, so `validate` accepts 4 MCQs or 2 QnA. `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` (milestone B) adds the
+  `counts` failure for 5 MCQs and 3 QnA; this card's AC1 counts row builds on that, not on `validate`.

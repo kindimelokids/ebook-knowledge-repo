@@ -250,7 +250,28 @@ of the writer's schemas.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/book-model/book-schema.json (Extras.mcqs/qna); test/book-schema-2.test.ts:122 | On 2.0, `validate` (and so `validator.freeChecks`' `schema` check) no longer refuses a chapter's MCQ or QnA count. Only the writer's own schema now enforces 5 and 3. No "practice validator card" exists on the board. The work is recorded only as known-issues-f05 §7 bullet 1, and the card itself says "No card yet". Todo card `p6-f04-06-named-content-checks` still says "Book schema 1.1 already refuses wrong extras", and its AC1 counts failures are built on validate refusing "an extra's number". | Nothing fails today. `ai-text` checks every answer against the full writer schema in both modes, so generated chapters always have 5 MCQs and 3 QnA. But p6-f04-06's implementer will find that a 4-MCQ chapter raises no `counts` failure. And once edits or the put-back loosen the writer, nothing owns feature-04 AC8 for MCQs and QnA. Needs a follow-up card: update p6-f04-06's premise, or file the count-check card. |
+| 2 | Low | src/modules/writer/schemas.ts:85 | `delete defs.HowToBody...steps.items.properties.workedExamples` is an equivalent mutant. `howToSchema` rebuilds a step from `title` and `text` only (:177-181), so this line changes no output. | With the line removed, every writer schema and variant I dumped stays byte-equal to 1.1. The line is dead today, kept only as a defensive step. |
+| 3 | Low | src/modules/writer/schemas.ts:83 | The `WorksheetItem` description cut depends on the text "write:". Only AC3's word regex guards it, because the fixture drops every description. | A future 2.0.x wording of that sentence that uses none of the regex words would reach the prompt unnoticed. If "write:" vanished, the 2.0 sentence would survive and AC3 catches it (mutant 8 shows this). If the description were removed, `.replace` would throw and every writer suite would fail. So it is safe under the README's cp-and-npm-test refresh. |
+| 4 | Low | knowledge-repo architecture/module-map.md:39 | The `book-model` row still says `Profile` is "schema 1.1's profile". It does not list `curriculum` or the new exported type `ExamFormat`. | A planner of the put-back card (`orders`' `profileOf` filling `curriculum`) who reads the map gets a stale interface. |
+
+Notes:
+- pre-review.sh --tests at e2aa7f4: OK, tier full, 33 files pass; app copy byte-equal to the knowledge repo's 2.0 schema; tsc clean; pending-rule clean; CI 52869230934 success.
+- Test-first: 5 failing tests at 604f91e on behaviour; AC3/AC4 pass there by design.
+- Q1: the strip is complete for every 2.0 addition that reaches the writer.
+- Q2: fixture faithful; writer dumps from 5349072 and e2aa7f4 byte-equal.
+- Q3: validate also accepts tasks, workedExamples, marks/assertion-reason with a curriculum; none can reach validate today.
+- Q5: 9 of 10 strip-line mutants killed; the step workedExamples line is equivalent (finding 2).
+- Not a chain card.
+````
+
 
 ## Handoff log
 
