@@ -199,7 +199,30 @@ changes, each with its reason:
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app src/modules/generation/fit.ts `MIDDLE_WORDS` (the 1,625 / 1,900 / 2,400 / 2,900 entries); test/generation.test.ts:1599 | The words planned for chapters of 7 to 10 pages are one page short on the real render. The Pre-flight's probe put one long chapter among 490-word chapters, and that book's contents grew by a page, which was counted as a page of the chapter (30 pages at 490 words → 33 at 1,625). I rendered books whose chapters all have the same length (Typst 0.15.1): 4, 6, 7 and 13 chapters of 1,625 words give 6 pages a chapter, not 7. 1,550, 1,600 and 1,650 also give 6. 1,705 and 1,900 both give 7, so 1,900 is 7 pages, not 8. The unit test at :1599 pins `firstPlan(36, 4) = [1625, 1625, 1900, 1900]` as N+1, and the one mutant that sets 1,625 to 1,705 fails only that test. The AC1 grid never plans a chapter of 7 pages or more, so nothing on the real render checks these four entries. | At the chapter count the outline prompt suggests (`round(N/7)`), a writer that writes exactly what it is asked renders its first book under N. N = 36 in 4: 34 pages. N = 58 in 8: 57 (aimed at 59). N = 100 in 14: 95. N = 120 in 17: 114. N = 300 in 43: 281. Each costs an extra render and 1 to 2 rewrites. On these same books m8 still beats m2's head (2984c20), so this is not a regression. |
+| 2 | Medium | ebook-app src/modules/generation/attempt.ts:124 | Nothing tests that each chapter's `aims` starts at its own plan. A mutant that starts every chapter's aim at chapter 0's plan (`aims = planned.map(() => planned[0])`) passes generation, generation-one-attempt and generation-rewrite. | When a check asks for a chapter to be rewritten, it uses `aims[c]`. Under the mutant, in N = 52 in 8 (`[895×3, 1335×5]`), a rewrite of chapter 7 would ask for 895 words instead of 1,335, which loses a page. The too-long guard at :266 (`aims <= 490`) would also misfire when chapter 0 is planned at 490. No failure scenario identified on today's code. |
+| 3 | Low | ebook-app src/modules/generation/fit.ts `fixedPages` | The front and back matter was measured only for 4 to 12 chapters. Premium books allow up to 45. | With 880-word chapters (rendered): right for 1 to 4, 9, 10, 12, 13, 15, 16, 18, 24 and 30 chapters, and one page short at 21, 36 and 45. With 1,335-word chapters: one page short from 13 chapters on. With 490-word chapters: one page too many at 13 and 18 chapters, two at 30. These errors are mostly within the N to N+2 margin. |
+
+Notes:
+- High effort, full checklist; light tier (52 lines); not a chain card; no PENDING line.
+- tsc clean; generation tests without the engine 151 pass, 0 fail; real engine m2/m8 8 of 8 pass; the grid reproduces the card's 48 rows exactly.
+- 12 books outside the grid at the suggested chapter count: renders 31 → 20, rewrites 36 → 13 versus m2's head.
+- Loosening the m2 pin is legitimate. Real writers run long: p4-08 units.csv, 99 chapters, median 1.16 of the words asked; the app re-asks outside ±20%. The 30%-short loss is not High.
+- Front-matter model holds within one page from 1 to 45 chapters at 880 words; drifts with chapter length (finding 3).
+- Mutants: 11 of 12 killed; the survivor is finding 2.
+````
+
+  Folded (coordinator exception to rule 6, 2026-12-31): Medium 2, test only, app `acc1743`: `m8 round 1, Medium 2: a check's rewrite
+  asks each chapter for its own first plan` (N = 52 in 8: a rewrite of chapter 8 asks 1,335, of chapter 1 895). The mutant
+  `aims = planned.map(() => planned[0])` fails it (run 2026-12-31, then reverted); src unchanged. Medium 1 and Low 3 go to the follow-up
+  `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words` (todo/).
 
 ## Handoff log
 
