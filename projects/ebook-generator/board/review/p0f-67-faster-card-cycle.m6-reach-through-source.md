@@ -83,7 +83,40 @@ code file at the rev, not only from test/ and tests/; the output stays the runna
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/pre-review.sh:32-34 | The header of check (t) still says the reach goes "by its path ...; through helpers and support.ts; or through the running app". It now also goes through any app source file. | A reader of the header will not know that a test importing src/app/composition.ts is selected for src/modules/orders. This is outside the card's modules, as you said, so Low. |
+| 2 | Low | factory/agents/reviewer-code.md:108 and factory/agents/implementer.md:44 | Both describe the reach as "through helpers or the running app". That is stale in the same way as finding 1. | An implementer or reviewer reads that a db card's tests are only those reached through helpers or the app. The tests reached through source files are not named. Both files are outside the card's modules. |
+| 3 | Low | factory/scripts/claim.sh:48-58 | The WARN "test file(s) ... reach a module it declares and lie outside its modules" now counts tests reached only through source files. For db that is about 65 files. The WARN is capped at 15 names, never blocks a claim, and exits 0. | The warning gets noisier on widely imported modules, and "may need changing" carries less meaning. This is a nuisance, not a wrong result. |
+| 4 | Low | factory/scripts/lib.sh:379-382 | The import regex reads one line at a time. An `import(` whose string literal sits on the next line is missed. So is `import(/* c */ 'x')` with a comment before the string. | `export const m = import(\n './mod/a.ts'\n)` is not followed, so a test that reaches the module only that way is not selected. In the real app at 1f02336, `src/instrumentation.ts` has the comment form only for node:*, pg and embedded-postgres, which are not relative. Its relative dynamic imports sit on one line and are matched. This already applied to test files. It is not a regression, and the CI run before review would catch it. |
+
+Notes:
+- Traversal correct on a throwaway app: multi-hop, index.ts, extensionless, .js->.ts, re-exports, import(), require, multi-line import, import type, cycles terminate, ../.. paths clamped; unrelated tests not selected; source files never listed.
+- Independent Python resolver on the real app at 1f02336 matches for db (65) and content-policy (25); orders 18 vs 24, the extra 6 from the pre-existing .tsx running-app rule. library-download-local selected (AC1).
+- Mutants: test-files-only, one hop, source files listed - all caught; old lib.sh selects nothing on the fixtures.
+- Cost 0.35-0.44 s per module. db at 75% acceptable (real reverse closure; recorded under AC3).
+- tests/pre-review.sh at f02f6072: 0 failures.
+````
+
+- Round 2: not needed (round 1 PASS).
+- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`0a7e4320`), then the script (`63b9aa22`): **L4**,
+  `app_tests_reaching` now reads each line of a code file that names from, import or require and the 4 lines after it
+  (`git grep -z -A4`), joins them per file, and matches the import over the joined text. A call split across lines is one
+  match, and a `/* comment */` (one or more, over lines too) may stand before the path. New fixtures in `tests/pre-review.sh`:
+  `src/dyn.ts` (`import(` with its path on the next line) and `src/dyn-comment.ts` (`import(/* the module */ './mod/a.ts')`),
+  each reached by a test that is selected for `src/mod` (checks `m6 L4 ...`). Red before the script change, on a scratch copy of
+  the same fixture: the lib.sh of `747f72fe` selected neither test; after, both are selected. On the real app at `1f02336`
+  the output is byte-identical to `747f72fe`'s for each of the 22 modules (the 20 under src/modules, src/app and src/worker). Cost
+  (orders / content-policy / db): 0.48 / 0.42 / 0.42 s before, 0.60 / 0.50 / 0.55 s after, at a load of ~28. Self-tests
+  after: `tests/pre-review.sh` at `63b9aa22`, 573 ok, 0 failures, exit 0 (/bin/bash 3.2.57).
+- L1-L3 filed verbatim as one follow-up card: `board/todo/p0f-67-faster-card-cycle.m13-reach-docs-and-warn.md`.
+- Closure: Passed (round 1 `VERDICT: PASS`, 4 Lows), 2026-12-31. L4 folded (coordinator exception to rule 6); L1-L3 in
+  follow-up `p0f-67-faster-card-cycle.m13-reach-docs-and-warn`. Factory script card, knowledge-repo: no app merge.
 
 ## Handoff log
 
@@ -95,3 +128,5 @@ code file at the rev, not only from test/ and tests/; the output stays the runna
   support.ts; or through the running app": it now also goes through app source files (Low, for the reviewer to file).
   claim.sh's WARN of tests outside a card's modules reads the same function, so it now names more tests. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded; L4 folded tests first (`0a7e4320`, `63b9aa22`);
+  L1-L3 filed as `p0f-67-faster-card-cycle.m13-reach-docs-and-warn`; closing to done/.
