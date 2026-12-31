@@ -61,15 +61,15 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 
 ## Acceptance criteria
 
-- [ ] AC1 — A real-Typst test reads each labelled row's text runs in page order (by baseline, then x) and asserts that every label
+- [x] AC1 — A real-Typst test reads each labelled row's text runs in page order (by baseline, then x) and asserts that every label
   comes immediately before its own cell's text, and that the label is its own column's name: for the reviewer's three two-dose
   tables (English and both Hindi), every row. It fails under the reproduction's T1 and T2 and passes on the code as it is.
-- [ ] AC2 — The class: every place a label is set against a cell (the layout data `labels[k]` for cell `k`, and Typst's
+- [x] AC2 — The class: every place a label is set against a cell (the layout data `labels[k]` for cell `k`, and Typst's
   `numbered-line`) is pinned by a test on the page, not only in the data; the card states which tests and what each mutant gave.
-- [ ] AC3 — Low 2: the two comments that say a labelled line costs one line of the row say what was measured (a labelled English
+- [x] AC3 — Low 2: the two comments that say a labelled line costs one line of the row say what was measured (a labelled English
   row can take two lines; a part over its room is reported).
-- [ ] AC4 — Low 3: `shownName` strips a trailing `.` and the visarga `ः` as well as the colon, so `Dose.` is labelled `Dose:` and
-  `टिप्पणीः` in the note column prints bare as a usual name. A test fails on the code as it is.
+- [x] AC4 — Low 3: `shownName` strips a trailing `.` and the visarga `ः` as well as the colon, so a non-usual `Child.` is labelled `Child:`
+  (not `Child.:`), and `Dose.` in the dose column and `टिप्पणीः` in the note column print bare as usual names. A test fails on the code as it is.
 
 ## Files to load
 
@@ -86,7 +86,74 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: Implementation card and Chain card) on 2026-12-31, 0 items fixed.
+- **Commits:** tests first 31421d8 (the page-order test, and the Low 3 layout test, which failed on the code as it was), fix bc6f68c (Low 3 in `shownName`, Low 2 comments). `book.typ` is unchanged: the page was already right, only its test was missing. The card's own diff (`94b2edb..bc6f68c`): 3 files, `src/modules/layout/templates/case.ts`, `test/render-case.test.ts`, `test/layout-case.test.ts`, +55 −5.
+- **AC1, the High:** `test/render-case.test.ts:519` (real Typst 0.15.1, fonts typst-verify plus links to Georgia, Kohinoor, Devanagari Sangam MN) reads each row of the reviewer's three tables (English, two Hindi) in page order, by baseline then x, joining neighbouring runs of one kind (label 8.5 pt, dose in the bold face, other text) with white space dropped, and asserts the row reads exactly: number and drug, label 1, dose cell, label 2, third cell. So each label is immediately followed by its own column's cell, and is its own column's name.
+- **Mutants of `book.typ` `numbered-line`, real Typst, the `f1` render-case tests** (run at 861b009; each file restored after): T1 label after its cell: the new test fails (the two `f1 H1` tests pass, as the reviewer found). T2 `labels.at(2 - k)`: the new test fails (`f1 H1` pass). T3 `labels.at(calc.rem(k + 1, 3))`: the new test fails (`f1 H1` pass). T4 label not drawn: the new test and `f1 H1` (466) fail. Unmutated: all pass.
+- **AC2, the class:** a label is set against a cell in two places. The layout data, `labels[k]` for cell `k` (`templates/case.ts`), is pinned in the data by `test/layout-case.test.ts:361`, `:391` (round 1) and, through the page, by `render-case:519`; mutant "labels reversed in layout" fails 3 layout-case tests. Typst's `numbered-line` is pinned on the page by `render-case:519` (T1-T4 above). The general set prints no numbered labelled line (What to do is a list), so there is no other place.
+- **AC3, Low 2:** the comments at `templates/case.ts` (the `table` case) and `render-case.test.ts` (the `f1 H1` section) now say a labelled row can wrap (an English two-dose row measured two lines) and a part over its five lines is reported. Comments only.
+- **AC4, Low 3:** `shownName` strips a trailing run of white space, colons, full stops and the visarga (U+0903). `test/layout-case.test.ts:413`: `Dose.` (dose column) and `खुराकः` / `टिप्पणीः` print bare; `Child.` gets `Child:`; `बड़ों के लिएः` and `बच्चों के लिए :` get one colon; `Adult dose.:` gets `Adult dose:`. Mutants: full stop kept, visarga kept, colon kept: each fails it. **Residual:** a Hindi column name whose last letter is a real visarga (`प्रातः`, morning) is labelled without it (`प्रात:`), still readable; the coordinator's scope asked for the visarga to go.
+- **Real Typst, the case files:** at bc6f68c, `render-case`, `layout-case`, `render`, `layout`, `writer-case`: 225 tests, 225 pass, 0 skipped. After the origin/master merge (861b009, e4e991c: book schema 2.0, clean): `render-case`, `layout-case`, `writer-case`, `book-schema-2`: 122/122, 0 skipped. `npx tsc --noEmit` clean.
+- **pre-review's 10 FAIL (a) lines and its AC table's `book-schema-2` rows are the origin/master merge e4e991c**, not this card (book-model, `writer/schemas.ts`, pg helpers and their tests): pre-review diffs against the chain's tip 94b2edb. Its REVIEW line, full (effort high), "814 changed source lines", counts that merge too; its check (c) named main's commits, and this card's own order is 31421d8 (tests) before bc6f68c. Every test file it ran passed.
+- **Full suite (CI):** https://github.com/kindimelokids/ebook-app/actions/runs/52882216227 — Success on `861b009` (tsc, npm test, build).
+- **Chain:** `chain.sh --check-base` exit 0 at 861b009; `chain.sh --may-merge` exit 0 (no other chain card open), so this card merges the chain after its PASS. Not on any `tests/PENDING` line.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page at `861b009` (base `94b2edb`), 2026-12-31: FAIL, 10 problem(s). Review tier: full (effort high): 814 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 23 file(s), 23 pass, 0 fail: `test/book-schema-2.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/pg-shared.test.ts` pass, `test/render-case.test.ts` pass, `test/render.test.ts` pass, `test/schema-check.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/render-case.test.ts:519` real engine, f1.f1 AC1: read in order, each row is number and drug, then each label immediately followed by its own column's cell (pass, 31421d8); fails under T1, T2, T3, T4 | yes |
+  | AC2 | `test/render-case.test.ts:519` (Typst `numbered-line`, T1-T4) and `test/layout-case.test.ts:361`, `:391` (layout `labels[k]`; mutant labels reversed: 3 fail) | yes |
+  | AC3 | comments at `src/modules/layout/templates/case.ts` (the `table` case) and `test/render-case.test.ts` (`f1 H1` section), bc6f68c; measured by `render-case:466` (en rows 2, 1, 2 lines) | yes |
+  | AC4 | `test/layout-case.test.ts:413` f1.f1 AC4 (Low 3) (pass at bc6f68c, failed at 31421d8; mutants full stop / visarga / colon kept each fail it) | yes |
+
+  ```
+  pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page: origin/card/p6-f05-04-lay-out-case-book.f1-case-table-shape...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page
+  FAIL (a) src/modules/book-model/README.md is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/book-model/book-schema.json is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/book-model/index.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/book-model/types.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/writer/schemas.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/book-schema-2.test.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/fixtures/writer-schemas-1.1.json is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/helpers/pg.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/pg-shared.test.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/schema-check.test.ts is not under any of the card's modules (modules: src/modules/layout/templates/case.ts src/modules/render/adapters/typst/book.typ test/render-case.test.ts test/layout-case.test.ts test/helpers/case-book.ts)
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (05d9710) precedes the first commit that touches src/ (8498214)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 23 test file(s) are this card's: test/book-schema-2.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/layout-case.test.ts test/layout.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/pg-shared.test.ts test/render-case.test.ts test/render.test.ts test/schema-check.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/book-schema-2.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/pg-shared.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/schema-check.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  REVIEW full (effort high): 814 changed source lines, over 200
+  FAIL pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page: 10 problem(s)
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -99,3 +166,5 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-04-lay-out-case-book.f1-case-table-shape round 2 (depth 2).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filled in: the High verbatim, the two Lows by coordinator exception to rule 6 (2026-12-31); `modules:` narrowed to the files the fix and its tests touch.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `861b009`: FAIL, 10 problem(s); the card's tests 23 pass, 0 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch made at the tip origin/card/p6-f05-04-lay-out-case-book.f1-case-table-shape (94b2edb); tests first 31421d8, fix bc6f68c, origin/master e4e991c merged at 861b009 (clean). CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52882216227. T1-T4 each fail the new page-order test. Released to review.
