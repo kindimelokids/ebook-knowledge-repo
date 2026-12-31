@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: B
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 repo: ebook-app
@@ -14,9 +14,9 @@ parent: p6-f03-15-library-being-made
 depth: 1
 source: review of p6-f03-15-library-being-made round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T11:08:52+0530
+branch: card/p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts
 ---
 
 # p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts — fix surviving finding: iso-times-and-loose-asserts
@@ -107,3 +107,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: created by split.sh from p6-f03-15-library-being-made round 2 (depth 1).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
