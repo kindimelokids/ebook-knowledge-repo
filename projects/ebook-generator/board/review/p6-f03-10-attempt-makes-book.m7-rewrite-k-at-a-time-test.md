@@ -4,7 +4,7 @@ title: "Test that a fit change's and a check round's rewrites run exactly k at a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T07:48:04+0530
 branch: card/p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test — Test that rewrites run exactly k at a time
@@ -111,3 +113,4 @@ Test-only: no change under `src/`.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `72f5119`: OK, all checks passed; the card's tests 15 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: two tests in a new m7 section of `test/generation.test.ts` (`rewritesHeld(k)`: `held(() => 30, k)` on the rewrites after the first, the first let through as it is written alone). A fit change at k = 3 (7 chapters: 1 + 2 runs of 3) and a check round at k = 4 (9 chapters: 1 + 2 runs of 4), so every held run is a full k and the gate never waits out its 2 s on the real code; each asserts `most.part` and the spans' `atOnce` equal k. Failing-first is shown by the mutant (the card is test-only, the code is already right): under `runsOf(2, parts` both fail, 2 at once, each about 8 s as the gate waits out its 2 s per run. Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52885589394, Success on `72f5119`. Released to review/.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
