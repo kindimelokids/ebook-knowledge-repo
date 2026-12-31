@@ -105,7 +105,24 @@ Test-only: no change under `src/`.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/generation.test.ts:1431 and :1445 (m7 AC1 tests) | The tests do not tell `runsOf(k+1, …)` or `atMost(k+1, …)` from `runsOf(k, …)`. | Both mutants still pass, 2/2. They are equivalent mutants. `atMost(k, run)` still caps the writes at k at once, and the run size only changes which chapters are asked for words together. The tests check "k at once", not run membership, so this is not a defect in them. |
+
+Notes:
+- Light tier fits: test-only, 48 added lines.
+- Unmutated: both m7 AC1 tests pass, 6 runs, no flake (k=3 ~2.7 s, k=4 ~0.18 s).
+- Mutants: runsOf(2) both fail; atMost(1) both fail; runsOf(k+1) and atMost(k+1) pass (finding 1, equivalent).
+- "First rewrite is unheld" matches attempt.ts writeAgain; spans counts 6 and 8 confirm.
+- Flake risk low: a 2 s event-loop stall would fail loudly, not pass silently.
+````
+
+Low 1: no action. The reviewer judged both mutants equivalent, not a test defect (coordinator 2026-12-31).
 
 ## Handoff log
 
