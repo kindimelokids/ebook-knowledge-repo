@@ -4,7 +4,7 @@ title: "A module entry with [ or ] (a Next.js dynamic route) can be listed, clai
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/pre-review.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules.m1-gathered]
 milestone: side
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-31T07:02:18+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules — Dynamic-route paths in `modules:`
@@ -89,3 +91,4 @@ Failing first: on e9fc9a9a (checks only) the `65` block aborts at its first clai
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: gathered from round 1 (PASS) of `p0f-65-claim-prefix-aware-modules.m1-gathered`: Mediums 1 and 2, in one card at the coordinator's direction.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: checks e9fc9a9a, loops 488971ea, `fm_list` 064aac1f (loops before `fm_list`, as the Goal asks). Also fixed, as the same defect on the path a dynamic route now takes: pre-review.sh's (t) loop and its `app_tests_reaching` call, and the `ls-tree` inside `app_tests_reaching` (git's `ls-tree` reads `[id]` literally; only the shell globbed it). Residual risk, out of scope here: `claim.sh` `scope_warnings` (`claim.sh:35`, `:47`, `:49`) still expands `$mods` unquoted, so a code card listing `src/app/orders/[orderId]` claimed from a folder that holds `src/app/orders/o` can get a wrong or missing WARN; the claim decision is not affected. That needs a card that declares `factory/scripts/claim.sh`.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
