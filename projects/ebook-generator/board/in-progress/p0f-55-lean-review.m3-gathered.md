@@ -4,7 +4,7 @@ title: "Lean review m3: router and orchestrator on the Phase 1-5 test, fold_refu
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [AGENTS.md, factory/agents/orchestrator.md, factory/scripts/split.sh, factory/standards/review-loop.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/agents/planner.md, factory/skills/plan-feature/SKILL.md, factory/standards/claim-protocol.md, factory/scripts/tests/fold-scope.sh]
 depends_on: [p0f-55-lean-review.m2-gathered]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Medium
 source: review of p0f-55-lean-review.m2-gathered round 1, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-999d211c
+claimed_at: 2026-12-31T08:42:28+0530
+branch: 
 ---
 
 # p0f-55-lean-review.m3-gathered — Lean review m3: the Mediums and Lows of m2-gathered round 1
@@ -91,3 +91,4 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from `p0f-55-lean-review.m2-gathered` round 1 findings 1-4 and the author's
   `claim-protocol.md:115` gap (coordinator brief: agent implementer, reviewer-code, milestone side; AC2's direction owner-delegated).
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
