@@ -131,7 +131,24 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:262-273 (`STARTERS`), :294-299 | The closed starter list is narrow. After a single capital letter, St, Jr, Sr or a dotted abbreviation, any next word outside the list (a name, "Everyone", "Mom", "Yum") reads as a name the abbreviation introduces, so the sentence is not ended. The error is always an undercount. An undercount never refuses a valid page. It can let an over-long page through, but only when the page really has 4 or more sentences and the count drops to 3 or fewer. The card accepts this one case in its own comment ("the letter A. Pip ran."). | "Pip lives on Elm St. Pip likes it. Bo too. Cat too." has 4 sentences and counts 3, so it is accepted. "Pip ate Vitamin C. Yum! Pip grew. Pip ran." has 4 and counts 3. "Pip got up at 7 a.m. Everyone cheered. Bo ate. Cat ran." has 4 and counts 3. "Pip said A. Bo said B. Cat said C." has 3 and counts 1, which is harmless. The validator's sentence check (feature-04 AC14) would catch these later. |
+| 2 | Low | test/writer-picture.test.ts; checks.ts:269-273 | Several mutants survive the card's tests. Removing "dr" or "mrs" from `TITLES` leaves 0 failures. Dropping `next[2] === '.' &&` from the initial check leaves 0 failures. Removing any starter other than "it" or "he" leaves 0 failures. The behaviour is correct today. Nothing pins "Dr." or "Mrs." in the changed code. | If a later edit drops "dr" from `TITLES`, "Pip met Dr. Owl. Owl waved." counts 3 instead of 2 and every suite stays green. |
+| 3 | Low | checks.ts:272 | Hindi titles other than "डॉ" are not in `TITLES`. This is not in the card's scope. | In a Deva book, "श्री. राम आए। वह हँसे।" counts 3 for 2 sentences, so the page is refused. |
+
+Notes:
+- Light tier; writer-picture.test.ts 42/42 at 26e495a.
+- ~36 realistic English and Hindi pages: no new English overcount; misses are undercounts after an ambiguous abbreviation (finding 1); the only overcount is the out-of-scope Hindi title (finding 3).
+- ~80 mutants; survivors listed in finding 2.
+````
+
+- Round 1 follow-up: L2 folded (tests only, commit after `26e495a`: "Dr.", "Mrs.", the next-initial `.` guard and every starter pinned; mutants drop-dr, drop-mrs, drop-next-stop-guard and drop-the/with/some/who/yes/soon each fail 1 test). M1 and L3 filed as `p6-f05-05-write-picture-book.m1-sentence-counter-edges.m1-undercount-and-hindi-titles`.
 
 ## Handoff log
 
