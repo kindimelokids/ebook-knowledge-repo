@@ -4,7 +4,7 @@ title: "A module entry with [ or ] (a Next.js dynamic route) can be listed, clai
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/pre-review.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules.m1-gathered]
 milestone: side
@@ -110,3 +110,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: checks e9fc9a9a, loops 488971ea, `fm_list` 064aac1f (loops before `fm_list`, as the Goal asks). Also fixed, as the same defect on the path a dynamic route now takes: pre-review.sh's (t) loop and its `app_tests_reaching` call, and the `ls-tree` inside `app_tests_reaching` (git's `ls-tree` reads `[id]` literally; only the shell globbed it). Residual risk, out of scope here: `claim.sh` `scope_warnings` (`claim.sh:35`, `:47`, `:49`) still expands `$mods` unquoted, so a code card listing `src/app/orders/[orderId]` claimed from a folder that holds `src/app/orders/o` can get a wrong or missing WARN; the claim decision is not affected. That needs a card that declares `factory/scripts/claim.sh`.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
 - 2026-12-31 coordinator: round 1 PASS recorded; M1 + L2 -> follow-up card; closed by the coordinator (knowledge-repo script card, no app merge).
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; 1 follow-up
