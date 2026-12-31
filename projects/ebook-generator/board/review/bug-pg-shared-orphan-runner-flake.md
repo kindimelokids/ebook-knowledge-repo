@@ -4,7 +4,7 @@ title: "Shared test Postgres: the test 'High 1: a file whose runner was SIGKILLe
 phase: 8
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: Low
 modules: [ebook-app/test/pg-shared.test.ts, ebook-app/test/helpers/pg.ts]
 depends_on: []
@@ -16,6 +16,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T05:18:05+0530
 branch: card/bug-pg-shared-orphan-runner-flake
+review_round: 1
+review_lines: 1
 ---
 
 # bug-pg-shared-orphan-runner-flake — `High 1` of `pg-shared.test.ts` times out under load
@@ -189,3 +191,4 @@ until it is reaped; it then stops and cleans up as before.
   waited; meanwhile the orphan's unhandled `EPIPE` on its stdout to the dead runner ended it before it answered. Fixed in
   `pg.ts` (`runnerGone`: the file's parent is no longer its runner); staged by `HOLDER`, which keeps the runner a zombie.
   App branch `card/bug-pg-shared-orphan-runner-flake` at `049b76e`; CI Success run 52867492902. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
