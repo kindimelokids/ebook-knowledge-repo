@@ -124,6 +124,11 @@ Notes:
 
 Low 1: no action. The reviewer judged both mutants equivalent, not a test defect (coordinator 2026-12-31).
 
+- Closure: Passed (round 1 `VERDICT: PASS`, Low 1 no action), 2026-12-31. Merged by `merge-card.sh` as `2984c20` on the app's master
+  (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52893897487
+  on the merge commit, and run https://github.com/kindimelokids/ebook-app/actions/runs/52892620849 on the branch head `71a4b1d`; the narrow
+  suite was `test/generation-rewrite.test.ts`, 23 pass, 0 fail).
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from `p6-f03-10-attempt-makes-book.m3-parallel-writes` round 2 (PASS with 1 Medium) on the coordinator's instruction. Not claimed.
@@ -131,3 +136,4 @@ Low 1: no action. The reviewer judged both mutants equivalent, not a test defect
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `72f5119`: OK, all checks passed; the card's tests 15 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: two tests in a new m7 section of `test/generation.test.ts` (`rewritesHeld(k)`: `held(() => 30, k)` on the rewrites after the first, the first let through as it is written alone). A fit change at k = 3 (7 chapters: 1 + 2 runs of 3) and a check round at k = 4 (9 chapters: 1 + 2 runs of 4), so every held run is a full k and the gate never waits out its 2 s on the real code; each asserts `most.part` and the spans' `atOnce` equal k. Failing-first is shown by the mutant (the card is test-only, the code is already right): under `runsOf(2, parts` both fail, 2 at once, each about 8 s as the gate waits out its 2 s per run. Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52885589394, Success on `72f5119`. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: merged as `2984c20` (merge commit CI run 52893897487 Success; a first merge-card.sh attempt refused, master had moved, so origin/master was merged into the branch again and its head `71a4b1d` passed CI run 52892620849); closed done.
