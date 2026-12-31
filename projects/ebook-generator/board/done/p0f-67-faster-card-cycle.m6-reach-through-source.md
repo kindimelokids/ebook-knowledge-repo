@@ -4,7 +4,7 @@ title: "app_tests_reaching follows imports through app source files, so a test t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/tests/pre-review.sh]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -130,3 +130,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded; L4 folded tests first (`0a7e4320`, `63b9aa22`);
   L1-L3 filed as `p0f-67-faster-card-cycle.m13-reach-docs-and-warn`; closing to done/.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; L4 folded; 1 follow-up
