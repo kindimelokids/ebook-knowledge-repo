@@ -122,7 +122,26 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/orders/order-words.ts:20 (`CHECKS`) | `counts` is not in `CHECKS`, so when an attempt fails on it the user is told the check was "other" (`order.check.other`). The file is in `orders`, which this card did not declare, so the fix belongs in a follow-up card: add `counts` to `CHECKS` and add the f02/f03 catalogue words. | No user sees this today. `writer/schemas.ts:74-75` still requires exactly 5 MCQs and 3 QnA, so a generated book never fails `counts`. Once edits or the put-back loosen the writer, an order that fails every attempt on `counts` shows "a check failed: other" rather than the check's real name. The fallback is graceful: nothing crashes and nothing is lost. |
+| 2 | Medium | src/modules/validator/index.ts:90 | The new failure names Let's talk and play as the string `'letsTalkAndPlay'`. That is a third name for the same part. `book-model` and `writer` use `StoryRef {kind: 'lets-talk-and-play'}` (types.ts:67, writer/index.ts:338). The `schema` check's `partOf` names a problem in the same place `'body'` (index.ts:38-43). AC2, which only asks for "naming Let's talk and play", is met. A string is also the safe choice for now: `generation/run.ts` `isPart` would send any object to `writer.writePart` as a `PartRef`. | No failure today, because `generation` does not make picture books yet. Once `p6-f05-09` routes picture books through `freeVerdict`, a `counts` failure on `'letsTalkAndPlay'` is not treated as a part. It becomes the attempt's final failure instead of rewriting Let's talk and play, and the `schema` check names the same place `'body'`. Whoever picks a single name for it in the picture-book card should change both checks. |
+
+Notes:
+- Light tier matches pre-review (42 source lines). validator + book-schema-2 tests 100 pass; pending-rule 0; chain.sh 3 (not a chain card).
+- Counts right for now: 5/3 is AC32's floor and the writer still asks for exactly 5 and 3; picture book Let's talk and play keeps 5/3 permanently (feature-05 AC19).
+- Curriculum skip right: per-book counts belong to the practice validator card; no curriculum books are written today.
+- No wrongful failures: every book-schema.json sample passes; CI full suite green; a chapter counts failure is a PartRef, so freeVerdict rewrites the chapter.
+- Mutants: 10 of 11 killed; `!== true` -> `=== false` survives but is equivalent on valid input.
+````
+
+  Follow-ups: finding 1 → `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m1-counts-reason-words`; finding 2 →
+  `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name`.
 
 ## Handoff log
 
