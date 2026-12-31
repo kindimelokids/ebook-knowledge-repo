@@ -4,7 +4,7 @@ title: "Case tables: a real-Typst test pins each label immediately before its ow
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout/templates/case.ts, ebook-app/src/modules/render/adapters/typst/book.typ, ebook-app/test/render-case.test.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -14,9 +14,9 @@ parent: p6-f05-04-lay-out-case-book.f1-case-table-shape
 depth: 2
 source: review of p6-f05-04-lay-out-case-book.f1-case-table-shape round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2026-12-31T07:13:38+0530
+branch: card/p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page
 ---
 
 # p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page — Case tables: each label pinned before its own cell on the page
@@ -98,3 +98,4 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-04-lay-out-case-book.f1-case-table-shape round 2 (depth 2).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filled in: the High verbatim, the two Lows by coordinator exception to rule 6 (2026-12-31); `modules:` narrowed to the files the fix and its tests touch.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
