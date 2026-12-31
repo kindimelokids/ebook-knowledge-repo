@@ -33,8 +33,9 @@ One feature file = one planning session. Do not plan two features at once.
 2. List the **behaviours** in the feature's acceptance criteria. One behaviour is
    one candidate card.
 3. **Account for every known-issues entry** step 1 loaded (the rule's step 4 names every
-   list found and what was loaded of it). Each becomes exactly one of: an acceptance criterion of a named code card; a spec
-   edit this planning card makes to the feature file, listed in the plan; or a dropped
+   list found and what was loaded of it). Each becomes exactly one of: an acceptance criterion of a named code card; an
+   edit this planning card makes to the document the list is about (a spec or feature file;
+   the gate packet, for the plans list), listed in the plan; or a dropped
    entry with a one-line reason in the plan. None is left unrecorded.
 4. For each behaviour, name the **modules** it touches, using the module map. If
    a behaviour touches a module that does not exist yet, that module's creation

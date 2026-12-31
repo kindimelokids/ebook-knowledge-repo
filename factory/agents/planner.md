@@ -38,8 +38,12 @@ Follow `factory/skills/plan-feature/SKILL.md`:
 
 1. List the behaviours from the feature's acceptance criteria.
 2. Name every known-issues list found and what was loaded of it, then account for every
-   entry loaded ([§Finding every list](../standards/review-loop.md#finding-every-list)): each becomes a code card's acceptance criterion, a spec edit this planning card makes,
-   or a dropped entry with a one-line reason, all recorded in the plan.
+   entry loaded ([§Finding every list](../standards/review-loop.md#finding-every-list)): each becomes a code card's acceptance criterion, an edit this planning card makes to the
+   document the list is about (a spec or feature file; the gate packet, for the plans list),
+   or a dropped entry with a one-line reason, all recorded in the plan. A Phase 1-5 card run
+   late still files its Mediums and Lows in its list, not as cards: whoever plans milestone F
+   loads the lists of its deferred phase 4 prototypes (`p4-07-vercel-pdf`, `p4-09-image-consistency`)
+   in full (owner-delegated 2026-12-30: recommended option).
 3. Map each behaviour to the modules it touches, from the module map.
 4. Order into phases — a dependency exists only when a behaviour cannot be
    **tested** without another.
@@ -55,7 +59,8 @@ Follow `factory/skills/plan-feature/SKILL.md`:
 ## Output
 
 - `projects/<project>/plans/plan-feature-NN.md` — the phase table + exclusivity map +
-  the known-issues accounting (entry → card criterion, spec edit, or dropped with a reason)
+  the known-issues accounting (entry → card criterion, an edit to the document the list is
+  about, or dropped with a reason)
 - `projects/<project>/board/todo/<card-id>.md` — one per card
 
 ## Drift

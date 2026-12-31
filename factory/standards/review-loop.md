@@ -246,8 +246,8 @@ Where a Medium or Low finding goes depends on the kind of card it was found on (
 `p0f-55-lean-review`):
 
 - **A product document card** files **no card**: a Phase 1-5 card whose gate ([which gate applies](definition-of-done.md#which-gate-applies))
-  is Research, Spec / feature file, Design, Architecture, Plan or Prototype (from Phase 6 on, once code is planned,
-  a prototype or an investigation card for a bug is any other card). The finding goes, word for word with its
+  is Research, Spec / feature file, Design, Architecture, Plan or Prototype (a Phase 6-8 prototype or
+  investigation card for a bug is any other card; a Phase 1-5 one run late, after code is planned, is still this kind). The finding goes, word for word with its
   severity and `Source: review of <card-id> round <n>`, into `known-issues-<name>.md` in the reviewed document's
   directory (a prototype's: `prototypes/<slug>/`, beside its README); `<name>` is the feature (`f01` to `f12`), the
   module, the prototype's slug, or `spec`, `research`, `design` or `architecture` when it spans several. INDEX first, ≤300 lines; a full one goes on in `known-issues-<name>-part2.md`.

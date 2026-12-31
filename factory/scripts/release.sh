@@ -39,27 +39,34 @@
 #   todo -> done   the cards' content now lives in the named known-issues-*.md, which
 #                  must exist and hold each id. Unclaimed product document cards only
 #                  (phase 1-5): never a code card, a factory card (phase 0, or a module
-#                  in factory/, AGENTS.md or CLAUDE.md) or a phase 6-8 card, whose
-#                  follow-ups stay cards (standards/review-loop.md, Follow-up cards). One
-#                  commit and one push for all the ids; any refusal moves none.
+#                  in factory/, .claude/, AGENTS.md or CLAUDE.md) or any card whose phase:
+#                  is not 1-5 (6-8, missing or unfilled), whose follow-ups stay cards
+#                  (standards/review-loop.md, Follow-up cards). One commit and one push
+#                  for all the ids; any refusal moves none.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 # fold_refusal <card-file>: why a card may not be folded, or nothing. Only a product
-# document card's follow-up is folded (review-loop.md, Follow-up cards). A card with no
-# numeric phase is judged by its repo and modules alone.
+# document card's follow-up is folded (review-loop.md, Follow-up cards): phase 1-5, read
+# without its quotes or a CR, and no factory module, each read as module_tidy writes it,
+# with no leading "/".
 fold_refusal() {
   local f="$1" phase m mods
   ! is_code_card "$f" || { echo "it changes the app repo; code is never folded into a list"; return; }
   mods="$(fm_list "$f" modules)" || { echo "its 'modules' list cannot be read whole, so it may be a factory card"; return; }
-  phase="$(fm_get "$f" phase)"
+  phase="$(fm_get "$f" phase)"; phase="${phase%$'\r'}"
+  case "$phase" in \"*\"|\'*\') phase="${phase:1:${#phase}-2}" ;; esac
   [ "$phase" != 0 ] || { echo "it is a factory card (phase 0); its follow-up stays a card"; return; }
   while IFS= read -r m; do
-    m="${m#./}"; while [ "${m%/}" != "$m" ]; do m="${m%/}"; done
-    case "$m" in factory|factory/*|AGENTS.md|CLAUDE.md)
+    module_tidy m; while [ "${m#/}" != "$m" ]; do m="${m#/}"; done   # ".//factory" tidies to "/factory"
+    case "$m" in factory|factory/*|.claude|.claude/*|AGENTS.md|CLAUDE.md)
       echo "it is a factory card (module '$m'); its follow-up stays a card"; return ;; esac
   done <<< "$mods"
-  case "$phase" in 6|7|8) echo "it is a phase $phase card (code, end-to-end, operations or investigation); its follow-up stays a card" ;; esac
+  case "$phase" in
+    [1-5]) ;;
+    6|7|8) echo "it is a phase $phase card (code, end-to-end, operations or investigation); its follow-up stays a card" ;;
+    *) echo "its phase is '${phase:-none}', not 1-5, so it is no product document card; its follow-up stays a card" ;;
+  esac
 }
 
 # --- folded: todo/ -> done/ for a card whose content is in a known-issues list ------

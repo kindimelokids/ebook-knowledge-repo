@@ -71,8 +71,8 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   say "     definition-of-done.md, Which gate applies"
   [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
   say "  $((i+1)). record any Medium/Low findings: the known-issues list on a product document card"
-  say "     (gate Research, Spec, Design, Architecture, Plan, or Prototype before its code is planned),"
-  say "     cards in todo/ on any other, a factory document card included (standards/review-loop.md,"
+  say "     (a Phase 1-5 card, gate Research, Spec, Design, Architecture, Plan, or Prototype),"
+  say "     cards in todo/ on any other, Phase 6 on and a factory document card included (standards/review-loop.md,"
   say "     Follow-up cards)"
   say "  $((i+2)). finish this card by factory/standards/definition-of-done.md: untick what the"
   say "     finding breaks, with the new card's id beside it. Then commit and push"

@@ -33,9 +33,9 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 4. **Every document opens with a priority-sorted INDEX**, and stays ≤300 lines.
 5. **No claim without a source URL**, or it is tagged `UNVERIFIED`.
 6. **Max 2 review rounds per card, and a review never parks work.** Fix only
-   Critical/High; Medium/Low on a product document (research, spec, design, ADR or
-   architecture, plan, prototype) go into its feature's or module's `known-issues-*.md`;
-   on any other card (code, a factory script or document) they become new cards
+   Critical/High; Medium/Low on a Phase 1-5 product document (research, spec, design, ADR
+   or architecture, plan, prototype) go into its feature's or module's `known-issues-*.md`;
+   on any other card (code, any card from Phase 6 on, a factory script or document) they become new cards
    (`review-loop.md` §Follow-up cards). A Critical/High surviving round 2 **splits** into
    its own card with a fresh loop (`split.sh`), and at the decomposition limit is accepted
    and recorded. `blocked/` is for external dependencies only.
