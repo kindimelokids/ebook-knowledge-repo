@@ -242,3 +242,16 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `94b2edb`: FAIL, 13 problem(s); the card's tests 24 pass, 1 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): round 1 fixes. Verdict pasted under Round 1. Round 1 ruling recorded (layout labels; owner-delegated 2026-12-31: recommended option). Tests first b8e09bc, fixes 41d1cff, origin/master 05f550d merged at 94b2edb; CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52877212152. 26 + 1 mutants killed. M3 and L4 folded (coordinator exception, 2026-12-31). Released to review for round 2.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 1 fixes
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| label-order-on-page | `p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
