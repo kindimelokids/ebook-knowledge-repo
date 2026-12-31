@@ -238,6 +238,21 @@ make_card todo pc-slash repo=ebook-app 'modules=[pfx/chfile/]' </dev/null
 make_card todo pc-sib   repo=ebook-app 'modules=[pfx/chfile/d.ts]' </dev/null
 make_card todo pc-under repo=ebook-app 'modules=[pfx/chslash/c.ts]' </dev/null
 make_card todo pc-odd   repo=ebook-app 'modules=[./pfx//chdir/./c.ts]' </dev/null
+# p0f-65.m2: a Next.js dynamic route in modules:, and entries that a glob would rewrite
+# when the caller stands in a folder holding a matching path ($GLOBCWD below).
+make_card todo dyn-page   'modules=[src/app/orders/[orderId]/page.tsx]' </dev/null
+make_card todo dyn-page-b 'modules=
+  - src/app/orders/[orderId]/page.tsx' </dev/null
+make_card todo dyn-orders 'modules=[src/app/orders]' </dev/null
+make_card todo dyn-oid    'modules=[src/app/orders/[orderId]]' </dev/null
+make_card todo dyn-o      'modules=[src/app/orders/o/page.tsx]' </dev/null
+make_card todo dyn-x      'modules=[src/app/orders/x/page.tsx]' </dev/null
+make_card done pcb          repo=ebook-app 'modules=[pfx/chb/[id]]' </dev/null
+make_card done pcb.f1-a     repo=ebook-app parent=pcb 'modules=[pfx/chb/[id]]' </dev/null
+make_card todo pcb.f2-b     repo=ebook-app parent=pcb 'modules=[pfx/chb/[id]]' </dev/null
+make_card todo pc-bi    repo=ebook-app 'modules=[pfx/chb/i/c.ts]' </dev/null
+make_card todo pc-bdyn  repo=ebook-app 'modules=[pfx/chb/[id]/c.ts]' </dev/null
+make_card todo pc-q     repo=ebook-app 'modules=[pfx/chdi?]' </dev/null
 # p0f-67 AC5: paths a card names that its modules: do not hold
 SCOPE_BODY='## Acceptance criteria
 
@@ -438,6 +453,106 @@ check "65.m1 AC2 ... naming the chain's open card"      says "pcd.f2-b"
 drop "$A" pc-odd
 tidied() { "$BASH" -c 'source "$1/factory/scripts/lib.sh"; p="$2"; module_tidy p; printf %s "$p"' _ "$A" "$1"; }
 check "65.m1 L5 module_tidy tidies a caller's variable named p" equal "$(tidied 'x//y/')" "x/y"
+
+# --- p0f-65.m2: a dynamic route in modules:, compared as written ----------------
+# fm_list: a path with [ and ] is one item in either list form; a list it cannot read whole is refused.
+listed() { "$BASH" -c 'source "$1/factory/scripts/lib.sh"; fm_list "$2" modules' _ "$A" "$1"; }
+unlisted() { ! listed "$1" >/dev/null; }
+fmcard() { printf -- '---\nid: fm-%s\nmodules: %s\n---\n' "$1" "$2" > "$TMP/fm-$1.md"; printf '%s' "$TMP/fm-$1.md"; }
+D='src/app/orders/[orderId]/page.tsx'; V='src/app/library/versions/[versionId]/screen.pdf/route.ts'
+check "65.m2 AC2 fm_list reads a dynamic route in a [a, b] list as one item" equal "$(listed "$(fmcard flow "[$D, src/x]")")" "$D
+src/x"
+check "65.m2 AC2 ... and alone in one"                  equal "$(listed "$(fmcard one "[$D]")")" "$D"
+check "65.m2 AC2 ... and in a '  - a' list, quoted or not" equal "$(listed "$(fmcard block "
+  - $D   # the page
+  - \"$V\"")")" "$D
+$V"
+check "65.m2 AC2 ... and an optional catch-all route"   equal "$(listed "$(fmcard catch '[src/app/[[...slug]]/page.tsx]')")" 'src/app/[[...slug]]/page.tsx'
+i=0
+for v in '[src/a], [src/b]' '[src/[id]' '[src/a, src/b' '[[src/a]]' '[src/[id]]]' '[src/a] src/b' '
+  - [src/a]' '
+  - src/[id]]' '
+  - src/[id'; do
+  i=$((i+1))
+  check "65.m2 AC2 a list that cannot be read whole is still refused: $(printf '%s' "$v" | tr '\n' ' ')" unlisted "$(fmcard "bad-$i" "$v")"
+done
+# The claims and pre-review.sh run from a folder that holds a path each entry would match as a
+# glob: pfx/di? would be pfx/dir, and src/app/orders/[orderId] would be src/app/orders/o.
+GLOBCWD="$TMP/glob-cwd"
+mkdir -p "$GLOBCWD/pfx/dir" "$GLOBCWD/pfx/chdir" "$GLOBCWD/pfx/chb/i" "$GLOBCWD/src/dir" \
+  "$GLOBCWD/src/app/orders/o" "$GLOBCWD/src/app/orders/x" || abort "glob folder"
+for p in pfx/dir/c.ts pfx/chdir/c.ts pfx/chb/i/c.ts src/app/orders/o/page.tsx src/app/orders/x/page.tsx; do : > "$GLOBCWD/$p"; done
+in_glob() { ( cd "$GLOBCWD" && "$@" ); }
+globbed() { in_glob "$BASH" -c 'w="$2"; set -- $1; [ "$1" = "$w" ]' _ "$1" "$2"; }
+check "65.m2 AC1 the folder makes pfx/di? a glob that matches pfx/dir" globbed 'pfx/di?' pfx/dir
+check "65.m2 AC1 ... and $D one that matches src/app/orders/o/page.tsx" globbed "$D" src/app/orders/o/page.tsx
+run "$A" claim pm-h-dir || abort "claim pm-h-dir"
+check "65.m2 AC1 module_holder: this card's entry with a ? is compared as written: free" in_glob run "$B" claim pm-c-glob
+drop "$B" pm-c-glob; drop "$A" pm-h-dir
+run "$A" claim pm-h-glob || abort "claim pm-h-glob"
+check "65.m2 AC1 ... and the holder's entry with a ?: free" in_glob run "$B" claim pm-c-file
+drop "$B" pm-c-file; drop "$A" pm-h-glob
+check "65.m2 AC2 a card listing a dynamic route claims when nothing in flight overlaps it" run "$A" claim dyn-page
+check "65.m2 AC2 ... the folder over it is held, exit 3" in_glob exits 3 "$B" claim dyn-orders
+check "65.m2 AC2 ... naming both entries as written"   says "needs module 'src/app/orders', which card 'dyn-page' is working on as '$D'."
+drop "$B" dyn-orders
+check "65.m2 AC2 ... the route's own folder over it is held, exit 3" in_glob exits 3 "$B" claim dyn-oid
+drop "$B" dyn-oid
+check "65.m2 AC1 ... the holder's [orderId] is no character class: o/page.tsx is free" in_glob run "$B" claim dyn-o
+drop "$B" dyn-o
+check "65.m2 AC2 ... and x/page.tsx is free"            in_glob run "$B" claim dyn-x
+drop "$B" dyn-x; drop "$A" dyn-page
+for h in dyn-o dyn-x; do
+  run "$A" claim "$h" || abort "claim $h"
+  check "65.m2 AC1 this card's [orderId] is no character class: free against $(field "$A" in-progress "$h" modules)" in_glob run "$B" claim dyn-page
+  drop "$B" dyn-page; drop "$A" "$h"
+done
+for h in dyn-orders dyn-oid; do
+  case "$h" in dyn-orders) hm=src/app/orders ;; *) hm='src/app/orders/[orderId]' ;; esac
+  run "$A" claim "$h" || abort "claim $h"
+  for c in dyn-page dyn-page-b; do
+    check "65.m2 AC2 $c is held by $hm, exit 3"          in_glob exits 3 "$B" claim "$c"
+    check "65.m2 AC2 ... naming both entries as written: $c" says "needs module '$D', which card '$h' is working on as '$hm'."
+    drop "$B" "$c"
+  done
+  drop "$A" "$h"
+done
+check "65.m2 AC1 the chain guard: this card's entry with a ? is compared as written: free" in_glob run "$A" claim pc-q
+drop "$A" pc-q
+check "65.m2 AC1 ... and a chain's [id] is no character class: free" in_glob run "$A" claim pc-bi
+drop "$A" pc-bi
+check "65.m2 AC2 a file under a chain's dynamic route is held, exit 3" in_glob exits 3 "$A" claim pc-bdyn
+check "65.m2 AC2 ... naming both entries and the chain's open card" says "card 'pc-bdyn' needs module 'pfx/chb/[id]/c.ts', which split-code chain 'pcb' holds as 'pfx/chb/[id]': its card 'pcb.f2-b' is open"
+drop "$A" pc-bdyn
+# pre-review.sh: a changed file under each entry is inside it (a), and the tests under the route,
+# naming it, or reaching it through an app file, are the card's (t).
+DSRC="$TMP/dyn-src"; DW="$TMP/dyn-w"
+mkdir -p "$DSRC/src/app/orders/[orderId]" "$DSRC/test" || abort "dyn app"
+printf 'export const p = 1;\n' > "$DSRC/src/app/orders/[orderId]/page.tsx"
+printf "test('inside', () => {});\n" > "$DSRC/src/app/orders/[orderId]/inside.test.ts"
+printf "import { p } from '../src/app/orders/[orderId]/page.tsx';\ntest('named', () => {});\n" > "$DSRC/test/named.test.ts"
+printf "export { p } from './[orderId]/page.tsx';\n" > "$DSRC/src/app/orders/list.ts"
+printf "import { p } from '../src/app/orders/list.ts';\ntest('through', () => {});\n" > "$DSRC/test/through.test.ts"
+printf "test('far', () => {});\n" > "$DSRC/test/far.test.ts"
+{ git init -q -b master "$DSRC" && git -C "$DSRC" add -A && git -C "$DSRC" commit -qm base \
+  && git clone -q --bare "$DSRC" "$TMP/dyn.git" && git clone -q "$TMP/dyn.git" "$DW" \
+  && git -C "$DW" checkout -q -b card/dyn-pr && mkdir -p "$DW/src/di?" \
+  && printf 'export const q = 1;\n' > "$DW/src/di?/a.ts" \
+  && printf 'export const p = 2;\n' > "$DW/src/app/orders/[orderId]/page.tsx" \
+  && git -C "$DW" add -A && git -C "$DW" commit -qm change; } || abort "dyn app repo"
+printf -- '---\nid: dyn-pr\nstatus: in-progress\nrepo: ebook-app\ndepends_on: []\nmodules: [src/app/orders/[orderId], src/di?]\nclaimed_by: x\nclaimed_at:\nbranch:\n---\n' \
+  > "$A/$BOARD_REL/in-progress/dyn-pr.md"
+lists() { grep '^TESTS (t) [0-9]' "$TMP/out" | grep -qF -- " $1"; }
+for where in here glob; do
+  if [ "$where" = glob ]; then in_glob run "$A" pre-review dyn-pr "$DW"; else run "$A" pre-review dyn-pr "$DW"; fi
+  check "65.m2 AC2 pre-review.sh, run from $where: the changed files are inside the card's modules" says "PASS (a)"
+  check "65.m2 AC2 ... $D is not called outside: $where" silent "FAIL (a)"
+  check "65.m2 AC1 ... a test under the route is the card's: $where" lists "src/app/orders/[orderId]/inside.test.ts"
+  check "65.m2 AC1 ... and one naming it: $where"     lists test/named.test.ts
+  check "65.m2 AC1 ... and one reaching it through an app file: $where" lists test/through.test.ts
+  check "65.m2 AC1 ... and not one that reaches neither: $where" bash -c '! grep "^TESTS (t) [0-9]" "$1" | grep -qF far.test.ts' _ "$TMP/out"
+done
+rm -f "$A/$BOARD_REL/in-progress/dyn-pr.md"
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
