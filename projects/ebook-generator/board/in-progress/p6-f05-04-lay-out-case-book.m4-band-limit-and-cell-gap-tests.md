@@ -34,10 +34,10 @@ Round 2 findings 4 and 5 of `p6-f05-04-lay-out-case-book`: two tests that kill t
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 4 (Low), verbatim: "| 4 | Low | test/render-case.test.ts (round 1 High 2 test) | The overflow test only uses a title of about 184 characters (4 long lines), so it does not pin the band's limit. | Mutant: band threshold `size.height + 30pt`. All tests pass, and a title of about 100 to 145 characters (3 lines, needed 70.55 against 51.84) would be clipped with no mark. |"
+- [x] AC1 — Finding 4 (Low), verbatim: "| 4 | Low | test/render-case.test.ts (round 1 High 2 test) | The overflow test only uses a title of about 184 characters (4 long lines), so it does not pin the band's limit. | Mutant: band threshold `size.height + 30pt`. All tests pass, and a title of about 100 to 145 characters (3 lines, needed 70.55 against 51.84) would be clipped with no mark. |"
   Done when a real-engine test renders a chapter title just past the band's two-line limit (about 100 to 145 English characters,
   3 lines of the long style) and asserts one overflow against the band's box; the mutant `size.height + 30pt` fails it.
-- [ ] AC2 — Finding 5 (Low), verbatim: "| 5 | Low | book.typ:584 (`numbered-line` cell join) | No test checks the gap between a line's cells. | Mutant `.join()` (no `h(step(theme, 1))`): every test passes, and the PDF would print "Amoxicillin500 mg…". |"
+- [x] AC2 — Finding 5 (Low), verbatim: "| 5 | Low | book.typ:584 (`numbered-line` cell join) | No test checks the gap between a line's cells. | Mutant `.join()` (no `h(step(theme, 1))`): every test passes, and the PDF would print "Amoxicillin500 mg…". |"
   Done when a real-engine test asserts a gap between a numbered line's cells (e.g. the dose run starts at least a space to the
   right of the drug run's end, or the extracted text has a space between them); the mutant `.join()` fails it.
 
@@ -56,10 +56,38 @@ Round 2 findings 4 and 5 of `p6-f05-04-lay-out-case-book`: two tests that kill t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-04-lay-out-case-book.m4-band-limit-and-cell-gap-tests at `d14d102` (base `612e258`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 2 file(s), 2 pass, 0 fail: `test/layout-case.test.ts` pass, `test/render-case.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/render-case.test.ts:423` real engine, m4 AC1: a chapter title just past the band's two lines (126 characters, three lines of the long style) is reported against the band's box (pass, d14d102) | yes |
+  | AC2 | `test/render-case.test.ts:438` real engine, m4 AC2: a numbered line's cells are a space apart: the dose starts at least a space's width after the drug's end (pass, d14d102) | yes |
+
+  ```
+  pre-review p6-f05-04-lay-out-case-book.m4-band-limit-and-cell-gap-tests: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-28/p6-f05-04-lay-out-case-book.m4-band-limit-and-cell-gap-tests
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 2 test file(s) are this card's: test/layout-case.test.ts test/render-case.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/render-case.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-04-lay-out-case-book.m4-band-limit-and-cell-gap-tests: all checks passed
+  ```
+- Mutants, run against real Typst 0.15.1 with the case theme's fonts (book.typ restored after each; `git diff` empty):
+  AC1: `needed > size.height + 30pt` in `band`: the AC1 test fails ("three lines are over the band's two: []", 0 !== 1), the AC2 test passes. Unmutated: a 126-character title gives one overflow, needed 70.55 pt against the box's 51.84 pt.
+  AC2: `.join()` in `numbered-line`: the AC2 test fails (gap -7e-15 mm against a space of 0.926 mm), the AC1 test passes.
+- Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52892753281 on `d14d102`: Success. `tsc --noEmit` clean.
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -70,3 +98,4 @@ Round 2 findings 4 and 5 of `p6-f05-04-lay-out-case-book`: two tests that kill t
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filed from `p6-f05-04-lay-out-case-book` round 2 finding(s) 4 and 5 (rule 6, code card; coordinator's instruction).
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: pre-review at `d14d102`: OK, all checks passed; the card's tests 2 pass, 0 fail; review tier light (effort medium).
