@@ -37,6 +37,7 @@ belongs to (`Lessons: 1 → class 3; 2 → class 1`), or propose a new class: a 
 would have caught it (`2 → new: "<name>": <self-check>`). It changes no severity and blocks nothing.
 The closer, recording the verdict, adds each proposed class as a new row and bumps the count of each class named,
 once per finding, in the same commit (review-lessons.md §Keeping it current). This is how a finding reaches the next author.
+
 BLOCKED = the contract is missing; name what is missing rather than inventing a standard.
 
 ## Review depth
