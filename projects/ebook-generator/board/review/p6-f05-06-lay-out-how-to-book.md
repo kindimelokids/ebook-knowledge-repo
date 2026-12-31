@@ -167,7 +167,40 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app/src/modules/layout/themes/how-to.ts:208 | Every `caps` style gets `trackingEm: 0.08`, Hindi included. That covers `partHeading`, `runningHead`, `answerKeyLabel`, the title-page author and the cover authors. Letter-spacing Devanagari breaks the headline (shirorekha). `case.ts:176` already does the same on master. | In the Hindi sample on page 5, looked at 10x, the heading "आप क्या कर पाएँगे" has gaps in the headline inside "कर" and "पाएँगे". There is no approved Hindi how-to sample to grade it against (deviation 4), so this is Medium. |
+| 2 | Medium | ebook-app/src/modules/layout/templates/how-to.ts:82-91 | Schema 2.0 `HowToBody` steps carry `workedExamples`. The validator requires them on a step that teaches a formula (feature-05-practice AC36). The template drops them without a word: this is deviation 2. No card draws worked examples for any type; the Course book drops them too. AC36 is not in this card's criteria or Files to load. | A how-to with a formula step that passes validation prints without its "Worked example". |
+| 3 | Medium | ebook-app/src/modules/render/adapters/typst/book.typ:958-966 | The chapter band has no two-line limit and no overflow mark. The style-spec says the band title is at most two lines, and the case band marks its overflow. Here the band simply grows. | A 74-character chapter title made a 6-line band, and `overflows` came back `[]`. The fit loop (`p6-f05-09`) and feature-07 AC30's warning get no signal. |
+| 4 | Low | ebook-app/src/modules/render/adapters/typst/book.typ:968-977 | The "what you will achieve" box is given a fixed height, measured before layout. When it runs past a page, its last line falls outside the tinted box. A long "what you need" list leaves empty tinted boxes across 3 pages. | Only with about 400 words, far beyond the fit rule's 30. Nothing is clipped or lost. |
+| 5 | Low | ebook-app/test/render-how-to.test.ts:107 | No test checks how the how-to's back cover is arranged. | Mutant M8 survived: drawing the how-to with the shared `back-cover` instead of `howto-back-cover` passes every how-to test. |
+| 6 | Low | card `modules:` (knowledge commit b3de707b) | The claim protocol's exit 0 row says to widen `modules:` before work starts. It was widened at 09:07, after the tests (08:55) and the implementation (09:06). It is legitimate in substance: these are the card's own test files plus the 2-line `layout-case.test.ts` change, no card in progress or review declares them, and pre-review check (a) passes. | No overlap happened. It is a process-order note only. |
+| 7 | Low | ebook-app/src/modules/languages/catalogue/f05/hi.ts (`howto.note.checklist`) | "जो-जो आप अब कर सकते हैं, उस पर निशान लगाएँ।" pairs the plural "जो-जो" with the singular "उस पर". | It reads slightly off; "उन पर" is the natural form. The other 10 Hindi words read naturally. |
+
+Notes:
+- Real Typst 0.15.1: layout-how-to, render-how-to, layout, layout-case, render, render-case, languages, languages-catalogue 205/205, 0 skipped. Merged onto 7b9ad5b: tsc clean, 63/63.
+- English sample: 25 pages, chapters 5/11/17, key 23, back cover 25, matching sample-screen.pdf apart from the running head ~3 pt lower.
+- Course and case PDFs (en, hi) sha256-identical between 612e258 and 26b96de.
+- Missing pictures: no frame or caption; space closes up.
+- Hindi: 18 pages, Hindi faces, captions upright, no overflow.
+- Long step flows over pages, nothing clipped.
+- Mutants: 11 of 12 killed; M8 (back cover) survived.
+- Deviations 1, 3, 4, 5, 6 accepted; 2 is finding 2.
+````
+
+- Round 1 findings, by the coordinator's instruction of 2026-12-31 (a coordinator exception to rule 6: Mediums and Lows folded on a
+  code card): Medium 1 (the how-to half), Medium 3, Low 5 and Low 7 folded test-first (app `528772d` tests, `cdcfcd9` fix):
+  a Devanagari book's caps styles carry no `trackingEm`; the band's title is held to two lines of its style, clipped and reported
+  as `{kind: 'howto-chapter', chapter}` (render accepts the mark); the back cover's arrangement is asserted (mutant M8 now fails
+  AC1's real-engine test); the Hindi checklist note says "उन पर". Medium 2 filed as
+  `p6-f05-06-lay-out-how-to-book.m1-worked-examples-drawn`; Low 4 as `p6-f05-06-lay-out-how-to-book.m3-achieve-box-long-list`;
+  Medium 1's case half (`case.ts:176`) is already `p6-f05-04-lay-out-case-book.m1-hindi-caps-and-font-check` AC1, so a handoff
+  line there, no new card. Low 6: no action, a process-order note (`modules:` widened after the work, no overlap).
 
 ## Handoff log
 

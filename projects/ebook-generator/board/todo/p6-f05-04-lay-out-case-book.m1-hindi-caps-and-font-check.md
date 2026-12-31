@@ -80,3 +80,4 @@ books cannot be ordered before `p6-f05-11`.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filed from `p6-f05-04-lay-out-case-book` round 1 findings 3 and 5 (coordinator's instruction).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: `p6-f05-06-lay-out-how-to-book` round 1 Medium 1 names `case.ts:176` too (caps tracking on Devanagari): this card's AC1 already covers it, so no card was filed for it. Its how-to half is fixed there (`themes/how-to.ts` `stylesFor`: no `trackingEm` when the script is Deva), a pattern this card may follow.
