@@ -4,15 +4,15 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 severity: High
 modules: [factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
 milestone: side
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by: s-Prashants-MacBook-Pro-7bb55926
-claimed_at: 2026-12-31T04:21:32+0530
+claimed_by: 
+claimed_at: 
 branch: 
 ---
 
@@ -98,3 +98,4 @@ Every suite ran under /bin/bash 3.2.
   2. Recommended in the same re-cut: `factory/standards/split-code-cards.md`. Rule 5's exit table does not list exit 5 for a merge commit whose CI run failed or timed out, or exit 7 for an origin that refuses the `ci-scratch/` branch or an Actions API that does not answer.
   3. For the next session: add those lines; rerun `tests/board-scripts.sh`, `chain.sh`, `merge-card.sh` and `any-tool.sh`; tick the Pre-flight; release to review.
   4. Notes. `ebook-app/.github/README-ci.md` still says "poll every 2 minutes or more". `implementer.md` and `reviewer-code.md` now say 3 minutes. The README is in the app repo, so its line belongs to an app card (p0f-66-github-test-runners.m1-gathered owns the README). Findings 2-3 of `p0f-67-faster-card-cycle.m9-tested-and-refetch` concern the `--suite`-without-`--ci` path this card removed, so they are moot. Until this card is reviewed, every `release.sh --merge` from a checkout at `503d5891` or later goes through the CI gate (about 7-10 min per merge).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to todo/. stopped by scope discipline: the work is done and committed, but board-scripts.sh check 16 needs FACTORY_CI_TIMEOUT listed in factory/INDEX.md, which the card does not declare; re-cut notes are in the handoff log
