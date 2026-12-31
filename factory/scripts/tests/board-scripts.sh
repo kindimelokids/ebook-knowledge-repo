@@ -273,6 +273,10 @@ printf '%s\n' "$SCOPE_BODY" | make_card todo scope-in repo=ebook-app 'modules=[e
 printf '%s\n' "$SCOPE_BODY" | make_card todo scope-out repo=ebook-app 'modules=[ebook-app/src/scope2]'
 printf '%s\n' "$SCOPE_BODY" | make_card todo scope-kr repo=knowledge-repo 'modules=[factory/x.md]'
 make_card todo scope-reach repo=ebook-app 'modules=[ebook-app/src/modules/reach, ebook-app/test/reach-own.test.ts]' </dev/null
+# p0f-65.m2.m1: the scope check reads module entries as text, never as a glob.
+printf '%s\n' '## Acceptance criteria
+
+- [ ] AC1 — `src/app/orders/o/page.test.tsx` shows it.' | make_card todo scope-dyn repo=ebook-app 'modules=[ebook-app/src/app/orders/[orderId]]'
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -1990,6 +1994,32 @@ check "p0f-67 AC5 a test on main that imports a declared module: claimed, exit 0
 check "  it warns, naming that test"                    says "test/reach-user.test.ts"
 check "  not a test that modules: holds"                silent "reach-own"
 check "  not a test of a module that only starts alike" silent "reachx.test.ts"
+# p0f-65.m2.m1 AC1: the same checks from a folder holding src/app/orders/o, where [orderId] would be "o".
+DAPP="$TMP/scope-dyn-app"
+{ git init -q -b master "$DAPP" && mkdir -p "$DAPP/src/app/orders/[orderId]" "$DAPP/test/[id]" \
+  && printf 'export const p = 1;\n' > "$DAPP/src/app/orders/[orderId]/page.tsx" \
+  && printf "import { p } from '../src/app/orders/[orderId]/page.tsx';\n" > "$DAPP/test/orders-id.test.ts" \
+  && printf "import { p } from '../../src/app/orders/[orderId]/page.tsx';\n" > "$DAPP/test/[id]/r.test.ts" \
+  && git -C "$DAPP" add -A && git -C "$DAPP" commit -qm base \
+  && git clone -q --bare "$DAPP" "$TMP/scope-dyn-app.git" && git -C "$DAPP" remote add origin "$TMP/scope-dyn-app.git" \
+  && git -C "$DAPP" fetch -q origin && mkdir -p "$GLOBCWD/test/i" && : > "$GLOBCWD/test/i/r.test.ts"; } || abort "scope dyn app"
+FACTORY_APP_ROOT="$DAPP" in_glob run "$A" claim scope-dyn; rc=$?
+check "65.m2.m1 AC1 a card listing a dynamic route: claimed, exit 0" equal "$rc" 0
+check "65.m2.m1 AC1 ... [orderId] is no class: o/page.test.tsx is outside it, and named" says "src/app/orders/o/page.test.tsx (acceptance criteria)"
+check "65.m2.m1 AC1 ... the reach list is worked out for the route: a test naming it" says "test/orders-id.test.ts"
+check "65.m2.m1 AC1 ... a listed test is written as it is, [id] no class" says "    test/[id]/r.test.ts"
+check "65.m2.m1 AC1 ... and not as the path the folder would make of it" silent "test/i/r.test.ts"
+check "65.m2.m1 AC1 ... counted as two" says "2 test file(s)"
+# AC2: an empty [] or a [^ class is no dynamic route.
+i=0
+for v in 'src/[]' 'src/[^x]' 'src/a[]b' 'src/[!x]' 'src/[^x]/y.ts' 'src/[]/y.ts'; do
+  i=$((i+1))
+  check "65.m2.m1 AC2 fm_list refuses $v, in a flow list" unlisted "$(fmcard "cls-$i" "[$v]")"
+  check "65.m2.m1 AC2 ... and in a '  - a' list" unlisted "$(fmcard "cls-b$i" "
+  - $v")"
+done
+check "65.m2.m1 AC2 ... while [id] and [[...slug]] are still read" equal "$(listed "$(fmcard cls-ok '[src/[id]/a.ts, src/[[...s]]/b.ts]')")" "src/[id]/a.ts
+src/[[...s]]/b.ts"
 check "p0f-67 AC5 claim.sh documents the warning and its exit code" \
   bash -c 'sed -n "1,/^source/p" "$1" | grep -q "outside its modules" && sed -n "1,/^source/p" "$1" | grep -q "exit 0"' _ "$FACTORY_DIR/scripts/claim.sh"
 
