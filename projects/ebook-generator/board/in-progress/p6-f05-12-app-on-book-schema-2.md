@@ -184,7 +184,66 @@ of the writer's schemas.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (`withoutSchema2`'s WorksheetItem description lost an untested fallback branch, `e2aa7f4`).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-12-app-on-book-schema-2 at `e2aa7f4` (base `05f550d`), 2026-12-31: OK, all checks passed. Review tier: full (effort high): 804 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 33 file(s), 33 pass, 0 fail: `test/ai-text-metering.test.ts` pass, `test/ai-text-strict-schema.test.ts` pass, `test/ai-text.test.ts` pass, `test/book-model.test.ts` pass, `test/book-schema-2.test.ts` pass, `test/book-schema-copy.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/languages.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/render.test.ts` pass, `test/schema-check.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/book-schema-2.test.ts:78` AC1: the app copy of the book schema is schema 2.0 (pass, 604f91e) | yes |
+  | AC2 | `test/book-schema-2.test.ts:85` AC2: validate accepts every version of each of the seven samples, 1.0, 1.1 and 2.0, with its own createdAt, and changes none (pass, 604f91e); `test/book-schema-2.test.ts:97` AC2: the 2.0 sample holds every 2.0 shape validate must take: marks, assertion-reason, the four exam formats, worked examples, worksheet tasks (pass, 604f91e); `test/book-schema-2.test.ts:105` AC2: Profile admits the 2.0 sample's profile, with its curriculum, and still fits the 1.x ones (pass, 604f91e); `test/book-schema-2.test.ts:114` AC2: no code under src/ reads schemaVersion: a reader judges a document by its shapes, never by its label (pass, 604f91e); `test/book-schema-2.test.ts:122` AC2 records: validate now accepts a course chapter of 4 MCQs; 2.0 counts MCQs per book, which is the practice validator card's check (feature-04 AC8) (pass, 604f91e) | yes |
+  | AC3 | `test/book-schema-2.test.ts:131` AC3: the fixture names every schema this test calls, and nothing else (pass, 604f91e); `test/book-schema-2.test.ts:136` AC3: every export of writer/schemas.ts is called here; an unknown one fails by name (pass, 604f91e); `test/book-schema-2.test.ts:146` AC3: every writer schema, plain and strict, is exactly schema 1.1's once its descriptions are removed (pass, 604f91e); `test/book-schema-2.test.ts:154` AC3: read concretely: 5 MCQs and 3 QnA, an MCQ with no marks and no assertion-reason, a worksheet of items alone, no worked example, no exam format (pass, 604f91e); `test/book-schema-2.test.ts:171` AC3: no description left in any writer schema, plain or strict, speaks of schema 2.0's shapes (pass, 604f91e) | yes |
+  | AC4 | `test/book-schema-2.test.ts:252` AC4: in strict mode each writer part with every extra is accepted on the first call when answered in the 1.x shape, and is sent 1.1's schema (pass, 604f91e); `test/book-schema-2.test.ts:270` AC4: a course book assembled from the 1.x answers passes book-model.validate (pass, 604f91e); `test/book-schema-2.test.ts:278` AC4: in JSON mode the same 1.x answers are accepted on the first call (pass, 604f91e); `test/book-schema-2.test.ts:286` AC4: in JSON mode an MCQ with marks, a worksheet with tasks beside items, a section or step with worked examples is refused by the writer's schema and asked again (pass, 604f91e) | yes |
+  | AC5 | The existing suites pass unedited (`git diff 5349072..e2aa7f4 --stat -- test/`: only `book-schema-2.test.ts`, the fixture and `schema-check.test.ts`'s two named edits, seven samples and `'3.0'`): `writer`, `writer-case`, `writer-how-to`, `writer-picture`, `book-model`, `validator`, `layout`, `render`, `schema-check` pass in the 33-file run above. `schemas.ts:176` says "schema 2.1's optional `diagram`"; `book-model/README.md` says the app writes 1.1-shaped content on 2.0 until the practice put-back card. Test-first: check (c), `604f91e` before `8498214`. CI full suite (tsc, `npm test`, build) Success on head `e2aa7f4`: https://github.com/kindimelokids/ebook-app/actions/runs/52869230934 | yes |
+
+  ```
+  pre-review p6-f05-12-app-on-book-schema-2: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-30/p6-f05-12-app-on-book-schema-2
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (604f91e) precedes the first commit that touches src/ (8498214)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 33 test file(s) are this card's: test/ai-text-metering.test.ts test/ai-text-strict-schema.test.ts test/ai-text.test.ts test/book-model.test.ts test/book-schema-2.test.ts test/book-schema-copy.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/languages.test.ts test/layout.test.ts test/library-download-local.test.ts test/library.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/render.test.ts test/schema-check.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-pay/billing-events.test.ts tests/f02-pay/billing-invariants.test.ts tests/f02-pay/billing-pay.test.ts tests/f02-pay/jobs.test.ts tests/f02-pay/orders-pay.test.ts tests/f02-pay/worker-kill.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/ai-text-metering.test.ts
+  PASS (t) test/ai-text-strict-schema.test.ts
+  PASS (t) test/ai-text.test.ts
+  PASS (t) test/book-model.test.ts
+  PASS (t) test/book-schema-2.test.ts
+  PASS (t) test/book-schema-copy.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/schema-check.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW full (effort high): 804 changed source lines, over 200
+  OK pre-review p6-f05-12-app-on-book-schema-2: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -199,3 +258,12 @@ of the writer's schemas.
   `library/migrations/001-library.sql`. Later-milestone cards holding `writer`/`book-model` were given this id in
   their `depends_on` (§Why these dependencies).
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `e2aa7f4`: FAIL, 1 problem(s); the card's tests 32 pass, 1 fail; review tier full (effort high). The one fail was `orders-form-complete.test.ts:189`'s 100 ms timing bound ("a long count of zeros then digits") at a 1-minute load of about 25; the file passes alone (23/23) and in CI, and this card touches no `orders` code. Re-run below.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `e2aa7f4`: OK, all checks passed; the card's tests 33 pass, 0 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: implemented on `card/p6-f05-12-app-on-book-schema-2` from app master `5349072`; head
+  `e2aa7f4`. Failing first: at `604f91e` (tests and fixture only, schema 1.1) 7 tests failed (AC1, AC2's five but the `schemaVersion`
+  search, the copy test, schema-check's seven samples). With the 2.0 copy and no strip, AC3's three exact-shape tests and AC4's strict
+  and JSON-refusal tests failed (5); with `withoutSchema2` all 16 pass. The fixture was recorded by a scratch script calling every
+  export as the test's `SCHEMA_CALLS` does, at `5349072`; the test checks its keys against `SCHEMA_CALLS`. Decision 1 is as the card
+  says: the worksheet keeps `items`. CI full suite Success on `8498214` (run 52868092941) and on `e2aa7f4`:
+  https://github.com/kindimelokids/ebook-app/actions/runs/52869230934. Released to review.
