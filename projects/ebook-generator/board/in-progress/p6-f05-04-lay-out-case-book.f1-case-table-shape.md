@@ -4,7 +4,7 @@ title: "Case tables: the writer writes a Treatment table as drug / dose / note o
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -14,9 +14,9 @@ parent: p6-f05-04-lay-out-case-book
 depth: 1
 source: review of p6-f05-04-lay-out-case-book round 2, 2026-12-31
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2026-12-31T05:31:26+0530
+branch: card/p6-f05-04-lay-out-case-book.f1-case-table-shape
 ---
 
 # p6-f05-04-lay-out-case-book.f1-case-table-shape — Case tables: the writer writes a Treatment table as drug / dose / note only
@@ -109,3 +109,4 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-04-lay-out-case-book round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filled in. owner-delegated 2026-12-31: recommended option — the approved design (style-spec §Case page row 4: drug, dose in bold, short note, no header) binds the writer. `modules:` adds the writer's `prompts/case.ts`, `checks.ts` and `test/writer-case.test.ts` (coordinator's instruction); `languages/catalogue/f05` dropped (no wording changes).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
