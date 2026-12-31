@@ -4,7 +4,7 @@ title: "Lay out a how-to / guide in its theme on 6×9 in, its steps' optional pi
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-how-to.test.ts, ebook-app/test/render-how-to.test.ts, ebook-app/test/helpers/how-to-book.ts, ebook-app/test/helpers/pdf-runs.ts, ebook-app/test/layout-case.test.ts]
 depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T08:40:53+0530
 branch: card/p6-f05-06-lay-out-how-to-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-06-lay-out-how-to-book — Lay out a how-to / guide in its theme
@@ -178,3 +180,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened by the card's test files, as `p6-f05-04` did (claim-protocol.md exit 0 row): four new (`test/layout-how-to.test.ts`, `test/render-how-to.test.ts`, `test/helpers/how-to-book.ts`, `test/helpers/pdf-runs.ts`) and `test/layout-case.test.ts`, whose "refuses a type it does not lay out yet" test named the how-to and now names the picture book (2 lines). No card in flight declares any of them (two `todo/` case fix cards declare `layout-case.test.ts`, and `layout`/`render` too).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `26b96de`: OK, all checks passed; the card's tests 32 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): released to review at app `26b96de` (branch `card/p6-f05-06-lay-out-how-to-book`, CI Success run 52896910027). Deviations and residuals for the reviewer: (1) the copyright page is the shared one every type has (`©` line, title), not the sample's (title, subtitle, "All rights reserved", rights line), as the case book kept it (feature-05 §A: the front pages are shared). (2) A step's `workedExamples` are not drawn: the how-to's sample draws none, nor does the Course book. (3) The answer key's `note` is composed (shared `answerKeyOf`) but the how-to draws its two headings (`howto.answerKey.mcqs`, `.qna`) in its place, as the sample does. (4) Hindi has no approved how-to sample (plan Risk 10): its faces are the Indian-language tokens', italic off, caps not transformed; the Hindi wording of the how-to's fixed words is this card's translation. (5) `layout-case.test.ts`'s "still refuses" test now names the picture book (the how-to is laid out). (6) Small vertical offsets on the cover and title page versus the Chrome-made sample (font line metrics), within a few points.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-54179e75'. app 26b96de, CI Success run 52896910027, tier full (high)
