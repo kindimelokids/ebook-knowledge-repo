@@ -4,7 +4,7 @@ title: "Case book tests: pin the band's overflow limit and the gap between a num
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: side
@@ -120,3 +120,4 @@ Lows 1-2: no action; the reviewer judged both fail-loud, not false passes (coord
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: pre-review at `d14d102`: OK, all checks passed; the card's tests 2 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: Closure: Passed (round 1 `VERDICT: PASS`, 2 Lows, no action). Branch head `d14d102` (CI Success: https://github.com/kindimelokids/ebook-app/actions/runs/52892753281); origin/master was already in it. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci` on that run, `--suite 'npx tsc --noEmit'`) as `7b9ad5b` on the app's master after two lost races (merge commits `6751286`, `ebfa163`, each green in CI); merge-commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/52897851157. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52897851157
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: released to done/. round 1 PASS
