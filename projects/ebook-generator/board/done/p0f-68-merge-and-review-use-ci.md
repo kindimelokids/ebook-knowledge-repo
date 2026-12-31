@@ -86,8 +86,6 @@ Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and d
 - Round 1: 2026-12-31, independent `reviewer-code` agent: PASS
 
 ````
-
-- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. All six findings folded on this card (coordinator exception to rule 6, 2026-12-31), tests first in `78b8b18b` (red: 376 ok, 13 failures), fixes in `ebb0a289`: M1 the `release.sh` row of `factory/INDEX.md`; M2 `npx tsc --noEmit` as its own step in `implementer.md` and the DoD; M3 and L5 INT and TERM trapped, the wait interruptible, the CI branch deleted and the stop reported (the trap-`ci_drop` mutant now fails 2 checks); L6 a success with no run URL refused with exit 7; M4 (owner-delegated 2026-12-31: recommended option) the default pre-check adds the schema-copy check against the sibling knowledge repo, a layout or render card gets its real-Typst tests run by its reviewer, and the merge commit's run is "the full suite except the schema-copy and real-Typst tests". Knowledge-repo card: no app merge.
 VERDICT: PASS
 
 | # | Severity | File:line | Finding | Concrete failure |
@@ -107,6 +105,8 @@ Notes:
 - Q3-Q4: every named exit deletes the branch; grep JSON parsing held against tricky bodies.
 - Q5-Q6: docs agree apart from findings 1-2; the full suite still runs on the merge commit's CI, apart from finding 4.
 ````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. All six findings folded on this card (coordinator exception to rule 6, 2026-12-31), tests first in `78b8b18b` (red: 376 ok, 13 failures), fixes in `ebb0a289`: M1 the `release.sh` row of `factory/INDEX.md`; M2 `npx tsc --noEmit` as its own step in `implementer.md` and the DoD; M3 and L5 INT and TERM trapped, the wait interruptible, the CI branch deleted and the stop reported (the trap-`ci_drop` mutant now fails 2 checks); L6 a success with no run URL refused with exit 7; M4 (owner-delegated 2026-12-31: recommended option) the default pre-check adds the schema-copy check against the sibling knowledge repo, a layout or render card gets its real-Typst tests run by its reviewer, and the merge commit's run is "the full suite except the schema-copy and real-Typst tests". Knowledge-repo card: no app merge.
 
 ## Handoff log
 
