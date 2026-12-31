@@ -4,14 +4,14 @@ title: "Write the book in its book language whatever the topic's, with terms in 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-12-app-on-book-schema-2]
 milestone: D
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2026-12-31T11:23:26+0530
+branch: card/p6-f12-03-writer-keeps-the-book-language
 created: 2026-12-29
 ---
 
@@ -100,3 +100,4 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: coordinator-delegated loading edit after `p5-08-plan-f12-languages` round 2 (PASS): Files to load now names known-issues-f12 §p5-08-plan-f12-languages round 2, findings 1-7 in its whole-list row.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-01`, `p6-f05-05`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-31 planner: `depends_on` + `p6-f05-12-app-on-book-schema-2` (B), which shares `writer`/`book-model` with this card: the pair is ordered B first, not by a B card waiting on a later milestone (`plans/milestones.md` §Dependency conflicts). No criterion changed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
