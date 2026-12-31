@@ -122,9 +122,13 @@ Notes:
 - Mutants caught: ignore the setting; read it after db.connect; accept 0.
 ````
 
+- Round 1 folds (coordinator exception to rule 6, 2026-12-31): L1 folded, app commit `dc5abde`: AC1's fake AI holds each chapter and back cover at a barrier until the expected number are under way (at most 5 s), then 150 ms more, so a database step between parts cannot lower the peak, and a part begun beyond the concurrency still raises it. L2 folded, same commit: each AC2 case races its start-up against a 5 s refusal limit, then closes the stand-in server before `db.close()`, so a start that did not refuse lets go of the database; under a scratch mutant that accepts `0` (not committed), the `0` case fails in 7 s naming the 5 s limit, and `-1`, `2.5` and `six` still pass.
+- Closure: Passed (round 1 `VERDICT: PASS`, L1 and L2 folded under a coordinator exception to rule 6), 2026-12-31. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `05f550d` on the app's master, branch head `30a507a`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52868316754 (`30a507a`, Success). Merge suite: `test/worker-concurrency.test.ts`, 6 of 6.
+
 ## Handoff log
 
 - 2026-12-31 planner: filed by the re-cut of `p6-f03-10-attempt-makes-book.m3-parallel-writes` (owner-delegated 2026-12-31: recommended option). Not claimed. `modules:` names `src/worker/index.ts`, not `src/worker`, and a new test file, not `test/worker-entry.test.ts`; the open cards that declare `ebook-app/src/worker` (none in flight, none claimable on 2026-12-31) can still not be in flight with it together, which `claim.sh` refuses (exit 3).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `9dfa8a3`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). CI https://github.com/kindimelokids/ebook-app/actions/runs/52860890554 Success on 9dfa8a3; tier light
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS, L1 and L2 folded (`dc5abde`). Merge attempts: CI Success on `3ab4203` (run 52865737388) and `cc3c3eb` (run 52867062271), each overtaken by a master move before the merge; the third, `30a507a` (run 52868316754), merged as `05f550d`.
