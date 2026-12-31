@@ -378,9 +378,12 @@ app_tests_reaching() {
     fi
     # shellcheck disable=SC2086
     git -C "$repo" ls-tree -r --name-only "$rev" -- $mods | sed 's|^|mod |'
-    { git -C "$repo" grep -o -E -e "(from|import|require)[[:space:]]*[(]?[[:space:]]*['\"][.][.]?/[^'\"]+['\"]" "$rev" -- \
+    # each line of a code file that names from, import or require, and the 4 after it: an import
+    # may span lines (p0f-67.m6 round 1 L4). -z puts a NUL after the file name, made \001 here;
+    # "--" stands between runs of lines.
+    { git -C "$repo" grep -z -A4 -E -e 'from|import|require' "$rev" -- \
         '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' '*.cts' 2>/dev/null || true; } \
-      | sed "s|^$rev:|edge |"
+      | tr '\000' '\001' | sed -e "s|^$rev:|line |" -e 's|^--$|gap|'
   } | awk '
     function norm(p,   n, a, i, k, o, s) {
       n = split(p, a, "/"); k = 0
@@ -397,13 +400,26 @@ app_tests_reaching() {
     function take(f) { if (f in R) return 0; R[f] = 1; if (!runnable(f)) K[key(f)] = 1; return 1 }
     $1 == "seed" { take(substr($0, 6)); next }
     $1 == "mod" { K[key(substr($0, 5))] = 1; next }
-    $1 == "edge" {
-      line = substr($0, 6); i = index(line, ":"); f = substr(line, 1, i - 1); rest = substr(line, i + 1)
-      if (!match(rest, /["\047][^"\047]+["\047]/)) next
-      d = f; if (!sub(/\/[^\/]*$/, "", d)) d = ""
-      n++; EF[n] = f; ET[n] = key(norm(d "/" substr(rest, RSTART + 1, RLENGTH - 2)))
+    # scan: the relative imports of the file just read, its lines joined, so a call split across
+    # lines is one; a /* comment */ may stand before the path, as in import(/* c */ "./x").
+    # A gap between runs of lines is a \001 line, which no import spans.
+    function scan(   t, s, d) {
+      if (cur == "") return
+      t = buf; d = cur; if (!sub(/\/[^\/]*$/, "", d)) d = ""
+      while (match(t, /(from|import|require)[[:space:]]*[(]?[[:space:]]*(\/[*][^*]*[*]+([^\/*][^*]*[*]+)*\/[[:space:]]*)*["\047][.][.]?\/[^"\047\n]+["\047]/)) {
+        s = substr(t, RSTART, RLENGTH); t = substr(t, RSTART + RLENGTH)
+        match(s, /["\047][^"\047]+["\047]$/)
+        n++; EF[n] = cur; ET[n] = key(norm(d "/" substr(s, RSTART + 1, RLENGTH - 2)))
+      }
+    }
+    $1 == "gap" { buf = buf "\001\n"; next }
+    $1 == "line" {
+      line = substr($0, 6); i = index(line, "\001"); f = substr(line, 1, i - 1)
+      if (f != cur) { scan(); cur = f; buf = "" }
+      buf = buf substr(line, i + 1) "\n"; next
     }
     END {
+      scan()
       do { ch = 0; for (i = 1; i <= n; i++) if ((ET[i] in K) && take(EF[i])) ch = 1 } while (ch)
       for (f in R) if (runnable(f) && f ~ /^tests?\//) print f
     }' | sort
