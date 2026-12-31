@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05]
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
 repo: ebook-app
@@ -117,3 +117,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0: `depends_on` += `p6-f05-02-shared-front-pages.m2-render-styles-checked`. Why: that card makes tsc or a layout test fail when a type's theme lacks a style `render` reads for a part kind the type uses (`folio`, the chapter-kind styles), and tsc fail when a body asks for a place its theme lacks, so this type's theme gaps show without Typst (`p6-f05-02-shared-front-pages.m1-theme-contract` round 1, Medium 1 and Low 2). Owner-delegated 2026-12-30: recommended option. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (coordinator exception to rule 6, 2026-12-30): a `chapter` part's theme must carry `contentsSection`, `calloutLabel`, `calloutText` (`KIND_STYLES`, front-matter.ts:68-83), even without extras; see p6-f05-02.m2 round 1 Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened, before any code, by the card's test files (claim-protocol.md exit 0 row, as `p6-f05-06` did): three new (`test/layout-picture.test.ts`, `test/render-picture.test.ts`, `test/helpers/picture-book.ts`), and `test/layout-case.test.ts` and `test/layout.test.ts`, whose "refuses a type it does not lay out yet" tests name the picture book, which this card lays out (each now names a type no template has). No card in `in-progress/` or `review/` declares any of them (`todo/` `p6-f03-05b…m2` declares `layout.test.ts`, `p6-f05-04…m2` `layout-case.test.ts`).
