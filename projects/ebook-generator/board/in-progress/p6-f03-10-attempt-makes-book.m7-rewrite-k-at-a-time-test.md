@@ -4,7 +4,7 @@ title: "Test that a fit change's and a check round's rewrites run exactly k at a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -12,8 +12,8 @@ repo: ebook-app
 severity: Medium
 source: p6-f03-10-attempt-makes-book.m3-parallel-writes round 2, finding 1, 2026-12-31
 created: 2026-12-31
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-31T07:48:04+0530
 branch: card/p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test
 ---
 
@@ -70,3 +70,4 @@ Test-only: no change under `src/`.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from `p6-f03-10-attempt-makes-book.m3-parallel-writes` round 2 (PASS with 1 Medium) on the coordinator's instruction. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
