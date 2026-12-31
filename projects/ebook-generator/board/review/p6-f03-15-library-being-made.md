@@ -140,8 +140,36 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (no longer on the refund path: the drop in the refund transaction is `p6-f02-15` AC2). Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (pre-review's tier: full, as `library` holds deletion; round 1 finding 10). No longer on the refund path: the drop in the refund transaction is `p6-f02-15` AC2. Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: FAIL, 2026-12-31 (Opus 5.5 at `xhigh`)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/library-being-made.test.ts:153 (code: src/modules/orders/orders.ts:316-330) | The `orders.listFor` test uses a strict `deepEqual` that locks in a shape with no `endedAt`. Two documents say `listFor` returns `endedAt`, `null` until the order ends: the `orders` row of module-map.md (line 58) and the f08 plan §Library interface row 6. `p6-f08-05` AC4 builds `listFor` "with row 6's shape". Its AC1, and AC1 of `p6-f08-06` and `p6-f08-04`, require the tests this card wrote to pass unchanged. | Mutant m8 adds only `endedAt: null`, which is the map's shape for a running order, and this test fails. So `p6-f08-05` cannot meet both AC1 and AC4: it must either edit this card's test (AC1 unmet) or ship a `listFor` that differs from the map. |
+| 2 | High | src/app/library/page.tsx:38; test/library-being-made.test.ts:303 | A visitor to `/library` is sent to `/sign-in?next=%2Flibrary`, and the AC2 test checks for exactly `next=%2Flibrary$`. module-map-surface.md:50 says a visitor to `/library` gets `302 /sign-in?returnTo=<path>`. `p6-f08-06` AC4 requires `returnTo=/library`, and its AC1 requires this card's tests to pass unchanged. | Mutant m10 (`/sign-in?returnTo=/library`, as f08-06 AC4 and the map require) fails the AC2 test. So `p6-f08-06` cannot meet both AC1 and AC4. |
+| 3 | Medium | src/app/library/page.tsx:23-28 | No test checks that the page passes each order's stage to the bar of a book being made. The browser tests read only text and links. The bar test gives `stage` to `LibraryShelf` directly. | Mutant m9 deletes the stage line (`if (stage) stages[o.orderId] = stage`) and survives. A change that leaves every bar at 0% would pass all tests. The bars are correct today: my run showed chapters at 20% and checking at 60%. |
+| 4 | Medium | src/modules/orders/orders.ts:316-330; src/app/library/page.tsx:22-28 | N+1 queries with no limit. `listFor` calls `generation.status` (2 queries) for every accepted order the user has ever placed, all at once (`Promise.all`), with no paging. The page then calls `orders.order` (3 more queries) for each book being made, and never uses `listFor`'s `state`. | A user with K orders costs 2K+1 queries, plus 3 per book being made, on every view of My Library. f01 sends every sign-in to that page. No failure at milestone B's numbers. Follow-up card. |
+| 5 | Medium | src/app/library/library-screen.tsx:79; test/library-being-made.test.ts:210, :294 | A made book's only control links to `/library/versions/<id>/screen.pdf`. module-map-surface.md:47 makes that route local-mode only (`404 not-found` in any other mode) and says `p6-f08-04`'s link replaces it. f08-04's handoff log says it removes the route. The tests check the link's address but never open it. | Outside local mode, or once the route is removed, "Download" returns 404 and every test still passes. A B card that changes the link (f08-06, which owns `src/app/library`) breaks :210 and :294, against its AC1. |
+| 6 | Low | src/app/library/page.tsx:41 | The page's Suspense loading fallback is untested; the loading test draws `LibraryLoading` on its own. | Mutant m12 (`fallback={null}`) survives, so A11's loading state could disappear and the tests would still pass. |
+| 7 | Low | src/modules/orders/orders.ts:33-42 | `OrderListing` and its comment were added between `OrderView`'s doc comment and the `OrderView` type. | Editors show `OrderView` with no documentation, and its old comment now reads as if it were about `OrderListing`. |
+| 8 | Low | knowledge-repo architecture/module-map.md:58 (`orders` row) | After the merge, master has a partial `listFor` (no `endedAt`). The map row still says `p6-f08-05` builds it and it is "not built on 9156ba0" (rule 7). | A planner reading the map would think `listFor` does not exist yet. The map needs a sync line; that edit belongs to the knowledge repo, not this card. |
+| 9 | Low | src/modules/library/library.ts:250-255 | `list` reads `content -> 'cover' ->> 'title'` from every version of every book, although only each book's newest title is used. | Every view loads each version's whole content JSON, and this grows with the number of versions. No failure at B's sizes. |
+| 10 | Low | card §Review, "Reviewer agent" line | The card says the review runs at `high`; pre-review says full tier, xhigh. This round ran at xhigh. | A later round started from the card's line would run below the tier the script requires. |
+
+Notes:
+- Full tier at xhigh on 1bdfbe1..36c2c7f; tsc clean; pre-review --tests 39/39; library-being-made 19/19; CI 52899315673 green; pending-rule 0; not a chain card.
+- Partial listFor legitimate under Risk 13; the defect is the test locking its shape (#1).
+- Migration forward-only and safe on existing data (scratch DB at 001-003 with 3 books: made_order 1-3, new book 4 listed first); no card test covers this.
+- Access control: no leak; m1, m6 caught.
+- Design departures acceptable except next= vs returnTo= (#2).
+- Book being made with no order: listed with no link, bar 0%; nothing breaks.
+- Hindi correct; 360 px passes with long unbroken titles in en and hi.
+- Mutants: 12 run; m9 and m12 survive (#3, #6); m8 and m10 are the map's own shapes (#1, #2).
+````
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
