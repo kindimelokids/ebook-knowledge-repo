@@ -218,3 +218,16 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to in-progress/. round 1 FAIL: fixing H1, H2; M3, M5, L6, L7, L10 folded (coordinator exception to rule 6, 2026-12-31)
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `d478953`: OK, all checks passed; the card's tests 39 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 2). round 2 ready: head d478953, CI https://github.com/kindimelokids/ebook-app/actions/runs/52905118485 Success
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| iso-times-and-loose-asserts | `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
