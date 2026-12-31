@@ -127,6 +127,8 @@ Notes:
 ````
 
 - Follow-up: the three findings share one root cause and are folded into this card (coordinator exception to rule 6, 2026-12-31), not filed as cards.
+- Closure: Passed (round 1 `VERDICT: PASS`, two Mediums and a Low folded into the card), 2026-12-31. Fixed on `card/p6-f05-03-write-how-to-book.m2-suspended-hyphen` (head `f76dddd`, CI https://github.com/kindimelokids/ebook-app/actions/runs/52896563200 Success); merged by `merge-card.sh` as `426a91a` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, narrow `--suite` of `test/writer-how-to.test.ts`, three lost races re-merged).
+- coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52902377481
 
 ## Handoff log
 
