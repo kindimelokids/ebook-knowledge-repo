@@ -94,7 +94,24 @@ Round 2 findings 4 and 5 of `p6-f05-04-lay-out-case-book`: two tests that kill t
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/render-case.test.ts:~455 (AC2 `gap >= space - 0.001`) | The assertion ties the cell gap, which is a theme step (`step(theme,1)` = 3 mm), to the font's space width (0.926 mm in Georgia 10.5 pt). | Only if a font change makes a space wider than 3 mm does the test go red with no bug in the code. Not realistic, so it is no blocker. |
+| 2 | Low | test/render-case.test.ts:~437 (AC1 `neededPt` window) | The window of +10 to +30 pt over the band holds only for exactly three lines (70.55 against 51.84). | A font or metric change that moves the title to 2 or 4 lines fails loudly (count 0, or needed about 90 pt). It fails rather than passing wrongly, so it is acceptable. |
+
+Notes:
+- Both tests pass under real Typst at d14d102 (2 pass, 0 skipped).
+- Mutants: `size.height + 30pt` in band (book.typ:563) fails AC1 only; `.join()` in numbered-line (book.typ:592) fails AC2 only.
+- AC2's measure is relative and has a wide margin (3 mm gap vs 0.93 mm space); the no-kerning assumption could only hide the mutant at ~0.9 mm kerning.
+- No flake source; deterministic, one render per case.
+````
+
+Lows 1-2: no action; the reviewer judged both fail-loud, not false passes (coordinator 2026-12-31).
 
 ## Handoff log
 
