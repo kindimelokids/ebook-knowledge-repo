@@ -4,7 +4,7 @@ title: "Read book schema 2.0 in the app, while every writer schema still asks fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer/schemas.ts, ebook-app/test/book-schema-2.test.ts, ebook-app/test/fixtures/writer-schemas-1.1.json, ebook-app/test/schema-check.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-01-write-case-book.m3-per-part-language]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T05:30:50+0530
 branch: card/p6-f05-12-app-on-book-schema-2
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-12-app-on-book-schema-2 — Read book schema 2.0 in the app; writer schemas stay 1.x
@@ -267,3 +269,4 @@ of the writer's schemas.
   export as the test's `SCHEMA_CALLS` does, at `5349072`; the test checks its keys against `SCHEMA_CALLS`. Decision 1 is as the card
   says: the worksheet keeps `items`. CI full suite Success on `8498214` (run 52868092941) and on `e2aa7f4`:
   https://github.com/kindimelokids/ebook-app/actions/runs/52869230934. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). head e2aa7f4, CI https://github.com/kindimelokids/ebook-app/actions/runs/52869230934 Success, tier full (high)
