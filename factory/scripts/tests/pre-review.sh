@@ -169,6 +169,11 @@ printf "import { m } from './other/m.ts';\nexport const p = m;\n" > "$APPSRC/src
 printf "import { x } from '../src/x.ts';\ntest('through src', () => {});\n" > "$APPSRC/test/through-src.test.ts"
 printf "import { z } from '../src/deep';\ntest('through deep src', () => {});\n" > "$APPSRC/test/through-deep.test.ts"
 printf "import { p } from '../src/plain.ts';\ntest('through plain src', () => {});\n" > "$APPSRC/test/through-plain.test.ts"
+# p0f-67.m6 round 1 L4: an import( call split across lines, and one with a comment before its path
+printf "export const m = import(\n  './mod/a.ts'\n);\n" > "$APPSRC/src/dyn.ts"
+printf "export const m = import(/* the module */ './mod/a.ts');\n" > "$APPSRC/src/dyn-comment.ts"
+printf "import { m } from '../src/dyn.ts';\ntest('through a split import(', () => {});\n" > "$APPSRC/test/through-dyn.test.ts"
+printf "import { m } from '../src/dyn-comment.ts';\ntest('through a commented import(', () => {});\n" > "$APPSRC/test/through-dyn-comment.test.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -458,6 +463,8 @@ check "m6 AC2 ... through three source files, an index.ts and paths without an e
 check "m6 AC2 ... and a file module is reached the same way" has "$(reaching src/mod/a.ts)" test/through-deep.test.ts
 check "m6 AC2 a test that imports only an unrelated source file is not" bash -c '! printf "%s\n" "$1" | grep -qx test/through-plain.test.ts' _ "$(reaching src/mod)"
 check "m6 AC2 ... which reaches the module its source file imports" has "$(reaching src/other)" test/through-plain.test.ts
+check "m6 L4 an import( whose path is on the next line is followed" has "$(reaching src/mod)" test/through-dyn.test.ts
+check "m6 L4 an import( with a comment before its path is followed" has "$(reaching src/mod)" test/through-dyn-comment.test.ts
 check "m6 AC2 ... and a source file is never listed as a test" bash -c '! printf "%s\n" "$1" | grep -q "^src/"' _ "$(reaching src/mod)"
 check "m6 AC1 --tests runs a test that reaches a declared module through a source file" ran test/through-deep.test.ts
 branch t-fail
