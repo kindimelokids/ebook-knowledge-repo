@@ -83,7 +83,24 @@ Failing first: on e9fc9a9a (checks only) the `65` block aborts at its first clai
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium (make it a follow-up card; it is not a finding against this card, because the card's Out of scope names `claim.sh`) | factory/scripts/claim.sh:35, :47, :49 (`scope_warnings`) | `for m in $mods`, `app_tests_reaching "$APP_ROOT" "$main" $mods` and `for p in $(app_tests_reaching …)` still expand entries as globs. This only became reachable now that `fm_list` lets `[` through. The author noted it in the handoff log. | A code card lists `ebook-app/src/app/orders/[orderId]` and is claimed from a folder that holds `src/app/orders/o`. `[orderId]` then becomes `src/app/orders/o`. A test under `src/app/orders/[orderId]/` that the card's ACs name gets a false "names paths outside its modules" WARN, and the reach list is worked out for the wrong path. The claim's exit code and the hold decision are not affected: `scope_warnings` only warns. |
+| 2 | Low | factory/scripts/lib.sh:202-214 (`fm_list`) | `paired()` checks only nesting, so it accepts `src/[]` and `src/[^x]`. | No real app path looks like this, and nothing globs the entries any more. No failure today. |
+
+Notes:
+- fm_list still strict across 11 more forms; only bracket-only items (finding 2) get through.
+- No claim or hold decision changes: old vs new replayed on the current board (809 cards read the same; 119 todo/in-progress cards held identically, 48 held; chain_claim_refusal identical, 25 refuse).
+- Mutants M1 (no paired) 4 fail, M2 ($theirs glob) 8 fail, M3 ($chain_mods glob) 3 fail; unmutated 49 ok.
+- All 12 runnable tests/*.sh exit 0 on ced80015 under /bin/bash 3.2; checks committed first.
+````
+
+  Medium 1 and Low 2 filed together as `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings` (review-loop.md §Follow-up cards).
 - Round 2: pending
 
 ## Handoff log
@@ -92,3 +109,4 @@ Failing first: on e9fc9a9a (checks only) the `65` block aborts at its first clai
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: checks e9fc9a9a, loops 488971ea, `fm_list` 064aac1f (loops before `fm_list`, as the Goal asks). Also fixed, as the same defect on the path a dynamic route now takes: pre-review.sh's (t) loop and its `app_tests_reaching` call, and the `ls-tree` inside `app_tests_reaching` (git's `ls-tree` reads `[id]` literally; only the shell globbed it). Residual risk, out of scope here: `claim.sh` `scope_warnings` (`claim.sh:35`, `:47`, `:49`) still expands `$mods` unquoted, so a code card listing `src/app/orders/[orderId]` claimed from a folder that holds `src/app/orders/o` can get a wrong or missing WARN; the claim decision is not affected. That needs a card that declares `factory/scripts/claim.sh`.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2026-12-31 coordinator: round 1 PASS recorded; M1 + L2 -> follow-up card; closed by the coordinator (knowledge-repo script card, no app merge).

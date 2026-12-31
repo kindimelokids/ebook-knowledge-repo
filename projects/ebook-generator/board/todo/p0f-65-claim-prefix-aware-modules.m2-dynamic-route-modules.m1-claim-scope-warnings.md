@@ -1,0 +1,74 @@
+---
+id: p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings
+title: "claim.sh scope_warnings reads module entries without glob expansion; fm_list refuses empty brackets"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
+depends_on: [p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules]
+milestone: side
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-31
+---
+
+# p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings — claim.sh scope_warnings reads module entries without glob expansion; fm_list refuses empty brackets
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Follow-up of `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` round 1, verbatim:
+
+> Medium 1 — factory/scripts/claim.sh:35, :47, :49 (`scope_warnings`): `for m in $mods`, `app_tests_reaching "$APP_ROOT"
+> "$main" $mods` and `for p in $(app_tests_reaching …)` still expand entries as globs. This only became reachable now
+> that `fm_list` lets `[` through. — A code card lists `ebook-app/src/app/orders/[orderId]` and is claimed from a folder
+> that holds `src/app/orders/o`. `[orderId]` then becomes `src/app/orders/o`. A test under `src/app/orders/[orderId]/`
+> that the card's ACs name gets a false "names paths outside its modules" WARN, and the reach list is worked out for the
+> wrong path. The claim's exit code and the hold decision are not affected: `scope_warnings` only warns.
+
+> Low 2 — factory/scripts/lib.sh:202-214 (`fm_list`): `paired()` checks only nesting, so it accepts `src/[]` and
+> `src/[^x]`. — No real app path looks like this, and nothing globs the entries any more. No failure today.
+
+## Acceptance criteria
+
+- [ ] AC1 — `scope_warnings` reads `$mods` and the reach list line by line with no glob expansion (the same pattern
+  `module_holder` uses); a self-test run from a folder holding `src/app/orders/o` gives no false WARN for a card listing
+  `src/app/orders/[orderId]`, and fails before the fix.
+- [ ] AC2 — `fm_list` refuses an item with an empty `[]` pair or a `[^` / `[!` class; self-tests cover both; every
+  existing board card still reads the same.
+- [ ] AC3 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/scripts/claim.sh` | `scope_warnings` |
+| `factory/scripts/lib.sh` | `fm_list`, `module_holder` (the pattern to copy) |
+
+## Out of scope
+
+- Claim and hold decisions: unchanged by design.
+
+## Pre-flight
+
+- [ ] Checked against the acceptance criteria.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-31 coordinator: filed from the parent's round 1 (Medium 1, Low 2).
