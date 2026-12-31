@@ -4,7 +4,7 @@ title: "Test that a fit change's and a check round's rewrites run exactly k at a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -137,3 +137,4 @@ Low 1: no action. The reviewer judged both mutants equivalent, not a test defect
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: two tests in a new m7 section of `test/generation.test.ts` (`rewritesHeld(k)`: `held(() => 30, k)` on the rewrites after the first, the first let through as it is written alone). A fit change at k = 3 (7 chapters: 1 + 2 runs of 3) and a check round at k = 4 (9 chapters: 1 + 2 runs of 4), so every held run is a full k and the gate never waits out its 2 s on the real code; each asserts `most.part` and the spans' `atOnce` equal k. Failing-first is shown by the mutant (the card is test-only, the code is already right): under `runsOf(2, parts` both fail, 2 at once, each about 8 s as the gate waits out its 2 s per run. Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52885589394, Success on `72f5119`. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: merged as `2984c20` (merge commit CI run 52893897487 Success; a first merge-card.sh attempt refused, master had moved, so origin/master was merged into the branch again and its head `71a4b1d` passed CI run 52892620849); closed done.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS
