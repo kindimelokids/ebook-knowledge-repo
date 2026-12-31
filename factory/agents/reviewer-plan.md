@@ -54,7 +54,7 @@ Nothing else, except what the other agent file lists when the card has two kinds
 - [ ] **Pre-flight evidence, a glance:** the card's Pre-flight has the AC-to-evidence table, one row per acceptance
       criterion with a file:line or a command; a missing table or row is a finding ([pre-flight](../standards/review-loop.md#pre-flight)).
 
-**Then the collision check, before anything else — it is the only error that corrupts other sessions' work.**
+**Then the collision check, before every other check — it is the only error that corrupts other sessions' work.**
 
 - [ ] For every module, list the cards touching it. **No two share a phase.**
 - [ ] Every acceptance criterion in the feature file is covered by some card.

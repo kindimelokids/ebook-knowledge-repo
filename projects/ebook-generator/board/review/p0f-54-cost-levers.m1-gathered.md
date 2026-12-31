@@ -93,7 +93,24 @@ plus `grep -n -E '^## |Nothing else' factory/agents/reviewer-*.md`, `grep -n 'Ch
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/standards/review-loop.md:72-75 | The evidence-table check is only a checklist item in reviewers' files. Nothing in a script fails a card with no table or a row missing. The text does say who checks it, so this meets the document-card gate. | An author ticks the Pre-flight line and omits the table. The reviewer must catch it as a finding, and a lazy reviewer misses it. It costs a round at worst. |
+| 2 | Low | factory/agents/reviewer-plan.md:54-57 | The plan reviewer's table check is worded "a glance". The others say "first". The next line says "Then the collision check, before anything else". The two read slightly against each other, but they no longer contradict. | Minor ambiguity about which check a plan reviewer runs first. No wrong grade follows. |
+
+Notes:
+- Findings 1-7 all resolved against the files (skeleton tables in task-card, fix-card, bug-card and both split.sh heredocs; scoped paragraph in all six reviewer files and SKILL.md; follow-up ids defined in review-loop.md:97-99; per-tier default effort in INDEX.md:35-44 matching the agent files; search named in the Pre-flight; structure exception gone; orchestrator.md only points to HANDOFF).
+- Author decisions sound: checklist placement is a trade-off, not a defect; the unsourced exception is rightly removed; the pointer cannot drift.
+- Generated cards show the table skeleton correctly. Tests taken from the card (158 ok any-tool, 957 ok board-scripts).
+- Not verified: no shell, so lost content in the trimmed review-loop.md was checked by reading all 300 lines; anchors intact.
+````
+
+  Low 2 folded (coordinator exception to rule 6, 2026-12-31): reviewer-plan.md now says "before every other check". Low 1 filed as `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table`.
 
 ## Handoff log
 
@@ -104,3 +121,4 @@ plus `grep -n -E '^## |Nothing else' factory/agents/reviewer-*.md`, `grep -n 'Ch
   finding 6's exception removed rather than sourced (the owner's lever 3 words only). UNCOMMITTED: the agent had no
   shell, so `any-tool.sh`, `board-scripts.sh`, the commit, `release.sh ... review` and the push are still to do.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2026-12-31 coordinator: round 1 PASS; Low 2 folded; Low 1 -> follow-up card. Closed by the coordinator (the author agent had no shell).
