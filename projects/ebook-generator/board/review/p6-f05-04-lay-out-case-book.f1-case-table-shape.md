@@ -171,7 +171,27 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f05-04-lay-out-case-book`
+- Round 1: FAIL (2 High, 1 Medium, 1 Low), 2026-12-31, reviewer-code:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:222, :228-229 (used at :248) | AC2 says the check refuses a table with "two columns that both hold doses". It only does so in two cases: two column names say dose/dosage/खुराक/मात्रा, or the note starts with a digit and a listed unit. It misses realistic doses: number words ("half a tablet", "एक / आधी गोली"), "tab", "tsp", "sachet", "चम्मच", "syrup 5 ml", the Hindi spelling "एमजी", and dose columns named "डोज़". | I put each table into chapter 0 case 0 of `caseSample` and ran it through the writer's checks and real Typst 0.15.1. The writer's checks were `caseTableProblem` null and `languageProblem` null; `validate` passed; layout and Typst reported `overflows: []`. (1) Hindi, columns `दवा / बड़ों के लिए / बच्चों के लिए`, row `पैरासिटामोल / 500 एमजी हर 6 घंटे / 120 एमजी हर 6 घंटे`, prints "1. पैरासिटामोल **500 एमजी हर 6 घंटे** 120 एमजी हर 6 घंटे". (2) Hindi, columns `दवा / बड़ों की डोज़ / बच्चों की डोज़`, row `एक गोली… / आधी गोली…`, also gets through. (3) English, columns `Medicine / Adult / Child`, row `Paracetamol / 1 tablet every 6 hours / half a tablet every 6 hours`, prints "1. Paracetamol **1 tablet every 6 hours** half a tablet every 6 hours". In all three the reader cannot tell the adult dose from the child's, which is the round-2 finding in new words. |
+| 2 | High | test/writer-case.test.ts:930-992 (the f1 tests) | Parts of the two-dose check that the card added have no test that fails without them. That covers the column-name rule and every Hindi form the Pre-flight lists: खुराक, मात्रा, Hindi units, "से" ranges. | Mutants, each run against writer-case.test.ts, 65 tests: deleting the whole `DOSE_NAME` clause leaves 0 failures. Raising the threshold from `> 1` to `> 2`: 0 failures. Removing every Hindi unit from `STARTS_WITH_DOSE`: 0. Removing the Hindi dose names: 0. Removing the `से` range: 0. The reproduction test still passes without the name rule, because its "120 mg…" note trips the unit rule. Columns `Medicine / Adult dose / Child dose` with a note "half a tablet…" are refused only by the name rule, and nothing pins that rule. |
+| 3 | Medium | src/modules/writer/checks.ts:228-229 | Any note that starts with an amount is read as a second dose. This includes a daily maximum or an amount of fluid, which are legitimate notes. The refusal then tells the writer it put "doses in two columns". | `Ibuprofen / 200 mg every 8 hours / 1200 mg max per day`, `Paracetamol / 500 mg every 6 hours / 4 g max per day`, `ORS / 1 sachet in 1 litre of water / 200 ml after each loose stool`: each is refused. Each refusal spends one of the 3 calls. The misleading feedback invites the writer to drop the maximum-dose caution, or to fail all 3 calls. (The sample's "most 4 g in a day" passes, as the card says.) Follow-up card. |
+| 4 | Low | src/modules/writer/prompts/case.ts:21 | The general set's What to do is now a list, so it prints as bullets. Layout handles that correctly, and AC3 allows it. But style-spec §Case page says the general set uses "the same seven rows; only the words change", and row 4 there is numbered lines. render-case's `asGeneral` tests still check What-to-do tables as numbered lines, and the writer can no longer produce them. | Ordered steps print as unnumbered bullets. The reader loses nothing in the content, so this is Low. |
+
+Notes:
+- Round 2's finding 1 is fixed for the reproduction itself (Adult dose / Child dose and Adults / Children with "1 mg/kg…" refused); the prompt states the drug / dose / note rule. The two Highs are about how complete the backstop check is.
+- writer-case 65/65; writer + generation-rewrite + generation-one-attempt 299/299; tsc clean; tests first (10 of 11 fail at a481777).
+- AC4 under real Typst: render-case + layout-case 32/32; layout, render and case helpers unchanged since ff25f06.
+- Scope: own diff 180cf5c..8f3001c, 4 declared files; 180cf5c a clean merge.
+- Mutants killed: shape call removed; 2 columns allowed; unit rule removed; tables in any part; dose regex unanchored; note read from cell 1; prompt table rule dropped. Survived: finding 2, plus first-block-only check (untested).
+- chain.sh --check-base exit 0; --may-merge exit 0.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
