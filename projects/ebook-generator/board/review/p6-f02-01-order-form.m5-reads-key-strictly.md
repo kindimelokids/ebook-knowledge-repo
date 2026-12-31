@@ -117,7 +117,26 @@ Gathered from `p6-f02-01-order-form.m3-unreached-proof` (PASS, round 1, 2026-12-
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: (reviewer-code, 2026-12-31):
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/conditionals.test.ts:213, :220-221 | The card's own fixtures write two real catalogue keys whole as strings: `'form.error.type'` and `'form.back'`. Under the new rule, test/conditionals.test.ts therefore "reads" both keys. So AC1's probe gets past the conditionals check again if its reason names this file instead of billing.test.ts. Nothing new has to be written. | I added m3's probe to a plain copy of master with the card's files: `quoteError`, then `<Notice title={t('form.back', lang)}>` in order-form.tsx, listed as `unreached`. With the reason naming test/billing.test.ts, conditionals.test.ts gives 18/20 (AC15 (d) and m3 AC1 fail, as AC1 asks). With the reason naming test/conditionals.test.ts, it gives 20/20. Only rendered-words AC15 catches the probe ("named as unreached, and the drive shows its words"). It does so only because form.back's words are on every form, and the drive reaches typeError. |
+| 2 | Low | test/helpers/conditionals.ts:246-248, :271; test/conditionals.test.ts:364-373 | No test checks the false side of the rewritten `draws`: that a cycle or self-recursion that draws nothing is not reported. Every cycle fixture draws (m3 AC2, m5 AC3). AC4's layered app has the self-recursive `R` but ignores what `probe` returns. | Mutant R2 (`low >= mine` changed to `low > mine`) passes 20/20. So does mutant R3 (a back edge returns `true`). Test case: `{d && T()}{c && S()}`, with `T(){ S(); render(<i>x</i>) }` and `S(){ S(); return 1 }`. Head finds only `d`. R2 also finds `c`. R3 finds `c`, and also `{c && R(3)}` and `n > 0` for a self-recursive `R`. Neither mutant changes the real app (the same 32 conditionals). A wrong `true` fails loudly: it shows up as a conditional with no key to list. |
+
+Notes:
+- Full tier at xhigh; not a chain card; diff 169d1f0..97d5f12 only the two declared test files; tests first (f5865c3), 6/20 fail on the old helper; CI 52859031043 passed.
+- conditionals.test.ts 20/20; pre-review --tests all 10 files; on origin/master conditionals + rendered-words 33/33.
+- The two real `unreached` entries both pass under the strict rule.
+- `draws` checked against plain reachability on ~23k random graphs and 90 named scenarios (56,706 conditionals): 0 misses, 0 extras; identical to m3 on the real app (32 conditionals, 138 reads). Cost linear.
+- COUNTS safe under --test-concurrency (one process per file; only conditionals.test.ts calls findConditionals).
+- Mutants: author's M2, M5-M8 killed; R1, R4, R5, R7, R9, S1-S6, S9, C1 killed; R2, R3 survive (row 2).
+````
+
+Lows folded test-first (coordinator exception to rule 6, 2026-12-31), at `36858f5` (tests) and `54476a0` (fixtures): L1: the test `p6-f02-01 m5 round 1 L1` asserts this file writes no catalogue key whole but the two its m3 test reads, and that the probe (`form.back`) naming test/conditionals.test.ts fails; it failed at `36858f5` with `['form.back', 'form.error.type']`, and passes once both fixtures build their key (`['form', 'back'].join('.')`). L2: the test `p6-f02-01 m5 round 1 L2` (`{d && T()}{c && S()}{e && U()}{f && R(3)}`: T draws and calls the self-recursive S; U and V a non-drawing cycle; R counts down) finds only `d`; R2 (`low > mine`) fails it with `c`, R3 (a back edge returns true) with `c`, `e`, `f` and `n > 0`. conditionals.test.ts 22/22.
 
 ## Handoff log
 
