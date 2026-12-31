@@ -35,22 +35,22 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
 
 ## Acceptance criteria
 
-- [ ] AC1 — `merge-card.sh` gains a CI gate, test first in `factory/scripts/tests/merge-card.sh`.
+- [x] AC1 — `merge-card.sh` gains a CI gate, test first in `factory/scripts/tests/merge-card.sh`.
   - After the trial merge, and before the push, it pushes the trial merge commit to a throwaway branch, `ci-scratch/merge-<card-id>` (test.yml runs on `ci-scratch/**`; coordinator re-cut 2026-12-31). It waits for that commit's workflow run through the public API (`curl`, no token). It refuses to push master unless the run's conclusion is `success`. Afterwards it deletes the throwaway branch.
   - The local `--suite` stays as a fast pre-check, and it defaults to `npx tsc --noEmit`.
   - The run URL is printed and written to the card's handoff log line.
   - A test stubs the API: `success` merges; `failure`, `cancelled` or a timeout refuses with exit 5 and names the run URL.
-- [ ] AC2 — the wait is bounded, 30 minutes by default and set by `FACTORY_CI_TIMEOUT`.
+- [x] AC2 — the wait is bounded, 30 minutes by default and set by `FACTORY_CI_TIMEOUT`.
   - The poll interval is 60 s or more.
   - If the API is unreachable, the script refuses; it never falls back to pushing untested.
-- [ ] AC3 — `definition-of-done.md`, `review-loop.md`, `implementer.md` and `reviewer-code.md` say:
+- [x] AC3 — `definition-of-done.md`, `review-loop.md`, `implementer.md` and `reviewer-code.md` say:
   - the full-suite evidence for an app card is the GitHub run URL of its pushed branch head (green, or red only on failures the card shows are not its own);
   - reviewers read that run, and run locally only the card's own test files, `tsc` and their mutants;
   - nobody runs the full `npm test` on the Mac unless GitHub is down. Then say so on the card.
-- [ ] AC4 — the reading recipe in `ebook-app/.github/README-ci.md` is linked from `implementer.md` and `reviewer-code.md`, not copied.
-- [ ] AC5 — `bash factory/scripts/tests/merge-card.sh` and `any-tool.sh` pass. The Pre-flight lists every `.sh` file under `factory/scripts/tests/` by name, with its result.
+- [x] AC4 — the reading recipe in `ebook-app/.github/README-ci.md` is linked from `implementer.md` and `reviewer-code.md`, not copied.
+- [x] AC5 — `bash factory/scripts/tests/merge-card.sh` and `any-tool.sh` pass. The Pre-flight lists every `.sh` file under `factory/scripts/tests/` by name, with its result.
 
-- [ ] AC6 — the unauthenticated GitHub API allows 60 calls an hour per IP, shared by every agent on the Mac. A reviewer already hit "API rate limit exceeded" on 2026-12-30. The CI gate and the documented recipe must stay within that budget: poll at most every 3 minutes, read `X-RateLimit-Remaining`, and on exhaustion wait until `X-RateLimit-Reset` instead of failing. A test stubs a 403 rate-limit answer and shows the wait.
+- [x] AC6 — the unauthenticated GitHub API allows 60 calls an hour per IP, shared by every agent on the Mac. A reviewer already hit "API rate limit exceeded" on 2026-12-30. The CI gate and the documented recipe must stay within that budget: poll at most every 3 minutes, read `X-RateLimit-Remaining`, and on exhaustion wait until `X-RateLimit-Reset` instead of failing. A test stubs a 403 rate-limit answer and shows the wait.
 
 ## Files to load
 
@@ -66,8 +66,9 @@ The factory still tells implementers, reviewers and `merge-card.sh` to run the f
 
 ## Pre-flight
 
-Draft at `f426decd`, NOT ticked: AC5 waits for `factory/INDEX.md` (see the handoff log, 2026-12-31 second stop).
-Every suite ran under /bin/bash 3.2.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-31: every script in `factory/scripts/tests/` run; each changed behaviour has a check that fails without it (two mutants below); refusals change nothing and name the way out; flags, exit codes and settings match the header, the DoD, `factory/INDEX.md` and split-code-cards.md rule 5. 3 items fixed on the way: tests/pre-review.sh phrase checks (`f426decd`), `FACTORY_CI_TIMEOUT` and the merge-card.sh row in `factory/INDEX.md`, rule 5's exit table (`3dad26b1`).
+
+Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and docs `90663492`, doc phrases `f426decd`, INDEX and rule 5 `3dad26b1`.
 
 | AC | Evidence | Met |
 |----|----------|-----|
@@ -75,7 +76,7 @@ Every suite ran under /bin/bash 3.2.
 | AC2 | `FACTORY_CI_TIMEOUT` minutes (default 30, a whole number of at least 1). Tests: a run that never ends gives exit 5 after 10 calls, 1800 s; `=9` gives 3 calls, 540 s; `=0` and `=abc` are refused with exit 1. `CI_POLL=180`. An unreachable API, or a 404, 3 times in a row gives exit 7 and nothing pushed; down twice then success merges | yes |
 | AC3 | `definition-of-done.md` (Merging section; implementation gate), `review-loop.md` (Review depth), `implementer.md` (steps 4 and 7, Done), `reviewer-code.md` (Implementation card): the evidence is the run URL of the pushed head (green, or red only on failures the card shows are not its own); reviewers run only the card's tests, `tsc` and their mutants; the full `npm test` runs on the Mac only if GitHub is down, said on the card | yes |
 | AC4 | `implementer.md` step 7 and `reviewer-code.md` link https://github.com/kindimelokids/ebook-app/blob/master/.github/README-ci.md; nothing is copied | yes |
-| AC5 | merge-card.sh 365 ok, 0 failures (before the change: 183 ok, 182 failures, tests committed first in `6398c53f`). any-tool.sh 158 ok. board-scripts.sh 950 ok, **1 failure** ("16 the shipped indexes have no drift": `FACTORY_CI_TIMEOUT` is not in `factory/INDEX.md`). chain.sh 230 ok. dry-run.sh 0 unexpected steps. fold-scope.sh 34 ok. gate-records.sh ok (802 files). known-issues-rule.sh 24 ok. pending-rule.sh 35 ok. pre-review.sh 564 ok, 0 failures (after `f426decd`). session-identity.sh 67 ok. worktree-base.sh 26 ok | no |
+| AC5 | At `3dad26b1`: merge-card.sh 365 ok, 0 failures (before the change: 183 ok, 182 failures, tests committed first in `6398c53f`); board-scripts.sh 957 ok, 0 failures (check 16, index drift, green); chain.sh 230 ok, 0 failures; any-tool.sh 158 ok. At `f426decd`: pre-review.sh 564 ok, 0 failures. At `90663492` (nothing they read changed after): dry-run.sh 0 unexpected steps; fold-scope.sh 34 ok, 0 failures; gate-records.sh ok (802 files agree); known-issues-rule.sh 24 ok; pending-rule.sh 35 ok; session-identity.sh 67 ok, 0 failures; worktree-base.sh 26 ok, 0 failures. `sandbox.sh` is sourced, never run. Mutants of merge-card.sh: "accept any completed conclusion" fails 13 checks; "ignore the rate limit" fails 5 | yes |
 | AC6 | One call per 180 s, the first 180 s after the push. A 403 or 429 with `X-RateLimit-Remaining: 0` waits until `X-RateLimit-Reset` (at least 180 s), and so does a 200 that says remaining 0. That wait counts toward `FACTORY_CI_TIMEOUT`. Tests: a stubbed 403 is followed by a wait of 590-610 s, then a merge; a reset past the timeout gives exit 5 after 1 call; a 200 with remaining 0 waits about 400 s. Mutant "ignore the rate limit": 5 checks fail. The docs say to read the run page first and the API at most every 3 minutes | yes |
 
 ## Review
