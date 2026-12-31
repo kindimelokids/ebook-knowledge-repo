@@ -1,0 +1,79 @@
+---
+id: p0f-55-lean-review.m4-missing-phase-fold
+title: "release.sh --folded refuses a card with no phase: line, and board-scripts.sh's fold fixtures carry a phase"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/fold-scope.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
+depends_on: [p0f-55-lean-review.m3-gathered, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules]
+milestone: side
+repo: knowledge-repo
+severity: Low
+source: review of p0f-55-lean-review.m2-gathered round 1, finding 3 (the part p0f-55-lean-review.m3-gathered could not close)
+created: 2026-12-31
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-55-lean-review.m4-missing-phase-fold — fold refuses a card with no phase
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Finding 3 (Low) of `p0f-55-lean-review.m2-gathered` round 1, verbatim in part: "`fold_refusal` accepts anything it does
+not refuse. If `phase:` is missing, [...] the card folds whenever its modules are not factory ones. INDEX:82 says only
+phase 1-5 cards fold." `p0f-55-lean-review.m3-gathered` closed every other case (quoted, CRLF, `<0-8>`, `.//factory`,
+`.claude/`). A missing `phase:` still folds, because `board-scripts.sh`'s p0f-56 fold fixtures (`make_card todo fold-1`
+and the rest, no `phase=`) rely on it, and `board-scripts.sh` was held by `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules`.
+Reproduction: `fold-scope.sh`'s `fs-nophase` card (no `phase:`, `modules: []`) is folded by `release.sh --folded`.
+
+## Acceptance criteria
+
+- [ ] AC1 — `release.sh --folded` refuses a card with no `phase:` line, saying its phase is not 1-5; `fold-scope.sh`'s
+  `fs-nophase` moves to the refused set, and the check fails without the fix.
+- [ ] AC2 — `board-scripts.sh`'s p0f-56 fold fixtures carry `phase=2` (or another 1-5 phase), and `board-scripts.sh` passes.
+- [ ] AC3 — The shared refusal string in `factory/INDEX.md`'s `release.sh` row, `definition-of-done.md` §The three
+  closures and `claim-protocol.md` §Releasing a card names a missing phase too, and `fold-scope.sh`'s m3 AC5 check
+  greps the new string; `release.sh`'s header and `fold_refusal` comment agree.
+- [ ] AC4 — `fold-scope.sh`, `board-scripts.sh`, `any-tool.sh`, `known-issues-rule.sh` and `pending-rule.sh` pass under
+  `/bin/bash` 3.2; every changed document ≤300 lines with an exact INDEX.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `board/done/p0f-55-lean-review.m3-gathered.md` | Pre-flight AC3 row and handoff: why this part was left |
+| `factory/scripts/release.sh` | `fold_refusal` |
+| `factory/scripts/tests/fold-scope.sh`, `factory/scripts/tests/board-scripts.sh` (§p0f-56 fixtures, around line 194) | the checks |
+
+## Out of scope
+
+- Every other case of finding 3: closed by `p0f-55-lean-review.m3-gathered`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: filed from `p0f-55-lean-review.m3-gathered` AC3: the missing-phase case
+  needs an edit to `board-scripts.sh`, outside that card's modules and held by an in-flight card.

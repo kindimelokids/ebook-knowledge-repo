@@ -77,7 +77,26 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s and `factory/agents/reviewer-spec.md`'s checklists on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s and `factory/agents/reviewer-spec.md`'s checklists on 2026-12-31, 2 items fixed
+  (`.//factory/x` tidies to `/factory/x` under `module_tidy`, so `fold_refusal` also drops a leading `/`; claim-protocol's row
+  now also names "each id is named once" and "inside this checkout"). Moot check against p0f-54.m1, p0f-68, p0f-67.m4: none of
+  findings 1-4 or the AC5 gap was moot; at ff6876ef (the base) the old texts still stood (AGENTS.md:36-37, orchestrator.md:47,
+  split.sh:74, release.sh:57-61, INDEX.md:87, definition-of-done.md:79, planner.md:40/:58, SKILL.md:36-37, claim-protocol.md:115).
+  Tests first: 25214829 (fold-scope.sh: 36 ok, 32 FAIL); fix 08860746; narrowed by 20ca96a5 (fold-scope.sh 66 ok, 0 FAIL).
+  **Not closed here, one case of finding 3:** a card with no `phase:` line still folds (judged by repo and modules, as
+  before). Refusing it failed 17 checks of `board-scripts.sh`'s p0f-56 fold tests (their fixtures have no `phase=`; run
+  at 08860746: 17 FAIL, all `56 ...`); `board-scripts.sh` is outside `modules:` and held by
+  `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` (in review). Filed as
+  `todo/p0f-55-lean-review.m4-missing-phase-fold` (owner-delegated 2026-12-31: recommended option, the scope rule).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `AGENTS.md:36-38` rule 6: "a Phase 1-5 product document ... on any other card (code, any card from Phase 6 on, ...)"; fold-scope.sh "m3 AC1-2 AGENTS.md names the Phase 1-5 test" | yes |
+| AC2 | One card-phase test: `orchestrator.md:46-48`, `split.sh:74-75`, `review-loop.md:248-250` (drops "once code is planned"; a Phase 1-5 card run late is still a product document card); milestone F line for `p4-07`/`p4-09` at `planner.md:43-46` (owner-delegated 2026-12-30: recommended option). fold-scope.sh "m3 AC2 ..." and "m3 AC1-2 ..." checks | yes |
+| AC3 | `release.sh:49-70` `fold_refusal`: phase read without CR or quotes; a filled-in phase folds only if `[1-5]` (`<0-8>` refused; a missing one is not: m4 card), modules via `module_tidy` plus leading `/`, `.claude` counts as factory; header `release.sh:39-45`; `INDEX.md:87,104`; `definition-of-done.md:78-79`. fold-scope.sh cards fs-tmpl, fs-q0, fs-q6, fs-cr0, fs-cr6, fs-dslash, fs-dotclaude refused; fs-q3, fs-cr3 fold. Dry run over all 808 board cards: 406 fold, every one phase 1-5; no phase 1-5 knowledge-repo card without a factory module refused | yes, but for a missing `phase:` (to `p0f-55-lean-review.m4-missing-phase-fold`) |
+| AC4 | `planner.md:40-42` and `:61-63`, `SKILL.md:36-38`: "an edit this planning card makes to the document the list is about (a spec or feature file; the gate packet, for the plans list)", as reviewer-plan.md:68-70 | yes |
+| AC5 | `claim-protocol.md:115` names "a code card, a factory card (phase 0, or a module in `factory/`, `.claude/`, `AGENTS.md` or `CLAUDE.md`) and any card whose `phase:` is filled in but not 1-5 (6-8, or `<0-8>` as the template has it)", the same string as `INDEX.md:87` and `definition-of-done.md:79`, plus unclaimed, `todo/`, named once, list inside the checkout; fold-scope.sh "m3 AC5 ..." greps the string in all three | yes |
+| AC6 | `/bin/bash` 3.2: fold-scope.sh 66 ok 0 FAIL (32 FAIL at 25214829); known-issues-rule.sh 24 ok; pending-rule.sh 35 ok; any-tool.sh 158 ok, all at 20ca96a5; board-scripts.sh 1006 ok 0 FAIL at 20ca96a5 (17 FAIL, all `56 ...`, at 08860746); merge-card.sh 151 ok. `wc -l`: review-loop 300, definition-of-done 300, claim-protocol 273, INDEX 123, planner 78, SKILL 97, orchestrator 95, AGENTS.md 62; no heading changed, so every INDEX stays exact | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -92,3 +111,6 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a: filed from `p0f-55-lean-review.m2-gathered` round 1 findings 1-4 and the author's
   `claim-protocol.md:115` gap (coordinator brief: agent implementer, reviewer-code, milestone side; AC2's direction owner-delegated).
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: AC1, AC2, AC4-AC6 done, AC3 but one case (Pre-flight); AC3's missing-`phase:` case left to
+  `todo/p0f-55-lean-review.m4-missing-phase-fold` (it needs `board-scripts.sh`, outside `modules:`, held by p0f-65.m2).
+  To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
