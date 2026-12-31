@@ -63,7 +63,18 @@ becomes a glob character class. Every fix needs a check that fails without it.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation and factory-script parts) on 2026-12-31, 0 items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 loops one per line, no pathname expansion | `factory/scripts/lib.sh:296-322` `module_holder` (`$mine`, `$theirs` read by `while IFS= read -r` from here-docs); `lib.sh:1274-1300` chain guard (`$chain_mods` on fd 3, `$mods` from a here-doc); `factory/scripts/pre-review.sh:110-114` `mod_list` array, used at `:126` (a), `:234` (t) and `:239` (the `app_tests_reaching` call); `lib.sh:383`, `:398` `app_tests_reaching` passes its modules as an array. Checks run from `$GLOBCWD`, a folder that holds `pfx/dir`, `pfx/chdir`, `pfx/chb/i` and `src/app/orders/{o,x}`: `factory/scripts/tests/board-scripts.sh:487-488` prove the folder rewrites `pfx/di?` and `[orderId]`; `:490`, `:493` module_holder (`?` on each side); `:501`, `:507` module_holder (`[orderId]` on each side); `:520`, `:522` chain guard (`?` on the card's side, `[id]` on the chain's); `:548-553` pre-review.sh (a) and (t), run from here and from the glob folder | Yes |
+| AC1 the checks fail on the unquoted loops | Mutants on a scratch copy, each re-expanding one entry as a glob, run against the 49 `65.m2` checks: M1 `$mine` 9 fail, M2 `$theirs` 8, M3 chain `$chain_mods` 3, M4 chain `$mods` 3, M5 pre-review (a) 2, M6 pre-review (t) 1, M7 the `app_tests_reaching` call 2, M8 its `ls-tree` 1; unmutated 0 | Yes |
+| AC2 `fm_list` reads a dynamic route as one item | `lib.sh:195-214` (`paired`, no item starting with `[`). `board-scripts.sh:463-470` (`[a, b]` list, a list of one, a `  - a` list quoted or not, `[[...slug]]`); `:471-478` nine lists still refused (`[src/a], [src/b]`, `[src/[id]`, `[src/a, src/b`, `[[src/a]]`, `[src/[id]]]`, `[src/a] src/b`, `- [src/a]`, `- src/[id]]`, `- src/[id`). Mutants: no pairing check 4 fail, no leading-`[` check 2 fail. The `33`/`39` refusals of odd lists all pass | Yes |
+| AC2 end to end through `claim.sh` | `board-scripts.sh:495` claims (exit 0) with nothing overlapping; `:496-499` held (exit 3) by `src/app/orders` and `src/app/orders/[orderId]` with the message naming both entries; `:510-518` the reverse, flow and block list, with the message; `:501`, `:503`, `:505-509` free against `src/app/orders/o/page.tsx` and `x/page.tsx` both ways; `:524-525` the chain guard holds a file under a chain's `[id]` route; `:548-549` `pre-review.sh` reports `PASS (a)` for `src/app/orders/[orderId]/page.tsx` | Yes |
+| AC3 every `factory/scripts/tests/*.sh` under /bin/bash 3.2 | Run on 064aac1f, GNU bash 3.2.57(1): the folder holds 13 `.sh` files. `any-tool.sh` 158 ok, `board-scripts.sh` 1006 ok (49 of them `65.m2`), `chain.sh` 230 ok, `dry-run.sh` 0 unexpected steps, `fold-scope.sh` 34 ok, `gate-records.sh` 813 files agree, `known-issues-rule.sh` 24 ok, `merge-card.sh` 389 ok, `pending-rule.sh` 35 ok, `pre-review.sh` 573 ok, `session-identity.sh` 67 ok, `worktree-base.sh` 26 ok, all exit 0 with 0 failures; `sandbox.sh` is a sourced helper (run alone: exit 0, no output) | Yes |
+
+Failing first: on e9fc9a9a (checks only) the `65` block aborts at its first claim, `FAIL card 'pcb': the list in 'modules' cannot be read whole`, since the old `fm_list` refuses the seeded chain's `[id]`.
+`pre-review.sh <id> <app-worktree>` not run: this is a knowledge-repo card with no app worktree.
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
 
@@ -77,3 +88,4 @@ becomes a glob character class. Every fix needs a check that fails without it.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-999d211c: gathered from round 1 (PASS) of `p0f-65-claim-prefix-aware-modules.m1-gathered`: Mediums 1 and 2, in one card at the coordinator's direction.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: checks e9fc9a9a, loops 488971ea, `fm_list` 064aac1f (loops before `fm_list`, as the Goal asks). Also fixed, as the same defect on the path a dynamic route now takes: pre-review.sh's (t) loop and its `app_tests_reaching` call, and the `ls-tree` inside `app_tests_reaching` (git's `ls-tree` reads `[id]` literally; only the shell globbed it). Residual risk, out of scope here: `claim.sh` `scope_warnings` (`claim.sh:35`, `:47`, `:49`) still expands `$mods` unquoted, so a code card listing `src/app/orders/[orderId]` claimed from a folder that holds `src/app/orders/o` can get a wrong or missing WARN; the claim decision is not affected. That needs a card that declares `factory/scripts/claim.sh`.
