@@ -210,6 +210,11 @@ Notes:
   `m2 AC1: a book whose renders show fewer words a page than the theme's 370 counts a cut's pages at its own rate` (`canLose(2230, 296)`
   is 4, `canLose(2230)` and `canLose(2230, 580)` 3); it fails under M5 (`perPage = CHAPTER.wordsPerPage`, run by hand, src restored), and
   passes at head. The six books' render bounds are head's own counts (2, 2, 2, 2, 2, 1): real engine 6 of 6 pass at `004ba58`.
+- Closure: Passed (round 1 `VERDICT: PASS`, Medium 1 and Low 2 folded by the implementer), 2026-12-31. Merged by `merge-card.sh` as
+  `2114570` on the app's master (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run
+  https://github.com/kindimelokids/ebook-app/actions/runs/52883605030 on the merge commit, and run
+  https://github.com/kindimelokids/ebook-app/actions/runs/52880130043 on the branch head `e89c07f`; the narrow suite was
+  `test/generation.test.ts` and `test/generation-rewrite.test.ts`, 194 tests, 104 pass, 0 fail, 90 skipped).
 
 ## Handoff log
 
@@ -219,3 +224,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: implemented at `e35d8c9` (tests first `b011f3a`), CI Success on `e35d8c9` (run 52872322093), real engine 90 of 90; AC1 partly met. The theme changed under the card (p6-f03-05b.m1); the Pre-flight explains which clauses hold and why. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: round 1 PASS recorded; Medium 1 and Low 2 folded (`004ba58`); origin/master merged in (`e89c07f`); follow-up `p6-f03-10-attempt-makes-book.m8-first-plan-pages` filed for the stale first plan.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: merged as `2114570` (merge commit CI run 52883605030 Success); closed done. Next on `generation`: m7, then m8.
