@@ -11,7 +11,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
 NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
 mkdir -p "$SEED/kitest"
 printf '# Known issues\n\n- fs-p0, fs-fmod, fs-fdir, fs-agents, fs-claude, fs-p6, fs-p8, fs-spec, fs-arch, fs-nophase, fs-near, fs-mixed,\n'\
-'  fs-tmpl, fs-q0, fs-q6, fs-cr0, fs-cr6, fs-dslash, fs-dotclaude, fs-q3, fs-cr3\n' \
+'  fs-tmpl, fs-q0, fs-q6, fs-cr0, fs-cr6, fs-dslash, fs-dotdot, fs-dotclaude, fs-q3, fs-cr3\n' \
   > "$SEED/kitest/known-issues-t.md"
 make_card todo fs-p0 phase=0 'modules=[]' </dev/null
 make_card todo fs-fmod phase=2 'modules=[factory/standards/review-loop.md]' </dev/null
@@ -31,6 +31,7 @@ make_card todo fs-q6 "phase='6'" 'modules=[]' </dev/null
 make_card todo fs-cr0 $'phase=0\r' 'modules=[]' </dev/null
 make_card todo fs-cr6 $'phase=6\r' 'modules=[]' </dev/null
 make_card todo fs-dslash phase=3 'modules=[.//factory/x.md]' </dev/null
+make_card todo fs-dotdot phase=3 'modules=[././factory/x.md]' </dev/null
 make_card todo fs-dotclaude phase=3 'modules=[.claude/agents]' </dev/null
 make_card todo fs-q3 'phase="3"' 'modules=[projects/ebook-generator/specs/spec.md]' </dev/null
 make_card todo fs-cr3 $'phase=3\r' 'modules=[]' </dev/null
@@ -45,7 +46,7 @@ export FACTORY_SESSION=me
 KI=kitest/known-issues-t.md
 fold() { run "$A" release --folded "$KI" -m "folded into known-issues-t.md" "$@"; }
 not_folded() { ! fold "$@"; }
-for c in fs-p0 fs-fmod fs-fdir fs-agents fs-claude fs-mixed fs-q0 fs-cr0 fs-dslash fs-dotclaude; do
+for c in fs-p0 fs-fmod fs-fdir fs-agents fs-claude fs-mixed fs-q0 fs-cr0 fs-dslash fs-dotdot fs-dotclaude; do
   check "m2 F3 a factory card is not folded: $c"          not_folded "$c"
   check "m2 F3 ... it says why"                            says "factory card"
   check "m2 F3 ... and it stays in todo/"                  in_col "$A" todo "$c"
