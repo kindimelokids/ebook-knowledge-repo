@@ -55,7 +55,7 @@ only if that run succeeds. `--ci <run-url>`, the head's run, is an optional earl
 the merge's run; the script's header has the rest. Exit **0** merged, or already merged; **1** nothing done, nothing left behind;
 **4** the merge failed (a conflict, or git could not commit); **5** install, pre-check or the merge's CI run failed or timed out
 (it names the run), the tree changed, or (`--tested`) is not the tree CI passed; **6** origin declined the push 3 times; **7** not
-the card's fault (origin moved on every try, a fetch kept failing, the API did not answer). On 4-7 nothing is pushed, the worktree
+the card's fault (origin moved on every try, a fetch kept failing, the API did not answer, the install or suite was stopped by a Ctrl-C or a kill, or git failed unexpectedly after the worktree was made). On 4-7 nothing is pushed, the worktree
 kept: remove it as printed and rerun. A fix to `card/<id>` after a PASS goes back to review as a new round (`release.sh <id>
 in-progress`), never merged unreviewed; after a round-2 PASS it is a [split](review-loop.md#the-split). Never release after a nonzero exit.
 

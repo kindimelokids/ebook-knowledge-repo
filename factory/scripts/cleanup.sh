@@ -57,12 +57,15 @@ done
 say ""
 say "## worktrees"
 n=0; by_name=""
+# A merge worktree (merge-card.sh) stands at <worktrees of any knowledge-repo checkout>/merge/<id>:
+# this checkout's WT_ROOT/merge/<id>, or another checkout's, which is beside WT_ROOT.
+is_merge_wt() { local p; p="$(dirname "$1")"; [ "$(basename "$p")" = merge ] && [ "$(dirname "$(dirname "$p")")" = "$(dirname "$WT_ROOT")" ]; }
 while IFS= read -r line; do
   d="${line#* }"; id="${line%% *}"
   # On a detached HEAD (marked by a space at the end) only the directory names the card.
   # A merge worktree (merge-card.sh: WT_ROOT/merge/<id>) is the card's, even if the board has no such card.
   case "$d" in *' ') d="${d% }"
-    case "$d" in "$WT_ROOT/merge/"*) ;; *) card_column "$id" >/dev/null || continue ;; esac
+    is_merge_wt "$d" || card_column "$id" >/dev/null || continue
     by_name="$by_name$d
 " ;; esac
   [ -d "$d" ] || continue                          # gone: counted below
@@ -73,10 +76,13 @@ while IFS= read -r line; do
     done|none)
       say "  orphan: $d — card is in ${col}/${dirty}"
       case "$d" in
-        "$WT_ROOT/merge/"*)                           # worktree.sh looks for WT_ROOT/<id>, not here
+        */merge/*) is_merge_wt "$d" && mw=1 || mw=0 ;; *) mw=0 ;;
+      esac
+      case "$mw" in
+        1)                                            # worktree.sh looks for WT_ROOT/<id>, not here
           if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
             app_git worktree remove "$d" || warn "  could not remove $d"
-            rmdir "$WT_ROOT/merge" 2>/dev/null || true
+            rmdir "$(dirname "$d")" 2>/dev/null || true
           elif [ -n "$dirty" ]; then
             warn "  refusing to remove a dirty worktree: $d"
           else

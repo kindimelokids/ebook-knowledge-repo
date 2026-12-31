@@ -78,8 +78,8 @@
 #   0  merged and pushed, or already merged
 #   1  nothing done and nothing left behind: bad usage, no such card branch, no usable main,
 #      an origin not on GitHub, a --ci run that is not a Success of the head or a head without
-#      main, the first fetch failed, the worktree could not be made, or a directory is in the way
-#      (refused; it is left alone)
+#      main, the first fetch failed, the worktree could not be made (one that git made before it
+#      failed, by a hook, is removed again), or a directory is in the way (refused; it is left alone)
 #   4  the merge failed, nothing pushed, worktree kept: a conflict, or git could not make the
 #      merge commit (signing, a hook); the message says which, with git's own words
 #   5  install or suite failed, or left the tree changed, or (--tested) the merge is not the tree
@@ -89,8 +89,9 @@
 #      main); its message is printed; worktree kept
 #   7  stopped without pushing for a reason that is not the card's: origin moved on every
 #      try, a fetch kept failing, origin refused the CI branch, the Actions API did not answer,
-#      or git failed unexpectedly after the worktree was made; worktree kept; nothing is wrong
-#      with the card, run it again
+#      the install or suite ended with the status of a Ctrl-C or a kill (130, 143), or git failed
+#      unexpectedly after the worktree was made; worktree kept; nothing is wrong with the card,
+#      run it again
 # Every git command that changes anything runs as `git -C "$M"` in that worktree. Only
 # fetch, worktree add, worktree prune and worktree remove run against the app repo, whose
 # working tree, index and checked-out branch they leave alone. No push is ever forced.
@@ -207,7 +208,13 @@ if [ -e "$M" ]; then
   and run this again."
 fi
 mkdir -p "$(dirname "$M")"
-app_git worktree add -q --detach "$M" "origin/$MAIN" || die "cannot make the merge worktree $M"
+if ! app_git worktree add -q --detach "$M" "origin/$MAIN"; then
+  # git may have made the worktree before it failed (a post-checkout hook): this script just made
+  # the directory (it was not there above), so it takes it away again and leaves nothing behind.
+  app_git worktree remove --force "$M" 2>/dev/null || true
+  rm -rf "$M"; app_git worktree prune; rmdir "$(dirname "$M")" 2>/dev/null || true
+  die "cannot make the merge worktree $M"
+fi
 wt() { git -C "$M" "$@"; }
 
 remove_cmd() { printf 'git -C %s worktree remove --force %s' "$(shquote "$APP_ROOT")" "$(shquote "$M")"; }
@@ -269,24 +276,37 @@ $MERGE_OUT" ;;
 # worktree. The suite must leave the tree as it found it: nothing changed, nothing added, nothing
 # hidden from git status, HEAD where it was. Otherwise what passed is not what would be pushed.
 # Ignored files go too, nested repositories included, except node_modules, which the install keeps.
+# step <command>: run it in the worktree. 0 passed; 9 it ended with the status of a Ctrl-C or a kill
+# (130, 143: a runner that catches the signal exits so), STOPPED has the status; 5 any other failure.
+STOPPED=""
+step() {
+  local r=0
+  ( cd "$M" && bash -c "$1" ) || r=$?
+  [ "$r" -ne 0 ] || return 0
+  if [ "$r" -eq 130 ] || [ "$r" -eq 143 ]; then STOPPED="$r"; return 9; fi
+  return 5
+}
 test_head() {
-  local hidden
+  local hidden st
   wt reset -q --hard "$1" && wt clean -q -ffdx -e node_modules || return 5
-  ( cd "$M" && bash -c "$INSTALL" ) || return 5
-  ( cd "$M" && bash -c "$SUITE" ) || return 5
+  step "$INSTALL" || return $?
+  step "$SUITE" || return $?
   [ "$SUITE_SET" -eq 1 ] || schema_check || return 5
   if [ "$(wt rev-parse HEAD)" != "$1" ]; then
     warn "the install or suite moved HEAD ($1 -> $(wt rev-parse HEAD)); only the merge commit may be pushed"
     return 5
   fi
   # --untracked-files=all: status.showUntrackedFiles=no must not switch this check off.
-  if [ -n "$(wt status --porcelain --untracked-files=all)" ]; then
+  # A git that fails gives no output, and no output must not pass for a clean tree.
+  st="$(wt status --porcelain --untracked-files=all)" || { warn "git failed while checking the tree the install or suite left (see above); the tree cannot be checked"; return 5; }
+  if [ -n "$st" ]; then
     warn "the install or suite changed the tree it tested; what passed is not what would be pushed:"
-    wt status --porcelain --untracked-files=all >&2
+    printf '%s\n' "$st" >&2
     return 5
   fi
   # A file marked skip-worktree or assume-unchanged is hidden from status: the check cannot see it.
-  hidden="$(wt ls-files -v | grep -v '^H ' || true)"
+  hidden="$(wt ls-files -v)" || { warn "git failed while checking for hidden files (see above); the tree cannot be checked"; return 5; }
+  hidden="$(printf '%s\n' "$hidden" | grep -v '^H ' || true)"
   if [ -n "$hidden" ]; then
     warn "the install or suite hid files from git status (skip-worktree or assume-unchanged), so the tree cannot be checked:"
     printf '%s\n' "$hidden" >&2
@@ -413,6 +433,7 @@ while :; do
   Merge origin/$MAIN into $BRANCH, push, wait for that head's CI run to show Success, then close with that run"
   fi
   rc=0; test_head "$mc" || rc=$?
+  [ "$rc" -ne 9 ] || keep 7 elsewhere "the install or suite was interrupted (it exited $STOPPED, the status of a Ctrl-C or a kill), not failed; nothing pushed"
   [ "$rc" -eq 0 ] || keep 5 card "install or suite failed on the merge of $BRANCH; nothing pushed"
   [ "$gated" = "$mc" ] || { ci_gate "$mc"; gated="$mc"; }   # a declined push tries the same commit again
   if push_out="$(wt push -q origin "$mc:refs/heads/$MAIN" 2>&1)"; then
