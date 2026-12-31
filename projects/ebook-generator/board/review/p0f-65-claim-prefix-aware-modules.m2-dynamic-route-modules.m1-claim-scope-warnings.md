@@ -75,7 +75,22 @@ Follow-up of `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` round 
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/lib.sh `card_named_app_paths` (the filter `tok ~ /[][ <>*?{}()|,;:]/`) | A card's AC or Files-to-load can still not name a bracketed path such as `src/app/orders/[orderId]/page.test.tsx`. The path is dropped before the held check. The card says this is by design and out of scope. | The scope warning never fires for a bracketed path a card names outside its modules. This only loses a warning, never causes a false one. The claim and hold decisions do not change. |
+
+Notes:
+- No glob expansion left in scope_warnings (heredoc reads, "${modlist[@]}", empty-array guard for bash 3.2).
+- fm_list output byte-identical across every board card under old and new lib.sh (6271 lines).
+- board-scripts, any-tool, session-identity, worktree-base, fold-scope: 0 failures under /bin/bash 3.2.57.
+- Mutants: `for m in $mods` restored (1 check fails); `[]`/`[^` refusal removed (10 checks fail). Both killed.
+- Tests first (b5764d8e) before fix (7e55db1d).
+````
 
 ## Handoff log
 
