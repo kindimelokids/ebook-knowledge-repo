@@ -4,7 +4,7 @@ title: "Page loss per cut for a chapter over 800 words matches the real theme"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: side
@@ -15,7 +15,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T04:16:13+0530
 branch: card/p6-f03-10-attempt-makes-book.m2-long-chapter-cuts
-review_round: 0
+review_round: 1
 review_lines: 1
 ---
 
@@ -194,3 +194,4 @@ Any module but `generation`; the first plan's figures; the bias learning (m1 AC7
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `e35d8c9`: OK, all checks passed; the card's tests 14 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: implemented at `e35d8c9` (tests first `b011f3a`), CI Success on `e35d8c9` (run 52872322093), real engine 90 of 90; AC1 partly met. The theme changed under the card (p6-f03-05b.m1); the Pre-flight explains which clauses hold and why. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
