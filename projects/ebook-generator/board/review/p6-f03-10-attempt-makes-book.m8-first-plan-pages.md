@@ -4,7 +4,7 @@ title: "The first plan's chapter pages match today's course theme, so the first 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m2-long-chapter-cuts, p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test]
 milestone: A
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2026-12-31T09:12:25+0530
 branch: card/p6-f03-10-attempt-makes-book.m8-first-plan-pages
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.m8-first-plan-pages — The first plan's chapter pages match today's theme
@@ -205,3 +207,4 @@ changes, each with its reason:
   Pre-flight) by coordinator decision of 2026-12-31. Depends on m7 so that m7, next on `generation`, is not held up. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `16700b8`: OK, all checks passed; the card's tests 15 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). app head 16700b8, CI run 52903668816 Success; tier light
