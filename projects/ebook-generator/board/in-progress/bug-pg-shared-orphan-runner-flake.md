@@ -29,9 +29,10 @@ Implementer effort: Sonnet medium. Reviewer: reviewer-code, Opus medium.
 4. [Acceptance criteria](#acceptance-criteria)
 5. [Files to load](#files-to-load)
 6. [Out of scope](#out-of-scope)
-7. [Pre-flight](#pre-flight)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+7. [Root cause](#root-cause)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## Reproduction
 
@@ -71,13 +72,13 @@ Environment: local Mac (12 cores), 2026-12-31, during the 50-run series of `bug-
 
 ## Acceptance criteria
 
-- [ ] AC1 — The timing dependency is reproduced deterministically, by injecting the timing (not by repeating runs), with a
+- [x] AC1 — The timing dependency is reproduced deterministically, by injecting the timing (not by repeating runs), with a
   test committed before the fix that fails on the current code; the root cause is named on the card with that evidence.
-- [ ] AC2 — Fixed in whichever file holds it; `High 1` is not weakened: it still checks that the orphan is given no
+- [x] AC2 — Fixed in whichever file holds it; `High 1` is not weakened: it still checks that the orphan is given no
   database, gets a "runner" error, and that no cluster, folder or owner is left. Raising the timeout is not the fix.
-- [ ] AC3 — `test/pg-shared.test.ts` passes 50 runs in a row under load (load method recorded), every run exit 0 and the
+- [x] AC3 — `test/pg-shared.test.ts` passes 50 runs in a row under load (load method recorded), every run exit 0 and the
   same test count. `npx tsc --noEmit` exits 0. Full suite: the GitHub run URL for the branch head, Success.
-- [ ] AC4 — The handoff log names the root cause, not the symptom.
+- [x] AC4 — The handoff log names the root cause, not the symptom.
 
 ## Files to load
 
@@ -93,9 +94,83 @@ Environment: local Mac (12 cores), 2026-12-31, during the 50-run series of `bug-
 - Any other test of the file that did not fail.
 - Retrying the test or raising its timeout as the fix.
 
+## Root cause
+
+Two things together; neither fails alone.
+
+1. **A dead runner that is not reaped yet counts as alive.** The runner is SIGKILLed by the test process, its parent, which
+   reaps it on its own event loop; on a loaded machine that comes late. Until then the runner is a zombie, and
+   `kill(pid, 0)` still succeeds on it (checked on this Mac with perl: `kill 0` ok on a `Z` process, `ESRCH` after the
+   reap). The orphan's first test ends as soon as it is re-parented, at the runner's death, not its reap; so its second
+   test's `startTestPg` saw the runner alive, made the run folder, spawned an owner (which, the runner still a zombie,
+   began `initdb`: seen in the scratch run) and slept 50 ms for the next round.
+2. **The orphan dies at the first turn of its event loop.** It reports to the dead runner over a stdout pipe; the report
+   of its first test fails with `EPIPE`, nobody handles the error, and the process ends (`uncaughtException: write EPIPE`,
+   logged by a preload). With no sleep (the runner already reaped) the second test answers inside the same turn and the
+   test passes; any wait, even `setTimeout(0)` (tried: 0, 20, 50, 200 ms), loses the answer every time.
+
+So under load (late reap) the orphan slept, died and never wrote `result`: the 40 s timeout. Had it lived, it would have
+been given a database by a cluster started for a dead runner (shown with the EPIPE guard and the old code).
+
+Fix: `pg.ts` `runnerGone`: a `node --test` file whose parent is no longer the runner it was loaded under has lost that
+runner, reaped or not. The orphan fixture now ignores stdout errors, so a regression shows as the wrong answer, not a
+timeout. Residual, not fixed: an owner (its parent is the file, not the runner) still takes an unreaped runner for alive
+until it is reaped; it then stops and cleans up as before.
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (the run-5 read of a half-written file).
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review bug-pg-shared-orphan-runner-flake at `049b76e` (base `05f550d`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 26 file(s), 26 pass, 0 fail: `test/ai-text-metering.test.ts` pass, `test/billing.test.ts` pass, `test/catalog.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/db.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/images.test.ts` pass, `test/instrumentation.test.ts` pass, `test/jobs.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library.test.ts` pass, `test/metering.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/pg-shared.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/start-up-database.test.ts` pass, `test/validator.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/pg-shared.test.ts:395` "High 1 (flake)" with `HOLDER` (`:375`): the runner's parent SIGKILLs it and keeps its own event loop still until the orphan answers, so the runner stays dead and unreaped (the test asserts `held` = `{ zombie: true }`). Committed alone at `05d9710`, before the fix; on that code it failed in 40354 ms with `timed out waiting for the orphaned second test to answer`, the reported message. With the fixture's EPIPE guard (`8e16b50`) and the old `pg.ts` it fails as `the orphan was given a database: postgres://...` (run by hand, pg.ts reverted in the worktree). Root cause: §Root cause below | yes |
+  | AC2 | `test/helpers/pg.ts:42` `runnerGone`, used at `:98`: a file of `node --test` also takes its runner for gone once `process.ppid` is no longer the runner it was loaded under. `High 1` (`:325`) keeps all its asserts (no `url`, `/runner/`, no owner, folder or `--run-owner` left); only its reads wait for a whole file (`whole`, `:312`) and its fixture ignores stdout errors (`:229`). No timeout raised | yes |
+  | AC3 | `test/pg-shared.test.ts` 50 runs in a row at `049b76e`: 50/50 exit 0, `tests 30 pass 30 fail 0` each, 27-90 s per run, `High 1 (flake)` 0.4-1.3 s. Load: the shared Mac's own (other sessions), no load generator (coordinator rule 2026-12-31); 1-minute load 5.70-38.41 at the runs' starts and ends, a run started only below 30 (8 waits). An earlier series at `8e16b50` failed run 5 (`Unexpected end of JSON input`: a read of a file still being written, fixed by `whole` at `049b76e`). `npx tsc --noEmit` exit 0. Full suite: https://github.com/kindimelokids/ebook-app/actions/runs/52867492902 Success on `049b76e` | yes |
+  | AC4 | Handoff log, 2026-12-31 line "root cause" | yes |
+
+  ```
+  pre-review bug-pg-shared-orphan-runner-flake: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-36/bug-pg-shared-orphan-runner-flake
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) no commit touches src/, so there is nothing the tests must precede
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 26 test file(s) are this card's: test/ai-text-metering.test.ts test/billing.test.ts test/catalog.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/db.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/images.test.ts test/instrumentation.test.ts test/jobs.test.ts test/library-download-local.test.ts test/library.test.ts test/metering.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/pg-shared.test.ts test/start-up-database-app.test.ts test/start-up-database.test.ts test/validator.test.ts test/worker-entry.test.ts test/worker-render.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-quote/catalog-quote.test.ts tests/f02-quote/price-held.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/ai-text-metering.test.ts
+  PASS (t) test/billing.test.ts
+  PASS (t) test/catalog.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/db.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/images.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/jobs.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/metering.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/pg-shared.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  REVIEW light (effort medium): 0 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review bug-pg-shared-orphan-runner-flake: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -108,3 +183,9 @@ Environment: local Mac (12 cores), 2026-12-31, during the 50-run series of `bug-
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: filed while running AC3 of `bug-pg-shared-start-error-flake-recurs`
   (implementer rule: an unrelated bug noticed is filed, not fixed). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `049b76e`: OK, all checks passed; the card's tests 26 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: root cause: a runner that is dead but not yet reaped (its parent, under
+  load, slow to reap) still answers `kill(pid, 0)`, so the orphan's `startTestPg` took it for alive, started an owner and
+  waited; meanwhile the orphan's unhandled `EPIPE` on its stdout to the dead runner ended it before it answered. Fixed in
+  `pg.ts` (`runnerGone`: the file's parent is no longer its runner); staged by `HOLDER`, which keeps the runner a zombie.
+  App branch `card/bug-pg-shared-orphan-runner-flake` at `049b76e`; CI Success run 52867492902. Released to review.
