@@ -78,7 +78,7 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 - [x] AC3 — The class: every other case part that asked for "a table" (the general set's What to do, "a table fits here", and any
   other the prompt names) either takes the same three-column rule with its own column meanings that print without a header, or
   asks for numbered lines or a list instead; the card states which, for each part, and a test pins it.
-- [ ] AC4 (carried by `p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page`: no page test pins a label before its own cell) — The reproduction, run again: the header-dependent table never reaches `layout` (the writer check refuses it), and a
+- [x] AC4 (carried by `p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page`: no page test pins a label before its own cell; ticked 2026-12-31: that card passed round 1 and merged the chain at `612e258`) — The reproduction, run again: the header-dependent table never reaches `layout` (the writer check refuses it), and a
   drug / dose / note table still prints as the parent's numbered lines, dose bold, with no overflow on `caseSample('en')` under
   real Typst (the parent's render-case tests pass unchanged).
 
@@ -257,3 +257,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL on 1 High (the page test does not pin a label before its own cell), split into `p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page` (depth 2) with Lows 2 and 3 (coordinator exception to rule 6, 2026-12-31). AC4 unticked, carried by it. Closes unmerged: `chain.sh --may-merge` exits 2 with the fix card open (rule 1); branch `card/p6-f05-04-lay-out-case-book.f1-case-table-shape` at 94b2edb is on origin. Held scope: HANDOFF Known gaps chain line added; the dependents re-pointed to the fix card (p6-f03-15, p6-f05-01.m2, p6-f05-04.m1-m4, p6-f05-06); this session claims the fix card next.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 split into 1 fix card(s)
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: chain merged to app master at `612e258` (rule 3, by the fix card); AC4 ticked.

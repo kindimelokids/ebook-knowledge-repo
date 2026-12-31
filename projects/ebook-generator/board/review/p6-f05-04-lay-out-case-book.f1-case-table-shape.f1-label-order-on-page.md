@@ -178,6 +178,7 @@ Notes:
 - Q4: chain.sh --check-base 0 at 861b009; --may-merge 0. This card merges the chain.
 ````
 
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. The chain merged (split-code-cards.md rule 3, `chain.sh --may-merge` exit 0): `card/p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page` at `7aa24b2` (head CI Success: https://github.com/kindimelokids/ebook-app/actions/runs/52888213032) merged into app master by `merge-card.sh --ci` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--suite` layout-case.test.ts: 28/28) at `612e258`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52889731014 (the merge commit).
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -188,3 +189,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `861b009`: FAIL, 10 problem(s); the card's tests 23 pass, 0 fail; review tier full (effort high).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch made at the tip origin/card/p6-f05-04-lay-out-case-book.f1-case-table-shape (94b2edb); tests first 31421d8, fix bc6f68c, origin/master e4e991c merged at 861b009 (clean). CI Success https://github.com/kindimelokids/ebook-app/actions/runs/52882216227. T1-T4 each fail the new page-order test. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). CI Success 861b009; T1-T4 killed
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: round 1 PASS. origin/master merged in twice to keep the head over main (d948faf, 7aa24b2; both clean, CI Success). merge-card.sh merged the chain at `612e258`, merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/52889731014. HANDOFF chain line removed.
