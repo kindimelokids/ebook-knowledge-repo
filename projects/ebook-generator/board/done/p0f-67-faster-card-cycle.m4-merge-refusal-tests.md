@@ -4,7 +4,7 @@ title: "tests/merge-card.sh: the chain refusal fails on its own, and the root-of
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/tests/merge-card.sh]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -104,3 +104,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: tests in `3f409cfe`: 4 refusal checks (chain card with a branch, root of a chain, split, accepted), 5 assertions each, replacing the 4 old ones; the `rc-chain` fixture now has a branch, so it fails when the refusal goes. Each refusal mutated in `release.sh` and shown to fail its check. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
 - 2026-12-31 coordinator: round 1 PASS recorded; closed by the coordinator (test-only factory card, no merge step).
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS
