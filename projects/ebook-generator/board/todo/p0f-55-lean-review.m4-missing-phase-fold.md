@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/fold-scope.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
-depends_on: [p0f-55-lean-review.m3-gathered, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules]
+depends_on: [p0f-55-lean-review.m3-gathered, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings]
 milestone: side
 repo: knowledge-repo
 severity: Low
@@ -35,12 +35,15 @@ not refuse. If `phase:` is missing, [...] the card folds whenever its modules ar
 phase 1-5 cards fold." `p0f-55-lean-review.m3-gathered` closed every other case (quoted, CRLF, `<0-8>`, `.//factory`,
 `.claude/`). A missing `phase:` still folds, because `board-scripts.sh`'s p0f-56 fold fixtures (`make_card todo fold-1`
 and the rest, no `phase=`) rely on it, and `board-scripts.sh` was held by `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules`.
-Reproduction: `fold-scope.sh`'s `fs-nophase` card (no `phase:`, `modules: []`) is folded by `release.sh --folded`.
+Reproduction: `fold-scope.sh`'s `fs-nophase` card (no `phase:`, `modules: []`) is folded by `release.sh --folded`; so is
+a card whose `phase:` is empty or only a comment (`fm_get` reads both as `''`; round 1 of m3, Low 2).
 
 ## Acceptance criteria
 
-- [ ] AC1 — `release.sh --folded` refuses a card with no `phase:` line, saying its phase is not 1-5; `fold-scope.sh`'s
-  `fs-nophase` moves to the refused set, and the check fails without the fix.
+- [ ] AC1 — `release.sh --folded` refuses a card with no `phase:` line, an empty `phase:`, or a `phase:` holding only a
+  comment (`phase: # TBD`), saying its phase is not 1-5; `fold-scope.sh`'s `fs-nophase` moves to the refused set, new
+  fixtures `fs-empty` (`phase:`) and `fs-comment` (`phase: # TBD`), both `modules: []`, join it, and the checks fail
+  without the fix.
 - [ ] AC2 — `board-scripts.sh`'s p0f-56 fold fixtures carry `phase=2` (or another 1-5 phase), and `board-scripts.sh` passes.
 - [ ] AC3 — The shared refusal string in `factory/INDEX.md`'s `release.sh` row, `definition-of-done.md` §The three
   closures and `claim-protocol.md` §Releasing a card names a missing phase too, and `fold-scope.sh`'s m3 AC5 check
@@ -77,3 +80,5 @@ Reproduction: `fold-scope.sh`'s `fs-nophase` card (no `phase:`, `modules: []`) i
 
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: filed from `p0f-55-lean-review.m3-gathered` AC3: the missing-phase case
   needs an edit to `board-scripts.sh`, outside that card's modules and held by an in-flight card.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: m3 round 1 Lows 2-3: AC1 covers an empty or comment-only `phase:`;
+  `depends_on` adds `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings` (holds `board-scripts.sh`).

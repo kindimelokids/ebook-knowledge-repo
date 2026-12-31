@@ -46,20 +46,20 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 (Medium), verbatim: `AGENTS.md:36-37 (rule 6), vs factory/standards/review-loop.md:247-249` — The router still calls every prototype a product document, with no Phase 1-5 limit. review-loop now says that from Phase 6 on, a prototype or investigation card counts as "any other card". This file cites review-loop §Follow-up cards, so the factory gate item "every file that cites the changed text agrees" fails. AGENTS.md was outside `modules:`, and the card's handoff does not mention it. *Concrete failure:* Phase 8: an investigation card (Prototype gate in the DoD table) gets a Medium. The session follows rule 6 of the router, which every session loads, and writes the finding into `prototypes/<slug>/known-issues-*.md`. No card is filed and no later planner reads that list. This is finding 4's failure, now reached through the router.
+- [x] AC1 — Finding 1 (Medium), verbatim: `AGENTS.md:36-37 (rule 6), vs factory/standards/review-loop.md:247-249` — The router still calls every prototype a product document, with no Phase 1-5 limit. review-loop now says that from Phase 6 on, a prototype or investigation card counts as "any other card". This file cites review-loop §Follow-up cards, so the factory gate item "every file that cites the changed text agrees" fails. AGENTS.md was outside `modules:`, and the card's handoff does not mention it. *Concrete failure:* Phase 8: an investigation card (Prototype gate in the DoD table) gets a Medium. The session follows rule 6 of the router, which every session loads, and writes the finding into `prototypes/<slug>/known-issues-*.md`. No card is filed and no later planner reads that list. This is finding 4's failure, now reached through the router.
   Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
-- [ ] AC2 — Finding 2 (Medium), verbatim: `factory/standards/review-loop.md:247-249 vs factory/agents/orchestrator.md:46-48 and factory/scripts/split.sh:63` — The texts use two different tests. review-loop asks for "a Phase 1-5 card" (card phase). The orchestrator and split.sh ask for "Prototype before its code is planned" (time). They disagree on two real cards: `todo/p4-07-vercel-pdf` and `todo/p4-09-image-consistency`. Both are phase 4 Prototype cards, deferred to milestone F, "until before launch". *Concrete failure:* p4-09 runs in milestone F and passes with a Medium (say, cost per picture over the ceiling for one tier). A coordinator following orchestrator step 4 sees code already planned and files a card. Another session following review-loop sees "Phase 1-5 card, Prototype gate" and writes it into `prototypes/image-consistency/known-issues-*.md`. Milestones A-E are already planned by then, so nobody reads that list.
+- [x] AC2 — Finding 2 (Medium), verbatim: `factory/standards/review-loop.md:247-249 vs factory/agents/orchestrator.md:46-48 and factory/scripts/split.sh:63` — The texts use two different tests. review-loop asks for "a Phase 1-5 card" (card phase). The orchestrator and split.sh ask for "Prototype before its code is planned" (time). They disagree on two real cards: `todo/p4-07-vercel-pdf` and `todo/p4-09-image-consistency`. Both are phase 4 Prototype cards, deferred to milestone F, "until before launch". *Concrete failure:* p4-09 runs in milestone F and passes with a Medium (say, cost per picture over the ceiling for one tier). A coordinator following orchestrator step 4 sees code already planned and files a card. Another session following review-loop sees "Phase 1-5 card, Prototype gate" and writes it into `prototypes/image-consistency/known-issues-*.md`. Milestones A-E are already planned by then, so nobody reads that list.
   Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
-- [ ] AC3 — Finding 3 (Low), verbatim: `factory/scripts/release.sh:30-45; factory/INDEX.md:82; definition-of-done.md:78` — `fold_refusal` accepts anything it does not refuse. If `phase:` is missing, quoted (`"0"`, `"6"`), ends in CRLF (`fm_get` keeps `\r`, `fm_list` strips it), or is still the template's `<0-8>`, the card folds whenever its modules are not factory ones. INDEX:82 says only phase 1-5 cards fold. Module cleanup is written by hand (one `./` and trailing slashes) instead of using `lib.sh`'s `module_tidy`, so `.//factory/x` folds. A `.claude/…` module (used by p0f-54) does not count as factory. No current card is affected: all 706 have a bare numeric phase. *Concrete failure:* A factory card filed by hand from `task-card.md` with `phase: <0-8>` left as written and `modules: []` would be folded by `--folded`. The text says that cannot happen.
+- [x] AC3 — Finding 3 (Low), verbatim: `factory/scripts/release.sh:30-45; factory/INDEX.md:82; definition-of-done.md:78` — `fold_refusal` accepts anything it does not refuse. If `phase:` is missing, quoted (`"0"`, `"6"`), ends in CRLF (`fm_get` keeps `\r`, `fm_list` strips it), or is still the template's `<0-8>`, the card folds whenever its modules are not factory ones. INDEX:82 says only phase 1-5 cards fold. Module cleanup is written by hand (one `./` and trailing slashes) instead of using `lib.sh`'s `module_tidy`, so `.//factory/x` folds. A `.claude/…` module (used by p0f-54) does not count as factory. No current card is affected: all 706 have a bare numeric phase. *Concrete failure:* A factory card filed by hand from `task-card.md` with `phase: <0-8>` left as written and `modules: []` would be folded by `--folded`. The text says that cannot happen.
   Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
-- [ ] AC4 — Finding 4 (Low), verbatim: `factory/agents/planner.md:40, :58; factory/skills/plan-feature/SKILL.md:36-37` — Finding 5's outcome was generalised in review-loop:255-258, reviewer-plan:61-63 and known-issues-plans:28-29. The planner's own file and the planning skill still offer only "a spec edit". *Concrete failure:* A Phase 6 build planner following planner.md step 2 finds no outcome for an entry in the plans list that needs a gate-packet edit, although the list itself tells them to make one. The planner's file and the plan's reviewer now give different answers.
+- [x] AC4 — Finding 4 (Low), verbatim: `factory/agents/planner.md:40, :58; factory/skills/plan-feature/SKILL.md:36-37` — Finding 5's outcome was generalised in review-loop:255-258, reviewer-plan:61-63 and known-issues-plans:28-29. The planner's own file and the planning skill still offer only "a spec edit". *Concrete failure:* A Phase 6 build planner following planner.md step 2 finds no outcome for an entry in the plans list that needs a gate-packet edit, although the list itself tells them to make one. The planner's file and the plan's reviewer now give different answers.
   Met when the finding no longer holds in the files it names, and the fix is recorded per the review loop.
-- [ ] AC5 — Author's gap from m2's Pre-flight: `factory/standards/claim-protocol.md:115` — the folded row of §Releasing a
+- [x] AC5 — Author's gap from m2's Pre-flight: `factory/standards/claim-protocol.md:115` — the folded row of §Releasing a
   card lists the checks as "not a code card" and does not name `release.sh --folded`'s refusal of a factory card (phase 0, or
   a module in `factory/`, `AGENTS.md` or `CLAUDE.md`) and of a phase 6-8 card. A session reading the protocol expects a fold
   the script refuses. Met when the row names every refusal the script makes, in the same words as `definition-of-done.md`
   §The three closures and `factory/INDEX.md`'s `release.sh` row.
-- [ ] AC6 — A script behaviour changed (AC3's stricter reads) has a check in `factory/scripts/tests/fold-scope.sh` that
+- [x] AC6 — A script behaviour changed (AC3's stricter reads) has a check in `factory/scripts/tests/fold-scope.sh` that
   fails without the fix; `fold-scope.sh`, `board-scripts.sh`, `any-tool.sh`, `known-issues-rule.sh` and `pending-rule.sh`
   pass; every changed document ≤300 lines with an exact INDEX.
 
@@ -84,11 +84,12 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
   now also names "each id is named once" and "inside this checkout"). Moot check against p0f-54.m1, p0f-68, p0f-67.m4: none of
   findings 1-4 or the AC5 gap was moot; at ff6876ef (the base) the old texts still stood (AGENTS.md:36-37, orchestrator.md:47,
   split.sh:74, release.sh:57-61, INDEX.md:87, definition-of-done.md:79, planner.md:40/:58, SKILL.md:36-37, claim-protocol.md:115).
-  Tests first: d87179a1 (fold-scope.sh: 36 ok, 32 FAIL); fix b88ff6e5; narrowed by f5c2facf (fold-scope.sh 66 ok, 0 FAIL).
+  Tests first: d87179a1 (fold-scope.sh: 37 ok, 31 FAIL, as round 1 re-ran it; 36/32 was an uncommitted draft); fix b88ff6e5; narrowed by f5c2facf (fold-scope.sh 66 ok, 0 FAIL).
   **Not closed here, one case of finding 3:** a card with no `phase:` line still folds (judged by repo and modules, as
   before). Refusing it failed 17 checks of `board-scripts.sh`'s p0f-56 fold tests (their fixtures have no `phase=`; run
   at b88ff6e5: 17 FAIL, all `56 ...`); `board-scripts.sh` is outside `modules:` and held by
-  `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` (in review). Filed as
+  `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules` (in review then; done/ at 09:29, and the hold passed to
+  `in-progress/p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings`). Filed as
   `todo/p0f-55-lean-review.m4-missing-phase-fold` (owner-delegated 2026-12-31: recommended option, the scope rule).
 
 | AC | Evidence (file:line or command) | Met? |
@@ -106,7 +107,29 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: `reviewer-code`, fresh agent, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/fold-scope.sh:33 (fs-dslash), factory/scripts/release.sh:61 | One mutant survives. Replacing `module_tidy m` with the old hand cleanup (strip one `./` and trailing `/`) while keeping the new leading-`/` strip gives 0 FAIL. The only fixture is `.//factory/x.md`, and the old cleanup plus the new strip already turns that into `factory/x.md`. So nothing checks that `module_tidy` is really used, which AC3 asked for. | A module written as `././factory/x.md` is refused by `module_tidy`. If someone later reverts to the hand cleanup, that module becomes `./factory/x.md`, is not matched, and the card folds. fold-scope.sh stays green. |
+| 2 | Low | board/todo/p0f-55-lean-review.m4-missing-phase-fold.md AC1 | m4 covers only "no `phase:` line". A `phase:` that is present but empty, or only a comment (`phase: # TBD`), also reads as `''` and still folds through the same branch. m4's criteria and fixture do not name that case. | m4 could pass while a hand-filed card with `phase:` left empty and `modules: []` still folds. The shared refusal text would then claim more than the script does. |
+| 3 | Low | board/review/p0f-55-lean-review.m3-gathered.md Pre-flight | The evidence is slightly stale. It says board-scripts.sh is held by p0f-65.m2 "(in review)". That card went to done/ at 09:29, before the Pre-flight commit at 09:36. The hold is now `in-progress/p0f-65...m2...m1-claim-scope-warnings`, which m4 does not list in `depends_on:`. Also, the tests-first count reads 36 ok / 32 FAIL, but I got 37 ok / 31 FAIL at d87179a1. | m4 looks claimable from `depends_on`, but its claim will hit the module overlap with m1-claim-scope-warnings. Little harm, since claim.sh holds it. |
+
+Notes:
+- board-scripts 1006 ok, fold-scope 66 ok, known-issues-rule, any-tool, gate-records, pending-rule green under /bin/bash 3.2; tests first at d87179a1 fail on behaviour.
+- fold_refusal replay over 810 board cards: old and new identical (406 fold, all phase 1-5 knowledge-repo cards).
+- Mutants 8 of 9 caught; survivor is old-tidy (finding 1).
+- Documents agree with each other and with p0f-54.m1 and p0f-68; refusal string byte-identical in INDEX:87, DoD:79, claim-protocol:115.
+- No trimming: review-loop.md and definition-of-done.md were 300 lines before and after; lines rewrapped in place.
+- Deferring the missing-phase case to m4 is acceptable.
+````
+
+Closure: Passed. Lows 1-3 folded at close (a coordinator exception to rule 6, 2026-12-31): L1 fixture `././factory/x.md`
+in fold-scope.sh (4f400819; the old-tidy mutant fails it, 3 FAIL); L2 widened m4's AC1; L3 the hold note and the
+tests-first count above, and m4's `depends_on`. AC3's missing-phase case is `todo/p0f-55-lean-review.m4-missing-phase-fold`.
 
 ## Handoff log
 
@@ -117,3 +140,5 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
   `todo/p0f-55-lean-review.m4-missing-phase-fold` (it needs `board-scripts.sh`, outside `modules:`, held by p0f-65.m2).
   To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). AC1, AC2, AC4-AC6 done, AC3 but a missing phase (to m4); to a fresh reviewer-code (and reviewer-spec's checklist)
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: round 1 PASS pasted; Lows 1-3 folded (coordinator exception to rule 6);
+  fold-scope.sh 69 ok 0 FAIL, any-tool.sh 158 ok under /bin/bash 3.2.
