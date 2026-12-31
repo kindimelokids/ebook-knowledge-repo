@@ -4,7 +4,7 @@ title: "The worker reads GENERATION_CONCURRENCY at start-up and makes generation
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/worker/index.ts, ebook-app/test/worker-concurrency.test.ts, projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f03-10-attempt-makes-book.m3-parallel-writes]
 milestone: A
@@ -132,3 +132,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: pre-review at `9dfa8a3`: OK, all checks passed; the card's tests 5 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). CI https://github.com/kindimelokids/ebook-app/actions/runs/52860890554 Success on 9dfa8a3; tier light
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS, L1 and L2 folded (`dc5abde`). Merge attempts: CI Success on `3ab4203` (run 52865737388) and `cc3c3eb` (run 52867062271), each overtaken by a master move before the merge; the third, `30a507a` (run 52868316754), merged as `05f550d`.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; Lows folded
