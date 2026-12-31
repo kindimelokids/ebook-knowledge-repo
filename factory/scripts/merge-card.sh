@@ -11,7 +11,8 @@
 #      $WT_ROOT/merge/<card-id>. cleanup.sh lists it under that name.
 #   2. exits 0 at once, "already merged", if card/<id> is in main.
 #   3. merges card/<id> with --no-ff, runs the install, then the suite, in the worktree. The suite is a
-#      fast local pre-check; the full suite runs in CI on the merge commit (the CI gate, below).
+#      fast local pre-check; the full suite runs in CI on the merge commit (the CI gate, below),
+#      except the schema-copy and real-Typst tests, which CI skips.
 #   4. pushes the exact commit the pre-check and CI passed, never anything else. Each suite run starts
 #      from a clean checkout of the merge commit (reset --hard, clean -ffdx, node_modules kept),
 #      and afterwards the tree must be clean (also of ignored-by-config untracked files and of
@@ -32,7 +33,13 @@
 #
 # The suite runs in the worktree after the install, FACTORY_MERGE_INSTALL (default `npm ci`; a fresh
 # worktree has no node_modules). It is `npx tsc --noEmit` unless --suite names another command: a fast
-# pre-check, never the full `npm test`, which the Mac runs only when GitHub is down (p0f-68).
+# pre-check, never the full `npm test`, which the Mac runs only when GitHub is down (p0f-68). The default
+# pre-check also makes the check of test/book-schema-copy.test.ts, which CI skips (no knowledge repo on
+# the runner): the merge's src/modules/book-model/book-schema.json must be byte for byte the sibling
+# knowledge repo's projects/ebook-generator/architecture/book-schema.json, the sibling being the
+# knowledge-repo directory beside the app, as that test finds it. It is done here, not by the test,
+# because the test looks beside its own checkout, and a merge worktree has no knowledge repo beside it.
+# With no sibling it is skipped, and says so. A --suite replaces the whole default pre-check.
 # Main is FACTORY_APP_MAIN, else origin's HEAD, else the one of main and master that origin has; if it
 # has both and its HEAD does not say, it stops (exit 1).
 # The CI gate (p0f-68): after the pre-check, the merge commit goes to the throwaway branch
@@ -48,7 +55,9 @@
 #   - The wait is bounded: FACTORY_CI_TIMEOUT minutes (default 30) of waits in all, rate-limit waits
 #     included; then exit 5. The origin's URL names the repository (github.com, ssh or https).
 #   - An API that does not answer (no connection, or any code but 200 and a rate limit) 3 times in a
-#     row: exit 7. It never pushes main untested.
+#     row, or a success that names no run URL: exit 7. It never pushes main untested.
+#   - A Ctrl-C (INT) or kill (TERM) while it waits deletes the branch, says it stopped, and exits 130
+#     or 143; so does any other unexpected exit after the worktree is made.
 # The implementer and the reviewer run only the card's own tests (pre-review.sh --tests); the full
 # suite runs in CI on the branch head before review, and here on the merge commit, so a test the
 # merge breaks is caught before anything is pushed (definition-of-done.md, Merging in your own worktree).
@@ -88,16 +97,17 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-ID=""; SUITE="npx tsc --noEmit"; RESULT=""; TESTED=""; CI=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+ID=""; SUITE="npx tsc --noEmit"; SUITE_SET=0; RESULT=""; TESTED=""; CI=""; DECLINES=3; FETCH_TRIES=5; SETTLED=0
 USAGE="merge-card.sh <card-id> [--suite '<command>'] [--ci <run-url> | --tested <commit>] [--result <file>]"
 RACES="$(env_int FACTORY_MERGE_RACES 8 1)"; JITTER="$(env_int FACTORY_MERGE_JITTER 3 0)"
 CI_TIMEOUT="$(env_int FACTORY_CI_TIMEOUT 30 1)"   # minutes of waiting for the merge commit's CI run
 CI_POLL=180                  # seconds between two API calls: 20 an hour at most, of the 60 the Mac has
 CI_WORKFLOW=test.yml         # the app's workflow of tsc, the full suite and the build (p0f-66)
 CI_API_TRIES=3               # API calls in a row that get no answer before it refuses
+SIBLING_KR="$(dirname "$APP_ROOT")/knowledge-repo"   # where test/book-schema-copy.test.ts finds the schema
 while [ $# -gt 0 ]; do
   case "$1" in
-    --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; shift 2 ;;
+    --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; SUITE_SET=1; shift 2 ;;
     --result) [ $# -ge 2 ] && [ -n "$2" ] || die "--result needs a file"; RESULT="$2"; shift 2 ;;
     --tested) [ $# -ge 2 ] && [ -n "$2" ] || die "--tested needs a commit"; TESTED="$2"; shift 2 ;;
     --ci) [ $# -ge 2 ] && [ -n "$2" ] || die "--ci needs the URL of the branch head's CI run"; CI="$2"; shift 2 ;;
@@ -216,6 +226,12 @@ on_exit() {
 }
 CI_TMP="$(mktemp -d)"; CI_PUSHED=0
 trap on_exit EXIT
+# A Ctrl-C or a kill: exit with the signal's status, so that on_exit deletes the CI branch and says so.
+# The gate's wait runs `sleep` in the background and waits for it, so a signal is handled at once.
+CI_SLEEP=""
+on_signal() { trap - INT TERM; [ -z "$CI_SLEEP" ] || kill "$CI_SLEEP" 2>/dev/null || true; exit "$1"; }
+trap 'on_signal 130' INT
+trap 'on_signal 143' TERM
 
 keep() { # keep <exit code> card|elsewhere <what happened>
   local code="$1" fault="$2"; shift 2
@@ -258,6 +274,7 @@ test_head() {
   wt reset -q --hard "$1" && wt clean -q -ffdx -e node_modules || return 5
   ( cd "$M" && bash -c "$INSTALL" ) || return 5
   ( cd "$M" && bash -c "$SUITE" ) || return 5
+  [ "$SUITE_SET" -eq 1 ] || schema_check || return 5
   if [ "$(wt rev-parse HEAD)" != "$1" ]; then
     warn "the install or suite moved HEAD ($1 -> $(wt rev-parse HEAD)); only the merge commit may be pushed"
     return 5
@@ -323,7 +340,8 @@ $out"
       ci_refuse 5 elsewhere "no finished CI run of the merge commit $mc after $((waited / 60)) min, the limit FACTORY_CI_TIMEOUT=$CI_TIMEOUT allows${limited:+ (the rate limit of the API for this Mac resets only in $pause s)}: ${CI_RUN:-no run of that commit was found}; nothing pushed.
   Look at the run, then run this again; a slow run may need a higher FACTORY_CI_TIMEOUT"
     fi
-    sleep "$pause"; waited=$((waited + pause)); pause="$CI_POLL"; limited=""
+    sleep "$pause" & CI_SLEEP=$!; wait "$CI_SLEEP"; CI_SLEEP=""
+    waited=$((waited + pause)); pause="$CI_POLL"; limited=""
     ci_api "actions/workflows/$CI_WORKFLOW/runs?head_sha=$mc&per_page=1"
     if [ "$API_CODE" = 429 ] || { [ "$API_CODE" = 403 ] && [ "$API_LEFT" = 0 ]; }; then
       pause="$(until_reset)"; limited=1; fails=0
@@ -344,8 +362,9 @@ $out"
     status="$(json_str status)"; concl="$(json_str conclusion)"
     [ "$status" = completed ] || continue
     if [ "$concl" = success ]; then
+      [ -n "$CI_RUN" ] || ci_refuse 7 elsewhere "the Actions API says a run of the merge commit $mc succeeded but gives no run URL (html_url), so the card would have no evidence; nothing pushed"
       ci_drop
-      ok "the full suite passed in CI on the merge commit $mc: ${CI_RUN:-(no run URL in the answer)}"
+      ok "the full suite (except the schema-copy and real-Typst tests) passed in CI on the merge commit $mc: $CI_RUN"
       return 0
     fi
     if [ "$concl" = failure ]; then
@@ -354,6 +373,19 @@ $out"
     fi
     ci_refuse 5 elsewhere "the CI run ${CI_RUN:-(no URL)} of the merge commit $mc ended '${concl:-none}', not success; nothing pushed"
   done
+}
+# schema_check: the default pre-check's check of test/book-schema-copy.test.ts (see the header).
+schema_check() {
+  local copy="src/modules/book-model/book-schema.json" orig="$SIBLING_KR/projects/ebook-generator/architecture/book-schema.json"
+  if [ ! -f "$orig" ]; then
+    say "NOTE the schema-copy check (test/book-schema-copy.test.ts) is skipped: no knowledge repo at $SIBLING_KR"
+    return 0
+  fi
+  if ! cmp -s "$M/$copy" "$orig"; then
+    warn "$copy differs from $orig (or is missing): refresh the copy (see src/modules/book-model/README.md)"
+    return 1
+  fi
+  say "the schema-copy check passed: $copy is $orig, byte for byte"
 }
 done_merged() { # done_merged <message> [<merge commit>]
   local at="${2:-}" how=merged

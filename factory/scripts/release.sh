@@ -17,7 +17,8 @@
 #                         fails releases nothing and exits with merge-card.sh's code
 #                         (1, or 4-7: definition-of-done.md, Merging in your own worktree)
 #   --suite '<command>'   with --merge: the local pre-check merge-card.sh runs on the merge commit
-#                         (default `npx tsc --noEmit`); the full suite runs in CI on it either way
+#                         (default `npx tsc --noEmit` and the schema-copy check); the full suite runs
+#                         in CI on it either way, except the schema-copy and real-Typst tests
 #   --ci <run-url>        with --merge: the GitHub Actions run of the full suite on card/<id>'s
 #                         head, passed to merge-card.sh --ci. Before anything merges, merge-card.sh
 #                         reads the run's page, without a login, and refuses unless it shows Success
@@ -348,7 +349,9 @@ fi
 MERGED=""
 if [ "$MERGE" -eq 1 ]; then
   rfile="$(mktemp)"
-  say "merging card/$ID with merge-card.sh: \`${SUITE:-npx tsc --noEmit}\` on the merge commit, then the full suite in CI on it"
+  PRECHECK="\`npx tsc --noEmit\` and the schema-copy check"   # merge-card.sh's default pre-check
+  [ -z "$SUITE" ] || PRECHECK="\`$SUITE\`"
+  say "merging card/$ID with merge-card.sh: $PRECHECK on the merge commit, then the full suite in CI on it"
   set -- "$ID" --result "$rfile"
   [ -z "$SUITE" ] || set -- "$@" --suite "$SUITE"
   [ -z "$CI" ] || set -- "$@" --ci "$CI"     # merge-card.sh checks the run: one check for both ways to merge
@@ -366,8 +369,8 @@ if [ "$MERGE" -eq 1 ]; then
   # the closure says what ran on the merge result, and never more
   if [ "$MERGED_HOW" = already ]; then
     MERGED_RAN="Already merged as \`$MERGED_SHORT\` on the app's $MERGED_MAIN when \`release.sh --merge\` ran, so no suite ran (\`merge-card.sh\`)"
-  else                                        # `npx tsc --noEmit`: merge-card.sh's default pre-check
-    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran \`${SUITE:-npx tsc --noEmit}\` on the merge commit, and the full suite passed in CI on it ($MERGED_RUN)${CI:+; CI had passed the branch head too ($CI)}"
+  else
+    MERGED_RAN="Merged by \`release.sh --merge\` as \`$MERGED_SHORT\` on the app's $MERGED_MAIN; \`merge-card.sh\` ran $PRECHECK on the merge commit, and the full suite passed in CI on it ($MERGED_RUN), except the schema-copy and real-Typst tests${CI:+; CI had passed the branch head too ($CI)}"
   fi
 fi
 

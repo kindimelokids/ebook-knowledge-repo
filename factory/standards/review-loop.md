@@ -116,7 +116,7 @@ never by the author's say-so. On an app code card `pre-review.sh <id> <app-workt
 Whoever starts the reviewer gives it that effort or more, never less. Both tiers keep the independent reviewer, two rounds,
 a run of the card's own test files, `tsc` and the reviewer's mutants (the full `npm test` never runs on the Mac unless GitHub
 is down, said on the card), and the full-suite evidence the reviewer reads: the branch's full-suite CI run, the GitHub run URL of the
-pushed head, green, or red only on failures the card shows are not its own. The merge commit gets its own CI run ([Merging](definition-of-done.md#merging-in-your-own-worktree)); if it fails after a PASS, the fix goes back to review as a new round.
+pushed head, green, or red only on failures the card shows are not its own; CI runs neither the schema-copy nor the real-Typst tests. A card that changes `src/modules/layout` or `src/modules/render` also gets the real-Typst tests of `test/render.test.ts`, which CI skips, run by its reviewer with the Mac's scratch Typst and fonts (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR`; owner-delegated 2026-12-31: recommended option); the review's Notes give the result. The merge commit gets its own CI run ([Merging](definition-of-done.md#merging-in-your-own-worktree)), the full suite except the schema-copy and real-Typst tests; if it fails after a PASS, the fix goes back to review as a new round.
 
 ## The verdict
 

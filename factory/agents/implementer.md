@@ -42,8 +42,9 @@ Load nothing else. The card's `Files to load` is the whole budget.
 3. Implement against the module's public interface. Keep vendor types in adapters.
 4. Run the card's tests, not the full suite: `factory/scripts/pre-review.sh <card-id> <app-worktree> --tests`
    runs the tests the diff changed, those under the card's modules and those that reach them (through helpers or
-   the running app), and `npx tsc --noEmit`. The full suite runs in CI on each push of `card/<id>` (step 7); never
-   run the full `npm test` on the Mac unless GitHub is down, and then say so on the card. A chain card: from its worktree,
+   the running app); it does not type-check, so run `npx tsc --noEmit` in the worktree as its own step. The full suite
+   runs in CI on each push of `card/<id>` (step 7); never run the full `npm test` on the Mac unless GitHub is down,
+   and then say so on the card. A chain card: from its worktree,
    `chain.sh --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message. If your card is named on a line of
    `ebook-app/tests/PENDING` (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
@@ -67,7 +68,8 @@ Load nothing else. The card's `Files to load` is the whole budget.
    Read the run page `actions?query=branch%3Acard%2F<id>` first; the API allows 60 calls an hour for the whole Mac,
    so look at most every 3 minutes. Then release to `review/`. After PASS or a
    split, follow `factory/standards/definition-of-done.md` §Closing order: after a PASS,
-   `release.sh <id> done --merge` merges (`tsc` on the merge commit, then the full suite in CI on it), records the
+   `release.sh <id> done --merge` merges (`tsc` and the schema-copy check on the merge commit, then the full suite in CI
+   on it, except the schema-copy and real-Typst tests), records the
    closure and the merge's run, and releases in one command; if the merge fails, the fix goes back to review as a new round. A chain card merges only when
    `chain.sh --may-merge` exits 0; otherwise it pushes unmerged, and after its release re-checks and
    may merge the chain then (`split-code-cards.md` §Closing a chain card, rules 1, 3-5).

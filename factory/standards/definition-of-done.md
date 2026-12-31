@@ -49,8 +49,8 @@ nothing. A card in `done/` whose worktree still exists is an unfinished step 5; 
 
 Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a tree they did not make.
 Run `factory/scripts/merge-card.sh <id>`, or `release.sh <id> done --merge`, which runs it and exits with its code, releasing
-nothing on a failure. On the merge commit it runs `npm ci` and a pre-check (`npx tsc --noEmit`, or `--suite '<cmd>'`), pushes it to
-`ci-scratch/merge-<id>` and waits at most `FACTORY_CI_TIMEOUT` minutes (30) for its GitHub run of the full suite: main gets it
+nothing on a failure. On the merge commit it runs `npm ci` and a pre-check (`npx tsc --noEmit` and the schema-copy check, or `--suite '<cmd>'`), pushes it to
+`ci-scratch/merge-<id>` and waits at most `FACTORY_CI_TIMEOUT` minutes (30) for its GitHub run of the full suite (except the schema-copy and real-Typst tests): main gets it
 only if that run succeeds. `--ci <run-url>`, the head's run, is an optional early check. The closure line and handoff log name
 the merge's run; the script's header has the rest. Exit **0** merged, or already merged; **1** nothing done, nothing left behind;
 **4** the merge failed (a conflict, or git could not commit); **5** install, pre-check or the merge's CI run failed or timed out
@@ -260,8 +260,8 @@ or like a [chain card](split-code-cards.md#closing-a-chain-card) if it splits, i
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
       (Removing dead code adds no behaviour to test: name the search that found no user of it.)
-- [ ] The card's tests and `npx tsc --noEmit` pass (`pre-review.sh <id> <app-worktree> --tests`). Full-suite evidence is the branch's full-suite CI run: its URL, on the card,
-      for the pushed head, green or red only on failures the card shows are not its own; the full `npm test` runs on the Mac only if GitHub is down, said on the card. The full suite passes on the merge, in the merge commit's own CI run ([Merging](#merging-in-your-own-worktree)), bar `tests/PENDING`'s directories.
+- [ ] The card's tests pass (`pre-review.sh <id> <app-worktree> --tests`), and so does `npx tsc --noEmit`, run as its own step (`pre-review.sh` does not type-check). Full-suite evidence is the branch's full-suite CI run: its URL, on the card,
+      for the pushed head, green or red only on failures the card shows are not its own; the full `npm test` runs on the Mac only if GitHub is down, said on the card. The full suite passes on the merge, in the merge commit's own CI run ([Merging](#merging-in-your-own-worktree)), bar `tests/PENDING`'s directories and except the schema-copy and real-Typst tests. A card that changes `src/modules/layout` or `src/modules/render` also gets the real-Typst tests of `test/render.test.ts`, which CI skips, run by its reviewer with the Mac's scratch Typst and fonts (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR`; owner-delegated 2026-12-31: recommended option); the review's Notes give the result.
 - [ ] A card named on a `tests/PENDING` line (whatever its criteria say; "the tests of `<test card>` pass unchanged" is the
       usual one), also one that closes by split or accepted limitation: in its closing diff its own id leaves the line, and the
       line goes if no id is left; a done card's id on a line it edits goes too. The last card's suite passes unchanged, run by
