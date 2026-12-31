@@ -42,7 +42,7 @@ head `d307b81`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Done when the pages a cut loses for a chapter over 800 words match the real theme's (`fit.ts` `pagesOver`, `canLose`),
+- [x] AC1 (as owner-delegated 2026-12-31, §Review: the measured figures; the old rewrite counts and "800 words or fewer never cut" relaxed as the Pre-flight says) — Done when the pages a cut loses for a chapter over 800 words match the real theme's (`fit.ts` `pagesOver`, `canLose`),
   and the reviewer's three regressed cases (N=58 in 10 chapters, +30%; N=42 in 7, +30%; N=52 in 8, exact) use no more renders and
   no more rewrites than at base `20cd46d`, while the improved cases (N=34 in 6 exact; N=46 in 9 +30%; N=58 in 10 -30%) stay improved.
   Measured by a committed real-Typst sweep (needs Typst 0.15.1 and the course fonts: the owner's setup; never downloaded here).
@@ -186,7 +186,30 @@ Any module but `generation`; the first plan's figures; the bias learning (m1 AC7
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app src/modules/generation/fit.ts:82 | No test covers the book-rate fallback in `canLose` (`Math.min(bookPerPage, CHAPTER.wordsPerPage)`, "or the book's own measured rate, when lower"). The card added this behaviour. Mutant M5 (`perPage = CHAPTER.wordsPerPage`, which drops the book rate) passes every test in generation.test.ts, generation-rewrite and generation-one-attempt. | No failure scenario identified on a realistic input. The rate only drops below 370 after a render that cut a lot of pages, and I could not show a book that then fits worse. Still, a change that deletes the fallback passes CI. |
+| 2 | Low | ebook-app test/generation.test.ts:1490-1500 | The render bound in the real six-book test is base-on-today's count (3, 3, 2, 2, 2, 1), and it is loose on two books. Head takes 2 renders on N=58 in 10 (+30%) and on N=42 in 7 (+30%), but the test allows 3. The test also passes with base 20cd46d's count on today's theme (8, 6 and 2 rewrites all sit under the rewrite bound). Only the unit table at :1427 tells head's count from base's. | If a later change adds a third render on those two books, these tests stay green. |
+
+Notes:
+- Light tier confirmed; pre-review --tests 14/14 files; tsc clean; generation.test.ts 80 pass, 90 skipped without the engine; real-engine m2 tests 7/7 with Typst 0.15.1; not a chain card; pending-rule clean.
+- Q1 ruling sound: 30 extra books on the real render; 28/30 fit at both head and base; no book fits at base and fails at head; all fits land in N..N+2. Head 56 renders / 103 rewrites vs base 60 / 105. AC1's old rewrite counts are unreachable on today's theme; relaxing "<=800 never cut" to "cut last, <=640 never" is sound.
+- Q2 measured figures correct on real Typst; the 1700->850 miss is the one the card discloses.
+- Q3 rewrite bound at :1497 not vacuous, but admits base's count too (finding 2).
+- Q4 m1 test edit legitimate (773 words is 5 pages today).
+- Q5 mutants: 11 of 13 killed; M5 survives (finding 1); M11 equivalent.
+````
+
+- owner-delegated 2026-12-31: recommended option — measured figures over matching old rewrite counts; reviewer's 30-book sweep confirms no book fits at base and fails at head.
+- Medium 1 and Low 2 folded by the implementer, test-first, as a coordinator exception to rule 6 (2026-12-31), at `004ba58` (tests only):
+  `m2 AC1: a book whose renders show fewer words a page than the theme's 370 counts a cut's pages at its own rate` (`canLose(2230, 296)`
+  is 4, `canLose(2230)` and `canLose(2230, 580)` 3); it fails under M5 (`perPage = CHAPTER.wordsPerPage`, run by hand, src restored), and
+  passes at head. The six books' render bounds are head's own counts (2, 2, 2, 2, 2, 1): real engine 6 of 6 pass at `004ba58`.
 
 ## Handoff log
 
@@ -195,3 +218,4 @@ Any module but `generation`; the first plan's figures; the bias learning (m1 AC7
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `e35d8c9`: OK, all checks passed; the card's tests 14 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: implemented at `e35d8c9` (tests first `b011f3a`), CI Success on `e35d8c9` (run 52872322093), real engine 90 of 90; AC1 partly met. The theme changed under the card (p6-f03-05b.m1); the Pre-flight explains which clauses hold and why. Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: round 1 PASS recorded; Medium 1 and Low 2 folded (`004ba58`); origin/master merged in (`e89c07f`); follow-up `p6-f03-10-attempt-makes-book.m8-first-plan-pages` filed for the stale first plan.
