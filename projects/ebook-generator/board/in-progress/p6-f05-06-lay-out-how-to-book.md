@@ -100,7 +100,67 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 2 items fixed (`book()` gave the theme a sixth key, `howTo`, which render.test's `p4-render-speed-theme-dict` AC3 forbids: the how-to's lengths now ride on its page; a chapter title's bookmark was empty, as its heading held only a `layout`: a balanced title now carries its text in its heading, asserted in render-how-to.test.ts).
+- Full suite: GitHub Actions (tsc, `npm test`, build) on the branch head `26b96de`: Success, https://github.com/kindimelokids/ebook-app/actions/runs/52896910027. Locally: `npx tsc --noEmit` clean; layout, layout-case, layout-how-to, render, render-case, render-how-to, languages, languages-catalogue 205/205 with the real Typst 0.15.1, 0 skipped. `pre-review.sh --write` ran with `--runner` set to the app's default runner plus the real engine's env, except for `test/generation*.test.ts`, run without it so generation's fit matrix does not run (start brief).
+- The real-engine tests need Typst 0.15.1 and the fonts: `RENDER_TYPST_PATH`, `RENDER_FONT_DIR` (Avenir Next.ttc, Charter.ttc, Kohinoor.ttc, Devanagari Sangam MN.ttc, Georgia). The English sample renders to the approved sample's 25 pages, chapters on pages 5, 11 and 17, the key on 23; compared page by page with `design/book-themes/how-to-guide/sample-screen.pdf` (rendered side by side): the cover, title page, contents, chapter pages, extras, key and back cover match in arrangement, sizes and colours.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-06-lay-out-how-to-book at `26b96de` (base `1bdfbe1`), 2026-12-31: OK, all checks passed. Review tier: full (effort high): 815 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 32 file(s), 32 pass, 0 fail: `test/accounts.test.ts` pass, `test/conditionals.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/languages-catalogue.test.ts` pass, `test/languages.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout-how-to.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-form.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/render-case.test.ts` pass, `test/render-how-to.test.ts` pass, `test/render.test.ts` pass, `test/rendered-words.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/layout-how-to.test.ts:46` AC1: the parts come in feature-05 AC1 order, the disclaimer page when the content holds one, in English and in Hindi (pass, 1acb486); `test/layout-how-to.test.ts:58` AC1: the disclaimer page carries the content's wording, in the how-to theme's heading and body styles (pass, 1acb486); `test/layout-how-to.test.ts:73` AC1: each chapter is its title, then the five parts in AC14's order under their headings, then its extras in AC18's order (pass, 1acb486); `test/layout-how-to.test.ts:99` AC1: the extras are headed by the template's words, only those ordered; no answer is printed with its question (pass, 1acb486); `test/layout-how-to.test.ts:114` AC1: the answer key groups each chapter's answers under its title, the quiz letters and the model answers under their headings (pass, 1acb486); `test/layout-how-to.test.ts:131` AC1: the contents list every chapter with its number and the answer key, each pointing at a part that is there; no extras rows (pass, 1acb486); `test/layout-how-to.test.ts:147` AC1: the page is 6 x 9 in; odd pages' running head names the chapter, or the answer key, even pages' the book (pass, 1acb486); `test/render-how-to.test.ts:67` real engine, AC1, AC2: the English how-to is the approved sample's 25 pages, each chapter from a new page, its parts and extras in order, the key, the back cover (pass, 1acb486); `test/render-how-to.test.ts:116` real engine, AC1: with the disclaimer page it is its own page after the copyright page, in the theme's styles; the rest moves a page on (pass, 1acb486); `test/render-how-to.test.ts:190` real engine, AC1, AC5: the Hindi how-to: Hindi faces, /Lang hi, each chapter from a new page, no overflow; English embeds Avenir Next Heavy; twice, the same pages (pass, 1acb486) | yes |
+  | AC2 | `test/layout-how-to.test.ts:156` AC2: the part headings and fixed words come from languages in the book's language; the English are the approved sample's (pass, 1acb486); `test/layout-how-to.test.ts:169` AC2: a key with no wording for the book's language fails naming the key; it never falls back to another language (pass, 1acb486); `test/render-how-to.test.ts:67` real engine, AC1, AC2: the English how-to is the approved sample's 25 pages, each chapter from a new page, its parts and extras in order, the key, the back cover (pass, 1acb486) | yes |
+  | AC3 | `test/layout-how-to.test.ts:175` AC3: a step whose figure is null has none: no frame, no caption; a filled one carries its caption in the book's language (pass, 1acb486); `test/layout-how-to.test.ts:196` AC3: imagePlaces lists the how-to template's cover and step figure with their pixel sizes at 300 ppi (pass, 1acb486); `test/layout-how-to.test.ts:205` AC3: each step picture is in its place at the place's size; given, its bytes are carried; not made yet, it is an empty frame (pass, 1acb486); `test/render-how-to.test.ts:131` real engine, AC3: a step with no picture leaves no gap: the next step moves up by the frame, and nothing after it moves down (pass, 1acb486); `test/render-how-to.test.ts:159` real engine, AC3, AC23: a filled step picture is drawn in its frame with its caption beside it in the book's language; given or not, the same pages (pass, 1acb486) | yes |
+  | AC4 | `test/layout-how-to.test.ts:218` AC4: every text style of 24 pt or below is 100% black ink, or reversed out of a cover's ground; each colour has an RGB and a CMYK value (pass, 1acb486); `test/layout-how-to.test.ts:237` AC4: the how-to theme's values are its tokens': teal, orange, Avenir Next and Charter, none of the other themes' colours (pass, 1acb486); `test/layout-how-to.test.ts:255` AC4: two how-to books in the same language compose with identical style values: the theme's tokens (pass, 1acb486) | yes |
+  | AC5 | `test/layout-how-to.test.ts:262` AC5: the RenderInput carries the book's language and direction at book level and on every run (pass, 1acb486); `test/layout-how-to.test.ts:272` AC5: Hindi is set in the faces the Indian-language tokens name, before the how-to theme's two faces; English in those two (pass, 1acb486); `test/render-how-to.test.ts:190` real engine, AC1, AC5: the Hindi how-to: Hindi faces, /Lang hi, each chapter from a new page, no overflow; English embeds Avenir Next Heavy; twice, the same pages (pass, 1acb486) | yes |
+
+  ```
+  pre-review p6-f05-06-lay-out-how-to-book: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f05-06-lay-out-how-to-book
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (1acb486) precedes the first commit that touches src/ (178c20e)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 32 test file(s) are this card's: test/accounts.test.ts test/conditionals.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/languages-catalogue.test.ts test/languages.test.ts test/layout-case.test.ts test/layout-how-to.test.ts test/layout.test.ts test/library-download-local.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-form.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/render-case.test.ts test/render-how-to.test.ts test/render.test.ts test/rendered-words.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-pay/billing-events.test.ts tests/f02-pay/billing-invariants.test.ts tests/f02-pay/billing-pay.test.ts tests/f02-pay/jobs.test.ts tests/f02-pay/orders-pay.test.ts tests/f02-pay/worker-kill.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/accounts.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/languages-catalogue.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout-how-to.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-form.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render-how-to.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/rendered-words.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  REVIEW full (effort high): 815 changed source lines, over 200
+  OK pre-review p6-f05-06-lay-out-how-to-book: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -116,3 +176,5 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 - 2026-12-30 s-Prashants-MacBook-Pro-0e0fb9a0 (coordinator exception to rule 6, 2026-12-30): a `chapter` part's theme must carry `contentsSection`, `calloutLabel`, `calloutText` (`KIND_STYLES`, front-matter.ts:68-83), even without extras; see p6-f05-02.m2 round 1 Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): `modules:` widened by the card's test files, as `p6-f05-04` did (claim-protocol.md exit 0 row): four new (`test/layout-how-to.test.ts`, `test/render-how-to.test.ts`, `test/helpers/how-to-book.ts`, `test/helpers/pdf-runs.ts`) and `test/layout-case.test.ts`, whose "refuses a type it does not lay out yet" test named the how-to and now names the picture book (2 lines). No card in flight declares any of them (two `todo/` case fix cards declare `layout-case.test.ts`, and `layout`/`render` too).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `26b96de`: OK, all checks passed; the card's tests 32 pass, 0 fail; review tier full (effort high).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): released to review at app `26b96de` (branch `card/p6-f05-06-lay-out-how-to-book`, CI Success run 52896910027). Deviations and residuals for the reviewer: (1) the copyright page is the shared one every type has (`©` line, title), not the sample's (title, subtitle, "All rights reserved", rights line), as the case book kept it (feature-05 §A: the front pages are shared). (2) A step's `workedExamples` are not drawn: the how-to's sample draws none, nor does the Course book. (3) The answer key's `note` is composed (shared `answerKeyOf`) but the how-to draws its two headings (`howto.answerKey.mcqs`, `.qna`) in its place, as the sample does. (4) Hindi has no approved how-to sample (plan Risk 10): its faces are the Indian-language tokens', italic off, caps not transformed; the Hindi wording of the how-to's fixed words is this card's translation. (5) `layout-case.test.ts`'s "still refuses" test now names the picture book (the how-to is laid out). (6) Small vertical offsets on the cover and title page versus the Chrome-made sample (font line metrics), within a few points.
