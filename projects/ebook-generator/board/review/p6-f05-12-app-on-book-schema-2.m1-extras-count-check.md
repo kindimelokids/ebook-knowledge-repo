@@ -4,7 +4,7 @@ title: "Fail a chapter whose MCQs are not 5 or whose QnA are not 3, in the valid
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/test/validator.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T07:01:58+0530
 branch: card/p6-f05-12-app-on-book-schema-2.m1-extras-count-check
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-12-app-on-book-schema-2.m1-extras-count-check — The validator counts MCQs and QnA
@@ -135,3 +137,4 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
   all (its MCQs and QnA place are per book, the practice validator card's). For the reviewer: `orders/order-words.ts`
   `CHECKS` has no `counts`, so an attempt failing on it reads as "other" to the user; `orders` is not this card's module.
   Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). implemented at 3e9b2d8, CI Success run 52879861058, tier light
