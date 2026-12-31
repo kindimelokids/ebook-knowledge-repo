@@ -83,7 +83,30 @@ Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and d
 
 ## Review
 
-- Round 1: pending
+- Round 1: 2026-12-31, independent `reviewer-code` agent: PASS
+
+````
+
+- Closure: Passed (round 1, `VERDICT: PASS`), 2026-12-31. All six findings folded on this card (coordinator exception to rule 6, 2026-12-31), tests first in `78b8b18b` (red: 376 ok, 13 failures), fixes in `ebb0a289`: M1 the `release.sh` row of `factory/INDEX.md`; M2 `npx tsc --noEmit` as its own step in `implementer.md` and the DoD; M3 and L5 INT and TERM trapped, the wait interruptible, the CI branch deleted and the stop reported (the trap-`ci_drop` mutant now fails 2 checks); L6 a success with no run URL refused with exit 7; M4 (owner-delegated 2026-12-31: recommended option) the default pre-check adds the schema-copy check against the sibling knowledge repo, a layout or render card gets its real-Typst tests run by its reviewer, and the merge commit's run is "the full suite except the schema-copy and real-Typst tests". Knowledge-repo card: no app merge.
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/INDEX.md:82 | The `release.sh` row was not updated. It still says ``--merge [--ci <run-url> [--suite '<command>']]`` and "`--suite` only with `--ci`". The card removed that refusal (release.sh:166), and the Pre-flight says the flags match `factory/INDEX.md`. | A closer who reads the INDEX thinks a pre-check `--suite` needs a head run URL, so they wait for or hunt down an unneeded `--ci`. The row also contradicts the `merge-card.sh` row six lines below it. |
+| 2 | Medium | factory/agents/implementer.md:43-45; factory/standards/definition-of-done.md:263 | Both say `pre-review.sh --tests` runs or covers `npx tsc --noEmit`. `pre-review.sh` contains no `tsc` at all (grep finds 0 lines). | An implementer does step 4 as written and sends a type error to review believing `tsc` ran. The head's CI `Type check` step and the merge pre-check catch it later, so it is Medium. |
+| 3 | Medium | factory/scripts/merge-card.sh:208 | Nothing tests the exit trap's `ci_drop`. My mutant that replaced it with `:` survived `tests/merge-card.sh` (0 failures). | A later edit that drops the line leaves `ci-scratch/merge-<id>` on origin after every Ctrl-C or SIGTERM during the wait, and no test notices. Impact is limited: the next run deletes the branch first (line 315). |
+| 4 | Medium | factory/standards/definition-of-done.md:263-264; review-loop.md:116-119 | The docs now call the merge commit's CI run "the full suite" with no caveat. README-ci.md says a green run does not cover the schema-copy check or the real-Typst tests. With the Mac merge suite gone, no merge runs those any more. | A card that changes `src/modules/book-model/book-schema.json` without the knowledge-repo original merges green. This is the same scenario as p0f-66's review Medium 3. AC3 mandates no Mac `npm test`, so this needs an orchestrator or owner decision, not a fix in this loop. |
+| 5 | Low | factory/scripts/merge-card.sh:206-216 | In bash 3.2 the EXIT trap is skipped when only the foreground child (`sleep`, `curl`) gets SIGINT before bash does. Bash exits 130 and leaves the branch. On SIGTERM the trap runs with rc 0, so it deletes the branch but prints no "stopped unexpectedly" warning. | I reproduced both in a scratch sandbox. A real Ctrl-C to the whole process group did run the trap and delete the branch. Line 315 cleans up on the next run. |
+| 6 | Low | factory/scripts/merge-card.sh:364; release.sh:370 | An answer with no run URL (`html_url`) still writes "`<mc> <main> merged `" with an empty fourth field. | The closure line then reads "the full suite passed in CI on it ()". |
+
+Notes:
+- tests/merge-card.sh 365 ok; tests/board-scripts.sh 957 ok, check 16 green (at 69da57aa).
+- Mutants: workflow filter dropped (4 fail); head_sha check dropped (2); gate only on first merge commit (2); trap ci_drop removed survives (finding 3); SIGINT/SIGTERM to the process group deleted the branch both times.
+- Q1: only completed+success passes; URL filters workflow and head_sha, body head_sha must equal the merge commit; stale ci-scratch deleted first or exit 7; per_page=1 avoids pagination; secondary 403 counts as no answer.
+- Q2: push to main never forced; a moved main is a lost race (re-merge, re-check, new gate run), tested.
+- Q3-Q4: every named exit deletes the branch; grep JSON parsing held against tricky bodies.
+- Q5-Q6: docs agree apart from findings 1-2; the full suite still runs on the merge commit's CI, apart from finding 4.
+````
 
 ## Handoff log
 
@@ -107,3 +130,4 @@ Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and d
 - coordinator 2026-12-31: second re-cut per the implementer's stop — added `factory/INDEX.md` (FACTORY_CI_TIMEOUT line, merge-card.sh row) and `factory/standards/split-code-cards.md` (rule 5 exit table) to modules.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). CI gate on the merge commit; every factory/scripts/tests suite green under /bin/bash 3.2
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926 (implementer): round 1 PASS; verdict pasted; findings 1-6 folded (`78b8b18b` tests first, `ebb0a289` fixes). Under /bin/bash 3.2: merge-card.sh 389 ok, 0 failures; board-scripts.sh 957 ok, 0 failures; pre-review.sh 573 ok, 0 failures; chain.sh 230 ok, 0 failures; any-tool.sh 158 ok. L6: chose refusal (exit 7) over writing "(no run URL)", so a merged card always names its run. M4: the schema-copy check is a byte compare in merge-card.sh of the same two files `test/book-schema-copy.test.ts` compares, not that test file: the test finds the knowledge repo beside its own checkout, and a merge worktree (`WT_ROOT/merge/<id>`) has none beside it. Still open, outside this card: `ebook-app/.github/README-ci.md` says to poll every 2 minutes (the factory docs say 3).
