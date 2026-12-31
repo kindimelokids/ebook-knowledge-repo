@@ -43,13 +43,13 @@ Three refusals of `release.sh --merge` are not pinned by a test that fails witho
 
 ## Acceptance criteria
 
-- [ ] AC1 — The chain-card refusal check fails when the refusal is removed from `release.sh`: its card has a branch
+- [x] AC1 — The chain-card refusal check fails when the refusal is removed from `release.sh`: its card has a branch
   `card/<id>`, so `merge-card.sh` would otherwise merge it, and the check asserts the suite never ran and nothing was pushed.
-- [ ] AC2 — A root of a split-code chain (`CHAIN_IDX` field 2 equals the id) is refused by `release.sh --merge`, with
+- [x] AC2 — A root of a split-code chain (`CHAIN_IDX` field 2 equals the id) is refused by `release.sh --merge`, with
   the same assertions; the check fails when that branch of the refusal is removed.
-- [ ] AC3 — `--merge` on a card closing by `round 2 outcome: SPLIT` and on one closing by `ACCEPTED LIMITATION` is refused,
+- [x] AC3 — `--merge` on a card closing by `round 2 outcome: SPLIT` and on one closing by `ACCEPTED LIMITATION` is refused,
   each with the same assertions, and each check fails when the refusal is removed.
-- [ ] AC4 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
+- [x] AC4 — Every file in `factory/scripts/tests/` exits 0 under /bin/bash 3.2.
 
 ## Files to load
 
@@ -64,7 +64,16 @@ Three refusals of `release.sh --merge` are not pinned by a test that fails witho
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-31, 0 items fixed. Only `factory/scripts/tests/merge-card.sh` changed (commit `3f409cfe`); `release.sh` is untouched. The refusals are old behaviour, so the tests pass at once; "fails first" is shown by mutating `release.sh` (restored after, `git diff` empty) and running the new checks on their own (the file up to the last new check):
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 chain card with a branch | `refused_merge rc-chain`: the card has `card/rc-chain` on origin, a passing CI page, a passing `--suite`; asserts exit 1, "split-code-cards.md", suite runs 0, origin master unmoved, board unmoved. Mutant `chain_parent_of` test replaced by `false`: the check FAILs (exit 0, merged) | yes |
+| AC2 root of a chain | `rc-croot` (review, PASS) with `rc-kid` (todo, `parent: rc-croot`), so only the `CHAIN_IDX` field 2 branch can refuse it; same five assertions. Mutant with the awk branch replaced by `false`: the check FAILs | yes |
+| AC3 split and accepted | `rc-split` and `rc-acc`: round-2 outcome heading below the Handoff log, as `split.sh` writes it; same five assertions each. Mutant `case "$closing" in ACCEPTED)` fails only the split check; mutant `in SPLIT)` fails only the accepted check | yes |
+| AC4 tests/ under /bin/bash 3.2 | every file exits 0: merge-card.sh 405 ok 0 FAIL; any-tool.sh 158; board-scripts.sh 957; chain.sh 230; dry-run.sh (0 unexpected steps); fold-scope.sh 34; gate-records.sh 1; known-issues-rule.sh 24; pending-rule.sh 35; pre-review.sh 573; session-identity.sh 67; worktree-base.sh 26; sandbox.sh (sourced helper, exits 0) | yes |
+
+p0f-68's tests did not cover these refusals: its checks in `tests/merge-card.sh` exercise the CI gate and the pre-check, and the old `rc-chain` check was the only one near them. All four ACs still apply.
 
 ## Review
 
@@ -76,3 +85,4 @@ Three refusals of `release.sh --merge` are not pinned by a test that fails witho
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, round 1 fix; owner-delegated 2026-12-30:
   recommended option): filed from the round 1 review. Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: tests in `3f409cfe`: 4 refusal checks (chain card with a branch, root of a chain, split, accepted), 5 assertions each, replacing the 4 old ones; the `rc-chain` fixture now has a branch, so it fails when the refusal goes. Each refusal mutated in `release.sh` and shown to fail its check. Released to review/.
