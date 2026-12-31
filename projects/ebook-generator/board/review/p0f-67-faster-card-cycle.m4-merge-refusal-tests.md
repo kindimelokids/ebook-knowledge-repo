@@ -80,7 +80,21 @@ p0f-68's tests did not cover these refusals: its checks in `tests/merge-card.sh`
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-31
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| - | - | - | No Critical or High findings. | - |
+
+Notes:
+- Scope: commit 2a97dfe5, factory/scripts/tests/merge-card.sh only; full tier. Full merge-card.sh under /bin/bash 3.2 in a scratch copy: 0 failures.
+- Mutants on a scratch release.sh: chain_parent_of -> false plus case narrowed to ACCEPTED fails AC1 and the split check; awk root branch matching nothing fails AC2 on message, suite, push and board checks. Cascades through carried state are noise, not vacuity.
+- Fixtures match split.sh (lines 310, 189) and lib.sh's readers; each has a branch on origin, passing CI page and suite, so exit 1 cannot come from a missing branch.
+- No vacuous check: suite counter, ORIGIN0 reset per card, board head and clean tree.
+````
 
 ## Handoff log
 
@@ -89,3 +103,4 @@ p0f-68's tests did not cover these refusals: its checks in `tests/merge-card.sh`
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: tests in `3f409cfe`: 4 refusal checks (chain card with a branch, root of a chain, split, accepted), 5 assertions each, replacing the 4 old ones; the `rc-chain` fixture now has a branch, so it fails when the refusal goes. Each refusal mutated in `release.sh` and shown to fail its check. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2026-12-31 coordinator: round 1 PASS recorded; closed by the coordinator (test-only factory card, no merge step).
