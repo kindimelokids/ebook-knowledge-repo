@@ -4,7 +4,7 @@ title: "Case tables: the writer writes a Treatment table as drug / dose / note o
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/src/modules/writer/index.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-case.test.ts, ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T05:31:26+0530
 branch: card/p6-f05-04-lay-out-case-book.f1-case-table-shape
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-04-lay-out-case-book.f1-case-table-shape — Case tables: the writer writes a Treatment table as drug / dose / note only
@@ -180,3 +182,4 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): before any code, `modules:` widened by `ebook-app/src/modules/writer/index.ts` (claim-protocol §Exit codes, row 0: widen before work starts). The case checks run in `writeCase`'s verdict there (index.ts:272-279, the photo, title and language checks); AC2's "asked again as its other case checks are" needs one call added to it. No card in `in-progress/` or `review/` declares it (checked); the todo cards that do are held until this one closes.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `8f3001c`: FAIL, 11 problem(s); the card's tests 23 pass, 1 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch `card/p6-f05-04-lay-out-case-book.f1-case-table-shape` made at the tip `origin/card/p6-f05-04-lay-out-case-book` (ff25f06), origin/master 5349072 merged in (180cf5c, no conflicts), tests first (a481777: 10 of the 11 new tests fail), fix 8f3001c. CI Success on 8f3001c: https://github.com/kindimelokids/ebook-app/actions/runs/52867981118. Pre-flight filled: the pre-review FAILs are the master merge's files and a load-timed pg-shared test (passes alone). Chain: check-base 0, may-merge 0, so this card merges the chain on PASS. Released to review.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). CI Success 8f3001c; chain merges on PASS
