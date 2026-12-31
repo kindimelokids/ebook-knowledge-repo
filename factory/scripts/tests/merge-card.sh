@@ -16,6 +16,14 @@ graded FAIL | make_card review rc-fail repo=ebook-app claimed_by=me "claimed_at=
 graded PASS | make_card review rc-kr repo=knowledge-repo claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
 make_card done rc-root repo=ebook-app </dev/null
 graded PASS | make_card review rc-chain repo=ebook-app parent=rc-root claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
+# p0f-67.m4: a root of a chain (a card in review/ that another card names as its parent), and cards
+# closed by a split or an accepted limitation; the marker stands below the Handoff log, where split.sh writes it
+graded PASS | make_card review rc-croot repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=1 review_lines=1
+make_card todo rc-kid repo=ebook-app parent=rc-croot </dev/null
+make_card review rc-split repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=2 </dev/null
+printf '\n## Review \xe2\x80\x94 round 2 outcome: SPLIT\n\nsplit into rc-split.m1-x\n' >> "$SEED/$BOARD_REL/review/rc-split.md"
+make_card review rc-acc repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=2 </dev/null
+printf '\n## Review \xe2\x80\x94 round 2 outcome: ACCEPTED LIMITATION\n\naccepted\n' >> "$SEED/$BOARD_REL/review/rc-acc.md"
 build_sandbox
 MCR="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
 [ -x "$MCR" ] || abort "no executable merge-card.sh at $MCR"
@@ -541,10 +549,23 @@ check "p0f-67 AC3 --merge to todo/: refused"          relcode 1 rc1 todo --merge
 check "p0f-67 AC3 --suite without --merge: refused"   relcode 1 rc1 done --suite "$SUITE"
 check "p0f-67 AC3 --merge on a knowledge-repo card: refused" relcode 1 rc-kr done --merge
 check "  it says why"                                 says "app"
-check "p0f-67 AC3 --merge on a split-code chain card: refused" relcode 1 rc-chain done --merge
-check "  it points to the chain's own rules"          says "split-code-cards.md"
-check "  nothing pushed, the board unmoved"           bash -c '[ "$1" = 0 ]' _ "$(runs)"
-check "  ..."                                         board_still
+# p0f-67.m4: each refusal below is given a card that would merge without it: its branch card/<id> is on
+# origin, the head's CI run passed, the suite passes. So the check fails if the refusal goes; a missing
+# branch would also exit 1.
+# refused_merge <card> <name> <text the message holds>
+refused_merge() {
+  mkcard "$1"; ci_page "$(g rev-parse "card/$1")" Success
+  check "$2" relcode 1 "$1" done --merge --suite "$SUITE" --ci "$CIURL"
+  check "  it says: $3"                                says "$3"
+  check "  the suite never ran"                         bash -c '[ "$1" = 0 ]' _ "$(runs)"
+  check "  nothing pushed to the app"                   nothing_pushed
+  check "  the board did not move"                     board_still
+}
+refused_merge rc-chain "p0f-67.m4 AC1 --merge on a split-code chain card with a branch: refused" "split-code-cards.md"
+refused_merge rc-croot "p0f-67.m4 AC2 --merge on the root of a split-code chain: refused" "split-code-cards.md"
+refused_merge rc-split "p0f-67.m4 AC3 --merge on a card closed by a split: refused" "split or an accepted limitation"
+refused_merge rc-acc "p0f-67.m4 AC3 --merge on a card closed by an accepted limitation: refused" "split or an accepted limitation"
+ci_page "$(g rev-parse card/rc1)" Success
 mksuite 1
 check "p0f-67 AC3 the merge's suite fails: merge-card's exit 5" relcode 5 rc1 done --merge --suite "$SUITE" --ci "$CIURL"
 check "  the card stays in review/"                   in_col "$A" review rc1
