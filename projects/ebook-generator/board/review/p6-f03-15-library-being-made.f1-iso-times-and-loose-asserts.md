@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 milestone: B
-status: in-progress
+status: review
 modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: []
 repo: ebook-app
@@ -17,6 +17,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T11:08:52+0530
 branch: card/p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts — fix surviving finding: iso-times-and-loose-asserts
@@ -207,3 +209,4 @@ noted, not fixed):
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: created by split.sh from p6-f03-15-library-being-made round 2 (depth 1).
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `5422b12`: FAIL, 24 problem(s); the card's tests 33 pass, 8 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). round 2 split fix: listFor's times ISO 8601 UTC, madeAt too; returnTo read decoded; entryOf by data-book
