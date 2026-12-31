@@ -4,7 +4,7 @@ title: "Cost levers: enforce the evidence table, align reviewer files, follow-up
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/review-loop.md, factory/templates, factory/agents, factory/skills/review/SKILL.md, factory/INDEX.md, factory/scripts/release.sh, factory/scripts/split.sh]
 depends_on: [p0f-55-lean-review]
 milestone: side
@@ -122,3 +122,4 @@ Notes:
   shell, so `any-tool.sh`, `board-scripts.sh`, the commit, `release.sh ... review` and the push are still to do.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
 - 2026-12-31 coordinator: round 1 PASS; Low 2 folded; Low 1 -> follow-up card. Closed by the coordinator (the author agent had no shell).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; Low folded; 1 follow-up
