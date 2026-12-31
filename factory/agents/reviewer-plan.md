@@ -42,12 +42,19 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | `architecture/module-map.md` | whether the declared modules are real |
 | operations card, instead of the rows above: the card, the sweep's report, the cards it filed, the file names and titles of the cards in `board/` that are not in `done/`, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
 
+A follow-up card (`.f<n>-`, `.m<n>-`, `.l<n>-` or `.m<n>-gathered` after its parent's id): instead of the rows above,
+the card, the findings it answers, the diff and the sections the diff touches; the INDEX and 300-line checks still run
+on every touched file ([scoped review](../standards/review-loop.md#reviewer-constraints)).
+
 Nothing else, except what the other agent file lists when the card has two kinds
 (`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 
-**Run the collision check first — it is the only error that corrupts other sessions' work.**
+- [ ] **Pre-flight evidence, a glance:** the card's Pre-flight has the AC-to-evidence table, one row per acceptance
+      criterion with a file:line or a command; a missing table or row is a finding ([pre-flight](../standards/review-loop.md#pre-flight)).
+
+**Then the collision check, before anything else — it is the only error that corrupts other sessions' work.**
 
 - [ ] For every module, list the cards touching it. **No two share a phase.**
 - [ ] Every acceptance criterion in the feature file is covered by some card.

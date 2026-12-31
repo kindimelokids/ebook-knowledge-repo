@@ -41,10 +41,17 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | verification card: `skills/research-with-verification/SKILL.md`, `KICKOFF.md` §3, the domain files, every card that wrote or corrected their claims, and every card it filed, in whatever column it is now | who wrote each claim, what each row quotes, and the severity and target of each finding |
 | index or synthesis card: every file it lists, `KICKOFF.md` §9, and `board/HANDOFF.md` if the card updates it | its rows, the claim ids behind each label, the open risks, and the result it reports |
 
+A follow-up card (`.f<n>-`, `.m<n>-`, `.l<n>-` or `.m<n>-gathered` after its parent's id): instead of the rows above,
+the card, the findings it answers, the diff and the sections the diff touches; the INDEX and 300-line checks still run
+on every touched file ([scoped review](../standards/review-loop.md#reviewer-constraints)).
+
 Nothing else, except what the other agent file lists when the card has two kinds
 (`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
+
+- [ ] **Pre-flight evidence, first:** the card's Pre-flight has the AC-to-evidence table, one row per acceptance
+      criterion with a file:line or a command; a missing table or row is a finding ([pre-flight](../standards/review-loop.md#pre-flight)).
 
 **First, identify which kind of research card you are grading** — the gates
 differ, and applying the wrong one produces findings the author cannot act on

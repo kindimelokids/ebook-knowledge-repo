@@ -32,12 +32,19 @@ Exactly two things, plus the standards you grade against:
 2. **The contract** — the card (acceptance criteria) and the spec/feature file it
    was written against.
 
+A **follow-up card** (`.f<n>-`, `.m<n>-`, `.l<n>-` or `.m<n>-gathered` after its parent's id) gets the
+scoped review: the card, the findings it answers, the diff and the sections the diff touches, not the whole
+documents; the INDEX and 300-line checks still run on every touched file
+([review-loop.md §Reviewer constraints](../../standards/review-loop.md#reviewer-constraints)). Your
+`reviewer-<kind>.md` "What you load" says what that means for your kind.
+
 If the contract is missing or has no acceptance criteria, return **BLOCKED** and
 say what is missing. Do not invent a standard to grade against.
 
 ## How to grade
 
-1. Check each **acceptance criterion** against the output. Unmet criteria are
+1. Check each **acceptance criterion** against the output, starting from the card's
+   AC-to-evidence table (a missing table or row is a finding). Unmet criteria are
    Critical or High by default.
 2. Find the card's kind in
    [`definition-of-done.md`](../../standards/definition-of-done.md#which-gate-applies) and

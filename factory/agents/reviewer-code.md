@@ -67,10 +67,18 @@ You may review deeper than the tier, never lighter. A tier that does not match t
 | a card that also delivers documents: those files, every file that cites them, and the document checklist and document-card rows in `reviewer-spec.md` | you grade both parts |
 | factory script card: the whole script, its tests, and every document that describes it | the output |
 
+A follow-up card (`.f<n>-`, `.m<n>-`, `.l<n>-` or `.m<n>-gathered` after its parent's id): of every document above,
+only the sections the diff touches, plus the findings the card answers; the diff, the card, its tests, the tier's runs
+and the CI evidence stay as above; the INDEX and 300-line checks still run on every touched document
+([scoped review](../standards/review-loop.md#reviewer-constraints)).
+
 Nothing else, except what the other agent file lists when the card has two kinds
 (`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
+
+- [ ] **Pre-flight evidence, first:** the card's Pre-flight has the AC-to-evidence table, one row per acceptance
+      criterion with a file:line or a command; a missing table or row is a finding ([pre-flight](../standards/review-loop.md#pre-flight)).
 
 **First, identify which kind of code card you are grading.** A test-first card's
 deliverable is a **failing** suite; grading it against a passing one produces a

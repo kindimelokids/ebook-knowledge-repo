@@ -39,10 +39,17 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | `specs/SPEC.md` §flows + the feature files | every required user action |
 | the card | how many directions, which screens |
 
+A follow-up card (`.f<n>-`, `.m<n>-`, `.l<n>-` or `.m<n>-gathered` after its parent's id): instead of the rows above,
+the card, the findings it answers, the diff and the sections the diff touches; the INDEX and 300-line checks still run
+on every touched file ([scoped review](../standards/review-loop.md#reviewer-constraints)).
+
 Nothing else, except what the other agent file lists when the card has two kinds
 (`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
+
+- [ ] **Pre-flight evidence, first:** the card's Pre-flight has the AC-to-evidence table, one row per acceptance
+      criterion with a file:line or a command; a missing table or row is a finding ([pre-flight](../standards/review-loop.md#pre-flight)).
 
 **First, identify what the card produced.** An app-screen card and a
 themed-document card are graded differently; an item about an artifact the card did

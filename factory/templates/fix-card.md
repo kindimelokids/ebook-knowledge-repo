@@ -90,6 +90,10 @@ outcome.
 
 - [ ] Checked against `factory/agents/<reviewer>.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | <file:line, or the command and its result> | <yes/no> |
+
 ## Review
 
 - Reviewer agent: `<reviewer>`

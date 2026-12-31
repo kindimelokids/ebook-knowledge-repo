@@ -69,14 +69,12 @@ to do it, in Claude Code: `TodoWrite`). The board stays the record; the list is 
   and stop; the next coordinator session starts from the board, not from this one's history.
 - **No watchers.** Run no status watchers, polling or scheduled checks unless the owner asks
   for them. A finished agent reports back by itself.
-- **Explicit model and effort.** Start every agent with a model and an effort level, per the
-  model and effort table in `HANDOFF.md` §Decisions made since KICKOFF. Each agent file carries
-  a default `effort:`; pass these exceptions yourself, **review depth by risk** (owner, 2026-12-27,
-  `p0f-55`):
-  - Opus 5.5 at `xhigh` only for reviews of payment, refund and deletion **code**, and of
-    phase-gate cards;
-  - Opus 5.5 at `high` for reviews of a paper design or ADR, payment and deletion ones included;
-  - Sonnet 5.5 at `low` for wording and spec follow-ups, and their reviews.
+- **Explicit model and effort.** Start every agent with a model and an effort level. The source
+  is the model and effort rows of `HANDOFF.md` §Decisions made since KICKOFF, read whole: where
+  two rows speak to one kind of work, the later row wins where it says it refines or replaces.
+  Give a reviewer at least the effort of its tier in `standards/review-loop.md` §Review depth.
+  This file lists none of those levels on purpose, so it cannot drift from them; an agent file's
+  `effort:` (`factory/INDEX.md` §Agents, by tier) is only the default when no row names the work.
 - **Scoped briefs.** A follow-up card's reviewer gets the scoped review
   ([review-loop.md](../standards/review-loop.md#reviewer-constraints)); a brief names sections,
   not whole files.

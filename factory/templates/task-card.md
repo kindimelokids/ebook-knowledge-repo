@@ -67,10 +67,16 @@ never a whole-file dump of a file over 100 lines.
 
 - [ ] Checked against `factory/agents/reviewer-<kind>.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
-`release.sh <id> review` refuses without this. A review round is expensive and
-there are only two — see `standards/review-loop.md#pre-flight`. A code card: run
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | <file:line, or the command and its result> | <yes/no> |
+
+`release.sh <id> review` refuses without the ticked line; the reviewer checks the table, one row
+per AC. A review round is expensive and there are only two — see
+`standards/review-loop.md#pre-flight`. A code card: run
 `factory/scripts/pre-review.sh <id> <app-worktree> --write`. It runs the card's tests and writes
-the AC table, the review tier and its output here, and a handoff line; fill every `?` it leaves.
+the AC table, the review tier and its output here, and a handoff line; fill every `?` it leaves and
+delete the skeleton table above.
 Then name the branch's full-suite CI run that shows Success on the head you send: `CI: <run URL>, <sha>`.
 
 ## Review

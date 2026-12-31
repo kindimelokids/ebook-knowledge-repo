@@ -66,14 +66,13 @@ you want [the split](#the-split).
 Before releasing to `review/`, the author:
 
 - [ ] opens the reviewer agent file named on the card and walks **its** checklist against the output; if the card
-      delivers two kinds of thing, the checklist for the other kind too ([which gate
-      applies](definition-of-done.md#which-gate-applies));
+      delivers two kinds of thing, the other kind's too ([which gate applies](definition-of-done.md#which-gate-applies));
 - [ ] fixes anything those checklists catch;
-- [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist was walked, the
-      date, and how many items were fixed;
+- [ ] ticks the card's Pre-flight line, with every agent file whose checklist was walked, the date, and the fixes;
 - [ ] writes, beside that line, a short AC-to-evidence table (`| AC | Evidence (file:line or command) | Met? |`),
       one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it. On an app
-      code card `pre-review.sh <id> <app-worktree> --write` writes it from the card's test run; fill each `?`;
+      code card `pre-review.sh <id> <app-worktree> --write` writes it from the card's test run; fill each `?`. Every card
+      skeleton has it; `release.sh` checks only the ticked line, so each `reviewer-*.md` checklist's first item checks the table;
 - [ ] re-runs every number the output states (a README figure, a count, a test total), correcting any that changed.
 
 This is not a self-review and does not substitute for one. It exists so a review round is never spent on something
@@ -95,10 +94,11 @@ A reviewer:
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
 
-**A follow-up card's review is scoped.** On a `.mN` or `.fN` card the reviewer reads the card, the findings it
-answers, the diff, and the sections the diff touches, not the whole documents. The INDEX and 300-line checks still
-run on every touched file. A first-pass card keeps the full review; so does a follow-up whose diff changes a
-document's structure (sections added, removed or reordered).
+**A follow-up card's review is scoped** (owner, 2026-12-27, lever 3). A follow-up card's id adds to its parent's a
+`.f<n>-<slug>` (`split.sh`), `.m<n>-<slug>` or `.l<n>-<slug>` (one Medium or Low), or `.m<n>-gathered` (a batch, lever
+1), at any depth (`<id>.f1-a.m2-b`). The reviewer reads the card, the findings it answers, the diff, and the sections
+the diff touches, not the whole documents; the INDEX and 300-line checks still run on every touched file. A first-pass
+or `risk-` card keeps the full review. Every `reviewer-*.md` and the review skill's "What you load" say so.
 
 If a reviewer cannot evaluate the output because a required input is missing (no card, no acceptance criteria), the
 verdict is **BLOCKED**, not FAIL — that is a verdict value, and it means "I cannot grade this", not "park the card".

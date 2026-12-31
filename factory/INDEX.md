@@ -18,7 +18,7 @@ are named after Claude Code's features; here is what each needs, in any tool.
 
 | The factory says | What it needs | One way to do it |
 |---|---|---|
-| act as `factory/agents/<role>.md` | Read the file and follow its body. Its front matter is Claude Code's: take the role's tier from its heading, and treat a role with no `Write` or `Edit` in `tools:` as read-only | Claude Code: a subagent of that name |
+| act as `factory/agents/<role>.md` | Read the file and follow its body. Its front matter is Claude Code's: take the role's tier and default effort from [§Agents, by tier](#agents-by-tier), and treat a role with no `Write` or `Edit` in `tools:` as read-only | Claude Code: a subagent of that name |
 | use the skill `<name>` | Read `factory/skills/<name>/SKILL.md` as instructions | Claude Code: the skill loader |
 | ask the owner | A question that waits for the answer, with 2–4 options: [spec-interview §The one rule](skills/spec-interview/SKILL.md#the-one-rule) | Claude Code: `AskUserQuestion` |
 | an independent reviewer or verifier | A fresh session or agent of any tool that sees only the output, its card or spec, its reviewer file, and what that file's load table lists: [review-loop §Reviewer constraints](standards/review-loop.md#reviewer-constraints) | Claude Code: a subagent (the `Agent` tool) |
@@ -32,11 +32,16 @@ Each `agents/<role>.md` is a plain role prompt: any tool's session follows it by
 it (how: [§Working in any tool](#working-in-any-tool)). Its front matter is for Claude Code: leave it.
 Claude Code lists the roles as subagents from the `.claude/agents` link.
 
-| Tier | Agents |
-|---|---|
-| strong | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
-| mid | researcher, ui-designer, test-writer, implementer, e2e-tester |
-| cheap | monitor, janitor |
+| Tier | Default effort | Agents |
+|---|---|---|
+| strong | `high` | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
+| mid | `medium` | researcher, ui-designer, test-writer, implementer, e2e-tester |
+| cheap | `low` | monitor, janitor |
+
+The default effort is each file's `effort:` (Claude Code reads it); a tool that ignores front matter takes it from
+this table, set the tool's own way (a reasoning-effort setting). Whoever starts an agent passes an explicit effort,
+which overrides the default: the coordinator by `agents/orchestrator.md` §Cost discipline, a reviewer at least the
+`standards/review-loop.md` §Review depth level.
 
 Reviewers are read-only by their role: no `Write` or `Edit` in their tool lists, which only
 Claude Code enforces, and in any tool their own `Never` heading. `reviewer-code`,
