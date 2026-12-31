@@ -4,14 +4,14 @@ title: "Read book schema 2.0 in the app, while every writer schema still asks fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer/schemas.ts, ebook-app/test/book-schema-2.test.ts, ebook-app/test/fixtures/writer-schemas-1.1.json, ebook-app/test/schema-check.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-01-write-case-book.m3-per-part-language]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T05:30:50+0530
+branch: card/p6-f05-12-app-on-book-schema-2
 created: 2026-12-31
 ---
 
@@ -198,3 +198,4 @@ of the writer's schemas.
   `book-model/*`, `test/book-schema-copy.test.ts`, `layout/templates/course.ts` `worksheetItem`,
   `library/migrations/001-library.sql`. Later-milestone cards holding `writer`/`book-model` were given this id in
   their `depends_on` (§Why these dependencies).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
