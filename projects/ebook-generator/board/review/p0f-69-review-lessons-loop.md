@@ -84,7 +84,7 @@ recommended option). This card makes it durable and self-updating.
 | AC2 | `factory/agents/implementer.md:64-69` (step 6, Self-review before release, pointing to review-lessons.md, self-run mutants listed as `- Mutant: ... killed by ...`), `:100-101` (Done); self-tests `p0f-69 AC2 ...` | yes |
 | AC3 | `factory/agents/reviewer-code.md:30` (the Lessons line in the verdict shape), `:35-39` (class or proposed class per Critical/High; the closer adds classes and bumps counts); `review-lessons.md` §Keeping it current :54-62; self-tests `p0f-69 AC3 ...` | yes |
 | AC4 | `factory/scripts/pre-review.sh:234-246` ((m) warning, (s) class rows), `:381-395` (the Self-review block, written once, ticks kept), header :8-14, :31-34; self-tests `== p0f-69 AC4 ...` in `factory/scripts/tests/pre-review.sh` (24 checks; AC1-AC3: 18 more) | yes |
-| AC5 | every `factory/scripts/tests/*.sh` under `/bin/bash` 3.2.57, logs `scratchpad/p0f-69-suite-<name>.log`, at `03974c8a`: any-tool 158 ok, board-scripts 1025, chain 230, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 405, pending-rule 35, pre-review 615, session-identity 67, worktree-base 26 (2655 ok, 0 FAIL), dry-run "0 unexpected step(s)" | yes |
+| AC5 | every `factory/scripts/tests/*.sh` under `/bin/bash` 3.2.57, logs `scratchpad/p0f-69-suite-<name>.log`, at `173ba28e`: any-tool 158 ok, board-scripts 1025, chain 230, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 405, pending-rule 35, pre-review 615, session-identity 67, worktree-base 26 (2655 ok, 0 FAIL), dry-run "0 unexpected step(s)" | yes |
 
 **The search behind AC1's counts** (run 2026-12-31 from `projects/ebook-generator/board/`, on the 695 cards of `done/`):
 - Findings: `awk '/^## /{r=/^## Review/} r && /^[[:space:]]*\| *[0-9]+ *\| *(Critical|High)[ ,|]/' done/*.md` keeps the
@@ -107,7 +107,7 @@ recommended option). This card makes it durable and self-updating.
 - Mutant: `factory/scripts/pre-review.sh:238` the (m) warning made a `flag` (a failure), killed by `--write, a code card, no mutant listed: still exits 0` and 2 more
 - Mutant: `factory/scripts/pre-review.sh:391` the block put at the card's end, not the Pre-flight's, killed by `... a Self-review block is in the Pre-flight` and 6 more
 
-Failing first: `3e31ae3e` (self-tests only) ran red before the implementation: 12 failures, all p0f-69 checks or the
+Failing first: `60b9fe72` (self-tests only) ran red before the implementation: 12 failures, all p0f-69 checks or the
 existing "implementer.md puts it before release.sh" check (the docs checks read the live files, already being written).
 
 ## Review
@@ -118,8 +118,8 @@ existing "implementer.md puts it before release.sh" check (the docs checks read 
 
 - 2026-12-31 coordinator: filed from the owner's question; the start-brief self-review is in force for every new agent now.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
-- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: self-tests first (`3e31ae3e`, red: 12 failures), then the implementation
-  (`d2355535`). Not done, outside this card's modules: `review-loop.md` §Pre-flight and `templates/task-card.md` do not
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: self-tests first (`60b9fe72`, red: 12 failures), then the implementation
+  (`4903e9c4`). Not done, outside this card's modules: `review-loop.md` §Pre-flight and `templates/task-card.md` do not
   yet point to review-lessons.md (review-loop.md is at 300 lines; a one-line pointer there is a follow-up card's).
   Line shift for a later card: the header of `pre-review.sh` grew by 7 lines, so todo card
   `p0f-67-faster-card-cycle.m11-merge-up-during-review`'s references to `pre-review.sh:91-97` / `:92-97` (the
