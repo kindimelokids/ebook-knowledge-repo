@@ -198,6 +198,7 @@ fm_set() {
 # An item may hold "[" and "]" in pairs, as a Next.js dynamic route does
 # ("src/app/orders/[orderId]/page.tsx", "[[...slug]]"), but not start with "[": that is
 # a list inside the list. A flow list's own brackets are its first and last character.
+# An empty "[]" and a class "[^" are no route: refused ("[!" holds a "!", refused below).
 fm_list() {
   awk -v k="$2" -v q="'" '
     function paired(s,   i, c, d) {
@@ -211,7 +212,7 @@ fm_list() {
     function item(s) {
       gsub(/^[ \t]+|[ \t]+$/, "", s)
       if (s ~ /^".*"$/ || (substr(s, 1, 1) == q && substr(s, length(s)) == q)) s = substr(s, 2, length(s) - 2)
-      if (s == "" || s ~ /[{}:,|>&*!"# \t]/ || index(s, q) || substr(s, 1, 1) == "[" || !paired(s)) bad = 1; else print s
+      if (s == "" || s ~ /[{}:,|>&*!"# \t]/ || index(s, q) || substr(s, 1, 1) == "[" || index(s, "[]") || index(s, "[^") || !paired(s)) bad = 1; else print s
     }
     { sub(/\r$/, "") }
     NR==1 && $0=="---" { inside=1; next }

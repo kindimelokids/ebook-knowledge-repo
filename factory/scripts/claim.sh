@@ -27,12 +27,17 @@ ATTEMPTS="$(env_int FACTORY_CLAIM_ATTEMPTS 4 1)"
 
 # scope_warnings <card-file>: the WARNs of the header's scope check. Never fails the claim.
 scope_warnings() {
-  local f="$1" mods where p m held named="" main reach="" n=0
+  local f="$1" mods where p m held named="" main reach="" n=0 modlist=()
   mods="$(fm_list "$f" modules | sed "s|^$APP_NAME/||")"
   while read -r where p; do
     [ -n "$p" ] || continue
     [ "$where" = load ] || app_is_test "$p" || continue
-    held=1; for m in $mods; do module_overlap "$p" "$m" && { held=0; break; }; done
+    held=1
+    while IFS= read -r m; do
+      [ -n "$m" ] && module_overlap "$p" "$m" && { held=0; break; }
+    done <<EOT
+$mods
+EOT
     [ "$held" -eq 1 ] || continue
     if [ "$where" = load ]; then where="Files to load"; else where="acceptance criteria"; fi
     named="$named
@@ -44,13 +49,22 @@ EOT
   If the card must change one, widen modules: now, before work starts (no card in flight may hold
   it), or release the card to todo/ for a re-cut. A file it only reads needs nothing."
   if [ -e "$APP_ROOT/.git" ] && main="$(chain_main 2>/dev/null)" && chain_has_ref "$main"; then
-    # shellcheck disable=SC2086
-    for p in $(app_tests_reaching "$APP_ROOT" "$main" $mods); do
-      held=1; for m in $mods; do module_overlap "$p" "$m" && { held=0; break; }; done
+    # one entry and one path per line, never a glob (module_holder): "[orderId]" is not "o"
+    while IFS= read -r m; do
+      [ -z "$m" ] || modlist+=("$m")
+    done <<EOT
+$mods
+EOT
+    [ "${#modlist[@]}" -eq 0 ] || while IFS= read -r p; do
+      [ -n "$p" ] || continue
+      held=1
+      for m in "${modlist[@]}"; do module_overlap "$p" "$m" && { held=0; break; }; done
       [ "$held" -eq 1 ] || continue
       n=$((n+1)); [ "$n" -gt 15 ] || reach="$reach
     $p"
-    done
+    done <<EOT
+$(app_tests_reaching "$APP_ROOT" "$main" "${modlist[@]}")
+EOT
     [ "$n" -le 15 ] || reach="$reach
     ... and $((n-15)) more"
     [ "$n" -eq 0 ] || warn "card '$ID': $n test file(s) on $main reach a module it declares and lie outside its modules:$reach
