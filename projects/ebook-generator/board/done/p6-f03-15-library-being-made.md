@@ -4,7 +4,7 @@ title: "See a book being made in My Library"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-languages-catalogue-per-feature]
 milestone: B
@@ -232,3 +232,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 2 FAIL (High 1: `listFor`'s times pinned as numbers; Mediums 2, 3) split into `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` (split.sh). Closed **unmerged** (split-code-cards.md rule 1): `chain.sh --may-merge` exit 2, `open p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts todo`. Branch `card/p6-f03-15-library-being-made` at `d478953` on origin, held for the chain. Held scope done: HANDOFF Known gaps line; `depends_on` re-pointed from this card to the fix card in `p6-f08-04` and `.m1-library-query-count` (`p6-f08-05` and `p6-f08-06` name neither card and reach the fix through `p6-f08-04`); the fix card claimed next by this session.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 2 split into 1 fix card(s)
