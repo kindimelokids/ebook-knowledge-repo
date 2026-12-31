@@ -4,14 +4,14 @@ title: "Fail a chapter whose MCQs are not 5 or whose QnA are not 3, in the valid
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/validator, ebook-app/test/validator.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T07:01:58+0530
+branch: card/p6-f05-12-app-on-book-schema-2.m1-extras-count-check
 created: 2026-12-31
 ---
 
@@ -85,3 +85,4 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
 
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: filed at the close of `p6-f05-12-app-on-book-schema-2` (round 1,
   finding 1, Medium), on the coordinator's brief. `p6-f04-06-named-content-checks`' handoff log points here.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
