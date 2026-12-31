@@ -4,7 +4,7 @@ title: "Read book schema 2.0 in the app, while every writer schema still asks fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer/schemas.ts, ebook-app/test/book-schema-2.test.ts, ebook-app/test/fixtures/writer-schemas-1.1.json, ebook-app/test/schema-check.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-01-write-case-book.m3-per-part-language]
 milestone: B
@@ -303,3 +303,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS; Lows folded (`ae17f58`), origin/master merged into the branch
   (`d366540`, CI https://github.com/kindimelokids/ebook-app/actions/runs/52876164984 Success); merged as `8b0abac` (merge CI
   https://github.com/kindimelokids/ebook-app/actions/runs/52877663405 Success). Follow-up: `p6-f05-12-app-on-book-schema-2.m1-extras-count-check`.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; Lows folded; 1 follow-up
