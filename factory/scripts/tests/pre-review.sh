@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check;
-# p0f-67: the card's tests (t), the AC table it writes, and the review tier; p0f-67.f1: the money words and modules.
+# p0f-67: the card's tests (t), the AC table it writes, and the review tier; p0f-67.f1: the money words and modules;
+# p0f-69: the Self-review block from review-lessons.md, the warning when no mutant is listed, and the documents.
 # Runs the real script against a throwaway board and a throwaway app repo with its own
 # bare origin; never touches this checkout, the real app repo or any remote.
 # Usage: factory/scripts/tests/pre-review.sh      exit 0 = all passed
@@ -833,6 +834,104 @@ check "  ... it passes, by its name"                   says "PASS (t) test/mod/m
 check "  ... no half is named as failing"              silent "FAIL (t)"
 check "  ... the block names it and its result"        says '`test/mod/my t.test.ts` pass'
 check "  ... the AC table finds it as evidence"        says '| AC1 | `test/mod/my t.test.ts:1` AC1 — spaced (pass,'
+
+echo "== p0f-69 AC4: the Self-review block, and the warning when no mutant is listed =="
+LESSONS="$A/factory/standards/review-lessons.md"
+CARD="$A/$BOARD_REL/in-progress/pt.md"
+git -C "$A" checkout -q -- "$BOARD_REL"
+classes()    { awk '/^## /{p=($0 ~ /^## The classes/); next} p && /^\| *[0-9]+ *\|/' "$LESSONS"; }
+class_names() { classes | awk -F'|' '{gsub(/^ +| +$/, "", $3); print $3}'; }
+preflight()  { awk '/^## Pre-flight/{p=1;next} /^## /{p=0} p' "$CARD"; }
+selfreview() { preflight | awk '/^<!-- self-review: begin/{p=1;next} /^<!-- self-review: end/{p=0} p'; }
+sr_lines()   { selfreview | grep -c '^- \[ \] ' || true; }
+sr_ticked()  { selfreview | grep -c '^- \[[xX]\] ' || true; }
+sr_blocks()  { grep -c '^<!-- self-review: begin' "$CARD" || true; }
+# each line names its class, in the table's order, then its self-check
+sr_order()   { [ "$(selfreview | grep '^- \[[ xX]\] ' | sed -E 's/^- \[[ xX]\] [0-9]+\. ([^:]*):.*/\1/')" = "$(class_names)" ]; }
+sr_check1()  { local c; c="$(classes | sed -n 1p | awk -F'|' '{gsub(/^ +| +$/, "", $4); print $4}')"
+               [ -n "$c" ] && selfreview | grep -F -- "$(class_names | sed -n 1p):" | grep -qF -- "$c"; }
+tick_first() { awk '/^<!-- self-review: begin/{p=1} /^<!-- self-review: end/{p=0} p && !d && /^- \[ \] /{sub(/^- \[ \] /, "- [x] "); d=1} 1' "$CARD" > "$TMP/card" && cat "$TMP/card" > "$CARD"; }
+add_to_preflight() { awk -v l="$1" '{print} /^## Pre-flight/{print ""; print l}' "$CARD" > "$TMP/card" && cat "$TMP/card" > "$CARD"; }
+NCLASS="$(classes 2>/dev/null | wc -l | tr -d ' ')"
+check "p0f-69 AC4 review-lessons.md has classes to write" test "$NCLASS" -ge 8
+branch sr-code
+printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+check "p0f-69 AC4 --write, a code card, no mutant listed: still exits 0" exits 0 "$A" pre-review pt "$W" --write --runner "$RUNNER"
+check "  ... it warns that the Pre-flight lists no mutant" says "WARN (m)"
+check "  ... and the warning is not counted as a failure"   says "OK pre-review pt: all checks passed"
+check "  ... a Self-review block is in the Pre-flight"  bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -q "^<!-- self-review: begin"' _ "$CARD"
+check "  ... it is headed Self-review"                  bash -c 'awk "/^## Pre-flight/{p=1;next} /^## /{p=0} p" "$1" | grep -q "^Self-review"' _ "$CARD"
+check "  ... one unticked line per class"               test "$(sr_lines)" = "$NCLASS"
+check "  ... no line ticked"                            test "$(sr_ticked)" = 0
+check "  ... each line names its class, in the table's order" sr_order
+check "  ... with the class's self-check"               sr_check1
+check "  ... the checklist line is still the author's"  grep -q '^- \[ \] Checked against the checklist' "$CARD"
+tick_first
+run "$A" pre-review pt "$W" --write --runner "$RUNNER" || true
+check "p0f-69 AC4 a second --write: one Self-review block" test "$(sr_blocks)" = 1
+check "  ... the line the author ticked stays ticked"   test "$(sr_ticked)" = 1
+check "  ... and the others stay unticked"              test "$(sr_lines)" = "$((NCLASS - 1))"
+add_to_preflight '- Mutant: `src/mod/a.ts:1` 1 to 2, killed by `test/mod/new.test.ts:1`'
+check "p0f-69 AC4 a mutant listed in the Pre-flight: exits 0" exits 0 "$A" pre-review pt "$W" --write --runner "$RUNNER"
+check "  ... and no warning"                            silent "WARN (m)"
+git -C "$A" checkout -q -- "$BOARD_REL"
+printf '%s\n' '- Mutant: `src/mod/a.ts:1` 1 to 2, killed by `test/mod/new.test.ts:1`' >> "$CARD"
+cp "$CARD" "$TMP/card-before"
+run "$A" pre-review pt "$W" || true
+check "p0f-69 AC4 a mutant line outside the Pre-flight does not count: warns" says "WARN (m)"
+check "p0f-69 AC4 without --write the card is not touched" cmp -s "$CARD" "$TMP/card-before"
+git -C "$A" checkout -q -- "$BOARD_REL"
+branch sr-tests-only
+printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests only"
+run "$A" pre-review pt "$W" || true
+check "p0f-69 AC4 a card that changes no src/ file (test-first): no warning" silent "WARN (m)"
+branch sr-fail
+put src/mod/a.ts 'export const a = 1;'; commit "implement, no tests first"
+check "p0f-69 AC4 a failing check still exits 1 beside the warning" exits 1 "$A" pre-review pt "$W"
+check "  ... and both are said"                         bash -c 'grep -qF "FAIL (c)" "$1" && grep -qF "WARN (m)" "$1"' _ "$TMP/out"
+branch sr-code2
+printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+mv "$LESSONS" "$TMP/lessons.md"
+check "p0f-69 AC4 no review-lessons.md: --write still exits 0" exits 0 "$A" pre-review pt "$W" --write --runner "$RUNNER"
+check "  ... says so"                                   says "WARN (s)"
+check "  ... and writes no Self-review block"          test "$(sr_blocks)" = 0
+mv "$TMP/lessons.md" "$LESSONS"
+git -C "$A" checkout -q -- "$BOARD_REL"
+
+echo "== p0f-69 AC1-AC3: the lessons file and the agents that use it =="
+L="$FACTORY_DIR/standards/review-lessons.md"
+# index_ok <file>: the INDEX's entries are the file's ## sections, in order, with their anchors
+index_ok() { [ -f "$1" ] || return 1
+  local idx secs
+  idx="$(awk '/^## INDEX/{p=1;next} /^## /{p=0} p && /^[0-9]+\. \[/' "$1" | sed -E 's/^[0-9]+\. \[([^]]*)\]\(#([^)]*)\).*/\1|\2/')"
+  secs="$(grep '^## ' "$1" | grep -v '^## INDEX' | sed 's/^## //' | while IFS= read -r h; do
+    printf '%s|%s\n' "$h" "$(printf '%s' "$h" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9 -]//g; s/ /-/g')"; done)"
+  [ -n "$idx" ] && [ "$idx" = "$secs" ]; }
+# rows_ok <file>: every class row has a name, a self-check, an example card id and a number
+rows_ok() { [ -f "$1" ] && awk -F'|' '/^## /{p=($0 ~ /^## The classes/); next}
+  p && /^\| *[0-9]+ *\|/ { n++; for (i = 3; i <= 5; i++) { v = $i; gsub(/^ +| +$/, "", v); if (v == "") bad = 1 }
+    ex = $5; c = $6; gsub(/ /, "", c); if (ex !~ /`[a-z0-9]+-[a-z0-9.-]+`/ || c !~ /^[0-9]+$/) bad = 1 }
+  END { exit !(n >= 8 && !bad) }' "$1"; }
+check "p0f-69 AC1 review-lessons.md exists"             test -f "$L"
+check "p0f-69 AC1 ... at most 300 lines"                bash -c '[ "$(wc -l < "$1")" -le 300 ]' _ "$L"
+check "p0f-69 AC1 ... its INDEX is exactly its sections, in order" index_ok "$L"
+check "p0f-69 AC1 ... each class: a self-check, an example card id and a count" rows_ok "$L"
+for w in 'mutant' 'what its name says' 'module map' "today's master" 'Typst' 'Devanagari' 'Count everything the card names'; do
+  check "p0f-69 AC1 ... a class for: $w" bash -c 'awk "/^## /{p=(\$0 ~ /^## The classes/); next} p && /^\\| *[0-9]+ *\\|/" "$1" | grep -qiF -- "$2"' _ "$L" "$w"
+done
+check "p0f-69 AC1 ... it names the search its counts come from" bash -c 'grep -q "^## How the counts were made" "$1" && grep -qF "done/*.md" "$1"' _ "$L"
+check "p0f-69 AC1 standards/INDEX.md lists it"          grep -q '(review-lessons.md)' "$FACTORY_DIR/standards/INDEX.md"
+check "p0f-69 AC2 implementer.md: a self-review step that points to review-lessons.md" \
+  bash -c 'grep -qi "self-review" "$1" && grep -q "review-lessons.md" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+check "  ... before the release to review/"             bash -c 'awk "/review-lessons.md/ && !s {s=NR} /[Rr]elease to .review\\// && !r {r=NR} END {exit !(s && r && s<r)}" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+check "  ... with self-run mutants, each listed with the test that killed it" \
+  bash -c 'grep -qF -- "- Mutant:" "$1" && grep -qi "killed" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+check "p0f-69 AC3 reviewer-code.md: a Critical or High names its review-lessons class, or proposes one" \
+  bash -c 'grep -q "review-lessons.md" "$1" && grep -qi "propose" "$1" && grep -qi "class" "$1"' _ "$FACTORY_DIR/agents/reviewer-code.md"
+check "  ... the closer adds new classes and bumps the counts" \
+  bash -c 'grep -i "closer" "$1" | grep -qi "count"' _ "$FACTORY_DIR/agents/reviewer-code.md"
 
 echo "== bad use =="
 check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope
