@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app/api/library, ebook-app/src/app/d, ebook-app/src/app/blob, ebook-app/src/app/link-refused, ebook-app/src/app/composition.ts, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f08-01-download-link-tests, p6-f03-15-library-being-made, p6-languages-catalogue-per-feature]
+depends_on: [p6-f08-01-download-link-tests, p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
 claimed_by:

@@ -41,10 +41,10 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `src/ap
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a signed-in user with a book being made and a made book, when they open My Library, then the first shows "being made" with a link to its order's page and the second its title, ready (feature-03 AC3; A11 `#s-progress`, `#s-success`).
-- [ ] AC2 — Given a running order, when the user signs out and in again, then My Library still lists it as being made and its link shows the stage reached (AC3).
+- [ ] AC1 — (`p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`: `listFor`'s times, `entryOf`) Given a signed-in user with a book being made and a made book, when they open My Library, then the first shows "being made" with a link to its order's page and the second its title, ready (feature-03 AC3; A11 `#s-progress`, `#s-success`).
+- [ ] AC2 — (`p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`: the `returnTo` assertion) Given a running order, when the user signs out and in again, then My Library still lists it as being made and its link shows the stage reached (AC3).
 - AC3, AC4 — moved to `p6-f02-15` AC2 (C), which reaches this card: the drop of an ended order's unmade book in the refund `db.tx`, and that nothing else changes (2026-12-30, handoff log).
-- [ ] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
+- [x] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
 
 ## Files to load
 

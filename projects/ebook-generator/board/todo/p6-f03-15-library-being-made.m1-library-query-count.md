@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/orders, ebook-app/src/modules/library, ebook-app/src/app/library]
-depends_on: [p6-f03-15-library-being-made]
+depends_on: [p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts]
 milestone: C
 repo: ebook-app
 claimed_by:
