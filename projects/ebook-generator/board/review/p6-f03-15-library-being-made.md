@@ -179,7 +179,25 @@ Notes:
 - Hindi correct; 360 px passes with long unbroken titles in en and hi.
 - Mutants: 12 run; m9 and m12 survive (#3, #6); m8 and m10 are the map's own shapes (#1, #2).
 ````
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: FAIL, 2026-12-31 (Opus 5.5 at `xhigh`)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/library-being-made.test.ts:180, :184-186, :202-203 (code: src/modules/orders/orders.ts:38 `OrderListing`, :328-329) | Round 1's High 1 is fixed for the missing key only. The test now pins row 6's times as epoch-ms numbers: `endedAt === null \|\| typeof endedAt === 'number'`, `acceptedAt: NOW`, and `OrderListing` literals with `acceptedAt: NOW`. The f08 plan's §Library interface, which row 6 belongs to, says "Times are ISO 8601 UTC strings. Build cards and their tests use exactly these shapes" (plan :48; f03 KI §4 f9 is marked "addressed" that way at :172). The f08-01 suite already reads `expiresAt` as an ISO string. The f11 plan says the same for `order`'s times. f08-05 loads §Library interface rows 1, 4, 6 and 7 and must build `listFor` "with row 6's shape" (its AC4). | Mutant A2: f08-05 fills an ended order's `endedAt` with an ISO string, as the plan says. The test fails at :180 with `endedAt is 2026-12-31T08:59:58.000Z`. Mutant A: `acceptedAt` as an ISO string fails the deepEqual at :184. Retyping `OrderListing` to strings also breaks `tsc` at :202-203, since test files are type-checked. f08-05 again cannot meet AC1 (this card's tests unchanged) and AC4 (row 6's shape) at once. Only a number passes: mutant B survives. |
+| 2 | Medium | test/library-being-made.test.ts:362 | The parameter name is now right (`returnTo`), but the test pins the raw percent-encoding (`/returnTo=%2Flibrary$/`). f08-06 AC4 writes `302 /sign-in?returnTo=/library`. Round 1's own mutant m10, the literal unencoded form, still fails. | If f08-06 writes `redirect('/sign-in?returnTo=/library')` as its AC reads, or its own test asserts that literal Location, it collides with :362. This is not High: `%2Flibrary` decodes to the same value, follows the app's existing `next=` redirects, and gives f08-06 a way to pass both. |
+| 3 | Medium | test/library-being-made.test.ts:223 (`entryOf`), used at :228-246 | `entryOf` finds a card only if it ends in exactly `</a></div></div></div>`. The f08-04 and f08-06 handoff exception allows updating only the link assertions (:243, :343-349). | f08-06 might replace the made card's "Download" `<a>` with a button that POSTs `/api/library/download` (plan row 4) and put it last in the card. Then `entryOf(html, 'b-made')` returns `''`, and :238-241 and :244 fail (data-made, title, ready line, button text). Those assertions are outside the exception. f08-06 avoids this only by keeping an `<a>` last, for example its link to `/library/books/<id>`. |
+
+Notes:
+- Full tier at xhigh; tests first (b4020bf before d478953); pre-review all checks pass; CI 52905118485 success; tsc clean; library-being-made 21/21; card's 39 files 767 pass, 0 fail.
+- Round 1 High 2: name fixed; stand-in sign-in reads no query.
+- f08-04 can meet AC1 with its other ACs; f08-05 is blocked only by finding 1; f08-06 can pass using the exception, the encoded returnTo and an <a> last (findings 2, 3).
+- Folded Mediums and Lows are real fixes: m9 killed at :352, m12 killed at :279, download returns 200 application/pdf, migration test real.
+- Mutants: 21 run, 18 killed; survivors: B (number endedAt), wrong-order link at unit level (killed by the browser test), a near-equivalent CSS rule.
+- Access control: no leak; Hindi and 360 px pass.
+````
 
 ## Handoff log
 
