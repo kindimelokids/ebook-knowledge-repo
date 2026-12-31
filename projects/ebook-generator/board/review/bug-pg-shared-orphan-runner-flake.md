@@ -177,7 +177,24 @@ until it is reaped; it then stops and cleans up as before.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/helpers/pg.ts:43 | No test covers the `watch === RUNNER` guard. With the guard removed, both High 1 tests still passed (mutant M3). | Say a test file's child inherits both `NODE_TEST_CONTEXT` and `EBOOK_TEST_PG_RUN`, and that child outlives the test file. Without the guard, the child would take its live runner for gone. Nothing would catch it if someone removed the guard. This is rare and has not been seen. |
+
+Notes:
+- Root cause correct: a zombie still answers kill(pid, 0); unhandled EPIPE on the orphan's stdout ends it on a later loop turn. M2 (drop the ppid clause) fails the new test with "the orphan was given a database".
+- Parent-pid check sound; cannot make a live runner look gone: ppid is live and changes only when the parent dies; launchd or subreaper re-parenting both give ppid != RUNNER; pid reuse cannot fool it; --test-isolation=none leaves the clause off; --test-concurrency keeps files as direct children; grandchildren are kept off by the guard.
+- pg-shared.test.ts 3 runs, 30/30 each, at load 9.4-29.3; tsc clean; pre-review light, all checks pass.
+- Mutants: M2 killed; M3 survived (finding 1); M5 survived as expected.
+- Not a finding: HOLDER's zombie assertion can never fail; harmless.
+````
+
+  Low 1 folded test-first (coordinator exception to rule 6, 2026-12-31): app `3340d0a`, `test/pg-shared.test.ts` "Low 1 (round 1 of the orphan flake)": a test file's child that inherits `NODE_TEST_CONTEXT` and the run's key and outlives the file still gets a database from its live runner. Kills M3: with the guard removed it fails with "the child took its live runner for gone". `pg-shared.test.ts` 31/31.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
