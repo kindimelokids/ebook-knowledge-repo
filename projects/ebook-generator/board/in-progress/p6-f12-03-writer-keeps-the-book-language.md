@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/writer]
+modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-12-app-on-book-schema-2]
 milestone: D
 repo: ebook-app
@@ -101,3 +101,4 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-01`, `p6-f05-05`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-31 planner: `depends_on` + `p6-f05-12-app-on-book-schema-2` (B), which shares `writer`/`book-model` with this card: the pair is ordered B first, not by a B card waiting on a later milestone (`plans/milestones.md` §Dependency conflicts). No criterion changed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: `modules:` gains `ebook-app/test/writer-language.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01`, `-03` and `-05` did). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
