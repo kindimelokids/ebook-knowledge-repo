@@ -4,7 +4,7 @@ title: "The first plan's chapter pages match today's course theme, so the first 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m2-long-chapter-cuts, p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test]
 milestone: A
@@ -12,8 +12,8 @@ repo: ebook-app
 severity: Medium
 source: found by the implementer of p6-f03-10-attempt-makes-book.m2-long-chapter-cuts, 2026-12-31 (its Pre-flight, residual risks)
 created: 2026-12-31
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2026-12-31T09:12:25+0530
 branch: card/p6-f03-10-attempt-makes-book.m8-first-plan-pages
 ---
 
@@ -86,3 +86,4 @@ grid to measure on; its per-book first renders were not kept, so this card measu
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from `p6-f03-10-attempt-makes-book.m2-long-chapter-cuts` (residual risk in its
   Pre-flight) by coordinator decision of 2026-12-31. Depends on m7 so that m7, next on `generation`, is not held up. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
