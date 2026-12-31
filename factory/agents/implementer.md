@@ -61,6 +61,12 @@ Load nothing else. The card's `Files to load` is the whole budget.
    it again. It writes into the card's Pre-flight its output, the review tier and the AC table from the
    test run, and a handoff line. Fill only what it could not derive (each `?`), walk the checklist, tick
    its line, commit. It does not replace the review.
+   **Self-review**, also before release: walk `factory/standards/review-lessons.md` §The classes (the findings
+   reviewers raise most) against your output, and tick each line of the Self-review block `--write` put in the
+   Pre-flight, or say on the line why it cannot apply. On a card that changes code, first break your own code
+   (§Self-run mutants): per behaviour you added, change one line of src, run the card's tests, restore; a mutant no
+   test kills gets a test. List each in the Pre-flight as `- Mutant: <file:line> <change>, killed by <test file:line>`
+   (the script warns while there is none). Commit.
 7. Push, and wait for the branch's full-suite CI run on the head you send: its run URL is the card's full-suite
    evidence, named in Pre-flight. It must be green, or red only on failures the card shows are not its own (each named,
    with why). How to read a run without `gh`: the recipe in
@@ -91,7 +97,8 @@ Per `factory/standards/definition-of-done.md`, gate "Code — an implementation 
 also when this card wrote its own tests: tests written first and failed first, the card's tests
 green (Method, step 4), regression test for any bug fixed, public interfaces matching the module map,
 no dead or commented-out code, no `TODO` without a card id, and the branch's full-suite CI run on the head you
-send green (or red only on failures shown not to be the card's), its URL on the card. That is when you release to `review/`. Merging and cleaning up come after the PASS: Method, step 7.
+send green (or red only on failures shown not to be the card's), its URL on the card; and the Self-review block
+ticked, with your mutants listed (Method, step 6). That is when you release to `review/`. Merging and cleaning up come after the PASS: Method, step 7.
 
 ## Never
 

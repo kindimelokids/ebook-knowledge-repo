@@ -7,8 +7,11 @@
 #   --runner the command that runs one test file, its path appended (default below)
 #   --write  --tests, then write the result into the card's Pre-flight section, between
 #            "<!-- pre-review.sh: begin" and "<!-- pre-review.sh: end -->" (a block written
-#            earlier is replaced), and add a handoff line. Only a card in in-progress/. It
-#            commits nothing: fill every "?" in the table, tick the checklist line, commit.
+#            earlier is replaced), and add a handoff line. Only a card in in-progress/. Once,
+#            it also writes a Self-review block (one unticked line per class of the table in
+#            standards/review-lessons.md, between "<!-- self-review: begin" and "<!-- self-review:
+#            end -->"; a later --write leaves it and its ticks alone). It commits nothing: fill
+#            every "?" in the table, tick the checklist line, commit.
 # Exit 0: every check passed. 1: a check failed (each failure is named). 2: bad usage or
 # something that could not be read (no such card, not a git worktree, no main branch).
 # Checks, on the diff <base>...HEAD of the worktree. The base is the app's main branch, or on a
@@ -27,6 +30,10 @@
 #   (d) no `.only(`, `.skip(`, `.todo(`, `.only.each`-style call, `{ only: true }`-style
 #       option, TODO or FIXME is added under src/, test/ or tests/
 #   (e) `git status --porcelain` is empty
+# Warnings, printed as "WARN" and never a failure:
+#   (m) the diff changes a file under src/ and no line of the card's Pre-flight starts "- Mutant:"
+#       (standards/review-lessons.md, Self-run mutants)
+#   (s) with --write: review-lessons.md is missing or has no class rows, so no Self-review block
 #   (t) with --tests: each of the card's tests passes. The card's tests are the test files
 #       ("*.test.*", "*.spec.*") at HEAD that the diff changed, that lie under a module in
 #       `modules:`, or that reach such a module (lib.sh's app_tests_reaching: by its path, as
@@ -224,6 +231,20 @@ $dirty
 EOT
 else pass e "the working tree is clean"; fi
 
+# (m) self-run mutants (review-lessons.md, Self-run mutants): a card that changes src/ lists them in its
+# Pre-flight as "- Mutant: ..." lines. A warning, never a failure.
+if printf '%s\n' "$changed" | grep -q '^src/' \
+   && ! awk '/^## /{p=($0 ~ /^## Pre-flight/); next} p && /^[[:space:]]*- Mutant:/ {f=1} END {exit !f}' "$card"; then
+  emit "WARN (m) the card changes src/ and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)"
+fi
+# (s) the Self-review block --write puts in the Pre-flight: one unticked line per class of review-lessons.md
+LESSONS="$(dirname "${BASH_SOURCE[0]}")/../standards/review-lessons.md"
+classes=""
+[ -f "$LESSONS" ] && classes="$(awk -F'|' '/^## /{p=($0 ~ /^## The classes/); next}
+  p && /^\| *[0-9]+ *\|/ { for (i = 2; i <= 4; i++) gsub(/^ +| +$/, "", $i); printf "- [ ] %s. %s: %s\n", $2, $3, $4 }' "$LESSONS")"
+[ "$WRITE" -eq 0 ] || [ -n "$classes" ] \
+  || emit "WARN (s) no class found in $LESSONS (section '## The classes'), so no Self-review block is written"
+
 # (t) the card's tests: changed, under a module, or reaching a module; not pending
 pending="$(g show HEAD:tests/PENDING 2>/dev/null | awk '!/^[[:space:]]*(#|$)/ { d = $1; sub(/\/+$/, "", d); print d }' || true)"
 is_pending() { local d; for d in $pending; do case "$1" in "$d"/*) return 0 ;; esac; done; return 1; }
@@ -358,6 +379,20 @@ EOT
 printf '\n'; cat "$TMPD/block"
 
 if [ "$WRITE" -eq 1 ]; then
+  # The Self-review block, written once at the end of the Pre-flight section: a later --write keeps the author's ticks.
+  if [ -n "$classes" ] && ! grep -q '^<!-- self-review: begin' "$card"; then
+    { printf '%s\n' "<!-- self-review: begin. Written once by pre-review.sh --write from factory/standards/review-lessons.md -->" \
+        "Self-review (\`factory/standards/review-lessons.md\`): tick each class once checked, or say on its line why it cannot apply." \
+        "$classes" \
+        "  Mutants, one line each: \`- Mutant: <file:line> <change>, killed by <test file:line>\`." \
+        "<!-- self-review: end -->"; } > "$TMPD/sr"
+    awk -v blk="$TMPD/sr" '
+      function put() { while ((getline l < blk) > 0) print l; close(blk); done = 1 }
+      /^## / { if (inpf && !done) { put(); print "" } inpf = ($0 ~ /^## Pre-flight/) }
+      { print }
+      END { if (!done) { print ""; put() } }' "$card" > "$TMPD/card"
+    cat "$TMPD/card" > "$card"
+  fi
   # Replace the block written before, or put it at the end of the Pre-flight section.
   awk -v blk="$TMPD/block" '
     function put() { print "<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->"
