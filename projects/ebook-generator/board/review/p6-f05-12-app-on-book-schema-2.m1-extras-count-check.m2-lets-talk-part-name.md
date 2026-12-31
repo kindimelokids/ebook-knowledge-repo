@@ -114,7 +114,22 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2 Lows, folded (coordinator exception to rule 6, 2026-12-31)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/validator/index.ts:49 | The `partOf` boundary regex `[.[]` is not pinned by a test (mutant M3 below survived). | None today. A schema path such as `body.letsTalkAndPlayX` does not exist, so the loosened regex gives the same result. |
+| 2 | Low | card handoff log, last-but-one entry (for p6-f05-09) | The note says `writer.writePart` accepts `StoryRef`. That is true on the card branch (writer/index.ts:62 and :334 take `PartRef \| StoryRef`). It is not true on `generation`'s side. `isPart` is typed `ref is PartRef`, `nameOf` and `partName` take `PartRef`, and `Rewrite.partRef` is `PartRef`. | p6-f05-09 needs to widen those `generation` types as well as map the string to an object. The note says only "change `isPart`/`freeVerdict`", so it is incomplete but not wrong. |
+
+Notes:
+- A string is the right shape: isPart treats it as a final failure; an object would be cast to PartRef and sent to the writer.
+- Other consumers: order-words partWords returns null for any string; render builds its own PartRef; attempt.ts reads only Rewrite objects.
+- validator.test.ts 86 pass; pre-review 16 files pass; tests first at 98ddc12.
+- Mutants: 6 of 7 killed; M3 (boundary regex loosened) survived (finding 1).
+````
 
 ## Handoff log
 
@@ -122,5 +137,6 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
   coordinator's brief. `p6-f05-09-attempt-makes-every-type`'s handoff log points here.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: pre-review at `5bd20d2`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
-- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: for `p6-f05-09`: Let's talk and play is named by the string `'lets-talk-and-play'` in both `counts` and `schema` failures (not an object, so `isPart` sends it nowhere). When `p6-f05-09` makes `generation` rewrite it, change `isPart`/`freeVerdict` to map that string to `{kind: 'lets-talk-and-play'}` for `writer.writePart` (it accepts `StoryRef`); the validator did not need to change. A `body.parts[n]` schema failure still names `'body'`; naming story parts is `p6-f05-09`'s.
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: for `p6-f05-09`: Let's talk and play is named by the string `'lets-talk-and-play'` in both `counts` and `schema` failures (not an object, so `isPart` sends it nowhere). When `p6-f05-09` makes `generation` rewrite it, change `isPart`/`freeVerdict` to map that string to `{kind: 'lets-talk-and-play'}` for `writer.writePart` (it accepts `StoryRef`); the validator did not need to change. CORRECTED in round 1 (Low 2): `generation`'s own types take `PartRef` only, so `isPart` (typed `ref is PartRef`), `nameOf`, `partName` and `Rewrite.partRef` must also widen to `PartRef | StoryRef`. A `body.parts[n]` schema failure still names `'body'`; naming story parts is `p6-f05-09`'s.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: released to review/ (round 1). 
+- 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0: round 1 Lows folded. L2: the note above is corrected. L1: a test at `30e3e48` pins that `body.letsTalkAndPlayX` is not named Let's talk and play. It passed at once and cannot kill mutant M3: `book-model` reports an unexpected property at its parent (`body`), so no path of the form `body.letsTalkAndPlayX...` reaches `partOf` today. The boundary regex stays unpinned by any reachable path.
