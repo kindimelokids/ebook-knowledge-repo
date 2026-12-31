@@ -4,7 +4,7 @@ title: "tests/merge-card.sh: the chain refusal fails on its own, and the root-of
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/merge-card.sh]
 depends_on: [p0f-67-faster-card-cycle]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Low
 source: review of p0f-67-faster-card-cycle round 1, finding 6, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7bb55926
+claimed_at: 2026-12-31T07:10:39+0530
+branch: 
 ---
 
 # p0f-67-faster-card-cycle.m4-merge-refusal-tests — tests/merge-card.sh: the chain refusal fails on its own, and the root-of-chain and split/accepted --merge refusals have tests
@@ -75,3 +75,4 @@ Three refusals of `release.sh --merge` are not pinned by a test that fails witho
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b97dc851 (implementer of `p0f-67-faster-card-cycle`, round 1 fix; owner-delegated 2026-12-30:
   recommended option): filed from the round 1 review. Not claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
