@@ -4,7 +4,7 @@ title: "Page loss per cut for a chapter over 800 words matches the real theme"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m1-gathered]
 milestone: side
@@ -225,3 +225,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: round 1 PASS recorded; Medium 1 and Low 2 folded (`004ba58`); origin/master merged in (`e89c07f`); follow-up `p6-f03-10-attempt-makes-book.m8-first-plan-pages` filed for the stale first plan.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: merged as `2114570` (merge commit CI run 52883605030 Success); closed done. Next on `generation`: m7, then m8.
+- 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; findings folded; 1 follow-up
