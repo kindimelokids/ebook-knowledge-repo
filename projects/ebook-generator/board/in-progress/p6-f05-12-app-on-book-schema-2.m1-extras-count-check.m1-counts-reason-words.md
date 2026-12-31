@@ -4,14 +4,14 @@ title: "Name the counts check in words when an order's attempt fails on it, not 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders/order-words.ts, ebook-app/src/modules/languages/catalogue/f02/en.ts, ebook-app/src/modules/languages/catalogue/f02/hi.ts, ebook-app/test/orders-order-words.test.ts]
 depends_on: [p6-f05-12-app-on-book-schema-2.m1-extras-count-check]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2026-12-31T08:13:48+0530
+branch: card/p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m1-counts-reason-words
 created: 2026-12-31
 ---
 
@@ -74,3 +74,4 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
 
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: filed at the close of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` (round 1, finding 1, Medium), on the
   coordinator's brief. The `order.check.*` words are in f02's catalogue only; f03 holds none of them.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
