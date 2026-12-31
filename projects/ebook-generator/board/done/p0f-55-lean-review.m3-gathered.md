@@ -4,7 +4,7 @@ title: "Lean review m3: router and orchestrator on the Phase 1-5 test, fold_refu
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [AGENTS.md, factory/agents/orchestrator.md, factory/scripts/split.sh, factory/standards/review-loop.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/agents/planner.md, factory/skills/plan-feature/SKILL.md, factory/standards/claim-protocol.md, factory/scripts/tests/fold-scope.sh]
 depends_on: [p0f-55-lean-review.m2-gathered]
 milestone: side
@@ -142,3 +142,4 @@ tests-first count above, and m4's `depends_on`. AC3's missing-phase case is `tod
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). AC1, AC2, AC4-AC6 done, AC3 but a missing phase (to m4); to a fresh reviewer-code (and reviewer-spec's checklist)
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: round 1 PASS pasted; Lows 1-3 folded (coordinator exception to rule 6);
   fold-scope.sh 69 ok 0 FAIL, any-tool.sh 158 ok under /bin/bash 3.2.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS; Lows folded
