@@ -4,15 +4,15 @@ title: "Case book tests: pin the band's overflow limit and the gap between a num
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/render-case.test.ts, ebook-app/test/helpers/case-book.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: side
 repo: ebook-app
 severity: Low
 source: review of p6-f05-04-lay-out-case-book round 2, 2026-12-31 (findings 4 and 5)
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-77b1158a
+claimed_at: 2026-12-31T08:44:07+0530
 branch: card/p6-f05-04-lay-out-case-book.m4-band-limit-and-cell-gap-tests
 created: 2026-12-31
 ---
@@ -69,3 +69,4 @@ Round 2 findings 4 and 5 of `p6-f05-04-lay-out-case-book`: two tests that kill t
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filed from `p6-f05-04-lay-out-case-book` round 2 finding(s) 4 and 5 (rule 6, code card; coordinator's instruction).
+- 2026-12-31 s-Prashants-MacBook-Pro-77b1158a: claimed.
