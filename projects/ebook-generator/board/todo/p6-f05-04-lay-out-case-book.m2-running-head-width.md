@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/render, ebook-app/src/modules/layout, ebook-app/test/render-case.test.ts, ebook-app/test/layout-case.test.ts]
-depends_on: [p6-f05-04-lay-out-case-book, p6-f05-04-lay-out-case-book.f1-case-table-shape]
+depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: B
 repo: ebook-app
 severity: Medium
