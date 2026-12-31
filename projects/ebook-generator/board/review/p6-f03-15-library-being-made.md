@@ -4,7 +4,7 @@ title: "See a book being made in My Library"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f03, ebook-app/src/modules/ui-kit, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-languages-catalogue-per-feature]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2026-12-31T09:30:05+0530
 branch: card/p6-f03-15-library-being-made
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -199,3 +199,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). ready for review: head 36c2c7f, CI https://github.com/kindimelokids/ebook-app/actions/runs/52899315673 Success
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to in-progress/. round 1 FAIL: fixing H1, H2; M3, M5, L6, L7, L10 folded (coordinator exception to rule 6, 2026-12-31)
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `d478953`: OK, all checks passed; the card's tests 39 pass, 0 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 2). round 2 ready: head d478953, CI https://github.com/kindimelokids/ebook-app/actions/runs/52905118485 Success
