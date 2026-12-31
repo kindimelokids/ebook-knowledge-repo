@@ -22,6 +22,20 @@ make_card todo mod-d repo=ebook-app 'modules=[core/books]' </dev/null
 make_card todo dep 'depends_on=[kr-1]' </dev/null
 for c in rounds blocked-verdict ungraded flags dirty dirty-app race push race-x race-y; do make_card todo "$c" </dev/null; done
 make_card todo staged </dev/null
+# p0f-54...l1: the AC-to-evidence table, as release.sh checks it. Each card has AC1 and AC2.
+evbody() { printf '## Acceptance criteria\n\n- [ ] AC1 — first\n- [ ] AC2 — second\n\n## Pre-flight\n\n%s\n\n## Review\n\n- Round 1: pending\n' "$1"; }
+evbody 'No table here.' | make_card todo ev-none </dev/null
+evbody '| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `t.sh:1` | yes |' | make_card todo ev-missing </dev/null
+evbody '| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `t.sh:1` | yes |
+| AC2 | `t.sh:2` | yes |' | make_card todo ev-full </dev/null
+evbody '  | AC | Evidence | Met? |
+  |---|---|---|
+  | AC1 | `t.sh:1` | yes |
+  | AC10 | `t.sh:2` | yes |' | make_card todo ev-prefix </dev/null
 for c in link-a link-b link-c; do make_card todo "$c" repo=ebook-app </dev/null; done
 make_card todo dirty-code repo=ebook-app </dev/null
 printf '## Review\n' | make_card todo walk repo=ebook-app
@@ -2022,5 +2036,18 @@ check "65.m2.m1 AC2 ... while [id] and [[...slug]] are still read" equal "$(list
 src/[[...s]]/b.ts"
 check "p0f-67 AC5 claim.sh documents the warning and its exit code" \
   bash -c 'sed -n "1,/^source/p" "$1" | grep -q "outside its modules" && sed -n "1,/^source/p" "$1" | grep -q "exit 0"' _ "$FACTORY_DIR/scripts/claim.sh"
+
+# --- p0f-54...l1: release.sh refuses a Pre-flight with no AC-to-evidence table or a missing row ----
+for c in ev-none ev-missing ev-full ev-prefix; do run "$A" claim "$c" || abort "claim $c"; done
+check "54.l1 AC1 no table: refused"                   refused "$A" release ev-none review
+check "54.l1 AC1 ... naming both rows"                bash -c 'grep -q AC1 "$1" && grep -q AC2 "$1"' _ "$TMP/out"
+check "54.l1 AC1 ... and the card has not moved"      in_col "$A" in-progress ev-none
+check "54.l1 AC1 one row missing: refused"            refused "$A" release ev-missing review
+check "54.l1 AC1 ... naming only AC2"                 bash -c 'grep -q AC2 "$1" && ! grep -q "AC1" "$1"' _ "$TMP/out"
+check "54.l1 AC1 a row AC10 is no row for AC1"        refused "$A" release ev-prefix review
+check "54.l1 AC1 ... AC1 and AC2 named"               bash -c 'grep -q AC2 "$1"' _ "$TMP/out"
+check "54.l1 AC2 a complete table releases"           run "$A" release ev-full review
+check "54.l1 AC2 ... into review/"                    in_col "$A" review ev-full
+
 
 finish
