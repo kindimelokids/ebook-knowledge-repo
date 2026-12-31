@@ -4,7 +4,7 @@ title: "An unreached reason's test reads a key only by the key itself, a read of
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/conditionals.test.ts, ebook-app/src/modules/orders/conditionals.known.ts]
 depends_on: [p6-f02-01-order-form.m3-unreached-proof]
 milestone: side
@@ -146,3 +146,4 @@ Closure: Passed round 1 (2 Low, both folded test-first above, coordinator except
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: pre-review at `97d5f12`: OK, all checks passed; the card's tests 10 pass, 0 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c (implementer): head `97d5f12` on card/p6-f02-01-order-form.m5-reads-key-strictly (tests first f5865c3); CI https://github.com/kindimelokids/ebook-app/actions/runs/52859031043 Success. `src/modules/orders/conditionals.known.ts` is unchanged: both reasons already name test/conditionals.test.ts, whose m3 test writes both keys. Residual: `namedTests` still takes `src/test/x.test.ts` as `test/x.test.ts` (the `\b` before `test/`), not in this card's findings; `COUNTS` is new test-helper state, per process.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). round 1; head 97d5f12, CI success
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to done/. round 1 PASS; Lows folded
