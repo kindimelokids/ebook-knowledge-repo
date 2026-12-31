@@ -4,7 +4,7 @@ title: "Cost levers: enforce the evidence table, align reviewer files, follow-up
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/review-loop.md, factory/templates, factory/agents, factory/skills/review/SKILL.md, factory/INDEX.md, factory/scripts/release.sh, factory/scripts/split.sh]
 depends_on: [p0f-55-lean-review]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T07:25:13+0530
 branch: 
 created: 2026-12-28
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-54-cost-levers.m1-gathered — Cost levers: enforce the evidence table, align reviewer files, follow-up ids, effort for any tool
@@ -101,3 +103,4 @@ plus `grep -n -E '^## |Nothing else' factory/agents/reviewer-*.md`, `grep -n 'Ch
   why, file by file). Finding 1's check is the reviewer's checklist, not `release.sh`, so no script fixture changes;
   finding 6's exception removed rather than sourced (the owner's lever 3 words only). UNCOMMITTED: the agent had no
   shell, so `any-tool.sh`, `board-scripts.sh`, the commit, `release.sh ... review` and the push are still to do.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
