@@ -45,10 +45,10 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an attempt failure with `check: 'counts'`, when `failureWords` makes its lines in English or Hindi, then the
-      check line carries `order.check.counts`' words (naming the number of quiz questions or questions and answers), never
+- [x] AC1 — Given an attempt failure with `check: 'counts'`, when `failureWords` makes its lines in English or Hindi, then the
+      check line carries `order.check.counts`' words (en: `the number of multiple-choice or open questions`; hi: `बहुविकल्पीय या खुले प्रश्नों की गिनती`), never
       `order.check.other`'s.
-- [ ] AC2 — `order.check.counts` is in the f02 catalogue in `en` and `hi`, and every other key of `CHECKS` still reads as before.
+- [x] AC2 — `order.check.counts` is in the f02 catalogue in `en` and `hi`, and every other key of `CHECKS` still reads as before.
 
 ## Files to load
 
@@ -125,7 +125,27 @@ Source: review of `p6-f05-12-app-on-book-schema-2.m1-extras-count-check` round 1
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/orders-order-words.test.ts:18 | The AC1 test only checks that the English counts words name the questions (`/quiz\|question/`). Nothing checks what the Hindi words say. As a mutant, I set the Hindi counts words to the page-count words (`'पन्नों की गिनती'`). It survived the card's tests and `test/languages*.test.ts`. | Suppose a later edit gives the Hindi entry another check's words. A Hindi user whose order fails on `counts` is then told "पन्नों की गिनती" (the page count) and every test stays green. Today's Hindi is correct, so no user sees this now. |
+| 2 | Low | test/orders-order-words.test.ts:22-24 | The AC2 test checks each check line against `t('order.check.<x>')` read at run time. It does not pin the earlier words, so it cannot show the other keys "still read as before". As a mutant, I rewrote `order.check.page-count` in English. It survived. | Today nothing fails. The diff adds exactly one line to each catalogue file, so the other words are unchanged. A future change to another check's words would still pass AC2's test. |
+| 3 | Low | src/modules/languages/catalogue/f02/en.ts:121, hi.ts:123 | The new words use the book's section names: "quiz" / "questions and answers", and in Hindi प्रश्नोत्तरी / प्रश्न-उत्तर. The order form in the same f02 catalogue (`extra.mcq`, `extra.qna`, en.ts:44-45, hi.ts:46-47) calls these extras "Multiple-choice questions" / "Open questions with model answers (QnA)", and in Hindi बहुविकल्पीय प्रश्न / खुले प्रश्न. The English can also be read as "(the number of quiz questions) or (questions and answers)". | A Hindi reader may also find "प्रश्नोत्तरी या प्रश्न-उत्तर" close to repeating itself, since प्रश्नोत्तरी literally means question-answer. The user picked "बहुविकल्पीय प्रश्न" on the form, and the failure message uses different names for the same thing. The meaning can still be worked out, and the card's AC1 asks for these English words. |
+
+Notes:
+- pre-review full/xhigh, all checks OK; 32/32 test files; tsc clean; CI 52888687571 success; tests first at f457b50.
+- Mutants 8 of 10 killed; survivors are findings 1 and 2.
+- Everything that lists the checks agrees; only en and hi catalogues; hi typed against en.
+- Money and refunds unaffected: CHECKS is private; its only reader is failureWords, called only by order-screen.tsx.
+````
+
+- Round 1 Lows folded test-first (coordinator exception to rule 6, 2026-12-31): L1 the Hindi counts words and L2 the other checks' en and hi words pinned as literals in `test/orders-order-words.test.ts`; both surviving mutants now fail. L3 wording changed to the order form's names (en `the number of multiple-choice or open questions`, hi `बहुविकल्पीय या खुले प्रश्नों की गिनती`), owner-delegated 2026-12-31: recommended option; AC1's English expectation updated to match.
+
+- Closure: Passed (round 1 `VERDICT: PASS`, three Lows folded test-first, coordinator exception to rule 6, 2026-12-31; L3 owner-delegated 2026-12-31: recommended option). Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `1bdfbe1` on the app's master, branch head `7f02802`. coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52896193199 (merge commit; branch head: https://github.com/kindimelokids/ebook-app/actions/runs/52893387660).
 
 ## Handoff log
 
