@@ -207,7 +207,27 @@ Notes:
 - chain.sh --check-base exit 0; --may-merge exit 0.
 ````
 
-- Round 2: pending — fresh
+- Round 2: FAIL (1 High, 2 Low), 2026-12-31, reviewer-code:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/render-case.test.ts:465-503 (the test for src/modules/render/adapters/typst/book.typ:582-595 `numbered-line`) | The only test of how Typst draws a label is named "draw each dose's column name **before** it". It only checks that each row's 8.5 pt text contains every label somewhere on the row's lines. It never checks that a label comes before its own cell, or which cell it belongs to. In the code that matters (book.typ is where a label is placed against a cell), the label could be on the wrong side or on the wrong cell and every test would still pass. This falls under "missing test for the behaviour the card added". It is also a test that does not assert what its name says, which reviewer-code.md lists as Critical by default. I graded it High because the current output is correct. Round 1's H2 was the same class of finding and was also High. | I ran mutants against real Typst 0.15.1 with the `f1 H1` tests. **T1** draws the label after its cell (`span(theme, c)` first, then the label). Result: 2 pass, 0 fail. The PDF of the reviewer's English table then reads "1. Paracetamol **1 tablet every 6 hours** ADULT: half a tablet every 6 hours CHILD:" (from the run positions: y 111.3, x 83.7 dose, 124.0 "ADULT:", 138.5 child dose). A reader takes the child's dose to be the adult's. **T2** changes `labels.at(k)` to `labels.at(2 - k)`, giving "CHILD: Paracetamol ADULT: **1 tablet…** half a tablet…", where the child dose has no label again. Result: 2 pass, 0 fail. This is round 2's original ambiguity coming back with every test green. The layout tests pin `labels[k]` only in the data handed to render, not on the page. |
+| 2 | Low | test/render-case.test.ts:462-463; src/modules/layout/templates/case.ts:65-66 | Two comments still say a labelled line costs one line of the row ("the line still costs one line of the row"; "a table costs a line a row"). The card measured that a labelled English row can take 2 lines. | The next session plans Treatment's space from the comment. In fact the reviewer's English table takes 5 lines, not 3, and a 3-row table with "Adult dose / Child dose" labels needs 88.2 pt against a 75 pt box (see Notes). |
+| 3 | Low | src/modules/layout/templates/case.ts:21 (`shownName`) | A name ending in other punctuation is labelled with doubled punctuation. Only a colon is stripped, and the Hindi visarga used as a colon is not. | `Dose.` prints "DOSE.:". `टिप्पणीः` (with the visarga) is labelled "टिप्पणीः:" when it should print bare, and the label also costs space. |
+
+Notes:
+- Q1, H1 class: gone for any header that carries meaning. Bare names are only the usual dose/note names in their own columns, empty names, and column 1 (owner ruling). A Dose/Note table holding an adult dose and an unmarked child dose is as ambiguous in the JSON as in print, and the prompt forbids it: a writer content error, not raised.
+- Q2, normalisation: all correct and erring towards a label (case, white space, nukta spellings, Hindi colons, usual name in the wrong column labelled, non-usual names labelled). The white-space-run collapse is an equivalent mutant.
+- Q3, fit (real Typst 0.15.1, Georgia/Kohinoor/Devanagari Sangam MN): realistic labelled tables fit; the 3-row "Adult dose / Child dose" en and hi tables need 88.2 pt in a 75.0 pt box and are reported as overflow, so rewritten. Nothing clipped without a report.
+- Q4, design unchanged: compose output and PDF byte-identical between 180cf5c and 94b2edb for en, hi, en 8 rows and the general set.
+- writer-case, layout-case, render-case, layout, render with real Typst: 223/223, 0 skipped; tsc clean.
+- Scope: the card's own diff touches 10 files, all in modules; tests first at b8e09bc; the real-Typst test relaxation in 41d1cff is disclosed.
+- Other mutants killed: label not drawn; labels on first line only; Hindi note name dropped; label without its colon; table allowed in What to do.
+- chain.sh --check-base 0; --may-merge 0.
+````
 
 ## Handoff log
 
