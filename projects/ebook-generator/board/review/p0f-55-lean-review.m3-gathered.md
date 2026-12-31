@@ -4,7 +4,7 @@ title: "Lean review m3: router and orchestrator on the Phase 1-5 test, fold_refu
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [AGENTS.md, factory/agents/orchestrator.md, factory/scripts/split.sh, factory/standards/review-loop.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/agents/planner.md, factory/skills/plan-feature/SKILL.md, factory/standards/claim-protocol.md, factory/scripts/tests/fold-scope.sh]
 depends_on: [p0f-55-lean-review.m2-gathered]
 milestone: side
@@ -15,6 +15,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-999d211c
 claimed_at: 2026-12-31T08:42:28+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-55-lean-review.m3-gathered — Lean review m3: the Mediums and Lows of m2-gathered round 1
@@ -114,3 +116,4 @@ milestone F) put their Mediums and Lows into their known-issues lists; add one l
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: AC1, AC2, AC4-AC6 done, AC3 but one case (Pre-flight); AC3's missing-`phase:` case left to
   `todo/p0f-55-lean-review.m4-missing-phase-fold` (it needs `board-scripts.sh`, outside `modules:`, held by p0f-65.m2).
   To review: fresh `reviewer-code`, walking `reviewer-spec`'s checklist too.
+- 2026-12-31 s-Prashants-MacBook-Pro-999d211c: released to review/ (round 1). AC1, AC2, AC4-AC6 done, AC3 but a missing phase (to m4); to a fresh reviewer-code (and reviewer-spec's checklist)
