@@ -142,6 +142,7 @@ Notes:
 
   Follow-ups: finding 1 → `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m1-counts-reason-words`; finding 2 →
   `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name`.
+- Closure: Passed (round 1 `VERDICT: PASS`, two Mediums), 2026-12-31. Medium 1 filed as `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m1-counts-reason-words` (B), Medium 2 as `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name` (C). Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`) as `e26bd7b` on the app's master, branch head `e9ebc90` (attempt 2; attempt 1 refused: the branch lacked master's latest). coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/52885084242 (`e9ebc90`, Success), and on the merge commit https://github.com/kindimelokids/ebook-app/actions/runs/52886528063 (`e26bd7b`, Success). Merge suite: `test/validator.test.ts`, 84 of 84.
 
 ## Handoff log
 
@@ -157,3 +158,4 @@ Notes:
   `CHECKS` has no `counts`, so an attempt failing on it reads as "other" to the user; `orders` is not this card's module.
   Released to review.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). implemented at 3e9b2d8, CI Success run 52879861058, tier light
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS; merged as `e26bd7b` (CI https://github.com/kindimelokids/ebook-app/actions/runs/52886528063 Success); two follow-ups filed; released to done.
