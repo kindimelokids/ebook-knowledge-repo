@@ -4,14 +4,14 @@ title: "Review lessons loop: implementers self-review against recurring findings
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/standards/review-lessons.md, factory/standards/INDEX.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2026-12-31T10:30:12+0530
+branch: 
 created: 2026-12-31
 ---
 
@@ -80,3 +80,4 @@ recommended option). This card makes it durable and self-updating.
 ## Handoff log
 
 - 2026-12-31 coordinator: filed from the owner's question; the start-brief self-review is in force for every new agent now.
+- 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
