@@ -45,15 +45,15 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a course, case or how-to book whose chapter `i` has 4 (or 6) MCQs, or 2 (or 4) QnA, when `freeChecks`
+- [x] AC1 — Given a course, case or how-to book whose chapter `i` has 4 (or 6) MCQs, or 2 (or 4) QnA, when `freeChecks`
       runs, then it returns one failure `check: 'counts'` for that chapter's extras (`partRef` naming chapter `i`,
       `detail` naming the extra, the number found and the number wanted), and the `schema` check passes.
-- [ ] AC2 — Given a picture book whose Let's talk and play holds 4 MCQs or 2 QnA, when `freeChecks` runs, then it
+- [x] AC2 — Given a picture book whose Let's talk and play holds 4 MCQs or 2 QnA, when `freeChecks` runs, then it
       returns a `counts` failure naming Let's talk and play.
-- [ ] AC3 — Given each schema sample with an extra ordered (`book-schema.json` examples), when `freeChecks` runs,
+- [x] AC3 — Given each schema sample with an extra ordered (`book-schema.json` examples), when `freeChecks` runs,
       then it returns no `counts` failure; an extra not ordered is not counted. The 2.0 sample's curriculum MCQs
       (assertion-reason items among them) are left to the practice validator card, and the test says so.
-- [ ] AC4 — `test/book-schema-2.test.ts:122`'s recorded behaviour (validate accepts 4 MCQs) still holds: the count
+- [x] AC4 — `test/book-schema-2.test.ts:122`'s recorded behaviour (validate accepts 4 MCQs) still holds: the count
       lives in `validator`, not in `book-model`. The existing validator suite passes unchanged; CI is green on the head.
 
 ## Files to load
@@ -74,7 +74,48 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Implementation card) on 2026-12-31, 0 items fixed. Full suite: CI run https://github.com/kindimelokids/ebook-app/actions/runs/52879861058 Success on head `3e9b2d8` (tsc, npm test, build). Local: `test/validator.test.ts` 84 pass, 0 fail (red first at `08dcf05`: 15 of the new tests failed with `counts: []`); `npx tsc --noEmit` clean.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-12-app-on-book-schema-2.m1-extras-count-check at `3e9b2d8` (base `8b0abac`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 42 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 16 file(s), 16 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/validator.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/validator.test.ts:246-261` (12 tests: course-workbook, reference-case-book and how-to-guide samples, last chapter with 4 and 6 MCQs, 2 and 4 QnA: exactly one failure `{partRef: {kind: 'chapter', chapter: i}, check: 'counts', detail: {part, extra, found, wanted}}`, and no `schema` failure); `:263` two chapters, one failure per wrong extra, in book order, `passed: false`; code `src/modules/validator/index.ts:73` `countsFailures` | yes |
+  | AC2 | `test/validator.test.ts:280-290` (picture-book sample, Let's talk and play with 4 MCQs or 2 QnA: one `counts` failure, `partRef: 'letsTalkAndPlay'`, `detail.part` `body.letsTalkAndPlay.<extra>`, no `schema` failure) | yes |
+  | AC3 | `test/validator.test.ts:293` every version of every `book-schema.json` example has no `counts` failure; `:299` the 2.0 curriculum sample (2 MCQs, an assertion-reason item among them) is not counted, the test naming the practice validator card (known-issues-f05 §7 bullet 1); `:308` an extra not ordered is not counted (schema refuses it); `:317` an ordered extra missing or not a list is the `schema` check's | yes |
+  | AC4 | `test/book-schema-2.test.ts:122` unchanged and green in CI; the diff touches only `src/modules/validator/{index.ts,README.md}` and `test/validator.test.ts` (pre-review (a)); the existing validator tests pass unedited (84 of 84 locally); CI https://github.com/kindimelokids/ebook-app/actions/runs/52879861058 Success on `3e9b2d8` | yes |
+
+  ```
+  pre-review p6-f05-12-app-on-book-schema-2.m1-extras-count-check: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-30/p6-f05-12-app-on-book-schema-2.m1-extras-count-check
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (08dcf05) precedes the first commit that touches src/ (3e9b2d8)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 16 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/validator.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/validator.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  REVIEW light (effort medium): 42 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-12-app-on-book-schema-2.m1-extras-count-check: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -86,3 +127,11 @@ Round 1 of `p6-f05-12`, finding 1 (Medium), verbatim:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: filed at the close of `p6-f05-12-app-on-book-schema-2` (round 1,
   finding 1, Medium), on the coordinator's brief. `p6-f04-06-named-content-checks`' handoff log points here.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `3e9b2d8`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: implemented at `3e9b2d8` (tests first at `08dcf05`), CI Success
+  (https://github.com/kindimelokids/ebook-app/actions/runs/52879861058). Choices: the counts failure names the chapter as
+  `{kind: 'chapter', chapter: i}` (as the `schema` check does) and Let's talk and play as the string `letsTalkAndPlay`
+  (`FailurePart` holds no `StoryRef`); one failure for each wrong list; a book with `profile.curriculum` is not counted at
+  all (its MCQs and QnA place are per book, the practice validator card's). For the reviewer: `orders/order-words.ts`
+  `CHECKS` has no `counts`, so an attempt failing on it reads as "other" to the user; `orders` is not this card's module.
+  Released to review.
