@@ -4,7 +4,7 @@ title: "Merges and reviews use the GitHub test run instead of the Mac's full sui
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: High
 modules: [factory/INDEX.md, factory/standards/split-code-cards.md, factory/scripts/merge-card.sh, factory/scripts/release.sh, factory/scripts/tests/merge-card.sh, factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/implementer.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-66-github-test-runners, p0f-67-faster-card-cycle]
@@ -14,6 +14,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-7bb55926
 claimed_at: 2026-12-31T05:37:20+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-68-merge-and-review-use-ci — merges and reviews use the GitHub test run
@@ -81,6 +83,8 @@ Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and d
 
 ## Review
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator: filed after p0f-66 merged and the merge-commit run (https://github.com/kindimelokids/ebook-app/actions/runs/52748864239) passed in 7 min 02 s. It depends on p0f-67 because both edit merge-card.sh and the same standards. The owner's direction: "set up GitHub test runners for the tests"; this card makes the factory use them.
@@ -102,3 +106,4 @@ Every suite ran under /bin/bash 3.2. Commits: tests first `6398c53f`, gate and d
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to todo/. stopped by scope discipline: the work is done and committed, but board-scripts.sh check 16 needs FACTORY_CI_TIMEOUT listed in factory/INDEX.md, which the card does not declare; re-cut notes are in the handoff log
 - coordinator 2026-12-31: second re-cut per the implementer's stop — added `factory/INDEX.md` (FACTORY_CI_TIMEOUT line, merge-card.sh row) and `factory/standards/split-code-cards.md` (rule 5 exit table) to modules.
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). CI gate on the merge commit; every factory/scripts/tests suite green under /bin/bash 3.2
