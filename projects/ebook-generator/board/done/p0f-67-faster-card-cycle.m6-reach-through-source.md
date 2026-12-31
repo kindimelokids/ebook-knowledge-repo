@@ -104,7 +104,7 @@ Notes:
 ````
 
 - Round 2: not needed (round 1 PASS).
-- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`0a7e4320`), then the script (`63b9aa22`): **L4**,
+- Folded under a coordinator exception to rule 6 (2026-12-31), tests first (`026aae72`), then the script (`f2c76ceb`): **L4**,
   `app_tests_reaching` now reads each line of a code file that names from, import or require and the 4 lines after it
   (`git grep -z -A4`), joins them per file, and matches the import over the joined text. A call split across lines is one
   match, and a `/* comment */` (one or more, over lines too) may stand before the path. New fixtures in `tests/pre-review.sh`:
@@ -113,7 +113,7 @@ Notes:
   the same fixture: the lib.sh of `747f72fe` selected neither test; after, both are selected. On the real app at `1f02336`
   the output is byte-identical to `747f72fe`'s for each of the 22 modules (the 20 under src/modules, src/app and src/worker). Cost
   (orders / content-policy / db): 0.48 / 0.42 / 0.42 s before, 0.60 / 0.50 / 0.55 s after, at a load of ~28. Self-tests
-  after: `tests/pre-review.sh` at `63b9aa22`, 573 ok, 0 failures, exit 0 (/bin/bash 3.2.57).
+  after: `tests/pre-review.sh` at `f2c76ceb`, 573 ok, 0 failures, exit 0 (/bin/bash 3.2.57).
 - L1-L3 filed verbatim as one follow-up card: `board/todo/p0f-67-faster-card-cycle.m13-reach-docs-and-warn.md`.
 - Closure: Passed (round 1 `VERDICT: PASS`, 4 Lows), 2026-12-31. L4 folded (coordinator exception to rule 6); L1-L3 in
   follow-up `p0f-67-faster-card-cycle.m13-reach-docs-and-warn`. Factory script card, knowledge-repo: no app merge.
@@ -128,6 +128,6 @@ Notes:
   support.ts; or through the running app": it now also goes through app source files (Low, for the reviewer to file).
   claim.sh's WARN of tests outside a card's modules reads the same function, so it now names more tests. Released to review/.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
-- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded; L4 folded tests first (`0a7e4320`, `63b9aa22`);
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded; L4 folded tests first (`026aae72`, `f2c76ceb`);
   L1-L3 filed as `p0f-67-faster-card-cycle.m13-reach-docs-and-warn`; closing to done/.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; L4 folded; 1 follow-up
