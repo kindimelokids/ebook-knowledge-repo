@@ -62,19 +62,19 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 
 ## Acceptance criteria
 
-- [ ] AC1 — The case writer prompt (`prompts/case.ts`) asks for a Treatment table of exactly three columns, drug (or measure),
+- [x] AC1 — The case writer prompt (`prompts/case.ts`) asks for a Treatment table of exactly three columns, drug (or measure),
   dose, short note, in that order, one row a medicine or measure, and says the column names are not printed, so no cell may depend
   on its column's name (no "adult dose" / "child dose" or "before" / "after" columns). Its "a table of at most 4 columns" offer is
   gone. A test on the prompt text fails on the prompt as it is.
-- [ ] AC2 — A writer check (`checks.ts`) refuses a case whose table is any other shape: not three columns (e.g. the
+- [x] AC2 — A writer check (`checks.ts`) refuses a case whose table is any other shape: not three columns (e.g. the
   reproduction's, or 4 columns), or two columns that both hold doses, or a table outside the parts this card allows it in. The
   refusal names the case and the part, and the writer is asked again with it as feedback, as its other case checks are. Tests:
   the reproduction's table and a 4-column table are each refused and re-asked; a drug / dose / note table passes; each fails on
   the code as it is.
-- [ ] AC3 — The class: every other case part that asked for "a table" (the general set's What to do, "a table fits here", and any
+- [x] AC3 — The class: every other case part that asked for "a table" (the general set's What to do, "a table fits here", and any
   other the prompt names) either takes the same three-column rule with its own column meanings that print without a header, or
   asks for numbered lines or a list instead; the card states which, for each part, and a test pins it.
-- [ ] AC4 — The reproduction, run again: the header-dependent table never reaches `layout` (the writer check refuses it), and a
+- [x] AC4 — The reproduction, run again: the header-dependent table never reaches `layout` (the writer check refuses it), and a
   drug / dose / note table still prints as the parent's numbered lines, dose bold, with no overflow on `caseSample('en')` under
   real Typst (the parent's render-case tests pass unchanged).
 
@@ -97,7 +97,74 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: Implementation card and Chain card) on 2026-12-31, 1 item fixed (the case prompt's table rule first stood before the parts list and moved the Treatment heading ahead of Complaints, which broke the heading-order assertion of `writer-case.test.ts` AC1; it now follows the list).
+- **Ruling applied** (owner-delegated 2026-12-31: recommended option, as recorded above): drug / dose / note binds the writer; layout and render are untouched (`git diff ff25f06 HEAD -- src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts` is empty).
+- **AC3, per part:** Treatment (medical set) is the only part that may hold a table, with the three-column rule. Every other part of both sets takes no table: the general set's What to do now asks for a "list" of steps, one step an item, in order (its "a table fits here" is gone), since a table there would print the same headerless numbered lines with its second cell bold as a dose. The prompt's general "or a table of at most 4 columns" offer is gone from both sets. `caseTableProblem` refuses a table in any part but Treatment (both sets).
+- **Two doses, as the check reads it:** two column names that say "dose" (`dose`, `doses`, `dosage`, `खुराक` with or without nukta, `मात्रा`), or a row whose third cell *starts* with an amount and a dose unit (`120 mg ...`, `1 mg/kg ...`, `1 से 2 कश`). A note that names an amount later passes: the schema sample's own "fever and pain; most 4 g in a day" (a test runs every Treatment table of the schema's sample through the check, all pass in one call). A first cell with a strength ("Paracetamol 500 mg") is not read.
+- **The card's own diff** is `180cf5c..8f3001c`: 4 files, `src/modules/writer/{checks,index,prompts/case}.ts` and `test/writer-case.test.ts`, +196 −5. `writer/index.ts` was added to `modules:` before work started (handoff log).
+- **pre-review's 10 FAIL (a) lines are the origin/master merge, not this card** (split-code-cards: a FAIL caused only by the chain's base is noted, not fixed): the chain was brought up to date with `git merge origin/master` (5349072, commit 180cf5c, no conflicts, no force-push), and pre-review diffs against the chain's tip `ff25f06`, so main's own files since then (orders, instrumentation, pg helpers, `writer/case-plan.ts`, their tests) read as this card's. The same merge sets the REVIEW tier line to full/xhigh (`orders/conditionals.known.ts`); the card's own four files alone would not.
+- **pre-review's FAIL (t) `test/pg-shared.test.ts`** (one test, "High 1: a file whose runner was SIGKILLed ... joins no cluster", timed out at 40 s waiting for an orphaned test to answer) ran at a 1-minute load over 20; run again alone at 06:20 with load 12: 29 tests, 29 pass, 0 fail. The file is main's (pg-shared), not touched by this card.
+- **Real Typst (AC4):** `test/render-case.test.ts` and `test/layout-case.test.ts` at `8f3001c` with `RENDER_TYPST_PATH` = the scratch Typst 0.15.1 (9dfd3a08) and `RENDER_FONT_DIR` = typst-verify/fonts plus links to the system Georgia, Kohinoor and Devanagari Sangam MN: 32 tests, 32 pass, 0 skipped. Both files unchanged from the parent (`ff25f06`). `pre-review --write` itself was run without the Typst settings (its real-engine tests skip there): with them, `generation.test.ts`'s real-engine fit matrix (80 whole-book renders) is a load generator on the shared machine and was stopped.
+- **Full suite (CI):** https://github.com/kindimelokids/ebook-app/actions/runs/52867981118 — Success on `8f3001c` (tsc, npm test, build).
+- **Chain:** `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f05-04-lay-out-case-book'`); `chain.sh --may-merge` exit 0 (`ok: no other card of chain 'p6-f05-04-lay-out-case-book' is open`), so this card merges the chain after its PASS (rule 3). `npx tsc --noEmit` clean. Not on any `tests/PENDING` line.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape at `8f3001c` (base `ff25f06`), 2026-12-31: FAIL, 11 problem(s). Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/conditionals.known.ts.
+  The card's tests (`pre-review.sh --tests`): 24 file(s), 23 pass, 1 fail: `test/conditionals.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/pg-shared.test.ts` fail, `test/render-case.test.ts` pass, `test/render.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-case.test.ts:904` f1 AC1: the medical case prompt asks for a Treatment table of exactly drug or measure, dose, short note, says no column name is printed, and offers no 4-column table (pass, a481777; failed first at a481777) | yes |
+  | AC2 | `test/writer-case.test.ts:930` reproduction's table refused naming the case and part, asked again; `:938` Prednisolone second dose under non-dose column names refused; `:944` 4-column (and 2-column) table refused naming its count; `:968` (medical and general) a table in any other part refused; `:986` never-right answer not kept after 3 tries; `:953` drug / dose / note passes in one call, English, Hindi and every sample table (pass, a481777; all but `:953` failed first at a481777) | yes |
+  | AC3 | `test/writer-case.test.ts:920` the general prompt offers no table and asks What to do as a list (en, hi); `:968` a table in any part but Treatment is refused, both sets; `:979` What to do as a Before / After table refused, as a list kept (pass, a481777; each failed first at a481777) | yes |
+  | AC4 | `test/writer-case.test.ts:992` the reproduction never reaches layout; the table asked for again lays out as numbered lines, dose `caseDose`, no header (pass, a481777); `test/render-case.test.ts` unchanged, real Typst 0.15.1: 32/32 with layout-case, 0 skipped, at 8f3001c | yes |
+
+  ```
+  pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape: origin/card/p6-f05-04-lay-out-case-book...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f05-04-lay-out-case-book.f1-case-table-shape
+  FAIL (a) src/instrumentation.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/orders/conditionals.known.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/orders/index.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/orders/server.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) src/modules/writer/case-plan.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/conditionals.test.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/helpers/conditionals.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/helpers/pg.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/pg-shared.test.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  FAIL (a) test/worker-entry.test.ts is not under any of the card's modules (modules: src/modules/writer/prompts/case.ts src/modules/writer/checks.ts src/modules/writer/index.ts test/writer-case.test.ts src/modules/layout src/modules/render test/layout-case.test.ts test/render-case.test.ts test/helpers/case-book.ts)
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (a75aec5) precedes the first commit that touches src/ (87a0d16)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 24 test file(s) are this card's: test/conditionals.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/layout-case.test.ts test/layout.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-topic-refusal.test.ts test/pg-shared.test.ts test/render-case.test.ts test/render.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  FAIL (t) test/pg-shared.test.ts failed: run it alone with: node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 test/pg-shared.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/orders/conditionals.known.ts
+  FAIL pre-review p6-f05-04-lay-out-case-book.f1-case-table-shape: 11 problem(s)
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -111,3 +178,5 @@ it, so the reader cannot tell which is which; the AI judge reads the JSON, so no
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filled in. owner-delegated 2026-12-31: recommended option — the approved design (style-spec §Case page row 4: drug, dose in bold, short note, no header) binds the writer. `modules:` adds the writer's `prompts/case.ts`, `checks.ts` and `test/writer-case.test.ts` (coordinator's instruction); `languages/catalogue/f05` dropped (no wording changes).
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): before any code, `modules:` widened by `ebook-app/src/modules/writer/index.ts` (claim-protocol §Exit codes, row 0: widen before work starts). The case checks run in `writeCase`'s verdict there (index.ts:272-279, the photo, title and language checks); AC2's "asked again as its other case checks are" needs one call added to it. No card in `in-progress/` or `review/` declares it (checked); the todo cards that do are held until this one closes.
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75: pre-review at `8f3001c`: FAIL, 11 problem(s); the card's tests 23 pass, 1 fail; review tier full (effort xhigh).
+- 2026-12-31 s-Prashants-MacBook-Pro-54179e75 (implementer): branch `card/p6-f05-04-lay-out-case-book.f1-case-table-shape` made at the tip `origin/card/p6-f05-04-lay-out-case-book` (ff25f06), origin/master 5349072 merged in (180cf5c, no conflicts), tests first (a481777: 10 of the 11 new tests fail), fix 8f3001c. CI Success on 8f3001c: https://github.com/kindimelokids/ebook-app/actions/runs/52867981118. Pre-flight filled: the pre-review FAILs are the master merge's files and a load-timed pg-shared test (passes alone). Chain: check-base 0, may-merge 0, so this card merges the chain on PASS. Released to review.
