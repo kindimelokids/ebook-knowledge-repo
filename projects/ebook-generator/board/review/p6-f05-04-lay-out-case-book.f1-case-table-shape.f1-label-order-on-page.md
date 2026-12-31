@@ -160,7 +160,24 @@ Observed 2026-12-31 (reviewer, round 2): under each mutant the `f1 H1` tests giv
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f05-04-lay-out-case-book.f1-case-table-shape`
+- Round 1: PASS (no findings), 2026-12-31, reviewer-code:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings. | — |
+
+Notes:
+- Reviewed the card's own diff 94b2edb..bc6f68c (3 files, 9 source lines, all in modules) at full tier. Tests first at 31421d8; the master merge 861b009 has no conflict hunks, so pre-review's tier and FAIL (a) lines come from the merge.
+- Q1, real Typst 0.15.1: T1, T2, T3 each fail the new test at render-case.test.ts:519 (T2 with a real assertion). Ten more placement mutants killed; two pass the new test but fail f1 H1; no placement mutant survives all three tests. Reversing labels in case.ts fails 3 layout-case tests and :519.
+- Q2, visarga strip acceptable (प्रातः prints as "प्रात:", disclosed on the card). Keep-full-stop and keep-visarga mutants fail layout-case.test.ts:413.
+- Q3, layout output and PDF bytes identical between 94b2edb and bc6f68c case.ts for en, hi, en 8 rows, general en/hi, the two-dose tables and colon-ended names.
+- render-case, layout-case, render, layout, writer-case with real Typst: 225/225, none skipped; tsc clean.
+- Q4: chain.sh --check-base 0 at 861b009; --may-merge 0. This card merges the chain.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
