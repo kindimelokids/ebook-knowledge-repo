@@ -4,14 +4,14 @@ title: "release.sh refuses a card whose Pre-flight has no AC-to-evidence table"
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/review-loop.md]
 depends_on: [p0f-54-cost-levers.m1-gathered]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2026-12-31T11:11:31+0530
+branch: 
 created: 2026-12-31
 ---
 
@@ -67,3 +67,4 @@ Follow-up of `p0f-54-cost-levers.m1-gathered` round 1, Low 1, verbatim:
 ## Handoff log
 
 - 2026-12-31 coordinator: filed from p0f-54-cost-levers.m1-gathered round 1, Low 1.
+- 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
