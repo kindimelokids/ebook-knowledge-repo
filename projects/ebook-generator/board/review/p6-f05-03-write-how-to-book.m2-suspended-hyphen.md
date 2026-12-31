@@ -109,7 +109,24 @@ Source: review of `p6-f05-03-write-how-to-book.m1-step-guards` round 1, 2026-12-
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:200 | The new alternation lets some real numbered steps through. The lookahead excludes any dash-space title whose next word is `to`, `or` or `and`, with no check of what follows. | "1- To the left, turn the knob" and "2- And then wait" (the same with `or`) are now accepted. The numbering shows twice in the book. Before this card these were refused and re-asked. This is the cost the author noted, and the card accepts it. |
+| 2 | Medium | src/modules/writer/checks.ts:200 | The Hindi words और, या and से were added without being asked for, and no test covers them or the `\p{M}` boundary. | Replacing `और\|या\|से` with nothing, or `(?![\p{L}\p{M}])` with `(?![\p{L}])`, leaves all 40 tests green. A real Hindi suspended hyphen is rare. "1- और भी…", "1- या तो…" and "1- से शुरू करें" are numbered Hindi steps that are now accepted. |
+| 3 | Low | src/modules/writer/checks.ts:200 | A title like "1- To-do list" counts as a quantity, because only a letter or mark ends the word. | It is accepted although it is numbered. Rare. |
+
+Notes:
+- Light tier; 20 test files pass; CI 52892376081 passed.
+- Regex probes: refused correctly "1- Turn the bike", "1- Tomato", "1- Android", "1- तो"; accepted correctly "2-to 3-hour", "1-  to the left", "1- To-do list"; accepted wrongly "1- To the left", "1 - Or use a cloth", "2- And then wait", "1- और भी", "1- या तो", "1- से शुरू करें".
+- Mutants: killed dropping the alternation, dropping `and`, removing `\s` from the lookahead, removing the word boundary; survived removing the Hindi words and narrowing the boundary to `\p{L}`.
+````
+
+- Follow-up: the three findings share one root cause and are folded into this card (coordinator exception to rule 6, 2026-12-31), not filed as cards.
 
 ## Handoff log
 
