@@ -48,17 +48,17 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1: each overcount it lists counts right: Hindi "डॉ." in a Devanagari book ("डॉ. उल्लू ने चाँद देखा। वह मुस्कुराया। फिर
+- [x] AC1 — Finding 1: each overcount it lists counts right: Hindi "डॉ." in a Devanagari book ("डॉ. उल्लू ने चाँद देखा। वह मुस्कुराया। फिर
   वह सो गया।" is 3), "Capt.", "Mt.", "a.m."/"p.m." and "MR."/"mr." (each listed page counts as the number of sentences it has),
   with a test per case in `test/writer-picture.test.ts`.
-- [ ] AC2 — Finding 2: each undercount it lists counts right: "This is the letter A. It is red. B is blue. C is green." is 4, "Pip
+- [x] AC2 — Finding 2: each undercount it lists counts right: "This is the letter A. It is red. B is blue. C is green." is 4, "Pip
   walked down Main St. He saw a dog. It barked. He ran." is 4, "Who is it? It is I. Pip smiled." is 3, "Meet Jr. He is small." is 2.
   The rule that tells an abbreviation's full stop from a sentence end (for example: a single capital letter or "St."/"Jr."/"Sr." ends a
   sentence when the next word starts a capitalised sentence and is not a name the abbreviation introduces) is chosen, stated in
   `sentencesIn`'s comment, and every case of AC1, of round 1's High 1 test and of this AC passes under it.
-- [ ] AC3 — Finding 3: the two round-2 survivors are killed: a test that a "|" does not end a sentence in a Latin-script book, and a
+- [x] AC3 — Finding 3: the two round-2 survivors are killed: a test that a "|" does not end a sentence in a Latin-script book, and a
   test that a "!" or "?" after an honorific still ends a sentence.
-- [ ] AC4 — Every test of `test/writer-picture.test.ts` passes, and the tests of AC1-AC3 were committed failing before the code.
+- [x] AC4 — Every test of `test/writer-picture.test.ts` passes, and the tests of AC1-AC3 were committed failing before the code.
 
 ## Files to load
 
@@ -75,10 +75,56 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (a duplicated assertion in the AC2 test).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-05-write-picture-book.m1-sentence-counter-edges at `26e495a` (base `426a91a`), 2026-12-31: OK, all checks passed. Review tier: light (effort medium): 44 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module.
+  The card's tests (`pre-review.sh --tests`): 21 file(s), 21 pass, 0 fail: `test/book-schema-2.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer-picture.test.ts:291` AC1 (m1 finding 1): other abbreviations do not end a sentence: Hindi "डॉ.", "Capt.", "Mt.", "a.m."/"p.m.", "MR."/"mr." (pass, 81a01cd) | yes |
+  | AC2 | `test/writer-picture.test.ts:303` AC2 (m1 finding 2): a single capital letter, "St.", "Jr." or "Sr." at a real sentence end ends it; as an initial or a title it does not (pass, 81a01cd) | yes |
+  | AC3 | `test/writer-picture.test.ts:313` AC3 (m1 finding 3): a "\|" does not end a sentence in a Latin-script book; a "!" or "?" after an honorific still does (pass, 81a01cd) | yes |
+  | AC4 | `node --test test/writer-picture.test.ts`: 42 pass, 0 fail at `26e495a`; the AC1 and AC2 tests failed first (commit 81a01cd, 2 fail), CI run 271 Success: https://github.com/kindimelokids/ebook-app/actions/runs/52904551041. AC3's two tests pin behaviour that already held, so they cannot fail first; each kills its mutant instead (checked by hand: all-script `\|` pattern and no `.`-only guard each fail 1 test). | yes |
+
+  ```
+  pre-review p6-f05-05-write-picture-book.m1-sentence-counter-edges: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-36/p6-f05-05-write-picture-book.m1-sentence-counter-edges
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (81a01cd) precedes the first commit that touches src/ (26e495a)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 21 test file(s) are this card's: test/book-schema-2.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/book-schema-2.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-order-words.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW light (effort medium): 44 changed source lines (at most 200), no money, deletion, auth, admin, secret or migration word or module
+  OK pre-review p6-f05-05-write-picture-book.m1-sentence-counter-edges: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -89,3 +135,5 @@ Round 2 verdict of `p6-f05-05-write-picture-book` (in its §Review), rows copied
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from `p6-f05-05-write-picture-book` round 2, findings 1-3 (coordinator instruction). Not claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: claimed.
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: pre-review at `26e495a`: OK, all checks passed; the card's tests 21 pass, 0 fail; review tier light (effort medium).
+- 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: rule chosen (stated in `sentencesIn`'s comment): titles (Mr, Mrs, Ms, Dr, Prof, Capt, Mt, डॉ; any case) never end a sentence; an ambiguous abbreviation (single capital, St, Jr, Sr, dotted such as a.m.) ends one only when the next word is a capitalised sentence starter; "I" ends one unless an initial follows. Accepted undercount: "the letter A. Pip ran." (a name after an ambiguous stop). CI run 271 Success at `26e495a`. Released to review.
