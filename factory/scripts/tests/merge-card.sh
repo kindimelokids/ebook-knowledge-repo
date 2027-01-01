@@ -957,6 +957,10 @@ check "m2.m1 AC1 --card c1 --apply leaves it too"            test -d "$M"
 check "  the merge ends 0 and the card is on origin"          wait_live
 check "  origin has the card"                                origin_has c1.txt
 check "  the worktree, its lock and merge/ are gone"          test ! -e "$M" -a ! -e "$M.lock" -a ! -e "$WTR/merge"
+card_to done in-progress
+# a merge that stops (suite fails) keeps its worktree but not its lock
+mkapp; mksuite 1; go c1 --suite "$SUITE"
+check "m2.m1 AC1 a merge that stops keeps the worktree, and drops its lock" test -d "$M" -a ! -e "$M.lock"
 # a stale lock (a dead pid) protects nothing
 mkapp; mksuite 1; go c1 --suite "$SUITE"; card_to in-progress done
 ( exit 0 ) & DEAD=$!; wait "$DEAD"; echo "$DEAD" > "$M.lock"

@@ -202,17 +202,33 @@ fi
 # A registered worktree whose directory is gone is forgotten. A directory that is there is
 # never reused: it may hold an old merge or edits that the suite would then test unseen.
 app_git worktree prune
-if [ -e "$M" ]; then
+# The lock file $M.lock holds this run's PID while it runs: cleanup.sh leaves the worktree of a
+# running merge alone (a chain-tip merge runs with its card already in done/), and a second run of
+# the same card stops here. A lock whose PID is dead is stale: it protects nothing and is replaced.
+LOCK="$M.lock"; HAVE_LOCK=0
+unlock() { [ "$HAVE_LOCK" -eq 0 ] || rm -f "$LOCK"; HAVE_LOCK=0; }
+mkdir -p "$(dirname "$M")"
+if ! ( set -C; echo "$$" > "$LOCK" ) 2>/dev/null; then
+  other="$(cat "$LOCK" 2>/dev/null || true)"
+  if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+    die "merge-card.sh $ID is already running (pid $other): its worktree is $M; nothing touched. Wait for it to end."
+  fi
+  rm -f "$LOCK"
+  ( set -C; echo "$$" > "$LOCK" ) 2>/dev/null || die "cannot take the lock $LOCK: another merge-card.sh $ID started just now; nothing touched."
+fi
+HAVE_LOCK=1
+# mkdir is the claim on $M: it fails if the directory is there, so this run never removes one it did not make.
+if ! mkdir "$M" 2>/dev/null; then
+  unlock
   die "$M already exists, so it is not reused. Look at it, then remove it:
   git -C $(shquote "$APP_ROOT") worktree remove --force $(shquote "$M")
   and run this again."
 fi
-mkdir -p "$(dirname "$M")"
 if ! app_git worktree add -q --detach "$M" "origin/$MAIN"; then
-  # git may have made the worktree before it failed (a post-checkout hook): this script just made
-  # the directory (it was not there above), so it takes it away again and leaves nothing behind.
+  # git may have made the worktree before it failed (a post-checkout hook): this script made
+  # the directory itself with mkdir just above, so it takes it away again and leaves nothing behind.
   app_git worktree remove --force "$M" 2>/dev/null || true
-  rm -rf "$M"; app_git worktree prune; rmdir "$(dirname "$M")" 2>/dev/null || true
+  rm -rf "$M"; app_git worktree prune; unlock; rmdir "$(dirname "$M")" 2>/dev/null || true
   die "cannot make the merge worktree $M"
 fi
 wt() { git -C "$M" "$@"; }
@@ -223,7 +239,7 @@ remove_cmd() { printf 'git -C %s worktree remove --force %s' "$(shquote "$APP_RO
 on_exit() {
   local rc=$?
   [ "$CI_PUSHED" -eq 0 ] || ci_drop          # the CI branch of a run cut short
-  rm -rf "$CI_TMP"
+  rm -rf "$CI_TMP"; unlock
   if [ "$rc" -ne 0 ] && [ "$SETTLED" -eq 0 ]; then
     warn "stopped unexpectedly (exit $rc); nothing was pushed"
     warn "the merge worktree is kept at $M"
@@ -417,6 +433,7 @@ done_merged() { # done_merged <message> [<merge commit>]
     else printf '%s %s already\n' "$at" "$MAIN"; fi > "$RESULT" || warn "could not write $RESULT"
   fi
   app_git worktree remove --force "$M" || warn "could not remove $M"
+  unlock
   rmdir "$(dirname "$M")" 2>/dev/null || true
   ok "$1"
   exit 0
