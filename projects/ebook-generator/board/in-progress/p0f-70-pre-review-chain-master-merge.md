@@ -4,14 +4,14 @@ title: "pre-review: on a chain card that merged origin/master, leave out the fil
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-71328593
+claimed_at: 2027-01-02T00:38:32+0530
+branch: 
 created: 2027-01-02
 ---
 
@@ -93,3 +93,4 @@ The card's verdict was FAIL with 24 problems, none of them the card's; the verdi
 
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed from round 1 of `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`
   (the reviewer's Notes on pre-review, and Low 4), on the coordinator's instruction.
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: claimed.
