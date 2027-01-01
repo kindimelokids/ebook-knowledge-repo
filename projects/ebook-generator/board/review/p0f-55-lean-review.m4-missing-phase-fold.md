@@ -92,7 +92,22 @@ Under `/bin/bash` 3.2, one at a time: `fold-scope.sh` 0 failures, `board-scripts
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| – | – | – | No Critical or High findings | – |
+
+Notes:
+- AC1 holds: the `''` case in `fold_refusal` (release.sh:66) refuses a missing, empty or comment-only phase.
+- AC3 holds: the header, function comment and three docs say "missing, empty or not 1-5"; the m3 AC5 greps pass.
+- Odd phase forms behave correctly: 0, 6, 12, 2.0, 02, 2#x, empty and comment-only refused; `2 # note`, `phase:2`, quoted, trailing space, 1 and 5 allowed. CRLF on the phase line alone is handled; a whole-file CRLF card is refused (fails safe).
+- Todo dry-run: no todo card has a missing phase, so nothing is wrongly refused.
+- Mutants on fold-scope.sh: `''` refusal no-op 10 failures; CR strip removed 9; phase 0 guard 4. A fourth mutant did not run (malformed sed). The baseline's one failure comes from the scratch copy lacking AGENTS.md.
+````
 
 ## Handoff log
 
