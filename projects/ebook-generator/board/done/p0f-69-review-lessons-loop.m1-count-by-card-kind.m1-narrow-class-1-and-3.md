@@ -4,7 +4,7 @@ title: "Review lessons: narrow classes 1 and 3 so the Doc column is not overstat
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/review-lessons.md]
 depends_on: []
 milestone: side
@@ -95,3 +95,4 @@ PASS. Closer folded M1 and L2 (coordinator exception to rule 6, 2027-01-02): cla
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: filed from round 1 of its parent, on the coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). classes 1 and 3 narrowed, recounted, hand-checked
+- 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; M1 L2 folded
