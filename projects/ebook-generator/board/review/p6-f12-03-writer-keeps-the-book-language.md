@@ -4,7 +4,7 @@ title: "Write the book in its book language whatever the topic's, with terms in 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2026-12-31T11:23:26+0530
 branch: card/p6-f12-03-writer-keeps-the-book-language
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f12-03-writer-keeps-the-book-language — The writer's language rules
@@ -183,3 +185,4 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 - 2026-12-31 s-Prashants-MacBook-Pro-b97dc851: `modules:` gains `ebook-app/test/writer-language.test.ts`, the one test file this card creates (module-map §Files no module owns, ADR 0010 Decision 9; as `p6-f05-01`, `-03` and `-05` did). A new file: no card in `in-progress/` or `review/` holds it or `ebook-app/test` whole (checked). No existing test file is edited. Owner-delegated 2026-12-30: recommended option.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `51f795d`: OK, all checks passed; the card's tests 22 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: implemented on `card/p6-f12-03-writer-keeps-the-book-language`, head `51f795d` (tests `6ee5c35` first, failing 18 of 21), base `b8a2bf0`; origin/master since at `6053688` touches only `generation`. CI Success: https://github.com/kindimelokids/ebook-app/actions/runs/53032585527. Pre-flight filled, 11 self-review mutants killed. No paid AI call; AI keys empty throughout. Released to review.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, CI Success on 51f795d
