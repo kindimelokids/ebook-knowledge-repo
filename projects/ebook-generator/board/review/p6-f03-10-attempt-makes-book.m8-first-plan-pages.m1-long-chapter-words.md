@@ -4,7 +4,7 @@ title: "The first plan asks a chapter of 7 to 10 pages for the words that set it
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation/fit.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m8-first-plan-pages]
 milestone: C
@@ -15,6 +15,8 @@ created: 2026-12-31
 claimed_by: s-Prashants-MacBook-Pro-c24486af
 claimed_at: 2027-01-01T23:45:31+0530
 branch: card/p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words — Long chapters' planned words, and the front matter past 12 chapters
@@ -213,3 +215,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
   Low 3) by coordinator decision of 2026-12-31. Not claimed.
 - 2027-01-01 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-c24486af: pre-review at `387ed77`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
+- 2027-01-02 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). AC1-AC3 met; CI 53193272899 Success at 387ed77; real engine 94/94
