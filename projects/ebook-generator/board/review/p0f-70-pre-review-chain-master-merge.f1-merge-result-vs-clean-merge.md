@@ -4,7 +4,7 @@ title: Fix surviving finding — f1-merge-result-vs-clean-merge
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-71328593
 claimed_at: 2027-01-02T03:53:00+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-70-pre-review-chain-master-merge.f1-merge-result-vs-clean-merge — fix surviving finding: f1-merge-result-vs-clean-merge
@@ -100,3 +102,4 @@ Limit, stated in the header: a hunk master made in a file the card also changed 
 
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: created by split.sh from p0f-70-pre-review-chain-master-merge round 2 (depth 1).
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
