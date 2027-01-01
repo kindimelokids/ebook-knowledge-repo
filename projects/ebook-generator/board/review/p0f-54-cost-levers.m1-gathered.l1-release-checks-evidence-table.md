@@ -83,7 +83,27 @@ Self-review mutants, each on `release.sh`, run with the 54.l1 section alone:
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/release.sh:357-358 (tests: factory/scripts/tests/board-scripts.sh, the 54.l1 section) | The ticked-criterion branch of the AC-id regex, `\[[ xX]\]`, has no test. Every 54.l1 fixture uses `evbody()`, whose criteria are all unticked `- [ ] AC1`/`- [ ] AC2`. Ticked criteria are a main path: 2 of the 4 cards now in review/ have all their ACs ticked (`p0f-69-review-lessons-loop`, `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`), and done/ cards are mostly `- [x] ACn`. | Mutant M1: I changed `\[[ xX]\]` to `\[ \]` in the ac_ids grep in my scratch copy. The 54.l1 section still gave 0 failures. With that change the check does nothing for any card whose ACs are ticked, so a ticked card with no table releases to review/. The card's own Pre-flight lists five mutants and this is not among them. The same gap covers multi-digit ids. Changing `AC[0-9]+` to `AC[0-9]` in both greps also survived (0 failures). Real cards have `AC10` to `AC30`, for example `p0f-26...m1-gathered`. The fixtures only ever use AC1 and AC2. |
+| 2 | Medium | factory/scripts/release.sh:361; factory/scripts/tests/board-scripts.sh, 54.l1 | Three more mutants survive. (a) M3: dropping the bold allowance `\**` from the row regex. (b) M4: dropping the `^` anchor from the row regex. A prose `... | AC2 ...` then counts as a row, because the `ev-prose` fixture still fails on the missing AC1. The Pre-flight's mutant row "anchor dropped" is killed only in its other variant. (c) M5/M6: scanning the whole card instead of only `## Pre-flight` or `## Acceptance criteria`. | A card whose Pre-flight has only `x | AC2 — done` in a sentence counts as having the AC2 row. A table placed under `## Handoff log` or `## Review` is accepted as the evidence table. Each is a missing test, not a wrong result on a realistic input today. File as a follow-up card. |
+| 3 | Medium | factory/templates/task-card.md:74 (outside the card's modules) | Stale text: "`release.sh <id> review` refuses without the ticked line; the reviewer checks the table". The script now also refuses a missing table or `ACn` row. The 112 cards in todo/ carry an older skeleton with no table at all ("`release.sh <id> review` refuses without this"). | An author of any todo/ card who follows the card's own skeleton ticks the line, sees no table, and is refused at release once. The refusal message names the rows and the way out, so this costs one extra step, not a blocked card. |
+| 4 | Low | factory/scripts/release.sh:357-361 | A table keyed by bare numbers is refused. One done/ card (`p0f-26-merge-policy-for-split-code-cards.m1-gathered`) has a `| AC |` header with rows `| 1 |`, `| 2 |`. A row like `| AC1, AC2 |` or `` | `AC1` | `` also fails for the second id or for the backtick. Criteria without an `ACn` id (for example "- [x] The root cause is named...") get no check at all. `AC1b` is read as `AC1`, and a row `AC1b` satisfies it, so that is fine. | Rare. It needs the author to write a non-standard row label; the refusal names the missing ids. |
+
+Lessons: 1 → class 1
+
+Notes:
+- Tests first (7913e5e5 before 48895461); diff within declared modules.
+- board-scripts.sh 1035 ok, 0 failures; review-loop.md 300 lines, INDEX unchanged.
+- Dry run: review/ 4 cards pass; in-progress/ 2 cards refused until they add a table; todo/ 111 of 112 refused until the author adds rows (finding 3); done/ cards never come back through release <id> review.
+- Interactions: the check runs only on in-progress → review; release <id> in-progress and release <id> done unaffected; the refusal comes before require_committed_output and --merge.
+- Mutants survived: M1, M2, M3, M4, M5, M6.
+````
 
 ## Handoff log
 
