@@ -4,14 +4,14 @@ title: "Open a book's page: every version, what made it, its check, and a screen
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f08-04-download-a-version, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2027-01-02T02:37:04+0530
+branch: card/p6-f08-05-book-page
 created: 2026-12-29
 ---
 
@@ -95,3 +95,4 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-reorder-milestones-b-to-e.f1-f03-15-waits-on-failed-order` AC2, the class; criterion change by coordinator decision, the fix card's AC1 (b), an exception to the parent's "no criteria change"): AC1 no longer names the tests `p6-f04-12` (C) wrote: they do not exist before this card, which does not reach it (known-issues-plans §p5-reorder-milestones-b-to-e round 2, finding 4). AC3 says its record is stored by the test in the plan's `ValidationRecord` shape, so it needs no `p6-f04-07` (C), as `p6-f08-01` AC4's own setup (parent round 2). Why rewritten: `p6-f05-11` and `p6-f04-07` are C and no longer in its closure; `orders` comes through `p6-f08-04` → `p6-f03-15`. AC4's `refunded-by-admin` order still needs E's `p6-f11-05`, which no B card reaches: outside this card's modules, handed to the coordinator (the fix card's log). depends_on unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC4's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC4 now tests `listFor`, which this card builds with B's states only (M2: one builder, this card; `p6-f02-11` reads it). Goal, the A12 loading row and Out of scope follow. No E order state is built in B. depends_on unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`; `catalogue/f08`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
