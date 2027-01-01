@@ -97,12 +97,21 @@ chain_has_ref "$base" || bad "'$base' does not exist in '$wt'"
 TMPD="$(mktemp -d)" || bad "cannot make a temp directory"
 trap 'rm -rf "$TMPD"' EXIT
 # A split-code chain card's diff starts at the chain's tip: its parent's commits are not on main.
+main="$base"
 rc=0; tip="$(FACTORY_APP_ROOT="$wt" "$(dirname "${BASH_SOURCE[0]}")/chain.sh" --tip "$id" 2>"$TMPD/chain")" || rc=$?
 case "$rc" in
   0) base="$tip"; chain_has_ref "$base" || bad "chain.sh --tip $id named '$base', which does not exist in '$wt'" ;;
   3) ;;                          # in no chain: main
   *) bad "chain.sh --tip $id could not name the chain's tip, so the card's own diff cannot be read: $(sed '1s/^FAIL //' "$TMPD/chain")" ;;
 esac
+# The card's own range. A chain card that merged origin/master after its tip: the merge's side (every commit
+# reachable from the last main commit the branch holds, M) is not the card's, so its commits and files are left
+# out. DIFFR is the diff's range, OWN the commits it walks; both are the plain ones when no master was merged.
+DIFFR=("$base...HEAD"); OWN=("$base..HEAD"); M=""
+if [ "$rc" -eq 0 ]; then
+  M="$(g merge-base HEAD "$main" 2>/dev/null || true)"
+  if [ -n "$M" ] && ! g merge-base --is-ancestor "$M" "$base" 2>/dev/null; then DIFFR=("$base" HEAD); OWN=(HEAD "^$base" "^$M"); else M=""; fi
+fi
 LOG="$TMPD/out"; : > "$LOG"
 fails=0
 emit() { printf '%s\n' "$1"; printf '%s\n' "$1" >> "$LOG"; }    # printed, and kept for --write
@@ -110,7 +119,12 @@ pass() { emit "PASS ($1) $2"; }
 flag() { emit "FAIL ($1) $2"; fails=$((fails+1)); }
 short() { g rev-parse --short "$1"; }
 
-changed="$(g diff --name-only --no-renames "$base...HEAD")"
+changed="$(g diff --name-only --no-renames "${DIFFR[@]}")"
+# With master merged, only a file one of the card's own commits touched is the card's (the diff from the tip also holds master's).
+if [ -n "$M" ]; then
+  g log --no-merges --format= --name-only --no-renames "${OWN[@]}" | sort -u > "$TMPD/ownfiles"
+  changed="$(printf '%s\n' "$changed" | grep -Fxf "$TMPD/ownfiles" || true)"
+fi
 mods="$(fm_list "$card" modules)" || bad "the card's modules: list cannot be read"
 # A card writes its modules as "<app name>/<path>"; the diff has paths from the app's root.
 mods="$(printf '%s\n' "$mods" | sed "s|^$APP_NAME/||")"
@@ -122,6 +136,7 @@ EOT
 shown="$(printf '%s' "$mods" | tr '\n' ' ')"
 
 emit "pre-review $id: $base...HEAD in $wt"
+[ -z "$M" ] || emit "NOTE origin/master was merged (up to $(short "$M")): the files and commits of that merge are not read as the card's"
 
 # (a) modules
 n=0
@@ -171,7 +186,7 @@ END { if (text !~ /import\.meta\.url/) exit 1
 n=0
 while IFS= read -r f; do
   case "$f" in src/*) ;; *) continue ;; esac
-  addl="$(g diff -U0 --no-renames "$base...HEAD" -- "$f" | awk '
+  addl="$(g diff -U0 --no-renames "${DIFFR[@]}" -- "$f" | awk '
     /^@@ / { match($0, /\+[0-9]+(,[0-9]+)?/); r = substr($0, RSTART + 1, RLENGTH - 1)
              c = split(r, p, ","); from = p[1] + 0; cnt = (c > 1) ? p[2] + 0 : 1
              for (i = 0; i < cnt; i++) printf "%d,", from + i }')"
@@ -194,7 +209,7 @@ for d in $(fm_list "$card" depends_on || true); do
   [ "${cp%%:*}" = done ] && [ "$(fm_get "${cp#*:}" agent)" = test-writer ] && { tw="$d"; break; }
 done
 seen_test_only=1; first_src=""; first_test=""
-for c in $(g log --reverse --no-merges --format=%H "$base..HEAD"); do
+for c in $(g log --reverse --no-merges --format=%H "${OWN[@]}"); do
   # tests/PENDING lists tests still to pass: emptying it is not writing a test
   files="$(g diff-tree --no-commit-id --name-only --no-renames -r "$c" | grep -vx 'tests/PENDING' || true)"
   [ -n "$files" ] || continue
@@ -211,7 +226,17 @@ elif [ "$seen_test_only" -eq 0 ]; then pass c "a test-only commit ($(short "$fir
 else flag c "no commit touching only test files precedes the first commit that touches src/ ($(printf '%.7s' "$first_src")): commit the failing tests first (tests/PENDING does not count; tests a done test-writer card in depends_on put on main do)"; fi
 
 # (d) skipped, exclusive or unfinished tests, TODO and FIXME added under src/ test/ tests/
-hits="$(g diff -U0 --no-renames "$base...HEAD" -- src test tests | awk '
+dpaths=(src test tests); spaths=()
+if [ -n "$M" ]; then
+  dpaths=()
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    spaths+=("$f"); case "$f" in src/*|test/*|tests/*) dpaths+=("$f") ;; esac
+  done <<EOT
+$changed
+EOT
+fi
+hits="$([ "${#dpaths[@]}" -gt 0 ] && g diff -U0 --no-renames "${DIFFR[@]}" -- "${dpaths[@]}" | awk '
   /^\+\+\+ / { f = substr($0, 7); sub(/\t$/, "", f); next }   # git ends a path with a space in a tab
   /^@@ / { match($0, /\+[0-9]+/); ln = substr($0, RSTART + 1, RLENGTH - 1) + 0; next }
   /^\+/ { line = substr($0, 2)
@@ -299,7 +324,7 @@ XHIGH_MODULES_RE='(^|/)src/modules/(orders|catalog|ledger|edits|fixes|account-cl
 FULL_MODULES_RE='(^|/)src/app/api(/|$)|(^|/)(admin|billing|payments?|accounts?|auth)(/|$)'
 names="$(printf '%s\n%s\n' "$changed" "$mods" | sed '/^$/d')"
 title="$(fm_get "$card" title)"
-srclines="$(g diff --numstat --no-renames "$base...HEAD" | awk -F '\t' '
+srclines="$([ -z "$M" ] || [ "${#spaths[@]}" -gt 0 ] && g diff --numstat --no-renames "${DIFFR[@]}" ${spaths[@]+-- "${spaths[@]}"} | awk -F '\t' '
   $3 ~ /^(test|tests|demo\/test)\// || $3 ~ /\.(test|spec)\./ || $3 ~ /\/__tests__\// { next }
   $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"
 hit() { { printf '%s\n' "$names" | lc | grep -E "$1" | sed -n 1p; printf '%s\n' "$title" | lc | grep -qE "$1" && echo "the title" || true; } | sed -n 1p; }
@@ -325,7 +350,7 @@ acs="$(awk '/^## /{p=($0 ~ /^## Acceptance criteria/); next}
   p && match($0, /^[[:space:]]*- \[[ xX]\][[:space:]]+AC[0-9]+[a-z]?/) { s = substr($0, RSTART, RLENGTH); sub(/.*[[:space:]]/, "", s); print s }' "$card")"
 # The card's own evidence: a test this card's commits added or changed, or one whose name holds the
 # card's short id ("p6-f02-18" of "p6-f02-18-author-name"); if any names that id, only those.
-mine="$(g rev-list "$base..HEAD")"
+mine="$(g rev-list "${OWN[@]}")"
 cid="$(printf '%s' "$id" | sed -E 's/^(p[0-9]+-f[0-9]+-[0-9]+[a-z]?)-.*/\1/')"
 evidence() { # evidence <AC id> -> "file:line<TAB>name" per test that names it
   local f
