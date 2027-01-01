@@ -4,7 +4,7 @@ title: "The writer keeps digits shown as the subject, inside “ ” or marked c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f12-03-writer-keeps-the-book-language]
 milestone: D
@@ -211,3 +211,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `0a32b42`: OK, all checks passed; the card's tests 28 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). head 0a32b42, CI https://github.com/kindimelokids/ebook-app/actions/runs/53210702100 Success, tier light
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; M1 M2 folded
