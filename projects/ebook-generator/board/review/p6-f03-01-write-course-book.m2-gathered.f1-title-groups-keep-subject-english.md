@@ -199,8 +199,26 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m2-gathered`
-- Round 2: pending — fresh
+- Round 1: PASS (fresh `reviewer-code`, 2027-01-02). Coordinator exception to rule 6 (2027-01-02): Medium 1 and Low 2 folded in as tests only; the reviewer's two coordinator notes go to the follow-up `p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english.m1-vote-and-phrase-headings`.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/checks.ts:36 (`withoutByline`, the `–` en dash in `[—–]`) vs test/writer.test.ts:1363, :1503, :1574 | Part of the new byline rule has no test. A mutant that drops the en dash from the byline pattern (`[—–]` to `[—]`) passes writer.test.ts 114/114. The tests only cover an em dash `—` and a spaced hyphen ` - `. | A back cover of three English testimonials signed with an en dash, `“This book changed the way I work…” – राम`, is refused at head. Under the mutant it is accepted and an English back cover ships, and no test fails. |
+| 2 | Low | checks.ts:36 (the byline is applied to text that is not a byline) | On the back cover, Hindi after the last dash is always treated as a byline, even when it is a description. A paragraph like that is then counted whole. A second mutant also survives: `\s-` to `-`, so an unspaced hyphen starts a byline. | `“Good morning” — सुप्रभात` ×3, or `“Excel Made Easy” — गाइड` ×3, is refused as a back cover but accepted as a title. Realistic back covers pass: longer Hindi after the dash, or dash paragraphs in the minority. |
+
+Notes:
+- The round 2 High is fixed: the reproduction's answers and many untested spoken-English heading forms are accepted in 1 call.
+- For the coordinator: a section-headings group made only of quoted English phrases (`“Good morning” / “Good afternoon” / “Good night”`) is still refused, as on base and as AC2 requires; in a spoken-English book that chapter is asked 3 times and throws.
+- The group vote matches the decision text but lets through more than one English heading in groups of 4 or more (3 of 6 English accepted, against f12 AC14; base refused it).
+- Bylines on the back cover only, and vowel signs in title groups only, are reasonable; English titles without quotes are still refused.
+- English titles with one Hindi word and quotes are accepted, as on base; the decision accepts this.
+- M2 (AC4) is killed by :1581. Own mutants: 7 killed, 2 equivalent, 3 survived (findings 1-2 and a pre-existing fallback).
+- writer 114/114, writer-language 23/23, writer-case 66/66, writer-how-to 40/40, writer-picture 43/43, book-schema-2 16/16; tsc clean; head tests fail 9 against 4676941.
+- chain.sh --check-base and --may-merge exit 0.
+````
 
 ## Handoff log
 
