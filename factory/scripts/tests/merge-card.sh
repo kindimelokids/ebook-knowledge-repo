@@ -1015,6 +1015,22 @@ for round in 1 2 3; do
   touch "$TMP/go-on"; wait "$PA" "$PB" 2>/dev/null || true
   check "  the survivor merged; the lock is gone"           bash -c '[ ! -e "$1" ] && [ "$(git --git-dir="$2" cat-file -e master:c1.txt 2>&1; echo $?)" = 0 ]' _ "$M.lock" "$ORIGIN"
 done
+# round 1 M2: another run takes over the stale lock after this one read it: this run must not remove the new lock
+mkapp; mksuite 0; ( exit 0 ) & DEAD=$!; wait "$DEAD"; sleep 300 & SL=$!
+mkdir -p "$M.lock"; echo "$DEAD" > "$M.lock/pid"; echo "$SL" > "$TMP/take-race"
+printf '#!/bin/sh\nlast=""; for a; do last="$a"; done\nif [ -f "%s/take-race" ] && [ "$last" = "%s" ]; then cat "%s/take-race" > "%s/pid"; fi\nexec /bin/mkdir "$@"\n' "$TMP" "$M.lock.take" "$TMP" "$M.lock" > "$TMP/fakebin/mkdir"
+chmod +x "$TMP/fakebin/mkdir"
+check "m2.m1 M2 a run took the lock over meanwhile: exit 1, already running" code 1 c1 --suite "$SUITE"
+check "  it names that run"                                  says "already running (pid $SL)"
+check "  and its lock is still there"                        test "$(cat "$M.lock/pid" 2>/dev/null)" = "$SL"
+kill "$SL" 2>/dev/null; wait 2>/dev/null; rm -f "$TMP/take-race" "$TMP/fakebin/mkdir" "$M.lock/pid"; rmdir "$M.lock" 2>/dev/null
+# round 1 M2: another run is taking over right now (its guard directory is there): this run stops and leaves the lock
+mkapp; mksuite 0; ( exit 0 ) & DEAD=$!; wait "$DEAD"
+mkdir -p "$M.lock" "$M.lock.take"; echo "$DEAD" > "$M.lock/pid"
+check "m2.m1 M2 a takeover in progress by another run: exit 1, nothing touched" code 1 c1 --suite "$SUITE"
+check "  it says so"                                         says "taking over a stale lock"
+check "  the lock and the guard are untouched"               test "$(cat "$M.lock/pid")" = "$DEAD" -a -d "$M.lock.take"
+rmdir "$M.lock.take"; rm -f "$M.lock/pid"; rmdir "$M.lock" "$(dirname "$M")" 2>/dev/null
 # round 1 L4: unlock removes the lock only if it holds this run's pid
 mkapp; mksuite 0
 printf '#!/usr/bin/env bash\nmkdir -p "$(dirname "%s")"; echo 1 > "%s/pid"\nexit 0\n' "$M" "$M.lock" > "$TMP/suite-steal.sh"; chmod +x "$TMP/suite-steal.sh"

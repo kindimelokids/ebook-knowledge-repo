@@ -76,7 +76,7 @@
 #
 # Exit codes
 #   0  merged and pushed, or already merged
-#   1  nothing done and nothing left behind: bad usage, no such card branch, no usable main,
+#   1  nothing done and nothing left behind: bad usage, a run of the same card already running (its pid is named), no such card branch, no usable main,
 #      an origin not on GitHub, a --ci run that is not a Success of the head or a head without
 #      main, the first fetch failed, the worktree could not be made (one that git made before it
 #      failed, by a hook, is removed again), or a directory is in the way (refused; it is left alone)
@@ -202,21 +202,45 @@ fi
 # A registered worktree whose directory is gone is forgotten. A directory that is there is
 # never reused: it may hold an old merge or edits that the suite would then test unseen.
 app_git worktree prune
-# The lock file $M.lock holds this run's PID while it runs: cleanup.sh leaves the worktree of a
-# running merge alone (a chain-tip merge runs with its card already in done/), and a second run of
-# the same card stops here. A lock whose PID is dead is stale: it protects nothing and is replaced.
+# The lock is a directory $M.lock holding a file "pid" with this run's PID while it runs: cleanup.sh
+# leaves the worktree of a running merge alone (a chain-tip merge runs with its card already in done/),
+# and a second run of the same card stops here. mkdir is atomic, and the pid file appears whole (written
+# aside, then renamed). A lock whose PID is dead is stale and is taken over, one taker at a time (the
+# directory $M.lock.take); a lock with no pid file yet is a run that has just made it: wait 2 s for it.
 LOCK="$M.lock"; HAVE_LOCK=0
-unlock() { [ "$HAVE_LOCK" -eq 0 ] || rm -f "$LOCK"; HAVE_LOCK=0; }
+unlock() { # only a lock that holds this run's PID
+  [ "$HAVE_LOCK" -eq 1 ] || return 0
+  HAVE_LOCK=0
+  [ "$(cat "$LOCK/pid" 2>/dev/null || true)" = "$$" ] || return 0
+  rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
+}
+take_lock() {
+  local tries=0 other n now
+  while :; do
+    if mkdir "$LOCK" 2>/dev/null; then
+      echo "$$" > "$LOCK/pid.$$" && mv -f "$LOCK/pid.$$" "$LOCK/pid" || die "cannot write the lock $LOCK/pid"
+      HAVE_LOCK=1; return 0
+    fi
+    other=""; n=0
+    while [ -z "$other" ] && [ "$n" -lt 20 ]; do
+      other="$(cat "$LOCK/pid" 2>/dev/null || true)"
+      [ -n "$other" ] || { /bin/sleep 0.1; n=$((n+1)); }
+    done
+    if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+      die "merge-card.sh $ID is already running (pid $other): its worktree is $M; nothing touched. Wait for it to end."
+    fi
+    tries=$((tries+1))
+    [ "$tries" -le 5 ] || die "cannot take the lock $LOCK; nothing touched. Run this again."
+    mkdir "$LOCK.take" 2>/dev/null || die "another merge-card.sh $ID is taking over a stale lock just now; nothing touched. Run this again."
+    now="$(cat "$LOCK/pid" 2>/dev/null || true)"
+    if [ "$now" = "$other" ]; then            # still the stale one: a run that took over meanwhile has its own pid
+      rm -f "$LOCK/pid" "$LOCK"/pid.*; rmdir "$LOCK" 2>/dev/null || true
+    fi
+    rmdir "$LOCK.take" 2>/dev/null || true
+  done
+}
 mkdir -p "$(dirname "$M")"
-if ! ( set -C; echo "$$" > "$LOCK" ) 2>/dev/null; then
-  other="$(cat "$LOCK" 2>/dev/null || true)"
-  if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
-    die "merge-card.sh $ID is already running (pid $other): its worktree is $M; nothing touched. Wait for it to end."
-  fi
-  rm -f "$LOCK"
-  ( set -C; echo "$$" > "$LOCK" ) 2>/dev/null || die "cannot take the lock $LOCK: another merge-card.sh $ID started just now; nothing touched."
-fi
-HAVE_LOCK=1
+take_lock
 # mkdir is the claim on $M: it fails if the directory is there, so this run never removes one it did not make.
 if ! mkdir "$M" 2>/dev/null; then
   unlock

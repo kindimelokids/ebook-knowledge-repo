@@ -74,11 +74,11 @@ while IFS= read -r line; do
   dirty=""; [ -n "$(git -C "$d" status --porcelain --untracked-files=all 2>/dev/null)" ] && dirty=" (DIRTY)"
   case "$col" in
     done|none)
-      # merge-card.sh keeps <worktree>.lock with its PID while it runs: a live merge of a done card
+      # merge-card.sh keeps <worktree>.lock/pid with its PID while it runs: a live merge of a done card
       # (a chain-tip merge) is no orphan. A lock whose PID is dead protects nothing.
       lockpid=""
       if is_merge_wt "$d"; then
-        lockpid="$(cat "$d.lock" 2>/dev/null || true)"
+        lockpid="$(cat "$d.lock/pid" 2>/dev/null || true)"
         if [ -n "$lockpid" ] && kill -0 "$lockpid" 2>/dev/null; then
           say "  live merge: $d — merge-card.sh (pid $lockpid) is running; left alone"
           n=$((n+1)); continue
@@ -92,7 +92,7 @@ while IFS= read -r line; do
         1)                                            # worktree.sh looks for WT_ROOT/<id>, not here
           if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
             app_git worktree remove "$d" || warn "  could not remove $d"
-            rm -f "$d.lock"
+            rm -f "$d.lock/pid"; rmdir "$d.lock" 2>/dev/null || true
             rmdir "$(dirname "$d")" 2>/dev/null || true
           elif [ -n "$dirty" ]; then
             warn "  refusing to remove a dirty worktree: $d"
@@ -122,6 +122,7 @@ elif [ -z "$ONLY_CARD" ]; then
     [ -d "$d" ] && [ ! -L "$d" ] || continue       # the link is worktree.sh's
     if [ "$d" = "$WT_ROOT/merge" ]; then           # merge-card.sh's: a stray is a directory in it that git does not know
       for c in "$d"/*; do
+        case "$c" in *.lock) continue ;; esac     # merge-card.sh's lock directory, not a worktree
         [ -d "$c" ] && ! grep -qxF -- "$c" <<<"$by_name" || continue
         say "  stray: $c — in merge/, but git knows no worktree there; look at it by hand"
         n=$((n+1)); findings=$((findings+1))
