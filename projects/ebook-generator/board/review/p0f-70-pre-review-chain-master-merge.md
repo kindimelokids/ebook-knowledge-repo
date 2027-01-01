@@ -162,3 +162,16 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to in-progress/. 
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| f1-merge-result-vs-clean-merge | `p0f-70-pre-review-chain-master-merge.f1-f1-merge-result-vs-clean-merge` |
+
+See standards/review-loop.md#the-split.
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
