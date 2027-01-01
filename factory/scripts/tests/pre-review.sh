@@ -1061,10 +1061,11 @@ run "$A" pre-review pc-root2.f1-fix "$W" || true
 check "p0f-70 r2 H1 a conflict resolved by hand is the card's: (a) flags it" says "FAIL (a) src/other/c.ts"
 check "p0f-70 r2 H1 ... and the file master merged cleanly is not"   silent "src/other/n.ts"
 from_tip2 p70-octopus
-git -C "$W" checkout -q -f -B p70-other origin/card/pc-root2 && git -C "$W" clean -qfd
+git -C "$W" checkout -q -f -B p70-other "$OLDM" && git -C "$W" clean -qfd
 put test/mod/oct.test.ts 'it("oct", () => {});'; commit "other: a test"
 git -C "$W" checkout -q -f p70-octopus
 git -C "$W" merge -q --no-edit p70-other "$M_N" || abort "octopus"
+check "p0f-70 r2 H1 the fixture is a real octopus: the merge has three parents" test "$(git -C "$W" rev-list --parents -n 1 HEAD | wc -w)" -eq 4
 run "$A" pre-review pc-root2.f1-fix "$W" || true
 check "p0f-70 r2 H1 an octopus with master not second pins no master file" silent "FAIL (a)"
 check "p0f-70 r2 H1 ... and it names no master file"                 silent "src/other/n.ts"
