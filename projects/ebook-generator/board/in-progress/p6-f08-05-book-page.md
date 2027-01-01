@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit]
+modules: [ebook-app/src/app/library, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit, ebook-app/test/library-book-page.test.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f08-04-download-a-version, p6-languages-catalogue-per-feature]
 milestone: B
 repo: ebook-app
@@ -80,7 +80,126 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 3 items fixed: a surviving mutant (M2, the disclaimer
+      read only for a passed record) got a test and the code now tells a disclaimer page whenever the record names one; a test pinned
+      `202 {remaking}` as "no link", which `p6-f08-07` must change (the assertion is gone); a test asserted the tick names no kind, which
+      its own words do ("medical, legal or financial": now it checks the tick is not told as the judge's finding, and the reverse).
+
+Full suite: CI on `25d528e` (this head), Success: https://github.com/kindimelokids/ebook-app/actions/runs/53203285868 (tsc, `npm test`
+with `test/rendered-words.test.ts` reading the new route in Hindi at both widths, the build). `f27cd1d`'s run also Success:
+https://github.com/kindimelokids/ebook-app/actions/runs/53201424736.
+
+**Not done, for the coordinator: `endedAt` of an ended order** (handoff log, 2027-01-02): `orders.listFor` still answers `endedAt: null` for
+every order. The end time is `generation`'s (`generation_jobs.finished_at`), which `generation.status` does not answer, and `generation` is
+not in this card's modules (it is held by a card in review). AC4 is met but for that value.
+
+<!-- self-review: begin. Written once by pre-review.sh --write from factory/standards/review-lessons.md -->
+Self-review (`factory/standards/review-lessons.md`): tick each class once checked, or say on its line why it cannot apply.
+- [x] 1. A change to the code leaves its tests green (a mutant survives): For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) (18 mutants, below: all killed; M2 survived the first run and got a test)
+- [x] 2. A test does not assert what its name says: Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome (names re-read: the tick test over-claimed, fixed; "newest first" checks the order of the blocks, "same not-found page" compares the two pages' text)
+- [x] 3. A shape, name or URL clashes with the module map, surface map or a later card: Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend (map rows `library` (`list`, `version`, `download`), `orders` (`listFor`, row 6 keys kept), surface rows `POST /api/library/download` and pages `/library/books/<bookId>` with `returnTo=<path>`; ACs of `p6-f08-06` (links each book here), `p6-f08-04.m1-retire-direct-route` (points My Library's download here), `p6-f08-07` (the `202 {remaking}` answer left unpinned), `p6-f11-05` (adds the refunded mark; `BookView` is extended, nothing pinned by strict equality but `bookOf`'s being-made case); `endedAt`: not filled, see above)
+- [x] 4. Figures measured on a stale base, not on today's master: Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card (no figure stated; base `ede3326`)
+- [x] 5. Layout checked by the text present, not by the page under real Typst: Render under real Typst and check positions, order and overflow marks; anything too big for its box is reported, never clipped silently (cannot apply: no layout or render; the page's 360 px width is measured in Chrome)
+- [x] 6. Hindi or other non-Latin text set wrong: No letter-spacing on Devanagari, natural grammar, upright text; look at the rendered Hindi and Urdu, not only the Latin sample (Hindi read at 360 px in Chrome, no Latin word; no letter-spacing rule added; words reviewed for natural grammar)
+- [x] 7. Count everything the card names: List every item, word, field and case the card names, read the schema for each field before deciding what to measure, and check your output covers each one (each version's number, time, origin in four words, passed, disclaimer by tick and by judge with kinds, one download; listFor's three states, owner-only, newest first)
+- [x] 8. Two texts disagree after the change: Search every file that states the rule or value you changed (grep its key words) and bring each one in line, or name it out of scope (the map's `orders` row says `p6-f08-05` completes `listFor` with `endedAt`: it does not, handed to the coordinator)
+- [x] 9. A fix covers one path and the class stays (half-fixed, or a fix that breaks something): After a fix, name the class of the defect and check every path that has it; re-run the tests the fix could break (the fixes re-ran the whole test file and conditionals.test.ts)
+- [x] 10. An AC is ticked but not met: For each ticked AC, read its exact words against the evidence row; tick only what the evidence proves (AC4's row says what is not met)
+- [x] 11. A claim the cited source does not support: Open each cited page and find the sentence that says it; otherwise tag the claim `UNVERIFIED` (cannot apply: no external claim)
+- [x] 12. A file outside the card's declared modules is changed: Before each commit, check the diff's paths against the card's `modules:` (`pre-review.sh` check a) (pre-review (a) PASS, after `modules:` gained `test/library-book-page.test.ts` and `test/rendered-words.test.ts`: handoff log)
+  Mutants, one line each: `- Mutant: <file:line> <change>, killed by <test file:line>`.
+- Mutant: src/app/library/book-page.ts:43 `record !== null && record.passed === true` → `record !== null`, killed by test/library-book-page.test.ts:166
+- Mutant (M2): src/app/library/book-page.ts:44 disclaimer read only when passed, survived the first run; killed at `71be528` by test/library-book-page.test.ts:166
+- Mutant: src/app/library/book-page.ts:27 the kinds' filter dropped, killed by test/library-book-page.test.ts:166
+- Mutant: src/app/library/book-page.ts:47 `find((o) => o.bookId === bookId)` → `find(() => true)`, killed by test/library-book-page.test.ts:194
+- Mutant: src/app/library/book-page.ts:39 `if (!book) return null` → an empty book, killed by test/library-book-page.test.ts:183, :512
+- Mutant: src/app/library/download.ts:20 the `/d/` check dropped, killed by test/library-book-page.test.ts:366
+- Mutant: src/app/library/download.ts:16 the 401 branch dropped, killed by test/library-book-page.test.ts:366
+- Mutant: src/app/library/download.ts:14 `format: 'screen'` → `'pdf'`, killed by test/library-book-page.test.ts:355, :459
+- Mutant: src/app/library/book-screen.tsx:88 `latest={i === 0}` → the oldest, killed by test/library-book-page.test.ts:266
+- Mutant: src/app/library/book-screen.tsx:87 versions drawn reversed, killed by test/library-book-page.test.ts:266
+- Mutant: src/app/library/book-screen.tsx:19 `=== 'tick'` → `!==`, killed by test/library-book-page.test.ts:295
+- Mutant: src/app/library/book-screen.tsx:42 `version.passed &&` dropped, killed by test/library-book-page.test.ts:295
+- Mutant: src/app/library/time.ts:11 `hourCycle: 'h23'` → `'h12'`, killed by test/library-book-page.test.ts:331, :314
+- Mutant: src/app/library/books/[bookId]/page.tsx:25 `if (!book) notFound()` dropped, killed by test/library-book-page.test.ts:512
+- Mutant: src/app/library/books/[bookId]/page.tsx:22 `returnTo` → `/library`, killed by test/library-book-page.test.ts:531
+- Mutant: src/app/library/download-button.tsx:18 the link not opened, killed by test/library-book-page.test.ts:459
+- Mutant: src/app/library/download-button.tsx:22 a refusal left idle (no words), killed by test/library-book-page.test.ts:498
+- Mutant: src/app/library/version-time.tsx:13 never the browser's zone, killed by test/library-book-page.test.ts:541 (both languages)
+<!-- self-review: end -->
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f08-05-book-page at `25d528e` (base `bcc49a8`), 2027-01-02: OK, all checks passed. Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/library.
+  The card's tests (`pre-review.sh --tests`): 46 file(s), 46 pass, 0 fail: `test/accounts.test.ts` pass, `test/agents-md-untouched.test.ts` pass, `test/conditionals.test.ts` pass, `test/content-policy-disclaimer.test.ts` pass, `test/content-policy-refused-topics.test.ts` pass, `test/content-policy.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/languages-catalogue.test.ts` pass, `test/languages.test.ts` pass, `test/layout-case.test.ts` pass, `test/layout-how-to.test.ts` pass, `test/layout.test.ts` pass, `test/library-being-made.test.ts` pass, `test/library-book-page.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library-link.test.ts` pass, `test/library.test.ts` pass, `test/order-form-app.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-form.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/render-case.test.ts` pass, `test/render-how-to.test.ts` pass, `test/render.test.ts` pass, `test/rendered-words.test.ts` pass, `test/server-helper.test.ts` pass, `test/start-up-database-app.test.ts` pass, `test/start-up-database.test.ts` pass, `test/startup-refusal.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/ui-kit.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `tests/f08-download/address.test.ts` pass, `tests/f08-download/invariants.test.ts` pass, `tests/f08-download/link.test.ts` pass, `tests/f08-download/who.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | p6-f08-01's suite unchanged, run by hand with tests/PENDING's header command: `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f08-download/**/*.test.ts'`: 24 tests, 24 pass, 0 fail; p6-f08-04's `test/library-link.test.ts`: 29 tests, 29 pass; p6-f03-15's `test/library-being-made.test.ts`: 25 tests, 25 pass (each file run alone at `25d528e`; none of them changed: `git diff ede3326 -- tests/f08-download test/library-link.test.ts test/library-being-made.test.ts` is empty). `test/rendered-words.test.ts`, which p6-f03-15 extended, gained only the new route's sample addresses (its own rule: every dynamic route needs them) and passes (pre-review (t), CI) | yes |
+  | AC2 | `test/library-book-page.test.ts:132` AC2: bookOf answers the owner's book with every version newest first, each with its number, origin and time as ISO 8601 UTC (pass, bf78b03); `test/library-book-page.test.ts:266` AC2 (${lang}): every version is listed newest first with its number, its time and its origin in words, each with one Download screen PDF (pass, bf78b03); `test/library-book-page.test.ts:288` AC2 (${lang}): no other format and no delete control is shown (pass, bf78b03); `test/library-book-page.test.ts:355` AC2: askForLink posts {versionId, format: screen} as JSON to /api/library/download and answers the link it gets (pass, bf78b03); `test/library-book-page.test.ts:366` AC2, AC4: askForLink answers sign-in on 401, and failed on 404, 400, a 200 with no link, a body that is not JSON, or a network error (pass, bf78b03); `test/library-book-page.test.ts:459` AC2: signed in, the book page lists both versions; Download screen PDF gets a link from POST /api/library/download and opens it (pass, bf78b03); `test/library-book-page.test.ts:498` AC2: a version whose file is gone gets no link: the page says the file could not be got, opens nothing, and the button asks again (pass, f16c7d2) | yes |
+  | AC3 | `test/library-book-page.test.ts:155` AC3: bookOf reads each version's record: passed, and a disclaimer page with why it was added and the kinds found (pass, bf78b03); `test/library-book-page.test.ts:166` AC3: a version with no record, or a record that did not pass, is not shown as passed; a disclaimer page the record names is told, one of another shape is not (pass, 71be528); `test/library-book-page.test.ts:295` AC3 (${lang}): each version shows Passed our quality checks, and a disclaimer page added and why: the user's tick, or the AI judge with the kinds found (pass, bf78b03) | yes |
+  | AC4 | `test/library-book-page.test.ts:183` AC4: bookOf answers null, alike, for another user's book and for an id no book has, and reads no version of it (pass, bf78b03); `test/library-book-page.test.ts:194` AC4: a book still being made has no version and is linked to the user's order that makes it, never to another user's (pass, bf78b03); `test/library-book-page.test.ts:206` AC4: orders.listFor answers the user's accepted orders newest first in each of B's states, never another user's or an open one (pass, bf78b03); `test/library-book-page.test.ts:320` AC4 (${lang}): a book still being made says so and links to its order's page; it offers no file (pass, bf78b03); `test/library-book-page.test.ts:366` AC2, AC4: askForLink answers sign-in on 401, and failed on 404, 400, a 200 with no link, a body that is not JSON, or a network error (pass, bf78b03); `test/library-book-page.test.ts:512` AC4: another user's book id shows the same not-found page as an unknown one, and none of the book (pass, bf78b03); `test/library-book-page.test.ts:531` AC4: a visitor opening a book's page is sent to sign in, returning to that page, and is shown nothing of it (pass, bf78b03) | yes, but for `endedAt` of an ended order (null; not this card's module: see above) |
+  | AC5 | `test/library-book-page.test.ts:314` AC5 (${lang}): the words are the catalogue's; a Hindi page holds no word in Latin letters (pass, bf78b03); `test/library-book-page.test.ts:331` AC5: a time is shown in the page's language, on a 24-hour clock, in the zone given (pass, bf78b03); `test/library-book-page.test.ts:541` AC5 (${lang}): at 360 px the book page has no sideways scroll; its words are the catalogue's and its times the browser's, in ${lang} (pass, bf78b03) | yes |
+
+  ```
+  pre-review p6-f08-05-book-page: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-30/p6-f08-05-book-page
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (bf78b03) precedes the first commit that touches src/ (f27cd1d)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  WARN (m) the card changes code (src/ or factory/scripts/) and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)
+  TESTS (t) 46 test file(s) are this card's: test/accounts.test.ts test/agents-md-untouched.test.ts test/conditionals.test.ts test/content-policy-disclaimer.test.ts test/content-policy-refused-topics.test.ts test/content-policy.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/languages-catalogue.test.ts test/languages.test.ts test/layout-case.test.ts test/layout-how-to.test.ts test/layout.test.ts test/library-being-made.test.ts test/library-book-page.test.ts test/library-download-local.test.ts test/library-link.test.ts test/library.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-form.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/render-case.test.ts test/render-how-to.test.ts test/render.test.ts test/rendered-words.test.ts test/server-helper.test.ts test/start-up-database-app.test.ts test/start-up-database.test.ts test/startup-refusal.test.ts test/tsx-modules.test.ts test/ui-kit.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f02-pay/billing-events.test.ts tests/f02-pay/billing-invariants.test.ts tests/f02-pay/billing-pay.test.ts tests/f02-pay/jobs.test.ts tests/f02-pay/orders-pay.test.ts tests/f02-pay/worker-kill.test.ts tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f09-refund/alerts.test.ts tests/f09-refund/answers.test.ts tests/f09-refund/capture-nudge-past-mark.test.ts tests/f09-refund/capture-nudge.test.ts tests/f09-refund/close-race.test.ts tests/f09-refund/decide.test.ts tests/f09-refund/invariants.test.ts tests/f09-refund/issue.test.ts tests/f09-refund/owner.test.ts tests/f09-refund/startup.test.ts tests/f09-refund/sweep-and-stop.test.ts
+  PASS (t) test/accounts.test.ts
+  PASS (t) test/agents-md-untouched.test.ts
+  PASS (t) test/conditionals.test.ts
+  PASS (t) test/content-policy-disclaimer.test.ts
+  PASS (t) test/content-policy-refused-topics.test.ts
+  PASS (t) test/content-policy.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/languages-catalogue.test.ts
+  PASS (t) test/languages.test.ts
+  PASS (t) test/layout-case.test.ts
+  PASS (t) test/layout-how-to.test.ts
+  PASS (t) test/layout.test.ts
+  PASS (t) test/library-being-made.test.ts
+  PASS (t) test/library-book-page.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library-link.test.ts
+  PASS (t) test/library.test.ts
+  PASS (t) test/order-form-app.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-form.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-order-words.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/render-case.test.ts
+  PASS (t) test/render-how-to.test.ts
+  PASS (t) test/render.test.ts
+  PASS (t) test/rendered-words.test.ts
+  PASS (t) test/server-helper.test.ts
+  PASS (t) test/start-up-database-app.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/startup-refusal.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/ui-kit.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) tests/f08-download/address.test.ts
+  PASS (t) tests/f08-download/invariants.test.ts
+  PASS (t) tests/f08-download/link.test.ts
+  PASS (t) tests/f08-download/who.test.ts
+  REVIEW full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/library
+  OK pre-review p6-f08-05-book-page: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -96,3 +215,6 @@ Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `.f1-f03-15-waits-on-failed-order` round 1, High 1; coordinator decision, owner-delegated 2026-12-30: recommended option): AC4's `refunded-by-admin` clause (a state only E's `p6-f11-05` makes) moved to `p6-f11-05` AC2; AC4 now tests `listFor`, which this card builds with B's states only (M2: one builder, this card; `p6-f02-11` reads it). Goal, the A12 loading row and Out of scope follow. No E order state is built in B. depends_on unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-cf9b085a (planner, `p5-a22-remodule-screens` AC3, AC5, AC6; ADR 0011 and ADR 0013 accepted): modules: `src/app`, `languages` → `src/app/library`; `catalogue/f08`. depends_on: + `p6-languages-catalogue-per-feature`. Why gains the entry behind each edge. No criterion changed.
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `25d528e`: OK, all checks passed; the card's tests 46 pass, 0 fail; review tier full (effort xhigh).
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): built on app master `ede3326`, branch `card/p6-f08-05-book-page`, head `25d528e`; tests first in `bf78b03` (failing: the page's modules missing), `f16c7d2`, `71be528`; code in `f27cd1d`, `5c980de`. What it adds: `/library/books/[bookId]` (`src/app/library/books/[bookId]/page.tsx`): a visitor `redirect` to `/sign-in?returnTo=/library/books/<id>` (Next answers 307, as `/library` and `/link-refused` do; the test accepts any redirect, as p6-f03-15's), another user's book and an unknown id `notFound()` alike; `bookOf` (`src/app/library/book-page.ts`) reads only `library.list(userId)`, `library.version` of that user's versions and `orders.listFor(userId)`: no `library` or `orders` code changed. Each version: number, origin in words (D5), its time in the page's language (`time.ts`; drawn in UTC on the server, in the browser's zone once hydrated: `version-time.tsx`), "Passed our quality checks" when the record says `passed: true`, the disclaimer page and why (tick, or the AI judge with its kinds), and one "Download screen PDF" (`download-button.tsx`, `download.ts`: `POST /api/library/download`, then `location.assign('/d/<token>')`; 401 to sign in; anything else says the file could not be got). Words in `catalogue/f08` (en, hi); conditionals listed in `src/app/library/conditionals.known.ts`. `modules:` gained `test/library-book-page.test.ts` (new) and `test/rendered-words.test.ts` (the new dynamic route's sample addresses, which that test requires); neither is held by another card.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer), **scope discovery, not done: `orders.listFor`'s `endedAt` for an ended order.** The brief asked to fill it as ISO 8601 UTC. Its only true source is `generation_jobs.finished_at`, written by `generation` (`src/modules/generation/job.ts` `markSucceeded`, `end`); `generation.status` (`JobStatus`) does not answer it, and the plan's way, `JobSucceeded`/`JobEnded` with `at` (f03 plan rows, C's `p6-f03-12`), is not built. Nothing in this card's modules holds it: a version's `createdAt` is stamped when the attempt starts (`generation/attempt.ts:107`), minutes before the end, and a failed order has no version; an end time `orders` stamped when it first sees the job ended would be a wrong time. `src/modules/generation` is not in `modules:` and is held by `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words` (review/), so it was not edited (implementer.md §Scope discipline). `endedAt` stays `null` for every order, as on master, so the tests p6-f03-15 wrote pass unchanged and no later card is pinned. Options for the coordinator: (a) recommended: a follow-up card on `generation` + `orders` after that review card merges (`status` answers `endedAt`, `finished_at` as ISO 8601 UTC; `listFor` and `order` pass it; a test for a delivered and a failed order), and this card goes to review with the gap named; (b) re-cut this card with `generation` added (it waits for the holder). The card is left in `in-progress/`, Pre-flight filled, not released: the choice is the coordinator's. The map's `orders` row ("`p6-f08-05` completes it") needs the same correction whichever is chosen.
