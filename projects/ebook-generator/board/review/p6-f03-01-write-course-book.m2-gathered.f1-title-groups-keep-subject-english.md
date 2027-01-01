@@ -223,6 +223,8 @@ Notes:
 - chain.sh --check-base and --may-merge exit 0.
 ````
 
+- Closure: Passed (round 1 `VERDICT: PASS`, one Medium, one Low), 2027-01-02. Medium 1 and Low 2 were folded on the card as tests only (`8063b13`), a coordinator exception to rule 6. The reviewer's two coordinator notes were filed as `todo/p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english.m1-vote-and-phrase-headings.md`. This is the chain's last card: `--may-merge` exit 0, and `merge-base --is-ancestor` against `--tip` (`origin/card/p6-f03-01-write-course-book.m2-gathered`) succeeded. It merged the chain (rule 3) with `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `1360e01` on the app's master; attempt 1 of 4, one lost race, re-merged. The branch head is `3fb32dd`, with origin/master `bcc49a8` merged in (head CI https://github.com/kindimelokids/ebook-app/actions/runs/53205768917, Success). Merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/53208552592, Success. coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53208552592.
+
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: created by split.sh from p6-f03-01-write-course-book.m2-gathered round 2 (depth 1).
@@ -230,3 +232,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `af135e5`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: built test-first from the chain's tip `4676941`; head `af135e5`, CI Success (run 53202078881); `chain.sh --check-base` exit 0. Released to review/. The review tier is light (effort medium), per pre-review.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: merged the chain as `1360e01` (merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53208552592, Success). Parent `card/p6-f03-01-write-course-book.m2-gathered` (`4676941`) is in master.
