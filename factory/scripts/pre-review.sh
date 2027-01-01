@@ -17,6 +17,12 @@
 # Checks, on the diff <base>...HEAD of the worktree. The base is the app's main branch, or on a
 # split-code chain card the chain's tip, as `chain.sh --tip <card-id>` names it, so the parent's
 # commits are not read as this card's (a chain whose tip chain.sh cannot name: exit 2).
+# A chain card whose branch merged origin/master after that tip (the start brief's way to update a branch):
+# the merge's side (every commit reachable from the last main commit the branch holds) is left out of (a),
+# (b), (c), (d), the review tier, the card's tests and the AC evidence: only a file one of the card's own
+# commits touched is read, (c) walks only its own commits, and a NOTE line says it. A card in no chain, and
+# a chain card that never merged master, are read as before. (Hunks master made in a file the card also
+# changed are still read as the card's.)
 #   (a) every changed file lies under one of the card's `modules:` (module_overlap's rule; a
 #       module written "ebook-app/<path>" is read as "<path>"); a package-lock.json is under
 #       the module that declares the package.json of its own directory
