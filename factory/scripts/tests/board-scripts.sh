@@ -232,12 +232,12 @@ for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; 
 SPECS="$SEED/kitest"; mkdir -p "$SPECS"
 printf '# Known issues\n\n- fold-1 and fold-2: a thing.\n- (fold-3.) another.\n- fold-code, fold-claimed, fold-review, fold-x10\n' > "$SPECS/known-issues-t.md"
 printf '# Notes\n\nfold-1 fold-2 fold-nl\n' > "$SPECS/notes-t.md"
-for c in fold-1 fold-2 fold-3 fold-nl fold-x1 fold-x10; do make_card todo "$c" </dev/null; done
+for c in fold-1 fold-2 fold-3 fold-nl fold-x1 fold-x10; do make_card todo "$c" phase=2 </dev/null; done
 make_card todo fold-code repo=ebook-app </dev/null
-make_card todo fold-claimed </dev/null
+make_card todo fold-claimed phase=2 </dev/null
 # p0f-56 round 1, High 1: a claim that lands between the fold's sync and its push.
 for c in rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3; do
-  case "$c" in rb-*) i=0; while [ $i -lt 60 ]; do echo "Line $i of a real card body."; i=$((i+1)); done ;; *) echo "short" ;; esac | make_card todo "$c"
+  case "$c" in rb-*) i=0; while [ $i -lt 60 ]; do echo "Line $i of a real card body."; i=$((i+1)); done ;; *) echo "short" ;; esac | make_card todo "$c" phase=2
 done
 printf -- '- rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3\n' >> "$SPECS/known-issues-t.md"
 make_card review fold-review claimed_by=me "claimed_at=$NOW" </dev/null
