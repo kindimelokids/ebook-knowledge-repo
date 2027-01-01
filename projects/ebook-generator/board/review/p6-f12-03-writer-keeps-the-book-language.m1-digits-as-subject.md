@@ -4,7 +4,7 @@ title: "The writer keeps digits shown as the subject, inside “ ” or marked c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f12-03-writer-keeps-the-book-language]
 milestone: D
@@ -15,6 +15,8 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2027-01-02T04:05:59+0530
 branch: card/p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject — The writer keeps digits shown as the subject, inside “ ” or marked code, as written
@@ -176,3 +178,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: decision recorded as directed: digits inside “ ” (U+201C … U+201D) or inside ⟦ ⟧ marked code are the subject and stay as written; every other digit `\p{Nd}` outside 0-9 becomes 0-9. Owner-delegated 2027-01-02: recommended option, reversible, listed for the owner's gate (`specs/features/known-issues-f12.md` §p6-f12-03 round 1, finding 1).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `0a32b42`: OK, all checks passed; the card's tests 28 pass, 0 fail; review tier light (effort medium).
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). head 0a32b42, CI https://github.com/kindimelokids/ebook-app/actions/runs/53210702100 Success, tier light
