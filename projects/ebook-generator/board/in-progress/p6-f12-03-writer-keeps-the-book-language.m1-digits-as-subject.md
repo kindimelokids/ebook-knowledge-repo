@@ -4,7 +4,7 @@ title: "The writer keeps digits shown as the subject, inside “ ” or marked c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f12-03-writer-keeps-the-book-language]
 milestone: D
@@ -12,6 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review of p6-f12-03-writer-keeps-the-book-language round 1, 2027-01-02 (finding 1)
 created: 2027-01-02
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2027-01-02T04:05:59+0530
+branch: card/p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject
 ---
 
 # p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject — The writer keeps digits shown as the subject, inside “ ” or marked code, as written
@@ -79,3 +82,4 @@ Round 1 verdict of `p6-f12-03-writer-keeps-the-book-language` (PASS, in its §Re
 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: filed from `p6-f12-03-writer-keeps-the-book-language` round 1 (PASS) under `review-loop.md` §Follow-up cards, as the coordinator directed. Not claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: decision recorded as directed: digits inside “ ” (U+201C … U+201D) or inside ⟦ ⟧ marked code are the subject and stay as written; every other digit `\p{Nd}` outside 0-9 becomes 0-9. Owner-delegated 2027-01-02: recommended option, reversible, listed for the owner's gate (`specs/features/known-issues-f12.md` §p6-f12-03 round 1, finding 1).
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: claimed.
