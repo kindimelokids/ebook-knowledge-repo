@@ -935,4 +935,55 @@ mkapp
 check "m2 AC6 any other failing exit stays the card's: exit 5" code 5 c1 --suite 'exit 2'
 check "  and says to fix the card"                            says "fix card/c1"
 
+# --- p0f-64.m2.m1: a live merge of a done card; the double-run window; the exit 7 row ------------------
+# AC1: a merge that waits (its suite blocks), its card already in done/ (a chain-tip merge), cleanup meanwhile
+live_merge() { # live_merge <where>: start merge-card.sh c1 with a suite that waits for $TMP/go-on
+  rm -f "$TMP/go-on" "$TMP/ran"
+  { echo '#!/usr/bin/env bash'; echo "echo x >> '$TMP/ran'"
+    echo "n=0; while [ ! -e '$TMP/go-on' ] && [ \$n -lt 300 ]; do sleep 0.1; n=\$((n+1)); done"; echo "exit 0"; } > "$TMP/suite-wait.sh"
+  chmod +x "$TMP/suite-wait.sh"
+  ( cd "$DECOY" && exec "$MC" c1 --suite "$TMP/suite-wait.sh" ) >"$TMP/out-live" 2>&1 &
+  LIVEPID=$!
+  local n=0; while [ ! -e "$TMP/ran" ] && [ "$n" -lt 150 ]; do /bin/sleep 0.2; n=$((n+1)); done
+}
+wait_live() { touch "$TMP/go-on"; local got=0; wait "$LIVEPID" || got=$?; return $got; }
+mkapp; card_to in-progress done; live_merge
+cl --apply
+check "m2.m1 AC1 cleanup --apply leaves the worktree of a running merge"  test -d "$M"
+check "  and says that it is live"                           says "live merge: $M"
+check "  it is no finding"                                   equal "$(findings)" "$DBASE"
+cl --card c1 --apply
+check "m2.m1 AC1 --card c1 --apply leaves it too"            test -d "$M"
+check "  the merge ends 0 and the card is on origin"          wait_live
+check "  origin has the card"                                origin_has c1.txt
+check "  the worktree, its lock and merge/ are gone"          test ! -e "$M" -a ! -e "$M.lock" -a ! -e "$WTR/merge"
+# a stale lock (a dead pid) protects nothing
+mkapp; mksuite 1; go c1 --suite "$SUITE"; card_to in-progress done
+( exit 0 ) & DEAD=$!; wait "$DEAD"; echo "$DEAD" > "$M.lock"
+cl --apply
+check "m2.m1 AC1 a stale lock (dead pid) does not protect: the worktree is removed" test ! -e "$M"
+check "  and the stale lock goes with it"                    test ! -e "$M.lock"
+card_to done in-progress
+
+# AC2: a second closer's directory appears between the existence check and the mkdir
+mkapp; mksuite 0; rm -f "$TMP/mkdir-race"
+printf '#!/bin/sh\nlast=""; for a; do last="$a"; done\nif [ -f "%s/mkdir-race" ] && [ "$last" = "%s" ] && [ "$1" != -p ]; then /bin/mkdir -p "$last" && echo other > "$last/theirs"; fi\nexec /bin/mkdir "$@"\n' "$TMP" "$M" > "$TMP/fakebin/mkdir"
+chmod +x "$TMP/fakebin/mkdir"; : > "$TMP/mkdir-race"
+check "m2.m1 AC2 the directory was made by another closer: exit 1"   code 1 c1 --suite "$SUITE"
+check "  it says the directory exists"                       says "already exists"
+check "  the other closer's directory and file are untouched" test "$(cat "$M/theirs" 2>/dev/null)" = other
+check "  the suite never ran, nothing pushed"                bash -c '[ "$1" = "$2" ] && [ "$3" = 0 ]' _ "$ORIGIN0" "$(origin_master)" "$(runs)"
+rm -f "$TMP/mkdir-race" "$TMP/fakebin/mkdir"
+# a second closer of the same card, while the first runs: refused, and the first's worktree stays
+mkapp; mksuite 0; live_merge
+check "m2.m1 AC2 a second merge of the same card while one runs: exit 1" code 1 c1 --suite "$SUITE"
+check "  it names the running merge"                         says "already running"
+check "  the first one's worktree stays"                     test -d "$M" -a -e "$M.lock"
+check "  and the first one still merges: exit 0"             wait_live
+check "  the card is on origin"                              origin_has c1.txt
+
+# AC3: the exit 7 row of the rule 5 table
+SC="$A/factory/standards/split-code-cards.md"
+check "m2.m1 AC3 the exit 7 row names an interrupted install or suite (130, 143)" bash -c 'grep "^   | exit 7 |" "$1" | grep -q "130" && grep "^   | exit 7 |" "$1" | grep -q "143"' _ "$SC"
+
 finish
