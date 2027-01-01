@@ -4,7 +4,7 @@ title: "Review lessons: narrow classes 1 and 3 so the Doc column is not overstat
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/review-lessons.md]
 depends_on: []
 milestone: side
@@ -15,6 +15,8 @@ claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
 claimed_at: 2027-01-02T03:33:39+0530
 branch: 
 created: 2027-01-02
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-69-review-lessons-loop.m1-count-by-card-kind.m1-narrow-class-1-and-3 — Narrow classes 1 and 3
@@ -75,3 +77,4 @@ Commit ed6ad494. `any-tool.sh` 0 failures, `board-scripts.sh` 0 failures, `pre-r
 
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: filed from round 1 of its parent, on the coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). classes 1 and 3 narrowed, recounted, hand-checked
