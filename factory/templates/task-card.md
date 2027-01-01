@@ -71,7 +71,8 @@ never a whole-file dump of a file over 100 lines.
 |---|---|---|
 | AC1 | <file:line, or the command and its result> | <yes/no> |
 
-`release.sh <id> review` refuses without the ticked line; the reviewer checks the table, one row
+`release.sh <id> review` refuses without the ticked line, and also refuses a missing table or a
+missing `ACn` row (`| AC1 |`, `| AC1, AC2 |` and `` | `AC1` | `` each count); the reviewer checks the table, one row
 per AC. A review round is expensive and there are only two — see
 `standards/review-loop.md#pre-flight`. A code card: run
 `factory/scripts/pre-review.sh <id> <app-worktree> --write`. It runs the card's tests and writes

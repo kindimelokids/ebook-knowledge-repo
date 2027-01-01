@@ -349,14 +349,16 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   Walk the checklist in the reviewer agent file this card names, fix what it
   catches, then tick the card's Pre-flight item. See
   factory/standards/review-loop.md#pre-flight"
-  # The Pre-flight's AC-to-evidence table has a row for each of the card's ACn criteria.
+  # The Pre-flight's AC-to-evidence table has a row for each of the card's ACn criteria; a row's first cell
+  # may hold several ids (`AC1, AC2`), bold or backticked.
   # Only that the rows are there is checked; whether each is right stays the reviewer's.
   ac_ids="$(awk '/^## /{on=($0 ~ /^## Acceptance criteria/)} on' "$src" \
     | grep -oE '^[[:space:]]*-[[:space:]]*\[[ xX]\][[:space:]]*\**AC[0-9]+' | grep -oE 'AC[0-9]+$' || true)"
   pre_flight="$(awk '/^## /{on=($0 ~ /^## Pre-flight/)} on' "$src")"
   missing=""
   for ac in $ac_ids; do
-    printf '%s\n' "$pre_flight" | grep -qE "^[[:space:]]*\|[[:space:]]*\**$ac([^0-9]|\$)" || missing="$missing $ac"
+    printf '%s\n' "$pre_flight" | awk -F'|' '/^[[:space:]]*\|/{print $2}' \
+      | grep -qE "(^|[^A-Za-z0-9])$ac([^0-9]|\$)" || missing="$missing $ac"
   done
   [ -z "$missing" ] || die "card '$ID' has no AC-to-evidence table row for:$missing
   Under its Pre-flight, add a table with one row per acceptance criterion:
