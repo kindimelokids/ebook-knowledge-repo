@@ -4,7 +4,7 @@ title: "Every printed text of every Let's talk and play element, each worksheet 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts]
 depends_on: []
 repo: ebook-app
@@ -292,3 +292,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). 
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 PASS; both Lows folded as a coordinator exception to rule 6 (2027-01-02). L1: each blank row at least 10 mm high, English :476-477 and Hindi :604 (`blankHeights` :205); T1 fails both ("blank row 1 is 4.1 mm high"), `7170ef4`. L2: the comment's citation is now `:385-386`, and every test-line citation of the Pre-flight is moved to the head's lines. origin/master merged (`35f1ce7`, pushed); `render-picture` 18/18 alone under real Typst; `chain.sh --check-base` exits 0.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: CI Success at `35f1ce7` (https://github.com/kindimelokids/ebook-app/actions/runs/53205194785); `merge-card.sh` (FACTORY_MERGE_INSTALL='npm ci --offline', AI keys emptied, suite `render-picture`) merged the chain into master at `86be701`; the merge commit's full suite green on https://github.com/kindimelokids/ebook-app/actions/runs/53206903699. review-lessons.md class 2 Code count +1 (round 1's Lessons line). Closed: round 2 PASS; L1 L2 folded; chain merged.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 PASS; L1 L2 folded; chain merged
