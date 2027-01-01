@@ -72,7 +72,22 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`. 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+| AC | Evidence | Met |
+|----|----------|-----|
+| AC1 | `tests/merge-card.sh` "m2.m1 AC1": merge with a waiting suite and its card in done/; `cleanup.sh --apply` and `--card c1 --apply` leave the worktree and say `live merge:`; the merge ends 0 and origin has the card; a merge that stops drops its lock; a stale lock (dead PID) does not protect and goes with the worktree | yes |
+| AC2 | "m2.m1 AC2": a fake `mkdir` makes `$M` with a file first (the other closer): exit 1, "already exists", file untouched, suite never ran; a second merge of the same card while one runs: exit 1 "already running", the first keeps its worktree and merges 0 | yes |
+| AC3 | "m2.m1 AC3": the exit 7 row of `split-code-cards.md` names 130 and 143 | yes |
+| AC4 | `tests/merge-card.sh`: 467 ok, 0 failures; `tests/board-scripts.sh`: 1046 ok, 0 failures; each run to completion under /bin/bash 3.2, one at a time | yes |
+
+- Mutant: cleanup.sh live check replaced by `false`: killed by "AC1 cleanup --apply leaves the worktree of a running merge" (6 checks)
+- Mutant: cleanup.sh live check without `kill -0` (any lock protects): killed by "AC1 a stale lock (dead pid) does not protect"
+- Mutant: merge-card.sh `mkdir "$M"` claim replaced by `false`: killed by "AC2 the directory was made by another closer" (4 checks)
+- Mutant: merge-card.sh running-lock check replaced by `false`: killed by "AC2 ... it names the running merge" and "the first one's worktree stays"
+- Mutant: `unlock` dropped from the exit trap: killed by "AC1 a merge that stops keeps the worktree, and drops its lock" (added after it survived)
+- Mutant: `unlock` dropped from done_merged: killed by "AC1 the worktree, its lock and merge/ are gone"
+- Residual: a merge killed with SIGKILL leaves a stale lock; the next merge of the card replaces it and cleanup removes it with the worktree.
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 1 item fixed (a surviving mutant got its test).
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
 
