@@ -254,6 +254,7 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
+- Open split-code chain p6-f03-01-write-course-book.m2-gathered: chain.sh p6-f03-01-write-course-book.m2-gathered lists its cards. Off main until it merges; when chain.sh lists no open card, merge it first (split-code-cards.md rule 5).
 - Open split-code chain p6-f05-07-lay-out-picture-book: chain.sh p6-f05-07-lay-out-picture-book lists its cards. Off main until it merges; when chain.sh lists no open card, merge it first (split-code-cards.md rule 5).
 - **`tests/PENDING` (ebook-app) lists `tests/f02-quote` and `tests/f02-pay`**: the quote chain merged to master at `8e07e63` (2026-12-29, `p6-f02-pending-test-suites` AC4), the pay chain at `ebe800b` (2026-12-29), whose merge commit added the line `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`; that line has landed. `p6-f02-11` removes the pay line when it passes (`p6-f02-07` is its first implementer). The last implementer card of each suite removes its line.
 - **Gate prerequisite: ADR 0010 stays `proposed` until `p6-f02-adr-0010-pending-runner` passes.** The `test` script now reads `tests/PENDING` (`p6-f02-pending-test-suites`); Decisions 2 and 8 and E4 still describe the old glob command. The next gate that takes ADR 0010 waits for that card.
