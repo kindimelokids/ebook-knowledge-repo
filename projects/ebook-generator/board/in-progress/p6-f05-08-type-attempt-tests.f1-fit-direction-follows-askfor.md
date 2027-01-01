@@ -4,7 +4,7 @@ title: Fix surviving finding — the how-to fit's direction check fails f03-10's
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f05-08-type-attempt-tests
 depth: 1
 source: review of p6-f05-08-type-attempt-tests round 2, 2027-01-02
 created: 2027-01-02
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2027-01-02T05:12:43+0530
+branch: card/p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor
 ---
 
 # p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor — fix surviving finding: fit-direction-follows-askfor
@@ -94,3 +94,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-08-type-attempt-tests round 2 (depth 1).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
