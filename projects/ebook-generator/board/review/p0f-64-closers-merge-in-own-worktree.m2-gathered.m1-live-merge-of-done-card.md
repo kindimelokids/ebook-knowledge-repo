@@ -96,7 +96,28 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`. 
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2027-01-02 (reviewer-code)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/merge-card.sh:213-218 (stale-lock replacement), factory/scripts/tests/merge-card.sh:965-970 | The branch this card added, where a lock with a dead PID is replaced, has no test that fails without it. The only "stale lock" test (m2.m1 AC1) plants a dead PID and then runs `cleanup.sh`. No test plants a stale lock and then runs `merge-card.sh`. `grep '\.lock'` over the tests finds no such case. The card's Residual line says "the next merge of the card replaces it", and nothing checks that. | MUTANT SURVIVES. I replaced `kill -0 "$other" 2>/dev/null` with `true` (any non-empty lock counts as running). The full `tests/merge-card.sh` under /bin/bash 3.2 ended `0 failure(s)`. Effect of that mutant: after a SIGKILL or reboot, every later merge of that card exits 1 "already running (pid N)" until someone deletes the `.lock` by hand. The printed advice (`worktree remove --force`) does not delete the lock. This is the reviewer-code "missing test for the behaviour the card added" case, and the card's own rule is "a fix needs a check that fails without it". |
+| 2 | Medium | factory/scripts/merge-card.sh:211-218 | The stale-lock replacement is not atomic. A second run that read the stale PID runs `rm -f "$LOCK"` after a first run has already taken a new lock, and deletes the first run's lock. The loser then calls `unlock` on its own "already exists" path and deletes the lock file again. | Two merge-card.sh runs of the same card start at once on a stale lock. The `mkdir "$M"` claim still gives exactly one winner, but the winner runs with no lock file. Measured with a replica of the lock code: 24 of 25 rounds ended with no lock while a merge was running. `cleanup.sh --apply` can then remove the worktree of a chain-tip merge whose card is in done/, which is the AC1 failure. It needs a stale lock plus a simultaneous double start, and is recoverable by rerun. Second window: a run that reads the lock between its `set -C` create and the PID write sees an empty file, treats it as stale, and takes over. Fresh-lock races were fine: 8 rounds of 6 contenders gave one winner each, and the lock survived. |
+| 3 | Low | factory/scripts/merge-card.sh header (line ~82), factory/standards/split-code-cards.md:169 | The new exit 1 cause "already running" is named in neither the exit 1 header text nor the rule 5 exit 1 row. This is the same class as AC3. | A session reading the table after exit 1 "already running (pid N)" finds no matching cause. The message itself says to wait, so the harm is small. |
+| 4 | Low | factory/scripts/merge-card.sh:211-218 | The lock is a bare PID, so PID reuse after a crash or reboot makes a dead run look alive. `unlock` removes the file without checking it is this run's own. | A stale lock whose PID is reused by an unrelated process makes the next merge refuse "already running" and makes cleanup skip the worktree until that process ends. It clears itself. |
+
+Lessons: 1 → class 1
+
+Notes:
+- The lock is removed on every exit path except SIGKILL (the card's own residual); a signal before the trap leaves a harmless stale lock.
+- cleanup.sh spares live locks and removes dead or missing ones; no path loses a live merge's worktree except finding 2's window.
+- release.sh calls merge-card.sh as a child, so `$$` is the right PID.
+- noclobber on macOS /bin/bash 3.2.57 is atomic for fresh locks.
+- tests/merge-card.sh 467 ok, board-scripts.sh 1046 ok, 0 failures.
+- Tests committed before the implementation; the diff touches only the declared modules.
+````
 - Round 2: pending
 
 ## Handoff log
