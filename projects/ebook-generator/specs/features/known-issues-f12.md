@@ -10,6 +10,7 @@
 3. [Low](#low) — 2 entries; a wording, a trace
 4. [p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13](#p5-08-plan-f12-languages-round-1-findings-3-6-9-12-13) — `validator`, `writer`, `languages`, `layout`, `accounts`, `app`, `ui-kit`, `messaging`, `notifications`: Devanagari in English books, Urdu isolates, `setAppLanguage` while closing, keys built from a kind, user text judged, an unchecked deadline, the switcher's answer
 5. [p5-08-plan-f12-languages round 2, findings 1-7](#p5-08-plan-f12-languages-round-2-findings-1-7) — `validator`, `writer`, `tests`: straight single quotes not masked, an invariant still false, Risks 13 and 21 not sent to SIGN-OFF, one-letter Devanagari words, a full stop inside a span, quoted formulas and titles, Risk 15 overclaims
+6. [p6-f12-03 round 1, finding 1](#p6-f12-03-round-1-finding-1) — `writer`: AC9 and digits shown as the subject (decided 2027-01-02)
 
 ## How to use this list
 
@@ -182,3 +183,18 @@ cards 01, 02; 2 `tests`, `validator`: 01, 02; 3 none, the coordinator's SIGN-OFF
 | 5 | Low | plans/feature-12-languages.md:56 (steps 1-2) | A full stop or danda inside a masked span does not end a sentence, so a Hindi sentence ending in a quote joins the next sentence. | `उसने कहा “ठीक है।” This is a very important step.` passes in a Hindi book. So does `This is a very important step (यह महत्वपूर्ण है।)` (node). |
 | 6 | Low | plans/feature-12-languages.md:57 (writer rule b); p6-f12-03:49 (AC2) | Since the H1 fix, bare formulas and titles pass. The instruction to put "formulas, titles" inside “ ” now only changes how books look, and the model may read "titles" as chapter or section titles. | Every formula in a Hindi maths book is printed inside quotation marks, and chapter titles may come back quoted. No validator rule is broken. |
 | 7 | Low | plans/feature-12-languages.md:198 (Risk 15) | Risk 15 says formulas, units, acronyms and quoted code "never cause" a regeneration. Risk 21 itself records `pip install numpy pandas.` failing. | `import numpy as np.` and `SyntaxError: invalid syntax.` written as their own sentences also fail (node), so the cost argument claims more than the rule does. |
+
+## p6-f12-03 round 1, finding 1
+
+Source: review of `p6-f12-03-writer-keeps-the-book-language` round 1 (2027-01-02, `reviewer-code`, Opus 5.5 high, PASS), in that
+card's §Review. Copied word for word. About **AC9** (digits the AI writes become 0-9) and known-issues-f12 m4.
+Modules: `writer` (`module-map.md`; card `p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/digits.ts:11-29 (the rule itself is spec AC9 and f12 plan writer rule (c)) | Every `\p{Nd}` digit in every Text becomes 0-9. That includes digits shown as the subject, digits inside “ ” and digits inside marked code. The code does what the plan says. The gap is in AC9, which makes no exception for digits that are the subject. | I checked this on the fake. A Hindi counting book's paragraph `हिंदी अंक “१” को एक और “२” को दो पढ़ते हैं।` comes back as `“1” को एक … “2” को दो`. The MCQ "दो का हिंदी अंक कौन-सा है?" gets options `1,2,3,4`, so its answer is meaningless. Marked code `⟦int("४२")⟧` becomes `int("42")`, although the marking line says to write code exactly. So no Hindi or English book can ever show a Devanagari numeral. Only the owner can change this: it needs an AC9 or known-issues-f12 entry. |
+
+**Decision** (owner-delegated 2027-01-02: recommended option, reversible, listed for the owner's gate): under AC9, digits inside
+“ ” (U+201C … U+201D) or inside ⟦ ⟧ marked code are the subject and stay as written; every other digit `\p{Nd}` outside 0-9 that
+the AI writes becomes 0-9. Built by `p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject`; AC9's text is unchanged until
+the owner's gate reads this entry.

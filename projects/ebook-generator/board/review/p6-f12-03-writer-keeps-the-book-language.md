@@ -143,21 +143,29 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
   Locally only the card's files, `npx tsc --noEmit` (exit 0) and pre-review's 22 files.
 - Failing first: `6ee5c35` (tests only) run with the code stashed: 21 tests, 3 pass, 18 fail. The 3 that passed before the code
   are the byte-for-byte 0-9 answer, the unchanged profile and the English metering: guards that the rules change nothing they must not.
-- Self-review mutants (each applied to src alone, `test/writer-language.test.ts` run, src restored; all killed):
+- Self-review mutants (each applied to src alone, `test/writer-language.test.ts` run, src restored; all killed; round 1 L5: as lines):
+- Mutant: `src/modules/writer/prompts/shared.ts:21` `languageName(profile)` to `"English"`, killed by `test/writer-language.test.ts:94` (4 fail)
+- Mutant: `src/modules/writer/prompts/shared.ts:53` `SET_APART_LINES[profile.language.code]` to `SET_APART_LINES.hi`, killed by `test/writer-language.test.ts:104`, `:123` (8 fail)
+- Mutant: `src/modules/writer/prompts/shared.ts:53` the Hindi lines' spread dropped, killed by `test/writer-language.test.ts:123`, `:140` (5 fail)
+- Mutant: `src/modules/writer/index.ts:89` `asciiDigits(answer.json)` to `answer.json`, killed by `test/writer-language.test.ts:170`, `:203`, `:236`, `:280` (5 fail)
+- Mutant: `src/modules/writer/index.ts:89` digits turned only at `return` (after the checks), killed by `test/writer-language.test.ts:236` (1 fail)
+- Mutant: `src/modules/writer/digits.ts:18` `(code - first) % 10` to `code - first`, killed by `test/writer-language.test.ts:203` (1 fail)
+- Mutant: `src/modules/writer/digits.ts:11` `/gu` to `/u` (first digit only), killed by `test/writer-language.test.ts:170`, `:203`, `:236` (5 fail)
+- Mutant: `src/modules/writer/digits.ts:26` arrays returned unwalked, killed by `test/writer-language.test.ts:170`, `:184`, `:203` (4 fail)
+- Mutant: `src/modules/writer/digits.ts:27` objects returned unwalked, killed by `test/writer-language.test.ts:170` and the rest of AC3 (5 fail)
+- Mutant: `src/modules/writer/prompts/shared.ts:22` ", whatever language or script the topic is written in" dropped, killed by `test/writer-language.test.ts:94`, `:104` (8 fail)
+- Mutant: `src/modules/writer/prompts/shared.ts:34` ", never inside straight quotes \" or '" dropped, killed by `test/writer-language.test.ts:123` (4 fail)
+- Mutant: `src/modules/writer/index.ts:89` digits turned only when `spec.profile.language.code === "hi"` (round 1 Medium 3, reviewer's survivor (a)), killed by `test/writer-language.test.ts:217` (1 fail; added in `8e9de64`)
+- Mutant: `src/modules/writer/digits.ts:26` arrays inside arrays (table rows) left unwalked (round 1 Medium 3, reviewer's survivor (b)), killed by `test/writer-language.test.ts:225` (1 fail; added in `8e9de64`)
 
-  | # | Mutant | Killed by |
-  |---|---|---|
-  | M1 | `languageLine` names English whatever the book's code | AC1 Hindi tests (4 fail) |
-  | M2 | the Hindi lines added for every language | AC1 English and AC2 tests (8 fail) |
-  | M3 | the Hindi lines never added | AC2 (5 fail) |
-  | M4 | no digit step | AC3 chapter, all-digit-sets, case-title; AC4 hi (5 fail) |
-  | M5 | digits turned at return only, after the checks | AC3 "before the checks": "मामला १.१" accepted as a new case (1 fail) |
-  | M6 | digit value without `% 10` | AC3 every digit set (the mathematical digits run 50 in a row) (1 fail) |
-  | M7 | only the first digit of a Text turned (regex not global) | AC3 chapter, all sets, case title (5 fail) |
-  | M8 | arrays not walked | AC3 chapter, all sets, outline/back cover/story (4 fail) |
-  | M9 | objects not walked | AC3 (5 fail) |
-  | M10 | "whatever language or script the topic is written in" dropped | AC1 (8 fail) |
-  | M11 | "never inside straight quotes" dropped | AC2 (4 fail) |
+- Round 1 folds (coordinator exception to rule 6, 2027-01-02: Medium 3 and Low 5 fixed on this card after a PASS):
+
+  | Finding | Reproduced? | Change | Verified by |
+  |---|---|---|---|
+  | M3 | yes: both reviewer survivors passed all 21 tests at `4b48b70`'s parent `51f795d` | tests only, `8e9de64`: an English book's outline title `Class १० basics` comes back `Class 10 basics` (`test/writer-language.test.ts:217`); a worksheet table cell `१० मिनट` comes back `10 मिनट` (`:225`) | the two `- Mutant:` lines above marked round 1 Medium 3: each now fails 1 test; `test/writer-language.test.ts` 23/23 on `8e9de64` |
+  | L5 | yes: pre-review printed WARN (m) | the mutant table rewritten as `- Mutant:` lines | this Pre-flight |
+
+  Mediums 1, 2 and 4 are follow-up cards in `todo/` (`.m1-digits-as-subject`, `.m2-writer-check-quoted-english`, `.m3-own-titles-unquoted`).
 
 - Choices a reviewer should see: (1) the digit step sits in `ask`, right after `ai.complete` returns (past the schema check) and
   before the writer's own checks, so a retry, the kept best answer, outline titles, picture, photo and figure descriptions all get it;
@@ -173,7 +181,28 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (not payment, refund or deletion code: HANDOFF §Decisions 2026-12-28). Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/digits.ts:11-29 (the rule itself is spec AC9 and f12 plan writer rule (c)) | Every `\p{Nd}` digit in every Text becomes 0-9. That includes digits shown as the subject, digits inside “ ” and digits inside marked code. The code does what the plan says. The gap is in AC9, which makes no exception for digits that are the subject. | I checked this on the fake. A Hindi counting book's paragraph `हिंदी अंक “१” को एक और “२” को दो पढ़ते हैं।` comes back as `“1” को एक … “2” को दो`. The MCQ "दो का हिंदी अंक कौन-सा है?" gets options `1,2,3,4`, so its answer is meaningless. Marked code `⟦int("४२")⟧` becomes `int("42")`, although the marking line says to write code exactly. So no Hindi or English book can ever show a Devanagari numeral. Only the owner can change this: it needs an AC9 or known-issues-f12 entry. |
+| 2 | Medium | src/modules/writer/checks.ts:122-132, 85-93 (placedLetters, counted; existing code, not in this diff) | The new line tells a Hindi book to put taught English inside “ ”. The writer's own `languageProblem` refuses exactly that in MCQs and worksheets: it masks only ⟦ ⟧ there. It also counts a text that is entirely inside “ ” as a whole. The f12 plan never mentions the writer's own check, only p6-f12-02's. | I checked this on the fake. A Hindi spoken-English chapter with MCQ options `“How are you?”`, `“Good morning”` and so on is refused 3 times, then throws `invalid-answer` ("the extras.mcqs is not in Hindi"). Code written only in “ ” in MCQ options, with no ⟦ ⟧, fails the same way. Master already behaved like this before the card, so it is not a regression. But it means AC22a cannot be met for MCQs and worksheets. |
+| 3 | Medium | test/writer-language.test.ts (AC3 block) | Two of my mutants survive: (a) converting digits only when `language.code === 'hi'`; (b) not walking nested arrays, which are table rows. The code is correct today: I checked that an English book's title `Class १० basics` becomes `Class 10 basics` and a Hindi worksheet table cell `१० मिनट` becomes `10 मिनट`. But no test pins either path. In this module `unmarked` is already gated on `marksCode(profile)`, so a later refactor could easily gate the digit step the same way. | If someone gates `asciiDigits` by language or script, an English book on a Devanagari topic, such as "कक्षा १० गणित", ships `Class १०`, and every test stays green. |
+| 4 | Medium | src/modules/writer/prompts/shared.ts:34 | The line puts "titles of books, songs or programs" inside “ ”. It exempts only "the chapter, section and part titles you write". The book's own title, case titles and how-to step titles are not exempted (known-issues-f12 round 2, finding 6, is only partly covered). I have not tested this on a real model. | A Hindi outline could come back with title `“पायथन की शुरुआत”`. The cover would then print the quotes, since the assembled cover title is `outline.title`. No check catches it. |
+| 5 | Low | card Pre-flight | The self-review mutants are in a table, not in the `- Mutant: <file:line> …, killed by …` lines that review-lessons asks for. | `pre-review.sh` prints WARN (m) for this card. |
+
+Notes:
+- Full review at high effort; only writer and the declared test file changed; not a chain card.
+- writer-language 21/21 (3 pass, 18 fail on the test-only commit); the four earlier writer suites 245 pass unedited; tsc clean.
+- English prompt wording change pins nothing; “⟦code⟧” traced end to end with nothing marked twice.
+- All 770 \p{Nd} code points match Python's unicodedata.decimal; the order (after schema, before checks) is right.
+- origin/master 6053688 applies with no conflict.
+- Mutants: 9 run, 7 killed; survivors in finding 3.
+- For the owner: finding 1 is a spec decision. Finding 2 needs a planner to schedule the writer's check against AC22a.
+````
 
 ## Handoff log
 
@@ -186,3 +215,4 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `51f795d`: OK, all checks passed; the card's tests 22 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: implemented on `card/p6-f12-03-writer-keeps-the-book-language`, head `51f795d` (tests `6ee5c35` first, failing 18 of 21), base `b8a2bf0`; origin/master since at `6053688` touches only `generation`. CI Success: https://github.com/kindimelokids/ebook-app/actions/runs/53032585527. Pre-flight filled, 11 self-review mutants killed. No paid AI call; AI keys empty throughout. Released to review.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, CI Success on 51f795d
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS recorded; M3 (tests `8e9de64`) and L5 folded as the coordinator's exception to rule 6; M1, M2, M4 filed as `.m1-digits-as-subject` (with the owner-delegated decision, also in known-issues-f12 §p6-f12-03 round 1, finding 1), `.m2-writer-check-quoted-english`, `.m3-own-titles-unquoted`. origin/master merged into the branch (`4b48b70`).
