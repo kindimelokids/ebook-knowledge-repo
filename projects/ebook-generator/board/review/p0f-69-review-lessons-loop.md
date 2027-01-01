@@ -112,7 +112,43 @@ existing "implementer.md puts it before release.sh" check (the docs checks read 
 
 ## Review
 
-- Round 1: pending
+- Reviewer agent: `reviewer-code`
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/review-lessons.md:56-57 vs factory/agents/reviewer-code.md:36 | The two documents give different shapes for the Lessons line. review-lessons.md says the Notes name the class, with the example `Lessons: 1 High 2 → class 3`, which is garbled. reviewer-code.md defines a separate `Lessons:` line, with the example `Lessons: 1 → class 3; 2 → class 1`. | A reviewer following review-lessons.md writes `Lessons: 1 High 2 → class 3`. A closer then cannot tell which finding maps to which class, and the count is bumped wrongly or skipped. |
+| 2 | Medium | factory/standards/review-lessons.md:12-35 ("Count" column), :64-98 | The counts are keyword proxies over all done/ cards, product documents included. The class names describe code findings. In my spot-check of 12 matched rows, about 4 did not fit the class. Class 1 matched a spec row ("N6 ... cannot fail"). Class 6 matched a Tamil disclaimer wording row in a spec. Class 7 matched a research UNVERIFIED row, which belongs to class 11. The AC-not-met row matched class 12. The file admits that a count is "a size, not an exact tally". | The counts overstate classes 1, 6 and 7 and give a misleading priority order. The file says "a count is a size" and does not flag the mixing of document and code cards. |
+| 3 | Medium | factory/scripts/pre-review.sh:237, tests/pre-review.sh:860-888 | My mutant `^[[:space:]]*- Mutant:` changed to `Mutant:` in check (m) survives all p0f-69 tests. No test runs `--write` twice on a code card that has no mutant. With the mutant, the Self-review block's own text line "... `- Mutant: <file:line> ...`" counts as a mutant line, so after the first `--write` the warning never fires again. | A code card runs `--write` once (warns), then again after the fix commit. With the mutant, the second run prints no WARN (m) while no real mutant is listed. The correct script is not affected. This is a missing test, not a live defect. |
+| 4 | Low | factory/scripts/pre-review.sh:231-246 | WARN (m) only fires for a diff that touches `src/`. review-lessons.md:45 says a factory script card is also a "code card" that should list mutants. | A factory script card lists no mutants and gets no warning. The doc text is not wrong, but the warning does not back it. |
+| 5 | Low | factory/standards/review-loop.md, definition-of-done.md §Closing order | Nothing in the closer's own documents or in release.sh tells the closer to bump the counts. The instruction lives only in reviewer-code.md:37-39 and review-lessons.md §Keeping it current. The card's handoff log records the pointer from review-loop.md as deferred, because it is at 300 lines. | A closer who reads only definition-of-done.md never updates review-lessons.md, so the loop does not feed itself until a follow-up card adds the pointer. |
+
+Notes:
+- Counting search reproducible (460 rows on 699 done/ cards; differences only from new cards); ~4 of 12 spot-checked rows out of class (finding 2).
+- Write-once guard works; block lands inside the Pre-flight.
+- WARN (m) and (s) never raise fails.
+- No breakage: release.sh and lib.sh read only the VERDICT and Checked-against lines.
+- Docs within 300 lines; INDEX exact.
+- All factory/scripts/tests/*.sh pass under /bin/bash 3.2 (pending-rule needs FACTORY_APP_ROOT in a scratch copy).
+- Own mutants: 4 killed, 1 survived (finding 3).
+````
+
+- Folded by the implementer, as a coordinator exception to rule 6 (2027-01-01), test-first (self-tests `34597dc6`,
+  red on L4 and M1; fixes `e3b5a3ed`):
+  - **M1:** one Lessons-line shape, `Lessons: <finding #> → class <n>; ...`, in `review-lessons.md` §Keeping it current
+    and `reviewer-code.md` §Lessons line; the garbled `Lessons: 1 High 2 → class 3` is gone. Self-test `p0f-69 r1 M1`.
+  - **M3:** self-test `p0f-69 r1 M3`: a second `--write` on a code card with no mutant still says `WARN (m)`. The
+    reviewer's mutant (`^[[:space:]]*- Mutant:` to `Mutant:`) now fails it (1 failure, on a scratch copy).
+  - **L4:** `WARN (m)` also fires for a diff under `factory/scripts/` (`pre-review.sh` (m), header, review-lessons.md
+    §Self-run mutants). Self-tests `p0f-69 r1 L4` (a factory script warns; a factory document alone does not).
+  - **L5:** not folded: `definition-of-done.md` is at 300 lines (the limit) and outside this card's modules. Filed with
+    M2 in `p0f-69-review-lessons-loop.m1-count-by-card-kind`.
+- Follow-up: M2 and L5 → `todo/p0f-69-review-lessons-loop.m1-count-by-card-kind`.
+- Closure: Passed (round 1 `VERDICT: PASS`; M1, M3, L4 folded; 1 follow-up), 2027-01-01. Suites after the folds,
+  one at a time under /bin/bash 3.2: SUITES.
 
 ## Handoff log
 
@@ -126,3 +162,5 @@ existing "implementer.md puts it before release.sh" check (the docs checks read 
   `chain.sh --tip` call) are now `:98-104` / `:99-104`; `p0f-67-faster-card-cycle.m13-reach-docs-and-warn` shares
   three of this card's modules and edits the same header. The counts are keyword proxies, stated as such in the file.
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
+- 2027-01-01 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS recorded; M1, M3, L4 folded test-first; M2 and L5 filed as
+  `p0f-69-review-lessons-loop.m1-count-by-card-kind` (its modules add `definition-of-done.md`, which L5 needs).
