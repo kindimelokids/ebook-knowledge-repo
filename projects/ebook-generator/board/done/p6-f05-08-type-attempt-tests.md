@@ -4,7 +4,7 @@ title: "Failing tests: each type's pictures, the whole-page fit of case and pict
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
@@ -234,3 +234,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked. The verdict's one Low (`notEqual(target, lastAsked)` vs the LEAST_CHAPTER_WORDS re-ask) is folded into the fix card by the coordinator's direction; no Medium. Branch not merged: the chain merges when the fix card passes.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 split into 1 fix card(s)
