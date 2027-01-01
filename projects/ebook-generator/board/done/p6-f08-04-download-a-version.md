@@ -4,7 +4,7 @@ title: "Download a version's screen PDF through a 15-minute link; an expired lin
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/api/library, ebook-app/src/app/d, ebook-app/src/app/blob, ebook-app/src/app/link-refused, ebook-app/src/app/composition.ts, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit, ebook-app/test/library-link.test.ts, ebook-app/tests/PENDING]
 depends_on: [p6-f08-01-download-link-tests, p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts, p6-languages-catalogue-per-feature]
 milestone: B
@@ -255,3 +255,4 @@ Closure: Passed. Round 1 PASS (4 Medium, 4 Low); M2, M3, L5, L6, L8 folded (eboo
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). round 1: 15-minute link, local signed address, A13; tests/f08-download 24/24 unchanged, own tests 28/28; CI run 299 Success on 698b41d; branch card/p6-f08-04-download-a-version at 698b41d
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS (4 Medium, 4 Low), folded as the coordinator asked (exception to rule 6, 2027-01-02): M2, L5, L6 test-first at ebook-app `acf9e7f` (the `if (!clock) return 0;` and no-`no-store` mutants now fail: test/library-link.test.ts:284, :307; `test/library-link.test.ts` 29/29); M3 in module-map.md (`library` row: `configure({clock})`, `open`'s answers; `blob-store` row: `readSigned`, `localFolder(folder, {signingKey?, now?})`; still 300 lines); L8 on the reviewer line. Filed `p6-f08-04-download-a-version.m1-retire-direct-route` (M1, L7; B, after `p6-f08-06`) and `p6-f08-04-download-a-version.m2-link-retention` (M4; C). Merged origin/master `cb63c4d` into the branch (`15a00bd`).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: merged at ebook-app master `ede3326` (merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53197784197, Success).
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 1 PASS; M2 M3 L5 L6 L8 folded; 2 follow-ups
