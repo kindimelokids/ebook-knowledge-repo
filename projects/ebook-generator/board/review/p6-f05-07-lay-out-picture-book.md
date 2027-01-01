@@ -283,7 +283,29 @@ Notes:
 - Mutants killed: C, I, J, K, L, M, P, AC, AJ, AL, AM.
 ````
 
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `src/modules/render/adapters/typst/book.typ` `picture-worksheet` (~1207-1226); `test/render-picture.test.ts:313` (writer's-shape test) | Round 1's High is only half fixed. The new `pictureGenerated` fixture has a choose item and a table, but no test asserts their printed text. The comment at :313 says "the choose item's options each after a ring", and the AC table says "every item", yet nothing checks either. I ran these mutants under real Typst and each left `render-picture` at 15/15: **N1** the choose item's option words dropped; **N2** the choose item's question dropped; **N3** the table's header row (its column names) dropped; **N4** the worksheet items numbered from 0. `layout-picture`'s AC17 test reads only the sample, which has draw and write items only, so it covers none of this either. | I rendered the writer's-shape English book with N1 to N3 applied. Page 22 shows item "2." as three empty rings, with no question and no "Red / Blue / Yellow". The table has no "Friend / How they helped" header. The book is still 26 pages, `overflows` is `[]`, and the suite is green. The writer's prompt asks for "write, choose, table or draw" items, so real books can contain these. It is the same defect round 1 raised: printed text dropped with the tests still green. |
+| 2 | Medium | `book.typ` `picture-lets-talk` / `src/modules/writer/picture-plan.ts:10` (M6 consequence) | M6's 26 pages means the writer's picture plan is one page short for every generated book that orders all four extras. The plan counts "Let's talk and play" as 3 pages (2.59 of a page, rounded up). In the writer's shape it takes 4: tips, worksheet, quiz and questions each end up on their own page. | An N=24 order with every extra: `picturePlan` plans 16 story pages for a 25-page book (N+1), and the renderer makes 26 (N+2). That is still inside the N to N+2 band, but with no slack left: any further growth costs f05-09 a fit render. This is a known input for f05-09, not a defect in this card's code. |
+| 3 | Low | `book.typ` `picture-worksheet` | Mutant N21, the sketch box never drawn (`if drawn` becomes `if false`), survives. It is the reverse of round 1's M7 (S). | A cosmetic regression would go unseen. It fits the existing `.m3-cosmetic-mutant-tests` card. |
+
+Lessons: 1 → class 9
+
+Notes:
+- Round 1's mutants A, AK, D, AB, E, U, AF, H and AG each now fail render-picture under real Typst 0.15.1.
+- The pictureGenerated fixture carries every property of strictSchema(letsTalkAndPlaySchema(all extras)), in English and Hindi.
+- Other mutants killed: N5-N9, N11, N15, N16, N19, N22, N23.
+- Folds M6, L8, M3, M5 all acceptable.
+- Rendered English (26 pages) and Hindi (19 pages) writer's-shape books; Hindi upright, no letter-spacing.
+- 11 PDFs of the other types byte-identical between 5a30e0d and 8771a81.
+- All neighbouring suites pass one file at a time under real Typst; tsc clean; not a chain card.
+- Finding 1 survives round 2, so the card splits.
+````
 
 ## Handoff log
 
