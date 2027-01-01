@@ -159,8 +159,30 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (round 1 ran at `high`, as the coordinator directed; pre-review's full/xhigh tier is a false positive, "quoted" matching the money word "quote": round 1 finding 5). Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: FAIL (fresh `reviewer-code`, Opus 5.5 at `high`, 2027-01-02).
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Critical | src/modules/writer/checks.ts:44-47, 105 (`mostlyQuotedEnglish`, used in `counted`) | The two-thirds word rule also counts legitimate set-apart English as a whole text. This is the English that the Hindi prompt (`prompts/shared.ts:34`) asks to be put inside “ ”, and that f12 AC22a says passes. It happens whenever the Hindi lead-in is short, such as `कहिए:`, `हम कहेंगे:` or `उदाहरण:`, which is the usual way such text is written. On base `cb63c4d` these texts were masked. In small groups (qna, tips) or dialogue-heavy running text, this refuses a correct Hindi spoken-English chapter, and the re-ask then says "write all of it in the Devanagari script", which contradicts AC22a's "stays in English letters". So the handoff-log claim "a mostly quoted paragraph among Hindi paragraphs still passes both" does not hold. | I ran the writer with the fake adapter on `chapterAnswer('hi',0)`. Its qna has Hindi questions and model answers such as `हम कहेंगे: “Could you please help me with this?”`. At head it is refused 3 times and then throws WriterError `the extras.qna is not in Hindi: write all of it in the Devanagari script`. On base the same chapter is accepted in 1 call. Tips of AC22a's own form, `कहिए: “How are you?”` ×3, give an `extras.tips` refusal at head and are accepted on base. Running text made of 1 Hindi intro, 4 paragraphs like `दुकान पर बातचीत: “Excuse me, how much is this shirt?” “It is five hundred rupees.” …` and a callout: refused at head, accepted on base. In a full 21-text chapter with 7 such paragraphs, the Devanagari share falls from 1.00 to 0.51. |
+| 2 | High | test/writer.test.ts:1362-1400 vs checks.ts:45 | A mutant survives: keep only the first quote of a text (`[...text.matchAll(QUOTE)].slice(0, 1)`). It passes writer.test.ts (106/106) and writer-language.test.ts (23/23). Adding up quoted words across several quotes in one text is part of the new measure, and no test pins it. Every refused case in the tests has one English quote per text. | At head, `“Clear, simple and practical.” “The best guide for any beginner who fears formulas.” — राम` as back cover, and `“Excel Made Easy” “for Beginners” गाइड`, are both refused. Under the mutant both are accepted, and no test fails. |
+| 3 | Medium | checks.ts:45 | A second mutant survives: test Latin per quote instead of per word (a quote with any Latin letter counts all its words). No test has a quote that mixes Hindi and English words. | `“Excel Formulas और Functions” गाइड` is 3 of 5 at head, so it is masked and accepted. Under the mutant it is 4 of 5, counted whole and refused, and no test notices. |
+| 4 | Low | checks.ts:78 (the ALL-CAPS mutant `+`→`*` that the card lists) | The mutant is not strictly equivalent. It leaves out one capital letter glued to a bracket, such as `F(x)`, which is one Latin letter fewer. `CODE_WORDS` has no one-letter entries, so nothing else changes. No realistic verdict flips on it. It is a gap only at an exact 50% knife-edge. | `F(x)` counts 1 Latin letter at head and 0 under the mutant. I found no realistic text whose verdict changes. |
+| 5 | Low | card §Review, "Reviewer agent … at `medium`" | The effort recorded on the card does not match the tier. pre-review says full/xhigh, a false positive: "quoted" in the title matches the money word "quote". This review ran at high, as the coordinator directed. | The record says the review ran at medium, below both the script's tier and the effort actually used. This does not affect the grade. |
+
+Lessons: 1 → class 9; 2 → class 1
+
+Notes:
+- Diff cb63c4d..0cd1958: checks.ts plus 113 test lines; tests first; pre-review a-e PASS.
+- writer 106/106, writer-language 23/23, writer-case 66/66, writer-how-to 40/40, writer-picture 43/43; tsc clean.
+- Realistic texts: Python and Tally chapters accepted; a long Excel menu path and a song title are counted whole and refused as titles or single-text groups.
+- The f12-03 bracket form does not conflict. MCQs and worksheets are untouched.
+- Closing AC2 with evidence is acceptable under its own wording; the frequency data is honestly tagged UNVERIFIED.
+- Own mutants: unquoted-only denominator killed; first quote only and Latin per quote survive (findings 2, 3); split on " " equivalent.
+````
 
 ## Handoff log
 
@@ -172,3 +194,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: `p6-f12-02` (validator `language`) does not need the same change. Its AC2 requires an English sentence set apart in “ ” to pass (feature-12 AC22a), and it judges sentences of running text, never titles or headings; the writer now refuses a text more than two thirds quoted English at write time, so the titles and back covers of finding 4 no longer reach it. A mostly quoted paragraph among Hindi paragraphs still passes both, as AC22a asks; refusing it would be a change to feature-12 AC22a, not to `p6-f12-02`.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: AC2 closed with evidence (Pre-flight), not fixed; grade for the coordinator: Medium stands, as the prompt since `p6-f12-03` asks for the bracketed form the check accepts. Branch `card/p6-f03-01-write-course-book.m2-gathered` at `0cd1958`, CI Success; released to review/.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 FAIL (1 Critical, 1 High, 1 Medium, 2 Lows) recorded; back to in-progress for round 2. Coordinator decision, owner-delegated 2027-01-02 (recommended option, reversible, on the owner's gate list): f12 AC22a wins; set-apart English in running text, qna, tips and the other extras stays masked as on base; whole-text counting of mostly quoted English applies only to titles, headings and the cover and back-cover texts.
