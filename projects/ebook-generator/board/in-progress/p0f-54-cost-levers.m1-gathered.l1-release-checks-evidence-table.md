@@ -81,6 +81,25 @@ Self-review mutants, each on `release.sh`, run with the 54.l1 section alone:
 | a row is any line containing `ACn` (anchor dropped) | 54.l1 AC1 the ACs named in prose are no rows (added for it) |
 | drop the `([^0-9]\|$)` boundary, so AC10 counts for AC1 | 54.l1 AC1 a row AC10 is no row for AC1; naming AC1 only (fixture changed for it) |
 
+Round 1 fix (2027-01-02): H1 and M2 of the round-1 verdict got tests; M3 and L4 are filed as
+`p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table.m1-template-and-row-forms`. Ticked (`[x]`, `[X]`) and multi-digit
+(AC10, AC12) fixtures and the section and row-form fixtures are in `board-scripts.sh` (54.l1). Every mutant below ran against the
+54.l1 section alone; each fails at least the test named, and `release.sh` was restored after each.
+
+- Mutant: factory/scripts/release.sh:355 `\[[ xX]\]` changed to `\[ \]` (ticked criteria not read) (reviewer's M1), killed by `54.l1 AC1 ... all four ids named, ticked or not, in order` and `a row for AC10 only: refused`
+- Mutant: factory/scripts/release.sh:355 `AC[0-9]+` changed to `AC[0-9]` in both greps (reviewer's M2), killed by `54.l1 AC1 ... all four ids named, ticked or not, in order` and `... AC1, AC2 and AC12 named, not AC10`
+- Mutant: factory/scripts/release.sh:359 bold allowance `\**` dropped (M3), killed by `54.l1 AC2 bold ids in the rows count`
+- Mutant: factory/scripts/release.sh:359 row anchor `^` dropped (M4), killed by `54.l1 AC1 'x | AC2' in a sentence is no row` and `... so only AC2 is named`
+- Mutant: factory/scripts/release.sh:359 rows searched in the whole card, not `## Pre-flight` (M5), killed by `54.l1 AC1 a table under Handoff log is no evidence` and `... nor one under Review`
+- Mutant: factory/scripts/release.sh:354 criteria read from the whole card, not `## Acceptance criteria` (M6), killed by `54.l1 AC2 an AC id outside Acceptance criteria is no criterion`
+- Mutant: factory/scripts/release.sh:359 digit boundary `([^0-9]|$)` dropped, killed by `54.l1 AC1 a row AC10 is no row for AC1` and `... naming AC1 only`
+- Mutant: factory/scripts/release.sh:360 refusal guard `[ -z "$missing" ]` replaced by `[ -z "x" ]`, killed by `54.l1 AC2 a complete table releases` and four other release tests
+- Mutant: factory/scripts/release.sh:359 the loop never records a missing row, killed by every 54.l1 AC1 refusal check (round 1 of this card)
+
+Round 2 tests, sequential at load under 30: `board-scripts.sh` 1046 ok 0 FAIL (54.l1: 21 checks), `any-tool.sh` 158, `chain.sh` 230,
+`merge-card.sh` 444, `pre-review.sh` 619, `fold-scope.sh` 69, `session-identity.sh` 67, `pending-rule.sh` 35, `worktree-base.sh` 26,
+`known-issues-rule.sh` 24, `gate-records.sh` 1, `dry-run.sh` 0 lines; every rc=0, 0 FAIL.
+
 ## Review
 
 - Round 1:
