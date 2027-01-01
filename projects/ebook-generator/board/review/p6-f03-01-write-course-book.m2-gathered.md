@@ -4,7 +4,7 @@ title: "Writer language check follow-ups from round 2: quoted English beside one
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2027-01-02T01:27:22+0530
 branch: card/p6-f03-01-write-course-book.m2-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m2-gathered — Writer language check follow-ups from round 2
@@ -169,3 +171,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `0cd1958`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: `p6-f12-02` (validator `language`) does not need the same change. Its AC2 requires an English sentence set apart in “ ” to pass (feature-12 AC22a), and it judges sentences of running text, never titles or headings; the writer now refuses a text more than two thirds quoted English at write time, so the titles and back covers of finding 4 no longer reach it. A mostly quoted paragraph among Hindi paragraphs still passes both, as AC22a asks; refusing it would be a change to feature-12 AC22a, not to `p6-f12-02`.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: AC2 closed with evidence (Pre-flight), not fixed; grade for the coordinator: Medium stands, as the prompt since `p6-f12-03` asks for the bracketed form the check accepts. Branch `card/p6-f03-01-write-course-book.m2-gathered` at `0cd1958`, CI Success; released to review/.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
