@@ -4,15 +4,15 @@ title: "Review lessons: narrow classes 1 and 3 so the Doc column is not overstat
 phase: 0
 agent: implementer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/standards/review-lessons.md]
 depends_on: []
 milestone: side
 repo: knowledge-repo
 severity: Low
 source: review of p0f-69-review-lessons-loop.m1-count-by-card-kind round 1, 2027-01-02 (findings 4 and 5)
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-8ed7bbeb
+claimed_at: 2027-01-02T03:33:39+0530
 branch: 
 created: 2027-01-02
 ---
@@ -66,3 +66,4 @@ Round 1 of `p0f-69-review-lessons-loop.m1-count-by-card-kind`, verbatim:
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: filed from round 1 of its parent, on the coordinator's instruction.
+- 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: claimed.
