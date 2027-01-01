@@ -963,7 +963,7 @@ mkapp; mksuite 1; go c1 --suite "$SUITE"
 check "m2.m1 AC1 a merge that stops keeps the worktree, and drops its lock" test -d "$M" -a ! -e "$M.lock"
 # a stale lock (a dead pid) protects nothing
 mkapp; mksuite 1; go c1 --suite "$SUITE"; card_to in-progress done
-( exit 0 ) & DEAD=$!; wait "$DEAD"; echo "$DEAD" > "$M.lock"
+( exit 0 ) & DEAD=$!; wait "$DEAD"; mkdir "$M.lock"; echo "$DEAD" > "$M.lock/pid"
 cl --apply
 check "m2.m1 AC1 a stale lock (dead pid) does not protect: the worktree is removed" test ! -e "$M"
 check "  and the stale lock goes with it"                    test ! -e "$M.lock"
@@ -985,6 +985,45 @@ check "  it names the running merge"                         says "already runni
 check "  the first one's worktree stays"                     test -d "$M" -a -e "$M.lock"
 check "  and the first one still merges: exit 0"             wait_live
 check "  the card is on origin"                              origin_has c1.txt
+
+# round 1 H1: merge-card.sh takes over a stale lock (a dead pid) and merges
+( exit 0 ) & DEAD=$!; wait "$DEAD"
+mkapp; mksuite 0; mkdir -p "$(dirname "$M")" "$M.lock"; echo "$DEAD" > "$M.lock/pid"
+check "m2.m1 H1 a stale lock (dead pid) is taken over: exit 0"     code 0 c1 --suite "$SUITE"
+check "  the card is on origin"                              origin_has c1.txt
+check "  the lock, the worktree and merge/ are gone"         test ! -e "$M.lock" -a ! -e "$M" -a ! -e "$WTR/merge"
+# round 1 M2: a lock directory whose pid file is not written yet is a live run for a short grace period
+mkapp; mksuite 0; mkdir -p "$M.lock"; sleep 300 & SL=$!
+( /bin/sleep 0.5; echo "$SL" > "$M.lock/pid" ) &
+check "m2.m1 M2 an empty lock (pid not written yet) is live: exit 1, already running" code 1 c1 --suite "$SUITE"
+check "  it names the run"                                   says "already running (pid $SL)"
+check "  the lock is still the other run's"                   test "$(cat "$M.lock/pid")" = "$SL"
+kill "$SL" 2>/dev/null; wait 2>/dev/null
+# round 1 M2: two runs start at once on a stale lock: exactly one holds a lock that survives
+for round in 1 2 3; do
+  mkapp; mksuite 0; ( exit 0 ) & DEAD=$!; wait "$DEAD"
+  rm -f "$TMP/go-on" "$TMP/ran"
+  { echo '#!/usr/bin/env bash'; echo "echo x >> '$TMP/ran'"
+    echo "n=0; while [ ! -e '$TMP/go-on' ] && [ \$n -lt 300 ]; do /bin/sleep 0.1; n=\$((n+1)); done"; echo "exit 0"; } > "$TMP/suite-wait.sh"
+  chmod +x "$TMP/suite-wait.sh"
+  mkdir -p "$(dirname "$M")" "$M.lock"; echo "$DEAD" > "$M.lock/pid"
+  ( cd "$DECOY" && exec "$MC" c1 --suite "$TMP/suite-wait.sh" ) >"$TMP/out-a" 2>&1 & PA=$!
+  ( cd "$DECOY" && exec "$MC" c1 --suite "$TMP/suite-wait.sh" ) >"$TMP/out-b" 2>&1 & PB=$!
+  n=0; while [ ! -e "$TMP/ran" ] && [ "$n" -lt 100 ]; do /bin/sleep 0.2; n=$((n+1)); done; /bin/sleep 1
+  alive=0; holder=""; for q in "$PA" "$PB"; do if kill -0 "$q" 2>/dev/null; then alive=$((alive+1)); holder="$q"; fi; done
+  check "m2.m1 M2 round $round: a double start on a stale lock: one run stays, holding a lock that survives" bash -c '[ "$1" = 1 ] && [ "$(cat "$2/pid")" = "$3" ]' _ "$alive" "$M.lock" "$holder"
+  touch "$TMP/go-on"; wait "$PA" "$PB" 2>/dev/null || true
+  check "  the survivor merged; the lock is gone"           bash -c '[ ! -e "$1" ] && [ "$(git --git-dir="$2" cat-file -e master:c1.txt 2>&1; echo $?)" = 0 ]' _ "$M.lock" "$ORIGIN"
+done
+# round 1 L4: unlock removes the lock only if it holds this run's pid
+mkapp; mksuite 0
+printf '#!/usr/bin/env bash\nmkdir -p "$(dirname "%s")"; echo 1 > "%s/pid"\nexit 0\n' "$M" "$M.lock" > "$TMP/suite-steal.sh"; chmod +x "$TMP/suite-steal.sh"
+check "m2.m1 L4 a lock that holds another pid at the end: the merge still ends 0" code 0 c1 --suite "$TMP/suite-steal.sh"
+check "  and it leaves that lock alone"                      test "$(cat "$M.lock/pid" 2>/dev/null)" = 1
+rm -f "$M.lock/pid"; rmdir "$M.lock" "$(dirname "$M")" 2>/dev/null
+# round 1 L3: "already running" is named in the exit 1 header and in the rule 5 row
+check "m2.m1 L3 the exit 1 header of merge-card.sh names it"   bash -c 'sed -n "/^# Exit codes/,/^#   4 /p" "$1" | grep -q "already running"' _ "$MCR"
+check "  and the exit 1 row of rule 5"                        bash -c 'grep "^   | exit 1 |" "$1" | grep -q "already running"' _ "$A/factory/standards/split-code-cards.md"
 
 # AC3: the exit 7 row of the rule 5 table
 SC="$A/factory/standards/split-code-cards.md"
