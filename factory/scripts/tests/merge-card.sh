@@ -868,6 +868,14 @@ check "  no worktree stays registered"                       test "$(g worktree 
 cl
 check "  the finding is gone"                                equal "$(findings)" "$DBASE"
 card_to done in-progress
+# a detached worktree of the app repo at an unrelated <dir>/merge/<x> is no merge worktree of any checkout: left alone
+U="$TMP/unrelated/merge/foo"
+mkapp; g worktree add -q --detach "$U" origin/master; cl
+check "m2 L2 a detached worktree at an unrelated <dir>/merge/<x> is not listed as an orphan" silent "orphan: $U"
+cl --apply
+check "  --apply leaves it alone"                           test -d "$U"
+check "  and it stays registered"                            test "$(g worktree list | wc -l | tr -d ' ')" = 2
+g worktree remove --force "$U"
 
 # AC2: git itself failing in the tree check is not a clean tree
 mkapp
