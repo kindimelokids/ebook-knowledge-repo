@@ -230,6 +230,12 @@ Notes:
   Pre-flight say the 10-page row was measured at 3,425 words (not re-measured); Low 2, `CHAPTER`'s comment in `fit.ts` says m2's figures
   are a mixed book's, a page over equal chapters from 1,600 words (m8.m1), and why a cut keeps them.
 
+- Closure: Passed (round 1 `VERDICT: PASS`; Lows 1 and 2 folded as comments, app `8749dbb`), 2027-01-02. Merged by `merge-card.sh` as
+  `bcc49a8` on the app's master (coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run
+  https://github.com/kindimelokids/ebook-app/actions/runs/53202091096 on the merge commit, and run
+  https://github.com/kindimelokids/ebook-app/actions/runs/53200546490 on the branch head `46d6f97`; the narrow suite was
+  `test/generation.test.ts`, 90 pass, 0 fail, 94 skipped without the real Typst).
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from round 1 of `p6-f03-10-attempt-makes-book.m8-first-plan-pages` (Medium 1,
