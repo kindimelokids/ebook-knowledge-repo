@@ -126,6 +126,8 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: src/app/library/download-button.tsx:18 the link not opened, killed by test/library-book-page.test.ts:459
 - Mutant: src/app/library/download-button.tsx:22 a refusal left idle (no words), killed by test/library-book-page.test.ts:498
 - Mutant: src/app/library/version-time.tsx:13 never the browser's zone, killed by test/library-book-page.test.ts:541 (both languages)
+- Mutant (round 1 M1): src/app/library/download-button.tsx:20 the sign-in redirect → `setState('failed')`, survived round 1; killed at `caf421e` by test/library-book-page.test.ts "AC4 (round 1 M1)"
+- Mutant (round 1 M2): src/app/library/download-button.tsx:17 `setState('idle')` after a link dropped, survived round 1; killed at `caf421e` by test/library-book-page.test.ts "AC2 (round 1 M2)"
 <!-- self-review: end -->
 
 <!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
@@ -203,8 +205,34 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Opus 5.5 (the coordinator's subagent).
+- Round 1: PASS, 2027-01-02 (fresh `reviewer-code`, full tier). 3 Medium, 7 Low. Folded test-first on this card as a coordinator exception to rule 6 (2027-01-02): M1 (the button's sign-in on a 401, test/library-book-page.test.ts "AC4 (round 1 M1)"), M2 (the button free again after a link, a second download, "AC2 (round 1 M2)"), L6 (the being-made book read by the AC's fields) (ebook-app `caf421e`). Follow-up card: M3 with L5, L7, L8, L9, L10 → `p6-f08-05-book-page.m1-gathered` (milestone C); L4 → `p6-f08-05-book-page.m1-ended-at`'s handoff log (it edits `orders.ts`).
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `src/app/library/download-button.tsx:19-20` | What the button does on a 401 (send the user to sign in, then back to this page) has no test. I replaced the redirect with `setState('failed')` and all 25 tests still passed. Only the helper's `{signIn}` answer is tested (`test/library-book-page.test.ts:366`). | If that line breaks, a user whose session ended while the page was open presses Download and reads "We could not get the file. Please try again." on every press. They are never sent to sign in. |
+| 2 | Medium | `src/app/library/download-button.tsx:17` | I removed `setState('idle')` after a link comes back and all 25 tests still passed. The Chrome test at `:459` only checks where the page goes. | The link serves the PDF as `Content-Disposition: attachment` (checked in the running app), so the page stays open. Without that line the button stays disabled after the first download, and the user cannot get that version again without reloading (feature-08 AC8: any number of downloads). |
+| 3 | Medium | `src/app/library/version-time.tsx:13-16` | The page the server sends shows every time in UTC with no zone mark. The reader's own zone only applies once the page's script has run. No AC names a zone. | A version made at 01:30 IST on 27 Dec first shows "26 Dec 2026, 20:00" (a different date), then changes to "27 Dec 2026, 01:30". If the script does not load, the UTC time stays. |
+| 4 | Low | `src/modules/orders/orders.ts:34-37`; card Goal | The `OrderListing` comment still says `endedAt` is null "until `p6-f08-05` completes `listFor` with it". The Goal says the card "adds `orders.listFor`", but it already existed (p6-f03-15). The module map now names `.m1-ended-at`. | The next reader of `orders.ts` is sent to a card that is done and did not fill `endedAt`. `.m1-ended-at` edits this file and can fix the comment. |
+| 5 | Low | `src/app/library/books/[bookId]/page.tsx:22` | A visitor gets `307` (Next's `redirect`). AC4 and the surface `/library/books/<bookId>` row say `302`. The test accepts any redirect. | No browser difference for a GET. The texts disagree, as they already do for `/library` and `/link-refused`. |
+| 6 | Low | `test/library-book-page.test.ts:199` | The being-made case compares the whole `BookView` with `deepEqual`. | If `p6-f11-05` AC2 adds a required book-level "refunded" field to `BookView`, this test fails. That file is not in f11-05's modules. |
+| 7 | Low | `test/library-book-page.test.ts:498`; `src/app/library/conditionals.known.ts` (downloadFailed note) | "A version whose file is gone" is seeded with no `library_files` row at all. In `p6-f08-07`, "file gone" means the row is kept and the blob is missing, which answers `202 {remaking}`. | The f08-07 author reads this test as fixing "could not get the file" for the very case their AC2 turns into "being made again". The test's data would still pass. |
+| 8 | Low | `src/app/library/time.ts:16` (hi) | `Intl.ListFormat('hi-IN')` writes "चिकित्सा, क़ानूनी, और वित्तीय", with a comma before और. That is the standard Unicode (CLDR) pattern. | The AI-judge sentence reads less naturally than "चिकित्सा, क़ानूनी और वित्तीय" (class 6 asks for natural grammar). |
+| 9 | Low | `src/app/library/book-page.ts:41` | Each page view reads every version whole through `library.version` (content JSON plus a files query) only to show `passed` and `disclaimer`. This is the plan's row 7 call. | No cost at B's one version. A Premium book with several versions reads each whole content on every view. |
+| 10 | Low | `src/app/library/book-page.ts:47` | A failed order's unmade book is shown as "Being made now · no file yet"; `listFor`'s `state: 'failed'` is ignored. In B nothing drops that book until C's `p6-f02-15`. My Library (p6-f03-15) does the same. | In local mode, after generation fails, `/library/books/<id>` keeps saying the book is being made. In B it can only be reached by typing the URL. |
+
+Notes:
+- Full tier; not a split-code chain; the endedAt deferral is owner-delegated and not graded.
+- library-book-page 25/25, tsc clean, conditionals 22/22, rendered-words 13/13; AC1 files 24/24, 29/29, 25/25 unchanged since ede3326; CI 53203285868 green; tests committed first.
+- Access control checked on the running app: another user's book and unknown ids give identical 404s; visitors redirect to sign-in; the download POST refuses other users, visitors and unknown ids; a dropped book is 404.
+- Chrome: download serves the right version's bytes; 360 px fits in English and Hindi; no Latin on the Hindi page; 24-hour times; no hydration error.
+- Fits f08-06, f08-04.m1 and f08-07; only finding 6 pins a shape.
+- UTC before hydration is Medium (#3); 202 {remaking} is not a finding in B.
+- Own mutants: 2 survived (findings 1 and 2).
+````
 
 ## Handoff log
 

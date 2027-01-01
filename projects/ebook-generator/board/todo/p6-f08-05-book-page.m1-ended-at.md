@@ -79,3 +79,8 @@ chain: its branch starts from main.
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed by `p6-f08-05-book-page` on the coordinator's decision (option (a), owner-delegated 2027-01-02: recommended option). `generation` was held by `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words`, since merged (ebook-app `bcc49a8`), so this card can start at once. Not claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: added by `p6-f08-05-book-page` at its close, on the coordinator's instruction (2027-01-02): that card's round 1 finding 4 (Low) is this card's, as it edits `orders.ts`; fix the comment with the code. Verbatim:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | `src/modules/orders/orders.ts:34-37`; card Goal | The `OrderListing` comment still says `endedAt` is null "until `p6-f08-05` completes `listFor` with it". The Goal says the card "adds `orders.listFor`", but it already existed (p6-f03-15). The module map now names `.m1-ended-at`. | The next reader of `orders.ts` is sent to a card that is done and did not fill `endedAt`. `.m1-ended-at` edits this file and can fix the comment. |
