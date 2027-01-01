@@ -74,22 +74,30 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`. 
 
 ## Pre-flight
 
+Round 2 work (round 1 FAIL: one High, one Medium, two Lows; the Medium and both Lows folded by the coordinator exception to rule 6, 2027-01-02).
+
 | AC | Evidence | Met |
 |----|----------|-----|
-| AC1 | `tests/merge-card.sh` "m2.m1 AC1": merge with a waiting suite and its card in done/; `cleanup.sh --apply` and `--card c1 --apply` leave the worktree and say `live merge:`; the merge ends 0 and origin has the card; a merge that stops drops its lock; a stale lock (dead PID) does not protect and goes with the worktree | yes |
-| AC2 | "m2.m1 AC2": a fake `mkdir` makes `$M` with a file first (the other closer): exit 1, "already exists", file untouched, suite never ran; a second merge of the same card while one runs: exit 1 "already running", the first keeps its worktree and merges 0 | yes |
-| AC3 | "m2.m1 AC3": the exit 7 row of `split-code-cards.md` names 130 and 143 | yes |
-| AC4 | `tests/merge-card.sh`: 467 ok, 0 failures; `tests/board-scripts.sh`: 1046 ok, 0 failures; each run to completion under /bin/bash 3.2, one at a time | yes |
+| AC1 | `tests/merge-card.sh` "m2.m1 AC1": a merge with a waiting suite and its card in done/ survives `cleanup.sh --apply` and `--card c1 --apply` ("live merge"), ends 0, leaves no lock; a stopped merge keeps the worktree and drops its lock; a dead-PID lock does not protect the worktree in cleanup | yes |
+| AC2 | "m2.m1 AC2": a second closer's directory (fake `mkdir`) is never removed; a second merge while one runs exits 1 "already running" | yes |
+| AC3 | "m2.m1 AC3": exit 7 row names 130 and 143 | yes |
+| AC4 | `tests/merge-card.sh`: 489 ok, 0 failures; `tests/board-scripts.sh`: 1056 ok, 0 failures (counted with `grep -c '^ok'`); each run to completion under /bin/bash 3.2, one at a time | yes |
+| H1 | "m2.m1 H1": a dead-PID lock planted, then merge-card.sh: takes it over, exit 0, card on origin, lock and merge/ gone | yes |
+| M2 | "m2.m1 M2": empty lock waits for a pid file (exit 1 "already running (pid N)"); a run that takes the lock over meanwhile is not overwritten; a takeover in progress stops this run; 3 rounds of a double start on a stale lock: exactly one run stays and holds a lock that survives | yes |
+| L4 | "m2.m1 L4": a lock holding another pid is left by unlock | yes |
+| L3 | "m2.m1 L3": "already running" in merge-card.sh's exit 1 header and the rule 5 exit 1 row | yes |
 
-- Mutant: cleanup.sh live check replaced by `false`: killed by "AC1 cleanup --apply leaves the worktree of a running merge" (6 checks)
-- Mutant: cleanup.sh live check without `kill -0` (any lock protects): killed by "AC1 a stale lock (dead pid) does not protect"
-- Mutant: merge-card.sh `mkdir "$M"` claim replaced by `false`: killed by "AC2 the directory was made by another closer" (4 checks)
-- Mutant: merge-card.sh running-lock check replaced by `false`: killed by "AC2 ... it names the running merge" and "the first one's worktree stays"
-- Mutant: `unlock` dropped from the exit trap: killed by "AC1 a merge that stops keeps the worktree, and drops its lock" (added after it survived)
-- Mutant: `unlock` dropped from done_merged: killed by "AC1 the worktree, its lock and merge/ are gone"
-- Residual: a merge killed with SIGKILL leaves a stale lock; the next merge of the card replaces it and cleanup removes it with the worktree.
+The lock is now a directory `$M.lock` with a `pid` file (mkdir is atomic; the pid file is written aside and renamed); a stale lock is taken over under the guard directory `$M.lock.take`, one taker at a time, re-reading the pid under the guard; cleanup.sh reads `$d.lock/pid` and does not list `*.lock` in merge/ as stray.
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 1 item fixed (a surviving mutant got its test).
+- Mutant: merge-card.sh `kill -0 "$other"` dropped (any pid counts as alive) (the round 1 High): killed by "H1 a stale lock (dead pid) is taken over" and the 3 double-start rounds
+- Mutant: the takeover removes the lock without re-reading the pid (`[ "$now" = "$other" ]` -> true): killed by "M2 a run took the lock over meanwhile" (3 checks)
+- Mutant: the takeover guard `mkdir "$LOCK.take" || die` -> `true`: killed by "M2 a takeover in progress by another run" (3 checks)
+- Mutant: the 2 s wait for a pid file set to 0: killed by "M2 an empty lock ... is live" (2 checks)
+- Mutant: `unlock` without the own-pid check: killed by "L4 ... leaves that lock alone"
+- Mutant (first round, still valid): `unlock` dropped from the exit trap and from done_merged, cleanup live check `false` / without `kill -0`, `mkdir "$M"` claim `false`: killed by the AC1 and AC2 checks. The `now` and guard mutants first survived the double-start rounds (the race is too narrow to hit reliably), so the two deterministic tests with a fake `mkdir` were added.
+- Residual: a merge killed with SIGKILL leaves a stale lock; the next merge of the card replaces it and cleanup removes it with the worktree. PID reuse can make a dead run look alive until that process ends.
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, round 2: 4 findings fixed, 2 surviving mutants got their tests.
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
 
