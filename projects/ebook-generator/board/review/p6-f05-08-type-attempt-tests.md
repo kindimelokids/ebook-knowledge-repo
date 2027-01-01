@@ -156,7 +156,29 @@ Self-run mutants (on the throwaway sketch of `p6-f05-09`, scratch clone, never c
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `test-writer`, Sonnet 5.5 at `high` (page fit, HANDOFF §Decisions 2026-12-27).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | ebook-app tests/f05-types/how-to-bias.test.ts:142-146 (also pictures.test.ts:23, support.ts:134/232) | Nothing in the suite checks that a how-to fit actually runs. In AC3, a `page-fit` failure passes if there was at least one render and the last render was outside N..N+2, so a single render followed by giving up counts as "the fit". No fake test drives the how-to fit: the how-to row in pictures.test renders N+1 on the first try, and the `howToWords` hook in support.ts, which was made for such a test, is never used. So 09 AC4's "uses f03-10 AC2's loop (per-chapter word targets, each change one of that chapter's 2 regenerations)" has no test anywhere. The case and picture tests for a book that never fits do require `renders >= 2`; the how-to tests have no such check. | Reproduced in a scratch copy with two wrong how-to attempts and no fit at all. (a) Render once, and fail `page-fit` if outside. (b) Render the same book 6 times, then fail. Both pass all 6 AC3 tests on real Typst 0.15.1. The pages were: N=24 +75% 28, −29% 19; N=50 63 / 39; N=300 −29% 150; N=300 +75% landed at 302 on the first render. The no-fit sketch also passes every how-to check in pictures.test. So a 09 with a broken or missing how-to fit meets AC1. Every real how-to order then fails its fit and is refunded (DeepSeek measured about +74%), and the board stays green. |
+| 2 | Medium | whole-page-fit.test.ts:170-174 with support.ts:40 (`POLICY.maxAttempts: 4`) | The two tests for a book that never fits expect `status.state === 'ended'` after one failed attempt on a 4-attempt policy. That holds only today. p6-f03-12 AC2 makes "a failed attempt start the next". Its own suite already asserts that (tests/f03-generation/attempts.test.ts:59). | Once 09 removes the PENDING line, f03-12 implementing its AC2 turns both tests red (state stays `running` with attempt 2 enqueued). tests/f05-types is not in f03-12's modules, so its merge is refused until the coordinator re-scopes it. |
+| 3 | Medium | tests/PENDING header command vs how-to-bias.test.ts:135 (`skip: absent`) | The hand-run command in the `tests/PENDING` header, which the last implementer and its reviewer run, does not set RENDER_TYPST_PATH or RENDER_FONT_DIR. Without them the 6 AC3 tests are skipped, and CI never runs them. 09 changes only `generation`, so review-loop does not require its reviewer to run real Typst. | 09 closes on "14 pass, 6 skipped, tests > 0". AC3, the only how-to bias check, is never run. The card's handoff log and VERIFY.md give the variables, which lowers the risk but does not remove it. |
+| 4 | Low | how-to-bias.test.ts:153 | `renders.length <= 6` counts every render, not only the fit renders. That is right for f03-10's loop, where pictures come first, but it fails a how-to that fits with empty frames and then does one final render with pictures (6 + 1). | Only matters if 09 leaves the Course loop, which 09 AC4 rules out. |
+
+Lessons: 1 → class 1
+
+Notes:
+- 20 of 20 tests fail on real Typst 0.15.1, each an assertion naming the missing behaviour; none is a setup error.
+- The suite leaves open placeRef strings, how many units a change moves, which part moves, and titles; it fixes cover-first order and "one failed attempt ends the job" (#2).
+- Case and picture checks catch pictures before the fit, the wrong m, a middle case removed, a copied page and a stale PDF.
+- "Lands or fails, never outside" is the agreed contract; the 6-render cap matches MAX_RENDERS.
+- Fixtures: Hindi for every type; N=24 with every extra; N=300 with none; long case part and 4-sentence page present.
+````
+
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
