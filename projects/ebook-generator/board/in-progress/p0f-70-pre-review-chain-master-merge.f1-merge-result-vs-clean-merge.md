@@ -75,11 +75,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 0 items fixed.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | <file:line, or the command and its result> | <yes/no> |
+| AC1 | `factory/scripts/tests/pre-review.sh` "p0f-70 r2 H1 a file the tip and master both changed, no own commit: (a) passes", "... it is not named", "... exits 0" (fixture: the tip changes `n.ts` line 1, master line 8, no own commit). The rule is `merge_differs` in `factory/scripts/pre-review.sh`: `git merge-file -p` on ours = first parent, base = merge-base with each other parent, theirs = that parent, in turn; a conflict counts as the card's | yes |
+| AC2 | same file: "a conflict resolved by hand is the card's: (a) flags it" (`c.ts`), round 1's "a file added in the merge commit is the card's" (`evil.ts`), "an octopus with master not second pins no master file" (with "the fixture is a real octopus: three parents"), and a card that merged master twice pins none | yes |
+| AC3 | red first at 0ca2d7fa (6 FAIL on the new checks), fixed at the next commit; header's Known limit updated; all 12 `factory/scripts/tests/*.sh` one at a time under /bin/bash 3.2: any-tool 158, board-scripts 1062, chain 230, dry-run exit 0, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 467, pending-rule 35, pre-review 664, session-identity 67, worktree-base 26, 0 failures | yes |
+
+Class (AC2 of the fix): the shapes that compare a merge's result to one parent: round 2's `mc^2` rule (this card) and round 1's; both are replaced by the single `merge_differs`. No other place reads a merge commit's files.
+Limit, stated in the header: a hunk master made in a file the card also changed is still read as the card's.
+- Mutant: pre-review.sh `merge_differs` reads only the second parent (`cut -f3-` to `-f3`), killed by tests/pre-review.sh "an octopus with master not second pins no master file" (2).
+- Mutant: pre-review.sh `merge_differs` final comparison inverted, killed by 27 checks (AC1 (a) names no file the master merge brought, r1 H1, r2 H1 ...).
+- Mutant: pre-review.sh `cur="$st"` (the card's side unchanged: master's side wins) replaced by a no-op, killed by "r1 M2 a master file is still not named" (19).
+- Equivalent mutants: the conflict branch `return 0` -> `:` (the unmerged result then differs from the hand-resolved file anyway), the `[ "$n" -gt 0 ]` guard (a merge commit always has a second parent), and dropping `cur != st` from the three-way test (identical sides merge to themselves).
 
 ## Review
 
