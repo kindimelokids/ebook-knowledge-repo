@@ -1,0 +1,95 @@
+---
+id: p0f-70-pre-review-chain-master-merge
+title: "pre-review: on a chain card that merged origin/master, leave out the files and commits the merge brought"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
+depends_on: []
+milestone: side
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2027-01-02
+---
+
+# p0f-70-pre-review-chain-master-merge — pre-review: on a chain card that merged origin/master, leave out the files and commits the merge brought
+
+## INDEX
+1. [Goal](#goal)
+2. [Finding](#finding)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+On a split-code chain card, `pre-review.sh` reads the card's diff from the chain's tip (`chain.sh --tip`). When the card's
+branch has merged origin/master (the start brief's way to bring a branch up to date, as force-pushing is never allowed), the
+files and commits that merge brought are read as the card's. Make checks (a) modules and (c) tests-first, and the test
+selection and AC evidence that read the same range, leave out what a merge of origin/master brought, so a chain card that
+merged master gets a true verdict.
+
+## Finding
+
+Round 1 of `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` (PASS), the reviewer's Notes, the point on pre-review
+(the coordinator's "point 3"), verbatim:
+
+> - Pre-review (a) confirmed: the 16 files are exactly the master merge 71645df; (t) all 8 files pass at load ≤30.
+
+and its Low 4, verbatim:
+
+> | 4 | Low | card §Pre-flight, the note on pre-review's FAILs | It cites split-code-cards.md §Starting a chain card for "a FAIL not from the card's own work is noted, not fixed". That section says nothing of the kind. | A reader who follows the citation finds no such rule. |
+
+Observed 2026-12-31 on that card (ebook-app `card/p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` at `5422b12`, base
+the chain tip `d478953`, master merged in `71645df`):
+- (a): 16 `FAIL (a) <file> is not under any of the card's modules`, exactly `git diff --name-only 71645df^1 71645df`
+  (`src/modules/layout/*`, `src/modules/render/*`, `src/modules/languages/catalogue/f05/*`, three master tests and two helpers).
+- (c): `PASS (c) a test-only commit (1acb486) precedes the first commit that touches src/ (178c20e)`: both are master's commits
+  (`--no-merges "$base..HEAD"` walks into the merged side), so a card whose own first commit touched `src/` could pass.
+- the AC table's evidence named master's tests for AC2 (`test/layout-how-to.test.ts:156`, `test/render-how-to.test.ts:67`).
+The card's verdict was FAIL with 24 problems, none of them the card's; the verdict could only be explained by hand in Pre-flight.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a chain card whose branch merged origin/master after its tip, when `pre-review.sh` runs, then (a) lists no file
+      that only the merge brought, and still flags a file outside the card's modules that the card's own commits changed.
+- [ ] AC2 — Given the same branch, then (c) reads only the card's own commits (not the merged side's), and still fails a card
+      whose own first commit touches `src/` with no test commit before it.
+- [ ] AC3 — The `--tests` selection and the `--write` AC evidence read the same range as (a) and (c), so a test that only master's
+      merge changed is neither "the card's test" nor named as its evidence.
+- [ ] AC4 — A card not in a chain, and a chain card that never merged master, get the same output as before (regression).
+- [ ] AC5 — `factory/scripts/tests/pre-review.sh` covers AC1-AC4 with a throwaway repo, and every `factory/scripts/tests/*.sh`
+      passes under /bin/bash 3.2, run one at a time.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/scripts/pre-review.sh` | the checks, the base (`chain.sh --tip`), `changed`, (c)'s `--no-merges "$base..HEAD"` walk, `mine` |
+| `factory/scripts/tests/pre-review.sh` | the tests to extend |
+| `factory/standards/split-code-cards.md` §Starting a chain card, §The base check | what the base is and why (read only) |
+
+## Out of scope
+
+- Changing how a chain card's base is chosen (`chain.sh --tip`), or the start brief's merge-not-rebase rule.
+- The (t) failures under machine load (a test-run matter, not the range).
+
+## Pre-flight
+
+- [ ] Checked against the checklist on <date>, <n> items fixed.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed from round 1 of `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`
+  (the reviewer's Notes on pre-review, and Low 4), on the coordinator's instruction.

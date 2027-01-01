@@ -107,14 +107,23 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC5 | AC1's mutants (number `endedAt`, number `acceptedAt`) fail; AC2 red at `a62aa78`; `:401` and `:253` refuse the wrong forms | yes |
 
 Full suite: CI run 282 on `5422b12` (this head), success: https://github.com/kindimelokids/ebook-app/actions/runs/52911991830 (tsc, `npm test`, build).
-pre-review's FAILs, below, are none of this card's (split-code-cards.md §Starting a chain card: a FAIL not from the card's own work is
-noted, not fixed):
+pre-review's FAILs, below, are none of this card's. They are noted, not fixed, by analogy with `factory/agents/implementer.md` Method
+step 6 ("On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed"): that rule names
+the parent's commits only, and these are a master merge's and the machine's load (round 1 Low 4; `p0f-70-pre-review-chain-master-merge`
+makes pre-review leave out what a merge of origin/master brought):
 - the 16 `(a)` files are exactly what the merge `71645df` of origin/master `d145163` brought (`git diff --name-only 71645df^1 71645df`);
   the base is the chain's tip `d478953`, so master's files read as this card's. This card's own commits touch only
   `test/library-being-made.test.ts` (`a62aa78`), `src/modules/orders/orders.ts` and `src/modules/library/library.ts` (`10b121e`, `5422b12`).
 - the 8 `(t)` files failed while the shared machine's load stood at 90-400 (timeouts, "The shared test Postgres did not come up",
   "app did not start"); none touches `listFor` or `library.list`, and all pass in CI run 282 on the same head. Not rerun here: the load
   stayed above 30.
+
+Mutants (round 1 Low 3), lines at `54dd40a`; the AC table above and the pre-review block give lines at `5422b12`, 9 lower from :110 on:
+- Mutant: src/modules/orders/orders.ts `listFor` `endedAt: null` → an ISO string for an ended order (A2), survives as intended, by test/library-being-made.test.ts:190
+- Mutant: src/modules/orders/orders.ts `listFor` `endedAt: null` → `Number(row.accepted_at) + 2000` for an ended order (B), killed by test/library-being-made.test.ts:190
+- Mutant: src/modules/orders/orders.ts `listFor` `acceptedAt: new Date(...).toISOString()` → `Number(row.accepted_at)`, killed by test/library-being-made.test.ts:190
+- Mutant: src/modules/library/library.ts:255 `to_char(... at time zone 'UTC' ...)` dropped, `String(v.created_at)` (the stored `+05:30` text), killed by test/library-being-made.test.ts:81
+- Mutant: src/modules/library/library.ts:255 `HH24` → `HH`, killed by test/library-being-made.test.ts:110 (round 1 Medium 1, `54dd40a`)
 
 <!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
 - pre-review p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts at `5422b12` (base `d478953`), 2026-12-31: FAIL, 24 problem(s). Review tier: full (effort xhigh): a module that holds money or deletion, always reviewed in full: src/modules/library/library.ts.
@@ -201,7 +210,32 @@ noted, not fixed):
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (pre-review's full tier: `library` holds deletion).
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f03-15-library-being-made`
+- Round 1: PASS (1 Medium, 3 Lows), 2027-01-02, reviewer-code at xhigh — not a reviewer of either round of `p6-f03-15-library-being-made`:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/library/library.ts:255 (test: test/library-being-made.test.ts:103-106) | A mutant survives: changing `HH24` to `HH` (12-hour clock) in the `made_at` format. The only fixture time is `CREATED_AT` 10:00+05:30, which is 04:30 UTC, and a 12-hour clock prints that hour the same way. | If a later edit swaps `HH24` for `HH`, a version made at 14:30 UTC (20:00 IST) is listed as `…T02:30:00.000Z`, 12 hours off, and every test stays green. The current code is correct. Class 1. |
+| 2 | Low | test/library-being-made.test.ts:34 (`ISO_UTC`) | The test allows at most 3 fraction digits and only `Z`, which is stricter than "ISO 8601 UTC". | If f08-05 writes an end time as `2026-12-31T09:00:05.123456Z` (for example from `to_char(…US…)`), the listFor test fails (mutant E6 is killed). f08-05's natural path, `toISOString()` on the bigint-ms times `orders` keeps, passes. So this is not a realistic failure. |
+| 3 | Low | card §Pre-flight | There are no `- Mutant:` lines, so pre-review gives WARN (m). The mutants appear only as prose in the AC table. | The author's mutants cannot be checked line by line against the reviewer's. |
+| 4 | Low | card §Pre-flight, the note on pre-review's FAILs | It cites split-code-cards.md §Starting a chain card for "a FAIL not from the card's own work is noted, not fixed". That section says nothing of the kind. | A reader who follows the citation finds no such rule. |
+
+Notes:
+- Full tier at xhigh; tests first (a62aa78 before 10b121e); tsc clean; CI 52911991830 success.
+- chain.sh --check-base exits 0; chain.sh --may-merge exits 0, so this card merges the chain under rule 3.
+- The High and M2/M3 are fixed; f08-04, f08-05 and f08-06 can each meet AC1 with their other ACs (mutants E1-E5, S1-S6).
+- madeAt conversion matches toISOString() across four session zones and offset edges; library reads no clock (library.test.ts 44/44).
+- Pre-review (a) confirmed: the 16 files are exactly the master merge 71645df; (t) all 8 files pass at load ≤30.
+- Mutants: 24 run, 17 killed, 6 survived as intended, 1 real gap (finding 1).
+- Outside scope: library.version(id) still answers createdAt as stored (+05:30).
+````
+
+  Folded as a coordinator exception to rule 6 (2027-01-02): Medium 1 (test only, `54dd40a`: a version made at 20:00+05:30 is listed
+  at `2026-12-23T14:30:00.000Z`; the `HH` mutant now fails with `2026-12-23T02:30:00.000Z`), Low 3 (the `- Mutant:` lines in
+  Pre-flight), Low 4 (the citation corrected). Low 2 is left as graded (not a realistic failure: f08-05's path, `toISOString()`, passes).
+  The pre-review behaviour the Notes name goes to `p0f-70-pre-review-chain-master-merge`.
 - Round 2: pending — fresh
 
 ## Handoff log
