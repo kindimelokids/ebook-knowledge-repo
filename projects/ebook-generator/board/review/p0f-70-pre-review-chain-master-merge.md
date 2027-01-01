@@ -59,14 +59,14 @@ The card's verdict was FAIL with 24 problems, none of them the card's; the verdi
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a chain card whose branch merged origin/master after its tip, when `pre-review.sh` runs, then (a) lists no file
+- [ ] AC1 (not met for M2, the merge-commit rule: a file the chain tip and master both changed is pinned on the card; fixed in `p0f-70-pre-review-chain-master-merge.f1-merge-result-vs-clean-merge`) — Given a chain card whose branch merged origin/master after its tip, when `pre-review.sh` runs, then (a) lists no file
       that only the merge brought, and still flags a file outside the card's modules that the card's own commits changed.
-- [ ] AC2 — Given the same branch, then (c) reads only the card's own commits (not the merged side's), and still fails a card
+- [x] AC2 — Given the same branch, then (c) reads only the card's own commits (not the merged side's), and still fails a card
       whose own first commit touches `src/` with no test commit before it.
-- [ ] AC3 — The `--tests` selection and the `--write` AC evidence read the same range as (a) and (c), so a test that only master's
+- [x] AC3 — The `--tests` selection and the `--write` AC evidence read the same range as (a) and (c), so a test that only master's
       merge changed is neither "the card's test" nor named as its evidence.
-- [ ] AC4 — A card not in a chain, and a chain card that never merged master, get the same output as before (regression).
-- [ ] AC5 — `factory/scripts/tests/pre-review.sh` covers AC1-AC4 with a throwaway repo, and every `factory/scripts/tests/*.sh`
+- [x] AC4 — A card not in a chain, and a chain card that never merged master, get the same output as before (regression).
+- [x] AC5 — `factory/scripts/tests/pre-review.sh` covers AC1-AC4 with a throwaway repo, and every `factory/scripts/tests/*.sh`
       passes under /bin/bash 3.2, run one at a time.
 
 ## Files to load
@@ -171,7 +171,7 @@ closed — it is **not** parked.
 
 | Surviving finding | Fix card |
 |---|---|
-| f1-merge-result-vs-clean-merge | `p0f-70-pre-review-chain-master-merge.f1-f1-merge-result-vs-clean-merge` |
+| f1-merge-result-vs-clean-merge | `p0f-70-pre-review-chain-master-merge.f1-merge-result-vs-clean-merge` |
 
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
