@@ -4,7 +4,7 @@ title: "Fix surviving finding: spoken-English titles and headings are refused (r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f03-01-write-course-book.m2-gathered
 depth: 1
 source: review of p6-f03-01-write-course-book.m2-gathered round 2, 2027-01-02
 created: 2027-01-02
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b97dc851
+claimed_at: 2027-01-02T02:46:12+0530
+branch: card/p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english
 ---
 
 # p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english — fix surviving finding: title-groups-keep-subject-english
@@ -104,3 +104,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: created by split.sh from p6-f03-01-write-course-book.m2-gathered round 2 (depth 1).
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: claimed.
