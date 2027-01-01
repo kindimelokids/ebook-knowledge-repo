@@ -4,7 +4,7 @@ title: "orders-form-complete test fails on a wall-clock limit of 100 ms on a loa
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/orders-form-complete.test.ts]
 depends_on: []
 milestone: side
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2027-01-01T23:47:17+0530
 branch: 
 created: 2027-01-01
+review_round: 1
+review_lines: 1
 ---
 
 # bug-orders-form-complete-wall-clock — orders-form-complete test fails on a wall-clock limit of 100 ms on a loaded Mac
@@ -99,3 +101,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-01 coordinator: filed from the f05-07 author's pre-review note.
 - 2027-01-01 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: pre-review at `c54c916`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
