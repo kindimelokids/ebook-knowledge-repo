@@ -94,7 +94,27 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/orders-form-complete.test.ts:243 (`measuredGrowth` loop) | Nothing caps the run time, so a badly quadratic check hangs the test instead of failing it. Each shape runs 7 × (5 calls at n plus 5 calls at 10n), and the largest n is 200,000. | My mutant changed the `/^-?\d+$/` guard in `wholeDigits` to `/^-?0*\d+$/` (regex backtracking). The test never finished, and my 150 s alarm killed it (exit 142). CI would sit until its job timeout, with no "grew 100x" message. The old test would have hung on this too, so it is not a regression. |
+
+Lessons: none (no High).
+
+Notes:
+- 5 runs in a row at load 14–16: 24 pass, 0 fail each; growth test 550–625 ms; real asKept ratio 10.6–14.7 against a limit of 20.
+- Mutants: quadratic strip loop killed (40.2x, 27.8x); constant linear slowdown survives, correctly; regex 0* hangs (finding 1).
+- Diff test-only, within the declared module.
+````
+
+- M1 folded (coordinator exception to rule 6, 2027-01-02), test only: `measuredGrowth` has a 10 s budget per shape; one timed call at n that would pass the budget when multiplied by 100 (quadratic at 10n) fails at once, and the loop checks the budget after each sample; the message is "took longer than 10000 ms to sample".
+- Mutant: reviewer's `/^-?0*\d+$/` in `wholeDigits`: now fails cleanly (`took longer than 10000 ms to sample, so it does not grow linearly`) instead of hanging; src restored.
+- Mutant: quadratic zero-strip loop: killed (`10x the zeros took 24.0x the time`), as before.
+- Mutant: unused inner loop (removed by the JIT): survives, as expected.
 
 ## Handoff log
 
