@@ -4,13 +4,13 @@ title: "orders-form-complete test fails on a wall-clock limit of 100 ms on a loa
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/orders-form-complete.test.ts]
 depends_on: []
 milestone: side
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2027-01-01T23:47:17+0530
+branch: 
 created: 2027-01-01
 ---
 
@@ -56,3 +56,4 @@ It should measure that growth rather than an absolute time.
 ## Handoff log
 
 - 2027-01-01 coordinator: filed from the f05-07 author's pre-review note.
+- 2027-01-01 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
