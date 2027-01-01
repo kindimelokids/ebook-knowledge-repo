@@ -135,7 +135,24 @@ Notes:
 - The fix needs a test for an empty own-file set, and the same guard on the srclines line.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/pre-review.sh, the merge-commit loop under `changed=` (about lines 131-137: `git diff "$mc^2" "$mc"` grepped against `git diff "$mc^1" "$mc"`), and the header's "Known limit" | M2 fixes one thing and regresses another. A file now counts as the card's when the merge commit's result differs from both parents. On a chain card the tip holds the unmerged parent's work, which master lacks. So a file that the chain parent changed (tip vs master) and that master also changed in another hunk differs from both parents. It is pinned on the card although the card never touched it. The header's Known limit says only "a hunk master made in a file the **card** also changed". This file was changed by the chain parent, not the card. The tests pin only files the card itself wrote. None covers a file the tip and master both changed. | Reproduced in a scratch copy, on the real chain card `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text`. Tip 8771a81 already changes `src/modules/languages/catalogue/f05/en.ts`. I put one master commit on top of it that appends a line to the end of that file. The branch is the tip plus a `--no-ff` merge of origin/master and has **no own commit**. The result is `FAIL (a) src/modules/languages/catalogue/f05/en.ts is not under any of the card's modules` and `FAIL pre-review ... 1 problem(s)`. With the script one commit older (bae64762^), the same branch gives `PASS (a)`. The same false pin feeds (d), the review tier and the test selection. Merging master twice (own commits between the merges) gives the same single false FAIL. A shared catalogue file like this is one master touches often. The card was filed to stop exactly this kind of false FAIL, and AC1 ("(a) lists no file that only the merge brought") is broken. Two weaker cases of the same rule: (1) an octopus merge with master not as second parent (`git merge other origin/master`) pins every master file, 26 false problems and `REVIEW full (effort xhigh)` in my run; (2) the rule compares only against `mc^2`. |
+
+Lessons: 1 → class 9
+
+Notes:
+- H1 is fixed: both round 1 abort shapes now print (a) to (e), REVIEW light, OK, exit 0.
+- No `set -e` trap is left in any `$( )`, list, function end or piped group.
+- M2 against the asked cases: own commit plus clean merge and two merges of master pin no master files; a conflict resolution or file added in the merge commit is counted as the card's; `--no-ff` fine; octopus wrong only when master is not the second parent.
+- Real chain card at fa94882: NOTE line, PASS (a) to (e), REVIEW light, OK, exit 0, 31 test files.
+- pre-review.sh self-test 656 ok, 0 failures.
+````
 
 ## Handoff log
 
