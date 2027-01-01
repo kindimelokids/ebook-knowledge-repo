@@ -101,27 +101,27 @@ writer's-shape English book shows item "2." as three empty rings with no questio
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `test/render-picture.test.ts:409` (English, pages 21-25: the worksheet at :432-475, each kind: draw :444-448, choose :450-459, table :461-469 with its blank rows counted at :467-469, write :471-475, numbers :436-439) and `:562` (Hindi, pages 14-18: worksheet :583-596, blank rows counted at :592-595), real Typst 0.15.1, both pass at `fa94882`; N1, N2, N3, N4 each fail both; round 1's X2 (one blank row fewer) and X2c (one more) each fail both at the blank-row count (`2 !== 3`, `4 !== 3`) | yes |
+| AC1 | `test/render-picture.test.ts:415` (English, pages 21-25: the worksheet at :438-483, each kind: draw :450-454, choose :456-465, table :467-475 with its blank rows counted at :473-475 and each at least 10 mm high at :476-477, write :479-483, numbers :442-445) and `:570` (Hindi, pages 14-18: worksheet :591-605, blank rows counted at :600-603, each at least 10 mm high at :604), real Typst 0.15.1, both pass at `fa94882`; N1, N2, N3, N4 each fail both; round 1's X2 (one blank row fewer) and X2c (one more) each fail both at the blank-row count (`2 !== 3`, `4 !== 3`) | yes |
 | AC2 | The walk below, element by element, each with its test lines; mutants N22-N37, X23, X11 and HS1 each killed | yes |
-| AC3 | `test/render-picture.test.ts:446-448` and `:596` (a draw item: one white 0.9 x 1.8 in box, left of the items) and `test/render-picture.test.ts:627` (no draw item: no box, the numbers where the box was); N21 fails both f1 writer's-shape tests | yes |
-| AC4 | The `- Mutant:` lines below (N1-N4, N21, N22-N37, X2, X2c, X23, X11, HS1, each with its killing test); the comment at `test/render-picture.test.ts:376-377` reads "(Every item's printed text: the f1 walk below.)" and the table's at `:460` "then exactly its blank rows before item 4" | yes |
+| AC3 | `test/render-picture.test.ts:452-454` and `:605` (a draw item: one white 0.9 x 1.8 in box, left of the items) and `test/render-picture.test.ts:636` (no draw item: no box, the numbers where the box was); N21 fails both f1 writer's-shape tests | yes |
+| AC4 | The `- Mutant:` lines below (N1-N4, N21, N22-N37, X2, X2c, X23, X11, HS1, each with its killing test); the comment at `test/render-picture.test.ts:385-386` reads "(Every item's printed text: the f1 walk below.)" and the table's at `:466` "then exactly its blank rows before item 4" | yes |
 
-**The walk (AC2)**, every printed text of Let's talk and play and the answer key, English (`:406`, pages 21-25) and Hindi (`:544`, pages 14-18). English texts are matched whole (`whole`, :208, a wrapped text over its lines); Hindi is read line by line, the PDF reader's repeat of a cluster left out (`repeated` :536: a run of no width where the next begins, ending the run before it) and no other letter merged, so a text's own repeated letters (मदद, पापा) must be drawn (`squash` :529 only drops spaces; `drawnAt` :546), each text after the one before it. The table's blank rows are counted by its row rules (`rowRules` :202).
+**The walk (AC2)**, every printed text of Let's talk and play and the answer key, English (`:415`, pages 21-25) and Hindi (`:570`, pages 14-18). English texts are matched whole (`whole`, :214, a wrapped text over its lines); Hindi is read line by line, the PDF reader's repeat of a cluster left out (`repeated` :544: a run of no width where the next begins, ending the run before it) and no other letter merged, so a text's own repeated letters (मदद, पापा) must be drawn (`squash` :537 only drops spaces; `drawnAt` :554), each text after the one before it. The table's blank rows are counted by its row rules (`rowRules` :202).
 
 | Element | English | Hindi |
 |---|---|---|
-| Section heading (30 pt), its line | :419-420 | :580 |
-| Tips heading; each tip's number in its badge, its heading, its text, in order | :421-430 | :580-581 |
-| Worksheet heading (`Worksheet: <title>`), instructions | :433-435 | :586 |
-| Item numbers 1-4, in order, in one column, none 0 or 5 | :436-439 | :588-589 |
-| Draw: label; sketch box (AC3) | :444-448 | :586, :596 |
-| Choose: question; each option, in order, after its own ring | :450-459 | :586 (in order), :591 (rings) |
-| Table: header row, each column left to right; prefilled row under its columns; blank rows | :461-469 (blank rows counted :467-469) | :586, :592-595 (counted) |
-| Write: label; its ring | :471-475 | :586, :591 |
-| Quiz heading, its line; each question's number, question, options; each option's letter in its ring | :478-496 (questions in order :485, options in order :490) | :599-606 |
-| Questions heading, its line; each question's number, question, two writing lines | :499-508 | :609-612 |
-| Key heading, group title, quiz heading, each letter with its reason; each question, numbered, over its model answer | :511-518 | :615-617 |
-| Running head and page number of each page | :521-525 | :620-624 |
+| Section heading (30 pt), its line | :425-426 | :588 |
+| Tips heading; each tip's number in its badge, its heading, its text, in order | :427-436 | :588-589 |
+| Worksheet heading (`Worksheet: <title>`), instructions | :439-441 | :594 |
+| Item numbers 1-4, in order, in one column, none 0 or 5 | :442-445 | :596-597 |
+| Draw: label; sketch box (AC3) | :450-454 | :594, :605 |
+| Choose: question; each option, in order, after its own ring | :456-465 | :594 (in order), :599 (rings) |
+| Table: header row, each column left to right; prefilled row under its columns; blank rows | :467-475 (blank rows counted :473-475) | :594, :600-603 (counted) |
+| Write: label; its ring | :479-483 | :594, :599 |
+| Quiz heading, its line; each question's number, question, options; each option's letter in its ring | :486-504 (questions in order :493, options in order :498) | :608-615 |
+| Questions heading, its line; each question's number, question, two writing lines | :507-516 | :618-621 |
+| Key heading, group title, quiz heading, each letter with its reason; each question, numbered, over its model answer | :519-526 | :624-626 |
+| Running head and page number of each page | :529-533 | :629-633 |
 
 **pre-review** at `fa94882`: OK, all checks passed, 31 test files pass (with `p0f-70`'s handling the origin/master merges are not
 read as the card's). The card changes one file, `test/render-picture.test.ts`, and no source line. Round 1's pre-review note (5 FAIL (a) from
@@ -146,33 +146,34 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
   Mutants, one line each: `- Mutant: <file:line> <change>, killed by <test file:line>`.
   Notes: 3: the dependents (f05-08, f05-09, f03-05a, f12-04, `.m1`-`.m3`) depend on this card and read no test of it; 4: the pages (21-26 English, 14-19 Hindi) measured on `6ef05a0`, origin/master merged;
   5, 6: every assertion reads the PDF real Typst 0.15.1 made, positions and rings included; the Hindi walk reads the Devanagari as drawn, with no letter-spacing (the runs are clusters, upright Kohinoor);
-  8: the comment at :376-377 was the one text that claimed a ring check; 11: no source is cited. 26 mutants (21 in round 1, X2, X2c, X23, X11, HS1 in round 2), each run on its own, the file restored after each, all killed:
-- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N1) `span(theme, o)` dropped from the choose options (round 2 High), killed by `test/render-picture.test.ts`:455 ("Red" after "Which colour was the kite?") and :586 ("लाल")
-- Mutant: `src/modules/render/adapters/typst/book.typ:1213` (N2) `span(theme, item.label)` dropped from the choose item (round 2 High), killed by `test/render-picture.test.ts`:450 and :586
-- Mutant: `src/modules/render/adapters/typst/book.typ:1222` (N3) `table.header(...)` dropped (round 2 High), killed by `test/render-picture.test.ts`:463 (the table's header) and :586 ("कैसे मदद की")
-- Mutant: `src/modules/render/adapters/typst/book.typ:1229` (N4) `str(k + 1)` to `str(k)`, items numbered from 0 (round 2 High), killed by `test/render-picture.test.ts`:437 and :588
-- Mutant: `src/modules/render/adapters/typst/book.typ:1231` (N21) `if drawn {` to `if false {`, the sketch box never drawn (round 2 Low 3), killed by `test/render-picture.test.ts`:447 (one sketch box) and :596
-- Mutant: `src/modules/render/adapters/typst/book.typ:1210` (N22) the write item's `ring(theme)` dropped, killed by `test/render-picture.test.ts`:474 (a ring after the write item's words) and :591
-- Mutant: `src/modules/render/adapters/typst/book.typ:1210` (N23) the write item's label dropped, killed by `test/render-picture.test.ts`:471 and :586
-- Mutant: `src/modules/render/adapters/typst/book.typ:1226` (N24) the draw item's label dropped to `[]`, killed by `test/render-picture.test.ts`:444 and :586
-- Mutant: `src/modules/render/adapters/typst/book.typ:1223` (N25) the table's prefilled rows dropped, killed by `test/render-picture.test.ts`:466 (the prefilled row) and :586
-- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N26) choose options in reverse (`item.options.rev()`), killed by `test/render-picture.test.ts`:455 ("Blue" after "Red") and :586
-- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N27) the ring before each choose option dropped, killed by `test/render-picture.test.ts`:457 ("Red" after its ring) and :591
-- Mutant: `src/modules/render/adapters/typst/book.typ:1256` (N28) the quiz ring's letter dropped (`ring(theme)`), killed by `test/render-picture.test.ts`:494 and :605
-- Mutant: `src/modules/render/adapters/typst/book.typ:1263` (N29) one writing line under each question (`range(1)`), killed by `test/render-picture.test.ts`:507 and :612
-- Mutant: `src/modules/render/adapters/typst/book.typ:1303` (N30) the key's model answer dropped, killed by `test/render-picture.test.ts`:517 and :615
-- Mutant: `src/modules/render/adapters/typst/book.typ:1242` (N31) each extra's line (`e.lead`) dropped, killed by `test/render-picture.test.ts`:434, :479 and :586, :599
-- Mutant: `src/modules/render/adapters/typst/book.typ:1274` (N32) the section's line (`part.lead`) dropped, killed by `test/render-picture.test.ts`:420 and :580
-- Mutant: `src/modules/render/adapters/typst/book.typ:1247` (N33) each tip's text dropped, killed by `test/render-picture.test.ts`:425 and :580
-- Mutant: `src/modules/render/adapters/typst/book.typ:1253` (N34) each quiz question dropped, killed by `test/render-picture.test.ts`:483 and :599
-- Mutant: `src/modules/render/adapters/typst/book.typ:1261` (N35) each question of the QnA dropped, killed by `test/render-picture.test.ts`:503 and :609
-- Mutant: `src/modules/render/adapters/typst/book.typ:1302` (N36) the key's numbered question dropped, killed by `test/render-picture.test.ts`:516 and :615
-- Mutant: `src/modules/render/adapters/typst/book.typ:1196` (N37) the badge's number dropped (`[]`), killed by `test/render-picture.test.ts`:427 (tip 1's number in its badge) and :581
-- Mutant: `src/modules/render/adapters/typst/book.typ:1224` (X2, round 1 High) `range(item.blankRows * n)` to `range((item.blankRows - 1) * n)`, one blank row fewer, killed by `test/render-picture.test.ts`:469 and :595 ("exactly 2 blank rows", 2 !== 3)
-- Mutant: `src/modules/render/adapters/typst/book.typ:1224` (X2c, round 1 High) `range((item.blankRows + 1) * n)`, one blank row more, killed by `test/render-picture.test.ts`:469 and :595
-- Mutant: `src/modules/render/adapters/typst/book.typ:1252` (X23) quiz questions in reverse (`e.questions.rev()`), killed by `test/render-picture.test.ts`:485 ("question 2 below question 1's options") and :599
-- Mutant: `src/modules/render/adapters/typst/book.typ:1254` (X11) quiz options in reverse (`q.options.rev().enumerate()`), killed by `test/render-picture.test.ts`:490 ("a blue ball" after "a red kite") and :599
-- Mutant: `src/modules/render/adapters/typst/book.typ:43` (HS1, round 1 Low 2) in Hindi spans only, "मदद" drawn "मद" and "पापा" "पा", killed by `test/render-picture.test.ts`:586 ("कैसे मदद की")
+  8: the comment at :385-386 was the one text that claimed a ring check; 11: no source is cited. 27 mutants (21 in round 1, X2, X2c, X23, X11, HS1 in round 2, T1 after it), each run on its own, the file restored after each, all killed:
+- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N1) `span(theme, o)` dropped from the choose options (round 2 High), killed by `test/render-picture.test.ts`:461 ("Red" after "Which colour was the kite?") and :594 ("लाल")
+- Mutant: `src/modules/render/adapters/typst/book.typ:1213` (N2) `span(theme, item.label)` dropped from the choose item (round 2 High), killed by `test/render-picture.test.ts`:456 and :594
+- Mutant: `src/modules/render/adapters/typst/book.typ:1222` (N3) `table.header(...)` dropped (round 2 High), killed by `test/render-picture.test.ts`:469 (the table's header) and :594 ("कैसे मदद की")
+- Mutant: `src/modules/render/adapters/typst/book.typ:1229` (N4) `str(k + 1)` to `str(k)`, items numbered from 0 (round 2 High), killed by `test/render-picture.test.ts`:443 and :596
+- Mutant: `src/modules/render/adapters/typst/book.typ:1231` (N21) `if drawn {` to `if false {`, the sketch box never drawn (round 2 Low 3), killed by `test/render-picture.test.ts`:453 (one sketch box) and :605
+- Mutant: `src/modules/render/adapters/typst/book.typ:1210` (N22) the write item's `ring(theme)` dropped, killed by `test/render-picture.test.ts`:482 (a ring after the write item's words) and :599
+- Mutant: `src/modules/render/adapters/typst/book.typ:1210` (N23) the write item's label dropped, killed by `test/render-picture.test.ts`:479 and :594
+- Mutant: `src/modules/render/adapters/typst/book.typ:1226` (N24) the draw item's label dropped to `[]`, killed by `test/render-picture.test.ts`:450 and :594
+- Mutant: `src/modules/render/adapters/typst/book.typ:1223` (N25) the table's prefilled rows dropped, killed by `test/render-picture.test.ts`:472 (the prefilled row) and :594
+- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N26) choose options in reverse (`item.options.rev()`), killed by `test/render-picture.test.ts`:461 ("Blue" after "Red") and :594
+- Mutant: `src/modules/render/adapters/typst/book.typ:1214` (N27) the ring before each choose option dropped, killed by `test/render-picture.test.ts`:463 ("Red" after its ring) and :599
+- Mutant: `src/modules/render/adapters/typst/book.typ:1256` (N28) the quiz ring's letter dropped (`ring(theme)`), killed by `test/render-picture.test.ts`:502 and :614
+- Mutant: `src/modules/render/adapters/typst/book.typ:1263` (N29) one writing line under each question (`range(1)`), killed by `test/render-picture.test.ts`:515 and :621
+- Mutant: `src/modules/render/adapters/typst/book.typ:1303` (N30) the key's model answer dropped, killed by `test/render-picture.test.ts`:525 and :624
+- Mutant: `src/modules/render/adapters/typst/book.typ:1242` (N31) each extra's line (`e.lead`) dropped, killed by `test/render-picture.test.ts`:440, :487 and :594, :608
+- Mutant: `src/modules/render/adapters/typst/book.typ:1274` (N32) the section's line (`part.lead`) dropped, killed by `test/render-picture.test.ts`:426 and :588
+- Mutant: `src/modules/render/adapters/typst/book.typ:1247` (N33) each tip's text dropped, killed by `test/render-picture.test.ts`:431 and :588
+- Mutant: `src/modules/render/adapters/typst/book.typ:1253` (N34) each quiz question dropped, killed by `test/render-picture.test.ts`:491 and :608
+- Mutant: `src/modules/render/adapters/typst/book.typ:1261` (N35) each question of the QnA dropped, killed by `test/render-picture.test.ts`:511 and :618
+- Mutant: `src/modules/render/adapters/typst/book.typ:1302` (N36) the key's numbered question dropped, killed by `test/render-picture.test.ts`:524 and :624
+- Mutant: `src/modules/render/adapters/typst/book.typ:1196` (N37) the badge's number dropped (`[]`), killed by `test/render-picture.test.ts`:433 (tip 1's number in its badge) and :589
+- Mutant: `src/modules/render/adapters/typst/book.typ:1224` (X2, round 1 High) `range(item.blankRows * n)` to `range((item.blankRows - 1) * n)`, one blank row fewer, killed by `test/render-picture.test.ts`:475 and :603 ("exactly 2 blank rows", 2 !== 3)
+- Mutant: `src/modules/render/adapters/typst/book.typ:1224` (X2c, round 1 High) `range((item.blankRows + 1) * n)`, one blank row more, killed by `test/render-picture.test.ts`:475 and :603
+- Mutant: `src/modules/render/adapters/typst/book.typ:1252` (X23) quiz questions in reverse (`e.questions.rev()`), killed by `test/render-picture.test.ts`:493 ("question 2 below question 1's options") and :608
+- Mutant: `src/modules/render/adapters/typst/book.typ:1254` (X11) quiz options in reverse (`q.options.rev().enumerate()`), killed by `test/render-picture.test.ts`:498 ("a blue ball" after "a red kite") and :608
+- Mutant: `src/modules/render/adapters/typst/book.typ:43` (HS1, round 1 Low 2) in Hindi spans only, "मदद" drawn "मद" and "पापा" "पा", killed by `test/render-picture.test.ts`:594 ("कैसे मदद की")
+- Mutant: `src/modules/render/adapters/typst/book.typ:1224` (T1, round 2 Low 1) the blank cells' `block(height: step(theme, 3))` to `block(height: 0pt)`, each blank row 4.1 mm high, killed by `test/render-picture.test.ts`:477 and :604 ("blank row 1 is 4.1 mm high, at least 10 mm")
 <!-- self-review: end -->
 
 <!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
@@ -288,3 +289,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `fa94882`: OK, all checks passed; the card's tests 31 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2: H1 fixed test-first (blank rows counted by the table's row rules, English and Hindi; X2 and X2c fail); folded as a coordinator exception to rule 6 (2027-01-02): the English quiz's order (X23, X11 killed in English) and L2 (only the reader's repeat of a cluster is dropped; HS1 fails). Tests only, `ea2fed1` and `fa94882`; origin/master merged (`e084b41`). CI run 53200376117 Success at `fa94882`: https://github.com/kindimelokids/ebook-app/actions/runs/53200376117. `chain.sh --check-base` exits 0. `render-picture` 18/18 alone under real Typst. Released to review.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). 
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 PASS; both Lows folded as a coordinator exception to rule 6 (2027-01-02). L1: each blank row at least 10 mm high, English :476-477 and Hindi :604 (`blankHeights` :205); T1 fails both ("blank row 1 is 4.1 mm high"), `7170ef4`. L2: the comment's citation is now `:385-386`, and every test-line citation of the Pre-flight is moved to the head's lines. origin/master merged (`35f1ce7`, pushed); `render-picture` 18/18 alone under real Typst; `chain.sh --check-base` exits 0.
