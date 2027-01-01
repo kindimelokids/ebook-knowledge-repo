@@ -180,7 +180,36 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `src/modules/render/adapters/typst/book.typ` `picture-cover` (~1096-1108), `picture-title-page`, `picture-extra` (tips, MCQ rings), `picture-worksheet`, `picture-back-cover` (~1312-1330); `src/modules/layout/templates/picture.ts:65` | Several things the card draws have no test. I ran 28 extra mutants. 14 survived and left `layout-picture` (22) and `render-picture` (13) green under real Typst, including these. **(A)** The cover subtitle is dropped (`if false`). Feature-05 AC4 requires it. **(AK)** The title-page subtitle is dropped. **(D)** A tip's heading is not drawn. **(AB)** The worksheet's `instructions` are dropped. **(E)** The MCQ option letters are removed from their rings. **(U)** A table's blank rows are ignored. **(AF)** The back-cover author pill moves to the bottom right. **(H)** `calc.min` becomes `calc.max` in the back cover's foot, so the card can grow into the barcode area (feature-05 D1). **(AG)** The cover picture is placed at the top. | The writer's strict schema makes every property required, and its picture prompt asks for instructions. So every generated picture book carries tip headings and worksheet instructions. No fixture has them, so the real-engine tests never render the shape generation actually makes. Each mutant above drops printed text or breaks a stated layout rule, and the suite stays green. Example: (E) gives a quiz with unlabelled rings while the key still prints "1. A". |
+| 2 | Medium | `book.typ` `picture-cover` | The cover's title and subtitle have no bound and report no overflow. | "The Little Elephant Who Could Not Sleep" (39 characters, a realistic title) sets 3 lines at 54 pt. The black 20 pt subtitle and the pill then sit on the cover picture, and `overflows` is `[]`. A 68-character title runs the title itself onto the picture, also unreported. The plan lists only story-page boxes, and no other type reports cover overflow either. Follow-up card. |
+| 3 | Medium | `src/modules/layout/types.ts` (`StoryPlace`); `render/types.ts` `Overflow` | The string `partRef` contract is written only in this card's handoff log. p6-f05-09 does not load this card. | Today `run.ts` `freeVerdict` treats any string `partRef` as final. So once f05-09 makes picture books, a story page over 4 lines fails the whole attempt, after its pictures are made, instead of rewriting that part. This unless f05-09 maps `body.parts[p]…` to `{kind:'story-part', part:p, pages}`. No AC of f05-08 or f05-09 says so. It should be recorded as a known input on f05-09, as was done for the case book's `.m3` finding. |
+| 4 | Medium | `src/modules/layout/themes/picture.ts:122` | Every story page, the contents rows and the back-cover text are set in ChalkboardSE-Light, not the approved Regular. This is deviation (9), recorded by the author. | I checked the font file: the OS/2 weight is 400 for both Light and Regular, so Typst cannot choose between them. The strokes on every page are visibly thinner than `contact-sheet-screen.jpg`. The fix is a font-file pin (follow-up), not a blocker. |
+| 5 | Medium | `design/book-themes/picture-book/STYLE.md` §Story page | STYLE.md says text over 4 lines "continues onto the next page". The code clips it and reports it (card AC2, ADR 0003 D5). | Two texts disagree (class 8). The next session reading STYLE.md expects the book to run on. The code is right; STYLE.md or a known-issues entry needs aligning. |
+| 6 | Medium | `book.typ` `picture-lets-talk` | With the generated shape (tip headings plus instructions), the sample's page-21 arrangement does not hold. | English grows from 25 to 26 pages. The worksheet is moved whole to page 22, leaving about 40% of page 21 empty. Page 22 then holds only the worksheet, because the quiz opens a new page. Not blank, and fit counts pages, but it is not the approved look, and no test shows it. |
+| 7 | Medium | `book.typ` picture functions | Cosmetic mutants that survive: (B) the pill ignores `--byline-top`; (F) 1 writing line instead of 2; (G) the write-item ring; (N) the frame border; (O) the contents gap before the extras; (S) the sketch box always drawn; (T) the choose-item rings. | Any of these can regress with the suite green. Follow-up test card. |
+| 8 | Low | `book.typ` `picture-cover` | The cover pill reads "Mira Anand". The approved sample reads "by Mira Anand". This is not among the 9 recorded deviations. | An undocumented difference from the sample. |
+| 9 | Low | `book.typ` `picture-worksheet` | The sketch box is empty white, where the sample draws a dashed kite, while the item still says "Colour the kite". | Part of the same "no drawing is made" choice as deviation (2). Note it for feature 06. |
+
+Lessons: 1 → class 1
+
+Notes:
+- Rendered under real Typst 0.15.1: English 25 pages, parts on 5, 9, 13, 17; overflow clipped and reported as body.parts[p].pages[q]; Hindi 18 pages, upright, no letter-spacing, matras intact.
+- Deviations: Light vs Regular acceptable now (#4); cover subtitle required but untested and unbounded (#1, #2); 4-line clipping acceptable, STYLE.md needs aligning (#5); rings not drawn acceptable; Hindi fonts match indian-languages/tokens.md, fixed words still need a Hindi reader.
+- partRef string locks in nothing; the risk is that f05-09 misses it (#3).
+- 14 PDFs byte-identical between 6053688 and 34a40ef (course, case, how-to, en and hi); render.test 66/66 under real Typst.
+- The two pre-review FAILs are outside this card.
+- tsc clean; layout-picture 22/22, render-picture 13/13, and all neighbouring suites pass.
+- Mutants killed: C, I, J, K, L, M, P, AC, AJ, AL, AM.
+````
+
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
