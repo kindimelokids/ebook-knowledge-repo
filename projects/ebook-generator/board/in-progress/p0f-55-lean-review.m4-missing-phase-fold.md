@@ -66,7 +66,23 @@ a card whose `phase:` is empty or only a comment (`fm_get` reads both as `''`; r
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+Tests written and committed first (1d3a4aba): `fold-scope.sh` failed 12 checks, then 0 after the fix.
+Under `/bin/bash` 3.2, one at a time: `fold-scope.sh` 0 failures, `board-scripts.sh` 0 failures, `any-tool.sh`,
+`known-issues-rule.sh`, `pending-rule.sh` all ok. `definition-of-done.md` 300 lines, `claim-protocol.md` 273,
+`INDEX.md` 123; INDEXes unchanged (only a sentence edited).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `fold_refusal` has a `''` case saying "not 1-5"; `fs-nophase` (no phase), new `fs-empty` (`phase:`) and `fs-comment` (`phase: # TBD`), all `modules: []`, are in the refused set (3 checks each); 12 checks failed before the fix | yes |
+| AC2 | `board-scripts.sh`: `fold-1 fold-2 fold-3 fold-nl fold-x1 fold-x10`, `fold-claimed` and the `rb-/rs-/ro-` cards carry `phase=2`; 0 failures | yes |
+| AC3 | `INDEX.md`, `definition-of-done.md`, `claim-protocol.md` now say "any card whose `phase:` is missing, empty or not 1-5"; `fold-scope.sh` m3 AC5 greps that string; `release.sh` header and `fold_refusal` comment changed to match | yes |
+| AC4 | the five scripts pass under `/bin/bash` 3.2 (above); documents within 300 lines | yes |
+
+- Mutant: drop the `''` case in `fold_refusal` (the pre-fix code) -> the 12 checks of `fs-nophase`, `fs-empty`, `fs-comment` and the AC5 greps fail.
+- Mutant: the `''` message without "not 1-5" -> 4 `fold-scope.sh` checks fail ("it says why"), restored.
+- Mutant: remove `phase=2` from the `board-scripts.sh` fold fixtures -> not run (11 minute script); the refusal is the same code path `fs-nophase` kills.
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
