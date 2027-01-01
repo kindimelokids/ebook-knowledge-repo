@@ -4,7 +4,7 @@ title: "Writer language check follow-ups from round 2: quoted English beside one
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -13,7 +13,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2027-01-02T01:27:22+0530
 branch: card/p6-f03-01-write-course-book.m2-gathered
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -200,6 +200,8 @@ Notes:
 - Own mutants: unquoted-only denominator killed; first quote only and Latin per quote survive (findings 2, 3); split on " " equivalent.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: written from `p6-f03-01-write-course-book.m1-gathered` round 2 FAIL, findings 4 to 6. Not claimed. `depends_on` the last fix card, so its tests and `checks.ts` are the base.
@@ -214,3 +216,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 fix at `4676941`. Mostly quoted English counts whole only in titles, headings and the back cover. Set-apart English in running text and the extras stays masked, as on base and as f12 AC22a asks. So round 1's objection to my `p6-f12-02` line no longer applies: a mostly quoted paragraph among Hindi paragraphs passes the writer again, and `p6-f12-02` still needs no change. Finding 4's paragraph case is accepted in running text under AC22a and refused as a title or back cover (Pre-flight, AC1). Round 1 Low 4 is accepted as recorded (the `+`→`*` mutant line). Low 5 is fixed: the reviewer line now says `high`.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `4676941`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier full (effort xhigh).
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). 
