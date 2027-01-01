@@ -4,7 +4,7 @@ title: "The first plan asks a chapter of 7 to 10 pages for the words that set it
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation/fit.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m8-first-plan-pages]
 milestone: C
@@ -243,3 +243,4 @@ Notes:
 - 2027-01-01 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-c24486af: pre-review at `387ed77`: OK, all checks passed; the card's tests 16 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). AC1-AC3 met; CI 53193272899 Success at 387ed77; real engine 94/94
+- 2027-01-02 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; 2 Lows folded
