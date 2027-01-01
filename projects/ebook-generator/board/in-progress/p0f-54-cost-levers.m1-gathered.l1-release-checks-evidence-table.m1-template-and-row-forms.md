@@ -72,7 +72,20 @@ Round 2 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (PA
 
 ## Pre-flight
 
-- [ ] Checked against the checklist on <date>, <n> items fixed.
+- [x] Checked against the reviewer-code checklist on 2027-01-02, 0 items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `factory/templates/task-card.md:66-76`: skeleton table with an `AC1` row kept, text now says release.sh also refuses a missing table or `ACn` row | yes |
+| AC2 | `factory/scripts/release.sh:352-361` reads ids in each row's first cell; tests `board-scripts.sh` "54.l1.m1 AC2" (comma, backticks, no closing pipe) and all 54.l1 tests pass; full board-scripts.sh: 0 failure(s), 1070 ok | yes |
+| AC3 | each of factory/scripts/tests/*.sh run one at a time under /bin/bash 3.2, all exit 0: any-tool 158, board-scripts 1070, chain 230, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 447, pending-rule 35, pre-review 619, session-identity 67, worktree-base 26 ok, 0 FAIL; dry-run.sh exits 0 (prints no ok lines) | yes |
+
+- Mutant: drop `\**` from the criteria grep in release.sh -> killed by "54.l1.m1 AC1 bold criteria ids with no table: refused".
+- Mutant: drop the `|$` end-of-line branch of the id boundary -> killed by "54.l1.m1 AC2 a row with no closing pipe counts".
+- Mutant: read the third cell instead of the first (`print $3`) -> killed by 15 tests, e.g. "54.l1 AC2 a complete table releases".
+- Mutant: drop the `[^0-9]` digit boundary -> killed by "54.l1 AC1 a row AC10 is no row for AC1".
+- Mutant: count any line, not only lines starting with `|` -> killed by "54.l1 AC1 'x | AC2' in a sentence is no row".
+- Tests written first: failed 5 (comma and backtick cases) before release.sh changed (commit b14dfd47).
 
 ## Review
 
