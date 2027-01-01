@@ -4,7 +4,7 @@ title: "Every printed text of every Let's talk and play element, each worksheet 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f05-07-lay-out-picture-book
 depth: 1
 source: review of p6-f05-07-lay-out-picture-book round 2, 2027-01-02
 created: 2027-01-02
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2027-01-02T01:33:52+0530
+branch: card/p6-f05-07-lay-out-picture-book.f1-worksheet-item-text
 ---
 
 # p6-f05-07-lay-out-picture-book.f1-worksheet-item-text — fix surviving finding: worksheet-item-text
@@ -110,3 +110,4 @@ writer's-shape English book shows item "2." as three empty rings with no questio
 
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: created by split.sh from p6-f05-07-lay-out-picture-book round 2 (depth 1).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: filled from the parent's round-2 verdict: the High verbatim, M2 and L3 folded as a coordinator exception to rule 6 (2027-01-02).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
