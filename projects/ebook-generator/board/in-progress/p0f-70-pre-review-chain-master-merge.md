@@ -104,6 +104,12 @@ Known limit: a hunk master made in a file the card also changed is still read as
 - Mutant: (d) path list left as `src test tests` in merged mode, killed by p0f-70 AC1 (d) reads no TODO that master's side added.
 - Mutant: numstat left unrestricted, killed by p0f-70 AC1 the review tier counts no source line master's side added.
 - Mutant: `! g merge-base --is-ancestor` negation dropped (detects a merge when none), killed by p0f-70 AC4 a chain card that never merged master (and 11 others).
+- Round 2 (fixes of round 1: H1, M2, L3), red first at 19b938b9 (13 FAIL), fixed at the next commit. H1: the `[ n -gt 0 ] && g diff` lists inside `$( )` on the (d) and `srclines` lines are now `if` blocks; no other `&&` list sits inside a `$( )` (grep). M2: a merge commit's files that differ from both its first parent and its master side (second parent) are the card's; the header's Known limit says so. L3: a NOTE check.
+- Mutant: pre-review.sh merge-commit filter `grep -Fxf vs2` dropped (master's files counted), killed by tests/pre-review.sh p0f-70 r1 M2 "a master file is still not named" (and 18 more).
+- Mutant: pre-review.sh merge-commit loop emptied, killed by p0f-70 r1 M2 "a file added in the merge commit is the card's" (3).
+- Mutant: pre-review.sh NOTE line removed, killed by p0f-70 r1 L3.
+- Mutant: pre-review.sh (d) guard `if true`, killed by p0f-70 r1 H1 "own files all outside src/test/tests" and "no own commit" (10).
+- Round 2 test run, all 12 `factory/scripts/tests/*.sh` one at a time under /bin/bash 3.2, 0 failures: any-tool 158, board-scripts 1046, chain 230, dry-run exit 0, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 467, pending-rule 35, pre-review 656, session-identity 67, worktree-base 26.
 - Equivalent mutant: `DIFFR=("$base" HEAD)` -> `("$base...HEAD")`: the tip is an ancestor of HEAD, so both name the same diff.
 
 ## Review
