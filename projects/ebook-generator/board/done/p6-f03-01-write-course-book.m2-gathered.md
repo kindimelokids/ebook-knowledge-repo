@@ -4,7 +4,7 @@ title: "Writer language check follow-ups from round 2: quoted English beside one
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -251,3 +251,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 split. Finding 1 (High) goes to the fix card `p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english`. Finding 2 (Medium) is folded into that card word for word, as a coordinator exception to rule 6 (2027-01-02), so no follow-up card was filed. The card has no dependents to re-point (no card outside done/ names it in depends_on). The chain line is added to HANDOFF Known gaps. `card/p6-f03-01-write-course-book.m2-gathered` at `4676941` is pushed and not merged: rule 1, because the fix card is open. The merge item stays unticked until the chain's last card passes.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 2 split into 1 fix card(s)
