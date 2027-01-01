@@ -237,3 +237,16 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 fix at `4676941`. Mostly quoted English counts whole only in titles, headings and the back cover. Set-apart English in running text and the extras stays masked, as on base and as f12 AC22a asks. So round 1's objection to my `p6-f12-02` line no longer applies: a mostly quoted paragraph among Hindi paragraphs passes the writer again, and `p6-f12-02` still needs no change. Finding 4's paragraph case is accepted in running text under AC22a and refused as a title or back cover (Pre-flight, AC1). Round 1 Low 4 is accepted as recorded (the `+`→`*` mutant line). Low 5 is fixed: the reviewer line now says `high`.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `4676941`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| title-groups-keep-subject-english | `p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english` |
+
+See standards/review-loop.md#the-split.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
