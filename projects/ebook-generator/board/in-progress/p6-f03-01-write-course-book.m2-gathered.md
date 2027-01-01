@@ -69,7 +69,7 @@ Gathered from `p6-f03-01-write-course-book.m1-gathered` round 2 (FAIL, 2026-12-3
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2027-01-02, 2 items fixed (two surviving mutants of the new measure, m5 and m6 below, got tests in `2054813`).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2027-01-02, 2 items fixed (two surviving mutants of the new measure, m5 and m6 below, got tests in `2054813`); again for round 2 on 2027-01-02, 15 items fixed: the 12 title-group mutants and the back-cover mutant got `test/writer.test.ts:1507` and `:1363`, and round 1's first-quote and per-quote mutants got `:1493` and `:1499`.
 
 <!-- self-review: begin. Written once by pre-review.sh --write from factory/standards/review-lessons.md -->
 Self-review (`factory/standards/review-lessons.md`): tick each class once checked, or say on its line why it cannot apply.
@@ -88,56 +88,8 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
   Mutants, one line each: `- Mutant: <file:line> <change>, killed by <test file:line>`.
 <!-- self-review: end -->
 
-<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
-- pre-review p6-f03-01-write-course-book.m2-gathered at `0cd1958` (base `cb63c4d`), 2027-01-02: OK, all checks passed. Review tier: full (effort xhigh): money or deletion: the title.
-  The card's tests (`pre-review.sh --tests`): 23 file(s), 23 pass, 0 fail: `test/book-schema-2.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/library-being-made.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-language.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
-
-  | AC | Evidence (file:line or command) | Met? |
-  |---|---|---|
-  | AC1 | `test/writer.test.ts:1362` AC1 (m2): one Hindi word outside the quotes does not hide quoted English: the title, the quoted testimonials and the quoted paragraph are refused (pass, b8e5f82); `test/writer.test.ts:1374` AC1 (m2): quoted English is left out while it is at most two thirds of its text's words; beyond that the text counts whole (pass, b8e5f82); `test/writer.test.ts:1394` AC1 (m2): a text counted whole still leaves its code out: a quoted formula with one Hindi word is judged by the Hindi (pass, b8e5f82) | yes |
-  | AC2 | `test/writer.test.ts:1415` AC2 (m2): a Hindi title that keeps a Latin brand name costs one re-ask naming the Devanagari script, and the title written as the prompt asks is accepted (pass, b8e5f82) | yes |
-  | AC3 | `test/writer.test.ts:1432` AC3 (m2) (a): a formula with no call is left out whole: "=Sheet2!B3*Rate" beside Hindi is not counted (pass, b8e5f82); `test/writer.test.ts:1436` AC3 (m2) (b): a wholly quoted function name counted whole still leaves the name out: “VLOOKUP” and “HLOOKUP” beside a Hindi heading are accepted (pass, b8e5f82); `test/writer.test.ts:1442` AC3 (m2) (c): a bracket after Hindi is left out only when it holds no Devanagari: a Hindi aside in brackets is counted (pass, b8e5f82); `test/writer.test.ts:1446` AC3 (m2) (d): a group of exactly half Devanagari letters is accepted: at least half (pass, b8e5f82); `test/writer.test.ts:1451` AC3 (m2) (e): only an error value is left out after #: an English hashtag is counted (pass, b8e5f82); `test/writer.test.ts:1455` AC3 (m2) (f): a one-letter capital is a letter of English, counted: "A Guide to एक्सेल सीखना" is refused (pass, b8e5f82) | yes |
-
-  ```
-  pre-review p6-f03-01-write-course-book.m2-gathered: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-36/p6-f03-01-write-course-book.m2-gathered
-  PASS (a) every changed file is under a declared module
-  PASS (b) no relative new URL with import.meta.url under src/
-  PASS (c) a test-only commit (b8e5f82) precedes the first commit that touches src/ (0cd1958)
-  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
-  PASS (e) the working tree is clean
-  WARN (m) the card changes code (src/ or factory/scripts/) and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)
-  TESTS (t) 23 test file(s) are this card's: test/book-schema-2.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/library-being-made.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-language.test.ts test/writer-picture.test.ts test/writer.test.ts
-  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
-  PASS (t) test/book-schema-2.test.ts
-  PASS (t) test/generation-one-attempt.test.ts
-  PASS (t) test/generation-rewrite.test.ts
-  PASS (t) test/generation.test.ts
-  PASS (t) test/instrumentation.test.ts
-  PASS (t) test/library-being-made.test.ts
-  PASS (t) test/library-download-local.test.ts
-  PASS (t) test/orders-draft.test.ts
-  PASS (t) test/orders-form-complete.test.ts
-  PASS (t) test/orders-local-make.test.ts
-  PASS (t) test/orders-not-offered-yet.test.ts
-  PASS (t) test/orders-order-words.test.ts
-  PASS (t) test/orders-topic-refusal.test.ts
-  PASS (t) test/start-up-database.test.ts
-  PASS (t) test/tsx-modules.test.ts
-  PASS (t) test/worker-concurrency.test.ts
-  PASS (t) test/worker-entry.test.ts
-  PASS (t) test/worker-render.test.ts
-  PASS (t) test/writer-case.test.ts
-  PASS (t) test/writer-how-to.test.ts
-  PASS (t) test/writer-language.test.ts
-  PASS (t) test/writer-picture.test.ts
-  PASS (t) test/writer.test.ts
-  REVIEW full (effort xhigh): money or deletion: the title
-  OK pre-review p6-f03-01-write-course-book.m2-gathered: all checks passed
-  ```
-<!-- pre-review.sh: end -->
-
 - Round 2 (after round 1 FAIL): base `cb63c4d`, head `4676941`. Round 2 commits: `abfa63c`, then `e2ec66f` (tests, each failing on `0cd1958`), then `4676941` (src).
-- Full suite: GitHub Actions run CI_URL on `4676941` (tsc, `npm test`, build): CI_RESULT. Round 1's run https://github.com/kindimelokids/ebook-app/actions/runs/53192847080 on `0cd1958`: Success.
+- Full suite: GitHub Actions run https://github.com/kindimelokids/ebook-app/actions/runs/53197535078 on `4676941` (tsc, `npm test`, build): Success. Round 1's run https://github.com/kindimelokids/ebook-app/actions/runs/53192847080 on `0cd1958`: Success.
 - Local, one file at a time: `test/writer.test.ts` 110/110, `writer-language` 23/23, `writer-case` 66/66, `writer-how-to` 40/40, `writer-picture` 43/43, `book-schema-2` 16/16. `npx tsc --noEmit` is clean.
 - AC1. The measure is words, not letters. It is the doc comment of `mostlyQuotedEnglish`, `checks.ts:36-48`: a text whose words with a Latin letter inside “ ”, summed over all its quotes, are more than two thirds of its words. By letters the two texts cannot be told apart: the round 1 heading is 30 quoted of 35 letters (86%), and `“Excel Made Easy for Beginners” गाइड` is 25 of 28 (89%). By words they are 5 of 8 (62%) and 5 of 6 (83%).
   - Round 2, coordinator decision (owner-delegated 2027-01-02): f12 AC22a wins. Such a text counts whole, quotes included, only in a title group (`Titles`, `checks.ts:130-134`): the book, chapter, section, step, case and part titles and headings, and the back cover (`index.ts:371`). In running text, tips, Q&A, a case part, a story page and the list of what you need, set-apart English stays masked, as on base.
@@ -173,6 +125,53 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: `src/modules/writer/checks.ts:46` every quoted word counted, not only those with a Latin letter, killed by `test/writer.test.ts:1375`, `:1499` (2 fail)
 - Mutant: `src/modules/writer/checks.ts:34` a word with no letter (a dash) counted as a word, killed by `test/writer.test.ts:1375` (1 fail)
 - Residual risk: a Hindi title, heading or back-cover paragraph that is mostly quoted English (a long quoted menu path or song title) is refused once; round 1's notes found such cases. Running text and the extras are as on base.
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f03-01-write-course-book.m2-gathered at `4676941` (base `ede3326`), 2027-01-02: OK, all checks passed. Review tier: full (effort xhigh): money or deletion: the title.
+  The card's tests (`pre-review.sh --tests`): 23 file(s), 23 pass, 0 fail: `test/book-schema-2.test.ts` pass, `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/library-being-made.test.ts` pass, `test/library-download-local.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `test/writer-case.test.ts` pass, `test/writer-how-to.test.ts` pass, `test/writer-language.test.ts` pass, `test/writer-picture.test.ts` pass, `test/writer.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | `test/writer.test.ts:1363` AC1 (m2): one Hindi word outside the quotes does not hide quoted English: the title, the quoted testimonials and the quoted paragraph are refused (pass, b8e5f82); `test/writer.test.ts:1375` AC1 (m2): quoted English is left out while it is at most two thirds of its text's words; beyond that the text counts whole (pass, b8e5f82); `test/writer.test.ts:1395` AC1 (m2): a text counted whole still leaves its code out: a quoted formula with one Hindi word is judged by the Hindi (pass, b8e5f82); `test/writer.test.ts:1477` AC1 (m2 round 1 Critical 1): set-apart English after a short Hindi lead-in is masked where teaching goes: a spoken-English qna, tips and dialogue are accepted in 1 call (pass, abfa63c); `test/writer.test.ts:1493` AC1 (m2 round 1 High 2): every quote of a text is added up: two English quotes beside one Hindi word are refused as a title and as a back cover (pass, abfa63c); `test/writer.test.ts:1499` AC1 (m2 round 1 Medium 3): a quote's Hindi words are no quoted English: “Excel Formulas और Functions” गाइड (3 of 5) is accepted (pass, abfa63c); `test/writer.test.ts:1507` AC1 (m2 round 1 Critical 1): every title, heading and cover group of every book type counts a mostly quoted English text whole (pass, e2ec66f) | yes |
+  | AC2 | `test/writer.test.ts:1416` AC2 (m2): a Hindi title that keeps a Latin brand name costs one re-ask naming the Devanagari script, and the title written as the prompt asks is accepted (pass, b8e5f82) | yes |
+  | AC3 | `test/writer.test.ts:1433` AC3 (m2) (a): a formula with no call is left out whole: "=Sheet2!B3*Rate" beside Hindi is not counted (pass, b8e5f82); `test/writer.test.ts:1437` AC3 (m2) (b): a wholly quoted function name counted whole still leaves the name out: “VLOOKUP” and “HLOOKUP” beside a Hindi heading are accepted (pass, b8e5f82); `test/writer.test.ts:1443` AC3 (m2) (c): a bracket after Hindi is left out only when it holds no Devanagari: a Hindi aside in brackets is counted (pass, b8e5f82); `test/writer.test.ts:1447` AC3 (m2) (d): a group of exactly half Devanagari letters is accepted: at least half (pass, b8e5f82); `test/writer.test.ts:1452` AC3 (m2) (e): only an error value is left out after #: an English hashtag is counted (pass, b8e5f82); `test/writer.test.ts:1456` AC3 (m2) (f): a one-letter capital is a letter of English, counted: "A Guide to एक्सेल सीखना" is refused (pass, b8e5f82) | yes |
+
+  ```
+  pre-review p6-f03-01-write-course-book.m2-gathered: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-36/p6-f03-01-write-course-book.m2-gathered
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit (b8e5f82) precedes the first commit that touches src/ (0cd1958)
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  TESTS (t) 23 test file(s) are this card's: test/book-schema-2.test.ts test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation.test.ts test/instrumentation.test.ts test/library-being-made.test.ts test/library-download-local.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts test/writer-case.test.ts test/writer-how-to.test.ts test/writer-language.test.ts test/writer-picture.test.ts test/writer.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/attempts.test.ts tests/f03-generation/deadlines.test.ts tests/f03-generation/events.test.ts tests/f03-generation/save.test.ts tests/f03-generation/startup.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  PASS (t) test/book-schema-2.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/library-being-made.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-order-words.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) test/writer-case.test.ts
+  PASS (t) test/writer-how-to.test.ts
+  PASS (t) test/writer-language.test.ts
+  PASS (t) test/writer-picture.test.ts
+  PASS (t) test/writer.test.ts
+  REVIEW full (effort xhigh): money or deletion: the title
+  OK pre-review p6-f03-01-write-course-book.m2-gathered: all checks passed
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -214,3 +213,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 FAIL (1 Critical, 1 High, 1 Medium, 2 Lows) recorded; back to in-progress for round 2. Coordinator decision, owner-delegated 2027-01-02 (recommended option, reversible, on the owner's gate list): f12 AC22a wins; set-apart English in running text, qna, tips and the other extras stays masked as on base; whole-text counting of mostly quoted English applies only to titles, headings and the cover and back-cover texts.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 2 fix at `4676941`. Mostly quoted English counts whole only in titles, headings and the back cover. Set-apart English in running text and the extras stays masked, as on base and as f12 AC22a asks. So round 1's objection to my `p6-f12-02` line no longer applies: a mostly quoted paragraph among Hindi paragraphs passes the writer again, and `p6-f12-02` still needs no change. Finding 4's paragraph case is accepted in running text under AC22a and refused as a title or back cover (Pre-flight, AC1). Round 1 Low 4 is accepted as recorded (the `+`→`*` mutant line). Low 5 is fixed: the reviewer line now says `high`.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `4676941`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier full (effort xhigh).
