@@ -256,7 +256,24 @@ Notes:
 - tsc clean; render-picture 18/18; layout-picture 23/23.
 - chain.sh --check-base exits 0; chain.sh --may-merge exits 0, so on a PASS this card merges the chain.
 ````
-- Round 2: pending — fresh
+- Round 2: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `test/render-picture.test.ts:466-469` (English), `:592-595` (Hindi); `book.typ:1224` | The blank rows are now counted exactly, but nothing checks their height. The round-1 lower bound on the gap was removed, and it never caught this either. | My mutant T1: the blank cells' `block(height: step(theme, 3))` becomes `block(height: 0pt)`. Each blank row shrinks from 14.2 mm to 4.1 mm, too small for a child to write in. Both f1 tests still pass, because there are still 3 rules. This is a size (cosmetic) regression, not dropped text, so it fits `.m3-cosmetic-mutant-tests`. |
+| 2 | Low | card Pre-flight, AC4 row | The Pre-flight cites the comment "(Every item's printed text: the f1 walk below.)" at `:376-377`. At `fa94882` it is at `:380`. | A reader following the citation lands 3 lines early. Nothing else is affected. |
+
+Notes:
+- The High is fixed: X2 and X2c fail both f1 tests; 0 blank rows, one cell per blank row and a table with no stroke are also killed.
+- `rowRules` holds up: the only thin shapes on pages 22 and 15 are the 5 table rules; writing lines are filled, not stroked.
+- `repeated` is sound: it fires 5 times, all on the reader's copy of a cluster; 10 Hindi-only boundary mutants each fail the Hindi test.
+- Re-ran 9 of the 26 listed mutants and 7 new quiz mutants: all killed.
+- render-picture 18/18, layout-picture 23/23 under real Typst; tsc clean; CI 53200376117 succeeded.
+- chain.sh --check-base exits 0 and --may-merge exits 0: this card's closer merges the chain.
+````
 
 ## Handoff log
 
