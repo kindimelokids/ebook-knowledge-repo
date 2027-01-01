@@ -204,6 +204,8 @@ Notes:
 - For the owner: finding 1 is a spec decision. Finding 2 needs a planner to schedule the writer's check against AC22a.
 ````
 
+- Closure: Passed (round 1 `VERDICT: PASS`, four Mediums, one Low), 2027-01-02. Medium 3 and Low 5 folded on the card (coordinator exception to rule 6); Mediums 1, 2 and 4 filed as `todo/p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject.md`, `.m2-writer-check-quoted-english.md`, `.m3-own-titles-unquoted.md`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `cb63c4d` on the app's master, branch head `ac79196` (head CI https://github.com/kindimelokids/ebook-app/actions/runs/53186553409, Success); merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/53189675318, Success (one lost race, re-merged). coordinator 2027-01-02: narrow merge suite (`test/writer-language.test.ts`); full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53189675318.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
@@ -216,3 +218,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: implemented on `card/p6-f12-03-writer-keeps-the-book-language`, head `51f795d` (tests `6ee5c35` first, failing 18 of 21), base `b8a2bf0`; origin/master since at `6053688` touches only `generation`. CI Success: https://github.com/kindimelokids/ebook-app/actions/runs/53032585527. Pre-flight filled, 11 self-review mutants killed. No paid AI call; AI keys empty throughout. Released to review.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, CI Success on 51f795d
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS recorded; M3 (tests `8e9de64`) and L5 folded as the coordinator's exception to rule 6; M1, M2, M4 filed as `.m1-digits-as-subject` (with the owner-delegated decision, also in known-issues-f12 §p6-f12-03 round 1, finding 1), `.m2-writer-check-quoted-english`, `.m3-own-titles-unquoted`. origin/master merged into the branch (`4b48b70`).
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: merged as `cb63c4d` (merge-card.sh attempt 2 of 4: attempt 1 refused, the head lacked master; origin/master merged in as `ac79196`, CI Success run 53186553409; merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53189675318 Success). Released to done.
