@@ -234,6 +234,8 @@ Notes:
 - Own mutants: 2 survived (findings 1 and 2).
 ````
 
+Closure: Passed. Round 1 PASS (3 Medium, 7 Low); M1, M2, L6 folded (ebook-app `caf421e`), M3 with L5, L7, L8, L9, L10 filed as `p6-f08-05-book-page.m1-gathered`, L4 added to `p6-f08-05-book-page.m1-ended-at`'s handoff log; `endedAt` deferred to `.m1-ended-at` (coordinator decision 2027-01-02). Merged at ebook-app master `ecf558f` (merge-card.sh, `--suite` test/library-book-page.test.ts 27/27; branch head `5dbf7de` CI https://github.com/kindimelokids/ebook-app/actions/runs/53211226867; merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/53215473210, Success). coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53215473210
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
