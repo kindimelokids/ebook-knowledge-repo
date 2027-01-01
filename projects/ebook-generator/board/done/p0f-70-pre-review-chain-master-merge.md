@@ -4,7 +4,7 @@ title: "pre-review: on a chain card that merged origin/master, leave out the fil
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
@@ -175,3 +175,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to done/. round 2 split into 1 fix card(s)
