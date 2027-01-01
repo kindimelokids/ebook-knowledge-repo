@@ -122,6 +122,8 @@ make_card in-progress pc-gone.f1-fix repo=ebook-app parent=pc-gone 'modules=[src
 make_card in-progress pl repo=ebook-app 'modules=[ebook-app/package.json, src/mod, test/mod]' </dev/null
 make_card in-progress pl-demo repo=ebook-app 'modules=[demo/package.json, src/mod, test/mod]' </dev/null
 printf '%s\n' "$ACS" | make_card in-progress pc-root.f2-ac repo=ebook-app parent=pc-root 'modules=[src/mod, test/mod]'
+make_card done pc-root2 repo=ebook-app agent=implementer 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pc-root2.f1-fix repo=ebook-app parent=pc-root2 'modules=[src/mod, test/mod]' </dev/null
 make_card in-progress pc-root.f3-demo repo=ebook-app parent=pc-root 'modules=[demo]' </dev/null
 build_sandbox
 
@@ -134,6 +136,7 @@ printf "export const u = new URL('./legacy', import.meta.url);\nexport const n =
 mkdir -p "$APPSRC/tests/f99" "$APPSRC/src/other"
 printf 'x\n' > "$APPSRC/tests/PENDING"
 printf 'it("f99", () => {});\n' > "$APPSRC/tests/f99/x.test.ts"
+for f in n c; do printf 'export const %s1 = 1;\nexport const %s2 = 2;\nexport const %s3 = 3;\nexport const %s4 = 4;\nexport const %s5 = 5;\nexport const %s6 = 6;\nexport const %s7 = 7;\nexport const %s8 = 8;\n' $f $f $f $f $f $f $f $f > "$APPSRC/src/other/$f.ts"; done
 printf 'export const m = 1;\nexport const m2 = 2;\nexport const m3 = 3;\nexport const m4 = 4;\n' > "$APPSRC/src/other/m.ts"
 printf "export const u = new URL(\n  './legacy2',\n  import.meta.url);\nexport const n = 1;\n" > "$APPSRC/src/mod/legacy2.ts"
 printf "export const u = new URL(\n  'https://x.example/',\n  import.meta.url);\n" > "$APPSRC/src/mod/legacy3.ts"
@@ -1030,6 +1033,41 @@ check "p0f-70 r1 M2 a file added in the merge commit is the card's: (a) flags it
 check "p0f-70 r1 M2 ... and (d) reads its TODO"                      says "src/other/evil.ts:1"
 check "p0f-70 r1 M2 ... and a master file is still not named"        silent "src/other/mast.ts"
 check "p0f-70 r1 M2 ... exits 1"                                     exits 1 "$A" pre-review pc-root.f1-fix "$W"
+# round 2 High 1: the chain parent (the tip) and master both changed a file the card never touched: the merge's result is a clean merge
+git -C "$W" fetch -q origin
+git -C "$W" checkout -q -f -B p70-root2 origin/master && git -C "$W" clean -qfd
+sed -i '' 's/^export const n1 = 1;/export const n1 = 100;/; s/^export const c2 = 2;/export const c2 = 200;/' "$W/src/other/n.ts" "$W/src/other/c.ts"; commit "root2: changes n.ts line 1 and c.ts line 2"
+git -C "$W" push -q origin HEAD:refs/heads/card/pc-root2 || abort "push card/pc-root2"
+from_tip2() { git -C "$W" checkout -q -f -B "$1" origin/card/pc-root2 && git -C "$W" clean -qfd; }
+git -C "$W" checkout -q -f -B mpush2 origin/master && git -C "$W" clean -qfd
+sed -i '' 's/^export const n8 = 8;/export const n8 = 800;/' "$W/src/other/n.ts"; commit "master: n.ts line 8"
+M_N="$(git -C "$W" rev-parse HEAD)"
+sed -i '' 's/^export const c2 = 2;/export const c2 = 222;/' "$W/src/other/c.ts"; commit "master: c.ts line 2, against root2's"
+M_C="$(git -C "$W" rev-parse HEAD)"
+git -C "$W" push -q origin HEAD:master || abort "push master 2"
+from_tip2 p70-both
+git -C "$W" merge -q --no-edit "$M_N" || abort "merge M_N"
+run "$A" pre-review pc-root2.f1-fix "$W" || true
+check "p0f-70 r2 H1 a file the tip and master both changed, no own commit: (a) passes" says "PASS (a)"
+check "p0f-70 r2 H1 ... and it is not named"                         silent "src/other/n.ts"
+check "p0f-70 r2 H1 ... exits 0"                                     exits 0 "$A" pre-review pc-root2.f1-fix "$W"
+from_tip2 p70-both-twice
+put test/mod/own2.test.ts 'it("own2", () => {});'; commit "own: tests"
+git -C "$W" merge -q --no-edit "$M_N" || abort "merge M_N"
+put src/mod/own2.ts 'export const o2 = 1;'; commit "own: impl"
+git -C "$W" merge -q --no-edit "$M_C" 2>/dev/null && abort "M_C was meant to conflict"
+put src/other/c.ts "$(printf 'export const c1 = 1;\nexport const c2 = 2000;\nexport const c3 = 3;')"; commit "merge M_C, resolved by hand"
+run "$A" pre-review pc-root2.f1-fix "$W" || true
+check "p0f-70 r2 H1 a conflict resolved by hand is the card's: (a) flags it" says "FAIL (a) src/other/c.ts"
+check "p0f-70 r2 H1 ... and the file master merged cleanly is not"   silent "src/other/n.ts"
+from_tip2 p70-octopus
+git -C "$W" checkout -q -f -B p70-other origin/card/pc-root2 && git -C "$W" clean -qfd
+put test/mod/oct.test.ts 'it("oct", () => {});'; commit "other: a test"
+git -C "$W" checkout -q -f p70-octopus
+git -C "$W" merge -q --no-edit p70-other "$M_N" || abort "octopus"
+run "$A" pre-review pc-root2.f1-fix "$W" || true
+check "p0f-70 r2 H1 an octopus with master not second pins no master file" silent "FAIL (a)"
+check "p0f-70 r2 H1 ... and it names no master file"                 silent "src/other/n.ts"
 # AC4: no change for a chain card that never merged master, and for a card in no chain
 git -C "$W" fetch -q origin
 from_tip p70-nomerge
