@@ -4,7 +4,7 @@ title: "Lay out a children's picture book in its theme on 8.5×8.5 in: one pictu
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T10:54:15+0530
 branch: card/p6-f05-07-lay-out-picture-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-07-lay-out-picture-book — Lay out a children's picture book in its theme
@@ -202,3 +204,4 @@ Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-
   (9) Typst 0.15.1 reads Chalkboard SE Light and Regular both as weight 400 and takes Light, the collection's first face; the sample's Chrome took Regular. The tests accept either; a font-file pin to Regular is a follow-up if the owner wants it.
 - 2027-01-01 s-Prashants-MacBook-Pro-54179e75 (implementer), for p6-f05-08 and p6-f05-09: a picture book's overflow `partRef` is a string place, `body.parts[p].pages[q]` or `body.parts[p].title` (layout's `StoryPlace`), as validator names places, not a `PartRef` object: an object would be read by generation's `run.ts` `isPart` as a part for the writer, and `CheckedOverflow.partRef` is already `PartRef | string`. The plan's `{kind: 'story-part', part, pages}` is the writer's part; p6-f05-09 folds the two. The section's id is `lets-talk-and-play`, the validator's name. `imagePlaces('picture-book','screen')`: cover 2550x1605, story-picture 2130x1380. Each story page is one page whatever its text, so the fit adds or removes whole pages: pages = 4 (+1 disclaimer) + story pages + Let's talk and play pages + key + back cover.
 - 2027-01-01 s-Prashants-MacBook-Pro-54179e75 (implementer), residual: the shared `extrasOf` would throw on a worksheet's `tasks` (pre-existing, every type). Not this card's, for the coordinator: `test/orders-form-complete.test.ts:189`'s 100 ms wall-clock bound fails on this Mac at 127-168 ms with the load under 10 (it passes in CI); a bug card to bound it by growth, not by time, is suggested.
+- 2027-01-01 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). implementation complete at 34a40ef, CI run 288 Success; review tier full (high)
