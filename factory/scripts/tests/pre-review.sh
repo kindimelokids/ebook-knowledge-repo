@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check;
 # p0f-67: the card's tests (t), the AC table it writes, and the review tier; p0f-67.f1: the money words and modules;
-# p0f-69: the Self-review block from review-lessons.md, the warning when no mutant is listed, and the documents.
+# p0f-69: the Self-review block from review-lessons.md, the warning when no mutant is listed, and the documents;
+# p0f-69 round 1 M3, L4: the warning on a second --write, and for a diff under factory/scripts/.
 # Runs the real script against a throwaway board and a throwaway app repo with its own
 # bare origin; never touches this checkout, the real app repo or any remote.
 # Usage: factory/scripts/tests/pre-review.sh      exit 0 = all passed
@@ -870,6 +871,7 @@ check "  ... the checklist line is still the author's"  grep -q '^- \[ \] Checke
 tick_first
 run "$A" pre-review pt "$W" --write --runner "$RUNNER" || true
 check "p0f-69 AC4 a second --write: one Self-review block" test "$(sr_blocks)" = 1
+check "p0f-69 r1 M3 a second --write, still no mutant listed: still warns (the block's own hint is no mutant)" says "WARN (m)"
 check "  ... the line the author ticked stays ticked"   test "$(sr_ticked)" = 1
 check "  ... and the others stay unticked"              test "$(sr_lines)" = "$((NCLASS - 1))"
 add_to_preflight '- Mutant: `src/mod/a.ts:1` 1 to 2, killed by `test/mod/new.test.ts:1`'
@@ -886,6 +888,14 @@ branch sr-tests-only
 printf '%s\n' "test('AC1 — the words show', () => {});" > "$W/test/mod/new.test.ts"; commit "tests only"
 run "$A" pre-review pt "$W" || true
 check "p0f-69 AC4 a card that changes no src/ file (test-first): no warning" silent "WARN (m)"
+branch sr-factory
+put factory/scripts/x.sh 'echo x'; commit "a factory script"
+run "$A" pre-review pt "$W" || true
+check "p0f-69 r1 L4 a diff under factory/scripts/ with no mutant listed: warns" says "WARN (m)"
+branch sr-factory-doc
+put factory/standards/x.md 'x'; commit "a factory document"
+run "$A" pre-review pt "$W" || true
+check "p0f-69 r1 L4 ... a factory document alone: no warning" silent "WARN (m)"
 branch sr-fail
 put src/mod/a.ts 'export const a = 1;'; commit "implement, no tests first"
 check "p0f-69 AC4 a failing check still exits 1 beside the warning" exits 1 "$A" pre-review pt "$W"
@@ -932,6 +942,9 @@ check "p0f-69 AC3 reviewer-code.md: a Critical or High names its review-lessons 
   bash -c 'grep -q "review-lessons.md" "$1" && grep -qi "propose" "$1" && grep -qi "class" "$1"' _ "$FACTORY_DIR/agents/reviewer-code.md"
 check "  ... the closer adds new classes and bumps the counts" \
   bash -c 'grep -i "closer" "$1" | grep -qi "count"' _ "$FACTORY_DIR/agents/reviewer-code.md"
+
+check "p0f-69 r1 M1 one Lessons-line shape in both documents" \
+  bash -c 'grep -qF "Lessons: <finding #> → class <n>; ..." "$1" && grep -qF "Lessons: <finding #> → class <n>; ..." "$2" && ! grep -q "Lessons: 1 High" "$1"' _ "$FACTORY_DIR/standards/review-lessons.md" "$FACTORY_DIR/agents/reviewer-code.md"
 
 echo "== bad use =="
 check "an unknown option: exits 2"                     exits 2 "$A" pre-review pr "$W" --nope
