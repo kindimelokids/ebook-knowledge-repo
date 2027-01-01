@@ -49,6 +49,12 @@ evrows() { local a; printf '| AC | Evidence | Met? |\n|---|---|---|\n'; for a in
 { evac; printf '## Pre-flight\n\nNo table.\n'; evtail; printf '\n## Handoff log\n\n'; evrows AC1 AC2 AC10 AC12; } | make_card todo ev-handoff
 { evac; printf '## Pre-flight\n\nNo table.\n\n## Review\n\n'; evrows AC1 AC2 AC10 AC12; } | make_card todo ev-review
 { printf '## Goal\n\n- [ ] AC7 — a criterion of the parent card, quoted\n\n'; evac; printf '## Out of scope\n\n- [ ] AC8 — also quoted\n\n## Pre-flight\n\n'; evrows AC1 AC2 AC10 AC12; evtail; } | make_card todo ev-outside
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| AC1, AC2 | x | yes |\n| AC10, AC12 | x | yes |\n'; evtail; } | make_card todo ev-comma
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| AC1, AC2 | x | yes |\n'; evtail; } | make_card todo ev-comma-part
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| `AC1` | x | yes |\n| `AC2` | x | yes |\n| `AC10` | x | yes |\n| `AC12` | x | yes |\n'; evtail; } | make_card todo ev-tick
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| `AC1` | x | yes |\n'; evtail; } | make_card todo ev-tick-part
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| AC1\n| AC2\n| AC10\n| AC12\n'; evtail; } | make_card todo ev-noclose
+{ printf '## Acceptance criteria\n\n- [ ] **AC1** — first\n- [ ] **AC2** — second\n\n## Pre-flight\n\nNo table.\n'; evtail; } | make_card todo ev-boldcrit
 # end of the p0f-54...l1 fixtures
 for c in link-a link-b link-c; do make_card todo "$c" repo=ebook-app </dev/null; done
 make_card todo dirty-code repo=ebook-app </dev/null
@@ -2076,6 +2082,18 @@ check "54.l1 AC1 ... so only AC2 is named"              rows_named AC2
 check "54.l1 AC1 a table under Handoff log is no evidence" refused "$A" release ev-handoff review
 check "54.l1 AC1 ... nor one under Review"              refused "$A" release ev-review review
 check "54.l1 AC2 an AC id outside Acceptance criteria is no criterion" run "$A" release ev-outside review
+# p0f-54...m1-template-and-row-forms
+for c in ev-comma ev-comma-part ev-tick ev-tick-part ev-noclose ev-boldcrit; do run "$A" claim "$c" || abort "claim $c"; done
+check "54.l1.m1 AC2 a row '| AC1, AC2 |' counts for both ids"  run "$A" release ev-comma review
+check "54.l1.m1 AC2 ... into review/"                        in_col "$A" review ev-comma
+check "54.l1.m1 AC2 '| AC1, AC2 |' alone: refused"            refused "$A" release ev-comma-part review
+check "54.l1.m1 AC2 ... naming AC10 and AC12 only"            rows_named AC10 AC12
+check "54.l1.m1 AC2 backticked ids count"                    run "$A" release ev-tick review
+check "54.l1.m1 AC2 a backticked AC1 alone: refused"          refused "$A" release ev-tick-part review
+check "54.l1.m1 AC2 ... naming AC2, AC10 and AC12"            rows_named AC2 AC10 AC12
+check "54.l1.m1 AC2 a row with no closing pipe counts"        run "$A" release ev-noclose review
+check "54.l1.m1 AC1 bold criteria ids with no table: refused" refused "$A" release ev-boldcrit review
+check "54.l1.m1 AC1 ... naming AC1 and AC2"                   rows_named AC1 AC2
 
 
 finish
