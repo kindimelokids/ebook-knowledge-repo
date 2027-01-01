@@ -48,13 +48,15 @@ On a card that changes code (an app card that touches `src/`, or a factory scrip
    - Mutant: `src/modules/x/y.ts:42` `>` to `>=`, killed by `test/x/y.test.ts:17`
    ```
 
-`pre-review.sh` warns, and does not fail, when a card whose diff touches `src/` has no such line in its Pre-flight.
+`pre-review.sh` warns, and does not fail, when a card whose diff touches `src/` or `factory/scripts/` has no such
+line in its Pre-flight.
 The reviewer may run mutants of their own (`reviewer-code.md`, Implementation card); yours do not replace theirs.
 
 ## Keeping it current
 
-- **Reviewer:** for each Critical or High in a verdict, the Notes name the class it belongs to (`Lessons: 1 High 2 →
-  class 3`), or propose a new class in one line: a name, a one-line self-check, and this card as its example.
+- **Reviewer:** the verdict ends with one line for its Critical and High findings, each mapped to its class or to a
+  proposed one (a name, a one-line self-check, this card as its example): `Lessons: <finding #> → class <n>; ...`,
+  for example `Lessons: 1 → class 3; 2 → new: "<name>": <self-check>` (`reviewer-code.md`, Lessons line).
 - **Closer** (whoever records the verdict and moves the card, `definition-of-done.md` §Closing order): in the same
   commit, add 1 to the count of each class the Notes named, once per finding, and add each proposed class as a new
   row, count 1. A class rewritten or merged keeps the sum of its counts.

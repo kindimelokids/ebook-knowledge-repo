@@ -31,7 +31,7 @@
 #       option, TODO or FIXME is added under src/, test/ or tests/
 #   (e) `git status --porcelain` is empty
 # Warnings, printed as "WARN" and never a failure:
-#   (m) the diff changes a file under src/ and no line of the card's Pre-flight starts "- Mutant:"
+#   (m) the diff changes a file under src/ or factory/scripts/ and no line of the card's Pre-flight starts "- Mutant:"
 #       (standards/review-lessons.md, Self-run mutants)
 #   (s) with --write: review-lessons.md is missing or has no class rows, so no Self-review block
 #   (t) with --tests: each of the card's tests passes. The card's tests are the test files
@@ -231,11 +231,11 @@ $dirty
 EOT
 else pass e "the working tree is clean"; fi
 
-# (m) self-run mutants (review-lessons.md, Self-run mutants): a card that changes src/ lists them in its
+# (m) self-run mutants (review-lessons.md, Self-run mutants): a card that changes code (src/ or factory/scripts/) lists them in its
 # Pre-flight as "- Mutant: ..." lines. A warning, never a failure.
-if printf '%s\n' "$changed" | grep -q '^src/' \
+if printf '%s\n' "$changed" | grep -q -e '^src/' -e '^factory/scripts/' \
    && ! awk '/^## /{p=($0 ~ /^## Pre-flight/); next} p && /^[[:space:]]*- Mutant:/ {f=1} END {exit !f}' "$card"; then
-  emit "WARN (m) the card changes src/ and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)"
+  emit "WARN (m) the card changes code (src/ or factory/scripts/) and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)"
 fi
 # (s) the Self-review block --write puts in the Pre-flight: one unticked line per class of review-lessons.md
 LESSONS="$(dirname "${BASH_SOURCE[0]}")/../standards/review-lessons.md"
