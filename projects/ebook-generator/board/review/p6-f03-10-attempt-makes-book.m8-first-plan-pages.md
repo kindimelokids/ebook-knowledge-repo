@@ -224,6 +224,12 @@ Notes:
   `aims = planned.map(() => planned[0])` fails it (run 2026-12-31, then reverted); src unchanged. Medium 1 and Low 3 go to the follow-up
   `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words` (todo/).
 
+- Closure: Passed (round 1 `VERDICT: PASS`; Medium 2 folded as a test, Medium 1 and Low 3 to the follow-up
+  `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words`), 2027-01-01. Merged by `merge-card.sh` as `6053688` on the
+  app's master (coordinator 2026-12-31: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53058184261
+  on the merge commit, and run https://github.com/kindimelokids/ebook-app/actions/runs/52958865013 on the branch head `bc1ca82`; the
+  narrow suite was `test/generation.test.ts`, 87 pass, 0 fail, 91 skipped without the real Typst).
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from `p6-f03-10-attempt-makes-book.m2-long-chapter-cuts` (residual risk in its
@@ -231,3 +237,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `16700b8`: OK, all checks passed; the card's tests 15 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). app head 16700b8, CI run 52903668816 Success; tier light
+- 2027-01-01 s-Prashants-MacBook-Pro-c24486af: round 1 PASS; Medium 2 folded (app `acc1743`, test only; the mutant `aims = planned.map(() => planned[0])` fails it); follow-up `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words` filed in todo/. origin/master merged into the branch (`bc1ca82`, CI run 52958865013 Success). merge-card.sh: 3 attempts failed before any merge was pushed, all on the local pre-check, whose Postgres did not come up (this Mac slept on battery and its clock jumped past the 90 s start deadline); the 4th, under `caffeinate -i`, merged as `6053688` (merge commit CI run 53058184261 Success); closed done.
