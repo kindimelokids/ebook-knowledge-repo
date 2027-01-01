@@ -4,7 +4,7 @@ title: "Failing tests: each type's pictures, the whole-page fit of case and pict
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f05-types]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T03:54:11+0530
 branch: card/p6-f05-08-type-attempt-tests
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-08-type-attempt-tests — Failing tests for an attempt that makes every type
@@ -167,3 +169,4 @@ Self-run mutants (on the throwaway sketch of `p6-f05-09`, scratch clone, never c
   **Expected failures today** (20 tests, 0 pass, 20 fail; without the two variables 14 fail and the 6 of `how-to-bias.test.ts` are skipped):
   `pictures.test.ts` (2, English and Hindi): each lists the how-to and case rows, "the attempt failed at chapters (writer): a how-to / case book has no part {"kind":"chapter","chapter":0}", and the picture row, "the attempt threw, a crash and not a book: generation makes no picture-book book yet"; the Course rows pass. `whole-page-fit.test.ts` (12): the 7 case tests fail with the case book's writer failure above, the 4 picture tests with the crash, and the two stuck books with "the attempt ended on "writer" at chapters: … must end it on the page fit (09 AC3)" (case) and "the queue's handler threw: generation makes no picture-book book yet" (picture). `how-to-bias.test.ts` (6): "generation did not fit the how-to (p6-f05-09): the attempt failed (writer): a how-to has no part {"kind":"chapter","chapter":0} …; only the page fit may fail it here".
   **For `p6-f05-09`:** on a throwaway sketch (no fit for a how-to) the writer's own 24-page plan first rendered 28 pages at +75% and 19 at −29% on the real how-to template, N+4 and N−5; the 50- and 300-page books were not rendered here (the 300-page one will take the longest). The suite fixes no placeRef string, no number of units a fit change moves and no chapter or part that gains or loses them (VERIFY.md §Output contract).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). suite tests/f05-types at 9d20803, CI run 334 Success; pre-review (a) fails on tests/PENDING only (coordinator: add it to modules, as on p6-f03-08)
