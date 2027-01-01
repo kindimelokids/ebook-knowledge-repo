@@ -48,7 +48,7 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `langua
 
 ## Acceptance criteria
 
-- [ ] AC1 (carried by `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text`: round 2's High, a worksheet item's printed text untested) — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
+- [x] AC1 (carried by `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text`: round 2's High, a worksheet item's printed text untested; that card passed round 2 and the chain merged into master at `86be701`, 2027-01-02) — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
   rendered, then its pages come in feature-05 AC1's order, the disclaimer page when the content holds one,
   in the theme's heading and body styles (AC8; the theme drew none); each part's title is on its first page and every content
   page holds one large picture and its sentences (AC15); no page carries the checklist and no extras sit between parts
@@ -349,3 +349,4 @@ See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL (High 1 survived): split into `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text` (split.sh), which carries AC1 and folds M2 and L3 (coordinator exception to rule 6, 2027-01-02). Closed unmerged: `chain.sh --may-merge p6-f05-07-lay-out-picture-book` exits 2 (`open p6-f05-07-lay-out-picture-book.f1-worksheet-item-text todo`); merge item unticked for that reason; `card/p6-f05-07-lay-out-picture-book` is on origin at `8771a81`. Held scope: the chain is listed in HANDOFF Known gaps; the dependents re-pointed to the fix card (p6-f03-05a, p6-f05-08, p6-f05-09, p6-f12-04, `.m1`, `.m2`, `.m3`); the fix card is claimed next by this session.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 split into 1 fix card(s)
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: the chain merged: `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text` passed round 2 and merged its branch, which holds this card's `8771a81`, into master at `86be701` (merge-card.sh; full suite green on https://github.com/kindimelokids/ebook-app/actions/runs/53206903699). AC1 ticked.
