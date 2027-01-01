@@ -4,7 +4,7 @@ title: "Failing tests: each type's pictures, the whole-page fit of case and pict
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
@@ -194,3 +194,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). suite tests/f05-types at 9d20803, CI run 334 Success; pre-review (a) fails on tests/PENDING only (coordinator: add it to modules, as on p6-f03-08)
 
 - coordinator 2027-01-02: added `ebook-app/tests/PENDING` to modules; a test-writer card adds its suite line there in the same diff (precedent p6-f03-08, 2026-12-30).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: H1 fixed; M2, M3, L4 folded (coordinator exception to rule 6, 2027-01-02)
