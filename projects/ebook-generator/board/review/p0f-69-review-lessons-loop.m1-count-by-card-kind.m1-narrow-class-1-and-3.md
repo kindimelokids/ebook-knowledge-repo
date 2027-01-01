@@ -71,7 +71,24 @@ Commit ed6ad494. `any-tool.sh` 0 failures, `board-scripts.sh` 0 failures, `pre-r
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | review-lessons.md:112 ("narrowed 1 Code 14/0") | The hand check says 0 of 14 class 1 Code rows were out of class. I found 2 false matches among about 6 rows of `p6-f03-01-write-course-book.m1-gathered*`. `m1-gathered.md:98` (also `f2-code-in-extras.md:42`) matches `still pass` only through "running text still passes", which is a product defect about Hindi text and has nothing to do with a surviving mutant. The duplicate of that row in the `f1-all-caps-code-only` card is the same false match. | AC2 asks for "at least 10 rows read" with the out-of-class count recorded. The recorded 0 out is wrong, so a reader takes the narrowed class 1 pattern as cleaner than it is. Class 1 Code 53 is slightly overstated. The pattern still has a bare `still pass`. |
+| 2 | Low | review-lessons.md:85 and :113 (class 3 Doc 7) | My run of the class 3 pattern over done/ finds 8 matching Doc-looking rows, not 7: `p0f-67 m2`, `p0h-02:139`, `p4-01 m1-round-1-mediums:72`, `p5-02 f2:184`, `p5-03:168`, `p5-generation-interface-decisions:99`, `p6-f02-map-sync` and `map-sync-2`. I had no shell, so I could not apply the kind split or the `## Review` section filter. One row may be filtered out by those. `p0h-02:139` is arguably not a clash with the module map: it is about a gate's wording. | A closer re-running the count may get 7 or 8. The file already says a count is a size, so this does not block. |
+
+Notes:
+- AC1, AC2 and AC3 are met in substance; both classes narrowed and recounted; the file is 113 lines.
+- The patterns are exact enough to reproduce; the kind split is defined but not scripted.
+- Class 3 Doc and Code samples are in class (p0h-02:139 borderline). Class 1 Code sample: three in class, m1-gathered:98 and f2-code-in-extras:42 out.
+- All 12 class rows are intact: class 2 Code 24, Doc 8; class 4 present (1/0).
+````
+
+PASS. Closer folded M1 and L2 (coordinator exception to rule 6, 2027-01-02): class 1 `still pass` narrowed to a mutant, test, check or AC id in its cell, recounted Code 51, Doc 8, the hand-check line corrected (16 read, 2 out); class 3 Doc confirmed 7 with the kind split and Review filter.
 
 ## Handoff log
 

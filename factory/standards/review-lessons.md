@@ -24,7 +24,7 @@ code). A finding can match two classes. Counts are sizes, not exact tallies (see
 
 | # | Class | Self-check | Example | Code | Doc |
 |---|---|---|---|---|---|
-| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 53 | 8 |
+| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 51 | 8 |
 | 2 | A test does not assert what its name says | Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome | `p6-f03-17-one-attempt-in-the-worker.m1-gathered` | 24 | 8 |
 | 3 | A shape, name or URL clashes with the module map, surface map or a later card | Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend | `p0f-67-faster-card-cycle.m10-post-review-merge-wait` | 6 | 7 |
 | 4 | Figures measured on a stale base, not on today's master | Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card | `p6-f03-10-attempt-makes-book` | 1 | 0 |
@@ -80,7 +80,7 @@ written as prose is not counted, nor is the card id. The patterns (ERE, case-ins
 
 | # | Pattern |
 |---|---|
-| 1 | `mutant\|still pass\|would (still )?pass\|stays green\|never fails\|no (check\|test) (covers\|fails\|catches)\|(is\|are\|left\|leaves\|ships?) untested\|without (a\|the) test` |
+| 1 | `mutant\|(mutant\|test\|check)[^\|]*still pass\|AC[0-9]+[a-z]?`? still pass\|would (still )?pass\|stays green\|never fails\|no (check\|test) (covers\|fails\|catches)\|(is\|are\|left\|leaves\|ships?) untested\|without (a\|the) test` |
 | 2 | `asserts nothing\|named for\|does not (check\|assert)\|only (checks\|asserts)\|checks only\|never (checks\|asserts)` |
 | 3 | `(module\|surface)-map[^\|]{0,60}(says\|row\|rule\|forbids\|lists\|names\|shape)\|later cards?('s)? (AC\|tests?\|criteri\|build\|expect\|require\|need)\|public interface` |
 | 4 | `stale (figure\|number\|theme\|measure\|copy\|count)\|out of date\|re-?measur\|figures? (from\|measured on)\|no longer (true\|matches\|holds)\|(on\|against) (current\|today's\|the merged) (master\|theme)\|(real\|current\|merged) theme` |
@@ -109,5 +109,7 @@ a path, `hindi` or `italic` on a language check or Markdown, `count` in "counted
 Class 3 lost `board/todo/p[0-9]` (a plan card citing a todo file in its File column: 45 of 54 Doc rows, no Code row),
 `signature` and a bare `later card` (3 Code rows on a flaky test). Class 1 lost `cannot fail` (`p2-01-spec`), a bare
 `untested` ("an untested model") and `without a check`. Rows read in full, and out of class: old class 3 Code 10/4
-(an undeclared module, a flaky test twice, an import form); narrowed 1 Code 14/0, 1 Doc 9/1 (`close it untested`, then
-dropped), 3 Code 6/0, 3 Doc 7/0. Narrowing drops 2 Doc rows that were in class 3, so that count is a floor.
+(an undeclared module, a flaky test twice, an import form); narrowed 1 Code 16/2, 1 Doc 9/1 (`close it untested`, then
+dropped), 3 Code 6/0, 3 Doc 7/0. Class 1 `still pass` then needed a mutant, test, check or AC id in its cell (it had matched "running
+text still passes" twice: the two out). Narrowing drops 2 Doc rows that were in class 3, so that count is a floor; 7 is
+the count with the kind split and the `## Review` filter applied (a run without them finds 8).
