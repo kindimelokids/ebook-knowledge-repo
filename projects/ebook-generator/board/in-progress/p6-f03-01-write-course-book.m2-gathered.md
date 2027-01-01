@@ -4,7 +4,7 @@ title: "Writer language check follow-ups from round 2: quoted English beside one
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras.f1-colon-lines-and-property-reads, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -195,3 +195,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: AC2 closed with evidence (Pre-flight), not fixed; grade for the coordinator: Medium stands, as the prompt since `p6-f12-03` asks for the bracketed form the check accepts. Branch `card/p6-f03-01-write-course-book.m2-gathered` at `0cd1958`, CI Success; released to review/.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 FAIL (1 Critical, 1 High, 1 Medium, 2 Lows) recorded; back to in-progress for round 2. Coordinator decision, owner-delegated 2027-01-02 (recommended option, reversible, on the owner's gate list): f12 AC22a wins; set-apart English in running text, qna, tips and the other extras stays masked as on base; whole-text counting of mostly quoted English applies only to titles, headings and the cover and back-cover texts.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to in-progress/. 
