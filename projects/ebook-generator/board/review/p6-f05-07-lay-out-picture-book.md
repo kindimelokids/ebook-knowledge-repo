@@ -4,7 +4,7 @@ title: "Lay out a children's picture book in its theme on 8.5×8.5 in: one pictu
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages/catalogue/f05, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts, ebook-app/test/layout-case.test.ts, ebook-app/test/layout.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book, p6-languages-catalogue-per-feature, p6-f05-02-shared-front-pages.m1-theme-contract, p6-f05-02-shared-front-pages.m2-render-styles-checked]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2026-12-31T10:54:15+0530
 branch: card/p6-f05-07-lay-out-picture-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -311,3 +311,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: H1 fixed test-first in round 2; M3, M5, M6, L8 folded (coordinator exception to rule 6, 2027-01-02); M2, M4, M7 follow-up cards
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `8771a81`: OK, all checks passed; the card's tests 36 pass, 0 fail; review tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (implementer, round 2): round 1 FAIL (1 High, 6 Medium, 2 Low). H1 fixed test-first (the book in the writer's shape; mutants A, AK, D, AB, E, U, AF, H, AG killed). Folded as a coordinator exception to rule 6 (2027-01-02): M6 kept and recorded as a deviation (26 pages with the writer's shape; a design call to keep the sample's page 21), L8 done (the cover's "by"), M3 on p6-f05-09's card, M5 in known-issues-f05. Follow-up cards: `.m1-cover-title-bound` (M2, milestone C), `.m2-chalkboard-regular-pin` (M4, milestone C), `.m3-cosmetic-mutant-tests` (M7, side); L9 in known-issues-f06. Deviation (10): the Hindi byline "रचना: {author}" is mine, for the Hindi reader with the rest.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 2: H1 fixed test-first at 8771a81, CI run 296 Success; M3, M5, M6, L8 folded; M2, M4, M7 follow-up cards
