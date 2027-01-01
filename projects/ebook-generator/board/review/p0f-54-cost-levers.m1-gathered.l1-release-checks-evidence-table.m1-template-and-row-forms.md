@@ -87,11 +87,32 @@ Round 2 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (PA
 - Mutant: read the third cell instead of the first (`print $3`) -> killed by 15 tests, e.g. "54.l1 AC2 a complete table releases".
 - Mutant: drop the `[^0-9]` digit boundary -> killed by "54.l1 AC1 a row AC10 is no row for AC1".
 - Mutant: count any line, not only lines starting with `|` -> killed by "54.l1 AC1 'x | AC2' in a sentence is no row".
+- Mutant (round 1 M1, folded in tests only, coordinator exception to rule 6, 2027-01-02): `print $0` instead of `print $2` -> killed by "54.l1.m1 AC1 an id only in the evidence column is no row".
+- Mutant: `print $2 $3` -> killed by the same test.
+- Mutant: no left id boundary -> killed by "54.l1.m1 AC1 a row XAC1 is no row for AC1" and "... 7AC1 ...".
+- Mutant: left boundary `(^|[^A-Za-z])` (letters only) -> killed by "54.l1.m1 AC1 a row 7AC1 is no row for AC1".
+- Accepted trade-off (round 1 Low 2): a first cell that mentions an id after a non-alphanumeric (`| not done: AC1 |`, `| AC1-AC2 |`) counts; this is the price of accepting `AC1, AC2`, and the reviewer still reads the table.
 - Tests written first: failed 5 (comma and backtick cases) before release.sh changed (commit b14dfd47).
 
 ## Review
 
-- Round 1: pending
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/board-scripts.sh (54.l1.m1 section); factory/scripts/release.sh:361-362 | Two mutants of the new check survive the 54.l1 and 54.l1.m1 sections with 0 FAIL. (a) Widening the id source from the first cell (`print $2`) to the whole row (`print $0`), and to cells 2 and 3 (`print $2 $3`). (b) Dropping the left id boundary `(^|[^A-Za-z0-9])`, or narrowing it to letters only. The card's own mutant list only covers `print $3`. | The real code is correct. If a later edit made either change, a card whose only AC1 mention is in the evidence column (`\| 1 \| AC1 \| yes \|`) or in `XAC1` would release to review/ without a real AC1 row. No test would fail. |
+| 2 | Low | factory/scripts/release.sh:362 | The first cell counts if it contains the id anywhere after a non-alphanumeric. So `\| not done: AC1 \| x \|` and `\| AC1-AC2 \|` count for both ids. This is the price of accepting `AC1, AC2`. | An author can satisfy AC1 with a row that only mentions it. The reviewer still reads the table, and the row is still a row. |
+
+Notes:
+- `XAC1`, an id only in the evidence column, and a table outside the Pre-flight are all refused. A table in a code fence in the Pre-flight is counted, as before.
+- Dry run on review/ and done/: no card newly refused; two done/ cards are looser under the new check (p0f-46 m1 AC3; p5-02 f2 now refuses only AC2).
+- 54.l1 and 54.l1.m1 sections give 0 FAIL under /bin/bash 3.2. Four own mutants survived (finding 1).
+- The template text matches the script.
+````
+
 
 ## Handoff log
 
