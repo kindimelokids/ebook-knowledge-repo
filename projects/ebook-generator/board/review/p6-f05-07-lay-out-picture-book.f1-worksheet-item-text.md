@@ -4,7 +4,7 @@ title: "Every printed text of every Let's talk and play element, each worksheet 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts]
 depends_on: []
 repo: ebook-app
@@ -16,7 +16,7 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T01:33:52+0530
 branch: card/p6-f05-07-lay-out-picture-book.f1-worksheet-item-text
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -270,3 +270,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `fa94882`: FAIL, 5 problem(s); the card's tests 26 pass, 5 fail; review tier light (effort medium). (The 5: a `next dev` server left in this worktree by an earlier pre-review of mine that I stopped mid-run; stopped, re-run below.)
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `fa94882`: OK, all checks passed; the card's tests 31 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2: H1 fixed test-first (blank rows counted by the table's row rules, English and Hindi; X2 and X2c fail); folded as a coordinator exception to rule 6 (2027-01-02): the English quiz's order (X23, X11 killed in English) and L2 (only the reader's repeat of a cluster is dropped; HS1 fails). Tests only, `ea2fed1` and `fa94882`; origin/master merged (`e084b41`). CI run 53200376117 Success at `fa94882`: https://github.com/kindimelokids/ebook-app/actions/runs/53200376117. `chain.sh --check-base` exits 0. `render-picture` 18/18 alone under real Typst. Released to review.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). 
