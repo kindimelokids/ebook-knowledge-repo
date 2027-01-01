@@ -194,6 +194,9 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: `src/modules/writer/checks.ts:367` story pages given as titles (round 2 Medium 2), killed by `test/writer.test.ts:1581` (1 fail)
 - Mutant: `src/modules/writer/checks.ts:220`, `:221`, `:232`, `:233`, `:253`, `:291`, `:292`, `:293`, `:301`, `:302`, `:362`, `:363`: each title group in turn given as a plain list. Each is killed by `test/writer.test.ts:1519` (1 fail each; section headings also by `:1564`, the outline title also by `:1424`)
 - Mutant: round 1's six exclusion mutants (a) to (f) are killed by `test/writer.test.ts:1443`, `:1447`, `:1453`, `:1457` (with `:1424`, `:1519`), `:1462`, `:1466`, one each.
+- Round 1 fold (coordinator exception to rule 6, 2027-01-02, tests only): `8063b13`. Then origin/master (`bcc49a8`) was merged in as `3fb32dd`. writer 116/116; the other writer files and tsc pass as before.
+- Mutant: `src/modules/writer/checks.ts:36` `[—–]` to `[—]` in the byline (round 1 Medium 1), killed by `test/writer.test.ts:1581` (1 fail)
+- Mutant: `src/modules/writer/checks.ts:36` `\s-` to `-` in the byline (round 1 Low 2), killed by `test/writer.test.ts:1585` (1 fail)
 - Residual risk: a Hindi title that is English beside one Devanagari word (`“Excel Made Easy for Beginners” गाइड`) is accepted, and so is a title group in which half the titles are English. This is the cost the decision accepts so that a title can name the English a book teaches. Running text and the extras are as on base.
 
 ## Review
