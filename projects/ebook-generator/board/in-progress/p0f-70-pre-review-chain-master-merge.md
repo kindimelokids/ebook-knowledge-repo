@@ -4,7 +4,7 @@ title: "pre-review: on a chain card that merged origin/master, leave out the fil
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
@@ -135,3 +135,4 @@ Notes:
   (the reviewer's Notes on pre-review, and Low 4), on the coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to in-progress/. 
