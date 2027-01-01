@@ -4,7 +4,7 @@ title: "Fix surviving finding: spoken-English titles and headings are refused (r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-b97dc851
 claimed_at: 2027-01-02T02:46:12+0530
 branch: card/p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m2-gathered.f1-title-groups-keep-subject-english — fix surviving finding: title-groups-keep-subject-english
@@ -206,3 +208,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: pre-review at `af135e5`: OK, all checks passed; the card's tests 23 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: built test-first from the chain's tip `4676941`; head `af135e5`, CI Success (run 53202078881); `chain.sh --check-base` exit 0. Released to review/. The review tier is light (effort medium), per pre-review.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
