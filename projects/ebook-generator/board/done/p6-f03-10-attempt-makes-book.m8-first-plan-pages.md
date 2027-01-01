@@ -4,7 +4,7 @@ title: "The first plan's chapter pages match today's course theme, so the first 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m2-long-chapter-cuts, p6-f03-10-attempt-makes-book.m7-rewrite-k-at-a-time-test]
 milestone: A
@@ -238,3 +238,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: pre-review at `16700b8`: OK, all checks passed; the card's tests 15 pass, 0 fail; review tier light (effort medium).
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: released to review/ (round 1). app head 16700b8, CI run 52903668816 Success; tier light
 - 2027-01-01 s-Prashants-MacBook-Pro-c24486af: round 1 PASS; Medium 2 folded (app `acc1743`, test only; the mutant `aims = planned.map(() => planned[0])` fails it); follow-up `p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words` filed in todo/. origin/master merged into the branch (`bc1ca82`, CI run 52958865013 Success). merge-card.sh: 3 attempts failed before any merge was pushed, all on the local pre-check, whose Postgres did not come up (this Mac slept on battery and its clock jumped past the 90 s start deadline); the 4th, under `caffeinate -i`, merged as `6053688` (merge commit CI run 53058184261 Success); closed done.
+- 2027-01-01 s-Prashants-MacBook-Pro-c24486af: released to done/. round 1 PASS; M2 folded; 1 follow-up
