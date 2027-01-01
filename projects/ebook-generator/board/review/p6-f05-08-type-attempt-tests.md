@@ -186,7 +186,22 @@ Notes:
 ````
 
 - Round 1 fixes (2027-01-02, `1f0768d`): H1 fixed (`how-to-fit.test.ts`; `how-to-bias.test.ts:157-163`). M2, M3 and L4 folded, a coordinator exception to rule 6 (2027-01-02): M2 the never-fits tests read attempt 1's recorded failure, not the job's state (`whole-page-fit.test.ts:171-184`); M3 the `tests/PENDING` header's command sets RENDER_TYPST_PATH and RENDER_FONT_DIR and says the real-Typst tests, AC3's among them, are skipped without them; L4 the 6 counted over fit renders only (`support.ts:454` `fitRendersOf`).
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | tests/f05-types/how-to-fit.test.ts:49 (also :50), as used by the "under N" tests at :88-90 | The check "when the book is over, a regenerated chapter's `feedback.targetWords` must be below the words it last wrote" (and the reverse when under) goes further than 09 AC4 and f03-10 AC2. f03-10's own loop (attempt.ts:206) sends `askFor(aim, asked)`, which corrects each target for the writer's bias. With a writer that writes short, a cut's corrected ask is larger than the words the chapter last wrote whenever the cut is under about 29%. | I ran a simulation with the real `wordTargets`, `wordsPerPage` and `askFor` from src/modules/generation/fit.ts on the suite's own page model (`HOWTO_WORDS_PER_PAGE` 250, the outline targets 851/854), for the English "under N" test (delta −2, writer ×0.71 on every write). Pages went 44, then 58 (over), then 51, which is inside N to N+2, so the book is valid. In the 58-page step, chapter 1 had written 1764 words and was asked for 1793. `checkWordFit` then fails with "a cut asks for fewer", even though the book landed and 09 AC4 ("uses f03-10 AC2's loop") is met word for word. 09 AC1 says the suite must pass unchanged, so a 09 that reuses f03-10's loop cannot pass. The simulation runs one chapter at a time. The real `writeAgain` groups chapters in runs of `k`, but the same `askFor` correction applies, so the inflated ask remains. |
+
+Notes:
+- The round 1 High is fixed: both wrong sketches (render once and fail; re-render the same book 6 times) now fail; N=300 at +75% landing on its first render is still accepted.
+- The `notEqual(target, lastAsked)` check would also fail f03-10's "ask once more for LEAST_CHAPTER_WORDS" branch; these fixtures cannot reach it (Low).
+- M2 and `fitRendersOf` are correct.
+- Without Typst, how-to-fit 4/4, pictures 2/2 and whole-page-fit 12/12 fail, each an AssertionError naming the missing behaviour; none is a setup error.
+````
+
 
 ## Handoff log
 
