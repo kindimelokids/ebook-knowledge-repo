@@ -7,7 +7,7 @@
 1. [The classes](#the-classes) — **before release**: walk each self-check against your output
 2. [Self-run mutants](#self-run-mutants) — a code card: how to break your own code and list it in the Pre-flight
 3. [Keeping it current](#keeping-it-current) — a reviewer who finds a Critical or High, and the card's closer
-4. [How the counts were made](#how-the-counts-were-made) — re-running the search, or checking a count
+4. [How the counts were made](#how-the-counts-were-made) — re-running the search, the hand check, or checking a count
 
 ## The classes
 
@@ -15,24 +15,26 @@
 one unticked line per row (`# Class: self-check`). Tick a line only when you have done its check, or when it cannot
 apply (say why on the line). A row's cells hold no `|`.
 
-Count: the Critical and High findings, on the cards in `done/` on 2026-12-31, whose verdict row matches the class's
-pattern ([How the counts were made](#how-the-counts-were-made)), then one more for each one a closer adds. A
-finding can match two classes. Example: a done card (or, for the newest classes, an open one) with such a finding.
+Counts: Critical and High findings on the cards in `done/` on 2027-01-02 whose verdict row matches the class's
+pattern ([How the counts were made](#how-the-counts-were-made)), plus one for each a closer adds. **Code** counts
+findings on code cards, **Doc** those on document cards. A card is a code card when its `reviewer:` is `reviewer-code`
+(`definition-of-done.md` §Which gate applies); with no `reviewer:`, when its `agent:` is `implementer` or `test-writer`.
+A finding can match two classes. Counts are sizes, not exact tallies (see the hand check).
 
-| # | Class | Self-check | Example | Count |
-|---|---|---|---|---|
-| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 57 |
-| 2 | A test does not assert what its name says | Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome | `p6-f03-17-one-attempt-in-the-worker.m1-gathered` | 31 |
-| 3 | A shape, name or URL clashes with the module map, surface map or a later card | Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend | `p0f-67-faster-card-cycle.m10-post-review-merge-wait` | 85 |
-| 4 | Figures measured on a stale base, not on today's master | Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card | `p6-f03-10-attempt-makes-book` | 2 |
-| 5 | Layout checked by the text present, not by the page under real Typst | Render under real Typst and check positions, order and overflow marks; anything too big for its box is reported, never clipped silently | `p6-f05-04-lay-out-case-book` | 29 |
-| 6 | Hindi or other non-Latin text set wrong | No letter-spacing on Devanagari, natural grammar, upright text; look at the rendered Hindi and Urdu, not only the Latin sample | `p3-12-indian-language-samples` | 54 |
-| 7 | Count everything the card names | List every item, word, field and case the card names, read the schema for each field before deciding what to measure, and check your output covers each one | `p0f-67-faster-card-cycle` | 102 |
-| 8 | Two texts disagree after the change | Search every file that states the rule or value you changed (grep its key words) and bring each one in line, or name it out of scope | `p0f-26-merge-policy-for-split-code-cards` | 84 |
-| 9 | A fix covers one path and the class stays (half-fixed, or a fix that breaks something) | After a fix, name the class of the defect and check every path that has it; re-run the tests the fix could break | `p0f-33-claim-release-split-leftovers` | 38 |
-| 10 | An AC is ticked but not met | For each ticked AC, read its exact words against the evidence row; tick only what the evidence proves | `p6-f02-01-order-form.m1-gathered` | 20 |
-| 11 | A claim the cited source does not support | Open each cited page and find the sentence that says it; otherwise tag the claim `UNVERIFIED` | `p1-06-research-payments-india` | 30 |
-| 12 | A file outside the card's declared modules is changed | Before each commit, check the diff's paths against the card's `modules:` (`pre-review.sh` check a) | `p0f-65-claim-prefix-aware-modules` | 6 |
+| # | Class | Self-check | Example | Code | Doc |
+|---|---|---|---|---|---|
+| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 49 | 11 |
+| 2 | A test does not assert what its name says | Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome | `p6-f03-17-one-attempt-in-the-worker.m1-gathered` | 23 | 8 |
+| 3 | A shape, name or URL clashes with the module map, surface map or a later card | Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend | `p0f-67-faster-card-cycle.m10-post-review-merge-wait` | 10 | 54 |
+| 4 | Figures measured on a stale base, not on today's master | Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card | `p6-f03-10-attempt-makes-book` | 1 | 0 |
+| 5 | Layout checked by the text present, not by the page under real Typst | Render under real Typst and check positions, order and overflow marks; anything too big for its box is reported, never clipped silently | `p6-f05-04-lay-out-case-book` | 8 | 2 |
+| 6 | Hindi or other non-Latin text set wrong | No letter-spacing on Devanagari, natural grammar, upright text; look at the rendered Hindi and Urdu, not only the Latin sample | `p3-12-indian-language-samples` | 0 | 6 |
+| 7 | Count everything the card names | List every item, word, field and case the card names, read the schema for each field before deciding what to measure, and check your output covers each one | `p0f-67-faster-card-cycle` | 9 | 27 |
+| 8 | Two texts disagree after the change | Search every file that states the rule or value you changed (grep its key words) and bring each one in line, or name it out of scope | `p0f-26-merge-policy-for-split-code-cards` | 16 | 68 |
+| 9 | A fix covers one path and the class stays (half-fixed, or a fix that breaks something) | After a fix, name the class of the defect and check every path that has it; re-run the tests the fix could break | `p0f-33-claim-release-split-leftovers` | 23 | 15 |
+| 10 | An AC is ticked but not met | For each ticked AC, read its exact words against the evidence row; tick only what the evidence proves | `p6-f02-01-order-form.m1-gathered` | 9 | 11 |
+| 11 | A claim the cited source does not support | Open each cited page and find the sentence that says it; otherwise tag the claim `UNVERIFIED` | `p1-06-research-payments-india` | 0 | 17 |
+| 12 | A file outside the card's declared modules is changed | Before each commit, check the diff's paths against the card's `modules:` (`pre-review.sh` check a) | `p0f-65-claim-prefix-aware-modules` | 3 | 3 |
 
 ## Self-run mutants
 
@@ -58,43 +60,46 @@ The reviewer may run mutants of their own (`reviewer-code.md`, Implementation ca
   proposed one (a name, a one-line self-check, this card as its example): `Lessons: <finding #> → class <n>; ...`,
   for example `Lessons: 1 → class 3; 2 → new: "<name>": <self-check>` (`reviewer-code.md`, Lessons line).
 - **Closer** (whoever records the verdict and moves the card, `definition-of-done.md` §Closing order): in the same
-  commit, add 1 to the count of each class the Notes named, once per finding, and add each proposed class as a new
-  row, count 1. A class rewritten or merged keeps the sum of its counts.
+  commit, add 1 to the Code or Doc count (the card's kind, above) of each class the Notes named, once per finding, and add each
+  proposed class as a new row (1 in that column, 0 in the other). A class rewritten or merged keeps its sums.
 - The table stays the one `pre-review.sh` reads: section `## The classes`, rows `| <n> | <class> | <self-check> |
-  <example> | <count> |`, no `|` inside a cell.
+  <example> | <code> | <doc> |`, no `|` inside a cell.
 
 ## How the counts were made
 
-Search run on 2026-12-31 (card `p0f-69-review-lessons-loop`), from `projects/ebook-generator/board/`:
-
+Search run on 2027-01-02 (this card), from `projects/ebook-generator/board/`, once per card kind ([The classes](#the-classes)):
 ```
-awk '/^## /{r=/^## Review/} r && /^[[:space:]]*\| *[0-9]+ *\| *(Critical|High)[ ,|]/' done/*.md > rows.txt
-grep -ciE '<pattern>' rows.txt          # one class's count
+awk '/^## /{r=/^## Review/} r && /^[[:space:]]*\| *[0-9]+ *\| *(Critical|High)[ ,|]/' <the done/*.md of one kind> > rows.txt
+grep -ciE '<pattern>' rows.txt          # one class's count, for that kind
 ```
 
 The first line keeps the verdict-table rows of each card's `## Review` whose severity cell starts with Critical or
-High: 457 rows on 202 cards. A finding written as prose, not as a table row, is not counted. The patterns (ERE,
-case-insensitive) are keyword proxies, so a count is a size, not an exact tally:
+High: of 705 cards in `done/`, 203 have such rows (70 code cards, 150 rows; 133 document cards, 310 rows). A finding
+written as prose is not counted, nor is the card id. The patterns (ERE, case-insensitive) are keyword proxies:
 
 | # | Pattern |
 |---|---|
 | 1 | `mutant\|still pass\|would (still )?pass\|stays green\|cannot fail\|never fails\|no (check\|test) (covers\|fails\|catches)\|untested\|without (a\|the) (test\|check)` |
 | 2 | `asserts nothing\|named for\|does not (check\|assert)\|only (checks\|asserts)\|checks only\|never (checks\|asserts)` |
-| 3 | `module-map\|surface-map\|board/todo/\|later card\|public interface\|signature` |
-| 4 | `stale (figure\|number\|theme\|value\|measure\|copy\|count)\|out of date\|re-?measur\|figures? (from\|measured on)\|no longer (true\|matches\|holds)\|(on\|against) (current\|today's\|the merged) (master\|theme)\|(real\|current\|merged) theme` |
-| 5 | `overflow\|clipp\|off the page\|collid\|overlap\|cut off\|truncat\|runs into\|too (wide\|tall\|long)\|typst` |
-| 6 | `devanagari\|hindi\|letter-spacing\|nastaliq\|urdu\|tamil\|bengali\|matra\|conjunct\|italic\|non-latin` |
-| 7 | `(^\|[^a-z])(count\|counts\|counted\|miscount)([^a-z]\|$)\|only [0-9]+ of\|incomplete\|leaves out\|omits\|is missing` |
+| 3 | `(module\|surface)-map[^\|]{0,60}(says\|row\|rule\|forbids\|lists\|names\|shape)\|board/todo/p[0-9]\|later card\|public interface\|signature` |
+| 4 | `stale (figure\|number\|theme\|measure\|copy\|count)\|out of date\|re-?measur\|figures? (from\|measured on)\|no longer (true\|matches\|holds)\|(on\|against) (current\|today's\|the merged) (master\|theme)\|(real\|current\|merged) theme` |
+| 5 | `real typst\|clip: true\|clipp\|off the page\|cut off\|runs into\|overflow mark\|lines collide` |
+| 6 | `letter-spacing\|nastaliq\|matra\|conjunct\|urdu (digit\|screen\|view)\|/l2r\|right-to-left` |
+| 7 | `miscount\|only [0-9]+ of\|incomplete\|leaves out\|omits\|is missing\|counts? only\|not all (of )?the` |
 | 8 | `contradict\|disagree\|conflict\|inconsistent\|clash\|still says` |
 | 9 | `half fixed\|not fully fixed\|fixed only\|round[- ]1 (fix\|finding)\|new from the round\|regression` |
 | 10 | `ac[0-9]+[a-z]? (is )?(not met\|does not hold)\|ticked,? but\|not met` |
-| 11 | `cited page\|page it cites\|not on the (only )?cited\|unverified\|no source\|does not say` |
+| 11 | `cited page\|page it cites\|not on the (only )?cited\|unverified\|no source\|without examining the\|(source\|page\|adr [0-9]+) does not say` |
 | 12 | `not in the card's .?modules\|undeclared\|outside (the card's\|its) modules` |
 
-(`\|` is the table's escape: type `|` in the pattern.) 143 of the 457 rows match no pattern; they are mostly
-one-off product defects (a wrong rule in a spec, a race in a script).
+(`\|` is the table's escape: type `|` in the pattern.) 52 code rows and 143 document rows match no pattern (mostly
+one-off product defects).
 
-The round-1 verdicts on the same cards, for scale: of the `- Round 1:` entries with a PASS or FAIL (the word after
-`VERDICT:` when there is one, else the first PASS or FAIL in the entry), 202 FAIL and 333 PASS. Classes 4 and 6's
-Devanagari case come mostly from reviews of 2026-12-31 still open on that day (`p6-f05-06-lay-out-how-to-book`),
-so their counts grow as those cards close.
+### The hand check
+
+On 2027-01-02, 110 matched rows were read in full and judged in or out of class. **Round A**, the first patterns, 55
+rows, 21 out; rows checked/out by class: 1: 5/1, 2: 5/1, 3: 5/2, 4: 2/1, 5: 5/4, 6: 5/5, 7: 5/3, 8: 5/1, 9: 5/1, 10: 5/0,
+11: 5/2, 12: 3/0. Classes 3-7 and 11 were out on over a third, so their patterns were narrowed (the table above): they
+had matched a bare `board/todo/` or `module-map` in a path, `stale value` on an id, `overlap` and `typst` in a regex or
+a path, `hindi` or `italic` on a language check or Markdown, `count` in "counted form", `does not say` on a spec gap.
+**Round B**, the narrowed patterns, 55 rows, 4 out, none over a third: 3: 11/0, 4: 1/0, 5: 10/1, 6: 6/0, 7: 18/3, 11: 9/0.

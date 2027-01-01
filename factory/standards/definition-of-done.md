@@ -30,20 +30,20 @@ depends on why; every case is in the table of [claim-protocol.md](claim-protocol
 
 ## Closing order
 
-This is the only place that states the order for a card on its own; other documents point here. A card of a split-code
-chain follows [split-code-cards.md](split-code-cards.md#closing-a-chain-card) instead at step 2, and its rules 4-5 can
-merge the chain after step 4.
+This is the only place that states the order for a card on its own. A card of a split-code chain follows
+[split-code-cards.md](split-code-cards.md#closing-a-chain-card) instead at step 2, and its rules 4-5 can merge the chain
+after step 4.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
 2. Code card: [merge `card/<id>` in your own worktree](#merging-in-your-own-worktree) and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
-3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
+3. Finish the universal gate (findings filed, handoff log, all committed); bump review-lessons.md counts for each `Lessons:` line.
 4. `factory/scripts/release.sh <id> done -m '<closure>'`. A code card that passed, of no chain:
    `release.sh <id> done --merge` merges (step 2), writes the closure line with the merge commit, and releases, in one commit.
 5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the worktree and deletes the merged
    local branch. Run it once more without `--apply`: stop only when that says `findings: 0`.
 
-Cleanup comes last: `cleanup.sh` treats a worktree as live until its card is in `done/`, so running it earlier removes
-nothing. A card in `done/` whose worktree still exists is an unfinished step 5; `cleanup.sh` reports it.
+Cleanup comes last: `cleanup.sh` treats a worktree as live until its card is in `done/`. A card in `done/` whose
+worktree still exists is an unfinished step 5; `cleanup.sh` reports it.
 
 ### Merging in your own worktree
 

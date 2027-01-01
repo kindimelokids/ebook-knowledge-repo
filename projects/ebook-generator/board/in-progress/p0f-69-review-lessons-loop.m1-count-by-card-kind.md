@@ -68,7 +68,20 @@ Round 1 of `p0f-69-review-lessons-loop`, verbatim:
 
 ## Pre-flight
 
-- [ ] Checked against the checklist on <date>, <n> items fixed.
+Tier: reviewer-code (standards documents plus a line-count rule); no src or script changed, so no mutants. Self-review
+classes 1-12: none applies to a document edit, except 7 (every item the card names is done: two counts per class, the
+hand check, the step in §Closing order, the findings 2 and 5) and 8 (`definition-of-done.md`, `review-lessons.md`,
+`reviewer-code.md` and `standards/INDEX.md` agree: the Code and Doc columns, the closer's bump, the ~ line counts).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | `review-lessons.md` §The classes: columns Code and Doc on all 12 rows; the text says a card is code when its `reviewer:` is `reviewer-code`, or with none its `agent:` is `implementer` or `test-writer`; §How the counts were made runs the search once per kind (150 code rows on 70 cards, 310 document rows on 133). `pre-review.sh` test `p0f-69 AC1 each class: a self-check, an example card id and a count` still passes (column 6 is a number). | yes |
+| AC2 | §The hand check: 110 rows read (Round A 55 on the first patterns, 21 out of class; Round B 55 on the narrowed ones, 4 out). Classes 3, 4, 5, 6, 7 and 11 were over a third out in round A and are narrowed and recounted (patterns in the table); class 6 went 54 to 6, 5 from 29 to 10, 7 from 103 to 36. Per-class checked/out figures are in the file. | yes |
+| AC3 | `definition-of-done.md` §Closing order step 3 ends "bump review-lessons.md counts for each `Lessons:` line"; the file is 300 lines (an intro sentence and the cleanup paragraph of §Closing order were shortened). `review-lessons.md` is 105 lines, so the `~95` in `standards/INDEX.md` stays inside `cleanup.sh`'s 10% tolerance. | yes |
+| AC4 | `factory/scripts/tests/*.sh` under /bin/bash 3.2, one at a time: any-tool, chain, dry-run, fold-scope, gate-records, known-issues-rule, merge-card, pending-rule, pre-review (rerun after a fix, 0 failures), sandbox, session-identity, worktree-base all exit 0; board-scripts failed once (`16 the shipped indexes have no drift`: review-lessons.md was 123 lines against the INDEX's `~95`), the file was cut to 105 lines, and the rerun gave 0 failures (1061 lines of output). | yes |
+
+- [ ] Checked against the checklist on 2027-01-02, 3 items fixed (a test wanted the literal `done/*.md`; review-lessons.md
+  over the INDEX's 10% line-count tolerance, shortened; definition-of-done.md 301 lines, shortened).
 
 ## Review
 
@@ -79,3 +92,4 @@ Round 1 of `p0f-69-review-lessons-loop`, verbatim:
 - 2027-01-01 s-Prashants-MacBook-Pro-8ed7bbeb: filed from round 1 of `p0f-69-review-lessons-loop` (M2 and L5), on the
   coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: done. Counts recounted per card kind (Code/Doc columns), 110-row hand check, narrowed patterns 3-7 and 11, step added to definition-of-done.md §Closing order. Note for the reviewer: `standards/INDEX.md` was not edited (outside the modules); review-lessons.md was held to 105 lines so its `~95` stays within tolerance.
