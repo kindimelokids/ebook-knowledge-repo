@@ -4,7 +4,7 @@ title: "release.sh --folded refuses a card with no phase: line, and board-script
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/fold-scope.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
 depends_on: [p0f-55-lean-review.m3-gathered, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings]
 milestone: side
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: Low
 source: review of p0f-55-lean-review.m2-gathered round 1, finding 3 (the part p0f-55-lean-review.m3-gathered could not close)
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2027-01-02T03:37:58+0530
+branch: 
 ---
 
 # p0f-55-lean-review.m4-missing-phase-fold — fold refuses a card with no phase
@@ -82,3 +82,4 @@ a card whose `phase:` is empty or only a comment (`fm_get` reads both as `''`; r
   needs an edit to `board-scripts.sh`, outside that card's modules and held by an in-flight card.
 - 2026-12-31 s-Prashants-MacBook-Pro-999d211c: m3 round 1 Lows 2-3: AC1 covers an empty or comment-only `phase:`;
   `depends_on` adds `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings` (holds `board-scripts.sh`).
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
