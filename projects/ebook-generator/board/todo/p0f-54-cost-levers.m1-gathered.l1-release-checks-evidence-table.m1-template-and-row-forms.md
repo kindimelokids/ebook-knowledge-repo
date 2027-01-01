@@ -1,0 +1,76 @@
+---
+id: p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table.m1-template-and-row-forms
+title: "The card template carries the AC table skeleton, and release.sh accepts `| AC1, AC2 |` and backticked ids"
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/templates/task-card.md, factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh]
+depends_on: [p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table]
+milestone: side
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2027-01-02
+---
+
+# p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table.m1-template-and-row-forms — the card template carries the AC table skeleton, and release.sh accepts more row forms
+
+## INDEX
+1. [Goal](#goal)
+2. [Finding](#finding)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+The card template's Pre-flight carries an `| AC | Evidence | Met |` skeleton, and `release.sh` accepts `| AC1, AC2 |` and
+backticked ids (`` | `AC1` | ``) as rows for those criteria.
+
+## Finding
+
+Round 1 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (FAIL), Medium 3 and Low 4, verbatim:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | factory/templates/task-card.md:74 (outside the card's modules) | Stale text: "`release.sh <id> review` refuses without the ticked line; the reviewer checks the table". The script now also refuses a missing table or `ACn` row. The 112 cards in todo/ carry an older skeleton with no table at all ("`release.sh <id> review` refuses without this"). | An author of any todo/ card who follows the card's own skeleton ticks the line, sees no table, and is refused at release once. The refusal message names the rows and the way out, so this costs one extra step, not a blocked card. |
+| 4 | Low | factory/scripts/release.sh:357-361 | A table keyed by bare numbers is refused. One done/ card (`p0f-26-merge-policy-for-split-code-cards.m1-gathered`) has a `| AC |` header with rows `| 1 |`, `| 2 |`. A row like `| AC1, AC2 |` or `` | `AC1` | `` also fails for the second id or for the backtick. Criteria without an `ACn` id (for example "- [x] The root cause is named...") get no check at all. `AC1b` is read as `AC1`, and a row `AC1b` satisfies it, so that is fine. | Rare. It needs the author to write a non-standard row label; the refusal names the missing ids. |
+
+## Acceptance criteria
+
+- [ ] AC1 — `factory/templates/task-card.md` Pre-flight carries the `| AC | Evidence (file:line or command) | Met? |` skeleton with an
+  `AC1` row, and its text says `release.sh <id> review` also refuses a missing table or `ACn` row.
+- [ ] AC2 — `release.sh` counts a row `| AC1, AC2 |` for both ids, and `` | `AC1` | `` for AC1; a self-test in `board-scripts.sh` covers each,
+  and the existing 54.l1 tests still pass.
+- [ ] AC3 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2, run one at a time.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/templates/task-card.md` | the Pre-flight text (line 66-80) |
+| `factory/scripts/release.sh` | the check (lines 354-365) |
+| `factory/scripts/tests/board-scripts.sh` | the 54.l1 section |
+
+## Out of scope
+
+- The 112 cards already in todo/ (they meet the check when their author adds the rows; the refusal says how).
+- `fix-card.md` and `bug-card.md` (a later card, if wanted).
+
+## Pre-flight
+
+- [ ] Checked against the checklist on <date>, <n> items fixed.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: filed from round 1 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (Medium 3 and Low 4), on the coordinator's instruction.

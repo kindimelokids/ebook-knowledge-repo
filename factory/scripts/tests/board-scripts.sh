@@ -37,6 +37,19 @@ evbody '  | AC | Evidence | Met? |
   |---|---|---|
   | AC2 | `t.sh:1` | yes |
   | AC10 | `t.sh:2` | yes |' | make_card todo ev-prefix
+# Criteria ticked or not, with multi-digit ids; a criterion or a table out of its section.
+evac() { printf '## Acceptance criteria\n\n- [x] AC1 — first\n- [X] AC2 — second\n- [ ] AC10 — tenth\n- [x] AC12 — twelfth\n\n'; }
+evtail() { printf '\n## Review\n\n- Round 1: pending\n'; }
+evrows() { local a; printf '| AC | Evidence | Met? |\n|---|---|---|\n'; for a in "$@"; do printf '| %s | `t.sh:1` | yes |\n' "$a"; done; }
+{ evac; printf '## Pre-flight\n\nNo table.\n'; evtail; } | make_card todo ev-ticked
+{ evac; printf '## Pre-flight\n\n'; evrows AC10; evtail; } | make_card todo ev-digits
+{ evac; printf '## Pre-flight\n\n'; evrows AC1 AC2 AC10 AC12; evtail; } | make_card todo ev-digits-full
+{ evac; printf '## Pre-flight\n\n| AC | Evidence | Met? |\n|---|---|---|\n| **AC1** | x | yes |\n| **AC2** | x | yes |\n| AC10 | x | yes |\n| AC12 | x | yes |\n'; evtail; } | make_card todo ev-bold
+{ evac; printf '## Pre-flight\n\n'; evrows AC1 AC10 AC12; printf 'Done, x | AC2 — see the test.\n'; evtail; } | make_card todo ev-mid
+{ evac; printf '## Pre-flight\n\nNo table.\n'; evtail; printf '\n## Handoff log\n\n'; evrows AC1 AC2 AC10 AC12; } | make_card todo ev-handoff
+{ evac; printf '## Pre-flight\n\nNo table.\n\n## Review\n\n'; evrows AC1 AC2 AC10 AC12; } | make_card todo ev-review
+{ printf '## Goal\n\n- [ ] AC7 — a criterion of the parent card, quoted\n\n'; evac; printf '## Out of scope\n\n- [ ] AC8 — also quoted\n\n## Pre-flight\n\n'; evrows AC1 AC2 AC10 AC12; evtail; } | make_card todo ev-outside
+# end of the p0f-54...l1 fixtures
 for c in link-a link-b link-c; do make_card todo "$c" repo=ebook-app </dev/null; done
 make_card todo dirty-code repo=ebook-app </dev/null
 printf '## Review\n' | make_card todo walk repo=ebook-app
@@ -2050,6 +2063,19 @@ check "54.l1 AC1 a row AC10 is no row for AC1"        refused "$A" release ev-pr
 check "54.l1 AC1 ... naming AC1 only"                 bash -c 'grep -q AC1 "$1" && ! grep -q "AC2" "$1"' _ "$TMP/out"
 check "54.l1 AC2 a complete table releases"           run "$A" release ev-full review
 check "54.l1 AC2 ... into review/"                    in_col "$A" review ev-full
+rows_named() { [ "$(sed -n 's/.*row for://p' "$TMP/out")" = " $*" ]; }
+for c in ev-ticked ev-digits ev-digits-full ev-bold ev-mid ev-handoff ev-review ev-outside; do run "$A" claim "$c" || abort "claim $c"; done
+check "54.l1 AC1 ticked criteria, no table: refused"    refused "$A" release ev-ticked review
+check "54.l1 AC1 ... all four ids named, ticked or not, in order" rows_named AC1 AC2 AC10 AC12
+check "54.l1 AC1 a row for AC10 only: refused"          refused "$A" release ev-digits review
+check "54.l1 AC1 ... AC1, AC2 and AC12 named, not AC10" rows_named AC1 AC2 AC12
+check "54.l1 AC2 a row for each of AC1, AC2, AC10, AC12 releases" run "$A" release ev-digits-full review
+check "54.l1 AC2 bold ids in the rows count"            run "$A" release ev-bold review
+check "54.l1 AC1 'x | AC2' in a sentence is no row"     refused "$A" release ev-mid review
+check "54.l1 AC1 ... so only AC2 is named"              rows_named AC2
+check "54.l1 AC1 a table under Handoff log is no evidence" refused "$A" release ev-handoff review
+check "54.l1 AC1 ... nor one under Review"              refused "$A" release ev-review review
+check "54.l1 AC2 an AC id outside Acceptance criteria is no criterion" run "$A" release ev-outside review
 
 
 finish
