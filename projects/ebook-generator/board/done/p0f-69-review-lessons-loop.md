@@ -4,7 +4,7 @@ title: "Review lessons loop: implementers self-review against recurring findings
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/standards/review-lessons.md, factory/standards/INDEX.md, factory/agents/implementer.md, factory/agents/reviewer-code.md, factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
@@ -166,3 +166,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-8ed7bbeb: released to review/ (round 1). 
 - 2027-01-01 s-Prashants-MacBook-Pro-8ed7bbeb: round 1 PASS recorded; M1, M3, L4 folded test-first; M2 and L5 filed as
   `p0f-69-review-lessons-loop.m1-count-by-card-kind` (its modules add `definition-of-done.md`, which L5 needs).
+- 2027-01-02 s-Prashants-MacBook-Pro-8ed7bbeb: released to done/. round 1 PASS; M1 M3 L4 L5 folded; 1 follow-up
