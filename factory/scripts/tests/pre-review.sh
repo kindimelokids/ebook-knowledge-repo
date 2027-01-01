@@ -960,7 +960,7 @@ OLDM="$(git -C "$W" rev-parse origin/master)"
 # master moves on: a test-only commit, then a source commit outside the fix card's modules, and a test outside them
 git -C "$W" checkout -q -f -B mpush origin/master && git -C "$W" clean -qfd
 put test/mod/mast-ac.test.ts 'it("AC1 — master test", () => {});'; put test/mast-far.test.ts 'it("far", () => {});'; commit "master: tests"
-put src/other/mast.ts 'export const ms = 1;'; commit "master: src outside the modules"
+put src/other/mast.ts 'export const ms = 1; // TODO p9-9 master'; put src/other/mast-big.ts "$(seq -f 'export const b%g = 1;' 1 250)"; commit "master: src outside the modules"
 git -C "$W" push -q origin HEAD:master || abort "push master"
 merge_master() { git -C "$W" merge -q --no-edit origin/master || abort "merge master"; }
 # AC1: own commits in the modules, then master merged
@@ -971,6 +971,8 @@ merge_master
 run "$A" pre-review pc-root.f1-fix "$W" || true
 check "p0f-70 AC1 (a) names no file the master merge brought"        silent "src/other/mast.ts"
 check "p0f-70 AC1 ... and passes (a)"                                says "PASS (a)"
+check "p0f-70 AC1 (d) reads no TODO that master's side added"        says "PASS (d)"
+check "p0f-70 AC1 the review tier counts no source line master's side added" says "REVIEW light"
 check "p0f-70 AC3 ... and no test file only master changed is the card's" bash -c '! grep -q "test/mast-far.test.ts" "$1"' _ "$TMP/out"
 check "p0f-70 AC2 (c) passes on the card's own test commit"          says "PASS (c) a test-only commit ($(git -C "$W" rev-parse --short HEAD^2~0 >/dev/null 2>&1; git -C "$W" log --format=%h -1 --no-merges --grep='own: tests first'))"
 check "p0f-70 AC1 ... and exits 0"                                   exits 0 "$A" pre-review pc-root.f1-fix "$W"
