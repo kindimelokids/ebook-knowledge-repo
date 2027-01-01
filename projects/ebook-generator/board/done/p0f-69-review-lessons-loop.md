@@ -136,8 +136,8 @@ Notes:
 - Own mutants: 4 killed, 1 survived (finding 3).
 ````
 
-- Folded by the implementer, as a coordinator exception to rule 6 (2027-01-01), test-first (self-tests `34597dc6`,
-  red on L4 and M1; fixes `e3b5a3ed`):
+- Folded by the implementer, as a coordinator exception to rule 6 (2027-01-01), test-first (self-tests `c92c3f0e`,
+  red on L4 and M1; fixes `91dd445a`):
   - **M1:** one Lessons-line shape, `Lessons: <finding #> → class <n>; ...`, in `review-lessons.md` §Keeping it current
     and `reviewer-code.md` §Lessons line; the garbled `Lessons: 1 High 2 → class 3` is gone. Self-test `p0f-69 r1 M1`.
   - **M3:** self-test `p0f-69 r1 M3`: a second `--write` on a code card with no mutant still says `WARN (m)`. The
@@ -148,7 +148,7 @@ Notes:
     M2 in `p0f-69-review-lessons-loop.m1-count-by-card-kind`.
 - Follow-up: M2 and L5 → `todo/p0f-69-review-lessons-loop.m1-count-by-card-kind`.
 - Closure: Passed (round 1 `VERDICT: PASS`; M1, M3, L4 folded; 1 follow-up), 2027-01-01. Suites after the folds,
-  one at a time under /bin/bash 3.2, at `e3b5a3ed`: every script exits 0; pre-review 619 ok, any-tool 158,
+  one at a time under /bin/bash 3.2, at `91dd445a`: every script exits 0; pre-review 619 ok, any-tool 158,
   board-scripts 1025, chain 230, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 405, pending-rule 35,
   session-identity 67, worktree-base 26 (2659 ok, 0 FAIL), dry-run "0 unexpected step(s)".
 
