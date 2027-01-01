@@ -89,6 +89,7 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: book.typ:153 `.rev()` dropped (the fewest words first), killed by test/render-case.test.ts:685, :702, :713
 - Mutant: book.typ:151 `<=` made `<`, killed by test/render-case.test.ts:641, :670, :713
 - Mutant: book.typ:166 the two sides' widths swapped, killed by test/render-case.test.ts:641, :656, :670, :702, :713
+- Mutant: book.typ:155 `run.text.clusters()` made `run.text.codepoints()` (the reviewer's survivor), killed by test/render-case.test.ts:713 (its head ended "संक्ष…", not a whole cluster).
 - Survived: none. Not mutated: the 9 pt gutter (`step(theme, 2)`, unchanged from before this card).
 <!-- self-review: end -->
 
@@ -152,7 +153,24 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/render-case.test.ts:702, :713 (vs book.typ `one-line`, the `clusters()` fallback) | The rule "a single word too wide is cut at whole grapheme clusters, so a Devanagari syllable is never split" has no test in Hindi. Only an English one-word title covers the letter fallback. | My mutant `run.text.clusters()` → `run.text.codepoints()` **survives** (20/20 pass). A later change that made it cut by code points would print a Hindi head ending in a bare half-form such as "क्…", and nothing would fail. The code is correct today. Under real Typst 0.15.1, `"संक्षिप्तीकरणक्षत्रिय".clusters()` gives `["सं","क्षि","प्ती","क","र","ण","क्ष","त्रि","य"]`, so conjuncts stay whole, and a rendered 4-word Hindi run was cut at "…क्षत्रिय…" with no broken cluster. This is a follow-up card. |
+| 2 | Low | book.typ `one-line` (trailing trim regex) | A side made only of punctuation and spaces is trimmed to nothing and shows a bare "…". | In my render, a left run of "— — — …" wider than its share showed only "…". No real book or chapter title looks like that, so there is no realistic failure. |
+
+Notes:
+- Light tier; tests first (044a473 before aae23c4); both files inside the declared modules.
+- Real Typst 0.15.1: render-case 20/20; with the old book.typ the 6 m2 tests fail and the other 14 pass.
+- Each AC head sits on one baseline within 0.05 mm of the head line; nothing shrinks; no tracking on Devanagari.
+- No overflow mark is acceptable under the AC's own wording; `PartRef` has no title member and style-spec allows shortening.
+- Other types unchanged: render-how-to 6/6, render-picture 18/18, render.test.ts 66/66, layout-case 28/28.
+- Own mutants: gap dropped killed; spaces-only trim killed; codepoints-for-clusters survived (finding 1).
+````
+- Round 1 outcome (coordinator 2027-01-02): PASS. Medium 1 folded as a test only, a coordinator exception to rule 6: test/render-case.test.ts:713 (a Hindi one-word chapter title cut at a whole grapheme cluster), commit on the branch before the merge of origin/master. Low 2 accepted as recorded (no real title is punctuation only).
 
 ## Handoff log
 
