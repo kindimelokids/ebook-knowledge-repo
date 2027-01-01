@@ -4,7 +4,7 @@ title: "Fix surviving finding: spoken-English titles and headings are refused (r
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 repo: ebook-app
@@ -233,3 +233,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: built test-first from the chain's tip `4676941`; head `af135e5`, CI Success (run 53202078881); `chain.sh --check-base` exit 0. Released to review/. The review tier is light (effort medium), per pre-review.
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: merged the chain as `1360e01` (merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53208552592, Success). Parent `card/p6-f03-01-write-course-book.m2-gathered` (`4676941`) is in master.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; M1 L2 folded; chain merged
