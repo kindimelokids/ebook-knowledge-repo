@@ -4,14 +4,14 @@ title: "The card template carries the AC table skeleton, and release.sh accepts 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/templates/task-card.md, factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2027-01-02T01:32:58+0530
+branch: 
 created: 2027-01-02
 ---
 
@@ -81,3 +81,4 @@ Round 2 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (PA
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: filed from round 1 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (Medium 3 and Low 4), on the coordinator's instruction.
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
