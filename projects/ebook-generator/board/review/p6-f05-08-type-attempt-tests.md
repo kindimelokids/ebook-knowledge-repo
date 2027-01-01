@@ -5,7 +5,7 @@ phase: 6
 agent: test-writer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/tests/f05-types]
+modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
 repo: ebook-app
@@ -170,3 +170,5 @@ Self-run mutants (on the throwaway sketch of `p6-f05-09`, scratch clone, never c
   `pictures.test.ts` (2, English and Hindi): each lists the how-to and case rows, "the attempt failed at chapters (writer): a how-to / case book has no part {"kind":"chapter","chapter":0}", and the picture row, "the attempt threw, a crash and not a book: generation makes no picture-book book yet"; the Course rows pass. `whole-page-fit.test.ts` (12): the 7 case tests fail with the case book's writer failure above, the 4 picture tests with the crash, and the two stuck books with "the attempt ended on "writer" at chapters: … must end it on the page fit (09 AC3)" (case) and "the queue's handler threw: generation makes no picture-book book yet" (picture). `how-to-bias.test.ts` (6): "generation did not fit the how-to (p6-f05-09): the attempt failed (writer): a how-to has no part {"kind":"chapter","chapter":0} …; only the page fit may fail it here".
   **For `p6-f05-09`:** on a throwaway sketch (no fit for a how-to) the writer's own 24-page plan first rendered 28 pages at +75% and 19 at −29% on the real how-to template, N+4 and N−5; the 50- and 300-page books were not rendered here (the 300-page one will take the longest). The suite fixes no placeRef string, no number of units a fit change moves and no chapter or part that gains or loses them (VERIFY.md §Output contract).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). suite tests/f05-types at 9d20803, CI run 334 Success; pre-review (a) fails on tests/PENDING only (coordinator: add it to modules, as on p6-f03-08)
+
+- coordinator 2027-01-02: added `ebook-app/tests/PENDING` to modules; a test-writer card adds its suite line there in the same diff (precedent p6-f03-08, 2026-12-30).
