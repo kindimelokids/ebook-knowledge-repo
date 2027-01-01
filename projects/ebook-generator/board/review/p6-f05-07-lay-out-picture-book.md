@@ -334,3 +334,16 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `8771a81`: OK, all checks passed; the card's tests 36 pass, 0 fail; review tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (implementer, round 2): round 1 FAIL (1 High, 6 Medium, 2 Low). H1 fixed test-first (the book in the writer's shape; mutants A, AK, D, AB, E, U, AF, H, AG killed). Folded as a coordinator exception to rule 6 (2027-01-02): M6 kept and recorded as a deviation (26 pages with the writer's shape; a design call to keep the sample's page 21), L8 done (the cover's "by"), M3 on p6-f05-09's card, M5 in known-issues-f05. Follow-up cards: `.m1-cover-title-bound` (M2, milestone C), `.m2-chalkboard-regular-pin` (M4, milestone C), `.m3-cosmetic-mutant-tests` (M7, side); L9 in known-issues-f06. Deviation (10): the Hindi byline "रचना: {author}" is mine, for the Hindi reader with the rest.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 2: H1 fixed test-first at 8771a81, CI run 296 Success; M3, M5, M6, L8 folded; M2, M4, M7 follow-up cards
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| worksheet-item-text | `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text` |
+
+See standards/review-loop.md#the-split.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
