@@ -4,7 +4,7 @@ title: "Write the book in its book language whatever the topic's, with terms in 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer-language.test.ts]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-12-app-on-book-schema-2]
 milestone: D
@@ -219,3 +219,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to review/ (round 1). implemented, CI Success on 51f795d
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: round 1 PASS recorded; M3 (tests `8e9de64`) and L5 folded as the coordinator's exception to rule 6; M1, M2, M4 filed as `.m1-digits-as-subject` (with the owner-delegated decision, also in known-issues-f12 §p6-f12-03 round 1, finding 1), `.m2-writer-check-quoted-english`, `.m3-own-titles-unquoted`. origin/master merged into the branch (`4b48b70`).
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: merged as `cb63c4d` (merge-card.sh attempt 2 of 4: attempt 1 refused, the head lacked master; origin/master merged in as `ac79196`, CI Success run 53186553409; merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53189675318 Success). Released to done.
+- 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: released to done/. round 1 PASS; M3 L5 folded; 3 follow-ups
