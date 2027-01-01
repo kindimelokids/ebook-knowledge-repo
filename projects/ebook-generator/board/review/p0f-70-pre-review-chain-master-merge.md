@@ -108,7 +108,26 @@ Known limit: a hunk master made in a file the card also changed is still read as
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/pre-review.sh, (d) `hits="$([ "${#dpaths[@]}" -gt 0 ] && g diff ...)"`, and the `srclines="$([ -z "$M" ] \|\| [ "${#spaths[@]}" -gt 0 ] && g diff ...)"` line | In merged mode (`M` set), `dpaths` holds only the card's own files under src/, test/ or tests/. When there are none, the `[ 0 -gt 0 ] && ...` list returns 1. lib.sh sets `set -euo pipefail`, so the assignment aborts the script. The same pattern is on the `srclines` line. Nothing is printed and there is no `OK` or `FAIL` summary line. The exit code is 1. The abort is silent, with no error text. The new tests never cover a merged card with no own src/test/tests file. | Scratch run, app clone, chain card `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text`. The card's own commit adds `demo/readme.txt`, and I added `demo` to the card's modules. The branch then merges origin/master (cb63c4d). Output stops after `PASS (c)`. There is no (d), (e), (t) or REVIEW line and no verdict, and rc=1. `bash -x` ends at `[ 0 -gt 0 ]` then `hits=`. The same silent abort happens for a fresh chain card that merged master and has no own commit yet. I reproduced it on p6-f03-15's f1 card with origin/master at 5422b12. The same branch without a master merge runs all checks. A card with a clean (a) gets a false "failed" exit and no REVIEW tier line. |
+| 2 | Medium | factory/scripts/pre-review.sh, own-file filter (`git log --no-merges --name-only`) and header "Known limit" | A merge commit's own changes are read as nobody's. `--no-merges` skips the merge commit, and `HEAD ^tip ^M` also excludes master's side. Anything added only in the merge commit is dropped by the intersect filter. The header names only "hunks master made in a file the card also changed". | Scratch run: the card's own commit is a test edit. I then ran `git merge --no-commit origin/master`, added `src/modules/payments/evil.ts` with a TODO, and committed. Every check passed: (a), (c), (d) and `REVIEW light (effort medium): 0 changed source lines`. That is a payment-named path outside the modules with a TODO, at the light tier. Contrived, and a conflict resolution in a file the card touched is still read. But a hand-resolved conflict in a file only the parent's commits touched is hidden. |
+| 3 | Low | factory/scripts/tests/pre-review.sh, p0f-70 block (lines ~958-1014) | The `NOTE origin/master was merged ...` line has no check. The header and card promise "a NOTE line says it". | Delete the `[ -z "$M" ] \|\| emit "NOTE ..."` line. All 633 checks still pass. |
+
+Lessons: 1 → class 1; 1 → class 9
+
+Notes:
+- Real chain cases: the worksheet card's own test-only commit now passes (a), (c), (d), (e) with no master files; the rebuilt p6-f03-15 f1 chain passes (a), (c), (d), exit 0.
+- A card editing a file master also touched is still flagged; the one real hide is finding 2.
+- Non-chain and no-merge cards read as before.
+- pre-review.sh self-test 633 ok, 0 failures under /bin/bash 3.2.
+- The fix needs a test for an empty own-file set, and the same guard on the srclines line.
+````
 
 ## Handoff log
 
