@@ -80,7 +80,7 @@ hand check, the step in §Closing order, the findings 2 and 5) and 8 (`definitio
 | AC3 | `definition-of-done.md` §Closing order step 3 ends "bump review-lessons.md counts for each `Lessons:` line"; the file is 300 lines (an intro sentence and the cleanup paragraph of §Closing order were shortened). `review-lessons.md` is 105 lines, so the `~95` in `standards/INDEX.md` stays inside `cleanup.sh`'s 10% tolerance. | yes |
 | AC4 | `factory/scripts/tests/*.sh` under /bin/bash 3.2, one at a time: any-tool, chain, dry-run, fold-scope, gate-records, known-issues-rule, merge-card, pending-rule, pre-review (rerun after a fix, 0 failures), sandbox, session-identity, worktree-base all exit 0; board-scripts failed once (`16 the shipped indexes have no drift`: review-lessons.md was 123 lines against the INDEX's `~95`), the file was cut to 105 lines, and the rerun gave 0 failures (1061 lines of output). | yes |
 
-- [ ] Checked against the checklist on 2027-01-02, 3 items fixed (a test wanted the literal `done/*.md`; review-lessons.md
+- [x] Checked against the checklist on 2027-01-02, 3 items fixed (a test wanted the literal `done/*.md`; review-lessons.md
   over the INDEX's 10% line-count tolerance, shortened; definition-of-done.md 301 lines, shortened).
 
 ## Review
