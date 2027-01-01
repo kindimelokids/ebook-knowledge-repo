@@ -83,7 +83,26 @@ The card's verdict was FAIL with 24 problems, none of them the card's; the verdi
 
 ## Pre-flight
 
-- [ ] Checked against the checklist on <date>, <n> items fixed.
+- [x] Checked against the checklist on 2027-01-02, 1 item fixed (the (d) and review-tier cases were untested: added, with their mutants).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `factory/scripts/tests/pre-review.sh` p0f-70 AC1 (a) names no file the master merge brought; ... a file the card's own commit put outside the modules is flagged; (d) and REVIEW light ignore master's TODO and 250 lines | yes |
+| AC2 | same file, p0f-70 AC2 (c) passes on the card's own test commit; (c) fails when the own first commit touches src/ and master's test-only commit is merged | yes |
+| AC3 | same file, p0f-70 AC3 the AC table names the card's own test, not master's `mast-ac.test.ts`; the far test master changed is not run | yes |
+| AC4 | same file, p0f-70 AC4 a chain card that never merged master, and a non-chain card that merged master, read as before; the 600+ older checks still pass | yes |
+| AC5 | all 12 `factory/scripts/tests/*.sh` run one at a time under /bin/bash 3.2: 0 failures (any-tool 158 ok, board-scripts 1035, chain 230, dry-run 0 checks exit 0, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 447, pending-rule 35, pre-review 635, session-identity 67, worktree-base 26) | yes |
+
+Red first: with the old script the 14 new checks gave 9 FAIL (commit 939749ee); green at 88f61e9f.
+Approach: git 2.31 has no `merge-tree --write-tree`, so the card's files are the files its own commits (`HEAD ^tip ^M`, M = `merge-base HEAD main`) touched, intersected with the tip-to-HEAD diff.
+Known limit: a hunk master made in a file the card also changed is still read as the card's.
+- Mutant: pre-review.sh `OWN=(HEAD "^$base" "^$M")` -> `("$base..HEAD")`, killed by tests/pre-review.sh p0f-70 AC2 (c) fails / AC1 (a) (11 checks).
+- Mutant: pre-review.sh own-file filter of `changed` removed, killed by p0f-70 AC1 (a) names no file the master merge brought (8 checks).
+- Mutant: `mine` read from `$base..HEAD`, killed by p0f-70 AC3 ... and not master's test.
+- Mutant: (d) path list left as `src test tests` in merged mode, killed by p0f-70 AC1 (d) reads no TODO that master's side added.
+- Mutant: numstat left unrestricted, killed by p0f-70 AC1 the review tier counts no source line master's side added.
+- Mutant: `! g merge-base --is-ancestor` negation dropped (detects a merge when none), killed by p0f-70 AC4 a chain card that never merged master (and 11 others).
+- Equivalent mutant: `DIFFR=("$base" HEAD)` -> `("$base...HEAD")`: the tip is an ancestor of HEAD, so both name the same diff.
 
 ## Review
 
