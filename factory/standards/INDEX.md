@@ -13,7 +13,7 @@
 | 6 | [index-first.md](index-first.md) | Writing any document. | ~55 |
 | 7 | [design-principles.md](design-principles.md) | Writing or reviewing code and module boundaries. | ~85 |
 | 8 | [split-code-cards.md](split-code-cards.md) | A code card closes by split or accepted limitation; you start, review or merge a card of its chain; or HANDOFF lists an open split-code chain when you claim. | ~290 |
-| 9 | [review-lessons.md](review-lessons.md) | Before releasing any card to review (its self-checks and mutants); recording a verdict with a Critical or High (its counts). | ~95 |
+| 9 | [review-lessons.md](review-lessons.md) | Before releasing any card to review (its self-checks and mutants); recording a verdict with a Critical or High (its counts). | ~106 |
 
 `~` means within 10%. `cleanup.sh` reports a count that has drifted further.
 

@@ -17,9 +17,10 @@ apply (say why on the line). A row's cells hold no `|`.
 
 Counts: Critical and High findings on the cards in `done/` on 2027-01-02 whose verdict row matches the class's
 pattern ([How the counts were made](#how-the-counts-were-made)), plus one for each a closer adds. **Code** counts
-findings on code cards, **Doc** those on document cards. A card is a code card when its `reviewer:` is `reviewer-code`
-(`definition-of-done.md` §Which gate applies); with no `reviewer:`, when its `agent:` is `implementer` or `test-writer`.
-A finding can match two classes. Counts are sizes, not exact tallies (see the hand check).
+findings on code cards, **Doc** those on document cards. A card's kind is the one its gate row gives in
+`definition-of-done.md` §Which gate applies (Reviewer `code`: a code card; any other: a document card). Only when the
+row is unclear, use its `reviewer:` (`reviewer-code`: code) or, with none, its `agent:` (`implementer`, `test-writer`:
+code). A finding can match two classes. Counts are sizes, not exact tallies (see the hand check).
 
 | # | Class | Self-check | Example | Code | Doc |
 |---|---|---|---|---|---|

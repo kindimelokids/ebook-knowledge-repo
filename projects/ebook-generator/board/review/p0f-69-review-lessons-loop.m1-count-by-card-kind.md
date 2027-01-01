@@ -87,7 +87,27 @@ hand check, the step in §Closing order, the findings 2 and 5) and 8 (`definitio
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/INDEX.md:16 vs factory/standards/review-lessons.md (105 lines) | INDEX says `~95`, and the file is 105 lines. cleanup.sh:279 accepts a `~N` count when abs(real-N)*10 <= real, so 105 passes (100 <= 105) and 106 fails (110 > 106). The file's own upkeep adds lines: §Keeping it current tells the closer to add each proposed class as a new row. So the author's note is a finding, but not a blocking one. | The first closer who adds a class row takes the file to 106 lines. `cleanup.sh` then reports `drift: review-lessons.md has 106 lines, not ~95`. board-scripts test 16 ("the shipped indexes have no drift") fails. That test failed once already during this card's own work (123 lines). Fix: INDEX `~105` or more, in a follow-up card, because INDEX.md is outside this card's modules. |
+| 2 | Medium | review-lessons.md:18-21, :62-64, and factory/agents/reviewer-*.md | The Doc column has no feeder. Only reviewer-code.md defines a `Lessons:` line. Grep of agents/, review-loop.md and skills/review finds "Lessons" only there. The spec, research, plan, architecture and design reviewers never write one. Step 3 of DoD says "for each `Lessons:` line", so a document card's High adds to Doc only if its reviewer was told to write the line. | A Critical or High found by reviewer-spec or reviewer-plan gets no Lessons line, and the closer finds none. Doc stays at today's numbers while Code grows, so the priority order drifts back to the skew this card set out to remove. |
+| 3 | Medium | review-lessons.md:20-21 | The kind rule is mechanical, `reviewer: reviewer-code` means a code card, and a closer can apply it. But a card's `reviewer:` does not always match its kind. This card itself has `reviewer: reviewer-code` while delivering a standards document, which DoD §Which gate applies assigns to `spec`. | This card's own High would be counted in Code. Any factory document card labelled reviewer-code inflates Code. Fix: say that `reviewer:` is corrected to the DoD row first, or that the DoD row wins. |
+| 4 | Low | review-lessons.md:24-37 (class 3 Doc = 54) | The narrowed class 3 pattern still has `board/todo/p[0-9]`. It matches any plan-card row that cites a todo card in the File column. Of 5 rows I read, 3 are in class (p5-05-plan-f09-payments:152, p5-07-plan-f01-accounts.f1:147, p0f-67 m10.f1:43). 2 are arguable or out: p5-08-plan-f12-languages:170 is a wrong rule, and p5-11-planning-gate:129 is an AC2-not-met row. The file's round B reported 11 rows and 0 out. | Class 3 Doc is mildly overstated, and a count is a size. The hand check would have narrowed the pattern further had it caught these. |
+| 5 | Low | review-lessons.md:26 (class 1 Doc = 11) | Class 1 was not narrowed (round A 5 checked, 1 out). Its Doc count still includes p2-01-spec:99 ("N6 ... it cannot fail"). The parent's round 1 gave that row as a false match. | The Doc column still contains the parent's own example of a false match. Its only effect is that the Doc column for class 1 is not read as a code-test class. |
+
+Notes:
+- ACs 1-3 are met; AC4 accepted from the Pre-flight evidence (the reviewer could not run git or scripts).
+- Hand check: 110 rows; round A and B figures sum correctly.
+- Counts sampled on p4-34's done/ for classes 12, 6, 4, 5, 3 and 7 match the stated figures within the noted exceptions.
+- The DoD shortening dropped only explanation; no rule lost.
+````
+
+  Closer, 2027-01-02 (coordinator exception to rule 6): M1 folded (`standards/INDEX.md` now `~106`), M2 folded (the `Lessons:` line and its paragraph added to reviewer-spec, -plan, -architecture, -design and -research; all stay under 300 lines), M3 folded (the gate row decides the kind; `reviewer:` only when unclear). L4 and L5 filed as `p0f-69-review-lessons-loop.m1-count-by-card-kind.m1-narrow-class-1-and-3`.
 
 ## Handoff log
 

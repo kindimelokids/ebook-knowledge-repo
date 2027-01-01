@@ -26,10 +26,15 @@ VERDICT: PASS | FAIL | BLOCKED
 |---|----------|-----------|---------|------------------|
 
 Notes: <=5 lines. Scope reviewed, and what you could not verify.
+Lessons: one line, only when a row is Critical or High: each one's class in review-lessons.md, or a proposed class.
 ```
 
 PASS = zero Critical and zero High. Findings ordered most severe first, one per row.
 BLOCKED = the contract is missing; name what is missing rather than inventing a standard.
+
+**Lessons line.** When any row is High or Critical, name for each one its class in `factory/standards/review-lessons.md`
+§The classes, in one line `Lessons: <finding #> → class <n>; ...` (as `Lessons: 1 → class 3; 2 → class 1`), or propose a
+new class (`2 → new: "<name>": <self-check>`). It changes no severity and blocks nothing; the closer bumps the counts.
 
 ## What you load
 
