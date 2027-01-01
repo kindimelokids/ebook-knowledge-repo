@@ -122,6 +122,7 @@ make_card in-progress pc-gone.f1-fix repo=ebook-app parent=pc-gone 'modules=[src
 make_card in-progress pl repo=ebook-app 'modules=[ebook-app/package.json, src/mod, test/mod]' </dev/null
 make_card in-progress pl-demo repo=ebook-app 'modules=[demo/package.json, src/mod, test/mod]' </dev/null
 printf '%s\n' "$ACS" | make_card in-progress pc-root.f2-ac repo=ebook-app parent=pc-root 'modules=[src/mod, test/mod]'
+make_card in-progress pc-root.f3-demo repo=ebook-app parent=pc-root 'modules=[demo]' </dev/null
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -971,6 +972,7 @@ merge_master
 run "$A" pre-review pc-root.f1-fix "$W" || true
 check "p0f-70 AC1 (a) names no file the master merge brought"        silent "src/other/mast.ts"
 check "p0f-70 AC1 ... and passes (a)"                                says "PASS (a)"
+check "p0f-70 r1 L3 a NOTE line says that master was merged"     says "NOTE origin/master was merged"
 check "p0f-70 AC1 (d) reads no TODO that master's side added"        says "PASS (d)"
 check "p0f-70 AC1 the review tier counts no source line master's side added" says "REVIEW light"
 check "p0f-70 AC3 ... and no test file only master changed is the card's" bash -c '! grep -q "test/mast-far.test.ts" "$1"' _ "$TMP/out"
@@ -1001,6 +1003,33 @@ run "$A" pre-review pc-root.f2-ac "$W" --tests --runner true || true
 check "p0f-70 AC3 the AC table names the card's own test"            says "test/mod/own-ac.test.ts:1"
 check "p0f-70 AC3 ... and not master's test"                         silent "mast-ac.test.ts:1"
 check "p0f-70 AC3 ... and the far test master changed is not run"    silent "PASS (t) test/mast-far.test.ts"
+# round 1 High 1: with no own file under src/, test/ or tests/, or no own commit at all, every check and the verdict still print
+from_tip p70-demo
+put demo/readme.txt 'own, outside src and test'; commit "own: a file outside src/test/tests"
+merge_master
+run "$A" pre-review pc-root.f3-demo "$W" || true
+for c in a b c d e; do check "p0f-70 r1 H1 own files all outside src/test/tests: ($c) is printed" says "PASS ($c)"; done
+check "p0f-70 r1 H1 ... the review tier is printed"                  says "REVIEW light"
+check "p0f-70 r1 H1 ... and the verdict"                             says "OK pre-review pc-root.f3-demo"
+check "p0f-70 r1 H1 ... exits 0"                                     exits 0 "$A" pre-review pc-root.f3-demo "$W"
+from_tip p70-nocommit
+merge_master
+run "$A" pre-review pc-root.f1-fix "$W" || true
+for c in a b c d e; do check "p0f-70 r1 H1 merged master, no own commit: ($c) is printed" says "PASS ($c)"; done
+check "p0f-70 r1 H1 ... the review tier is printed"                  says "REVIEW light"
+check "p0f-70 r1 H1 ... and the verdict"                             says "OK pre-review pc-root.f1-fix"
+check "p0f-70 r1 H1 ... exits 0"                                     exits 0 "$A" pre-review pc-root.f1-fix "$W"
+# round 1 Medium 2: what the merge commit itself adds is the card's
+from_tip p70-evil
+put test/mod/own.test.ts 'it("own", () => {});'; commit "own: tests first"
+git -C "$W" merge -q --no-commit --no-edit origin/master || abort "merge --no-commit"
+put src/other/evil.ts 'export const e = 1; // TODO p9-9 added in the merge'
+commit "merge origin/master, and a file added in it"
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "p0f-70 r1 M2 a file added in the merge commit is the card's: (a) flags it" says "FAIL (a) src/other/evil.ts"
+check "p0f-70 r1 M2 ... and (d) reads its TODO"                      says "src/other/evil.ts:1"
+check "p0f-70 r1 M2 ... and a master file is still not named"        silent "src/other/mast.ts"
+check "p0f-70 r1 M2 ... exits 1"                                     exits 1 "$A" pre-review pc-root.f1-fix "$W"
 # AC4: no change for a chain card that never merged master, and for a card in no chain
 git -C "$W" fetch -q origin
 from_tip p70-nomerge
