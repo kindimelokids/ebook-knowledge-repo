@@ -4,7 +4,7 @@ title: "release.sh refuses a card whose Pre-flight has no AC-to-evidence table"
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/review-loop.md]
 depends_on: [p0f-54-cost-levers.m1-gathered]
 milestone: side
@@ -110,3 +110,4 @@ Notes:
 - 2026-12-31 coordinator: filed from p0f-54-cost-levers.m1-gathered round 1, Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
 - 2027-01-01 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to in-progress/. 
