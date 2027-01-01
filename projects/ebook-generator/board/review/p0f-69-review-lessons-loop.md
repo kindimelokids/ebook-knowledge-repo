@@ -148,7 +148,9 @@ Notes:
     M2 in `p0f-69-review-lessons-loop.m1-count-by-card-kind`.
 - Follow-up: M2 and L5 → `todo/p0f-69-review-lessons-loop.m1-count-by-card-kind`.
 - Closure: Passed (round 1 `VERDICT: PASS`; M1, M3, L4 folded; 1 follow-up), 2027-01-01. Suites after the folds,
-  one at a time under /bin/bash 3.2: SUITES.
+  one at a time under /bin/bash 3.2, at `e3b5a3ed`: every script exits 0; pre-review 619 ok, any-tool 158,
+  board-scripts 1025, chain 230, fold-scope 69, gate-records 1, known-issues-rule 24, merge-card 405, pending-rule 35,
+  session-identity 67, worktree-base 26 (2659 ok, 0 FAIL), dry-run "0 unexpected step(s)".
 
 ## Handoff log
 
