@@ -9,6 +9,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 06
 2. [Medium](#medium) — 10 entries; each can change a criterion of `feature-06-images.md`
 3. [Low](#low) — 5 entries; traces, template order, wording, tables
+4. [p6-f05-07-lay-out-picture-book round 1, finding 9](#p6-f05-07-lay-out-picture-book-round-1-finding-9) — the picture book's worksheet drawing box is empty: no drawing is made for it
 
 ## How to use this list
 
@@ -160,3 +161,14 @@ AC16 tells the user where each no-preview upload went, but the States "degraded"
 
 - [ ] AC1 — The States table and Data out list AC16's notice beside AC17's.
 - [ ] AC2 — Any answer is recorded on this card for `p2-15` to carry into SPEC.md.
+
+## p6-f05-07-lay-out-picture-book round 1, finding 9
+
+Noted 2027-01-02 by `p6-f05-07-lay-out-picture-book` for feature 06 (pictures). The finding, verbatim:
+
+> | 9 | Low | `book.typ` `picture-worksheet` | The sketch box is empty white, where the sample draws a dashed kite, while the item still says "Colour the kite". | Part of the same "no drawing is made" choice as deviation (2). Note it for feature 06. |
+
+For feature 06: the picture book's worksheet box (`--wk-w` × `--wk-h`, 0.9 × 1.8 in) and the title page's vignette (`--vig-size`, 2.6
+in) are places the approved sample fills with a drawing. Neither is a place `layout.imagePlaces('picture-book', 'screen')` lists, so no
+picture is made for them and they are drawn empty (the box) or left out (the vignette). Making them pictures is a feature-06 decision:
+a new place each, counted in R (plan §Type interface), or left as they are.

@@ -12,6 +12,7 @@
 5. [p5-04-plan-f05-book-types round 2, findings 2-5](#p5-04-plan-f05-book-types-round-2-findings-2-5) — `generation`, `app`, `orders`, `catalog`, `billing`, `ai-text`: known-issues-f04 §4 unaccounted, the pay-again path and books with no quote unrouted, card 11's earlier groups, its tests against DoD; Low: the topic check spent on an off-sale type
 6. [p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2](#p5-04-plan-f05-book-typesf1-off-sale-card-payment-depth-round-1-findings-1-2) — `orders`, `billing`, `catalog`: the Phase-table preamble still says no payment code and Sonnet `medium`; card 11 cites a parallel card's AC5 and pins its `todo/` path
 7. [p2-q4-practice-mix-by-type: changes other files need](#p2-q4-practice-mix-by-type-changes-other-files-need) — `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `orders`, `edits`, `book-model`, `render`: feature-05's practice rules (D13 to D19) that SPEC, GLOSSARY, feature-02, -03, -04 and -07 do not yet carry
+8. [p6-f05-07-lay-out-picture-book round 1, finding 5](#p6-f05-07-lay-out-picture-book-round-1-finding-5) — `layout`, `render`, the picture theme's STYLE.md: a story page's text over 4 lines is clipped and reported, not run on
 
 ## How to use this list
 
@@ -221,3 +222,14 @@ Modules: `validator`, `ai-text`, `writer`, `generation`, `layout`, `admin`, `ord
    `Section` and `WorksheetItem`, and `render`, give each exam format, its marks, AC36's parts and AC37's task kinds a
    place, and its `answer-key` page every AC38 answer (worksheet tasks', each new format's, a numerical's five parts);
    `orders`' `profileOf` fills the new `Profile` fields (round 1 findings 1, 4, 5, folded 2026-12-31).
+
+## p6-f05-07-lay-out-picture-book round 1, finding 5
+
+Folded 2027-01-02 by `p6-f05-07-lay-out-picture-book` (coordinator exception to rule 6, 2027-01-02). The finding, verbatim:
+
+> | 5 | Medium | `design/book-themes/picture-book/STYLE.md` §Story page | STYLE.md says text over 4 lines "continues onto the next page". The code clips it and reports it (card AC2, ADR 0003 D5). | Two texts disagree (class 8). The next session reading STYLE.md expects the book to run on. The code is right; STYLE.md or a known-issues entry needs aligning. |
+
+Resolution: STYLE.md §Story page's "continues onto the next page" is superseded by `p6-f05-07` AC2 and ADR 0003 Decision 5. A story
+page's text taller than its 4-line box is clipped to the box and listed in `overflows` as `body.parts[p].pages[q]`, and generation
+rewrites that page (`p6-f05-09`); the page count never changes for it. The design file is not edited (an approved design); read it with
+this entry.
