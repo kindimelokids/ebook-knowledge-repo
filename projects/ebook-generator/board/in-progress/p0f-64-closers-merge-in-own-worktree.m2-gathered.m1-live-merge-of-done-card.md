@@ -4,7 +4,7 @@ title: "cleanup.sh must not remove a live merge of a done card; merge-card.sh do
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 severity: Medium
 modules: [factory/scripts/cleanup.sh, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/standards/split-code-cards.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.m2-gathered]
@@ -125,3 +125,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-7bb55926: filed from round 1 of `p0f-64-closers-merge-in-own-worktree.m2-gathered` (PASS): findings 1, 3, 4.
 - 2027-01-02 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-7bb55926: released to in-progress/. 
