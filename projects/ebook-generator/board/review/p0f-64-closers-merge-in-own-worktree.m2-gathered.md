@@ -68,8 +68,8 @@ which edits the same files. Where a finding names a hostile suite or hook, the f
 
 ## Pre-flight
 
-Tests first: `9ee00336` (19 checks fail on the old scripts; the other new checks are mutant killers that pass on old code by design). Fix: `ce1e514b`.
-Full run on `ce1e514b`, each `factory/scripts/tests/*.sh` under /bin/bash 3.2, in the background with `wait`: merge-card 444 ok / 0 fail (was 425 ok + 19 FAIL red), board-scripts 391, pre-review 573, chain 230, any-tool 158, fold-scope 69, session-identity 67, pending-rule 35, worktree-base 26, known-issues-rule 24, gate-records 1, dry-run 0 unexpected: all 0 failures. Logs `scratchpad/p0f-64-m2-g-*.log`.
+Tests first: `d10b7d7b` (19 checks fail on the old scripts; the other new checks are mutant killers that pass on old code by design). Fix: `2b53f0b7`.
+Full run on `2b53f0b7`, each `factory/scripts/tests/*.sh` under /bin/bash 3.2, in the background with `wait`: merge-card 444 ok / 0 fail (was 425 ok + 19 FAIL red), board-scripts 1035 (full run to completion, 0 fail, run alone at closure), pre-review 573, chain 230, any-tool 158, fold-scope 69, session-identity 67, pending-rule 35, worktree-base 26, known-issues-rule 24, gate-records 1, dry-run 0 unexpected: all 0 failures. Logs were in the scratchpad and are deleted.
 
 | AC | Evidence | Met |
 |---|---|---|
@@ -79,7 +79,7 @@ Full run on `ce1e514b`, each `factory/scripts/tests/*.sh` under /bin/bash 3.2, i
 | AC4 | tests for X10 (8 waits from `FACTORY_MERGE_JITTER=3` are within 0.1-3.1 s and not all alike), X11 (3 declined pushes: exactly 2 waits per run), a lost race waits (1 wait of 0.100), X32 (clean cannot remove a read-only ignored dir: exit 5, suite ran once; index locked so reset fails: exit 5, suite ran once) | yes |
 | AC5 | `definition-of-done.md` exit 7 now lists the interrupted install or suite and "git failed unexpectedly after the worktree was made"; header exit 7 matches | yes |
 | AC6 | `step()`: install or suite exit 130 or 143 returns 9, `keep 7 elsewhere` "interrupted", no "fix card/c1"; any other status stays exit 5. Tests: suite 130, suite 143, install 130 (exit 7), suite 2 (exit 5, "fix card/c1") | yes |
-| AC7 | merge-card 444/0, board-scripts 391/0; X10, X11, X32 mutants each fail checks (below) | yes |
+| AC7 | merge-card 444/0, board-scripts 1035/0; X10, X11, X32 mutants each fail checks (below) | yes |
 
 Self-review mutants (mini run: setup plus the m2 section only), each one line of src changed, then restored:
 
@@ -101,6 +101,8 @@ Self-review mutants (mini run: setup plus the m2 section only), each one line of
 
 Checks of SELF-REVIEW 2-7: each new test asserts what its name says (counts of waits, exit codes, registration and paths); the figures come from this run; no layout, Hindi or counted-field work; later cards: `factory/INDEX.md` needs no edit (no new `FACTORY_` setting), cleanup output lines keep their words.
 
+Round 1 L2 fold: test "m2 L2" (commit after `ebe8cd28`), merge-card checks now 447 (mini run of the new section: 0 fail; mutant `is_merge_wt` = `true` fails 3 checks).
+
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-01, 6 items fixed (AC1-AC6).
 
 `release.sh <id> review` refuses without this: `factory/standards/review-loop.md#pre-flight`.
@@ -108,8 +110,28 @@ Checks of SELF-REVIEW 2-7: each new test asserts what its name says (counts of w
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
-- Round 2: pending
+- Round 1: 2027-01-02 (reviewer-code, fresh)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/cleanup.sh:65-93 (is_merge_wt, orphan branch) | cleanup.sh cannot tell another checkout's in-flight merge worktree from a leftover. A merge worktree of a card already in done/ is removed by `--apply`, with or without `--card`. A chain-tip merge runs after its card is in done/ (split-code-cards.md rule 5), so it is a live merge of a done card. | Checkout B runs `merge-card.sh <tip>` on a done chain card and waits on the CI gate, up to 30 min. Checkout A runs `cleanup.sh --apply`. It sees `B/merge/<tip>` as clean and orphan, and `git worktree remove`s it. B's next `wt` call fails. By my reading of the push loop it counts as a lost race, `reset --hard` fails under `set -e`, and B exits 7 "git failed unexpectedly". Nothing is lost and a rerun works. The normal `release.sh --merge` path is safe, because the card moves to done/ only after the merge. The same class existed for the own `WT_ROOT/merge`. Not run; I reasoned it from the code. |
+| 2 | Low | factory/scripts/tests/merge-card.sh (m2 AC1); cleanup.sh:63 | Mutant A survives. Replacing `is_merge_wt`'s "parent of merge/ is a direct child of dirname WT_ROOT" test with `true` passes all 55 checks in the m2 section and the cleanup AC4 section. No check shows that a detached worktree at some unrelated `*/merge/<x>` is left alone. | A user's detached worktree of the app repo at `~/x/merge/foo` would be shown as "orphan: card is in none/" and removed by an unscoped `--apply`. Without the guard the old code skipped it, because `card_column` finds no such card. |
+| 3 | Low | factory/scripts/merge-card.sh:211-216 | The comment says "this script just made the directory". That is false if `worktree add` failed because a second closer of the same card, in the same checkout, made `$M` in the window between the `-e` check and the add. Then `worktree remove --force` and `rm -rf "$M"` delete that other closer's live worktree. | A double-run of `merge-card.sh c1` within milliseconds. The window is tiny and the result is a failed merge that can be rerun. |
+| 4 | Low | factory/standards/split-code-cards.md:168 | The exit 7 row of the rule 5 table omits the new cause (install or suite stopped with 130 or 143). The file is not in this card's modules, so this is only a note. | A session reading only this table gets exit 7 from an interrupted suite and finds no matching cause. The advice "run it again" is still right. |
+| 5 | Low | card Pre-flight and AC7 row | "board-scripts 391" is a truncated run, not the full count. AC7 is ticked on it. | A later reader trusts 391 as the size of the suite. |
+
+Notes:
+- The full board-scripts run has about 1024 checks; 391 was a partial run. 8 FAIL lines in the reviewer's factory-only copy are unverified environment failures; every cleanup and merge check passed.
+- merge-card.sh 444 ok, 0 fail; each AC1-AC7 has a test asserting its outcome.
+- Exit codes 5 vs 7 consistent across header, DoD and release.sh (finding 4 only).
+- Mutants: X10, X11, X32, 143, dirty guard killed; the is_merge_wt parent check survives (finding 2).
+````
+- Round 2: not needed (round 1 PASS)
+
+Closure: Passed. Round 1 PASS (1 Medium, 4 Lows). Folded at closure (coordinator exception to rule 6, 2027-01-02): L2 (check that a detached worktree at an unrelated `<dir>/merge/<x>` is left alone; with `is_merge_wt` replaced by `true` it fails 3 checks) and L5 (real board-scripts count, stale shas). M1, L3 and L4 to `p0f-64-closers-merge-in-own-worktree.m2-gathered.m1-live-merge-of-done-card`.
 
 ## Handoff log
 
