@@ -40,7 +40,7 @@
 #                  must exist and hold each id. Unclaimed product document cards only
 #                  (phase 1-5): never a code card, a factory card (phase 0, or a module
 #                  in factory/, .claude/, AGENTS.md or CLAUDE.md) or any card whose phase:
-#                  is filled in but not 1-5 (6-8, '<0-8>'), whose follow-ups stay cards
+#                  is missing, empty or not 1-5 (6-8, '<0-8>'), whose follow-ups stay cards
 #                  (standards/review-loop.md, Follow-up cards). One commit and one push
 #                  for all the ids; any refusal moves none.
 
@@ -49,7 +49,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 # fold_refusal <card-file>: why a card may not be folded, or nothing. Only a product
 # document card's follow-up is folded (review-loop.md, Follow-up cards): phase 1-5, read
 # without its quotes or a CR, and no factory module, each read as module_tidy writes it,
-# with no leading "/". A card with no phase is judged by its repo and modules alone.
+# with no leading "/". A card whose phase is missing, empty or only a comment is refused too.
 fold_refusal() {
   local f="$1" phase m mods
   ! is_code_card "$f" || { echo "it changes the app repo; code is never folded into a list"; return; }
@@ -63,7 +63,8 @@ fold_refusal() {
       echo "it is a factory card (module '$m'); its follow-up stays a card"; return ;; esac
   done <<< "$mods"
   case "$phase" in
-    ''|[1-5]) ;;
+    '') echo "its phase is missing or empty (no 'phase:' line, or only a comment), not 1-5, so it is no product document card; its follow-up stays a card" ;;
+    [1-5]) ;;
     6|7|8) echo "it is a phase $phase card (code, end-to-end, operations or investigation); its follow-up stays a card" ;;
     *) echo "its phase is '$phase', not 1-5, so it is no product document card; its follow-up stays a card" ;;
   esac
