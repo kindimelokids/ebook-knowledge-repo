@@ -4,7 +4,7 @@ title: "release.sh --folded refuses a card with no phase: line, and board-script
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/scripts/tests/fold-scope.sh, factory/INDEX.md, factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
 depends_on: [p0f-55-lean-review.m3-gathered, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules, p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings]
 milestone: side
@@ -117,3 +117,4 @@ Notes:
   `depends_on` adds `p0f-65-claim-prefix-aware-modules.m2-dynamic-route-modules.m1-claim-scope-warnings` (holds `board-scripts.sh`).
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). missing/empty/comment phase refused by --folded; tests, docs and fixtures agree
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS
