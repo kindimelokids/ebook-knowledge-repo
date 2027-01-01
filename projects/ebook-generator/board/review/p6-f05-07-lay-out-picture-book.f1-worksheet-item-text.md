@@ -232,7 +232,27 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f05-07-lay-out-picture-book`
+- Round 1: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `test/render-picture.test.ts:464` (English f1 test; the walk row "Table ... blank rows", :458-464) | AC1 requires a test to assert the table's blank rows. The assertion is `cells[0].y - numbers[3].y > table.blankRows * inch(0.4)`, a lower bound that uses the wrong unit. Under real Typst each blank row adds 0.56 in, not 0.4 in. I measured the gap between the "Owl" row and item "4.": 0.547 in with 0 blank rows, 1.107 with 1, 1.667 with 2 and 2.227 with 3, against a threshold of 0.80 in for the fixture's 2 rows. So the check catches "no blank rows" and nothing else. Its own message, "2 blank rows before item 4", says more than it checks. The Hindi test does not check blank rows at all. | Mutant X2: at `book.typ` `picture-worksheet`, `range(item.blankRows * n)` becomes `range((item.blankRows - 1) * n)`. `render-picture` stays 18/18. A worksheet the writer ordered with 2 rows for the child to fill in prints 1, the book is still 26 pages and `overflows` is `[]`. One row too many (X2c, `+ 1`) also leaves 18/18. This is the defect the card exists to close (worksheet content lost with the suite green), for an element AC1 names. AC1 is ticked but this part of it is not met. |
+| 2 | Low | `test/render-picture.test.ts:518` (`squash`) | The Hindi reading merges any repeated group of 1 to 3 code points, in the needle and in the page alike. So it cannot tell "मदद" from "मद" or "पापा" from "पा". 9 of the fixture's 50 Hindi texts are changed by `squash`. | Mutant HS1: in Hindi spans only, "मदद" is drawn as "मद" and "पापा" as "पा". All 4 Hindi tests still pass, with "कैसे मद की" printed. I found no realistic defect that would drop exactly one of a repeated pair, so this stays Low. |
+
+Lessons: 1 → class 2
+
+Notes:
+- N1, N2, N3, N4 and N21 each fail both f1 writer's-shape tests under real Typst 0.15.1.
+- 32 own book.typ mutants: all killed except X2 (finding 1). X23 and X11 are killed only by the Hindi test's ordering; the English test does not check quiz question or option order.
+- Dropping each of the 51 Hindi texts one at a time: all 51 killed.
+- The Hindi search finds a text anywhere later on the page, so a short dropped text can be found inside a later text; caught today only by order.
+- The card changed 1 file (test/render-picture.test.ts); pre-review with p0f-70's handling now says OK, light tier.
+- tsc clean; render-picture 18/18; layout-picture 23/23.
+- chain.sh --check-base exits 0; chain.sh --may-merge exits 0, so on a PASS this card merges the chain.
+````
 - Round 2: pending — fresh
 
 ## Handoff log
