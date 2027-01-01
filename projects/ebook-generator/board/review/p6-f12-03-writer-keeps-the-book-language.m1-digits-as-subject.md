@@ -158,6 +158,18 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: `src/modules/writer/digits.ts:17` either curly mark opens and closes `[“”][^“”]*[“”]`, killed by `test/writer-language.test.ts:373` (1 fail)
 - Mutant: `src/modules/writer/digits.ts:17` closer optional `⟦[^⟧]*⟧?` (an unpaired ⟦ keeps), survived the first set; killed by `test/writer-language.test.ts:357` (1 fail; added in `0a32b42`)
 - Mutant: `src/modules/writer/digits.ts:28` the kept span's digits turned anyway, killed by `test/writer-language.test.ts:308`, `:315`, `:322`, `:331`, `:341`, `:373` (6 fail)
+- Mutant: `src/modules/writer/digits.ts:17` `⟦[^⟧]*⟧` to greedy `⟦.*⟧` (round 1 Medium 1, reviewer's survivor), killed by `test/writer-language.test.ts:380` (1 fail; added in `3e2de5b`)
+- Mutant: `src/modules/writer/digits.ts:17` single curly quotes keep too, `([“‘][^”’]*[”’]` (round 1 Medium 2, reviewer's survivor), killed by `test/writer-language.test.ts:387` (1 fail; added in `3e2de5b`)
+- Mutant: `src/modules/writer/digits.ts:17` a straight " also opens, `([“"][^”]*”` (round 1 Medium 2, reviewer's survivor), killed by `test/writer-language.test.ts:387` (1 fail; added in `3e2de5b`)
+- Mutant: `src/modules/writer/digits.ts:17` a straight " also closes, `(“[^”"]*[”"]` (round 1 Medium 2, reviewer's survivor), killed by `test/writer-language.test.ts:387` (1 fail; added in `3e2de5b`)
+
+- Round 1 folds (coordinator exception to rule 6, 2027-01-02: Mediums 1 and 2 fixed on this card after a PASS, tests only):
+
+  | Finding | Reproduced? | Change | Verified by |
+  |---|---|---|---|
+  | M1 | yes: `⟦.*⟧` passed all 32 tests at `0a32b42` | test `test/writer-language.test.ts:380`: `⟦x = ५⟧ लिखें, फिर अध्याय ३ में ⟦print(x)⟧ देखें।` comes back `x = ५ लिखें, फिर अध्याय 3 में print(x) देखें।` | its `- Mutant:` line above: 1 fail; writer-language 34/34 on `3e2de5b` |
+  | M2 | yes: the three quote mutants passed all 32 tests at `0a32b42` | test `test/writer-language.test.ts:387`: `‘२ रोटी लो’` gives `‘2 रोटी लो’`; `"३ केले"`, `"४"` give `"3 केले"`, `"4"`; `"५ आम”` and `“६ आम"` give `"5 आम”` and `“6 आम"` | its three `- Mutant:` lines above: 1 fail each |
+
 - Choices a reviewer should see: (1) one regex, spans first: at each place the leftmost of “…”, ⟦…⟧ or a digit wins, so a ⟦ inside
   “ ” (or a “ inside ⟦ ⟧) is part of the outer span; (2) the step stays where f12-03 put it (in `ask`, before the checks and before
   `unmarked`), so ⟦ ⟧ are still there to pair; a Latin-script book's answer has no marks, and any ⟦ ⟧ in it would keep its digits too,
@@ -170,7 +182,25 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/writer/digits.ts:17 (no test in test/writer-language.test.ts) | The comment says a ⟦ closes at the nearest ⟧ after it, but no test checks this. My mutant `⟦[^⟧]*⟧` → `⟦.*⟧` (greedy) passes all of writer-language (32/32), writer (116), -case (66), -how-to (40) and -picture (43). | Under the mutant, the Hindi Python paragraph `⟦x = ५⟧ लिखें, फिर अध्याय ३ में ⟦print(x)⟧ देखें।` keeps `३` as Devanagari instead of `3`, and no test fails. The code as written gives `3`, which is correct. Medium rather than High: nothing is wrong today, no AC names the ⟦ pairing (AC3 names only “ ”), and under the mutant the result is a Devanagari digit in a Hindi book, which still renders. |
+| 2 | Medium | src/modules/writer/digits.ts:17 | The decision keeps only U+201C/U+201D quotes, but no test checks that digits inside other quote marks still become 0-9. Three mutants survive writer-language and all four other writer files: `([“‘][^”’]*[”’]` (single curly quotes also keep digits), `([“"][^”]*”` (a straight " also opens) and `(“[^”"]*[”"]` (a straight " also closes). | Under the single-quote mutant, a Hindi inner quote `‘२ रोटी लो’` keeps `२`, and nothing fails. The code as written gives `2`, which is correct. |
+
+Notes:
+- Light tier; tests first (e84e117 before 9237e1d); not a chain card.
+- writer-language 32/32, writer 116/116, writer-case 66/66, writer-how-to 40/40, writer-picture 43/43; tsc clean; CI 53210702100.
+- AC1 to AC4 met.
+- MCQ answers are integer indices and never touched. Nested quotes pair at the nearest ”. Straight and single curly quotes convert, as decided.
+- Long quoted dialogue keeps its digits (`“मेरे पास ५ आम हैं…”`), which is the decision's literal wording; the owner's gate may want to know dialogue counts as subject.
+- Pairing matches f03-01.m2's `withoutQuotes` and `MARKED`; kept digits cannot change letter counts.
+- Mutants: 1 killed, 2 equivalent, 4 survived (findings 1-2).
+````
 
 ## Handoff log
 

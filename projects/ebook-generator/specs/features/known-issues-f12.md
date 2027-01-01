@@ -198,3 +198,4 @@ Modules: `writer` (`module-map.md`; card `p6-f12-03-writer-keeps-the-book-langua
 “ ” (U+201C … U+201D) or inside ⟦ ⟧ marked code are the subject and stay as written; every other digit `\p{Nd}` outside 0-9 that
 the AI writes becomes 0-9. Built by `p6-f12-03-writer-keeps-the-book-language.m1-digits-as-subject`; AC9's text is unchanged until
 the owner's gate reads this entry.
+For the owner's gate (round 1 review of `.m1-digits-as-subject`, 2027-01-02): quoted dialogue keeps its digits too, as the decision's literal wording says (`“मेरे पास ५ आम हैं…”` stays as written); only “ ” and ⟦ ⟧ keep, never ‘ ’ or straight `"`.
