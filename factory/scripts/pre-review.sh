@@ -21,8 +21,9 @@
 # the merge's side (every commit reachable from the last main commit the branch holds) is left out of (a),
 # (b), (c), (d), the review tier, the card's tests and the AC evidence: only a file one of the card's own
 # commits touched is read, (c) walks only its own commits, and a NOTE line says it. A card in no chain, and
-# a chain card that never merged master, are read as before. (Hunks master made in a file the card also
-# changed are still read as the card's.)
+# a chain card that never merged master, are read as before. A merge commit's own changes count as the
+# card's (a file it changes against its first parent that differs from its master side). Known limit: a hunk
+# master made in a file the card also changed is still read as the card's.
 #   (a) every changed file lies under one of the card's `modules:` (module_overlap's rule; a
 #       module written "ebook-app/<path>" is read as "<path>"); a package-lock.json is under
 #       the module that declares the package.json of its own directory
@@ -128,7 +129,13 @@ short() { g rev-parse --short "$1"; }
 changed="$(g diff --name-only --no-renames "${DIFFR[@]}")"
 # With master merged, only a file one of the card's own commits touched is the card's (the diff from the tip also holds master's).
 if [ -n "$M" ]; then
-  g log --no-merges --format= --name-only --no-renames "${OWN[@]}" | sort -u > "$TMPD/ownfiles"
+  { g log --no-merges --format= --name-only --no-renames "${OWN[@]}"
+    # What a merge commit itself adds or resolves is the card's too: a file it changes against its first parent
+    # and that differs from the master side (second parent), as a hand-resolved conflict or an added file does.
+    for mc in $(g rev-list --merges "${OWN[@]}"); do
+      g diff --name-only --no-renames "$mc^2" "$mc" > "$TMPD/vs2"
+      g diff --name-only --no-renames "$mc^1" "$mc" | grep -Fxf "$TMPD/vs2" || true
+    done; } | sort -u > "$TMPD/ownfiles"
   changed="$(printf '%s\n' "$changed" | grep -Fxf "$TMPD/ownfiles" || true)"
 fi
 mods="$(fm_list "$card" modules)" || bad "the card's modules: list cannot be read"
@@ -242,12 +249,14 @@ if [ -n "$M" ]; then
 $changed
 EOT
 fi
-hits="$([ "${#dpaths[@]}" -gt 0 ] && g diff -U0 --no-renames "${DIFFR[@]}" -- "${dpaths[@]}" | awk '
+hits=""
+# No path to read (a merged card with no own file under src/ test/ tests/): nothing to diff, and no "&&" list inside $( ): its status would abort under set -e.
+if [ "${#dpaths[@]}" -gt 0 ]; then hits="$(g diff -U0 --no-renames "${DIFFR[@]}" -- "${dpaths[@]}" | awk '
   /^\+\+\+ / { f = substr($0, 7); sub(/\t$/, "", f); next }   # git ends a path with a space in a tab
   /^@@ / { match($0, /\+[0-9]+/); ln = substr($0, RSTART + 1, RLENGTH - 1) + 0; next }
   /^\+/ { line = substr($0, 2)
           if (line ~ /\.(only|skip|todo)[[:space:]]*(\(|\.each)|(^|[{,[:space:]])(only|skip|todo)[[:space:]]*:[[:space:]]*true|TODO|FIXME/) printf "%s:%d: %s\n", f, ln, line
-          ln++ }')"
+          ln++ }')"; fi
 if [ -n "$hits" ]; then
   while IFS= read -r h; do flag d "added $h"; done <<EOT
 $hits
@@ -330,9 +339,10 @@ XHIGH_MODULES_RE='(^|/)src/modules/(orders|catalog|ledger|edits|fixes|account-cl
 FULL_MODULES_RE='(^|/)src/app/api(/|$)|(^|/)(admin|billing|payments?|accounts?|auth)(/|$)'
 names="$(printf '%s\n%s\n' "$changed" "$mods" | sed '/^$/d')"
 title="$(fm_get "$card" title)"
-srclines="$([ -z "$M" ] || [ "${#spaths[@]}" -gt 0 ] && g diff --numstat --no-renames "${DIFFR[@]}" ${spaths[@]+-- "${spaths[@]}"} | awk -F '\t' '
+srclines=0
+if [ -z "$M" ] || [ "${#spaths[@]}" -gt 0 ]; then srclines="$(g diff --numstat --no-renames "${DIFFR[@]}" ${spaths[@]+-- "${spaths[@]}"} | awk -F '\t' '
   $3 ~ /^(test|tests|demo\/test)\// || $3 ~ /\.(test|spec)\./ || $3 ~ /\/__tests__\// { next }
-  $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"
+  $1 ~ /^[0-9]+$/ { n += $1 + $2 } END { print n + 0 }')"; fi
 hit() { { printf '%s\n' "$names" | lc | grep -E "$1" | sed -n 1p; printf '%s\n' "$title" | lc | grep -qE "$1" && echo "the title" || true; } | sed -n 1p; }
 x="$(hit "$XHIGH_RE" || true)"; f="$(hit "$FULL_RE" || true)"
 xm="$({ printf '%s\n' "$names" | lc | grep -E "$XHIGH_MODULES_RE" || true; } | sed -n 1p)"
