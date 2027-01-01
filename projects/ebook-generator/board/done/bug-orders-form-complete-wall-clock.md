@@ -4,7 +4,7 @@ title: "orders-form-complete test fails on a wall-clock limit of 100 ms on a loa
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/orders-form-complete.test.ts]
 depends_on: []
 milestone: side
@@ -123,3 +123,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: pre-review at `c54c916`: OK, all checks passed; the card's tests 1 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
 - coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53186708059
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to done/. round 1 PASS; M1 folded
