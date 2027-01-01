@@ -4,7 +4,7 @@ title: "release.sh refuses a card whose Pre-flight has no AC-to-evidence table"
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/review-loop.md]
 depends_on: [p0f-54-cost-levers.m1-gathered]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2026-12-31T11:11:31+0530
 branch: 
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table — release.sh refuses a card whose Pre-flight has no AC-to-evidence table
@@ -87,3 +89,4 @@ Self-review mutants, each on `release.sh`, run with the 54.l1 section alone:
 
 - 2026-12-31 coordinator: filed from p0f-54-cost-levers.m1-gathered round 1, Low 1.
 - 2026-12-31 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2027-01-01 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
