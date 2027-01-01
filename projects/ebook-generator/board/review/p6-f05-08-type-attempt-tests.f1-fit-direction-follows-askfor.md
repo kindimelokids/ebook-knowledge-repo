@@ -4,7 +4,7 @@ title: Fix surviving finding — the how-to fit's direction check fails f03-10's
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T05:12:43+0530
 branch: card/p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor — fix surviving finding: fit-direction-follows-askfor
@@ -140,3 +142,4 @@ Self-run mutants (on the throwaway f03-10-loop how-to sketch; it passes all 4 of
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `0deb8dc`: OK, all checks passed; the card's tests 0 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: fix at `0deb8dc` on `card/p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor`, branched from the chain tip `origin/card/p6-f05-08-type-attempt-tests` (`1f0768d`); `chain.sh --check-base` exit 0; CI run 345 Success (https://github.com/kindimelokids/ebook-app/actions/runs/53218315530). Expected failures today unchanged from the parent's handoff log (24 tests, 24 fail with the Typst variables set). Chain: merge only when `chain.sh --may-merge` exits 0 after this card's PASS.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). round 1: direction checks dropped, re-ask allowed; app 0deb8dc, CI run 345 Success
