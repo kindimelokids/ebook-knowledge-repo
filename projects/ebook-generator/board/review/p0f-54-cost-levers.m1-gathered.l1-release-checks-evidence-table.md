@@ -124,7 +124,23 @@ Notes:
 - Mutants survived: M1, M2, M3, M4, M5, M6.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/release.sh:355 (test gap, board-scripts.sh 54.l1) | The bold allowance `\**` in the criteria regex, which reads ids like `- [ ] **AC1** — ...`, has no test. Every 54.l1 fixture writes its criteria with plain ids (`evbody` and `evac`). Only the table rows have a bold fixture (`ev-bold`). I dropped `\**` from the criteria grep, and 54.l1 stayed at 0 FAIL. | A card with bold criteria ids and no table releases to review/ unchecked. The criteria grep finds no ids, so the check is skipped (fail-open). This is rare: 2 of 830 cards use bold ids, both in done/, none in todo/. Fold it into the existing follow-up `...m1-template-and-row-forms`, or drop it. |
+| 2 | Low | factory/scripts/release.sh:359 | The end-of-line branch `\|\$` of the id boundary is untested. Dropping it survives with 0 FAIL. | A row with nothing after the id (`\| AC1` with no closing pipe) stops counting as a row. The mutant fails only on a malformed row, so it costs nothing on a realistic input. |
+
+Notes:
+- Round 1 High fixed: M1-M6 each now fail the 54.l1 section (5, 2, 1, 2, 2, 1 FAIL).
+- Extra mutants: refusal guard always-pass, loop over AC1 only, digit boundary dropped all killed; bold criteria allowance and end-of-line branch survive (findings 1, 2).
+- Round 2 diff: +26 lines in board-scripts.sh only; release.sh unchanged.
+- Nothing new at Critical or High in release.sh 354-365.
+- Full board-scripts.sh not re-run under load; the author reports 1046 ok, 0 FAIL.
+````
 
 ## Handoff log
 

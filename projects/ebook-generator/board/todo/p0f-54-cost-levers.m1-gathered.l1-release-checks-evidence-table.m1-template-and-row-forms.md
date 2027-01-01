@@ -41,6 +41,13 @@ Round 1 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (FA
 | 3 | Medium | factory/templates/task-card.md:74 (outside the card's modules) | Stale text: "`release.sh <id> review` refuses without the ticked line; the reviewer checks the table". The script now also refuses a missing table or `ACn` row. The 112 cards in todo/ carry an older skeleton with no table at all ("`release.sh <id> review` refuses without this"). | An author of any todo/ card who follows the card's own skeleton ticks the line, sees no table, and is refused at release once. The refusal message names the rows and the way out, so this costs one extra step, not a blocked card. |
 | 4 | Low | factory/scripts/release.sh:357-361 | A table keyed by bare numbers is refused. One done/ card (`p0f-26-merge-policy-for-split-code-cards.m1-gathered`) has a `| AC |` header with rows `| 1 |`, `| 2 |`. A row like `| AC1, AC2 |` or `` | `AC1` | `` also fails for the second id or for the backtick. Criteria without an `ACn` id (for example "- [x] The root cause is named...") get no check at all. `AC1b` is read as `AC1`, and a row `AC1b` satisfies it, so that is fine. | Rare. It needs the author to write a non-standard row label; the refusal names the missing ids. |
 
+Round 2 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (PASS), its two Lows, verbatim:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/release.sh:355 (test gap, board-scripts.sh 54.l1) | The bold allowance `\**` in the criteria regex, which reads ids like `- [ ] **AC1** — ...`, has no test. Every 54.l1 fixture writes its criteria with plain ids (`evbody` and `evac`). Only the table rows have a bold fixture (`ev-bold`). I dropped `\**` from the criteria grep, and 54.l1 stayed at 0 FAIL. | A card with bold criteria ids and no table releases to review/ unchecked. The criteria grep finds no ids, so the check is skipped (fail-open). This is rare: 2 of 830 cards use bold ids, both in done/, none in todo/. Fold it into the existing follow-up `...m1-template-and-row-forms`, or drop it. |
+| 2 | Low | factory/scripts/release.sh:359 | The end-of-line branch `\|\$` of the id boundary is untested. Dropping it survives with 0 FAIL. | A row with nothing after the id (`\| AC1` with no closing pipe) stops counting as a row. The mutant fails only on a malformed row, so it costs nothing on a realistic input. |
+
 ## Acceptance criteria
 
 - [ ] AC1 — `factory/templates/task-card.md` Pre-flight carries the `| AC | Evidence (file:line or command) | Met? |` skeleton with an
