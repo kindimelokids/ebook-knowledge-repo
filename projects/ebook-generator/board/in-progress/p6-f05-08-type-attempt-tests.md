@@ -4,14 +4,14 @@ title: "Failing tests: each type's pictures, the whole-page fit of case and pict
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f05-types]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2027-01-02T03:54:11+0530
+branch: card/p6-f05-08-type-attempt-tests
 created: 2026-12-29
 ---
 
@@ -99,3 +99,4 @@ above, and `p6-f05-09` loads the rest.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (`p5-11-planning-gate`, coordinator edit for its AC3): AC1-AC4 put in Given/when/then form only (AC1 gains "when the suite runs, then its"; AC2-AC3 "Given the suite, when it runs, then its"; AC4 "Given the suite, when its fixtures are read, then they"). Every assertion, number, fixture and reference is unchanged; no criterion's meaning changed.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
