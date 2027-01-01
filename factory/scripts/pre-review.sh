@@ -22,8 +22,8 @@
 # (b), (c), (d), the review tier, the card's tests and the AC evidence: only a file one of the card's own
 # commits touched is read, (c) walks only its own commits, and a NOTE line says it. A card in no chain, and
 # a chain card that never merged master, are read as before. A merge commit's own changes count as the
-# card's (a file it changes against its first parent that differs from its master side). Known limit: a hunk
-# master made in a file the card also changed is still read as the card's.
+# card's when its result for a file is not what a clean 3-way merge of its parents gives (a hand-resolved conflict,
+# a file added in it). Known limit: a hunk master made in a file the card also changed is still read as the card's.
 #   (a) every changed file lies under one of the card's `modules:` (module_overlap's rule; a
 #       module written "ebook-app/<path>" is read as "<path>"); a package-lock.json is under
 #       the module that declares the package.json of its own directory
@@ -111,6 +111,29 @@ case "$rc" in
   3) ;;                          # in no chain: main
   *) bad "chain.sh --tip $id could not name the chain's tip, so the card's own diff cannot be read: $(sed '1s/^FAIL //' "$TMPD/chain")" ;;
 esac
+# merge_differs <merge commit> <file>: 0 if the merge's result for the file is not what a clean 3-way merge gives:
+# ours = the first parent, then each other parent in turn with the merge-base of the two as base (git merge-file, as
+# an octopus does). A conflict in that merge, or a file only some of the three hold and not merged by the rule
+# "the side that changed it wins", counts as the card's too: its resolution is the card's work.
+merge_differs() {
+  local mc="$1" f="$2" cur b sb st p n=0
+  cur="$(g rev-parse -q --verify "$mc^1:$f" 2>/dev/null || true)"
+  for p in $(g rev-list --parents -n 1 "$mc" | cut -d' ' -f3-); do
+    n=$((n+1))
+    b="$(g merge-base "$mc^1" "$p" 2>/dev/null || true)"
+    [ -n "$b" ] || return 0
+    sb="$(g rev-parse -q --verify "$b:$f" 2>/dev/null || true)"
+    st="$(g rev-parse -q --verify "$p:$f" 2>/dev/null || true)"
+    if [ -n "$cur" ] && [ -n "$sb" ] && [ -n "$st" ] && [ "$cur" != "$sb" ] && [ "$st" != "$sb" ] && [ "$cur" != "$st" ]; then
+      g cat-file blob "$cur" > "$TMPD/mo"; g cat-file blob "$sb" > "$TMPD/mb"; g cat-file blob "$st" > "$TMPD/mt"
+      if git merge-file -p "$TMPD/mo" "$TMPD/mb" "$TMPD/mt" > "$TMPD/mr" 2>/dev/null; then cur="$(git hash-object "$TMPD/mr")"; else return 0; fi
+    elif [ "$cur" = "$sb" ]; then cur="$st"        # the card's side did not change it: master's side wins
+    elif [ "$st" = "$sb" ] || [ "$cur" = "$st" ]; then :
+    else return 0; fi                               # changed differently, a file added or deleted on both sides
+  done
+  [ "$n" -gt 0 ] || return 0
+  [ "$cur" != "$(g rev-parse -q --verify "$mc:$f" 2>/dev/null || true)" ]
+}
 # The card's own range. A chain card that merged origin/master after its tip: the merge's side (every commit
 # reachable from the last main commit the branch holds, M) is not the card's, so its commits and files are left
 # out. DIFFR is the diff's range, OWN the commits it walks; both are the plain ones when no master was merged.
@@ -131,10 +154,11 @@ changed="$(g diff --name-only --no-renames "${DIFFR[@]}")"
 if [ -n "$M" ]; then
   { g log --no-merges --format= --name-only --no-renames "${OWN[@]}"
     # What a merge commit itself adds or resolves is the card's too: a file it changes against its first parent
-    # and that differs from the master side (second parent), as a hand-resolved conflict or an added file does.
+    # whose result is not what a clean 3-way merge of its other parents gives (merge_differs).
     for mc in $(g rev-list --merges "${OWN[@]}"); do
-      g diff --name-only --no-renames "$mc^2" "$mc" > "$TMPD/vs2"
-      g diff --name-only --no-renames "$mc^1" "$mc" | grep -Fxf "$TMPD/vs2" || true
+      g diff --name-only --no-renames "$mc^1" "$mc" | while IFS= read -r mf; do
+        [ -z "$mf" ] || ! merge_differs "$mc" "$mf" || printf '%s\n' "$mf"
+      done
     done; } | sort -u > "$TMPD/ownfiles"
   changed="$(printf '%s\n' "$changed" | grep -Fxf "$TMPD/ownfiles" || true)"
 fi
