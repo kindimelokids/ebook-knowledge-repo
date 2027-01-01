@@ -24,10 +24,9 @@ code). A finding can match two classes. Counts are sizes, not exact tallies (see
 
 | # | Class | Self-check | Example | Code | Doc |
 |---|---|---|---|---|---|
-| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 49 | 11 |
+| 1 | A change to the code leaves its tests green (a mutant survives) | For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants)) | `p0f-66-pre-review-check` | 53 | 8 |
 | 2 | A test does not assert what its name says | Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome | `p6-f03-17-one-attempt-in-the-worker.m1-gathered` | 24 | 8 |
-| 3 | A shape, name or URL clashes with the module map, surface map or a later card | Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend | `p0f-67-faster-card-cycle.m10-post-review-merge-wait` | 10 | 54 |
-| 4 | Figures measured on a stale base, not on today's master | Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card | `p6-f03-10-attempt-makes-book` | 1 | 0 |
+| 3 | A shape, name or URL clashes with the module map, surface map or a later card | Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend | `p0f-67-faster-card-cycle.m10-post-review-merge-wait` | 6 | 7 |
 | 5 | Layout checked by the text present, not by the page under real Typst | Render under real Typst and check positions, order and overflow marks; anything too big for its box is reported, never clipped silently | `p6-f05-04-lay-out-case-book` | 8 | 2 |
 | 6 | Hindi or other non-Latin text set wrong | No letter-spacing on Devanagari, natural grammar, upright text; look at the rendered Hindi and Urdu, not only the Latin sample | `p3-12-indian-language-samples` | 0 | 6 |
 | 7 | Count everything the card names | List every item, word, field and case the card names, read the schema for each field before deciding what to measure, and check your output covers each one | `p0f-67-faster-card-cycle` | 9 | 27 |
@@ -75,14 +74,14 @@ grep -ciE '<pattern>' rows.txt          # one class's count, for that kind
 ```
 
 The first line keeps the verdict-table rows of each card's `## Review` whose severity cell starts with Critical or
-High: of 705 cards in `done/`, 203 have such rows (70 code cards, 150 rows; 133 document cards, 310 rows). A finding
+High: of 711 cards in `done/`, 206 have such rows (73 code cards, 156 rows; 133 document cards, 310 rows). A finding
 written as prose is not counted, nor is the card id. The patterns (ERE, case-insensitive) are keyword proxies:
 
 | # | Pattern |
 |---|---|
-| 1 | `mutant\|still pass\|would (still )?pass\|stays green\|cannot fail\|never fails\|no (check\|test) (covers\|fails\|catches)\|untested\|without (a\|the) (test\|check)` |
+| 1 | `mutant\|still pass\|would (still )?pass\|stays green\|never fails\|no (check\|test) (covers\|fails\|catches)\|(is\|are\|left\|leaves\|ships?) untested\|without (a\|the) test` |
 | 2 | `asserts nothing\|named for\|does not (check\|assert)\|only (checks\|asserts)\|checks only\|never (checks\|asserts)` |
-| 3 | `(module\|surface)-map[^\|]{0,60}(says\|row\|rule\|forbids\|lists\|names\|shape)\|board/todo/p[0-9]\|later card\|public interface\|signature` |
+| 3 | `(module\|surface)-map[^\|]{0,60}(says\|row\|rule\|forbids\|lists\|names\|shape)\|later cards?('s)? (AC\|tests?\|criteri\|build\|expect\|require\|need)\|public interface` |
 | 4 | `stale (figure\|number\|theme\|measure\|copy\|count)\|out of date\|re-?measur\|figures? (from\|measured on)\|no longer (true\|matches\|holds)\|(on\|against) (current\|today's\|the merged) (master\|theme)\|(real\|current\|merged) theme` |
 | 5 | `real typst\|clip: true\|clipp\|off the page\|cut off\|runs into\|overflow mark\|lines collide` |
 | 6 | `letter-spacing\|nastaliq\|matra\|conjunct\|urdu (digit\|screen\|view)\|/l2r\|right-to-left` |
@@ -93,7 +92,7 @@ written as prose is not counted, nor is the card id. The patterns (ERE, case-ins
 | 11 | `cited page\|page it cites\|not on the (only )?cited\|unverified\|no source\|without examining the\|(source\|page\|adr [0-9]+) does not say` |
 | 12 | `not in the card's .?modules\|undeclared\|outside (the card's\|its) modules` |
 
-(`\|` is the table's escape: type `|` in the pattern.) 52 code rows and 143 document rows match no pattern (mostly
+(`\|` is the table's escape: type `|` in the pattern.) 54 code rows and 174 document rows match no pattern (mostly
 one-off product defects).
 
 ### The hand check
@@ -104,3 +103,10 @@ rows, 21 out; rows checked/out by class: 1: 5/1, 2: 5/1, 3: 5/2, 4: 2/1, 5: 5/4,
 had matched a bare `board/todo/` or `module-map` in a path, `stale value` on an id, `overlap` and `typst` in a regex or
 a path, `hindi` or `italic` on a language check or Markdown, `count` in "counted form", `does not say` on a spec gap.
 **Round B**, the narrowed patterns, 55 rows, 4 out, none over a third: 3: 11/0, 4: 1/0, 5: 10/1, 6: 6/0, 7: 18/3, 11: 9/0.
+
+**Round C** (2027-01-02, `p0f-69-review-lessons-loop.m1-count-by-card-kind.m1-narrow-class-1-and-3`), on 711 cards.
+Class 3 lost `board/todo/p[0-9]` (a plan card citing a todo file in its File column: 45 of 54 Doc rows, no Code row),
+`signature` and a bare `later card` (3 Code rows on a flaky test). Class 1 lost `cannot fail` (`p2-01-spec`), a bare
+`untested` ("an untested model") and `without a check`. Rows read in full, and out of class: old class 3 Code 10/4
+(an undeclared module, a flaky test twice, an import form); narrowed 1 Code 14/0, 1 Doc 9/1 (`close it untested`, then
+dropped), 3 Code 6/0, 3 Doc 7/0. Narrowing drops 2 Doc rows that were in class 3, so that count is a floor.
