@@ -121,6 +121,7 @@ make_card in-progress pc-gone.f1-fix repo=ebook-app parent=pc-gone 'modules=[src
 # p0f-66.m1 AC3: a card that declares package.json, at the root or deeper
 make_card in-progress pl repo=ebook-app 'modules=[ebook-app/package.json, src/mod, test/mod]' </dev/null
 make_card in-progress pl-demo repo=ebook-app 'modules=[demo/package.json, src/mod, test/mod]' </dev/null
+printf '%s\n' "$ACS" | make_card in-progress pc-root.f2-ac repo=ebook-app parent=pc-root 'modules=[src/mod, test/mod]'
 build_sandbox
 
 # --- the app: master on a bare origin, and one clone the cases work in ---------------
@@ -953,6 +954,64 @@ check "  ... or an empty one: exits 2"                 exits 2 "$A" pre-review p
 check "no such card: exits 2"                          exits 2 "$A" pre-review no-such-card "$W"
 check "not a git worktree: exits 2"                    exits 2 "$A" pre-review pr "$TMP"
 check "one argument: exits 2"                          exits 2 "$A" pre-review pr
+
+echo "== p0f-70: a chain card that merged origin/master leaves out what the merge brought =="
+OLDM="$(git -C "$W" rev-parse origin/master)"
+# master moves on: a test-only commit, then a source commit outside the fix card's modules, and a test outside them
+git -C "$W" checkout -q -f -B mpush origin/master && git -C "$W" clean -qfd
+put test/mod/mast-ac.test.ts 'it("AC1 — master test", () => {});'; put test/mast-far.test.ts 'it("far", () => {});'; commit "master: tests"
+put src/other/mast.ts 'export const ms = 1;'; commit "master: src outside the modules"
+git -C "$W" push -q origin HEAD:master || abort "push master"
+merge_master() { git -C "$W" merge -q --no-edit origin/master || abort "merge master"; }
+# AC1: own commits in the modules, then master merged
+from_tip p70-good
+put test/mod/own.test.ts 'it("own", () => {});'; commit "own: tests first"
+put src/mod/own.ts 'export const o = 1;'; commit "own: impl"
+merge_master
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "p0f-70 AC1 (a) names no file the master merge brought"        silent "src/other/mast.ts"
+check "p0f-70 AC1 ... and passes (a)"                                says "PASS (a)"
+check "p0f-70 AC3 ... and no test file only master changed is the card's" bash -c '! grep -q "test/mast-far.test.ts" "$1"' _ "$TMP/out"
+check "p0f-70 AC2 (c) passes on the card's own test commit"          says "PASS (c) a test-only commit ($(git -C "$W" rev-parse --short HEAD^2~0 >/dev/null 2>&1; git -C "$W" log --format=%h -1 --no-merges --grep='own: tests first'))"
+check "p0f-70 AC1 ... and exits 0"                                   exits 0 "$A" pre-review pc-root.f1-fix "$W"
+# AC1: a file the card's own commit put outside its modules is still flagged
+from_tip p70-outside
+put test/mod/own.test.ts 'it("own", () => {});'; commit "own: tests first"
+put src/other/own.ts 'export const oo = 1;'; commit "own: impl outside the modules"
+merge_master
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "p0f-70 AC1 a file the card's own commit put outside the modules is flagged" says "FAIL (a) src/other/own.ts"
+check "p0f-70 AC1 ... and a master file is not"                      silent "src/other/mast.ts"
+# AC2: the card's own first commit touches src/ with no test before it; master's test-only commit is merged
+from_tip p70-srcfirst
+put src/mod/own.ts 'export const o = 1;'; commit "own: impl first"
+merge_master
+put test/mod/own.test.ts 'it("own", () => {});'; commit "own: tests after"
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "p0f-70 AC2 (c) fails: master's test-only commit is not the card's" says "FAIL (c)"
+check "p0f-70 AC2 ... and exits 1"                                   exits 1 "$A" pre-review pc-root.f1-fix "$W"
+# AC3: --tests and the AC evidence
+from_tip p70-ac
+put test/mod/own-ac.test.ts 'it("AC1 — own test", () => {});'; commit "own: tests first"
+put src/mod/own.ts 'export const o = 1;'; commit "own: impl"
+merge_master
+run "$A" pre-review pc-root.f2-ac "$W" --tests --runner true || true
+check "p0f-70 AC3 the AC table names the card's own test"            says "test/mod/own-ac.test.ts:1"
+check "p0f-70 AC3 ... and not master's test"                         silent "mast-ac.test.ts:1"
+check "p0f-70 AC3 ... and the far test master changed is not run"    silent "PASS (t) test/mast-far.test.ts"
+# AC4: no change for a chain card that never merged master, and for a card in no chain
+git -C "$W" fetch -q origin
+from_tip p70-nomerge
+put test/mod/own.test.ts 'it("own", () => {});'; commit "own: tests first"
+put src/mod/own.ts 'export const o = 1;'; commit "own: impl"
+run "$A" pre-review pc-root.f1-fix "$W" || true
+check "p0f-70 AC4 a chain card that never merged master: (a) and (c) as before" bash -c 'grep -q "^PASS (a)" "$1" && grep -q "^PASS (c) a test-only commit" "$1" && ! grep -q "master" "$1"' _ "$TMP/out"
+git -C "$W" checkout -q -f -B p70-plain "$OLDM" && git -C "$W" clean -qfd
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+put src/mod/a2.ts 'export const a2 = 1;'; commit "impl"
+merge_master
+run "$A" pre-review pr "$W" || true
+check "p0f-70 AC4 a card in no chain that merged master: read from main, (a) passes" bash -c 'grep -q "origin/master...HEAD" "$1" && grep -q "^PASS (a)" "$1"' _ "$TMP/out"
 
 echo "== the files around it =="
 check "the script reuses module_overlap"               grep -q 'module_overlap' "$FACTORY_DIR/scripts/pre-review.sh"
