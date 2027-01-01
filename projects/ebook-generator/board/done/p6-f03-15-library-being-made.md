@@ -72,6 +72,7 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 
 ## Pre-flight
 
+- [x] Merged with the chain (split-code-cards.md rule 3): `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`, the chain card that passed last, merged `card/p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` (which holds this card's `d478953`) into ebook-app master at `02f2bff`, 2027-01-02. Closure: coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53183502255.
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, round 2: the round 1 fixes below walked against it, 0 more items fixed.
 - Full suite: GitHub Actions run 273 on `card/p6-f03-15-library-being-made` head `d478953` (origin/master `426a91a` merged in), Success: https://github.com/kindimelokids/ebook-app/actions/runs/52905118485 (tsc, `npm test`, build). Round 1's run: 260 on `36c2c7f`, Success.
 - Round 1 fixes, evidence (`test/library-being-made.test.ts` at `d478953`; tests first in `b4020bf`, failing on the missing `LibraryPageView` export and, by tsc, on `endedAt`; code in `d478953`):
@@ -233,3 +234,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: round 2 FAIL (High 1: `listFor`'s times pinned as numbers; Mediums 2, 3) split into `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts` (split.sh). Closed **unmerged** (split-code-cards.md rule 1): `chain.sh --may-merge` exit 2, `open p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts todo`. Branch `card/p6-f03-15-library-being-made` at `d478953` on origin, held for the chain. Held scope done: HANDOFF Known gaps line; `depends_on` re-pointed from this card to the fix card in `p6-f08-04` and `.m1-library-query-count` (`p6-f08-05` and `p6-f08-06` name neither card and reach the fix through `p6-f08-04`); the fix card claimed next by this session.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/. round 2 split into 1 fix card(s)
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: chain merged to ebook-app master `02f2bff` by the fix card (merge-card.sh exit 0). Closure: coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53183502255.

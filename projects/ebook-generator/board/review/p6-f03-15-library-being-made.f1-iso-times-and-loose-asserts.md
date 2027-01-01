@@ -106,6 +106,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC4 | `test/library-being-made.test.ts` `entryOf` slices from the card's `data-book` to the next card's; `:253` a card ending in a `<button>`, or a link then a button, is found whole, not mixed with the next | yes |
 | AC5 | AC1's mutants (number `endedAt`, number `acceptedAt`) fail; AC2 red at `a62aa78`; `:401` and `:253` refuse the wrong forms | yes |
 
+- [x] Merged, and with it the chain (`chain.sh --may-merge` exit 0, the tip `d478953` an ancestor of `00bd754`): ebook-app master `02f2bff` (merge-card.sh, `--suite` library-being-made 25/25, head run 290 https://github.com/kindimelokids/ebook-app/actions/runs/53181797436). Closure: coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53183502255.
+
 Full suite: CI run 282 on `5422b12` (this head), success: https://github.com/kindimelokids/ebook-app/actions/runs/52911991830 (tsc, `npm test`, build).
 pre-review's FAILs, below, are none of this card's. They are noted, not fixed, by analogy with `factory/agents/implementer.md` Method
 step 6 ("On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed"): that rule names
@@ -244,3 +246,4 @@ Notes:
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `5422b12`: FAIL, 24 problem(s); the card's tests 33 pass, 8 fail; review tier full (effort xhigh).
 - 2026-12-31 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). round 2 split fix: listFor's times ISO 8601 UTC, madeAt too; returnTo read decoded; entryOf by data-book
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS; M1 (`54dd40a`), L3, L4 folded; origin/master merged (`00bd754`, run 290 green); merged to master `02f2bff`. Closure: coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53183502255.
