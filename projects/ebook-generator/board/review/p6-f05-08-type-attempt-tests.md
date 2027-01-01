@@ -4,7 +4,7 @@ title: "Failing tests: each type's pictures, the whole-page fit of case and pict
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T03:54:11+0530
 branch: card/p6-f05-08-type-attempt-tests
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -205,3 +205,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: H1 fixed; M2, M3, L4 folded (coordinator exception to rule 6, 2027-01-02)
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `1f0768d`: OK, all checks passed; the card's tests 0 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 1 fixes at `1f0768d` (master `ecf558f` merged in), CI run 341 Success (https://github.com/kindimelokids/ebook-app/actions/runs/53216011485). New `how-to-fit.test.ts` (4 tests, English and Hindi, fake writer with `howToWords` and a words page model). **Expected failures today:** 24 tests, 0 pass, 24 fail with the two variables set (the header's command); `how-to-fit.test.ts`'s 4 fail with "generation did not fit the how-to (p6-f05-09): the attempt failed at chapters (writer): a how-to has no part {"kind":"chapter","chapter":0}"; the never-fits tests now fail with "attempt 1 ended on "writer" at chapters" (case) and "the queue's handler threw: generation makes no picture-book book yet" (picture). **For `p6-f05-09`:** a how-to is fitted by regenerating chapters with word targets; the suite fixes no fit formula, only that each change regenerates named chapters with new targets in the pages' direction, at most 2 each, within 6 fit renders. On the round 2 sketch's real-Typst runs (N = 24, 50) the first renders were 27 and 18 (N = 24), 63 and 39 (N = 50) pages.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 2: H1 fixed (how-to-fit.test.ts, AC3 needs a fit); M2, M3, L4 folded; app 1f0768d, CI run 341 Success
