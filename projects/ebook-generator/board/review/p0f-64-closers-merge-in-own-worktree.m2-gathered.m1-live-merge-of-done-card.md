@@ -126,7 +126,23 @@ Notes:
 - tests/merge-card.sh 467 ok, board-scripts.sh 1046 ok, 0 failures.
 - Tests committed before the implementation; the diff touches only the declared modules.
 ````
-- Round 2: pending
+- Round 2: 2027-01-02 (reviewer-code, fresh)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/merge-card.sh:234-239 (the `$LOCK.take` guard) | The takeover guard is a bare directory with no pid and no recovery. It is removed only by the `rmdir "$LOCK.take"` at line 239. The INT/TERM traps are set at lines 280-281, after `take_lock`, and `unlock` does not touch the guard. If a taker dies inside the guard (SIGKILL, Ctrl-C, TERM, reboot) while the stale lock is still there, the guard and the stale lock both stay. No test covers this. | Measured. I planted a stale lock and made `mkdir "$LOCK.take"` SIGKILL its parent. Run 1 exited 137 and left `c1.lock` and `c1.lock.take`. Run 2 and run 3 each exited 1 with "another merge-card.sh c1 is taking over a stale lock just now; nothing touched. Run this again." `cleanup.sh --apply` only lists `c1.lock.take` as "stray ... look at it by hand" and never removes it. Run 4 also exited 1. Every later merge of that card is refused until someone runs `rmdir` by hand, and the message advice ("Run this again") never helps. The window is a few milliseconds, and it needs a stale lock first. Nothing is lost and nothing is pushed. This is the round 1 consequence at a far lower probability, so Medium, not High. It needs a follow-up card, not a fix in this loop. |
+| 2 | Low | factory/scripts/merge-card.sh:244-275, factory/scripts/cleanup.sh:125 | A lock directory with no worktree beside it is never removed and never reported. It appears when a run is killed between `take_lock` and `trap on_exit EXIT` (for example Ctrl-C during `git worktree add`, or SIGKILL). `cleanup.sh` skips `*.lock` in its stray scan, and the lock is removed only together with a worktree. It stays until the next merge of that card takes it over, and until then `merge/` cannot be `rmdir`ed. | A card that is never merged again keeps `merge/<id>.lock/pid` forever. There is no wrong behaviour; it is debris only. The card's Residual names SIGKILL but not this. |
+
+Notes:
+- Round 1 High fixed: a planted dead-pid lock is taken over, exit 0; the `kill -0`→`true` mutant fails 12 checks.
+- 9 mutants, all killed.
+- The fake-`mkdir` race tests are deterministic and real.
+- No two-runs-through path found on bash 3.2; the 2 s grace is not a finding.
+- tests/merge-card.sh 489 ok, board-scripts.sh 1062 ok, 0 failures.
+````
 
 ## Handoff log
 
