@@ -202,6 +202,8 @@ Notes:
 - Mutants: 1 killed, 2 equivalent, 4 survived (findings 1-2).
 ````
 
+- Closure: Passed (round 1 `VERDICT: PASS`, two Mediums, both missing tests), 2027-01-02. Mediums 1 and 2 folded on the card, tests only (coordinator exception to rule 6), in `3e2de5b`. Merged by `merge-card.sh` (`FACTORY_MERGE_INSTALL='npm ci --offline'`, `--ci`) as `fd929b9` on the app's master, branch head `3e2de5b` (head CI https://github.com/kindimelokids/ebook-app/actions/runs/53212312279, Success); merge commit CI https://github.com/kindimelokids/ebook-app/actions/runs/53213449214, Success. coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53213449214
+
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-b97dc851: filed from `p6-f12-03-writer-keeps-the-book-language` round 1 (PASS) under `review-loop.md` §Follow-up cards, as the coordinator directed. Not claimed.
