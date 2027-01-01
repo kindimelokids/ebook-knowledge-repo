@@ -4,7 +4,7 @@ title: "The card template carries the AC table skeleton, and release.sh accepts 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/templates/task-card.md, factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-865e0122
 claimed_at: 2027-01-02T01:32:58+0530
 branch: 
 created: 2027-01-02
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table.m1-template-and-row-forms — the card template carries the AC table skeleton, and release.sh accepts more row forms
@@ -95,3 +97,4 @@ Round 2 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (PA
 
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: filed from round 1 of `p0f-54-cost-levers.m1-gathered.l1-release-checks-evidence-table` (Medium 3 and Low 4), on the coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
