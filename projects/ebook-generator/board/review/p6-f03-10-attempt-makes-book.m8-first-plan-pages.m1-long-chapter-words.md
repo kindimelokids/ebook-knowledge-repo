@@ -118,7 +118,7 @@ round(N/7), first render only: N = 100 in 14: 95 -> **101**; N = 120 in 17: 114 
 | 1,335 words (6 pages) | 11 | 11 | 11 | 11 | 11 | 12 | 13 | 13 | 13 | 14 | 14 | 14 | 15 | 15 | 16 | 16 | 16 | 16 | 18 | 18 | 18 | 18 | 18 | 19 | 20 | 20 | 20 | 21 | 21 | 21 | 22 | 22 | 23 |
 
 And n = 1 to 12: 490: 6 x6, then 8 x6; 880: 7 x6, 8 x3, 9 x3; 1,335: 7 x6, 8, 8, 9 x4; and 1 to 13 of 7 to 10 pages (1,925, 2,425,
-2,925, 3,475 words): all in the test's `FIXED_MEASURED` (`test/generation.test.ts:1720`). At 45 chapters the rows are 18, 21 and 23: no
+2,925 and 3,425 words; the 10-page row was measured at 3,425, the 10-page middle later set at 3,475, both 10 pages): all in the test's `FIXED_MEASURED` (`test/generation.test.ts:1720`). At 45 chapters the rows are 18, 21 and 23: no
 count of chapters alone is within a page of all three, so `fixedPages` now takes the chapters' pages too:
 `max(7, ceil(4.6 + (3 x chapters + chapter pages) / 23))`, and `firstPlan` gives the chapters the most pages that N+1 holds with the
 front and back matter they make (N where one page more makes that matter a page longer: 44 in 6). Against all 187 measures (counted -
@@ -207,7 +207,28 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 
 ## Review
 
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app test/generation.test.ts:1727 (`FIXED_MEASURED`, 10-page row) | The 10-page row was measured at 3,425 words. `MIDDLE_WORDS` asks for 3,475, and the card's Pre-flight says the 7-to-10 rows were measured at "1,925, 2,425, 2,925, 3,475 words". | No wrong behaviour, because both word counts set a chapter on 10 pages. Someone re-measuring the row at the planned words would render a different book from the one recorded. |
+| 2 | Low | ebook-app src/modules/generation/fit.ts, the `CHAPTER` comment (unchanged) | m2's figures are still stated there ("7 at 1,600, 8 from 1,700 to 2,100"). The new `MIDDLE_WORDS` comment a few lines above says those same figures were a page over. | No failure scenario identified. `canLose` is out of scope, and for a cut in a mixed book the contents page may really move. The two comments in one file now disagree. |
+
+Notes:
+- Light tier reviewed at high; not a chain card; pre-review a-e pass; tsc clean; generation unit tests 149 pass; this card's real-Typst tests 6 of 6.
+- The author's figures reproduce exactly under real Typst, including 12 books of 13-45 chapters all landing in N to N+2.
+- The formula leans on the test writer's section counts: roughly one page per 30 contents rows; the fit's later renders correct it; already a recorded residual risk.
+- m8's 48-book grid still passes with the same figures.
+- firstPlan always stops and never plans below N (checked N 1-600 with 1-45 chapters).
+- Mutants: 13 run, 12 killed; the survivor is equivalent.
+````
+
+  Folded (coordinator exception to rule 6, 2027-01-02), app `8749dbb`, comments only: Low 1, `FIXED_MEASURED`'s comment and the
+  Pre-flight say the 10-page row was measured at 3,425 words (not re-measured); Low 2, `CHAPTER`'s comment in `fit.ts` says m2's figures
+  are a mixed book's, a page over equal chapters from 1,600 words (m8.m1), and why a cut keeps them.
 
 ## Handoff log
 
