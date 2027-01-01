@@ -4,7 +4,7 @@ title: "merge-card.sh and cleanup.sh: other checkouts' merge worktrees, git erro
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.m1-gathered]
 milestone: side
@@ -138,3 +138,4 @@ Closure: Passed. Round 1 PASS (1 Medium, 4 Lows). Folded at closure (coordinator
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: gathered from round 1 of `p0f-64-closers-merge-in-own-worktree.m1-gathered` (PASS): findings 1-6(a).
 - 2026-12-31 s-Prashants-MacBook-Pro-7bb55926: claimed.
 - 2027-01-01 s-Prashants-MacBook-Pro-7bb55926: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-7bb55926: released to done/. round 1 PASS; L2 L5 folded; 1 follow-up
