@@ -4,7 +4,7 @@ title: "Review lessons: count code and document findings apart, recount with a h
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/standards/review-lessons.md, factory/standards/definition-of-done.md]
 depends_on: [p0f-69-review-lessons-loop]
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
 claimed_at: 2027-01-02T01:28:07+0530
 branch: 
 created: 2027-01-01
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-69-review-lessons-loop.m1-count-by-card-kind — Review lessons: count code and document findings apart, recount with a hand check, and point the closer at the counts
@@ -93,3 +95,4 @@ hand check, the step in §Closing order, the findings 2 and 5) and 8 (`definitio
   coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: done. Counts recounted per card kind (Code/Doc columns), 110-row hand check, narrowed patterns 3-7 and 11, step added to definition-of-done.md §Closing order. Note for the reviewer: `standards/INDEX.md` was not edited (outside the modules); review-lessons.md was held to 105 lines so its `~95` stays within tolerance.
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: released to review/ (round 1). 
