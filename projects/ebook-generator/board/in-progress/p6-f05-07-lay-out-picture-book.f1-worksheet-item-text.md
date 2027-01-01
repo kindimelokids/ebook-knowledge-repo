@@ -4,7 +4,7 @@ title: "Every printed text of every Let's talk and play element, each worksheet 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/test/layout-picture.test.ts, ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts]
 depends_on: []
 repo: ebook-app
@@ -263,3 +263,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `6ef05a0`: FAIL, 5 problem(s); the card's tests 27 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: tests only (`904b4bb`), no source change needed; origin/master merged (`6ef05a0`, pushed). CI run 53193909404 Success at `6ef05a0`: https://github.com/kindimelokids/ebook-app/actions/runs/53193909404. `chain.sh --check-base` exits 0. `render-picture` 18/18 under real Typst 0.15.1, alone; pre-review's 27 card test files all pass; its 5 FAIL (a) are origin/master's files (Pre-flight note, `p0f-70`). 21 mutants, all killed. Released to review.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: H1 blank rows, folded L2, X23/X11
