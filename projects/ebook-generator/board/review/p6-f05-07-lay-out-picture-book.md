@@ -347,3 +347,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL (High 1 survived): split into `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text` (split.sh), which carries AC1 and folds M2 and L3 (coordinator exception to rule 6, 2027-01-02). Closed unmerged: `chain.sh --may-merge p6-f05-07-lay-out-picture-book` exits 2 (`open p6-f05-07-lay-out-picture-book.f1-worksheet-item-text todo`); merge item unticked for that reason; `card/p6-f05-07-lay-out-picture-book` is on origin at `8771a81`. Held scope: the chain is listed in HANDOFF Known gaps; the dependents re-pointed to the fix card (p6-f03-05a, p6-f05-08, p6-f05-09, p6-f12-04, `.m1`, `.m2`, `.m3`); the fix card is claimed next by this session.

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/render, ebook-app/test/render-hindi.test.ts]
-depends_on: [p6-f03-05-render-screen-pdf, p6-f03-05b-match-the-approved-course-layout, p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f03-05-render-screen-pdf, p6-f03-05b-match-the-approved-course-layout, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: D
 repo: ebook-app
 claimed_by:

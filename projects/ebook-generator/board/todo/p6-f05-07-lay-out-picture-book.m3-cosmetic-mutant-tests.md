@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/test/render-picture.test.ts, ebook-app/test/helpers/picture-book.ts]
-depends_on: [p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 repo: ebook-app
 severity: Medium
 source: p6-f05-07-lay-out-picture-book round 1, finding 7 (Medium), 2027-01-02

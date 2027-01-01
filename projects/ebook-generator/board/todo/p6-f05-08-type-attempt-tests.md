@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f05-types]
-depends_on: [p6-f05-07-lay-out-picture-book, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
+depends_on: [p6-f05-07-lay-out-picture-book.f1-worksheet-item-text, p6-f03-10-attempt-makes-book.f1-fit-on-the-real-theme]
 milestone: B
 repo: ebook-app
 claimed_by:

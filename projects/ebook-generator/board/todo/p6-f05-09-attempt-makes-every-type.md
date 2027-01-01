@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: B
 repo: ebook-app
 claimed_by:
@@ -120,3 +120,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
   name in `freeChecks`' failures (`counts` names it `'letsTalkAndPlay'`, `schema` `'body'`); pick the name `generation` rewrites it by here, and it follows.
 - 2026-12-31 s-Prashants-MacBook-Pro-0e0fb9a0 (from `p6-f05-12-app-on-book-schema-2.m1-extras-count-check.m2-lets-talk-part-name` round 1, Low 2): `generation`'s `isPart`, `nameOf`, `partName` and `Rewrite.partRef` types must widen to `PartRef | StoryRef`, so that the string `'lets-talk-and-play'` `validator` now names Let's talk and play by can be mapped to `{kind: 'lets-talk-and-play'}` and sent to `writer.writePart`.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (from `p6-f05-07-lay-out-picture-book` round 1, Medium 3; owner-delegated 2027-01-02: recommended option): a known input for this card. `render`'s overflow `partRef` for a picture book is a string: `body.parts[p].pages[q]` (a story page's text box) or `body.parts[p].title` (a part's tab or running head), indexes from 0 (layout's `StoryPlace`, `render.ts` `STORY_PLACE`). Today generation's `run.ts` `freeVerdict` treats any string `partRef` as final, so an over-long story page would fail the whole attempt after its pictures are made. This card maps either string to `{kind: 'story-part', part: p, pages}` in `run.ts`, so that the page's part is rewritten, not final; the same mapping covers a title. The section's id is `lets-talk-and-play`, the validator's name. See `p6-f05-07`'s handoff log, 2027-01-01.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (from `p6-f05-07-lay-out-picture-book` round 2, Medium 2, folded by its fix card `.f1-worksheet-item-text` as a coordinator exception to rule 6, 2027-01-02): a known input. In the writer's shape (tip headings, the worksheet's instructions, every extra ordered) "Let's talk and play" takes 4 pages, not the 3 `writer/picture-plan.ts:10` counts (2.59 of a page, rounded up): tips, worksheet, quiz and questions each end on their own page. So `picturePlan` is one page short whenever all four extras are ordered: an N=24 order plans 16 story pages for a 25-page book (N+1) and the renderer makes 26 (N+2), inside N to N+2 with no slack left, so any further growth costs a fit render. This card's plan or fit takes the 4 pages into account.
