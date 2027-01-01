@@ -4,7 +4,7 @@ title: "The first plan asks a chapter of 7 to 10 pages for the words that set it
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation/fit.ts, ebook-app/test/generation.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book.m8-first-plan-pages]
 milestone: C
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: review round 1 of p6-f03-10-attempt-makes-book.m8-first-plan-pages, 2026-12-31 (Medium 1, Low 3)
 created: 2026-12-31
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c24486af
+claimed_at: 2027-01-01T23:45:31+0530
+branch: card/p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words
 ---
 
 # p6-f03-10-attempt-makes-book.m8-first-plan-pages.m1-long-chapter-words — Long chapters' planned words, and the front matter past 12 chapters
@@ -80,3 +80,4 @@ Pasted verbatim from the round 1 verdict of `p6-f03-10-attempt-makes-book.m8-fir
 
 - 2026-12-31 s-Prashants-MacBook-Pro-c24486af: filed from round 1 of `p6-f03-10-attempt-makes-book.m8-first-plan-pages` (Medium 1,
   Low 3) by coordinator decision of 2026-12-31. Not claimed.
+- 2027-01-01 s-Prashants-MacBook-Pro-c24486af: claimed.
