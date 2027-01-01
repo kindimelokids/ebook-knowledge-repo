@@ -133,8 +133,24 @@ Self-run mutants (on the throwaway f03-10-loop how-to sketch; it passes all 4 of
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f05-08-type-attempt-tests`
-- Round 2: pending — fresh
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| none | | | No Critical or High finding. | |
+
+Notes:
+- Round 2 High fixed: the direction checks, the `lastWords`/`lastAsked` maps and `notEqual(target, lastAsked)` are gone; an f03-10-style `askFor` loop (including 44, 58, 51 under-N and the LEAST_CHAPTER_WORDS re-ask) passes by reading.
+- Both round 1 wrong sketches still fail (`fits.length >= 2`; "came after no chapter was regenerated").
+- Against 09 AC4: neither over-strict nor too loose; direction was never in AC4 or f03-10 AC2.
+- how-to-fit.test.ts: 4 fail with the predicted missing-behaviour message; no import error.
+- chain.sh --check-base exits 0 from the card's worktree; --may-merge exits 0.
+````
+
+- Round 2: not needed
 
 ## Handoff log
 
