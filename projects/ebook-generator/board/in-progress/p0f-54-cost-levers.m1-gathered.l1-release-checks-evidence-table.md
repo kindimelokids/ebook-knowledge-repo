@@ -58,7 +58,26 @@ Follow-up of `p0f-54-cost-levers.m1-gathered` round 1, Low 1, verbatim:
 
 ## Pre-flight
 
-- [ ] Checked against the acceptance criteria.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-31, 1 item fixed (the first fixtures piped into `make_card` with `</dev/null` and so had no body; a prose mention of AC1/AC2 and an AC10 row were added as tests after two mutants survived).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `factory/scripts/release.sh:354-365` (the check, naming the missing rows); `board-scripts.sh` 54.l1 AC1: no table, prose-only mention, one row missing, AC10 is no row for AC1, each refused with the rows named and the card left in in-progress/ | yes |
+| AC2 | `board-scripts.sh` 54.l1 AC2: a complete table releases into review/; the fixtures with no `ACn` line are unchanged (full run 1035 ok, 0 FAIL); the two cards now in review/ have every row (checked with the same awk/grep) | yes |
+| AC3 | `factory/standards/review-loop.md:75` says `release.sh` refuses a missing table or `ACn` row; `wc -l` = 300, INDEX unchanged (no heading changed) | yes |
+| AC4 | `/bin/bash factory/scripts/tests/board-scripts.sh`: 1035 ok, 0 FAIL (rc=0); `any-tool.sh`: 158 ok, 0 FAIL; all 12 `tests/*.sh` run, rc=0 each | yes |
+
+Failed first: commit `0023bf57` alone gave 7 failures in `board-scripts.sh`, all `54.l1`.
+
+Self-review mutants, each on `release.sh`, run with the 54.l1 section alone:
+
+| Mutant | Killed by |
+|---|---|
+| the refusal never fires (`[ -z "x" ]` for `[ -z "$missing" ]`) | 54.l1 AC2 a complete table releases (and the naming checks) |
+| `missing` never collects a row | every 54.l1 AC1 refusal check |
+| loop over `AC1` only, not the card's ids | 54.l1 AC1 one row missing; naming only AC2 |
+| a row is any line containing `ACn` (anchor dropped) | 54.l1 AC1 the ACs named in prose are no rows (added for it) |
+| drop the `([^0-9]\|$)` boundary, so AC10 counts for AC1 | 54.l1 AC1 a row AC10 is no row for AC1; naming AC1 only (fixture changed for it) |
 
 ## Review
 
