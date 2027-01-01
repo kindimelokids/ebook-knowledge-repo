@@ -48,22 +48,22 @@ Re-moduled 2026-12-30 by `p5-a22-remodule-screens` (ADR 0011, ADR 0013): `langua
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
+- [ ] AC1 (carried by `p6-f05-07-lay-out-picture-book.f1-worksheet-item-text`: round 2's High, a worksheet item's printed text untested) — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
   rendered, then its pages come in feature-05 AC1's order, the disclaimer page when the content holds one,
   in the theme's heading and body styles (AC8; the theme drew none); each part's title is on its first page and every content
   page holds one large picture and its sentences (AC15); no page carries the checklist and no extras sit between parts
   (AC16); with extras, "Let's talk and play" comes once after the last part, then the answer key grouped under it
   (AC17, AC20 as amended); without, neither; the contents lists it (AC7); the page is 8.5×8.5 in (AC24), none blank (AC2).
-- [ ] AC2 — Given a page whose text is taller than its box, when it is rendered, then `overflows` lists
+- [x] AC2 — Given a page whose text is taller than its box, when it is rendered, then `overflows` lists
   `{partRef, neededPt, boxPt}` for that page, the text is clipped to its box and the page count is unchanged (ADR 0003
   Decision 5); given a picture not made yet, its frame is drawn empty at its size with the same page count (plan Risk 6).
-- [ ] AC3 — Given the fixed words ("Let's talk and play", the extras' headings, the answer key's), then they come from
+- [x] AC3 — Given the fixed words ("Let's talk and play", the extras' headings, the answer key's), then they come from
   `languages` in the book's language (English and Hindi added by this card); a key with no wording for it fails naming
   the key, with no fallback; the pictures carry no caption (AC23, D7).
-- [ ] AC4 — Given the picture-book theme, then every text style of 24 pt or below resolves to 100% black ink (owner G8,
+- [x] AC4 — Given the picture-book theme, then every text style of 24 pt or below resolves to 100% black ink (owner G8,
   2026-12-29; feature-05 D12: the coloured story text turns black, text reversed out of a ground stays), each colour
   with an RGB and a CMYK value; two picture books in the same language compose with identical style values (AC9, N5).
-- [ ] AC5 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book
+- [x] AC5 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book
   level (as `p6-f03-04` AC2), Hindi is set in the faces `indian-languages/tokens.md` §Hindi names, applied to the
   picture theme's font tokens, the PDF embeds each face it uses (`known-issues-renderer-bench.md` finding 2), and
   `imagePlaces('picture-book', 'screen')` lists `cover` and `story-picture` with their pixel sizes at 300 ppi (plan
