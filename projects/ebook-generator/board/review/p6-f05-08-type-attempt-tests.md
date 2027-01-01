@@ -45,21 +45,21 @@ suite needs no code from any card after `p6-f05-09`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given fake `writer`, `images` and `render` and an order job's spec (f03 plan §Generation interface), when the
+- [x] AC1 — Given fake `writer`, `images` and `render` and an order job's spec (f03 plan §Generation interface), when the
   suite runs, then its tests assert m = max(T, R) per type with R from plan §Type interface: Basic (T 5) how-to 5 (cover and the first 4 step
   figures in book order), a 30-case Basic case book 31, a Premium (T 10) picture book of 19 story pages 20, a 7-chapter
   Basic Course 8 (unchanged, f03-10); each picture at its place's size from `layout.imagePlaces(type, 'screen')`.
-- [ ] AC2 — Given the suite, when it runs, then its tests assert that a case or picture book whose first render is outside N to N+2 gets whole cases or story
+- [x] AC2 — Given the suite, when it runs, then its tests assert that a case or picture book whose first render is outside N to N+2 gets whole cases or story
   pages added (through `writePart` for one more) or removed (the last), each change one fit render, at most 6, on a
   render whose frames are empty; that the images stage starts only after the fit, with `status().images.total` = m
   fixed from then; and that a book still outside after 6 renders fails the attempt and never reaches the save.
-- [ ] AC3 — Given the suite, when it runs, then its tests run the how-to fit on the real Typst templates (`p6-f05-06`) with a fake writer biased +75% and −29%
+- [ ] AC3 (the how-to direction check: `p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor`) — Given the suite, when it runs, then its tests run the how-to fit on the real Typst templates (`p6-f05-06`) with a fake writer biased +75% and −29%
   on every chapter (`p4-08`'s measured extremes; `known-issues-architecture.md` §p4-12-architecture-gate round 2,
   finding 1), at 24, 50 and 300 pages: each lands in N to N+2 within 6 fit renders or the attempt fails; no saved
   version is outside N to N+2; the renders each book took are written to the test report.
-- [ ] AC4 — Given the suite, when its fixtures are read, then they include N = 24 with every extra, N = 300 with none, a Hindi book of each type, a case part longer
+- [x] AC4 — Given the suite, when its fixtures are read, then they include N = 24 with every extra, N = 300 with none, a Hindi book of each type, a case part longer
   than its box and a picture-book page of 4 sentences; each test is named after the 09 criterion it checks.
-- [ ] AC5 — Given the suite run now, then every test fails with a message naming the missing behaviour (not an import
+- [x] AC5 — Given the suite run now, then every test fails with a message naming the missing behaviour (not an import
   error), uses only the shapes of plan §Type interface and the f03 plan's §Generation interface, and the exact command
   and the expected failures are in this card's handoff log.
 
@@ -233,4 +233,4 @@ closed — it is **not** parked.
 | fit-direction-follows-askfor | `p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor` |
 
 See standards/review-loop.md#the-split.
-- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked. The verdict's one Low (`notEqual(target, lastAsked)` vs the LEAST_CHAPTER_WORDS re-ask) is folded into the fix card by the coordinator's direction; no Medium. Branch not merged: the chain merges when the fix card passes.
