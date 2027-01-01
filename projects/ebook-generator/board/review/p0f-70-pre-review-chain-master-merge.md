@@ -4,7 +4,7 @@ title: "pre-review: on a chain card that merged origin/master, leave out the fil
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
 depends_on: []
 milestone: side
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-71328593
 claimed_at: 2027-01-02T00:38:32+0530
 branch: 
 created: 2027-01-02
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-70-pre-review-chain-master-merge — pre-review: on a chain card that merged origin/master, leave out the files and commits the merge brought
@@ -113,3 +115,4 @@ Known limit: a hunk master made in a file the card also changed is still read as
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed from round 1 of `p6-f03-15-library-being-made.f1-iso-times-and-loose-asserts`
   (the reviewer's Notes on pre-review, and Low 4), on the coordinator's instruction.
 - 2027-01-02 s-Prashants-MacBook-Pro-71328593: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-71328593: released to review/ (round 1). 
