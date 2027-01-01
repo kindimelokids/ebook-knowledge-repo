@@ -4,14 +4,14 @@ title: "Review lessons: count code and document findings apart, recount with a h
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/standards/review-lessons.md, factory/standards/definition-of-done.md]
 depends_on: [p0f-69-review-lessons-loop]
 milestone: side
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-ab3cb2d4
+claimed_at: 2027-01-02T01:28:07+0530
+branch: 
 created: 2027-01-01
 ---
 
@@ -78,3 +78,4 @@ Round 1 of `p0f-69-review-lessons-loop`, verbatim:
 
 - 2027-01-01 s-Prashants-MacBook-Pro-8ed7bbeb: filed from round 1 of `p0f-69-review-lessons-loop` (M2 and L5), on the
   coordinator's instruction.
+- 2027-01-02 s-Prashants-MacBook-Pro-ab3cb2d4: claimed.
