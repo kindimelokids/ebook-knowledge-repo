@@ -44,10 +44,10 @@ Round 1 of `p0f-69-review-lessons-loop.m1-count-by-card-kind`, verbatim:
 
 ## Acceptance criteria
 
-- [ ] AC1 — Class 3's pattern no longer matches a row only because it cites a `board/todo/p...` file; at least 10 rows of
+- [x] AC1 — Class 3's pattern no longer matches a row only because it cites a `board/todo/p...` file; at least 10 rows of
   the new class 3 are read and the out-of-class count recorded.
-- [ ] AC2 — Class 1's pattern no longer matches "cannot fail" in a spec row such as `p2-01-spec:99`; at least 10 rows read.
-- [ ] AC3 — Both classes recounted (Code and Doc); `factory/scripts/tests/board-scripts.sh` and `pre-review.sh` pass.
+- [x] AC2 — Class 1's pattern no longer matches "cannot fail" in a spec row such as `p2-01-spec:99`; at least 10 rows read.
+- [x] AC3 — Both classes recounted (Code and Doc); `factory/scripts/tests/board-scripts.sh` and `pre-review.sh` pass.
 
 ## Files to load
 
@@ -57,7 +57,15 @@ Round 1 of `p0f-69-review-lessons-loop.m1-count-by-card-kind`, verbatim:
 
 ## Pre-flight
 
-- [ ] Checked against the checklist on <date>, <n> items fixed.
+Commit ed6ad494. `any-tool.sh` 0 failures, `board-scripts.sh` 0 failures, `pre-review.sh` (tests) 0 failures; the file is 113 lines (INDEX says ~106, within 10%).
+
+| AC | Evidence | Met |
+|---|---|---|
+| AC1 | class 3 no longer has `board/todo/p[0-9]`, `signature` or a bare `later card`; Doc 54 to 7, Code 10 to 6; rows read: old Code 10 (4 out), narrowed Code 6 (0 out), Doc 7 (0 out), in §The hand check round C | yes |
+| AC2 | class 1 no longer has `cannot fail` (p2-01-spec leaves the Doc rows, checked by grep), bare `untested`, `without a check`; Doc 11 to 8, Code 49 to 53 (done/ grew); rows read: Code 14 (0 out), Doc 9 (1 out, then dropped) | yes |
+| AC3 | both classes recounted for Code and Doc on 711 cards; board-scripts.sh and the pre-review.sh test 0 failures | yes |
+
+- [x] Checked against the checklist on 2027-01-02, 0 items fixed.
 
 ## Review
 
