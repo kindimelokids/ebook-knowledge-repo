@@ -200,7 +200,27 @@ Notes:
 - Own mutants: unquoted-only denominator killed; first quote only and Latin per quote survive (findings 2, 3); split on " " equivalent.
 ````
 
-- Round 2: pending
+- Round 2: FAIL (fresh `reviewer-code`, 2027-01-02).
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:109, 130-134 (the `Titles` doc comment says "No English is taught there"), 207-208 (`chapterGroups` title and section headings) | The round 1 Critical is fixed for running text, tips, Q&A and callouts. The same class of defect survives in titles and headings, on the book type AC22a itself names. In a Hindi spoken-English book, a heading or title names the English being taught. The prompt (`prompts/shared.ts:34`) asks for that English to go inside “ ” while the title itself stays unquoted. So "no English is taught there" is false for this kind of book. Devanagari letters are undercounted because vowel signs are left out. As a result, one heading that is mostly quoted English outweighs the other Hindi headings, and the whole headings group is refused. The re-ask asks for "all of it in the Devanagari script". That contradicts f12 AC15's last sentence and AC22a: English shown as the subject stays in English letters. AC22 does not count headings at all. So the card's residual-risk line, "a title, heading … is refused once (a long quoted menu path or song title)", understates what happens. | I ran the fake writer on `chapterAnswer('hi',0)`, with the fake returning the same answer every call. I used the section headings `“How are you?” का सही जवाब` (masked), `“Thank you” और “Welcome”` (3 of 4 words, so counted whole) and `“Excuse me” कब कहें` (masked). At head this takes 3 calls and then throws `the section headings is not in Hindi: write all of it in the Devanagari script`. On base `cb63c4d` it is accepted in 1 call. The same happens with the grammar headings `“I am” और “I was”` / `“He is” और “He was”` / `अभ्यास`, and with the chapter title `“What is your name?” पूछना`: 3 calls and a throw at head, 1 call on base. A real model either writes the subject English in Devanagari (`“थैंक यू” और “वेलकम”` in a spoken-English book, against AC15) or keeps it, and then the chapter fails. |
+| 2 | Medium | test/writer.test.ts:1477, :1507 vs checks.ts:223 (`howToGroups` running text), :354 (`storyGroups`) | The card claims that set-apart English stays masked in a story page and in running text. Two over-marking mutants of that claim survive every suite. | If the how-to `'running text'` is turned into `{ titles: [...] }`, writer 110/110 and writer-how-to 40/40 still pass. If the story pages are turned into `{ titles: [p.text] }`, writer 110/110 and writer-picture 43/43 still pass. A later change that wrongly marks either group would refuse a quoted English dialogue there (the round 1 Critical again), and no test would catch it. |
+
+Lessons: 1 → class 9
+
+Notes:
+- The round 1 Critical is fixed for running text, tips, Q&A and callouts, including forms beyond the tests.
+- The round 1 High is fixed (first-quote-only and per-quote Latin mutants killed).
+- Tests came first: at e2ec66f, writer.test.ts fails 2 tests against the 0cd1958 source.
+- All title groups are marked; a missed group only loses whole-text counting.
+- Other writer suites behave as before: writer 110/110, writer-language 23/23, writer-case 66/66, writer-how-to 40/40, writer-picture 43/43, book-schema-2 16/16.
+- Own mutants killed: whole-text everywhere; chapter running text, plain extras and case part as titles. Two survive (finding 2).
+- pre-review a-e PASS; not a chain card.
+````
 
 ## Handoff log
 
