@@ -188,7 +188,24 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app test/library-list.test.ts:372 (changed in the implementation commit da0e8ed) | The visitor-redirect check now accepts 308, a permanent redirect, as well as 302/303/307. The surface map and AC4 ask for a temporary redirect. | If the redirect became permanent, the test would still pass, though browsers would cache "/library goes to sign-in" even after sign-in. Today Next answers 307, so nothing fails now (no failure scenario identified). |
+
+Notes:
+- The whole diff fd637bd..20dd99d is inside the declared modules; not a split-code chain card.
+- Access control: /library and /terms redirect visitors before reading anything; `libraryOf` reads only the session user's books and orders; /terms shows no user data.
+- tsc clean; library-list 20/20 (Chrome at 360 px in Hindi); library-being-made 25/25; library-book-page 27/27; conditionals 22/22; no earlier test changed.
+- Own mutants: 5 run, all killed, plus the author's 9.
+- Fits f08-04.m1 (Download link not pinned) and f08-07 (row-7 shape unchanged).
+````
+
+  L1 folded (coordinator exception to rule 6, 2027-01-02): 308 removed from the accepted statuses at `test/library-list.test.ts:372`.
 
 ## Handoff log
 
