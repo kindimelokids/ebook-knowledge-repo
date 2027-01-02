@@ -4,7 +4,7 @@ title: "One attempt makes a case, how-to or picture book: its pictures by type a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/generation, ebook-app/tests/PENDING, ebook-app/test/generation-types.test.ts]
 depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: B
@@ -238,3 +238,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). implemented at app 3090e33; CI Success
 
 - coordinator 2027-01-02: added `ebook-app/tests/PENDING` (implementer Method 5 removes the suite line) and the new `ebook-app/test/generation-types.test.ts` (AC5, AC6 evidence) to modules.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: 2 Highs, missing tests
