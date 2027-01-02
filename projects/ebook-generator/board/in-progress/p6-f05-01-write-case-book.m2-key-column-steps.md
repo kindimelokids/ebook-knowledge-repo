@@ -4,14 +4,14 @@ title: "The case fit measures the real two-column answer key after the cases are
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/generation]
 depends_on: [p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-f05-09-attempt-makes-every-type]
 milestone: B
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-54179e75
+claimed_at: 2027-01-02T07:07:40+0530
+branch: card/p6-f05-01-write-case-book.m2-key-column-steps
 created: 2026-12-31
 ---
 
@@ -78,3 +78,4 @@ The case fit is `p6-f05-09-attempt-makes-every-type`'s (`generation`), not yet b
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book.m1-key-pages-by-kind` round 2 (coordinator instruction; rule 6 follow-up card). `modules:` is `p6-f05-09`'s (`generation`, which owns the case fit); `p6-f05-09` is not built yet, so this card depends on it, and the Medium is on its Handoff log as a known input.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
