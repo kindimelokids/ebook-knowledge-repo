@@ -179,7 +179,22 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Opus 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2027-01-02 (fresh `reviewer-code`, full tier, at high). 1 Low, folded test-first as a coordinator exception to rule 6 (2027-01-02): L1 at ebook-app `a44bf1d` (`test/library-download-local.test.ts:227`: `“Bees”` → `Bees.pdf`, `🐝 bees` → `bees.pdf`; the leading-trim mutant `.replace(/-+$/g, '')` now fails it).
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `ebook-app/src/modules/library/links.ts:102` (`fileName`), `test/library-download-local.test.ts:182-231` | No test covers the rule that drops a hyphen at the start of the name. AC3 names the old route's `fileName` rule, and dropping a leading hyphen is part of it. My mutant changed `.replace(/^-+\|-+$/g, '')` to `.replace(/-+$/g, '')` and all 16 tests still passed (class 1). | The code is correct today. If a later edit breaks that step, a title that starts with punctuation or an emoji (`"Bees"` in curly quotes, or `🐝 bees`) downloads as `-Bees.pdf` or `-bees.pdf`, and no test fails. `SAFE_DISPOSITION` accepts a leading hyphen. The header stays safe. |
+
+Notes:
+- Full tier, reviewed at high; whole app diff origin/master...5f8e904 read; tests committed before code; tests/ unchanged.
+- Security: `downloadName` runs only after `readSigned` and only for the library prefix; a bad signature gets 403 with no database read (test :245); Content-Disposition is `[A-Za-z0-9-]+.pdf` or `book.pdf`; no path serves another user's file; nothing live still names the old route.
+- ACs 1-5 met with real evidence; pinned tests change only their link assertions.
+- tsc clean; library-download-local 16/16, library 41/41, library-being-made 25/25, orders-local-make 43/43; f08-download 5/5, 5/5, 9/9, 5/5.
+- Mutants: blob_key filter dropped killed; leading-trim survived (finding 1).
+````
 
 ## Handoff log
 
@@ -193,3 +208,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `5f8e904`: OK, all checks passed; the card's tests 53 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): AC3 by option (a) (owner-delegated 2027-01-02: recommended option; board `5bd00ace` added `src/app/blob`): tests first `876f096`, `library.downloadName(key)` and the blob route's naming `dd648cc`, a Résumé case from a surviving mutant `62be57c`, origin/master merged `5f8e904`; CI run 366 Success https://github.com/kindimelokids/ebook-app/actions/runs/53231478591. module-map `library` row gains `downloadName`, the surface `/blob` row the naming. No `blob-store` change; the address is unchanged (`tests/f08-download` 24/24 unchanged).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. round 1: direct route retired, My Library and order page on the 15-minute link / book page, title-named download (AC3, option (a)), A13 words; CI run 366 Success on 5f8e904
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS (1 Low); L1 folded at ebook-app `a44bf1d` (coordinator exception to rule 6): `test/library-download-local.test.ts:227`, 17/17; the reviewer's leading-trim mutant now fails it.
