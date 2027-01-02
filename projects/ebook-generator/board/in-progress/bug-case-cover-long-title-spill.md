@@ -4,7 +4,7 @@ title: "A long book title pushes the case book's front cover onto a second page,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: Medium
 modules: [ebook-app/src/modules/render, ebook-app/test/render-case.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.m2-running-head-width]
@@ -13,6 +13,9 @@ repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-865e0122
 found_at: 2027-01-02
 created: 2027-01-02
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2027-01-02T07:08:15+0530
+branch: card/bug-case-cover-long-title-spill
 ---
 
 # bug-case-cover-long-title-spill — A long book title pushes the case book's front cover onto a second page, with no overflow mark
@@ -100,3 +103,4 @@ outside this card's modules: stop and record it (implementer.md §Scope discipli
 
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: filed from the renders of `p6-f05-04-lay-out-case-book.m2-running-head-width`
   (coordinator's instruction, recommended option, owner-delegated 2027-01-02).
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
