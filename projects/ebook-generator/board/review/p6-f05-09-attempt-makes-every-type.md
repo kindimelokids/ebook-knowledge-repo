@@ -219,7 +219,26 @@ Notes:
 - The fit runs before pictures on empty assets, at most 6 fit renders; resume repeats nothing; m fixed from images on.
 - The mapping code is correct; both Highs are missing tests.
 ````
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| (none) | | | | |
+
+Notes:
+- Both round 1 Highs fixed. Each mutant run alone on test/generation-types.test.ts:
+  - delete typed.ts:319: 2 fail ("the checks ran 11 times: the rewrites are not bounded");
+  - M1 `const part = 0`: 2 fail;
+  - M2 drop `|title`: 1 fails;
+  - M3 drop `lets-talk-and-play`: 1 fails.
+- High 1's tests pin the bound exactly (3 writes, 3 checks, 1+3 renders).
+- Exporting `freeVerdict` changes no behaviour.
+- generation-types 13/13; pictures 2/2; whole-page-fit 12/12; how-to-fit 4/4.
+- Medium 3, M5 and M7 are filed as p6-f05-09-attempt-makes-every-type.m1-gathered.
+````
 
 ## Handoff log
 
