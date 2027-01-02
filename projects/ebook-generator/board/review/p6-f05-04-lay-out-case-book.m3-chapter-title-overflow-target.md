@@ -173,7 +173,22 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/modules/writer/checks.ts:309 | A mutant survives: counting `title.length` (UTF-16 units) instead of `[...title].length` (code points) leaves all 69 writer-case tests green. No test has a character outside the BMP. | None found for real input. Devanagari and Latin are both in the BMP, so the two counts agree on every realistic title. No failure scenario identified. |
+
+Notes:
+- Reviewed at medium; diff 14efb92..3090ce0; base not stale against e5237c3.
+- writer-case 69/69; writer 116/116; generation-case-key 10 pass / 4 skipped; render-case 2 pass / 21 real-Typst skipped.
+- AC1 met; tests failed first (d607450 before 3090ce0). Measured evidence is the author's; render-case.test.ts:779 is skipped without Typst and likely never runs in CI.
+- Hindi is not refused more often than English; retry cost bounded at 3 calls per outline.
+- Own mutants: 5 of 6 killed; the UTF-16 one survived (finding 1).
+````
 
 ## Handoff log
 
@@ -182,3 +197,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: route (a), owner-delegated 2027-01-02: recommended option (a). Why: route (b) needs a `PartRef` member in book-model plus `generation`'s rewrite path, two modules outside the card, held by `p6-f05-12-app-on-book-schema-2`'s line of work (the cover card `bug-case-cover-long-title-spill` stopped on the same ground); (a) stays in the writer and stops the long title before any render. `modules:` widened, before work started, by `ebook-app/src/modules/writer/index.ts`: the case outline's judge (`caseOutline`'s `ask` callback) lives there, not in `checks.ts`, so the check in `checks.ts` needs one call there (claim-protocol.md §Exit codes, row 0: widen before work starts). No card in `in-progress/` or `review/` holds the writer.
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: pre-review at `3090ce0`: OK, all checks passed; the card's tests 41 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded. L1 folded (coordinator exception to rule 6, 2027-01-02) at app `aeb65ba`: `test/writer-case.test.ts` "m3 round 1 L1" keeps a title of 59 letters and an emoji (60 code points, 61 UTF-16 units) in one call and refuses 61 code points; the `title.length` mutant at `checks.ts:309` fails it (70 pass on the code, 69 pass, 1 fail on the mutant). Branch merged with origin/master at `fb0ccd5`.
