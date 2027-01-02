@@ -4,7 +4,7 @@ title: "The case fit measures the real two-column answer key after the cases are
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/generation, ebook-app/test/generation-case-key.test.ts]
 depends_on: [p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-f05-09-attempt-makes-every-type]
 milestone: B
@@ -189,3 +189,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). built at 498fd0b; CI Success
 
 - coordinator 2027-01-02: added the card's own new test file `ebook-app/test/generation-case-key.test.ts` to modules (p6-f05-09 precedent).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 1 PASS
