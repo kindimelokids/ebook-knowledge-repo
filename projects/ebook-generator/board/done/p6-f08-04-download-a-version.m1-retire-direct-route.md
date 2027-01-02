@@ -4,7 +4,7 @@ title: "Retire the milestone-A direct PDF route: My Library and the order page u
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app/blob, ebook-app/src/app/library, ebook-app/src/modules/orders/order-screen.tsx, ebook-app/src/modules/library, ebook-app/src/modules/languages/catalogue/f08, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: [p6-f08-06-my-library-list]
 milestone: B
@@ -212,3 +212,4 @@ Closure: Passed. Round 1 PASS (1 Low); L1 folded at ebook-app `a44bf1d` (branch 
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. round 1: direct route retired, My Library and order page on the 15-minute link / book page, title-named download (AC3, option (a)), A13 words; CI run 366 Success on 5f8e904
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS (1 Low); L1 folded at ebook-app `a44bf1d` (coordinator exception to rule 6): `test/library-download-local.test.ts:227`, 17/17; the reviewer's leading-trim mutant now fails it.
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: merged at ebook-app master `e5237c3` (merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53235958649, Success).
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to done/, claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. round 1 PASS; L1 folded
