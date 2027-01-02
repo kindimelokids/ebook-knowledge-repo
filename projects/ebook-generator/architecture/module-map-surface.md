@@ -47,7 +47,7 @@ All route files live in `src/app/` (map A1); a route only calls modules' `index.
 | `GET /d/<token>` | `302` to `library.open`'s `url`; `302 /link-refused?reason=expired` or `…reason=invalid` | `p6-f08-04` |
 | page `/refused-topics` | anyone, signed in or not (SPEC §Users and roles); every entry of `content-policy.refusedTopics(lang)` in the app language, the reason sentence of each; linked from the form's refusal (A07 `#s-recov`) | `p6-f02-05` (the page), `p6-f02-05b` (the read); `p6-f02-recut-05`, owner-delegated 2026-12-29: recommended option (the path) |
 | pages `/library`, `/library/books/<bookId>`, `/link-refused`, `/terms` | a visitor's page `302 /sign-in?returnTo=<path>` | `p6-f08-06`, `-05`, `-04`, `-06` |
-| `GET /blob/<prefix>/<key>?exp=&sig=` (`src/app/blob/[...path]/route.ts`) | the local adapter's signed address; `403` for a bad `sig` or a passed `exp` | `p6-f08-04`; f08 plan row 5, Risk 4 |
+| `GET /blob/<prefix>/<key>?exp=&sig=` (`src/app/blob/[...path]/route.ts`) | the local adapter's signed address; `403` for a bad `sig` or a passed `exp`; a `library/` file `attachment` named `library.downloadName(key)` (the title in ASCII), any other by its key's last part | `p6-f08-04`, `.m1`; f08 plan row 5, Risk 4 |
 | every page under `src/app/admin/`, request under `src/app/api/admin/` (`POST /api/admin/library/download` among them) | through `admin.guard`: a visitor `302 /sign-in?returnTo=<path>` (pages) or `401 {error: 'sign-in'}` (requests); a user `403` with B10's "for the admin only" page or `403 {error: 'not-admin'}`; `p6-f11-01`'s test finds every route file in both folders | `p6-f11-01`, `p6-f08-09`; f11 plan §Admin interface |
 
 ## Table and queue shapes
