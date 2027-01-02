@@ -4,7 +4,7 @@ title: "One attempt makes a case, how-to or picture book: its pictures by type a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation, ebook-app/tests/PENDING, ebook-app/test/generation-types.test.ts]
 depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: B
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T05:52:36+0530
 branch: card/p6-f05-09-attempt-makes-every-type
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -247,3 +247,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 1 FAIL (2 Highs, missing tests): tests added at app `82af4f4` for High 1 (the check rewrites stop at the `spent` bound), High 2 (each story place and Let's talk and play maps to its part; `run.ts` exports `freeVerdict` for it) and Medium 4's M6 and M8 (coordinator exception to rule 6, 2027-01-02); every named mutant killed. Medium 3, M5 and M7 filed as `p6-f05-09-attempt-makes-every-type.m1-gathered`.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `82af4f4`: OK, all checks passed; the card's tests 28 pass, 0 fail; review tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: CI https://github.com/kindimelokids/ebook-app/actions/runs/53226181324 Success at `82af4f4`; pre-review OK; released to review for round 2.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 2). round 1 fixes at app 82af4f4; CI Success
