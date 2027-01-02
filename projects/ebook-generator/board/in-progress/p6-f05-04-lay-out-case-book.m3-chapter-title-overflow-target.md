@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/render, ebook-app/test/render-case.test.ts]
+modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/src/modules/writer/index.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/render, ebook-app/test/render-case.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: B
 repo: ebook-app
@@ -76,3 +76,4 @@ dependency; the length-limit route needs neither.
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filed from `p6-f05-04-lay-out-case-book` round 2 finding(s) 3 (rule 6, code card; coordinator's instruction).
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: route (a), owner-delegated 2027-01-02: recommended option (a). Why: route (b) needs a `PartRef` member in book-model plus `generation`'s rewrite path, two modules outside the card, held by `p6-f05-12-app-on-book-schema-2`'s line of work (the cover card `bug-case-cover-long-title-spill` stopped on the same ground); (a) stays in the writer and stops the long title before any render. `modules:` widened, before work started, by `ebook-app/src/modules/writer/index.ts`: the case outline's judge (`caseOutline`'s `ask` callback) lives there, not in `checks.ts`, so the check in `checks.ts` needs one call there (claim-protocol.md §Exit codes, row 0: widen before work starts). No card in `in-progress/` or `review/` holds the writer.
