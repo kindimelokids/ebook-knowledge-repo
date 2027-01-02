@@ -193,7 +193,28 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (page fit, HANDOFF §Decisions 2026-12-27).
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2027-01-02
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/generation/typed.ts:319 | The `spent` guard is the only thing that stops the case/how-to/picture check-rewrite loop, and no test covers it. `run.ts` `check()` accepts any round number, and `tests/f03-generation` (the pending suite for p6-f03-11) tests Course chapters only, so no later card's test will cover it either. Mutant: delete line 319. It survives `test/generation-types.test.ts` (7/7) and `tests/f05-types/whole-page-fit.test.ts` (12/12). | With line 319 gone, CI stays green. Then a case the free checks fail every time (for example `LONG_PART`'s overflow, which a rewrite without feedback does not shorten) is written again, re-rendered and re-checked forever. Each round makes writer, freeChecks, judge and render calls against `costRef`, so the AI spend has no bound. |
+| 2 | High | src/modules/generation/run.ts:27-37 (`STORY_PLACE`, `partOf`) | The part mappings this card added for the handoff log's known inputs are mostly untested. Only `body.parts[0].pages[q]` has a test (`generation-types.test.ts:75`). Three mutants survive generation-types, whole-page-fit, generation-rewrite and generation.test: (M1) `const part = 0`, (M2) the `\|title` alternative dropped, (M3) the `'lets-talk-and-play'` mapping dropped. | M2 shipped: a picture book whose part title overflows its tab or running head (`body.parts[p].title`) fails the whole attempt as final, after its pictures are made. M3: a validator failure named `lets-talk-and-play` ends the attempt instead of rewriting that section (p6-f05-12 m2 Low 2). M1: a 4-sentence page in part 3 rewrites part 1, then spends part 1's regenerations and fails. All three pass CI. |
+| 3 | Medium | typed.ts:323-335 with :153 | When the check path rewrites a story part or a case, the part keeps every picture it already had: `pictureKey` of a story-picture or case-photo is just its placeRef. Only how-to step figures are keyed by revision. This is the regeneration path, which the card puts out of scope (p6-f03-11), so it is a follow-up. | The handoff-log test's part 0 is rewritten after its pictures are made. Its 5 pages get new text, but the pictures were drawn from the old pages' `pictureDescriptions`. |
+| 4 | Medium | typed.ts:153, :270-271, fit.ts howToFit `leastWords`, typed.ts:311-317 | More of my mutants survive the card's tests. (M6) `pictureKey` without the step-figure revision: a rewritten how-to chapter keeps its old figures, though the JSDoc at :62 promises new ones. (M5) growing a story part spends no regeneration. (M7) the how-to least words drop the "+ one step". (M8) `known()` always true. | Each is a wrong behaviour that CI would not catch. For example, with M6 a how-to chapter rewritten by the post-picture fit (:368) or by a check shows the figures of steps that no longer exist. |
+
+Lessons: 1 → class 1; 2 → class 1
+
+Notes:
+- Course unchanged: generation-one-attempt 36/36, generation-rewrite 23/23, generation.test 90 pass / 94 skipped.
+- generation-types 7/7, whole-page-fit 12/12, pictures 2/2, how-to-fit 4/4; how-to-bias 6/6 on real Typst.
+- 64 regenerations is within f03-10 AC2's limit; no unbounded AI-call path exists in the code as written.
+- The fit runs before pictures on empty assets, at most 6 fit renders; resume repeats nothing; m fixed from images on.
+- The mapping code is correct; both Highs are missing tests.
+````
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
