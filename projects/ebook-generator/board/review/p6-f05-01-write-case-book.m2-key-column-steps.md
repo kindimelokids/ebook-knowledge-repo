@@ -159,7 +159,24 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: PASS, 2027-01-02
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings at any severity | — |
+
+Notes:
+- Light tier, 12 source lines; test-only commit 9de1124 precedes e6becb2.
+- AC1-AC3 met (tests :183-:257); AC3 asserts N..N+1, stricter than asked.
+- The stop rule cannot loop: at N+2 exactly one case (one page, or two with a contents page) is removed; no regeneration spent; capped at 6 renders; how-to and picture fits unchanged.
+- Cannot drop below N or remove a chapter's last case.
+- generation-case-key 10 pass / 4 skipped (real Typst); whole-page-fit 12/12; generation-types 13/13; how-to-fit 4/4; pictures 2/2; generation 90 pass / 94 skipped.
+- Own mutants: 5 run, all killed.
+- A case book at N+2 on render 6 still reaches N+3 with the disclaimer; left to p6-f04-05 AC3, recorded in the handoff log.
+````
 
 ## Handoff log
 
