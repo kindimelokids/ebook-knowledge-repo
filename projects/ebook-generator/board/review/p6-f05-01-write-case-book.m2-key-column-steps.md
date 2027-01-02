@@ -4,7 +4,7 @@ title: "The case fit measures the real two-column answer key after the cases are
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation]
 depends_on: [p6-f05-01-write-case-book.m1-key-pages-by-kind, p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page, p6-f05-09-attempt-makes-every-type]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T07:07:40+0530
 branch: card/p6-f05-01-write-case-book.m2-key-column-steps
 created: 2026-12-31
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-01-write-case-book.m2-key-column-steps — The case fit measures the real two-column key and absorbs its spread
@@ -165,3 +167,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `498fd0b`: FAIL, 1 problem(s); the card's tests 30 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (implementer, Opus 5.5): built at `498fd0b` on `card/p6-f05-01-write-case-book.m2-key-column-steps`, CI https://github.com/kindimelokids/ebook-app/actions/runs/53231979330 Success. The pre-review FAIL (a) is the card's own new test file, explained in Pre-flight. For the reviewer: the real-Typst tests (`test/generation-case-key.test.ts:276`, 4 books, about 55 s) run with `RENDER_TYPST_PATH` and `RENDER_FONT_DIR` set; never run `test/generation.test.ts` with them. Residual, not this card's: a picture book's fit still stops at N+2, where a disclaimer page the judge adds would take it to N+3 (the picture plan's room for that page is `writer`'s; `p6-f04-05` re-fits after adding the page, its AC3).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). built at 498fd0b; CI Success
