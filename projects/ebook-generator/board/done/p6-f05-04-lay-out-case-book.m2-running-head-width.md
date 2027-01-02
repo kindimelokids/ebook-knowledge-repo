@@ -4,7 +4,7 @@ title: "Case book running heads: a width rule for each side, and an overflow mar
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/render, ebook-app/src/modules/layout, ebook-app/test/render-case.test.ts, ebook-app/test/layout-case.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: B
@@ -180,3 +180,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: pre-review at `a626759`: OK, all checks passed; the card's tests 31 pass, 0 fail; review tier light (effort medium).
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122 (implementer): app `a626759` (tests first 044a473, code aae23c4), CI run 53210514069 Success; real-engine tests local (Typst 0.15.1, theme fonts), generation's fit matrix not run (pre-review's runner gave the engine only to test/render-case.test.ts). Released to review.
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). app a626759, CI run 53210514069 Success; real Typst local
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; M1 folded
