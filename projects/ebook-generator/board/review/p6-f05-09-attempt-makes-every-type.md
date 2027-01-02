@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/src/modules/generation]
+modules: [ebook-app/src/modules/generation, ebook-app/tests/PENDING, ebook-app/test/generation-types.test.ts]
 depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: B
 repo: ebook-app
@@ -215,3 +215,5 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `3090e33`: FAIL, 2 problem(s); the card's tests 28 pass, 0 fail; review tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: implemented at app `3090e33` (branch `card/p6-f05-09-attempt-makes-every-type`): `generation/typed.ts` makes case, how-to and picture books (writes, a fit before the pictures on empty frames, m = max(T, R), checks and rewrites), `failed.ts` names every part, `run.ts` maps render's story places, `fit.ts` takes a how-to `FitTheme`. tests/f05-types 24/24 (real Typst for how-to-bias), its PENDING line removed; CI https://github.com/kindimelokids/ebook-app/actions/runs/53223962985 Success. Released to review, tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). implemented at app 3090e33; CI Success
+
+- coordinator 2027-01-02: added `ebook-app/tests/PENDING` (implementer Method 5 removes the suite line) and the new `ebook-app/test/generation-types.test.ts` (AC5, AC6 evidence) to modules.
