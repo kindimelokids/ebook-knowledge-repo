@@ -41,25 +41,25 @@ policy path (`p6-f03-11`, `-12`).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `p6-f05-08`'s tests, when this card ends, then each passes, unchanged, and `p6-f03-08`'s still pass.
-- [ ] AC2 — Given an order job of any type, when an attempt runs, then it makes m = max(T, R) pictures, R = 1 + cases
+- [x] AC1 — Given `p6-f05-08`'s tests, when this card ends, then each passes, unchanged, and `p6-f03-08`'s still pass.
+- [x] AC2 — Given an order job of any type, when an attempt runs, then it makes m = max(T, R) pictures, R = 1 + cases
   (case), 1 (how-to), 1 + story pages (picture), 1 + chapters (Course, as f03-10), the required places first, then the
   optional ones (how-to steps, Course sections) in book order up to m (feature-05 AC21, AC22, A5), each at the size
   `layout.imagePlaces(type, 'screen')` gives (`known-issues-adr.md` §ADR 0005 round 1, finding 3).
-- [ ] AC3 — Given a case or picture book, when it is fitted, then the fit runs before the images stage, on a render with
+- [x] AC3 — Given a case or picture book, when it is fitted, then the fit runs before the images stage, on a render with
   its frames empty (plan Risk 6): outside N to N+2 it adds a case or story page through `writePart` or removes the
   last, at most 6 fit renders, else the attempt fails before any picture is made; from the images stage `status`
   shows pictures "k of m" with m fixed (feature-03 AC1, A6).
-- [ ] AC4 — Given a how-to book, when it is fitted, then it uses f03-10 AC2's loop (per-chapter word targets, each change
+- [x] AC4 — Given a how-to book, when it is fitted, then it uses f03-10 AC2's loop (per-chapter word targets, each change
   one of that chapter's 2 regenerations, at most 6 fit renders) and, with the writer biased +75% or −29%, lands in N to
   N+2 or fails the attempt, never saving a book outside; the renders each book took are recorded by `metering`
   (`known-issues-architecture.md` §p4-12-architecture-gate round 2, finding 1; `known-issues-adr.md` §ADR 0002 round 1,
   finding 7).
-- [ ] AC5 — Given a crash during the whole-page fit, when the attempt resumes, then the finished step is not run again
+- [x] AC5 — Given a crash during the whole-page fit, when the attempt resumes, then the finished step is not run again
   and its result is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0002 round 1, finding 3); a Hindi book
   of each type completes on the fakes; every AI call, picture and render is recorded against `costRef`, and no step
   runs inside a `db.tx` (map rule 9).
-- [ ] AC6 — Given a case book, when the fit (AC3) or any step writes a new case (`writePart({kind: 'case', chapter: c, case: count})`), then
+- [x] AC6 — Given a case book, when the fit (AC3) or any step writes a new case (`writePart({kind: 'case', chapter: c, case: count})`), then
   generation appends `{title}` (the title written) to `spec.outline.chapters[c].cases` before writing the next part, so the writer
   checks the next new case against it (`writeCase`'s JSDoc; `p6-f05-01-write-case-book.m2-case-titles-held` round 1, Medium 1);
   a test shows two cases added to one chapter end up with distinct titles.
@@ -98,7 +98,95 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2027-01-02, 1 item fixed (an unused `BookType` import in `types.ts`).
+- Full suite: GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53223962985 = Success at `3090e33` (tsc, `npm test`, build).
+- pre-review (a) FAIL, 2 files, both kept on purpose: `tests/PENDING` (implementer Method 5: the last implementer card removes its own line, which no module declares) and `test/generation-types.test.ts` (a new file, this card's own tests for AC5, AC6 and two handoff-log inputs; the card declared no test file, and no other card can edit a file that did not exist). Neither is another module's code.
+- Known inputs handled: `p6-f05-07` round 1 Medium 3 (a story place `body.parts[p].pages[q]` / `.title` is its part written again, `run.ts` `partOf`; `test/generation-types.test.ts:75`); `p6-f05-12...m2` Low 2 (`Rewrite.partRef`, `AttemptFailure.partRef` widened to `PartRef | StoryRef`; `'lets-talk-and-play'` maps to `{kind: 'lets-talk-and-play'}`); `p6-f05-01` Low 5 (`failed.ts` `partName` names every ref; `:86`); `p6-f05-07` round 2 Medium 2 and `p6-f05-01.m1` Medium 1 (the plan's short Let's talk and play, the key's steps): absorbed by the whole-unit fit, which moves by the render's measured pages (`whole-page-fit.test.ts:155` N=24 every extra). Not handled here: `p6-f05-05` L6 (fold `StoryRef` into `PartRef`, `book-model`, not this card's module); `p6-f05-04` round 2 Medium 3 (the band's overflow mark, fix card `p6-f05-04-lay-out-case-book.m3-chapter-title-overflow-target`).
+- For the module map (not this card's file): `generation`'s `layout` dep is `imagePlaces(LaidOutType, format)`; `Made.regenerations` keys for the new types are `case:<c>.<j>`, `extras:<c>`, `howto-chapter:<c>`, `story-part:<p>`, `lets-talk-and-play`, `back-cover`; the fit's step names are `fit-render:<n>`.
+
+<!-- self-review: begin. Written once by pre-review.sh --write from factory/standards/review-lessons.md -->
+Self-review (`factory/standards/review-lessons.md`): tick each class once checked, or say on its line why it cannot apply.
+- [x] 1. A change to the code leaves its tests green (a mutant survives): For each behaviour you added, flip a condition, drop a guard, swap two arguments or return early in src, run your tests, restore; any mutant that survives gets a test ([Self-run mutants](#self-run-mutants))
+- [x] 2. A test does not assert what its name says: Read each test beside its name: "X comes before Y" checks the order, not only that both appear; a test named for an AC asserts that AC's outcome
+- [x] 3. A shape, name or URL clashes with the module map, surface map or a later card: Read the module-map and surface-map rows of every interface and route you touch, and the ACs of every todo card that depends on yours; match field names and URLs exactly (returnTo=, endedAt) and do not pin with strict equality a shape a later card must extend
+- [x] 4. Figures measured on a stale base, not on today's master: Re-measure every figure your card states on today's master and the merged theme, not the numbers written in the card
+- [x] 5. Layout checked by the text present, not by the page under real Typst: Render under real Typst and check positions, order and overflow marks; anything too big for its box is reported, never clipped silently. The how-to ran on real Typst (AC4 row); a case or story overflow reaches the book answered (`whole-page-fit.test.ts:195, 209`); this card draws nothing.
+- [x] 6. Hindi or other non-Latin text set wrong: No letter-spacing on Devanagari, natural grammar, upright text; look at the rendered Hindi and Urdu, not only the Latin sample. Cannot apply beyond the fakes: this card sets no text; Hindi books of every type run on the fakes (`test/generation-types.test.ts:49`, the suite's Hindi rows).
+- [x] 7. Count everything the card names: List every item, word, field and case the card names, read the schema for each field before deciding what to measure, and check your output covers each one
+- [x] 8. Two texts disagree after the change: Search every file that states the rule or value you changed (grep its key words) and bring each one in line, or name it out of scope
+- [x] 9. A fix covers one path and the class stays (half-fixed, or a fix that breaks something): After a fix, name the class of the defect and check every path that has it; re-run the tests the fix could break
+- [x] 10. An AC is ticked but not met: For each ticked AC, read its exact words against the evidence row; tick only what the evidence proves
+- [x] 11. A claim the cited source does not support: Open each cited page and find the sentence that says it; otherwise tag the claim `UNVERIFIED`. The only figure cited, 126 step words a page, is `writer/howto-plan.ts:10` (`STEP_WORDS_PER_PAGE`).
+- [x] 12. A file outside the card's declared modules is changed: Before each commit, check the diff's paths against the card's `modules:` (`pre-review.sh` check a). Two files outside, kept on purpose and named above: `tests/PENDING`, `test/generation-types.test.ts`.
+  Mutants, one line each: `- Mutant: <file:line> <change>, killed by <test file:line>`.
+- Mutant: src/modules/generation/typed.ts:147 m = min(T, places) instead of max(T, R), killed by tests/f05-types/pictures.test.ts:79 (both)
+- Mutant: src/modules/generation/typed.ts:248 a new case's title not added to the outline, killed by test/generation-types.test.ts:61
+- Mutant: src/modules/generation/typed.ts:299 MAX_RENDERS + 1 fit renders, killed by tests/f05-types/whole-page-fit.test.ts:169 (case)
+- Mutant: src/modules/generation/typed.ts:87 a part's write step named without its count (a rewrite reads the first write back), killed by test/generation-types.test.ts:75
+- Mutant: src/modules/generation/run.ts:37 a story place mapped to no part (final), killed by test/generation-types.test.ts:75
+- Mutant: src/modules/generation/typed.ts:288 the fit render not a step (run again after a crash), killed by test/generation-types.test.ts:16
+- Mutant: src/modules/generation/typed.ts:233 the how-to fit writes no chapter again, killed by tests/f05-types/how-to-fit.test.ts:62, 79 (all 4)
+- Mutant: src/modules/generation/typed.ts:294 pictures made before the fit, killed by tests/f05-types/whole-page-fit.test.ts:117, 130 (4)
+- Mutant: src/modules/generation/typed.ts:174 a part's pages kept from its end, not its start, killed by tests/f05-types/whole-page-fit.test.ts:155 (2)
+- Mutant: src/modules/generation/typed.ts:306 m not set in status at the images stage, killed by tests/f05-types/whole-page-fit.test.ts:117, 130 (4)
+<!-- self-review: end -->
+
+<!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
+- pre-review p6-f05-09-attempt-makes-every-type at `3090e33` (base `fd637bd`), 2027-01-02: FAIL, 2 problem(s). Review tier: full (effort high): 619 changed source lines, over 200.
+  The card's tests (`pre-review.sh --tests`): 28 file(s), 28 pass, 0 fail: `test/generation-one-attempt.test.ts` pass, `test/generation-rewrite.test.ts` pass, `test/generation-types.test.ts` pass, `test/generation.test.ts` pass, `test/instrumentation.test.ts` pass, `test/library-being-made.test.ts` pass, `test/library-book-page.test.ts` pass, `test/library-download-local.test.ts` pass, `test/library-link.test.ts` pass, `test/orders-draft.test.ts` pass, `test/orders-form-complete.test.ts` pass, `test/orders-local-make.test.ts` pass, `test/orders-not-offered-yet.test.ts` pass, `test/orders-order-words.test.ts` pass, `test/orders-topic-refusal.test.ts` pass, `test/start-up-database.test.ts` pass, `test/tsx-modules.test.ts` pass, `test/worker-concurrency.test.ts` pass, `test/worker-entry.test.ts` pass, `test/worker-render.test.ts` pass, `tests/f05-types/how-to-bias.test.ts` pass, `tests/f05-types/how-to-fit.test.ts` pass, `tests/f05-types/pictures.test.ts` pass, `tests/f05-types/whole-page-fit.test.ts` pass, `tests/f08-download/address.test.ts` pass, `tests/f08-download/invariants.test.ts` pass, `tests/f08-download/link.test.ts` pass, `tests/f08-download/who.test.ts` pass.
+
+  | AC | Evidence (file:line or command) | Met? |
+  |---|---|---|
+  | AC1 | tests/f05-types unchanged (no file of it in the diff): `RENDER_TYPST_PATH=<Typst 0.15.1> RENDER_FONT_DIR=<Avenir Next, Charter, Devanagari Sangam MN, Kohinoor> node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f05-types/**/*.test.ts'` at `b3edecd` = tests 24, pass 24, fail 0, skipped 0 (how-to-bias's 6 on real Typst). Its `tests/PENDING` line removed (`b3edecd`). p6-f03-08's: `test/generation.test.ts` 90 pass, 94 skipped (the real-Typst matrix, not run here), `test/generation-one-attempt.test.ts` 36/36, `test/generation-rewrite.test.ts` 23/23; full suite, tsc and build: GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53223962985 = Success at `3090e33` | yes |
+  | AC2 | `tests/f05-types/pictures.test.ts:79` (English, Hindi: how-to 5, 30-case book 31, 19-page picture book 20, Course 8; required first, optional in book order, each at `layout.imagePlaces(type, 'screen')`'s frame): pass. `typed.ts` `mOf` = min(max(T, R), places): a book with fewer places than T fills them all | yes |
+  | AC3 | `tests/f05-types/whole-page-fit.test.ts:117, 130, 142, 155` (cases / story pages added through `writePart` or the last removed, before the images stage, on empty frames, ≤ 6 fit renders, `status().images.total` = m fixed), `:169` (still outside: page-fit failure, no picture, no check, no version), `:195, :209` (a fixed box's overflow moves no page and reaches the book): 12/12 pass | yes |
+  | AC4 | `tests/f05-types/how-to-fit.test.ts:62, 79` (fakes, English and Hindi, +75% then asked / −29%): 4/4 pass; `tests/f05-types/how-to-bias.test.ts:135` on real Typst 0.15.1, 6/6 pass, renders (pages): N=24 +75% 28, 32, 26 → 26 made; N=50 +75% 63, 60, 52 → 52; N=300 +75% 302 (no fit); N=24 −29% 19, 21, 24 → 24; N=50 −29% 39, 46, 50 → 50; N=300 −29% 150, 225, 302 → 302 (64 regenerations over 38 chapters). Each render recorded by `metering` (real `createRender`). The how-to's fit reuses f03-10's `wordTargets`, `wordsPerPage`, `askFor`, `shortest` with a how-to `FitTheme` (`fit.ts` `howToFit`: 126 step words a page, least = a chapter's other words + one step) | yes |
+  | AC5 | `test/generation-types.test.ts:16` AC5: a crash during the whole-page fit resumes from its last finished step: no part written, and no fit render made, twice (pass, b3edecd); `test/generation-types.test.ts:49` AC5: a Hindi ${kind} book completes on the fakes, every AI call, picture and render against the attempt's costRef and none inside a db.tx (pass, b3edecd) | yes |
+  | AC6 | `test/generation-types.test.ts:61` AC6: two cases added to one chapter: the second is written from an outline holding the first's title, and the two titles differ (pass, b3edecd) | yes |
+
+  ```
+  pre-review p6-f05-09-attempt-makes-every-type: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-31/p6-f05-09-attempt-makes-every-type
+  FAIL (a) test/generation-types.test.ts is not under any of the card's modules (modules: src/modules/generation)
+  FAIL (a) tests/PENDING is not under any of the card's modules (modules: src/modules/generation)
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) the failing tests came from p6-f05-08-type-attempt-tests, a done test-writer card this card depends on
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  WARN (m) the card changes code (src/ or factory/scripts/) and its Pre-flight lists no mutant: break your own code, then list each as '- Mutant: <file:line> <change>, killed by <test>' (factory/standards/review-lessons.md, Self-run mutants)
+  TESTS (t) 28 test file(s) are this card's: test/generation-one-attempt.test.ts test/generation-rewrite.test.ts test/generation-types.test.ts test/generation.test.ts test/instrumentation.test.ts test/library-being-made.test.ts test/library-book-page.test.ts test/library-download-local.test.ts test/library-link.test.ts test/orders-draft.test.ts test/orders-form-complete.test.ts test/orders-local-make.test.ts test/orders-not-offered-yet.test.ts test/orders-order-words.test.ts test/orders-topic-refusal.test.ts test/start-up-database.test.ts test/tsx-modules.test.ts test/worker-concurrency.test.ts test/worker-entry.test.ts test/worker-render.test.ts tests/f05-types/how-to-bias.test.ts tests/f05-types/how-to-fit.test.ts tests/f05-types/pictures.test.ts tests/f05-types/whole-page-fit.test.ts tests/f08-download/address.test.ts tests/f08-download/invariants.test.ts tests/f08-download/link.test.ts tests/f08-download/who.test.ts
+  TESTS (t) skipped, under a directory tests/PENDING lists: tests/f03-generation/startup.test.ts
+  PASS (t) test/generation-one-attempt.test.ts
+  PASS (t) test/generation-rewrite.test.ts
+  PASS (t) test/generation-types.test.ts
+  PASS (t) test/generation.test.ts
+  PASS (t) test/instrumentation.test.ts
+  PASS (t) test/library-being-made.test.ts
+  PASS (t) test/library-book-page.test.ts
+  PASS (t) test/library-download-local.test.ts
+  PASS (t) test/library-link.test.ts
+  PASS (t) test/orders-draft.test.ts
+  PASS (t) test/orders-form-complete.test.ts
+  PASS (t) test/orders-local-make.test.ts
+  PASS (t) test/orders-not-offered-yet.test.ts
+  PASS (t) test/orders-order-words.test.ts
+  PASS (t) test/orders-topic-refusal.test.ts
+  PASS (t) test/start-up-database.test.ts
+  PASS (t) test/tsx-modules.test.ts
+  PASS (t) test/worker-concurrency.test.ts
+  PASS (t) test/worker-entry.test.ts
+  PASS (t) test/worker-render.test.ts
+  PASS (t) tests/f05-types/how-to-bias.test.ts
+  PASS (t) tests/f05-types/how-to-fit.test.ts
+  PASS (t) tests/f05-types/pictures.test.ts
+  PASS (t) tests/f05-types/whole-page-fit.test.ts
+  PASS (t) tests/f08-download/address.test.ts
+  PASS (t) tests/f08-download/invariants.test.ts
+  PASS (t) tests/f08-download/link.test.ts
+  PASS (t) tests/f08-download/who.test.ts
+  REVIEW full (effort high): 619 changed source lines, over 200
+  FAIL pre-review p6-f05-09-attempt-makes-every-type: 2 problem(s)
+  ```
+<!-- pre-review.sh: end -->
 
 ## Review
 
@@ -122,3 +210,5 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (from `p6-f05-07-lay-out-picture-book` round 1, Medium 3; owner-delegated 2027-01-02: recommended option): a known input for this card. `render`'s overflow `partRef` for a picture book is a string: `body.parts[p].pages[q]` (a story page's text box) or `body.parts[p].title` (a part's tab or running head), indexes from 0 (layout's `StoryPlace`, `render.ts` `STORY_PLACE`). Today generation's `run.ts` `freeVerdict` treats any string `partRef` as final, so an over-long story page would fail the whole attempt after its pictures are made. This card maps either string to `{kind: 'story-part', part: p, pages}` in `run.ts`, so that the page's part is rewritten, not final; the same mapping covers a title. The section's id is `lets-talk-and-play`, the validator's name. See `p6-f05-07`'s handoff log, 2027-01-01.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75 (from `p6-f05-07-lay-out-picture-book` round 2, Medium 2, folded by its fix card `.f1-worksheet-item-text` as a coordinator exception to rule 6, 2027-01-02): a known input. In the writer's shape (tip headings, the worksheet's instructions, every extra ordered) "Let's talk and play" takes 4 pages, not the 3 `writer/picture-plan.ts:10` counts (2.59 of a page, rounded up): tips, worksheet, quiz and questions each end on their own page. So `picturePlan` is one page short whenever all four extras are ordered: an N=24 order plans 16 story pages for a 25-page book (N+1) and the renderer makes 26 (N+2), inside N to N+2 with no slack left, so any further growth costs a fit render. This card's plan or fit takes the 4 pages into account.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `3090e33`: FAIL, 2 problem(s); the card's tests 28 pass, 0 fail; review tier full (effort high).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: implemented at app `3090e33` (branch `card/p6-f05-09-attempt-makes-every-type`): `generation/typed.ts` makes case, how-to and picture books (writes, a fit before the pictures on empty frames, m = max(T, R), checks and rewrites), `failed.ts` names every part, `run.ts` maps render's story places, `fit.ts` takes a how-to `FitTheme`. tests/f05-types 24/24 (real Typst for how-to-bias), its PENDING line removed; CI https://github.com/kindimelokids/ebook-app/actions/runs/53223962985 Success. Released to review, tier full (effort high).
