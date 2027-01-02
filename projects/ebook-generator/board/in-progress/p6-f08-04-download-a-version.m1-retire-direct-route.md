@@ -4,16 +4,16 @@ title: "Retire the milestone-A direct PDF route: My Library and the order page u
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app/library, ebook-app/src/modules/orders/order-screen.tsx, ebook-app/src/modules/library, ebook-app/src/modules/languages/catalogue/f08, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: [p6-f08-06-my-library-list]
 milestone: B
 repo: ebook-app
 source: review of p6-f08-04-download-a-version round 1, 2027-01-02
 created: 2027-01-02
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
+claimed_at: 2027-01-02T06:52:51+0530
+branch: card/p6-f08-04-download-a-version.m1-retire-direct-route
 ---
 
 # p6-f08-04-download-a-version.m1-retire-direct-route — Retire the milestone-A direct PDF route: My Library and the order page use the book page or the 15-minute link; the download named after the title
@@ -76,3 +76,4 @@ This is a follow-up card (`.m<n>`, `review-loop.md` §Follow-up cards) of `p6-f0
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed by `p6-f08-04-download-a-version` at its close, on the coordinator's instruction (2027-01-02). Not claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: claimed.
