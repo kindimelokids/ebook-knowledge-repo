@@ -53,7 +53,7 @@ suite needs no code from any card after `p6-f05-09`.
   pages added (through `writePart` for one more) or removed (the last), each change one fit render, at most 6, on a
   render whose frames are empty; that the images stage starts only after the fit, with `status().images.total` = m
   fixed from then; and that a book still outside after 6 renders fails the attempt and never reaches the save.
-- [ ] AC3 (the how-to direction check: `p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor`) — Given the suite, when it runs, then its tests run the how-to fit on the real Typst templates (`p6-f05-06`) with a fake writer biased +75% and −29%
+- [x] AC3 (the how-to direction check fixed by `p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor`, PASS; chain merged at app master `fd637bd`) — Given the suite, when it runs, then its tests run the how-to fit on the real Typst templates (`p6-f05-06`) with a fake writer biased +75% and −29%
   on every chapter (`p4-08`'s measured extremes; `known-issues-architecture.md` §p4-12-architecture-gate round 2,
   finding 1), at 24, 50 and 300 pages: each lands in N to N+2 within 6 fit renders or the attempt fails; no saved
   version is outside N to N+2; the renders each book took are written to the test report.
@@ -235,3 +235,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked. The verdict's one Low (`notEqual(target, lastAsked)` vs the LEAST_CHAPTER_WORDS re-ask) is folded into the fix card by the coordinator's direction; no Medium. Branch not merged: the chain merges when the fix card passes.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 2 split into 1 fix card(s)
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: AC3 ticked: its fix card passed round 1; the chain (this branch and the fix card's) merged into app master `fd637bd`, CI https://github.com/kindimelokids/ebook-app/actions/runs/53220838046.
