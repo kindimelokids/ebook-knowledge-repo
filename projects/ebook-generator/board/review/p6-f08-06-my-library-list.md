@@ -206,6 +206,7 @@ Notes:
 ````
 
   L1 folded (coordinator exception to rule 6, 2027-01-02): 308 removed from the accepted statuses at `test/library-list.test.ts:372`.
+- Closure: Passed (round 1 `VERDICT: PASS`, L1 folded at `62d0f87`), 2027-01-02. Merged by `merge-card.sh` as `0698ed9` on the app's master (coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53227255635 on the merge commit `0698ed9`, and run https://github.com/kindimelokids/ebook-app/actions/runs/53226227641 on the branch head `62d0f87`; the narrow suite was `test/library-list.test.ts`, 20 of 20).
 
 ## Handoff log
 
