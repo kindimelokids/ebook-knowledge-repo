@@ -131,6 +131,13 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - Mutant: src/modules/generation/typed.ts:294 pictures made before the fit, killed by tests/f05-types/whole-page-fit.test.ts:117, 130 (4)
 - Mutant: src/modules/generation/typed.ts:174 a part's pages kept from its end, not its start, killed by tests/f05-types/whole-page-fit.test.ts:155 (2)
 - Mutant: src/modules/generation/typed.ts:306 m not set in status at the images stage, killed by tests/f05-types/whole-page-fit.test.ts:117, 130 (4)
+- Mutant: src/modules/generation/typed.ts:319 the `spent` guard deleted (round 1 High 1), killed by test/generation-types.test.ts "round 1 High 1" (case and story part: 2 of 2)
+- Mutant: src/modules/generation/run.ts:38 `const part = 0` (round 1 M1), killed by test/generation-types.test.ts "round 1 High 2" (both)
+- Mutant: src/modules/generation/run.ts:30 the `|title` alternative dropped (round 1 M2), killed by test/generation-types.test.ts "round 1 High 2: the free checks' failures name the part"
+- Mutant: src/modules/generation/run.ts:35 the `'lets-talk-and-play'` mapping dropped (round 1 M3), killed by the same test
+- Mutant: src/modules/generation/typed.ts:153 `pictureKey` without the step-figure revision (round 1 Medium 4, M6), killed by test/generation-types.test.ts "round 1 Medium 4 (M6)"
+- Mutant: src/modules/generation/typed.ts:311 `known()` always true (round 1 Medium 4, M8), killed by test/generation-types.test.ts "round 1 Medium 4 (M8)"
+- Round 1 Medium 3, and Medium 4's M5 and M7: follow-up `todo/p6-f05-09-attempt-makes-every-type.m1-gathered` (milestone C), rows verbatim.
 <!-- self-review: end -->
 
 <!-- pre-review.sh: begin. Written by pre-review.sh --write; fill every ? by hand -->
@@ -239,3 +246,4 @@ Notes:
 
 - coordinator 2027-01-02: added `ebook-app/tests/PENDING` (implementer Method 5 removes the suite line) and the new `ebook-app/test/generation-types.test.ts` (AC5, AC6 evidence) to modules.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to in-progress/. round 1 FAIL: 2 Highs, missing tests
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: round 1 FAIL (2 Highs, missing tests): tests added at app `82af4f4` for High 1 (the check rewrites stop at the `spent` bound), High 2 (each story place and Let's talk and play maps to its part; `run.ts` exports `freeVerdict` for it) and Medium 4's M6 and M8 (coordinator exception to rule 6, 2027-01-02); every named mutant killed. Medium 3, M5 and M7 filed as `p6-f05-09-attempt-makes-every-type.m1-gathered`.
