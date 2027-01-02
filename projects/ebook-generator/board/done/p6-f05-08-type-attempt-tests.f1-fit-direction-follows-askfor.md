@@ -4,7 +4,7 @@ title: Fix surviving finding — the how-to fit's direction check fails f03-10's
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f05-types, ebook-app/tests/PENDING]
 depends_on: []
 repo: ebook-app
@@ -161,3 +161,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). round 1: direction checks dropped, re-ask allowed; app 0deb8dc, CI run 345 Success
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: chain merged: `card/p6-f05-08-type-attempt-tests.f1-fit-direction-follows-askfor` (holds the tip `origin/card/p6-f05-08-type-attempt-tests`, `merge-base --is-ancestor` ok; `--may-merge` exit 0) into app master `fd637bd` by `merge-card.sh`, CI run of the merge commit Success (https://github.com/kindimelokids/ebook-app/actions/runs/53220838046); branch head CI run 347 Success (https://github.com/kindimelokids/ebook-app/actions/runs/53219589539).
 - coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53220838046. The pre-check ran `test/package-scripts.test.ts` (34 pass), not `tests/f05-types/pictures.test.ts`: that suite is PENDING and fails by design until `p6-f05-09`, so it cannot pass a pre-check.
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to done/. round 1 PASS; chain merged
