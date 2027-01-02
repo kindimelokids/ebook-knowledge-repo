@@ -4,7 +4,7 @@ title: "A long book title pushes the case book's front cover onto a second page,
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 severity: Medium
 modules: [ebook-app/src/modules/render, ebook-app/test/render-case.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.m2-running-head-width]
@@ -13,8 +13,8 @@ repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-865e0122
 found_at: 2027-01-02
 created: 2027-01-02
-claimed_by: s-Prashants-MacBook-Pro-865e0122
-claimed_at: 2027-01-02T07:08:15+0530
+claimed_by: 
+claimed_at: 
 branch: card/bug-case-cover-long-title-spill
 ---
 
@@ -122,3 +122,4 @@ outside this card's modules: stop and record it (implementer.md §Scope discipli
   `layout.fieldLimits(type).title`, not in src/ today, is the owner's cap "to what fits"); (2) this card after it, modules render + layout
   or generation as (1) decides: the cover as a fixed box (the page's text height, s7 all round, as `back-cover` is), the title and
   subtitle clipped and marked past the room, test at the lengths above (English, Hindi, course). Released to todo/.
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to todo/. stopped by scope discipline: AC2's cover mark needs a PartRef member (book-model), outside the card; measurements and re-cut in the handoff log
