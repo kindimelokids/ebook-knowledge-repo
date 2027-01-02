@@ -8,7 +8,7 @@ status: todo
 severity: Medium
 modules: [ebook-app/src/modules/render, ebook-app/test/render-case.test.ts, ebook-app/test/render.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.m2-running-head-width]
-milestone: B
+milestone: C
 repo: ebook-app
 found_by: s-Prashants-MacBook-Pro-865e0122
 found_at: 2027-01-02
@@ -123,3 +123,5 @@ outside this card's modules: stop and record it (implementer.md §Scope discipli
   or generation as (1) decides: the cover as a fixed box (the page's text height, s7 all round, as `back-cover` is), the title and
   subtitle clipped and marked past the room, test at the lengths above (English, Hindi, course). Released to todo/.
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to todo/. stopped by scope discipline: AC2's cover mark needs a PartRef member (book-model), outside the card; measurements and re-cut in the handoff log
+
+- owner-delegated 2027-01-02: recommended option: moved to milestone C. Titles up to 65 characters (case, English) fit today; the fix needs a book-model cover member in PartRef first (re-cut in the handoff log above) plus the feature-07 AC9 title cap. Planner to file the book-model card when C is planned.
