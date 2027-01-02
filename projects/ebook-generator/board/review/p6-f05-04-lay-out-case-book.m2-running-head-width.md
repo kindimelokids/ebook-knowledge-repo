@@ -171,6 +171,7 @@ Notes:
 - Own mutants: gap dropped killed; spaces-only trim killed; codepoints-for-clusters survived (finding 1).
 ````
 - Round 1 outcome (coordinator 2027-01-02): PASS. Medium 1 folded as a test only, a coordinator exception to rule 6: test/render-case.test.ts:713 (a Hindi one-word chapter title cut at a whole grapheme cluster), commit on the branch before the merge of origin/master. Low 2 accepted as recorded (no real title is punctuation only).
+- Closure: Passed (round 1 `VERDICT: PASS`, Medium 1 folded as a test, Low 2 accepted), 2027-01-02. Merged by `merge-card.sh` as `cedfc94` on the app's master (coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53217742984 at `c74d88e`, and on the merge commit https://github.com/kindimelokids/ebook-app/actions/runs/53219028597; the narrow suite was `tsc` and `test/render-case.test.ts` without the Typst environment, its real-engine tests skipped; real Typst 21/21 locally at the branch head before the merges).
 
 ## Handoff log
 
