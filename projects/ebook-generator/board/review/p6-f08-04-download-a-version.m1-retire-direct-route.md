@@ -196,6 +196,8 @@ Notes:
 - Mutants: blob_key filter dropped killed; leading-trim survived (finding 1).
 ````
 
+Closure: Passed. Round 1 PASS (1 Low); L1 folded at ebook-app `a44bf1d` (branch head CI https://github.com/kindimelokids/ebook-app/actions/runs/53233294790). Merged at ebook-app master `e5237c3` (merge-card.sh, `--suite` test/library-download-local.test.ts 17/17). coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53235958649
+
 ## Handoff log
 
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: filed by `p6-f08-04-download-a-version` at its close, on the coordinator's instruction (2027-01-02). Not claimed.
@@ -209,3 +211,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): AC3 by option (a) (owner-delegated 2027-01-02: recommended option; board `5bd00ace` added `src/app/blob`): tests first `876f096`, `library.downloadName(key)` and the blob route's naming `dd648cc`, a Résumé case from a surviving mutant `62be57c`, origin/master merged `5f8e904`; CI run 366 Success https://github.com/kindimelokids/ebook-app/actions/runs/53231478591. module-map `library` row gains `downloadName`, the surface `/blob` row the naming. No `blob-store` change; the address is unchanged (`tests/f08-download` 24/24 unchanged).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. round 1: direct route retired, My Library and order page on the 15-minute link / book page, title-named download (AC3, option (a)), A13 words; CI run 366 Success on 5f8e904
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: round 1 PASS (1 Low); L1 folded at ebook-app `a44bf1d` (coordinator exception to rule 6): `test/library-download-local.test.ts:227`, 17/17; the reviewer's leading-trim mutant now fails it.
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: merged at ebook-app master `e5237c3` (merge commit CI run https://github.com/kindimelokids/ebook-app/actions/runs/53235958649, Success).
