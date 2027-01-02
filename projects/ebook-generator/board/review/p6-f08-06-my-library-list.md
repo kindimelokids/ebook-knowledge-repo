@@ -4,7 +4,7 @@ title: "See My Library: every book with its versions, refunded orders marked, th
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/library, ebook-app/src/app/terms, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages/catalogue/f08, ebook-app/src/modules/ui-kit, ebook-app/test/library-list.test.ts]
 depends_on: [p6-f08-05-book-page, p6-languages-catalogue-per-feature]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2027-01-02T05:53:01+0530
 branch: card/p6-f08-06-my-library-list
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f08-06-my-library-list — My Library: every book with its versions, refunded entries, the terms, the empty state
@@ -203,3 +205,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `20dd99d`: FAIL, 1 problem(s); the card's tests 49 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): `modules:` gains `ebook-app/test/library-list.test.ts`, this card's own new test file (as `p6-f08-05` declared its own), so pre-review (a) passes; no other module touched. AC1: the tests `p6-f08-04` (`test/library-link.test.ts`, `test/library-download-local.test.ts`, `tests/f08-download/*.test.ts`), `p6-f08-05` (`test/library-book-page.test.ts`) and `p6-f03-15` (`test/library-being-made.test.ts`) wrote pass unchanged, run one file at a time with `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 <file>` on `20dd99d`: library-being-made 25/25, library-book-page 27/27, library-link 29/29, library-download-local 14/14, f08-download address 5/5, invariants 5/5, link 9/9, who 5/5; `git diff --stat origin/master -- test tests` shows only the new `test/library-list.test.ts`, so the AC1 link-assertion exception was not used (My Library's Download link is kept, first in the card, for `p6-f08-04.m1` to replace). AC4's `302`: Next's `redirect()` answers `307` for `/library` and `/terms`, as for `/library/books/<id>` and `/link-refused`; the test reads any temporary redirect, as the sibling tests do, and checks `returnTo`. Full suite: CI https://github.com/kindimelokids/ebook-app/actions/runs/53223269498 Success on `20dd99d`. Residual: a failed order's book that is not dropped (B before C's `p6-f02-15`) shows both as being made and its order as refunded, as the card's log says (known-issues-plans G2).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `20dd99d`: OK, all checks passed; the card's tests 49 pass, 0 fail; review tier full (effort xhigh).
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1). pre-review OK at 20dd99d; CI run 53223269498 Success
