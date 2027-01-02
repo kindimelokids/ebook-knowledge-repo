@@ -4,7 +4,7 @@ title: "Retire the milestone-A direct PDF route: My Library and the order page u
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app/blob, ebook-app/src/app/library, ebook-app/src/modules/orders/order-screen.tsx, ebook-app/src/modules/library, ebook-app/src/modules/languages/catalogue/f08, ebook-app/test/library-being-made.test.ts, ebook-app/test/orders-local-make.test.ts, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: [p6-f08-06-my-library-list]
 milestone: B
@@ -14,6 +14,8 @@ created: 2027-01-02
 claimed_by: s-Prashants-MacBook-Pro-f3ccb5d7
 claimed_at: 2027-01-02T06:52:51+0530
 branch: card/p6-f08-04-download-a-version.m1-retire-direct-route
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f08-04-download-a-version.m1-retire-direct-route — Retire the milestone-A direct PDF route: My Library and the order page use the book page or the 15-minute link; the download named after the title
@@ -190,3 +192,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - owner-delegated 2027-01-02: recommended option (a) for AC3: `ebook-app/src/app/blob` added to modules (no open card holds it); blob route names the download from `library.downloadName(key)` after the signature check, library prefix only; no address or store change.
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: pre-review at `5f8e904`: OK, all checks passed; the card's tests 53 pass, 0 fail; review tier full (effort xhigh).
 - 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7 (implementer): AC3 by option (a) (owner-delegated 2027-01-02: recommended option; board `5bd00ace` added `src/app/blob`): tests first `876f096`, `library.downloadName(key)` and the blob route's naming `dd648cc`, a Résumé case from a surviving mutant `62be57c`, origin/master merged `5f8e904`; CI run 366 Success https://github.com/kindimelokids/ebook-app/actions/runs/53231478591. module-map `library` row gains `downloadName`, the surface `/blob` row the naming. No `blob-store` change; the address is unchanged (`tests/f08-download` 24/24 unchanged).
+- 2027-01-02 s-Prashants-MacBook-Pro-f3ccb5d7: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-f3ccb5d7'. round 1: direct route retired, My Library and order page on the 15-minute link / book page, title-named download (AC3, option (a)), A13 words; CI run 366 Success on 5f8e904
