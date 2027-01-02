@@ -4,7 +4,7 @@ title: "One attempt makes a case, how-to or picture book: its pictures by type a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/generation]
 depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book.f1-worksheet-item-text]
 milestone: B
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-54179e75
 claimed_at: 2027-01-02T05:52:36+0530
 branch: card/p6-f05-09-attempt-makes-every-type
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f05-09-attempt-makes-every-type — One attempt makes every type
@@ -212,3 +214,4 @@ Self-review (`factory/standards/review-lessons.md`): tick each class once checke
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: claimed.
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: pre-review at `3090e33`: FAIL, 2 problem(s); the card's tests 28 pass, 0 fail; review tier full (effort high).
 - 2027-01-02 s-Prashants-MacBook-Pro-54179e75: implemented at app `3090e33` (branch `card/p6-f05-09-attempt-makes-every-type`): `generation/typed.ts` makes case, how-to and picture books (writes, a fit before the pictures on empty frames, m = max(T, R), checks and rewrites), `failed.ts` names every part, `run.ts` maps render's story places, `fit.ts` takes a how-to `FitTheme`. tests/f05-types 24/24 (real Typst for how-to-bias), its PENDING line removed; CI https://github.com/kindimelokids/ebook-app/actions/runs/53223962985 Success. Released to review, tier full (effort high).
+- 2027-01-02 s-Prashants-MacBook-Pro-54179e75: released to review/ (round 1). implemented at app 3090e33; CI Success
