@@ -104,3 +104,21 @@ outside this card's modules: stop and record it (implementer.md §Scope discipli
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: filed from the renders of `p6-f05-04-lay-out-case-book.m2-running-head-width`
   (coordinator's instruction, recommended option, owner-delegated 2027-01-02).
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122 (implementer): **stopped by scope discipline (implementer.md; this card's own note for AC2); no app
+  commit.** Measured on app master 16bd0f4, real Typst 0.15.1, theme fonts: the longest title each cover holds today on one page, by word
+  prefixes of one title: case English 65 characters, 3 lines at 38 pt ("Everyday Medicine: a case book of the usual conditions of primary");
+  70 characters takes 4 lines and the author goes to page 2 (25 pages, not 24). Case Hindi 77 characters, 3 lines ("रोज़ की चिकित्सा: प्राथमिक
+  देखभाल की आम बीमारियों और उनके इलाज की एक पुस्तिका"); 85 spills (15 pages, not 14). Course workbook, the same `cover` (44 pt): 73 characters,
+  4 lines; 80 spills (27, not 26). `overflows` is `[]` in every spill. Root cause: `cover` (book.typ:216) sets bar, title, subtitle, the
+  fixed frame (152.4 mm on the case theme) and, after `v(1fr)`, the author in one unbounded flow: the fixed parts leave about 31.7 mm
+  for the title's extra lines (15.42 mm each at 38 pt), and past that the flow breaks to a new page; nothing bounds it, so nothing marks it.
+  Why this stops: up to the lengths above AC1 already holds on the code as it is, so the fix is only for longer titles, and for them the
+  cover must either clip the title and mark it (AC2) or change the design (shrink the title or the frame; style-spec gives the frame
+  `--frame-cover-w` x `--frame-cover-h` and the title `--t-cover`, and this card may not invent a size). A mark cannot be written in scope:
+  `render`'s `overflowsOf` (render.ts:51-71) accepts only a `PartRef` (book-model/types.ts:56-61, no cover member) or a `StoryPlace`
+  (layout/types.ts:78); an unknown partRef fails the whole render ("malformed overflow mark"), worse than today's spill, and clipping
+  without a mark is a silent cut. For the planner to re-cut: (1) a book-model card adding a cover member to `PartRef` (e.g.
+  `{ kind: 'cover' }`), with what `generation`'s fit step does with it (the cover title is not a part the writer rewrites; feature-07 AC9's
+  `layout.fieldLimits(type).title`, not in src/ today, is the owner's cap "to what fits"); (2) this card after it, modules render + layout
+  or generation as (1) decides: the cover as a fixed box (the page's text height, s7 all round, as `back-cover` is), the title and
+  subtitle clipped and marked past the room, test at the lengths above (English, Hindi, course). Released to todo/.
