@@ -4,15 +4,15 @@ title: "Case book chapter titles: a too-long title is refused or rewritten where
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/render, ebook-app/test/render-case.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: B
 repo: ebook-app
 severity: Medium
 source: review of p6-f05-04-lay-out-case-book round 2, 2026-12-31 (findings 3)
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-865e0122
+claimed_at: 2027-01-02T08:01:09+0530
 branch: card/p6-f05-04-lay-out-case-book.m3-chapter-title-overflow-target
 created: 2026-12-31
 ---
@@ -75,3 +75,4 @@ dependency; the length-limit route needs neither.
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-54179e75: filed from `p6-f05-04-lay-out-case-book` round 2 finding(s) 3 (rule 6, code card; coordinator's instruction).
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: claimed.
