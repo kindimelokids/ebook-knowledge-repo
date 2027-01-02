@@ -178,6 +178,8 @@ Notes:
 - A case book at N+2 on render 6 still reaches N+3 with the disclaimer; left to p6-f04-05 AC3, recorded in the handoff log.
 ````
 
+- Closure: merged at `14efb92` (app master). coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53234129789
+
 ## Handoff log
 
 - 2026-12-31 s-Prashants-MacBook-Pro-cf9b085a: filed from Medium 1 of `p6-f05-01-write-case-book.m1-key-pages-by-kind` round 2 (coordinator instruction; rule 6 follow-up card). `modules:` is `p6-f05-09`'s (`generation`, which owns the case fit); `p6-f05-09` is not built yet, so this card depends on it, and the Medium is on its Handoff log as a known input.
