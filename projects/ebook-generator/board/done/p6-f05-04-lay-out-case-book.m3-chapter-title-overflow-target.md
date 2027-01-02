@@ -4,7 +4,7 @@ title: "Case book chapter titles: a too-long title is refused or rewritten where
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer/prompts/case.ts, ebook-app/src/modules/writer/checks.ts, ebook-app/src/modules/writer/index.ts, ebook-app/test/writer-case.test.ts, ebook-app/src/modules/render, ebook-app/test/render-case.test.ts]
 depends_on: [p6-f05-04-lay-out-case-book.f1-case-table-shape.f1-label-order-on-page]
 milestone: B
@@ -199,3 +199,4 @@ Notes:
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to review/ (round 1). 
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: round 1 PASS recorded. L1 folded (coordinator exception to rule 6, 2027-01-02) at app `aeb65ba`: `test/writer-case.test.ts` "m3 round 1 L1" keeps a title of 59 letters and an emoji (60 code points, 61 UTF-16 units) in one call and refuses 61 code points; the `title.length` mutant at `checks.ts:309` fails it (70 pass on the code, 69 pass, 1 fail on the mutant). Branch merged with origin/master at `fb0ccd5`.
 - 2027-01-02 s-Prashants-MacBook-Pro-865e0122: closure: round 1 PASS (`VERDICT: PASS`), L1 folded. Merged into app master at `59db939` by `merge-card.sh` (suite `test/writer-case.test.ts`, 70 pass). coordinator 2027-01-02: narrow merge suite; full suite green on GitHub run https://github.com/kindimelokids/ebook-app/actions/runs/53241493997 (the merge commit; the branch head `fb0ccd5`: run 53240234007).
+- 2027-01-02 s-Prashants-MacBook-Pro-865e0122: released to done/. round 1 PASS; L1 folded
